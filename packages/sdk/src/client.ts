@@ -1,0 +1,48 @@
+/**
+ * PCP Client
+ *
+ * Main client for interacting with PCP services
+ */
+
+import type { PCPClientOptions, GenerateOptions, GenerateResponse } from './types'
+import { generatePrompt } from './prompt'
+
+export class PCPClient {
+  private options: Required<PCPClientOptions>
+
+  constructor(options: PCPClientOptions = {}) {
+    this.options = {
+      apiKey: options.apiKey || process.env.PCP_API_KEY || '',
+      baseUrl: options.baseUrl || 'https://api.pcp.protocol',
+      model: options.model || 'gpt-4'
+    }
+  }
+
+  async generate(options: GenerateOptions): Promise<GenerateResponse> {
+    const { message, personality, temperature = 0.7, maxTokens = 500 } = options
+
+    // Generate the personality-enhanced prompt
+    const prompt = generatePrompt(message, personality)
+
+    // TODO: Implement actual API call
+    // For now, return a mock response
+    return {
+      response: `[Mock Response] Generated with ${personality.personality?.voice?.tone?.primary || 'default'} tone`,
+      personality: {
+        tone: personality.personality?.voice?.tone?.primary || 'unknown',
+        confidence: personality.personality?.voice?.tone?.confidence || 0
+      },
+      model: this.options.model
+    }
+  }
+
+  async loadPersonality(file: string): Promise<any> {
+    // TODO: Implement file loading
+    throw new Error('Not implemented')
+  }
+
+  async validatePersonality(data: any): Promise<boolean> {
+    // TODO: Implement validation
+    return true
+  }
+}

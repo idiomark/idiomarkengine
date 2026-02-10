@@ -1,0 +1,48 @@
+{
+  "name": "pcp-protocol",
+  "version": "1.0.0",
+  "description": "Personality Characterization Protocol - The missing standard for AI personality representation",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "cli": "pnpm --filter @pcp/cli",
+    "validate": "pnpm --filter @pcp/cli run validate",
+    "extract": "pnpm --filter @pcp/cli run extract"
+  },
+  "keywords": [
+    "pcp",
+    "personality",
+    "ai",
+    "protocol",
+    "agent",
+    "llm",
+    "prompt-engineering"
+  ],
+  "author": "PCP Protocol Contributors",
+  "license": "MIT",
+  "packageManager": "pnpm@10.17.0",
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "turbo": "^2.4.4",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcp-protocol/pcp-protocol.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pcp-protocol/pcp-protocol/issues"
+  },
+  "homepage": "https://pcp.protocol"
+}

@@ -1,0 +1,72 @@
+import type { CommandOptions } from 'commander'
+import chalk from 'chalk'
+import ora from 'ora'
+import { PCPExtractor } from '@pcp/core'
+
+export async function extract(options: CommandOptions) {
+  const { twitter, github, reddit, output, sampleSize, verbose } = options
+
+  console.log(chalk.cyan('\n🎭 PCP Extractor\n'))
+
+  // Validate inputs
+  const sources: string[] = []
+  if (twitter) sources.push('twitter')
+  if (github) sources.push('github')
+  if (reddit) sources.push('reddit')
+
+  if (sources.length === 0) {
+    console.log(chalk.yellow('⚠️  No sources specified. Use --twitter, --github, or --reddit'))
+    console.log(chalk.gray('\nExample: pcp extract --twitter --github -o me.pcp\n'))
+    return
+  }
+
+  const spinner = ora('Initializing PCP extraction...').start()
+
+  try {
+    // Initialize extractor
+    const extractor = new PCPExtractor({
+      sources,
+      sampleSize: parseInt(sampleSize),
+      verbose: verbose || false
+    })
+
+    spinner.text = `Fetching data from ${sources.join(', ')}...`
+
+    // Perform extraction
+    const result = await extractor.extract()
+
+    spinner.text = 'Analyzing personality patterns...'
+
+    // Save to file
+    await result.save(output)
+
+    spinner.succeed(chalk.green(`\n✅ Personality blueprint saved to ${chalk.bold(output)}\n`))
+
+    // Display summary
+    console.log(chalk.cyan('📊 Extraction Summary:'))
+    console.log(chalk.gray('─'.repeat(40)))
+    console.log(`  ${chalk.white('Sources:')}        ${sources.join(', ')}`)
+    console.log(`  ${chalk.white('Posts analyzed:')} ${result.metadata.sampleSize}`)
+    console.log(`  ${chalk.white('Timeframe:')}      ${result.metadata.timeframe}`)
+    console.log(`  ${chalk.white('Confidence:')}     ${(result.confidence * 100).toFixed(1)}%`)
+    console.log(chalk.gray('─'.repeat(40)))
+
+    // Display personality preview
+    console.log(chalk.cyan('\n🎭 Personality Preview:'))
+    console.log(chalk.gray('─'.repeat(40)))
+    console.log(`  ${chalk.white('Primary tone:')}   ${result.personality.voice.tone.primary}`)
+    console.log(`  ${chalk.white('Formality:')}      ${result.personality.voice.formality.toFixed(2)}`)
+    console.log(`  ${chalk.white('Humor:')}          ${result.personality.voice.humor.toFixed(2)}`)
+    console.log(`  ${chalk.white('Enthusiasm:')}     ${result.personality.voice.enthusiasm.toFixed(2)}`)
+    console.log(chalk.gray('─'.repeat(40)))
+    console.log(chalk.gray(`\n💡 Run ${chalk.bold('pcp info ' + output)} for full details\n`))
+
+  } catch (error) {
+    spinner.fail(chalk.red('\n❌ Extraction failed\n'))
+    if (verbose) {
+      console.error(error)
+    } else {
+      console.log(chalk.gray('Run with --verbose for details\n'))
+    }
+  }
+}
