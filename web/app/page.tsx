@@ -1,10 +1,75 @@
+'use client'
+
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Github, Twitter, Code2, Sparkles, Download, Shield, Zap } from "lucide-react"
+import { Github, Twitter, Code2, Sparkles, Download, Shield, Zap, Loader2 } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function HomePage() {
+  const router = useRouter()
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([])
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [filename, setFilename] = useState("personality.pcp")
+  const [sampleSize, setSampleSize] = useState("1000")
+
+  const togglePlatform = (platform: string) => {
+    setSelectedPlatforms(prev =>
+      prev.includes(platform)
+        ? prev.filter(p => p !== platform)
+        : [...prev, platform]
+    )
+  }
+
+  const handleGenerate = async () => {
+    if (selectedPlatforms.length === 0) {
+      alert("Please select at least one platform")
+      return
+    }
+
+    setIsGenerating(true)
+
+    try {
+      const response = await fetch('/api/extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          platforms: selectedPlatforms,
+          sampleSize: parseInt(sampleSize),
+          filename: filename || 'personality.pcp'
+        })
+      })
+
+      const data = await response.json()
+
+      if (data.jobId) {
+        router.push(`/results/${data.jobId}`)
+      } else {
+        throw new Error(data.error || 'Failed to start extraction')
+      }
+    } catch (error) {
+      console.error('Error:', error)
+      alert('Failed to start extraction. Please try again.')
+    } finally {
+      setIsGenerating(false)
+    }
+  }
+
+  const tryDemo = async () => {
+    setIsGenerating(true)
+    try {
+      const response = await fetch('/api/demo', { method: 'POST' })
+      const data = await response.json()
+      router.push(`/results/${data.jobId}`)
+    } catch (error) {
+      console.error('Error:', error)
+    } finally {
+      setIsGenerating(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
       {/* Header */}
@@ -18,9 +83,9 @@ export default function HomePage() {
             <Badge variant="outline" className="ml-2 text-xs">v1.0</Badge>
           </div>
           <nav className="flex items-center gap-6">
-            <a href="#docs" className="text-sm text-slate-400 hover:text-white transition-colors">Docs</a>
-            <a href="#api" className="text-sm text-slate-400 hover:text-white transition-colors">API</a>
-            <a href="https://github.com/pcp-protocol" className="text-sm text-slate-400 hover:text-white transition-colors">GitHub</a>
+            <a href="https://github.com/pcp-protocol/pcp-protocol/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-400 hover:text-white transition-colors">Docs</a>
+            <a href="https://github.com/pcp-protocol/pcp-protocol/blob/main/web/API.md" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-400 hover:text-white transition-colors">API</a>
+            <a href="https://github.com/pcp-protocol/pcp-protocol" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-400 hover:text-white transition-colors">GitHub</a>
           </nav>
         </div>
       </header>
@@ -42,10 +107,20 @@ export default function HomePage() {
             Extract your personality from Twitter, GitHub, and Reddit.
             Generate a portable .pcp file that any AI can use to sound exactly like you.
           </p>
-          <div className="flex items-center justify-center gap-3 text-sm text-slate-500">
+          <div className="flex items-center justify-center gap-3 text-sm text-slate-500 mb-6">
             <Shield className="w-4 h-4" />
             <span>OAuth • Private • No data stored</span>
           </div>
+
+          {/* Demo Button */}
+          <Button
+            onClick={tryDemo}
+            variant="outline"
+            className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
+          >
+            <Sparkles className="w-4 h-4 mr-2" />
+            Try Demo Profile
+          </Button>
         </div>
 
         {/* Generator Card */}
@@ -57,28 +132,49 @@ export default function HomePage() {
           <CardContent className="space-y-6">
             {/* Platform Selection */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <label className="relative cursor-pointer group">
-                <input type="checkbox" className="peer sr-only" />
-                <div className="p-4 rounded-lg border-2 border-slate-700 bg-slate-800/50 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 transition-all hover:border-slate-600">
-                  <Twitter className="w-6 h-6 text-slate-400 peer-checked:text-cyan-400 mb-2" />
+              <label
+                className={`relative cursor-pointer group`}
+                onClick={() => togglePlatform('twitter')}
+              >
+                <input type="checkbox" className="peer sr-only" checked={selectedPlatforms.includes('twitter')} readOnly />
+                <div className={`p-4 rounded-lg border-2 transition-all ${
+                  selectedPlatforms.includes('twitter')
+                    ? 'border-cyan-500 bg-cyan-500/10'
+                    : 'border-slate-700 bg-slate-800/50 hover:border-slate-600'
+                }`}>
+                  <Twitter className={`w-6 h-6 mb-2 ${selectedPlatforms.includes('twitter') ? 'text-cyan-400' : 'text-slate-400'}`} />
                   <div className="text-white font-medium">Twitter/X</div>
                   <div className="text-xs text-slate-500 mt-1">Tweets, replies</div>
                 </div>
               </label>
 
-              <label className="relative cursor-pointer group">
-                <input type="checkbox" className="peer sr-only" />
-                <div className="p-4 rounded-lg border-2 border-slate-700 bg-slate-800/50 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 transition-all hover:border-slate-600">
-                  <Github className="w-6 h-6 text-slate-400 peer-checked:text-cyan-400 mb-2" />
+              <label
+                className="relative cursor-pointer group"
+                onClick={() => togglePlatform('github')}
+              >
+                <input type="checkbox" className="peer sr-only" checked={selectedPlatforms.includes('github')} readOnly />
+                <div className={`p-4 rounded-lg border-2 transition-all ${
+                  selectedPlatforms.includes('github')
+                    ? 'border-cyan-500 bg-cyan-500/10'
+                    : 'border-slate-700 bg-slate-800/50 hover:border-slate-600'
+                }`}>
+                  <Github className={`w-6 h-6 mb-2 ${selectedPlatforms.includes('github') ? 'text-cyan-400' : 'text-slate-400'}`} />
                   <div className="text-white font-medium">GitHub</div>
                   <div className="text-xs text-slate-500 mt-1">Issues, PRs, comments</div>
                 </div>
               </label>
 
-              <label className="relative cursor-pointer group">
-                <input type="checkbox" className="peer sr-only" />
-                <div className="p-4 rounded-lg border-2 border-slate-700 bg-slate-800/50 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 transition-all hover:border-slate-600">
-                  <Code2 className="w-6 h-6 text-slate-400 peer-checked:text-cyan-400 mb-2" />
+              <label
+                className="relative cursor-pointer group"
+                onClick={() => togglePlatform('reddit')}
+              >
+                <input type="checkbox" className="peer sr-only" checked={selectedPlatforms.includes('reddit')} readOnly />
+                <div className={`p-4 rounded-lg border-2 transition-all ${
+                  selectedPlatforms.includes('reddit')
+                    ? 'border-cyan-500 bg-cyan-500/10'
+                    : 'border-slate-700 bg-slate-800/50 hover:border-slate-600'
+                }`}>
+                  <Code2 className={`w-6 h-6 mb-2 ${selectedPlatforms.includes('reddit') ? 'text-cyan-400' : 'text-slate-400'}`} />
                   <div className="text-white font-medium">Reddit</div>
                   <div className="text-xs text-slate-500 mt-1">Posts, comments</div>
                 </div>
@@ -89,10 +185,14 @@ export default function HomePage() {
             <div className="space-y-4">
               <div>
                 <label className="text-sm text-slate-400 mb-2 block">Sample Size</label>
-                <select className="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <select
+                  value={sampleSize}
+                  onChange={(e) => setSampleSize(e.target.value)}
+                  className="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                >
                   <option value="100">100 posts (quick preview)</option>
                   <option value="500">500 posts (balanced)</option>
-                  <option value="1000" selected>1000 posts (recommended)</option>
+                  <option value="1000">1000 posts (recommended)</option>
                   <option value="2500">2500 posts (most accurate)</option>
                 </select>
               </div>
@@ -100,6 +200,8 @@ export default function HomePage() {
               <div>
                 <label className="text-sm text-slate-400 mb-2 block">Filename</label>
                 <Input
+                  value={filename}
+                  onChange={(e) => setFilename(e.target.value)}
                   placeholder="personality.pcp"
                   className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500"
                 />
@@ -107,14 +209,35 @@ export default function HomePage() {
             </div>
 
             {/* Generate Button */}
-            <Button className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-medium py-6 text-lg">
-              <Sparkles className="w-5 h-5 mr-2" />
-              Generate My PCP Profile
+            <Button
+              onClick={handleGenerate}
+              disabled={isGenerating || selectedPlatforms.length === 0}
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-medium py-6 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isGenerating ? (
+                <>
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Generate My PCP Profile
+                </>
+              )}
             </Button>
 
-            <p className="text-xs text-center text-slate-500">
-              By clicking generate, you'll authorize PCP to access your public posts. We don't store your data.
-            </p>
+            {selectedPlatforms.length === 0 && (
+              <p className="text-xs text-center text-amber-500">
+                ⚠️ Please select at least one platform above
+              </p>
+            )}
+
+            {selectedPlatforms.length > 0 && (
+              <p className="text-xs text-center text-slate-500">
+                By clicking generate, you'll authorize PCP to access your public posts. We don't store your data.
+              </p>
+            )}
           </CardContent>
         </Card>
 
