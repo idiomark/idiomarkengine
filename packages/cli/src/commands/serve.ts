@@ -1,11 +1,10 @@
-import type { CommandOptions } from 'commander'
 import chalk from 'chalk'
 import ora from 'ora'
 import { readFileSync } from 'fs'
-import { createServer } from 'http'
 import { PCPInferenceServer } from '@pcp/core'
+import type { ServeOptions } from '../types'
 
-export async function serve(file: string, options: CommandOptions) {
+export async function serve(file: string, options: ServeOptions) {
   const { port, model } = options
 
   console.log(chalk.cyan('\n🚀 PCP Inference Server\n'))

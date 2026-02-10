@@ -2,8 +2,8 @@
   "name": "@pcp/adapter-twitter",
   "version": "1.0.0",
   "description": "Twitter adapter for PCP extraction",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "scripts": {
     "dev": "tsup --watch",
     "build": "tsup",

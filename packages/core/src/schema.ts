@@ -122,4 +122,6 @@ export const schema = z.object({
   signature: z.string().optional()
 })
 
-export type PCPFile = z.infer<typeof schema>
+// Type is already exported from types.ts to avoid duplication
+// Use: import type { PCPFile } from './types'
+// The schema validates the PCPFile structure

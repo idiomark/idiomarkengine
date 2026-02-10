@@ -1,10 +1,10 @@
-import type { CommandOptions } from 'commander'
 import chalk from 'chalk'
 import ora from 'ora'
 import { readFileSync } from 'fs'
 import { PCPValidator } from '@pcp/core'
+import type { ValidateOptions } from '../types'
 
-export async function validate(file: string, options: CommandOptions) {
+export async function validate(file: string, options: ValidateOptions) {
   const { strict } = options
 
   console.log(chalk.cyan('\n✓ PCP Validator\n'))

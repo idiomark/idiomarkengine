@@ -12,9 +12,9 @@
     "test": "turbo run test",
     "lint": "turbo run lint",
     "clean": "turbo run clean && rm -rf node_modules",
-    "cli": "pnpm --filter @pcp/cli",
-    "validate": "pnpm --filter @pcp/cli run validate",
-    "extract": "pnpm --filter @pcp/cli run extract"
+    "cli": "node packages/cli/dist/index.mjs",
+    "link": "pnpm --filter @pcp/cli link --global",
+    "pcp": "node packages/cli/dist/index.mjs"
   },
   "keywords": [
     "pcp",

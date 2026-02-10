@@ -1,9 +1,9 @@
-import type { CommandOptions } from 'commander'
 import chalk from 'chalk'
 import ora from 'ora'
 import { PCPExtractor } from '@pcp/core'
+import type { ExtractOptions } from '../types'
 
-export async function extract(options: CommandOptions) {
+export async function extract(options: ExtractOptions) {
   const { twitter, github, reddit, output, sampleSize, verbose } = options
 
   console.log(chalk.cyan('\n🎭 PCP Extractor\n'))
