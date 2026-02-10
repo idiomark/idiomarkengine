@@ -148,11 +148,40 @@ The "Red Hat + Docker" playbook:
 
 ---
 
+## Documentation
+
+### Core Documentation
+| Document | Description |
+|----------|-------------|
+| **[SPEC.md](docs/SPEC.md)** | Complete protocol specification |
+| **[QUICKSTART.md](docs/QUICKSTART.md)** | Get started in 5 minutes |
+| **[FORMAT.md](docs/FORMAT.md)** | .pcp file format deep dive |
+| **[FAQ.md](docs/FAQ.md)** | Frequently asked questions |
+| **[SECURITY.md](docs/SECURITY.md)** | Security & privacy documentation |
+
+### Usage Guides
+| Document | Description |
+|----------|-------------|
+| **[CLI.md](docs/CLI.md)** | CLI reference and examples |
+| **[SDK.md](docs/SDK.md)** | Developer integration guide |
+| **[ADAPTERS.md](docs/ADAPTERS.md)** | Building platform adapters |
+| **[EXAMPLES.md](docs/EXAMPLES.md)** | Usage examples and workflows |
+| **[ROADMAP.md](docs/ROADMAP.md)** | Development roadmap |
+
+### Examples
+See the [examples/](examples/) directory for:
+- **[demo.pcp](examples/demo.pcp)** - Sample personality profile
+- **[examples/README.md](examples/README.md)** - Examples guide
+
+---
+
 ## Contributing
 
-We're moving fast. Join the discord: [coming soon]
+We're moving fast. Join us!
 
-Read the spec: [docs/SPEC.md](docs/SPEC.md)
+Read: [CONTRIBUTING.md](CONTRIBUTING.md)
+Spec: [docs/SPEC.md](docs/SPEC.md)
+Docs: [docs/](docs/)
 
 ---
 
