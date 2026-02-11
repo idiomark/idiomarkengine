@@ -115,6 +115,9 @@ export interface ExtractionOptions {
   sources: string[]
   sampleSize: number
   verbose: boolean
+  auth?: Record<string, any> // Platform-specific auth (e.g., { github: { token }, twitter: { bearerToken } })
+  startDate?: Date
+  endDate?: Date
 }
 
 export interface ValidationResult {
@@ -137,7 +140,14 @@ export interface PlatformAdapter {
   readonly name: string
   authenticate(): Promise<boolean>
   fetchData(options: FetchOptions): Promise<RawContent[]>
+  fetchContent?(options: FetchOptions): Promise<RawContent[]> // For BaseAdapter implementations
   normalize(raw: RawContent): NormalizedContent
+  // Optional methods from BaseAdapter
+  extract?(options: FetchOptions): Promise<NormalizedContent[]>
+  healthCheck?(): Promise<{ healthy: boolean; latency?: number; error?: string }>
+  reset?(): Promise<void>
+  dispose?(): Promise<void>
+  getMetrics?(): { requests: number; cacheHits: number; cacheMisses: number; retries: number; errors: number; avgLatency: number }
 }
 
 export interface NormalizedContent {
@@ -168,6 +178,9 @@ export interface FetchOptions {
   includeReactions?: boolean
 }
 
+// Re-export from base adapter
+export type { AdapterConfig } from './adapters/base'
+
 export interface RawContent {
   id: string
   type: string
@@ -179,4 +192,12 @@ export interface RawContent {
     name: string
   }
   [key: string]: any
+}
+
+// File system types for PCP file storage
+export interface PCPFileStorage {
+  read(path: string): Promise<PCPFile>
+  write(path: string, file: PCPFile): Promise<void>
+  list(directory: string): Promise<string[]>
+  delete(path: string): Promise<void>
 }
