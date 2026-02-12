@@ -1,202 +1,284 @@
 # PCP - Personality Characterization Protocol
 
-> The missing standard for AI personality representation.
->
-> *(No, not that one.)*
+<div align="center">
+
+```
+╔═══════════════════════════════════════════════╗
+║  PCP - Personality Characterization Protocol          ║
+║  The missing standard for AI personality               ║
+║  (No, not that one.)                                 ║
+╚═══════════════════════════════════════════╝
+```
+
+</div>
+
+> **A standardized format for capturing, storing, and consuming human personality traits for AI generation.**
 
 ---
 
 ## What is PCP?
 
-**PCP** is an open protocol for extracting, structuring, and standardizing human personality and communication style for AI applications.
+**PCP** (Personality Characterization Protocol) is a JSON-based file format that describes a person's:
+- 🗣️ **Voice & tone** - How they communicate
+- 📝 **Writing patterns** - Sentence structure, emoji usage, punctuation
+- 🧠 **Domain knowledge** - Expertise areas and technical depth
+- 💭 **Values & beliefs** - What they care about
+- 🧠 **Cognitive style** - How they think and solve problems
+- 🎭 **Communication style** - Social dynamics and interaction patterns
+- 🌊 **Big Five traits** - Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism
 
-Think of it as:
-- **OAuth** for personality authorization
-- **RSS** for personality feeds
-- **ActivityPub** for personality federation
+### Why PCP?
 
-### The Problem
+AI models generate generic responses by default. PCP files give AI **durable, portable personality profiles** that:
 
-```
-Current State:
-User → AI Model → Generic Corporate Response
-
-With PCP:
-User → AI Model → PCP Layer → "You-like" Response
-```
-
-AI inference is commoditized (OpenRouter, etc.). The **post-inference personality layer** is wide open.
-
-### What PCP Does
-
-1. **Extract** - Connect to any platform (Twitter, GitHub, Reddit, etc.) and fetch user activity
-2. **Analyze** - Extract voice, tone, humor, thought patterns, knowledge domains
-3. **Standardize** - Output a structured `.pcp` file that works with any AI model
-4. **Deploy** - Use your personality blueprint anywhere
+- ✅ Produce consistent, recognizable responses
+- ✅ Capture subtle personality nuances (hedging, absolutist language, social dynamics)
+- ✅ Enable personality portability across different AI systems
+- ✅ Allow versioning and experimentation without breaking compatibility
 
 ---
 
 ## Quick Start
 
+### Installation
+
 ```bash
-# Install the CLI
+# Install CLI
 npm install -g @pcp/cli
 
-# Extract your personality
-pcp extract --twitter --github --output me.pcp
+# Or use with a project
+npm install @pcp/core
+```
 
-# Validate a PCP file
-pcp validate me.pcp
+### Basic Usage
 
-# Serve your personality (local inference)
-pcp serve me.pcp --port 3000
+```bash
+# 1. Extract a personality from text
+pcp extract --twitter --github -o my-personality.pcp.json
+
+# 2. View the personality profile
+pcp info my-personality.pcp.json
+
+# 3. Chat with the personality
+pcp chat my-personality.pcp.json
+
+# 4. Start an inference server
+pcp serve my-personality.pcp.json -p 3000
 ```
 
 ---
 
-## The PCP File Format
-
-A `.pcp` file is a structured JSON document representing personality:
+## PCP File Structure
 
 ```json
 {
-  "version": "1.0.0",
+  "pcp": "1.0.0",
+  "id": "pcp_abc123",
+  "created": "2025-01-15T00:00:00Z",
+  "updated": "2025-01-15T00:00:00Z",
   "metadata": {
-    "id": "pcp_abc123",
-    "created": "2026-02-10T00:00:00Z",
-    "sources": ["twitter", "github", "reddit"]
+    "entity": {
+      "name": "Optional Name",
+      "type": "human",
+      "sources": ["twitter", "github"]
+    },
+    "extraction": {
+      "date": "2025-01-15T00:00:00Z",
+      "sample_size": 2500,
+      "timeframe": {
+        "from": "2024-10-15T00:00:00Z",
+        "to": "2025-01-15T00:00:00Z"
+      }
+    }
   },
   "personality": {
-    "voice": {
-      "tone": "casual",
-      "formality": 0.3,
-      "humor": 0.8,
-      "sarcasm": 0.6
-    },
-    "patterns": {
-      "sentence_length": "medium",
-      "emoji_usage": "high",
-      "exclamation_frequency": "low"
-    },
-    "domains": ["javascript", "gaming", "crypto"],
-    "values": ["open_source", "privacy", "decentralization"]
+    "voice": { ... },
+    "patterns": { ... },
+    "domains": [ ... ],
+    "values": [ ... ],
+    "knowledge": { ... }
   }
 }
 ```
 
 ---
 
-## Architecture
+## Versioning Strategy: V1 Core + V2 Beta
 
+PCP follows **Meta-style parallel development** - stable core and experimental features run simultaneously:
+
+| Version | Status | Features |
+|----------|----------|-----------|
+| `1.x.x` | **Stable** | V1 Core personality dimensions (voice, patterns, domains, values, knowledge) |
+| `2.x.x-beta` | **Beta** | V1 Core + Experimental dimensions (Big Five, linguistic markers, cognitive patterns) |
+| `1.1.x` | **Graduated** | Proven V2 features promoted to core |
+
+**Key Principle:** Never break compatibility. V2 features are **optional** and **backward compatible**.
+
+```json
+// PCP file with V1 only (stable)
+{
+  "pcp": "1.0.0",
+  "personality": { "voice": ..., "patterns": ... }
+}
+
+// PCP file with V1 + V2 (beta)
+{
+  "pcp": "2.0.0-beta",
+  "personality": { "voice": ..., "patterns": ... },
+  "personality_v2": {
+    "big_five": { "openness": 0.8, ... },
+    "linguistic_markers": { ... }
+  }
+}
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    PCP ECOSYSTEM                            │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐  │
-│  │   PCP-CLI    │    │   PCP-API    │    │   PCP-REG    │  │
-│  │   (Extract)  │───▶│   (Inference)│───▶│  (Registry)  │  │
-│  │    Free      │    │     Paid     │    │    Freemium  │  │
-│  └──────────────┘    └──────────────┘    └──────────────┘  │
-│         ↓                    ↓                    ↓         │
-│                                                              │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │              OPEN SOURCE PROTOCOL                   │   │
-│  │     (Spec + Reference Implementation)               │   │
-│  └─────────────────────────────────────────────────────┘   │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
-```
+
+See [V2_USAGE.md](docs/V2_USAGE.md) for complete experimental features documentation.
 
 ---
 
-## Roadmap
+## Core Features
 
-### Phase 1: Foundation (Current)
-- [x] Protocol specification
-- [ ] CLI tool (basic extraction)
-- [ ] `.pcp` file format v1.0
-- [ ] Initial platform adapters (Twitter, GitHub)
-
-### Phase 2: Ecosystem
-- [ ] PCP Registry (GitHub for personalities)
-- [ ] Web dashboard (no-code personality extraction)
-- [ ] Inference API (your personality, any model)
-- [ ] Platform SDKs (JS, Python, Go)
-
-### Phase 3: Enterprise
-- [ ] Brand personality extraction
-- [ ] White-label deployments
-- [ ] Analytics dashboard
-- [ ] Team/persona management
-
----
-
-## Why Open Source?
-
-The "Red Hat + Docker" playbook:
-
-1. **Open Protocol** → Community contributions, ecosystem adoption
-2. **Proprietary Infra** → Things companies will pay to not build themselves
-3. **Standard Becomes Moat** → If we're the standard, we win
-
-**Revenue Engines**:
-- Managed extraction service (one-click GUI)
-- Personality registry (encrypted storage)
-- Inference API (revenue share with model providers)
-- Analytics dashboard (brand monitoring)
+| Feature | Description |
+|----------|-------------|
+| **Extraction** | Pull personality from GitHub, Twitter, Reddit, or raw text |
+| **Validation** | Verify PCP files against schema |
+| **Consumption** | Generate AI responses with personality injection |
+| **Inference Server** | HTTP API for personality-powered responses |
+| **Adapter Framework** | Build custom platform adapters |
+| **V2 Experimental** | Big Five, linguistic markers, cognitive patterns (beta) |
 
 ---
 
 ## Documentation
 
-### Core Documentation
 | Document | Description |
 |----------|-------------|
-| **[SPEC.md](docs/SPEC.md)** | Complete protocol specification |
-| **[QUICKSTART.md](docs/QUICKSTART.md)** | Get started in 5 minutes |
-| **[FORMAT.md](docs/FORMAT.md)** | .pcp file format deep dive |
-| **[FAQ.md](docs/FAQ.md)** | Frequently asked questions |
-| **[SECURITY.md](docs/SECURITY.md)** | Security & privacy documentation |
+| [SPEC.md](docs/SPEC.md) | Full PCP file format specification |
+| [QUICKSTART.md](docs/QUICKSTART.md) | Getting started guide |
+| [CLI.md](docs/CLI.md) | CLI command reference |
+| [SDK.md](docs/SDK.md) | Programmatic usage |
+| [ADAPTERS.md](docs/ADAPTERS.md) | Building adapters |
+| [V2_USAGE.md](docs/V2_USAGE.md) | V2 experimental features guide |
+| [STANDARDS.md](docs/engineering/STANDARDS.md) | Code quality standards |
 
-### Usage Guides
-| Document | Description |
-|----------|-------------|
-| **[CLI.md](docs/CLI.md)** | CLI reference and examples |
-| **[SDK.md](docs/SDK.md)** | Developer integration guide |
-| **[ADAPTERS.md](docs/ADAPTERS.md)** | Building platform adapters |
-| **[EXAMPLES.md](docs/EXAMPLES.md)** | Usage examples and workflows |
-| **[ROADMAP.md](docs/ROADMAP.md)** | Development roadmap |
+See [docs/](docs/) for complete documentation.
 
-### Examples
-See the [examples/](examples/) directory for:
-- **[demo.pcp](examples/demo.pcp)** - Sample personality profile
-- **[examples/README.md](examples/README.md)** - Examples guide
+---
+
+## CLI Commands
+
+```bash
+# Extract personality from platforms
+pcp extract --twitter --github -o my-personality.pcp.json
+
+# Validate a PCP file
+pcp validate my-personality.pcp.json --strict
+
+# View personality info
+pcp info my-personality.pcp.json
+
+# Interactive chat with personality
+pcp chat my-personality.pcp.json
+
+# Generate single response
+pcp respond my-personality.pcp.json "What's your opinion on TypeScript?"
+
+# Start inference server
+pcp serve my-personality.pcp.json -p 3000
+
+# Adapter commands
+pcp adapter create my-platform
+pcp adapter list
+```
+
+Run `pcp --help` for all options.
+
+---
+
+## Programmatic Usage
+
+```typescript
+import { PCPReader, loadPCPFile, generateResponse } from '@pcp/core'
+
+// Load a PCP file
+const reader = await PCPReader.fromFile('./profile.pcp.json', {
+  provider: 'anthropic',
+  apiKey: process.env.ANTHROPIC_API_KEY
+})
+
+// Generate a response
+const result = await reader.respond("What's your opinion on React?")
+console.log(result.content)
+
+// Interactive chat
+await reader.chat(async (input) => input)
+
+// Get personality summary
+const summary = reader.getPersonalitySummary()
+console.log(summary)
+```
+
+---
+
+## Development
+
+```bash
+# Install dependencies
+pnpm install
+
+# Build all packages
+pnpm build
+
+# Run tests
+pnpm test
+
+# Run CLI locally
+pnpm --filter @pcp/cli dev -- chat profile.pcp.json
+```
 
 ---
 
 ## Contributing
 
-We're moving fast. Join us!
+We welcome contributions! See:
+- [CONTRIBUTING.md](CONTRIBUTING.md) - General contribution guidelines
+- [docs/engineering/STANDARDS.md](docs/engineering/STANDARDS.md) - Code standards
 
-Read: [CONTRIBUTING.md](CONTRIBUTING.md)
-Spec: [docs/SPEC.md](docs/SPEC.md)
-Docs: [docs/](docs/)
+---
+
+## Community
+
+**We're an async-first team.** All technical discussion happens on GitHub where it's searchable, referenceable, and permanent.
+
+| Channel | Purpose |
+|---------|---------|
+| 🐛 **[GitHub Issues](https://github.com/your-org/pcp-protocol/issues)** | Bug reports, feature requests, breaking changes |
+| 💬 **[GitHub Discussions](https://github.com/your-org/pcp-protocol/discussions)** | Architecture questions, show-and-tell, ideas |
+| 📺 **[YouTube](https://youtube.com/@pcpprotocol)** | Tutorials, deep dives, build-in-public dev logs |
+| 🐦 **[X/Twitter](https://twitter.com/pcpprotocol)** | Announcements, quick conversations |
+
+**No Discord.** We'll launch one when the community demonstrates a need for real-time chat. Until then: code speaks louder than chat.
 
 ---
 
 ## License
 
-MIT - The protocol is open. The infrastructure is proprietary.
+MIT © 2025 PCP Protocol Contributors
 
 ---
 
-## The Other PCP
+## Links
 
-Yes, we know. We're going to own the acronym.
-
-Search for "PCP protocol" in 6 months. Guess what comes up first? 😉
+- **npm**: [@pcp/cli](https://www.npmjs.com/package/@pcp/cli)
+- **GitHub**: [pcp-protocol](https://github.com/your-org/pcp-protocol)
+- **YouTube**: [@pcpprotocol](https://youtube.com/@pcpprotocol)
+- **Twitter**: [@pcpprotocol](https://twitter.com/pcpprotocol)
 
 ---
 
-**Made with ⚡ by people who think AI should sound like you**
+<div align="center">
+
+**Built with 🤍 by people who think AI should sound like you**
+
+</div>
