@@ -1,0 +1,12 @@
+{
+  "buildCommand": "cd packages/web-v0 && pnpm build",
+  "outputDirectory": "packages/web-v0/.next",
+  "framework": "nextjs",
+  "installCommand": "pnpm install",
+  "regions": ["iad1"],
+  "functions": {
+    "packages/api-v0/src/app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  }
+}
