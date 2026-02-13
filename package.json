@@ -4,12 +4,15 @@
   "description": "Personality Characterization Protocol - The missing standard for AI personality representation",
   "private": true,
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "packages/community-forum/*"
   ],
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
     "test": "turbo run test",
+    "test:adapters": "tsx scripts/test-adapters.ts",
+    "test:adapter": "tsx scripts/test-adapters/test-adapter.ts",
     "lint": "turbo run lint",
     "clean": "turbo run clean && rm -rf node_modules",
     "cli": "node packages/cli/dist/index.mjs",
@@ -31,7 +34,8 @@
   "devDependencies": {
     "@types/node": "^22.13.5",
     "turbo": "^2.4.4",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vitest": "^4.0.18"
   },
   "engines": {
     "node": ">=18.0.0",
