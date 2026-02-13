@@ -10,4 +10,7 @@ export default defineConfig({
       '@': '/src',
     },
   },
+  deps: {
+    inline: ['libsodium-wrappers'],
+  },
 })
