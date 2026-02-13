@@ -1,0 +1,9 @@
+{
+  "name": "@pcp/fun-api",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@pcp/core": "workspace:*",
+    "@pcp/adapter-github": "workspace:*"
+  }
+}
