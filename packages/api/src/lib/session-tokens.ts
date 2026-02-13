@@ -20,22 +20,21 @@ export interface DecodedToken extends SessionTokenPayload {
 
 /**
  * Create a session token for a user
- * Note: This should be called with the Fastify JWT instance
- * For now, this is a placeholder that will be integrated with Fastify JWT
+ * This is a placeholder - actual token creation is done by Fastify JWT
  * @param userId - User's UUID
  * @param email - User's email
- * @returns JWT session token
+ * @returns JWT session token (placeholder - use Fastify JWT in routes)
  */
 export function createSessionToken(userId: string, email: string): string {
-  // This will be replaced with proper Fastify JWT token generation
-  // For now, return a mock token
+  // This is a placeholder for compatibility
+  // Actual JWT tokens are created by Fastify JWT in the routes
   const payload = `${userId}:${email}:${Date.now()}`
   return Buffer.from(payload).toString('base64')
 }
 
 /**
  * Verify a session token
- * Note: This should be called with the Fastify JWT instance
+ * This is a placeholder - actual verification is done by Fastify JWT
  * @param token - JWT token to verify
  * @returns Decoded token payload or null if invalid
  */
@@ -52,4 +51,13 @@ export function verifySessionToken(token: string): DecodedToken | null {
   } catch {
     return null
   }
+}
+
+/**
+ * Helper to get token expiration time in seconds
+ * @param days - Number of days until expiration
+ * @returns Seconds until expiration
+ */
+export function getExpirationTime(days: number = 7): number {
+  return Math.floor(Date.now() / 1000) + days * 24 * 60 * 60
 }

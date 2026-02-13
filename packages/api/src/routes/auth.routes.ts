@@ -5,11 +5,14 @@
 import { FastifyInstance } from 'fastify';
 import { AuthService } from '../services/auth.service';
 import { signupRoutes, initSignupRoute } from './api/auth/signup';
+import { loginRoutes, initLoginRoute } from './api/auth/login';
+import { logoutRoutes } from './api/auth/logout';
 
 export async function authRoutes(fastify: FastifyInstance) {
   // Initialize user store with database connection
   if (fastify.pg) {
     initSignupRoute(fastify.pg);
+    initLoginRoute(fastify.pg);
   }
 
   // OAuth routes
@@ -25,6 +28,8 @@ export async function authRoutes(fastify: FastifyInstance) {
     await AuthService.verifyToken(request, reply);
   });
 
-  // Email/password signup routes
+  // Email/password auth routes
   await fastify.register(signupRoutes);
+  await fastify.register(loginRoutes);
+  await fastify.register(logoutRoutes);
 }
