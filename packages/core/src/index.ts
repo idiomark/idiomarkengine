@@ -30,6 +30,13 @@ export type {
   BehavioralAnalysisResult
 } from './analyzer-dev'
 
+// AST Analysis
+export { ASTAnalyzer, analyzeCodeAST } from './ast-analyzer'
+export type {
+  ASTAnalysisResult,
+  ASTCodeMetrics
+} from './ast-analyzer'
+
 // PCP File Loading (Consumption)
 export {
   loadPCPFile,
