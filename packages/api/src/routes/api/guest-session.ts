@@ -6,7 +6,7 @@
  */
 
 import { FastifyInstance } from 'fastify'
-import { createGuestSession, getGuestSession, updateGuestSession, expireGuestSession } from '../../lib/guest-session'
+import { createGuestSession, getGuestSession, updateGuestSession, expireGuestSession } from '../../lib/session-store'
 
 export async function guestSessionRoutes(fastify: FastifyInstance): Promise<void> {
   // Create a new guest session

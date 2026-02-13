@@ -6,7 +6,7 @@
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { createGuestSession, getGuestSession, updateGuestSession, GuestSession } from '../lib/guest-session'
+import { createGuestSession, getGuestSession, updateGuestSession, GuestSession } from '../lib/session-store'
 
 declare module 'fastify' {
   interface FastifyRequest {

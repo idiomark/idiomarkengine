@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { createGuestSession, getGuestSession, expireGuestSession, initGuestSessionStore } from '../lib/guest-session'
+import { createGuestSession, getGuestSession, expireGuestSession, initGuestSessionStore } from '../lib/session-store'
 import RedisMock from 'ioredis-mock'
 
 describe('Guest Session Management', () => {
