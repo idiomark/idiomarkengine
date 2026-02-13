@@ -1,3 +1,8 @@
 packages:
-  - 'packages/*'
-  - 'packages/adapters/*'
+  - "packages/*"
+  - "packages/*/frontend"
+  - "packages/*/backend"
+  - "packages/*/shared"
+  - "packages/adapters/*"
+  - "web"
+  - "docs-site"
