@@ -76,6 +76,18 @@ export {
   buildChatHistoryPrompt
 } from './personality-prompt'
 
+// PCPD Behavioral Analysis Prompts
+export {
+  DEVELOPER_BEHAVIOR_ANALYSIS_SYSTEM,
+  buildBehavioralAnalysisPrompt,
+  buildCognitiveStylePrompt,
+  buildCodeStructurePrompt,
+  buildNamingPrompt,
+  buildErrorHandlingPrompt,
+  buildTestingPrompt,
+  buildCodeReviewPrompt
+} from './prompts-dev'
+
 // V2 Experimental Personality Types
 export type {
   PersonalityV2,
