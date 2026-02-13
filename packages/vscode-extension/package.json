@@ -82,8 +82,8 @@
     }
   },
   "devDependencies": {
-    "@pcp/core": "*",
-    "@pcp/adapter-github": "*",
+    "@pcp/core": "workspace:*",
+    "@pcp/adapter-github": "workspace:*",
     "@types/vscode": "^1.80.0"
   },
   "dependencies": {

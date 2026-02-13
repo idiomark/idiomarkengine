@@ -4,6 +4,6 @@
   "private": true,
   "dependencies": {
     "@pcp/core": "workspace:*",
-    "@pcp/adapters-github": "workspace:*"
+    "@pcp/adapter-github": "workspace:*"
   }
 }
