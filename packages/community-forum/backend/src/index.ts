@@ -3,6 +3,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { logger } from 'hono/logger'
 import { healthRouter } from './routes/health'
+import { authRouter } from './routes/auth'
 
 const app = new Hono()
 
@@ -12,6 +13,7 @@ app.use('*', cors({
   credentials: true
 }))
 
+app.route('/api/auth', authRouter)
 app.route('/health', healthRouter)
 
 const port = parseInt(process.env.PORT || '3001')
