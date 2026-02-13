@@ -1,0 +1,92 @@
+{
+  "name": "pcpd-vscode",
+  "displayName": "PCPD - Developer Personality Profiles",
+  "description": "Load and apply PCPD (PCP for Developers) profiles in VS Code",
+  "version": "0.1.0",
+  "publisher": "pcp-protocol",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "pcp",
+    "pcpd",
+    "personality",
+    "developer",
+    "profile",
+    "code style",
+    "ai",
+    "copilot"
+  ],
+  "activationEvents": [
+    "onStartup"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pcpd.loadProfile",
+        "title": "PCPD: Load Profile",
+        "category": "pcpd"
+      },
+      {
+        "command": "pcpd.applyProfile",
+        "title": "PCPD: Apply Active Profile",
+        "category": "pcpd"
+      },
+      {
+        "command": "pcpd.showActiveProfile",
+        "title": "PCPD: Show Active Profile",
+        "category": "pcpd"
+      },
+      {
+        "command": "pcpd.clearProfile",
+        "title": "PCPD: Clear Profile",
+        "category": "pcpd"
+      }
+    ],
+    "configuration": {
+      "title": "PCPD Settings",
+      "properties": {
+        "activeProfile": {
+          "type": "string",
+          "default": "",
+          "description": "Path to active PCPD profile file",
+          "scope": "machine-overridable"
+        },
+        "showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show PCPD status in status bar"
+        },
+        "autoApply": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically apply profile to new code"
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "pcpd.loadProfile",
+          "when": "editorAvailable"
+        },
+        {
+          "command": "pcpd.applyProfile",
+          "when": "editorAvailable"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@pcp/core": "*",
+    "@pcp/adapter-github": "*",
+    "@types/vscode": "^1.80.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.0"
+  }
+}
