@@ -2,12 +2,13 @@ import chalk from 'chalk'
 import ora from 'ora'
 import { readFileSync } from 'fs'
 import { PCPValidator } from '@pcp/core'
+import { PCPDValidator, validatePCPD } from '@pcp/core'
 import type { ValidateOptions } from '../types'
 
 export async function validate(file: string, options: ValidateOptions) {
   const { strict } = options
 
-  console.log(chalk.cyan('\n✓ PCP Validator\n'))
+  console.log(chalk.cyan('\n✓ PCP/PCPD Validator\n'))
 
   const spinner = ora(`Validating ${file}...`).start()
 
@@ -15,13 +16,117 @@ export async function validate(file: string, options: ValidateOptions) {
     // Read the file
     const content = readFileSync(file, 'utf-8')
 
-    spinner.text = 'Parsing PCP file...'
+    spinner.text = 'Parsing file...'
 
     const data = JSON.parse(content)
 
-    // Validate against schema
-    const validator = new PCPValidator({ strict: strict || false })
-    const result = await validator.validate(data)
+    // Detect file type
+    const isPCPD = data.profile_type === 'developer'
+
+    if (isPCPD) {
+      spinner.text = 'Validating as PCPD file...'
+      console.log(chalk.gray('Detected: PCPD (PCP for Developers) profile'))
+
+      // Validate against PCPD schema
+      const validator = new PCPDValidator({ strict: strict || false })
+      const result = await validator.validate(data)
+
+      if (result.valid) {
+        spinner.succeed(chalk.green('\n✅ Valid PCPD file\n'))
+
+        console.log(chalk.cyan('👤 Developer Profile Details:'))
+        console.log(chalk.gray('─'.repeat(40)))
+        console.log(`  ${chalk.white('Profile Type:')}     ${chalk.cyan('Developer')}`)
+        console.log(`  ${chalk.white('Version:')}        ${result.version}`)
+        console.log(`  ${chalk.white('ID:')}           ${result.id}`)
+        console.log(`  ${chalk.white('Created:')}     ${result.created}`)
+        console.log(`  ${chalk.white('Sources:')}     ${result.sources.join(', ')}`)
+        console.log(chalk.gray('─'.repeat(40)))
+        console.log(chalk.cyan('🧠 Behavioral Layer:'))
+        console.log(chalk.gray('─'.repeat(40)))
+
+        if (data.behavioral) {
+          const { cognitive_style, code_structure, naming, error_handling, testing, code_review } = data.behavioral
+
+          if (cognitive_style) {
+            console.log(`  ${chalk.white('Problem Solving:')}  ${chalk.cyan(cognitive_style.problem_solving)}`)
+            console.log(`  ${chalk.white('Learning Style:')}  ${chalk.cyan(cognitive_style.learning_style)}`)
+          }
+
+          if (code_structure) {
+            console.log(`  ${chalk.white('Functional Pref:')}  ${chalk.cyan(String(code_structure.functional_preference))}`)
+            console.log(`  ${chalk.white('Max Func Len:')}   ${chalk.cyan(String(code_structure.max_function_length))}`)
+          }
+
+          if (naming) {
+            console.log(`  ${chalk.white('Naming Phil:')}    ${chalk.cyan(naming.philosophy)}`)
+            console.log(`  ${chalk.white('Variables:')}      ${chalk.cyan(naming.conventions.variables)}`)
+          }
+
+          if (error_handling) {
+            console.log(`  ${chalk.white('Error Phil:')}     ${chalk.cyan(error_handling.philosophy)}`)
+          }
+
+          if (testing) {
+            console.log(`  ${chalk.white('Testing Temp:')}    ${chalk.cyan(testing.temperament)}`)
+            console.log(`  ${chalk.white('Coverage:')}       ${chalk.cyan(String(testing.coverage_threshold))}`)
+          }
+
+          if (code_review) {
+            console.log(`  ${chalk.white('Review Style:')}   ${chalk.cyan(code_review.style)}`)
+            console.log(`  ${chalk.white('Focus Areas:')}    ${chalk.cyan(code_review.focus_areas.join(', ')})}`)
+          }
+        }
+
+        console.log(chalk.gray('─'.repeat(40)))
+        console.log(chalk.cyan('🤖 AI Personality Layer:'))
+        console.log(chalk.gray('─'.repeat(40)))
+
+        if (data.ai_personality) {
+          const { voice, code_generation, interaction } = data.ai_personality
+
+          if (voice) {
+            console.log(`  ${chalk.white('Primary Tone:')}  ${chalk.cyan(voice.tone?.primary)}`)
+            console.log(`  ${chalk.white('Certainty:')}    ${chalk.cyan(voice.tone?.certainty)}`)
+          }
+
+          if (code_generation) {
+            console.log(`  ${chalk.white('Prefer Patterns:')}  ${chalk.cyan(String(code_generation.prefer_patterns_over_raw_code))}`)
+            console.log(`  ${chalk.white('Include Expl:')}   ${chalk.cyan(code_generation.include_explanations)}`)
+          }
+
+          if (interaction) {
+            console.log(`  ${chalk.white('Question Style:')} ${chalk.cyan(interaction.question_response_style)}`)
+          }
+        }
+
+        console.log(chalk.gray('─'.repeat(40)))
+        console.log(chalk.gray(`\n✅ All checks passed!\n`))
+      } else {
+        spinner.fail(chalk.red('\n❌ Validation failed\n'))
+
+        console.log(chalk.red('Errors found:'))
+        console.log(chalk.gray('─'.repeat(40)))
+
+        for (const error of result.errors) {
+          console.log(`  ${chalk.red('•')} ${error.message}`)
+          if (error.field) {
+            console.log(`    ${chalk.gray(`Field: ${error.field}`)}`)
+          }
+        }
+
+        console.log(chalk.gray('─'.repeat(40)))
+        console.log(chalk.gray(`\n💡 Fix errors and run validate again\n`))
+      }
+
+      return result
+    } else {
+      spinner.text = 'Validating as PCP file...'
+      console.log(chalk.gray('Detected: PCP (Personality Characterization Protocol) profile'))
+
+      // Validate against schema
+      const validator = new PCPValidator({ strict: strict || false })
+      const result = await validator.validate(data)
 
     if (result.valid) {
       spinner.succeed(chalk.green(`\n✅ Valid PCP file\n`))
@@ -34,6 +139,17 @@ export async function validate(file: string, options: ValidateOptions) {
       console.log(`  ${chalk.white('Sources:')}     ${result.sources.join(', ')}`)
       console.log(chalk.gray('─'.repeat(40)))
       console.log(chalk.gray(`\n✅ All checks passed!\n`))
+
+      // Show PCPD-specific output
+      if (isPCPD && data.environmental) {
+        console.log(chalk.cyan('\n🎨 Environmental Layer (Optional)'))
+        console.log(chalk.gray('─'.repeat(40)))
+        console.log(chalk.gray(`Present: ${chalk.white('Yes')}`))
+        console.log(chalk.gray('─'.repeat(40)))
+        }
+      }
+
+      return result
     } else {
       spinner.fail(chalk.red('\n❌ Validation failed\n'))
 
