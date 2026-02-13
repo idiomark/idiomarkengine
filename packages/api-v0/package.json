@@ -2,8 +2,18 @@
   "name": "@pcp/fun-api",
   "version": "0.1.0",
   "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
     "@pcp/core": "workspace:*",
-    "@pcp/adapter-github": "workspace:*"
+    "@pcp/adapter-github": "workspace:*",
+    "next": "^14.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5"
   }
 }
