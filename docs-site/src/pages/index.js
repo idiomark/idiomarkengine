@@ -6,57 +6,103 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
+function HomepageHero() {
+  const pcpExample = `{
+  "$schema": "https://pcp.sh/schema/v1",
+  "identity": {
+    "name": "Your Name",
+    "platforms": ["twitter", "github", "discord"]
+  },
+  "voice": {
+    "tone": "casual-technical",
+    "formality": 0.3,
+    "humor": 0.6,
+    "vocabulary": ["specific", "words", "you", "use"]
+  },
+  "traits": {
+    "openness": 0.85,
+    "conscientiousness": 0.72,
+    "extraversion": 0.45
+  }
+}`;
+
+  const cliExample = `# Extract your personality from any platform
+pcp extract --twitter --github --discord -o me.pcp.json
+
+# Chat with your own profile
+pcp chat me.pcp.json
+
+# Or use the SDK
+import { PCP } from '@pcp/core'`;
+
   return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className="container">
-        {/* PCP Logo */}
-        <div style={{
-          width: '180px',
-          height: '180px',
-          margin: '0 auto 2rem',
-          position: 'relative',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center'
-        }}>
-          <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', opacity: '0.9' }}>
-            <defs>
-              <pattern id="dnaPatternHeader" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="10" cy="10" r="2" fill="#C9A86C"/>
-                <line x1="10" y1="0" x2="10" y2="20" stroke="#C9A86C" strokeWidth="0.5"/>
-              </pattern>
-            </defs>
-            <rect width="100" height="100" fill="url(#dnaPatternHeader)"/>
-            <text x="50" y="62" textAnchor="middle" style={{
-              fontSize: '38px',
-              fontWeight: '800',
-              fill: '#C9A86C',
-              fontFamily: 'serif',
-              letterSpacing: '0.05em',
-              textShadow: '0 2px 10px rgba(201, 168, 108, 0.3)'
-            }}>PCP</text>
-          </svg>
+    <header className={styles.hero}>
+      <div className={styles.heroContainer}>
+        {/* Left: Clear Value Prop */}
+        <div className={styles.heroContent}>
+          <div className={styles.heroTagline}>
+            <span className={styles.heroTag}>v1.0 Stable</span>
+            <span className={styles.heroDivider}>·</span>
+            <span className={styles.heroTag}>MIT License</span>
+          </div>
+
+          <Heading as="h1" className={styles.heroTitle}>
+            Portable Personality
+            <br />
+            <span className={styles.heroAccent}>Profiles for AI</span>
+          </Heading>
+
+          <p className={styles.heroDescription}>
+            Extract your voice from any platform. Generate a single <code>.pcp</code> file
+            that works with any AI system—consistent, portable, yours forever.
+          </p>
+
+          <div className={styles.heroCTA}>
+            <Link
+              className={clsx('button', styles.heroButton)}
+              to="/docs/quickstart">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              Quick Start
+            </Link>
+          </div>
         </div>
 
-        <Heading as="h1" className="hero__title">
-          Personality Characterization Protocol
-        </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
+        {/* Right: The Artifact - Code as Hero */}
+        <div className={styles.heroArtifact}>
+          <div className={styles.artifactHeader}>
+            <div className={styles.artifactDots}>
+              <span className={clsx(styles.artifactDot, styles.dotRed)}></span>
+              <span className={clsx(styles.artifactDot, styles.dotYellow)}></span>
+              <span className={clsx(styles.artifactDot, styles.dotGreen)}></span>
+            </div>
+            <div className={styles.artifactMeta}>
+              <span className={styles.artifactLabel}>ARTIFACT</span>
+              <span className={styles.artifactFile}>me.pcp.json</span>
+            </div>
+          </div>
+          <div className={styles.artifactBody}>
+            <pre className={styles.artifactCode}>
+              <code>{pcpExample}</code>
+            </pre>
+          </div>
+          <div className={styles.artifactFooter}>
+            <span className={styles.artifactStamp}>◆ ARCHIVE CLASS: SOUL_PATTERN</span>
+          </div>
+        </div>
+      </div>
 
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/quickstart">
-            Quick Start
-          </Link>
-          <Link
-            className="button button--outline button--lg"
-            to="https://github.com/pcp-protocol/pcp-protocol"
-            style={{marginLeft: '1rem'}}>
-            View on GitHub
-          </Link>
+      {/* CLI Strip */}
+      <div className={styles.cliStrip}>
+        <div className={styles.cliContainer}>
+          <div className={styles.cliHeader}>
+            <span className={styles.cliPrompt}>$</span>
+            <span className={styles.cliTitle}>terminal</span>
+          </div>
+          <pre className={styles.cliCode}>
+            <code>{cliExample}</code>
+          </pre>
         </div>
       </div>
     </header>
@@ -80,7 +126,7 @@ function StatSection() {
           <Stat number="20+" label="Platform Adapters" />
           <Stat number="100%" label="TypeScript" />
           <Stat number="V1+V2" label="Stable + Beta" />
-          <Stat number="&infin;" label="Portable" />
+          <Stat number="MIT" label="Open Source" />
         </div>
       </div>
     </section>
@@ -91,40 +137,44 @@ function WhyPCP() {
   return (
     <section className={styles.whySection}>
       <div className="container">
-        <Heading as="h2" style={{textAlign: 'center', marginBottom: '2rem'}}>
-          Why PCP?
-        </Heading>
+        <div className={styles.sectionHeader}>
+          <span>Why PCP?</span>
+        </div>
+
         <div className="row">
           <div className="col col--6">
-            <div style={{padding: '1.5rem', background: 'var(--ifm-background-surface-color)', borderRadius: '8px', marginBottom: '1rem'}}>
-              <Heading as="h3">The Problem</Heading>
+            <div className={styles.whyCard}>
+              <h3>The Problem</h3>
               <p>
                 AI models generate generic responses by default. Every interaction feels the same.
                 There's no standard way to capture, share, or reuse personality across systems.
+                Your digital voice gets lost in the noise.
               </p>
             </div>
           </div>
           <div className="col col--6">
-            <div style={{padding: '1.5rem', background: 'var(--ifm-background-surface-color)', borderRadius: '8px', marginBottom: '1rem'}}>
-              <Heading as="h3">The Solution</Heading>
+            <div className={styles.whyCard}>
+              <h3>The Solution</h3>
               <p>
                 PCP provides a standardized JSON format for personality profiles that works
-                across any AI system. Extract once, use everywhere-with consistent, recognizable results.
+                across any AI system. Extract once, use everywhere—with consistent, recognizable results.
+                Your digital soul, preserved forever.
               </p>
             </div>
           </div>
         </div>
+
+        <div className={styles.barcode}></div>
       </div>
     </section>
   );
 }
 
-function Feature({title, description, icon}) {
+function Feature({title, description}) {
   return (
     <div className={clsx('col col--4')}>
       <div className={styles.feature}>
         <div className="text--center padding-horiz--md">
-          <div className={styles.featureIcon}>{icon}</div>
           <Heading as="h3">{title}</Heading>
           <p>{description}</p>
         </div>
@@ -137,37 +187,35 @@ function HomepageFeatures() {
   return (
     <section className={styles.features}>
       <div className="container">
+        <div className={styles.sectionHeader}>
+          <span>Capabilities</span>
+        </div>
+
         <div className="row">
           <Feature
-            icon=""
             title="Extract Personality"
             description="Capture voice, tone, patterns, and domain knowledge from 20+ platforms with a single CLI command."
           />
           <Feature
-            icon=""
             title="Portable Profiles"
             description="PCP files work across any AI system. Consistent responses, every time, everywhere."
           />
           <Feature
-            icon=""
             title="Nuanced Control"
             description="Fine-grained personality dimensions from voice and tone to Big Five traits."
           />
         </div>
 
-        <div className="row" style={{marginTop: '2rem'}}>
+        <div className="row" style={{marginTop: '1.5rem'}}>
           <Feature
-            icon=""
             title="Adapter Framework"
             description="TypeScript templates and extensible architecture for building custom platform adapters."
           />
           <Feature
-            icon=""
             title="V2 Experimental"
-            description="Big Five traits, linguistic markers, cognitive patterns-features graduate to stable when proven."
+            description="Big Five traits, linguistic markers, cognitive patterns—features graduate to stable when proven."
           />
           <Feature
-            icon=""
             title="CLI & SDK"
             description="Command-line tools for rapid iteration, plus a fully-typed TypeScript SDK."
           />
@@ -178,15 +226,6 @@ function HomepageFeatures() {
 }
 
 function CodeExample() {
-  const bashCode = `# Install CLI
-npm install -g @pcp/cli
-
-# Extract personality from your platforms
-pcp extract --twitter --github -o me.pcp.json
-
-# Chat with your personality
-pcp chat me.pcp.json`;
-
   const tsCode = `import { PCPReader } from '@pcp/core'
 
 const reader = await PCPReader.fromFile('./profile.pcp.json')
@@ -197,22 +236,74 @@ const response = await reader.respond(
 
 console.log(response.content)`;
 
+  const bashCode = `# Install CLI
+npm install -g @pcp/cli
+
+# Extract personality from your platforms
+pcp extract --twitter --github -o me.pcp.json
+
+# Chat with your personality
+pcp chat me.pcp.json`;
+
   return (
-    <section style={{background: 'var(--ifm-background-surface-color)', padding: '4rem 0'}}>
+    <section className={styles.codeSection}>
       <div className="container">
-        <Heading as="h2" style={{textAlign: 'center', marginBottom: '2rem'}}>
-          Get Started in Minutes
-        </Heading>
+        <div className={styles.sectionHeader}>
+          <span>Artifact Preview</span>
+        </div>
+
         <div className="row">
           <div className="col col--6">
-            <Heading as="h3">CLI</Heading>
-            <pre style={{background: '#1a1a2e', padding: '1rem', borderRadius: '8px'}}><code className="language-bash">{bashCode}</code></pre>
+            <h3 style={{
+              fontFamily: 'IBM Plex Mono, monospace',
+              fontSize: '0.8rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.1em',
+              color: 'rgba(139, 145, 154, 0.8)',
+              marginBottom: '1rem'
+            }}>CLI</h3>
+            <div className={styles.codeCard}>
+              <div className={styles.codeCardHeader}>
+                <div className={styles.codeCardDots}>
+                  <div className={clsx(styles.codeCardDot, styles.codeCardDotRed)}></div>
+                  <div className={clsx(styles.codeCardDot, styles.codeCardDotYellow)}></div>
+                  <div className={clsx(styles.codeCardDot, styles.codeCardDotGreen)}></div>
+                </div>
+                <span className={styles.codeCardTitle}>terminal</span>
+              </div>
+              <div className={styles.codeCardContent}>
+                <pre><code>{bashCode}</code></pre>
+              </div>
+            </div>
           </div>
           <div className="col col--6">
-            <Heading as="h3">SDK</Heading>
-            <pre style={{background: '#1a1a2e', padding: '1rem', borderRadius: '8px'}}><code className="language-typescript">{tsCode}</code></pre>
+            <h3 style={{
+              fontFamily: 'IBM Plex Mono, monospace',
+              fontSize: '0.8rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.1em',
+              color: 'rgba(139, 145, 154, 0.8)',
+              marginBottom: '1rem'
+            }}>SDK</h3>
+            <div className={styles.codeCard}>
+              <div className={styles.codeCardHeader}>
+                <div className={styles.codeCardDots}>
+                  <div className={clsx(styles.codeCardDot, styles.codeCardDotRed)}></div>
+                  <div className={clsx(styles.codeCardDot, styles.codeCardDotYellow)}></div>
+                  <div className={clsx(styles.codeCardDot, styles.codeCardDotGreen)}></div>
+                </div>
+                <div className={styles.codeCardMeta}>
+                  <span>Archive Class: SOUL_PATTERN</span>
+                  <span>v1.0.0</span>
+                </div>
+              </div>
+              <div className={styles.codeCardContent}>
+                <pre><code>{tsCode}</code></pre>
+              </div>
+            </div>
           </div>
         </div>
+
         <div style={{textAlign: 'center', marginTop: '2rem'}}>
           <Link
             className="button button--secondary button--lg"
@@ -225,18 +316,41 @@ console.log(response.content)`;
   );
 }
 
+function CTASection() {
+  return (
+    <section className={styles.ctaSection}>
+      <div className="container" style={{ position: 'relative' }}>
+        <h2>Ready to Preserve Your Digital Soul?</h2>
+        <p>
+          Join the growing community of digital archivists preserving their personality for the AI age.
+        </p>
+        <Link
+          className="button button--primary button--lg"
+          to="/docs/quickstart">
+          Get Started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ marginLeft: '0.5rem' }}>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
       title={siteConfig.title}
       description="A standardized format for capturing, storing, and consuming human personality traits for AI generation.">
-      <HomepageHeader />
+      <HomepageHero />
       <main style={{width: '100%'}}>
         <StatSection />
         <WhyPCP />
         <HomepageFeatures />
         <CodeExample />
+        <CTASection />
       </main>
     </Layout>
   );

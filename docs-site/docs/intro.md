@@ -6,21 +6,38 @@ sidebar_position: 1
 slug: /
 ---
 
-# PCP - Personality Characterization Protocol
+# PCP — Personality Characterization Protocol
 
-<div align="center">
-
-```
-╔═══════════════════════════════════════════════╗
-║  PCP - Personality Characterization Protocol    ║
-║  The missing standard for AI personality        ║
-║  (No, not that one.)                         ║
-╚═══════════════════════════════════════════════╝
-```
-
+<div style={{display: 'flex', gap: '0.5rem', marginBottom: '1rem'}}>
+  <span style={{
+    background: 'rgba(201, 168, 108, 0.15)',
+    color: '#C9A86C',
+    padding: '0.25rem 0.75rem',
+    borderRadius: '4px',
+    fontSize: '0.75rem',
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    letterSpacing: '0.05em'
+  }}>v1.0 Stable</span>
+  <span style={{
+    background: 'rgba(201, 168, 108, 0.08)',
+    color: '#D4A574',
+    padding: '0.25rem 0.75rem',
+    borderRadius: '4px',
+    fontSize: '0.75rem',
+    fontWeight: '500'
+  }}>MIT License</span>
+  <span style={{
+    background: 'rgba(201, 168, 108, 0.08)',
+    color: '#D4A574',
+    padding: '0.25rem 0.75rem',
+    borderRadius: '4px',
+    fontSize: '0.75rem',
+    fontWeight: '500'
+  }}>TypeScript</span>
 </div>
 
-> **A standardized format for capturing, storing, and consuming human personality traits for AI generation.**
+**The missing standard for AI personality.** Extract your voice from any platform, generate a single `.pcp` file, and use it with any AI system.
 
 ---
 

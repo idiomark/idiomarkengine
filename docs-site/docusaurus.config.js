@@ -118,7 +118,7 @@ const config = {
         {name: 'description', content: 'PCP - Personality Characterization Protocol. The missing standard for AI personality. Define, share, and use personality profiles across AI platforms.'},
         {name: 'keywords', content: 'PCP, AI, personality, protocol, Claude, ChatGPT, AI agents, prompt engineering, character system'},
         {name: 'author', content: 'PCP Protocol Contributors'},
-        {name: 'theme-color', content: '#6366f1'},
+        {name: 'theme-color', content: '#C9A86C'},
         {property: 'og:type', content: 'website'},
         {property: 'og:site_name', content: 'PCP Protocol'},
         {property: 'og:image:width', content: '1200'},
@@ -130,66 +130,48 @@ const config = {
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'PCP Protocol',
+        title: 'PCP',
         logo: {
           alt: 'PCP Logo',
           src: 'img/logo.svg',
         },
         items: [
           {
+            type: 'doc',
+            docId: 'intro',
+            label: 'Documentation',
+            position: 'left',
+          },
+          {
+            type: 'doc',
+            docId: 'quickstart',
+            label: 'Quick Start',
+            position: 'left',
+          },
+          {
             type: 'dropdown',
-            label: 'Docs',
+            label: 'Reference',
             position: 'left',
             items: [
               {
                 type: 'doc',
-                docId: 'intro',
-                label: '📚 Introduction',
-              },
-              {
-                type: 'doc',
-                docId: 'quickstart',
-                label: 'Quick Start',
-              },
-              {
-                type: 'doc',
-                docId: 'installation',
-                label: 'Installation',
-              },
-              {
-                type: 'doc',
                 docId: 'spec',
-                label: '🔧 Specification',
+                label: 'Specification',
               },
               {
                 type: 'doc',
                 docId: 'sdk',
-                label: 'Core SDK',
+                label: 'SDK',
               },
               {
                 type: 'doc',
                 docId: 'cli',
-                label: 'CLI Reference',
+                label: 'CLI',
               },
               {
                 type: 'doc',
                 docId: 'adapters/index',
-                label: '🔌 Adapters',
-              },
-              {
-                type: 'doc',
-                docId: 'projectors',
-                label: 'Projectors',
-              },
-              {
-                type: 'doc',
-                docId: 'contributing',
-                label: '🤝 Contributing',
-              },
-              {
-                type: 'doc',
-                docId: 'roadmap',
-                label: 'Roadmap',
+                label: 'Adapters',
               },
             ],
           },
@@ -200,50 +182,52 @@ const config = {
             items: [
               {
                 type: 'doc',
-                docId: 'whitepaper/v0/index',
-                label: '📘 v0.0 (Genesis)',
+                docId: 'whitepaper/v1/index',
+                label: 'Version 1.0',
               },
               {
                 type: 'doc',
-                docId: 'whitepaper/v1/index',
-                label: '📘 v1.0 (Current) ⭐',
+                docId: 'whitepaper/v0/index',
+                label: 'Version 0.0',
               },
               {
                 type: 'doc',
                 docId: 'whitepaper/v2/index',
-                label: '📘 v2.0 (Vision)',
+                label: 'Version 2.0 (Draft)',
               },
+            ],
+          },
+          {
+            type: 'dropdown',
+            label: 'Extensions',
+            position: 'left',
+            items: [
               {
                 type: 'doc',
                 docId: 'whitepaper/peps/pep-0000',
-                label: '🧩 PEP-0: PCP-Fun',
+                label: 'PCP-Fun',
               },
               {
                 type: 'doc',
                 docId: 'whitepaper/peps/pep-0001',
-                label: '🧩 PEP-1: PCPD',
+                label: 'PCPD',
               },
               {
                 type: 'doc',
                 docId: 'whitepaper/peps/pep-0002',
-                label: '🧩 PEP-2: PCPH [Draft]',
+                label: 'PCPH (Draft)',
               },
               {
                 type: 'doc',
                 docId: 'whitepaper/peps/pep-0003',
-                label: '🧩 PEP-3: PCPA [Draft]',
-              },
-              {
-                type: 'doc',
-                docId: 'whitepaper/PROTOCOL-VERSIONING',
-                label: '📋 Versioning Guide',
+                label: 'PCPA (Draft)',
               },
             ],
           },
           {
             href: 'https://github.com/pcp-protocol/pcp-protocol',
             label: 'GitHub',
-            position: 'left',
+            position: 'right',
           },
           {
             type: 'localeDropdown',
@@ -307,11 +291,11 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} PCP Protocol Contributors. Built with 🤍 by people who think AI should sound like you.`,
+        copyright: `© ${new Date().getFullYear()} PCP Protocol`,
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: prismThemes.vsLight,
+        darkTheme: prismThemes.vsDark,
         additionalLanguages: ['bash', 'typescript', 'javascript', 'json', 'yaml'],
       },
       codeBlock: {
