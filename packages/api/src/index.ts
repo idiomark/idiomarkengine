@@ -15,12 +15,35 @@ import { authRoutes } from './routes/auth.routes';
 import { profileRoutes } from './routes/profile.routes';
 import { healthRoutes } from './routes/health.routes';
 import { guestSessionRoutes } from './routes/api/guest-session';
+import { threadsRoutes } from './routes/threads.routes';
+import { postsRoutes } from './routes/posts.routes';
+import { auditRoutes } from './routes/mcl/audit.routes';
 import { initDatabase } from './utils/database';
 import { initEncryption } from './utils/encryption';
 import { initGuestSessionStore } from './lib/session-store';
+import { initGuestRateLimitStore } from './middleware/guest-rate-limit';
 
 const PORT = parseInt(process.env.PORT || '3000');
 const HOST = process.env.HOST || '0.0.0.0';
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+
+// CORS: whitelist allowed origins (comma-separated in env)
+const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(',')
+  : ['http://localhost:3000', 'http://localhost:3001'];
+
+// Validate required secrets in production
+if (IS_PRODUCTION) {
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET environment variable is required in production');
+  }
+  if (!process.env.COOKIE_SECRET) {
+    throw new Error('COOKIE_SECRET environment variable is required in production');
+  }
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL environment variable is required in production');
+  }
+}
 
 async function buildServer() {
   const server = Fastify({
@@ -38,16 +61,16 @@ async function buildServer() {
 
   // Register plugins
   await server.register(cors, {
-    origin: true, // Allow all origins for browser extension
+    origin: ALLOWED_ORIGINS,
     credentials: true,
   });
 
   await server.register(cookie, {
-    secret: process.env.COOKIE_SECRET || 'development-cookie-secret-change-in-production',
+    secret: process.env.COOKIE_SECRET || 'dev-cookie-secret-do-not-use-in-prod',
   });
 
   await server.register(jwt, {
-    secret: process.env.JWT_SECRET || 'development-secret-key-change-in-production',
+    secret: process.env.JWT_SECRET || 'dev-jwt-secret-do-not-use-in-prod',
   });
 
   await server.register(postgres, {
@@ -113,11 +136,23 @@ async function buildServer() {
     // Continue anyway - Redis might be unavailable in development
   }
 
+  // Initialize guest rate limit store with Redis
+  try {
+    initGuestRateLimitStore(server.redis);
+    server.log.info('Guest rate limit store initialized');
+  } catch (error) {
+    server.log.error('Failed to initialize guest rate limit store:', error);
+    // Continue anyway - Redis might be unavailable in development
+  }
+
   // Register routes
   await server.register(healthRoutes, { prefix: '/health' });
   await server.register(authRoutes, { prefix: '/api/v1/auth' });
   await server.register(profileRoutes, { prefix: '/api/v1/profiles' });
   await server.register(guestSessionRoutes, { prefix: '/api/v1' });
+  await server.register(threadsRoutes, { prefix: '/api/v1/threads' });
+  await server.register(postsRoutes, { prefix: '/api/v1/posts' });
+  await server.register(auditRoutes);
 
   // Root endpoint
   server.get('/', async (request, reply) => {
@@ -131,6 +166,12 @@ async function buildServer() {
         auth: '/api/v1/auth',
         profiles: '/api/v1/profiles',
         guestSessions: '/api/v1/guest-sessions',
+        threads: '/api/v1/threads',
+        posts: '/api/v1/posts',
+        audit: '/api/v1/mcl/audit',
+      },
+      services: {
+        pcpd: process.env.PCPD_API_URL || 'http://localhost:3003/api/v1',
       },
     });
   });
