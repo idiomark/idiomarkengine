@@ -7,6 +7,7 @@ import { AuthService } from '../services/auth.service';
 import { signupRoutes, initSignupRoute } from './api/auth/signup';
 import { loginRoutes, initLoginRoute } from './api/auth/login';
 import { logoutRoutes } from './api/auth/logout';
+import { githubOAuthRoutes } from './api/auth/oauth-github';
 
 export async function authRoutes(fastify: FastifyInstance) {
   // Initialize user store with database connection
@@ -27,6 +28,9 @@ export async function authRoutes(fastify: FastifyInstance) {
   fastify.get('/verify', async (request, reply) => {
     await AuthService.verifyToken(request, reply);
   });
+
+  // GitHub OAuth routes
+  await fastify.register(githubOAuthRoutes);
 
   // Email/password auth routes
   await fastify.register(signupRoutes);
