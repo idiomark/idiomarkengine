@@ -30,6 +30,73 @@ npm run test:coverage
 
 ## Integration Tests
 
+### HTTP API Testing
+
+The PCPD API server runs on port 3003.
+
+```bash
+# Start the server
+cd packages/pcpd-api
+pnpm dev
+```
+
+**Health Check:**
+
+```bash
+curl http://localhost:3003/health
+# Expected: {"status":"ok","service":"pcpd-api","version":"1.0.0","timestamp":"..."}
+```
+
+**Analyze Endpoint:**
+
+```bash
+curl -X POST http://localhost:3003/api/v1/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"code_samples":[{"filePath":"test.ts","content":"const x = 1","language":"typescript"}]}'
+```
+
+**Expected Response:**
+
+- Status: 200
+- Body contains `behavioral`, `confidence`, `sampleCount`, `meta`
+
+**Error Cases:**
+
+```bash
+# Missing code_samples
+curl -X POST http://localhost:3003/api/v1/analyze \
+  -H "Content-Type: application/json" \
+  -d '{}'
+# Expected: {"error":"code_samples array required","statusCode":400}
+
+# Too many samples
+curl -X POST http://localhost:3003/api/v1/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"code_samples":['$(seq 1 101 | xargs -I{} echo '{"filePath":"test{}.ts","content":"x"}' | tr '\n' ',')']}'
+# Expected: {"error":"max 100 samples per request","statusCode":400}
+```
+
+### Web Playground Testing
+
+1. Start all services:
+   ```bash
+   # Terminal 1: Web app
+   cd web && pnpm dev
+
+   # Terminal 2: PCPD API
+   cd packages/pcpd-api && pnpm dev
+   ```
+
+2. Visit [http://localhost:3000/playground/pcpd](http://localhost:3000/playground/pcpd)
+
+3. Test cases:
+   - [ ] Empty input shows validation error
+   - [ ] Single file analyzes correctly
+   - [ ] Multiple files work
+   - [ ] Results display in all tabs
+   - [ ] Export button works
+   - [ ] Loading states show correctly
+
 ### Manual Testing Checklist
 
 #### 1. Code Sample Extraction

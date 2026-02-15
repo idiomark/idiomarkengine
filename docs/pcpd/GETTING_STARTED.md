@@ -23,7 +23,35 @@ PCPD solves these by providing **machine-readable behavioral profiles** that AI 
 
 ## Quick Start
 
-### 1. Create a PCPD Profile
+### Option 1: Web Playground (Easiest)
+
+1. Start the PCPD API server:
+   ```bash
+   cd packages/pcpd-api
+   pnpm dev
+   ```
+
+2. Visit [http://localhost:3000/playground/pcpd](http://localhost:3000/playground/pcpd)
+
+3. Paste code samples and click "Analyze"
+
+### Option 2: HTTP API
+
+```bash
+curl -X POST http://localhost:3003/api/v1/analyze \
+  -H "Content-Type: application/json" \
+  -d '{
+    "code_samples": [
+      {
+        "filePath": "src/utils.ts",
+        "content": "export function add(a: number, b: number) {\n  return a + b\n}",
+        "language": "typescript"
+      }
+    ]
+  }'
+```
+
+### Option 3: Create a PCPD Profile
 
 **Option A: Manual Creation**
 

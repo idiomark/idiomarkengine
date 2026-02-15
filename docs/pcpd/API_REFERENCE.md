@@ -2,6 +2,114 @@
 
 Complete API reference for PCPD (PCP for Developers) implementation and usage.
 
+## HTTP API
+
+PCPD v1 runs as a standalone HTTP server on port 3003.
+
+### Base URL
+
+```
+http://localhost:3003
+```
+
+### Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/v1/analyze` | Analyze code samples |
+| GET | `/health` | Health check |
+| GET | `/` | API info |
+
+### POST /api/v1/analyze
+
+Analyzes code samples for behavioral patterns.
+
+**Request:**
+
+```bash
+curl -X POST http://localhost:3003/api/v1/analyze \
+  -H "Content-Type: application/json" \
+  -d '{
+    "code_samples": [
+      {
+        "filePath": "src/utils.ts",
+        "content": "export function add(a: number, b: number) {\n  return a + b\n}",
+        "language": "typescript"
+      }
+    ]
+  }'
+```
+
+**Request Body:**
+
+```typescript
+interface AnalyzeRequest {
+  code_samples: CodeSample[]  // Required, max 100 samples
+}
+
+interface CodeSample {
+  filePath: string    // Required - file path
+  content: string     // Required - max 100KB per sample
+  language?: string   // Optional - typescript, javascript, python, rust, etc.
+}
+```
+
+**Response:**
+
+```typescript
+interface AnalyzeResponse {
+  behavioral: DeveloperBehavior
+  confidence: {
+    overall: number
+    cognitive_style: number
+    code_structure: number
+    naming: number
+    error_handling: number
+    testing: number
+    code_review: number
+  }
+  sampleCount: number
+  meta: {
+    processedAt: string
+    processingTimeMs: number
+    apiVersion: string
+  }
+}
+```
+
+### GET /health
+
+Health check endpoint.
+
+```bash
+curl http://localhost:3003/health
+```
+
+**Response:**
+
+```json
+{
+  "status": "ok",
+  "service": "pcpd-api",
+  "version": "1.0.0",
+  "timestamp": "2026-02-15T12:00:00.000Z"
+}
+```
+
+### Rate Limits
+
+- 100 requests per minute per IP
+- 429 response when exceeded
+
+### Error Responses
+
+```json
+{
+  "error": "code_samples array required",
+  "statusCode": 400
+}
+```
+
 ## Core Package
 
 ### Installation
