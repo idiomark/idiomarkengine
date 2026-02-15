@@ -1,0 +1,67 @@
+{
+  "name": "@pcp/identity",
+  "version": "1.0.0",
+  "description": "PCP Identity Verification Service - ZK proofs and claims system",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./crypto": {
+      "types": "./dist/crypto/index.d.ts",
+      "import": "./dist/crypto/index.js"
+    },
+    "./claims": {
+      "types": "./dist/claims/index.d.ts",
+      "import": "./dist/claims/index.js"
+    },
+    "./verifier": {
+      "types": "./dist/verifier/index.d.ts",
+      "import": "./dist/verifier/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pcp/core": "workspace:*",
+    "@pcp/storage": "workspace:*",
+    "zod": "^3.22.4",
+    "tweetnacl": "^1.0.3",
+    "@noble/curves": "^1.2.0",
+    "@noble/hashes": "^1.3.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^9.0.7",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0",
+    "@vitest/coverage-v8": "^1.1.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.18.0",
+    "@typescript-eslint/parser": "^6.18.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "pcp",
+    "identity",
+    "verification",
+    "zk-proof",
+    "zero-knowledge"
+  ],
+  "author": "PCP Protocol",
+  "license": "MIT"
+}

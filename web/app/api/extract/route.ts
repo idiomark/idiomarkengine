@@ -10,10 +10,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { PCPExtractor } from '@pcp/core'
 import { jobStorage } from '@/lib/job-storage'
 
-export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
 
-// Validation schemas
-const SUPPORTED_PLATFORMS = ['twitter', 'github', 'reddit'] as const
+// Import registry for dynamic platform support
+const adapterRegistry = await import('../../../../packages/adapters/registry.json')
+const SUPPORTED_PLATFORMS = adapterRegistry.adapters.map((a: { name: string }) => a.name)
 const MIN_SAMPLE_SIZE = 10
 const MAX_SAMPLE_SIZE = 10000
 
@@ -39,7 +40,7 @@ function validatePlatforms(platforms: string[]): { valid: boolean; error?: strin
   }
 
   const invalidPlatforms = platforms.filter(
-    (p) => !SUPPORTED_PLATFORMS.includes(p as any)
+    (p) => !SUPPORTED_PLATFORMS.includes(p)
   )
 
   if (invalidPlatforms.length > 0) {
@@ -68,7 +69,7 @@ function validateSampleSize(sampleSize: number): { valid: boolean; error?: strin
   return { valid: true }
 }
 
-function validateFilename(filename: string): { valid: boolean; error?: string } {
+function validateFilename(filename: string): { valid: boolean; error?: string; filename?: string } {
   if (!filename || typeof filename !== 'string') {
     return { valid: false, error: 'Filename is required' }
   }
@@ -85,11 +86,9 @@ function validateFilename(filename: string): { valid: boolean; error?: string } 
   }
 
   // Ensure .pcp extension or add it
-  if (!filename.endsWith('.pcp')) {
-    filename += '.pcp'
-  }
+  const finalFilename = filename.endsWith('.pcp') ? filename : `${filename}.pcp`
 
-  return { valid: true }
+  return { valid: true, filename: finalFilename }
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse<ExtractResponse | ErrorResponse>> {
@@ -124,26 +123,49 @@ export async function POST(request: NextRequest): Promise<NextResponse<ExtractRe
     }
 
     // Create job
-    const job = jobStorage.create({
+    const extractionJob = jobStorage.createJob({
       platforms: body.platforms,
       sampleSize: body.sampleSize,
-      filename: body.filename.endsWith('.pcp') ? body.filename : `${body.filename}.pcp`
+      filename: filenameValidation.filename || body.filename
     })
-
+    
+    const job = extractionJob; // Semicolon needed here because next line starts with (
+    
     // Start extraction asynchronously
-    processExtraction(job.id, body.platforms, body.sampleSize, body.filename).catch((error) => {
-      console.error(`Extraction error for job ${job.id}:`, error)
-      jobStorage.update(job.id, {
-        status: 'failed',
-        error: error instanceof Error ? error.message : 'Unknown error'
-      })
-    })
+    ;(async () => {
+      console.log(`Processing extraction for job ${job.id}`)
+      
+      try {
+        const extractor = new PCPExtractor({
+          sources: body.platforms,
+          sampleSize: body.sampleSize,
+          verbose: true
+        }, {
+          provider: 'mock', // Use mock provider for now (doesn't require API keys)
+          cache: true
+        })
+
+        const result = await extractor.extract()
+        
+        jobStorage.update(job.id, {
+          status: 'completed',
+          result: result.file
+        })
+
+        console.log(`Job ${job.id} completed successfully`)
+      } catch (error) {
+        console.error(`Job ${job.id} failed:`, error)
+        jobStorage.update(job.id, {
+          status: 'failed',
+          error: error instanceof Error ? error.message : 'Unknown error'
+        })
+      }
+    })()
 
     return NextResponse.json({
       jobId: job.id,
       status: 'processing'
     }, { status: 202 })
-
   } catch (error) {
     console.error('Extract API error:', error)
     return NextResponse.json(
@@ -153,35 +175,5 @@ export async function POST(request: NextRequest): Promise<NextResponse<ExtractRe
       },
       { status: 500 }
     )
-  }
-}
-
-async function processExtraction(
-  jobId: string,
-  platforms: string[],
-  sampleSize: number,
-  filename: string
-): Promise<void> {
-  try {
-    // Initialize the extractor with the provided options
-    const extractor = new PCPExtractor({
-      sources: platforms,
-      sampleSize,
-      verbose: false
-    })
-
-    // Run the extraction
-    const result = await extractor.extract()
-
-    // Update job with result
-    jobStorage.update(jobId, {
-      status: 'completed',
-      result: result.file
-    })
-
-    console.log(`Job ${jobId} completed successfully`)
-  } catch (error) {
-    console.error(`Extraction failed for job ${jobId}:`, error)
-    throw error
   }
 }

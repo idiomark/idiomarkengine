@@ -1,0 +1,33 @@
+{
+  "name": "@pcp/universal-identity",
+  "version": "0.1.0",
+  "description": "Universal Identity Layer for PCP Protocol - claims, verification, access control, tokens",
+  "main": "./src/index.ts",
+  "types": "./src/types",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pcp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest"
+  },
+  "keywords": [
+    "pcp",
+    "identity",
+    "verification",
+    "access-control",
+    "zk-snarks",
+    "claims",
+    "universal"
+  ],
+  "author": "PCP Protocol",
+  "license": "MIT"
+}

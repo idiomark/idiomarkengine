@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "my-personality": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@pcp/mcp",
+        "--file",
+        "C:\\Users\\jrnew\\.pcp\\me.pcp"
+      ]
+    },
+    "my-personality-engine": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@pcp/mcp",
+        "--file",
+        "C:\\Users\\jrnew\\.pcp\\me.pcp",
+        "--llm-type",
+        "ollama",
+        "--llm-model",
+        "llama3.2"
+      ]
+    }
+  }
+}

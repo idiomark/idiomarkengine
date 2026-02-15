@@ -12,6 +12,8 @@ export interface GuestSession {
   pcpData?: any
   results?: any
   uploadedFileName?: string
+  funData?: any
+  exportsData?: any
 }
 
 const GUEST_SESSION_KEY = 'guest_session'

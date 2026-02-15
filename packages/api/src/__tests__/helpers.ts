@@ -7,6 +7,7 @@
 import { buildServer } from '../index'
 import RedisMock from 'ioredis-mock'
 import { initGuestSessionStore } from '../lib/session-store'
+import { initGuestRateLimitStore } from '../middleware/guest-rate-limit'
 import { FastifyInstance } from 'fastify'
 
 let testServer: FastifyInstance | null = null
@@ -25,6 +26,7 @@ export async function createTestServer(): Promise<FastifyInstance> {
   // Initialize session store with mock Redis (override real Redis)
   const mockRedis = new RedisMock() as any
   initGuestSessionStore(mockRedis)
+  initGuestRateLimitStore(mockRedis)
 
   return testServer
 }

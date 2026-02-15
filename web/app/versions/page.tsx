@@ -1,0 +1,769 @@
+'use client';
+
+import { useState, useEffect, Suspense } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { Button } from '@/components/ui/button'
+import { Navigation } from '@/components/navigation'
+import { Footer } from '@/components/footer'
+import { cn } from '@/lib/utils'
+import {
+  GitBranch,
+  GitCommit,
+  History,
+  RotateCcw,
+  Save,
+  Eye,
+  GitCompare,
+  Plus,
+  Trash2,
+  ChevronDown,
+  ChevronUp,
+  FileText,
+  Clock,
+  User,
+  Hash,
+  X,
+  Loader2,
+  Download,
+  Copy,
+  Check,
+  GitMerge
+} from 'lucide-react'
+import { versionsApi, type Commit, type Branch, type Snapshot, type RepoStatus, type DiffResult } from '@/lib/versions-api'
+
+type ViewMode = 'commits' | 'branches' | 'snapshots' | 'diff'
+
+interface DiffView {
+  from: string | null
+  to: string | null
+  showDiff: boolean
+}
+
+function VersionsContent() {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const fileIdParam = searchParams.get('file')
+  const [mounted, setMounted] = useState(false)
+  const [viewMode, setViewMode] = useState<ViewMode>('commits')
+  const [selectedFile, setSelectedFile] = useState<string>(fileIdParam || 'personality.pcp')
+  const [isLoading, setIsLoading] = useState(false)
+
+  // Data state
+  const [commits, setCommits] = useState<Commit[]>([])
+  const [branches, setBranches] = useState<Branch[]>([])
+  const [snapshots, setSnapshots] = useState<Snapshot[]>([])
+  const [repoStatus, setRepoStatus] = useState<RepoStatus | null>(null)
+  const [diffResult, setDiffResult] = useState<DiffResult | null>(null)
+  const [selectedCommit, setSelectedCommit] = useState<Commit | null>(null)
+
+  // Diff view state
+  const [diffView, setDiffView] = useState<DiffView>({
+    from: null,
+    to: null,
+    showDiff: false
+  })
+
+  // Form state
+  const [newBranchName, setNewBranchName] = useState('')
+  const [showBranchForm, setShowBranchForm] = useState(false)
+  const [snapshotName, setSnapshotName] = useState('')
+  const [snapshotDescription, setSnapshotDescription] = useState('')
+  const [showSnapshotForm, setShowSnapshotForm] = useState(false)
+  const [copiedSha, setCopiedSha] = useState<string | null>(null)
+
+  // Prevent hydration mismatch
+  useEffect(() => {
+    setMounted(true)
+    loadData()
+  }, [selectedFile])
+
+  const loadData = async () => {
+    if (!selectedFile) return
+
+    setIsLoading(true)
+    try {
+      const [commitsData, branchesData, snapshotsData, statusData] = await Promise.all([
+        versionsApi.getCommitHistory(selectedFile, { limit: 50, order: 'desc' }),
+        versionsApi.getBranches(selectedFile),
+        versionsApi.getSnapshots(selectedFile),
+        versionsApi.getRepoStatus(selectedFile)
+      ])
+
+      setCommits(commitsData)
+      setBranches(branchesData)
+      setSnapshots(snapshotsData)
+      setRepoStatus(statusData)
+
+      if (commitsData.length > 0) {
+        setSelectedCommit(commitsData[0])
+        setDiffView(prev => ({ ...prev, to: commitsData[0].sha }))
+      }
+    } catch (error) {
+      console.error('Failed to load version data:', error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleViewCommit = async (commit: Commit) => {
+    try {
+      const version = await versionsApi.getVersion(selectedFile, commit.sha)
+      console.log('View version:', version)
+      // In a real app, this would open a modal or navigate to a version view
+    } catch (error) {
+      console.error('Failed to view commit:', error)
+    }
+  }
+
+  const handleRestore = async (commit: Commit) => {
+    if (!confirm(`Restore to version ${commit.shortSha}? This will create a new commit.`)) {
+      return
+    }
+
+    setIsLoading(true)
+    try {
+      const newCommit = await versionsApi.rollbackToVersion(
+        selectedFile,
+        commit.sha,
+        `Restore to ${commit.shortSha}: ${commit.message}`
+      )
+      await loadData()
+      alert('Successfully restored to version ' + commit.shortSha)
+    } catch (error) {
+      console.error('Failed to restore:', error)
+      alert('Failed to restore version')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleCompare = async () => {
+    if (!diffView.from || !diffView.to) return
+
+    setIsLoading(true)
+    try {
+      const result = await versionsApi.getDiff(selectedFile, diffView.from, diffView.to)
+      setDiffResult(result)
+      setViewMode('diff')
+    } catch (error) {
+      console.error('Failed to get diff:', error)
+      alert('Failed to get diff')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleCreateBranch = async () => {
+    if (!newBranchName.trim()) return
+
+    setIsLoading(true)
+    try {
+      const fromSha = selectedCommit?.sha || commits[0]?.sha
+      const newBranch = await versionsApi.createBranch(selectedFile, newBranchName, fromSha)
+      await loadData()
+      setNewBranchName('')
+      setShowBranchForm(false)
+      alert('Branch created successfully')
+    } catch (error) {
+      console.error('Failed to create branch:', error)
+      alert('Failed to create branch')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleCreateSnapshot = async () => {
+    if (!snapshotName.trim()) return
+
+    setIsLoading(true)
+    try {
+      const fromSha = selectedCommit?.sha || commits[0]?.sha
+      const snapshot = await versionsApi.createSnapshot(
+        selectedFile,
+        snapshotName,
+        fromSha,
+        snapshotDescription
+      )
+      await loadData()
+      setSnapshotName('')
+      setSnapshotDescription('')
+      setShowSnapshotForm(false)
+      alert('Snapshot created successfully')
+    } catch (error) {
+      console.error('Failed to create snapshot:', error)
+      alert('Failed to create snapshot')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleDeleteSnapshot = async (snapshotId: string) => {
+    if (!confirm('Delete this snapshot?')) return
+
+    setIsLoading(true)
+    try {
+      await versionsApi.deleteSnapshot(snapshotId)
+      await loadData()
+    } catch (error) {
+      console.error('Failed to delete snapshot:', error)
+      alert('Failed to delete snapshot')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleMergeBranch = async (branchName: string) => {
+    if (!confirm(`Merge branch "${branchName}" into main?`)) return
+
+    setIsLoading(true)
+    try {
+      await versionsApi.mergeBranch(selectedFile, branchName, 'main')
+      await loadData()
+      alert('Branch merged successfully')
+    } catch (error) {
+      console.error('Failed to merge branch:', error)
+      alert('Failed to merge branch')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const copyToClipboard = (text: string, label: string) => {
+    navigator.clipboard.writeText(text)
+    setCopiedSha(label)
+    setTimeout(() => setCopiedSha(null), 2000)
+  }
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  }
+
+  const getFileIcon = () => {
+    return <FileText className="w-5 h-5" />
+  }
+
+  if (!mounted) {
+    return null
+  }
+
+  return (
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Ambient archival glow */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <Navigation />
+
+      <main className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
+        {/* Header */}
+        <div className="mb-12 animate-entry">
+          <div className="archive-badge mb-6">
+            <span>TEMPORAL</span>
+            <span className="w-1.5 h-1.5 bg-background rounded-full animate-pulse"></span>
+            <span>ARCHIVE</span>
+          </div>
+          <h1 className="font-display text-5xl md:text-6xl font-light mb-4 text-center">
+            Version <span className="text-primary italic">History</span>
+          </h1>
+          <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-center">
+            Explore commits, manage branches, and restore previous versions
+          </p>
+        </div>
+
+        {/* File Selector */}
+        <div className="archive-border-thick bg-card/50 p-6 aged-paper emboss-raised mb-8 animate-entry animate-entry-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 archive-border flex items-center justify-center bg-primary/10">
+                {getFileIcon()}
+                <span className="text-primary ml-2 font-mono-display text-sm">PCP</span>
+              </div>
+              <div>
+                <h3 className="font-display text-lg">{selectedFile}</h3>
+                <p className="font-mono-display text-xs text-muted-foreground">
+                  {commits.length} versions · {branches.length} branches · {snapshots.length} snapshots
+                </p>
+              </div>
+            </div>
+
+            {repoStatus && (
+              <div className="flex items-center gap-4">
+                <div className="archive-badge">
+                  <GitBranch className="w-3 h-3" />
+                  <span>{repoStatus.branch}</span>
+                </div>
+                {repoStatus.ahead > 0 && (
+                  <div className="font-mono-display text-xs text-accent">
+                    ↑ {repoStatus.ahead} ahead
+                  </div>
+                )}
+                {repoStatus.behind > 0 && (
+                  <div className="font-mono-display text-xs text-destructive">
+                    ↓ {repoStatus.behind} behind
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* View Mode Tabs */}
+        <div className="flex items-center justify-center mb-8 animate-entry animate-entry-3">
+          <div className="inline-flex bg-card/50 archive-border-thick">
+            {[
+              { mode: 'commits' as ViewMode, label: 'COMMITS', icon: GitCommit },
+              { mode: 'branches' as ViewMode, label: 'BRANCHES', icon: GitBranch },
+              { mode: 'snapshots' as ViewMode, label: 'SNAPSHOTS', icon: Save },
+              { mode: 'diff' as ViewMode, label: 'DIFF', icon: GitCompare }
+            ].map((tab) => (
+              <button
+                key={tab.mode}
+                type="button"
+                onClick={() => setViewMode(tab.mode)}
+                className={cn(
+                  "px-6 py-3 font-mono-display text-xs uppercase tracking-wider transition-all flex items-center gap-2",
+                  viewMode === tab.mode
+                    ? "bg-primary text-background emboss-raised"
+                    : "hover:bg-card hover:text-primary"
+                )}
+              >
+                <tab.icon className="w-4 h-4" />
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Content Area */}
+        {isLoading && (
+          <div className="flex items-center justify-center py-24 animate-entry">
+            <Loader2 className="w-12 h-12 text-primary animate-spin" />
+            <p className="font-mono-display text-sm text-muted-foreground ml-4">
+              [ LOADING ARCHIVE ]
+            </p>
+          </div>
+        )}
+
+        {!isLoading && (
+          <div className="animate-entry animate-entry-3">
+            {/* Commits View */}
+            {viewMode === 'commits' && (
+              <div className="space-y-6">
+                {commits.map((commit, index) => (
+                  <div
+                    key={commit.sha}
+                    className={cn(
+                      "archive-border-thick bg-card/50 p-6 aged-paper transition-all hover-lift relative",
+                      selectedCommit?.sha === commit.sha && "border-primary"
+                    )}
+                  >
+                    {/* Connection line */}
+                    {index < commits.length - 1 && (
+                      <div className="absolute left-8 top-16 bottom-0 w-px bg-primary/20"></div>
+                    )}
+
+                    <div className="flex items-start gap-6">
+                      {/* Commit Marker */}
+                      <div className="relative">
+                        <div className={cn(
+                          "w-12 h-12 archive-border flex items-center justify-center font-mono-display text-sm bg-primary/10",
+                          selectedCommit?.sha === commit.sha && "bg-primary text-background"
+                        )}>
+                          {index === 0 ? (
+                            <GitCommit className="w-5 h-5" />
+                          ) : (
+                            <Hash className="w-5 h-5" />
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Commit Details */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-4 mb-3">
+                          <div>
+                            <h3 className="font-display text-xl font-light mb-1">
+                              {commit.message}
+                            </h3>
+                            <div className="flex items-center gap-4 font-mono-display text-xs text-muted-foreground">
+                              <span className="flex items-center gap-1">
+                                <User className="w-3 h-3" />
+                                {commit.author.name}
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <Clock className="w-3 h-3" />
+                                {formatDate(commit.timestamp)}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="archive-badge cursor-pointer hover:bg-accent" onClick={() => copyToClipboard(commit.sha, commit.shortSha)}>
+                              <span>{commit.shortSha}</span>
+                              {copiedSha === commit.shortSha ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Actions */}
+                        <div className="flex items-center gap-3">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleViewCommit(commit)}
+                            className="font-mono-display text-xs"
+                          >
+                            <Eye className="w-3 h-3 mr-1" />
+                            View
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => {
+                              setDiffView(prev => ({ ...prev, from: commit.sha, to: commits[0]?.sha || null }))
+                              setViewMode('diff')
+                            }}
+                            className="font-mono-display text-xs"
+                          >
+                            <GitCompare className="w-3 h-3 mr-1" />
+                            Compare
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleRestore(commit)}
+                            className="font-mono-display text-xs text-accent border-accent hover:bg-accent hover:text-background"
+                          >
+                            <RotateCcw className="w-3 h-3 mr-1" />
+                            Restore
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Branches View */}
+            {viewMode === 'branches' && (
+              <div className="space-y-6">
+                {/* Create Branch Form */}
+                {showBranchForm && (
+                  <div className="archive-border-thick bg-primary/10 p-6 aged-paper mb-6">
+                    <h3 className="font-display text-lg mb-4">Create New Branch</h3>
+                    <div className="flex gap-4">
+                      <input
+                        type="text"
+                        value={newBranchName}
+                        onChange={(e) => setNewBranchName(e.target.value)}
+                        placeholder="branch-name"
+                        className="flex-1 px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      />
+                      <Button onClick={handleCreateBranch} className="bg-primary text-background font-mono-display text-sm">
+                        <Plus className="w-4 h-4 mr-2" />
+                        Create
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          setShowBranchForm(false)
+                          setNewBranchName('')
+                        }}
+                        className="font-mono-display text-sm"
+                      >
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Branches List */}
+                <div className="grid gap-4">
+                  {branches.map((branch) => (
+                    <div
+                      key={branch.name}
+                      className="archive-border-thick bg-card/50 p-6 aged-paper hover-lift transition-all"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 archive-border flex items-center justify-center bg-primary/10">
+                            <GitBranch className="w-5 h-5 text-primary" />
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-3">
+                              <h3 className="font-display text-lg">{branch.name}</h3>
+                              {branch.isDefault && (
+                                <span className="archive-badge">DEFAULT</span>
+                              )}
+                            </div>
+                            <p className="font-mono-display text-xs text-muted-foreground mt-1">
+                              SHA: {branch.sha.slice(0, 7)} · Created {formatDate(branch.createdAt)}
+                            </p>
+                          </div>
+                        </div>
+
+                        {!branch.isDefault && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleMergeBranch(branch.name)}
+                            className="font-mono-display text-xs"
+                          >
+                            <GitMerge className="w-3 h-3 mr-1" />
+                            Merge to Main
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Create Branch Button */}
+                <Button
+                  onClick={() => setShowBranchForm(true)}
+                  className="w-full bg-primary text-background font-mono-display text-sm py-4 archive-border-thick emboss-raised hover-lift"
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create New Branch
+                </Button>
+              </div>
+            )}
+
+            {/* Snapshots View */}
+            {viewMode === 'snapshots' && (
+              <div className="space-y-6">
+                {/* Create Snapshot Form */}
+                {showSnapshotForm && (
+                  <div className="archive-border-thick bg-primary/10 p-6 aged-paper mb-6">
+                    <h3 className="font-display text-lg mb-4">Create Snapshot</h3>
+                    <div className="space-y-4">
+                      <input
+                        type="text"
+                        value={snapshotName}
+                        onChange={(e) => setSnapshotName(e.target.value)}
+                        placeholder="Snapshot name"
+                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      />
+                      <textarea
+                        value={snapshotDescription}
+                        onChange={(e) => setSnapshotDescription(e.target.value)}
+                        placeholder="Description (optional)"
+                        rows={2}
+                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      />
+                      <div className="flex gap-3">
+                        <Button onClick={handleCreateSnapshot} className="bg-primary text-background font-mono-display text-sm">
+                          <Save className="w-4 h-4 mr-2" />
+                          Save Snapshot
+                        </Button>
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            setShowSnapshotForm(false)
+                            setSnapshotName('')
+                            setSnapshotDescription('')
+                          }}
+                          className="font-mono-display text-sm"
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Snapshots List */}
+                <div className="grid md:grid-cols-2 gap-4">
+                  {snapshots.map((snapshot) => (
+                    <div
+                      key={snapshot.id}
+                      className="archive-border-thick bg-card/50 p-6 aged-paper hover-lift transition-all"
+                    >
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 archive-border flex items-center justify-center bg-accent/10">
+                            <Save className="w-4 h-4 text-accent" />
+                          </div>
+                          <div>
+                            <h3 className="font-display text-base">{snapshot.name}</h3>
+                            <p className="font-mono-display text-xs text-muted-foreground">
+                              {formatDate(snapshot.createdAt)}
+                            </p>
+                          </div>
+                        </div>
+                        <Button
+                          size="icon-xs"
+                          variant="ghost"
+                          onClick={() => handleDeleteSnapshot(snapshot.id)}
+                          className="text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </Button>
+                      </div>
+
+                      {snapshot.description && (
+                        <p className="font-display text-sm text-muted-foreground mb-3">
+                          {snapshot.description}
+                        </p>
+                      )}
+
+                      <div className="flex items-center gap-3">
+                        <Button
+                          size="xs"
+                          variant="outline"
+                          onClick={() => handleRestore({ sha: snapshot.sha, shortSha: snapshot.sha.slice(0, 7), message: snapshot.name, author: { name: '', email: '' }, timestamp: snapshot.createdAt } as Commit)}
+                          className="font-mono-display text-xs"
+                        >
+                          <RotateCcw className="w-3 h-3 mr-1" />
+                          Restore
+                        </Button>
+                        <span className="font-mono-display text-xs text-muted-foreground">
+                          SHA: {snapshot.sha.slice(0, 7)}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Create Snapshot Button */}
+                <Button
+                  onClick={() => setShowSnapshotForm(true)}
+                  className="w-full bg-primary text-background font-mono-display text-sm py-4 archive-border-thick emboss-raised hover-lift"
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create Snapshot
+                </Button>
+              </div>
+            )}
+
+            {/* Diff View */}
+            {viewMode === 'diff' && (
+              <div className="space-y-6">
+                {/* Version Selector */}
+                <div className="archive-border-thick bg-card/50 p-6 aged-paper">
+                  <h3 className="font-display text-lg mb-4">Select Versions to Compare</h3>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="font-mono-display text-xs text-muted-foreground mb-2 block">
+                        FROM VERSION
+                      </label>
+                      <select
+                        value={diffView.from || ''}
+                        onChange={(e) => setDiffView(prev => ({ ...prev, from: e.target.value || null }))}
+                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      >
+                        <option value="">Select version...</option>
+                        {commits.map((commit) => (
+                          <option key={commit.sha} value={commit.sha}>
+                            {commit.shortSha} - {commit.message}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="font-mono-display text-xs text-muted-foreground mb-2 block">
+                        TO VERSION
+                      </label>
+                      <select
+                        value={diffView.to || ''}
+                        onChange={(e) => setDiffView(prev => ({ ...prev, to: e.target.value || null }))}
+                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      >
+                        <option value="">Select version...</option>
+                        {commits.map((commit) => (
+                          <option key={commit.sha} value={commit.sha}>
+                            {commit.shortSha} - {commit.message}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end mt-6">
+                    <Button
+                      onClick={handleCompare}
+                      disabled={!diffView.from || !diffView.to}
+                      className="bg-primary text-background font-mono-display text-sm"
+                    >
+                      <GitCompare className="w-4 h-4 mr-2" />
+                      Compare Versions
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Diff Results */}
+                {diffResult && (
+                  <div className="archive-border-thick bg-card/50 p-6 aged-paper">
+                    <h3 className="font-display text-lg mb-6">Changes Found</h3>
+                    <div className="space-y-4">
+                      {diffResult.changes.map((change, index) => (
+                        <div
+                          key={index}
+                          className={cn(
+                            "archive-border p-4 bg-background",
+                            change.type === 'added' && "border-l-4 border-l-accent",
+                            change.type === 'removed' && "border-l-4 border-l-destructive",
+                            change.type === 'modified' && "border-l-4 border-l-primary"
+                          )}
+                        >
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="font-mono-display text-sm">{change.path}</span>
+                            <span className={cn(
+                              "archive-badge",
+                              change.type === 'added' && "bg-accent text-background",
+                              change.type === 'removed' && "bg-destructive text-background",
+                              change.type === 'modified' && "bg-primary text-background"
+                            )}>
+                              {change.type.toUpperCase()}
+                            </span>
+                          </div>
+                          {change.type === 'modified' && (
+                            <div className="grid md:grid-cols-2 gap-4 mt-4">
+                              <div>
+                                <p className="font-mono-display text-xs text-muted-foreground mb-2">BEFORE</p>
+                                <pre className="bg-destructive/10 p-3 rounded text-xs overflow-x-auto">
+                                  {JSON.stringify(change.before, null, 2)}
+                                </pre>
+                              </div>
+                              <div>
+                                <p className="font-mono-display text-xs text-muted-foreground mb-2">AFTER</p>
+                                <pre className="bg-accent/10 p-3 rounded text-xs overflow-x-auto">
+                                  {JSON.stringify(change.after, null, 2)}
+                                </pre>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+       </main>
+
+      <Footer />
+    </div>
+  )
+}
+
+export default function VersionsPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-primary animate-spin" />
+      </div>
+    }>
+      <VersionsContent />
+    </Suspense>
+  )
+}

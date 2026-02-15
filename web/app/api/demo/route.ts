@@ -16,7 +16,7 @@ const demoPcpFile = {
   metadata: {
     entity: {
       name: "Demo Developer",
-      type: "human",
+      type: "human" as const,
       sources: ["github", "twitter", "reddit"]
     },
     extraction: {
@@ -159,7 +159,7 @@ const demoPcpFile = {
 
 export async function POST(request: NextRequest) {
   // Create a demo job
-  const job = jobStorage.create({
+  const job = jobStorage.createJob({
     platforms: ['github', 'twitter', 'reddit'],
     sampleSize: 2500,
     filename: 'demo.pcp'

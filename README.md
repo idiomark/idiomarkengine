@@ -19,6 +19,7 @@
 ## What is PCP?
 
 **PCP** (Personality Characterization Protocol) is a JSON-based file format that describes a person's:
+
 - 🗣️ **Voice & tone** - How they communicate
 - 📝 **Writing patterns** - Sentence structure, emoji usage, punctuation
 - 🧠 **Domain knowledge** - Expertise areas and technical depth
@@ -107,11 +108,11 @@ pcp serve my-personality.pcp.json -p 3000
 
 PCP follows **Meta-style parallel development** - stable core and experimental features run simultaneously:
 
-| Version | Status | Features |
-|----------|----------|-----------|
-| `1.x.x` | **Stable** | V1 Core personality dimensions (voice, patterns, domains, values, knowledge) |
-| `2.x.x-beta` | **Beta** | V1 Core + Experimental dimensions (Big Five, linguistic markers, cognitive patterns) |
-| `1.1.x` | **Graduated** | Proven V2 features promoted to core |
+| Version      | Status        | Features                                                                             |
+| ------------ | ------------- | ------------------------------------------------------------------------------------ |
+| `1.x.x`      | **Stable**    | V1 Core personality dimensions (voice, patterns, domains, values, knowledge)         |
+| `2.x.x-beta` | **Beta**      | V1 Core + Experimental dimensions (Big Five, linguistic markers, cognitive patterns) |
+| `1.1.x`      | **Graduated** | Proven V2 features promoted to core                                                  |
 
 **Key Principle:** Never break compatibility. V2 features are **optional** and **backward compatible**.
 
@@ -139,30 +140,81 @@ See [V2_USAGE.md](docs/V2_USAGE.md) for complete experimental features documenta
 
 ## Core Features
 
-| Feature | Description |
-|----------|-------------|
-| **Extraction** | Pull personality from GitHub, Twitter, Reddit, or raw text |
-| **Validation** | Verify PCP files against schema |
-| **Consumption** | Generate AI responses with personality injection |
-| **Inference Server** | HTTP API for personality-powered responses |
-| **Adapter Framework** | Build custom platform adapters |
-| **V2 Experimental** | Big Five, linguistic markers, cognitive patterns (beta) |
+| Feature               | Description                                                |
+| --------------------- | ---------------------------------------------------------- |
+| **Extraction**        | Pull personality from GitHub, Twitter, Reddit, or raw text |
+| **Validation**        | Verify PCP files against schema                            |
+| **Consumption**       | Generate AI responses with personality injection           |
+| **Inference Server**  | HTTP API for personality-powered responses                 |
+| **Adapter Framework** | Build custom platform adapters                             |
+| **V2 Experimental**   | Big Five, linguistic markers, cognitive patterns (beta)    |
+
+---
+
+## PCP Extensions (PEPs)
+
+PCP supports **modular extensions** through PCP Enhancement Proposals (PEPs). These extend the core protocol for specific use cases while maintaining backwards compatibility.
+
+### Available Extensions
+
+| PEP                                                     | Name    | Status | Description                                                   |
+| ------------------------------------------------------- | ------- | ------ | ------------------------------------------------------------- |
+| **[PEP-0](docs-site/docs/whitepaper/peps/pep-0000.md)** | PCP-Fun | Final  | Viral personality minting tool for GitHub/Twitter             |
+| **[PEP-1](docs-site/docs/whitepaper/peps/pep-0001.md)** | PCPD    | Active | Development extension (coding style, workflow, tools)         |
+| **[PEP-2](docs-site/docs/whitepaper/peps/pep-0002.md)** | PCPH    | Draft  | Healthcare extension (patient communication, health literacy) |
+| **[PEP-3](docs-site/docs/whitepaper/peps/pep-0003.md)** | PCPA    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
+
+### Using PEPs
+
+PEPs are **optional extensions** that live in the `extensions` field:
+
+```json
+{
+  "pcp": "1.0.0",
+  "personality": {
+    // Core PCP fields
+  },
+  "extensions": {
+    "pcpd": {
+      "version": "1.0.0",
+      "development": {
+        "coding_style": {
+          /* ... */
+        },
+        "workflow_patterns": {
+          /* ... */
+        }
+      }
+    }
+  }
+}
+```
+
+**Learn more:**
+
+- [PEPs Overview](docs-site/docs/whitepaper/peps/index.md)
+- [Protocol Versioning Guide](docs-site/docs/whitepaper/PROTOCOL-VERSIONING.md)
+- [Propose a New PEP](docs-site/docs/whitepaper/peps/template.md)
 
 ---
 
 ## Documentation
 
-| Document | Description |
-|----------|-------------|
-| [SPEC.md](docs/SPEC.md) | Full PCP file format specification |
-| [QUICKSTART.md](docs/QUICKSTART.md) | Getting started guide |
-| [CLI.md](docs/CLI.md) | CLI command reference |
-| [SDK.md](docs/SDK.md) | Programmatic usage |
-| [ADAPTERS.md](docs/ADAPTERS.md) | Building adapters |
-| [V2_USAGE.md](docs/V2_USAGE.md) | V2 experimental features guide |
-| [STANDARDS.md](docs/engineering/STANDARDS.md) | Code quality standards |
+**📚 [Documentation Index](DOCUMENTATION_INDEX.md)** - Complete guide to all PCP documentation
 
-See [docs/](docs/) for complete documentation.
+| Document                                                 | Description                              |
+| -------------------------------------------------------- | ---------------------------------------- |
+| [Documentation Index](DOCUMENTATION_INDEX.md)            | **Complete guide to all documentation**  |
+| [Browser Extension](docs-site/docs/browser-extension.md) | Inject personalities into ChatGPT/Claude |
+| [SPEC.md](docs/SPEC.md)                                  | Full PCP file format specification       |
+| [QUICKSTART.md](docs/QUICKSTART.md)                      | Getting started guide                    |
+| [CLI.md](docs/CLI.md)                                    | CLI command reference                    |
+| [SDK.md](docs/SDK.md)                                    | Programmatic usage                       |
+| [ADAPTERS.md](docs/ADAPTERS.md)                          | Building adapters                        |
+| [V2_USAGE.md](docs/V2_USAGE.md)                          | V2 experimental features guide           |
+| [STANDARDS.md](docs/engineering/STANDARDS.md)            | Code quality standards                   |
+
+See [docs/](docs/) or [docs-site/](docs-site/docs/) for complete documentation.
 
 ---
 
@@ -199,24 +251,24 @@ Run `pcp --help` for all options.
 ## Programmatic Usage
 
 ```typescript
-import { PCPReader, loadPCPFile, generateResponse } from '@pcp/core'
+import { PCPReader, loadPCPFile, generateResponse } from "@pcp/core";
 
 // Load a PCP file
-const reader = await PCPReader.fromFile('./profile.pcp.json', {
-  provider: 'anthropic',
-  apiKey: process.env.ANTHROPIC_API_KEY
-})
+const reader = await PCPReader.fromFile("./profile.pcp.json", {
+  provider: "anthropic",
+  apiKey: process.env.ANTHROPIC_API_KEY,
+});
 
 // Generate a response
-const result = await reader.respond("What's your opinion on React?")
-console.log(result.content)
+const result = await reader.respond("What's your opinion on React?");
+console.log(result.content);
 
 // Interactive chat
-await reader.chat(async (input) => input)
+await reader.chat(async (input) => input);
 
 // Get personality summary
-const summary = reader.getPersonalitySummary()
-console.log(summary)
+const summary = reader.getPersonalitySummary();
+console.log(summary);
 ```
 
 ---
@@ -233,15 +285,24 @@ pnpm build
 # Run tests
 pnpm test
 
+# Test all adapters for structural compliance (no credentials needed)
+pnpm test:adapters
+
+# Test a specific adapter with real credentials
+GITHUB_TOKEN=ghp_xxx pnpm test:adapter github
+
 # Run CLI locally
 pnpm --filter @pcp/cli dev -- chat profile.pcp.json
 ```
+
+**Adapter Testing:** See [scripts/test-adapters/README.md](scripts/test-adapters/README.md) for detailed testing guide.
 
 ---
 
 ## Contributing
 
 We welcome contributions! See:
+
 - [CONTRIBUTING.md](CONTRIBUTING.md) - General contribution guidelines
 - [docs/engineering/STANDARDS.md](docs/engineering/STANDARDS.md) - Code standards
 
@@ -251,12 +312,12 @@ We welcome contributions! See:
 
 **We're an async-first team.** All technical discussion happens on GitHub where it's searchable, referenceable, and permanent.
 
-| Channel | Purpose |
-|---------|---------|
-| 🐛 **[GitHub Issues](https://github.com/your-org/pcp-protocol/issues)** | Bug reports, feature requests, breaking changes |
-| 💬 **[GitHub Discussions](https://github.com/your-org/pcp-protocol/discussions)** | Architecture questions, show-and-tell, ideas |
-| 📺 **[YouTube](https://youtube.com/@pcpprotocol)** | Tutorials, deep dives, build-in-public dev logs |
-| 🐦 **[X/Twitter](https://twitter.com/pcpprotocol)** | Announcements, quick conversations |
+| Channel                                                                           | Purpose                                         |
+| --------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 🐛 **[GitHub Issues](https://github.com/your-org/pcp-protocol/issues)**           | Bug reports, feature requests, breaking changes |
+| 💬 **[GitHub Discussions](https://github.com/your-org/pcp-protocol/discussions)** | Architecture questions, show-and-tell, ideas    |
+| 📺 **[YouTube](https://youtube.com/@pcpprotocol)**                                | Tutorials, deep dives, build-in-public dev logs |
+| 🐦 **[X/Twitter](https://twitter.com/pcpprotocol)**                               | Announcements, quick conversations              |
 
 **No Discord.** We'll launch one when the community demonstrates a need for real-time chat. Until then: code speaks louder than chat.
 

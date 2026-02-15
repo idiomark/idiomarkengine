@@ -1,0 +1,9 @@
+p, admin, *, *, allow
+p, user, profile, read, allow
+p, user, profile, write, allow
+p, team_owner, team, *, allow
+p, team_admin, team, read, allow
+p, team_admin, team, write, allow
+p, team_member, team, read, allow
+p, profile_owner, profile_acl, *, allow
+p, profile_reader, profile_acl, read, allow

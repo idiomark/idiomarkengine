@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "PCP - Personality Injection",
+  "version": "0.1.0",
+  "description": "PCP Browser Extension - Inject personality profiles into ChatGPT, Claude, and other AI assistants",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PCP Personality Injector"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://perplexity.ai/*",
+    "https://www.perplexity.ai/*",
+    "https://api.pcp.cloud/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

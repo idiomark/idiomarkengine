@@ -1,0 +1,41 @@
+/**
+ * PCP Version History API Routes
+ *
+ * POST /api/versions/:fileId/merge - Merge branches
+ */
+
+import { NextRequest, NextResponse } from 'next/server'
+
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ fileId: string }> }
+): Promise<NextResponse> {
+  try {
+    const { fileId } = await params
+    const body = await request.json()
+    const from = body?.from
+    const to = body?.to
+
+    if (!from || !to) {
+      return NextResponse.json({
+        error: 'Both from and to branches are required'
+      }, { status: 400 })
+    }
+
+    // In production, this would perform actual merge
+    const commit = {
+      sha: `merged_${Date.now()}`.padEnd(40, '0'),
+      shortSha: `merged_${Date.now()}`.substring(0, 7),
+      message: `Merge ${from} into ${to}`,
+      author: { name: 'System', email: 'system@pcp.protocol' },
+      timestamp: new Date().toISOString()
+    }
+
+    return NextResponse.json(commit)
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Failed to merge branch',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
+}

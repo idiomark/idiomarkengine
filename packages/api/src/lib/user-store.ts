@@ -197,8 +197,69 @@ export async function saveMigratedData(
   userId: string,
   migratedData: { pcpData?: any; results?: any }
 ): Promise<void> {
-  // This is a placeholder for saving migrated data
-  // In a full implementation, this would create or update a profile
-  // For now, we'll just log that data was migrated
-  console.log(`Migrated data for user ${userId}:`, migratedData)
+  const client = getPool()
+
+  // Only save if there's actual PCP data (not just results)
+  if (!migratedData.pcpData) {
+    console.log(`No PCP data to migrate for user ${userId}`)
+    return
+  }
+
+  try {
+    // Check if user already has a profile (to avoid duplicates)
+    const existing = await client.query(
+      `SELECT id FROM profiles WHERE user_id = $1 LIMIT 1`,
+      [userId]
+    )
+
+    if (existing.rows.length > 0) {
+      console.log(`User ${userId} already has a profile, skipping migration`)
+      return
+    }
+
+    // Get user's encryption key
+    const keyResult = await client.query(
+      `SELECT key FROM user_encryption_keys WHERE user_id = $1`,
+      [userId]
+    )
+
+    if (keyResult.rows.length === 0) {
+      console.error(`No encryption key found for user ${userId}`)
+      return
+    }
+
+    const userKey = keyResult.rows[0].key
+
+    // Import encryption utilities dynamically to avoid circular dependency
+    const { encrypt } = await import('../utils/aes-gcm')
+
+    // Encrypt migrated PCP data with user's key
+    const encrypted = encrypt(migratedData.pcpData, userKey)
+
+    // Determine PCP version from data
+    const pcpVersion = migratedData.pcpData?.pcp || '1.0.0'
+
+    // Create profile from migrated data
+    await client.query(
+      `INSERT INTO profiles (
+         user_id, cloud_id, name, pcp_version,
+         personality_encrypted, iv, tag, encrypted_at, is_public
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, NOW(), $7)`,
+      [
+        userId,
+        `pcp_${userId}_migrated`,
+        `Migrated Profile (${new Date().toISOString()})`,
+        pcpVersion,
+        encrypted.ciphertext,
+        encrypted.iv,
+        encrypted.tag,
+        false, // Not public by default
+      ]
+    )
+
+    console.log(`Successfully migrated guest session data to profile for user ${userId}`)
+  } catch (error) {
+    console.error(`Failed to save migrated data for user ${userId}:`, error)
+  }
 }

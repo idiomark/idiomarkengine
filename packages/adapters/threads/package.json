@@ -1,0 +1,48 @@
+{
+  "name": "@pcp/adapter-threads",
+  "version": "1.0.0",
+  "description": "Threads.net adapter for PCP Protocol",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "pcp",
+    "threads",
+    "threads.net",
+    "personality",
+    "adapter"
+  ],
+  "author": "PCP Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "directory": "packages/adapters/threads"
+  },
+  "bugs": {
+    "url": "https://github.com/pcp-protocol/pcp-protocol/issues"
+  },
+  "homepage": "https://github.com/pcp-protocol/pcp-protocol#readme",
+  "dependencies": {
+    "@pcp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}

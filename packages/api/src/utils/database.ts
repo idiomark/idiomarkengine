@@ -88,6 +88,72 @@ export const initDatabase = async (pg: any) => {
     // Create index for user_encryption_keys
     await client.query(`CREATE INDEX IF NOT EXISTS idx_user_encryption_keys_user_id ON user_encryption_keys(user_id)`);
 
+    // Create threads_connections table
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS threads_connections (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        access_token TEXT NOT NULL,
+        threads_user_id VARCHAR(255),
+        threads_username VARCHAR(255),
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        UNIQUE(user_id)
+      )
+    `);
+
+    // Create indexes for threads_connections
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_threads_connections_user_id ON threads_connections(user_id)`);
+
+    // Create threads table
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS threads (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        thread_id VARCHAR(255) NOT NULL,
+        text TEXT NOT NULL,
+        media_type VARCHAR(20) NOT NULL,
+        media_url TEXT,
+        permalink TEXT NOT NULL,
+        timestamp TIMESTAMP WITH TIME ZONE NOT NULL,
+        metrics JSONB DEFAULT '{"likes": 0, "comments": 0, "quotes": 0}'::jsonb,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        UNIQUE(user_id, thread_id)
+      )
+    `);
+
+    // Create indexes for threads
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_threads_user_id ON threads(user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_threads_timestamp ON threads(timestamp DESC)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_threads_thread_id ON threads(thread_id)`);
+
+    // Create posts table
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS posts (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        platform VARCHAR(20) NOT NULL,
+        post_id VARCHAR(255) NOT NULL,
+        text TEXT NOT NULL,
+        author_id VARCHAR(255) NOT NULL,
+        author_username VARCHAR(255) NOT NULL,
+        author_name VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+        metrics JSONB DEFAULT '{}'::jsonb,
+        metadata JSONB DEFAULT '{}'::jsonb,
+        raw JSONB DEFAULT '{}'::jsonb,
+        stored_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        UNIQUE(user_id, platform, post_id)
+      )
+    `);
+
+    // Create indexes for posts
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_posts_user_id ON posts(user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_posts_platform ON posts(platform)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts(created_at DESC)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_posts_user_platform ON posts(user_id, platform)`);
+
     console.log('Database tables initialized successfully');
   } catch (error) {
     console.error('Error initializing database:', error);

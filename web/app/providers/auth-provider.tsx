@@ -44,6 +44,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(currentSession)
     setIsLoading(false)
 
+    // Initialize performance monitoring in development
+    if (process.env.NODE_ENV === 'development') {
+      import('@/lib/performance-monitor').then(({ initPerformanceMonitoring }) => {
+        initPerformanceMonitoring()
+      })
+    }
+
     // Optional: Set up periodic session validation
     const interval = setInterval(() => {
       const validatedSession = getAuthSession()

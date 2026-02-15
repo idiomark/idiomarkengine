@@ -1,0 +1,80 @@
+[
+  {
+    "id": "lst-001",
+    "seller": "octocat",
+    "sellerId": "gh-001",
+    "personalityId": "dev-001",
+    "personalityName": "Full-Stack Developer",
+    "format": "pcp",
+    "version": "2.0",
+    "sources": [
+      {
+        "platform": "github",
+        "username": "octocat",
+        "weight": 0.5,
+        "lastSync": "2024-01-15T00:00:00.000Z"
+      },
+      {
+        "platform": "stackoverflow",
+        "username": "octocat",
+        "weight": 0.3,
+        "lastSync": "2024-01-15T00:00:00.000Z"
+      },
+      {
+        "platform": "linkedin",
+        "username": "octocat",
+        "weight": 0.2,
+        "lastSync": "2024-01-15T00:00:00.000Z"
+      }
+    ],
+    "dataPoints": 15420,
+    "freshness": "2024-01-15T00:00:00.000Z",
+    "basePrice": 750,
+    "buyoutPrice": 1200,
+    "rarity": "legendary",
+    "type": "auction",
+    "status": "active",
+    "listedAt": "2024-01-10T00:00:00.000Z",
+    "expiresAt": "2024-01-20T00:00:00.000Z",
+    "views": 1247,
+    "likes": 89,
+    "bidCount": 23,
+    "verified": true,
+    "verificationScore": 94
+  },
+  {
+    "id": "lst-002",
+    "seller": "contributor42",
+    "sellerId": "gh-002",
+    "personalityId": "creator-002",
+    "personalityName": "Tech Content Creator",
+    "format": "pcp",
+    "version": "2.0",
+    "sources": [
+      {
+        "platform": "youtube",
+        "username": "techcreator",
+        "weight": 0.6,
+        "lastSync": "2024-01-14T00:00:00.000Z"
+      },
+      {
+        "platform": "twitter",
+        "username": "techcreator",
+        "weight": 0.4,
+        "lastSync": "2024-01-14T00:00:00.000Z"
+      }
+    ],
+    "dataPoints": 8900,
+    "freshness": "2024-01-14T00:00:00.000Z",
+    "basePrice": 500,
+    "type": "fixed",
+    "status": "active",
+    "listedAt": "2024-01-12T00:00:00.000Z",
+    "views": 892,
+    "likes": 67,
+    "bidCount": 0,
+    "verified": true,
+    "verificationScore": 87,
+    "rarity": "epic"
+  }
+]

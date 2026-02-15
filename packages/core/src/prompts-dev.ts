@@ -20,7 +20,7 @@ Your task is to analyze code samples and extract behavioral dimensions following
 4. **BE CONSERVATIVE** - When uncertain, use lower confidence and middle-ground values
 5. **CITE EXAMPLES** - Reference specific code patterns that support your conclusions
 
-## Output Format
+/*/Output Format
 
 Return ONLY valid JSON matching this structure:
 
@@ -87,7 +87,7 @@ Return ONLY valid JSON matching this structure:
 }
 \`\`\`
 
-## Behavioral Dimension Guidelines
+/*/Behavioral Dimension Guidelines
 
 ### Cognitive Style
 
@@ -198,15 +198,14 @@ Common focus areas: architecture, maintainability, security, performance, code_q
 **Nit Picks:**
 Common nit picks: inconsistency, no_tests, silent_failures, magic_numbers, console_logs, unused_imports, missing_types, poor_error_messages`
 
-## Confidence Scoring
-
+/* Confidence Scoring
 - **0.9-1.0**: Very confident - clear patterns, abundant evidence
 - **0.7-0.8**: Confident - strong patterns, good evidence
 - **0.5-0.6**: Moderate confidence - some patterns, limited evidence
 - **0.3-0.4**: Low confidence - weak patterns, minimal evidence
 - **0.0-0.2**: Very low confidence - no clear patterns, insufficient data
 
-## Example Output
+/*/Example Output
 
 \`\`\`json
 {
@@ -258,8 +257,8 @@ Common nit picks: inconsistency, no_tests, silent_failures, magic_numbers, conso
     "naming": 0.9,
     "error_handling": 0.6,
     "testing": 0.7,
-    "code_review": 0.5
-  },
+    "code_review": 0.5,
+    "evidence": {
   "evidence": {
     "cognitive_style": [
       "Frequent use of for/while loops indicating iterative refinement",

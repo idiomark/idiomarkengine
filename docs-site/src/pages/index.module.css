@@ -1,0 +1,316 @@
+/**
+ * PCP Protocol - Homepage Styles
+ * NASA-tier documentation quality
+ */
+
+/* === Hero Section - Balanced and Symmetric === */
+.heroBanner {
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1A1D23 0%, #0F1115 100%);
+}
+
+.heroBanner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.heroBanner h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #F0E6D2 0%, #C9A86C 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.heroBanner p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 0.95;
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 3rem 0;
+  }
+
+  .heroBanner h1 {
+    font-size: 2.25rem;
+  }
+}
+
+.hero__title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #F0E6D2 0%, #C9A86C 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero__subtitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+  opacity: 0.95;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 0.5rem;
+  animation: fadeInUp 1s ease-out 0.2s;
+}
+
+.hero__description {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+  color: rgba(255, 255, 255, 0.85);
+  animation: fadeInUp 1s ease-out 0.4s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Buttons - More balanced === */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  animation: fadeInUp 1s ease-out 0.6s;
+}
+
+.button {
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent 50%);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.button:hover::before {
+  opacity: 1;
+  left: 100%;
+}
+
+.button:active::before {
+  left: 100%;
+}
+
+.button--secondary {
+  background: white;
+  color: var(--ifm-color-primary);
+  border: 2px solid var(--ifm-color-primary);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15);
+}
+
+.button--secondary:hover {
+  background: var(--pcp-gradient);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+}
+
+.button--outline {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: white;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.button--outline:hover {
+  background: white;
+  color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  backdrop-filter: none;
+}
+
+/* === Stats Section - More prominent === */
+.statsSection {
+  background: linear-gradient(135deg, rgba(201, 168, 108, 0.15) 0%, rgba(201, 168, 108, 0.05) 100%);
+  padding: 3rem 0;
+  border-top: 1px solid rgba(201, 168, 108, 0.3);
+  border-bottom: 1px solid rgba(201, 168, 108, 0.3);
+}
+
+.stat {
+  text-align: center;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.statNumber {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #C9A86C;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #F0E6D2 0%, #C9A86C 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: rgba(201, 168, 108, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.statContent {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.statDescription {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* === Why Section === */
+.whySection {
+  padding: 4rem 0;
+  background: var(--ifm-background-color);
+}
+
+/* === Features Section === */
+.features {
+  padding: 4rem 0;
+  background: var(--ifm-background-surface-color);
+}
+
+.features .container {
+  max-width: 1100px;
+}
+
+.features .row {
+  margin-bottom: 0;
+}
+
+.feature {
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-100);
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border-color: var(--pcp-border);
+}
+
+.featureIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 6px 12px rgba(99, 102, 241, 0.25));
+  transition: transform 0.3s ease;
+}
+
+.feature:hover .featureIcon {
+  transform: scale(1.15) rotate(5deg);
+  filter: drop-shadow(0 8px 16px rgba(99, 102, 241, 0.4));
+}
+
+/* === Code Section === */
+.codeHeader {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-600);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+
+.theme-code-block {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.codeBlockCopied {
+  border-color: var(--pcp-accent) !important;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .hero__title,
+  .heroBanner h1 {
+    font-size: 2rem;
+  }
+
+  .stat {
+    padding: 1rem;
+  }
+
+  .statNumber {
+    font-size: 2rem;
+  }
+
+  .features .container {
+    padding: 0 1rem;
+  }
+
+  .feature {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem 0;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .button {
+    width: 100%;
+    padding: 12px 20px;
+  }
+}

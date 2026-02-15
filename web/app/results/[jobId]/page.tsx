@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
 import {
   CheckCircle2,
   Download,
@@ -18,6 +17,11 @@ import {
   Brain,
   Loader2
 } from "lucide-react"
+import { VoiceRadarChart } from "@/components/pcp/voice-radar-chart"
+import { ValuesWordCloud } from "@/components/pcp/values-word-cloud"
+import { DomainBarChart } from "@/components/pcp/domain-bar-chart"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 
 // Types matching the PCP schema
 interface Voice {
@@ -210,32 +214,40 @@ export default function ResultsPage() {
   // Loading state
   if (jobStatus === 'processing') {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center">
-        <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm w-full max-w-md mx-4">
-          <CardContent className="pt-12 pb-8 flex flex-col items-center">
-            <Loader2 className="w-16 h-16 text-cyan-400 animate-spin mb-6" />
-            <h2 className="text-2xl font-bold text-white mb-2">
-              Analyzing Your Personality
-            </h2>
-            <p className="text-slate-400 text-center mb-6">
-              This may take a moment depending on your sample size
-            </p>
-            <div className="w-full space-y-3">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-slate-400">Fetching data...</span>
-                <span className="text-cyan-400">Complete</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-slate-400">Analyzing patterns...</span>
-                <span className="text-cyan-400">In progress</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-slate-400">Generating profile...</span>
-                <span className="text-slate-600">Pending</span>
-              </div>
+      <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
+        {/* Ambient archival glow */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="archive-border-thick bg-card/50 p-12 md:p-16 text-center aged-paper emboss-raised max-w-lg w-full mx-4">
+          <div className="w-20 h-20 mx-auto mb-8 relative">
+            <Loader2 className="w-20 h-20 text-primary animate-spin" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+          <h2 className="font-display text-3xl font-light mb-4">
+            Analyzing <span className="text-primary italic">Personality</span>
+          </h2>
+          <p className="font-mono-display text-sm text-muted-foreground mb-8 uppercase tracking-wider">
+            [ PROCESSING DATA STREAMS ]
+          </p>
+
+          <div className="space-y-4 text-left border-t border-primary/20 pt-6">
+            <div className="flex items-center justify-between text-xs font-mono-display">
+              <span className="text-muted-foreground">FETCHING DATA</span>
+              <span className="text-primary">COMPLETE</span>
+            </div>
+            <div className="flex items-center justify-between text-xs font-mono-display">
+              <span className="text-muted-foreground">PATTERN RECOGNITION</span>
+              <span className="text-primary animate-pulse">IN PROGRESS...</span>
+            </div>
+            <div className="flex items-center justify-between text-xs font-mono-display opacity-50">
+              <span className="text-muted-foreground">GENERATING PROFILE</span>
+              <span className="text-muted-foreground">PENDING</span>
+            </div>
+          </div>
+        </div>
       </div>
     )
   }
@@ -243,22 +255,20 @@ export default function ResultsPage() {
   // Error state
   if (error || jobStatus === 'failed') {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center">
-        <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm w-full max-w-md mx-4">
-          <CardContent className="pt-12 pb-8 text-center">
-            <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <span className="text-4xl">Error</span>
-            </div>
-            <h2 className="text-2xl font-bold text-white mb-2">Generation Failed</h2>
-            <p className="text-slate-400 mb-6">{error || 'An error occurred'}</p>
-            <Button
-              onClick={() => router.push('/')}
-              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700"
-            >
-              Try Again
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
+        <div className="archive-border-thick bg-card/50 p-12 text-center aged-paper max-w-lg w-full mx-4 border-destructive/50">
+          <div className="w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-destructive/20">
+            <span className="font-display text-4xl text-destructive">!</span>
+          </div>
+          <h2 className="font-display text-2xl text-foreground mb-2">Generation Failed</h2>
+          <p className="font-mono-display text-sm text-destructive mb-8">{error || 'An unknown error occurred during extraction'}</p>
+          <Button
+            onClick={() => router.push('/')}
+            className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-3 archive-border"
+          >
+            TRY AGAIN
+          </Button>
+        </div>
       </div>
     )
   }
@@ -266,228 +276,166 @@ export default function ResultsPage() {
   // No data state
   if (!pcpFile) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center">
-        <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm w-full max-w-md mx-4">
-          <CardContent className="pt-12 pb-8 text-center">
-            <h2 className="text-2xl font-bold text-white mb-2">No Data Found</h2>
-            <p className="text-slate-400 mb-6">Unable to load personality profile</p>
-            <Button
-              onClick={() => router.push('/')}
-              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700"
-            >
-              Go Home
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="archive-border-thick bg-card/50 p-12 text-center aged-paper">
+          <h2 className="font-display text-2xl text-foreground mb-2">No Data Found</h2>
+          <p className="font-mono-display text-sm text-muted-foreground mb-6">Unable to retrieve personality profile</p>
+          <Button
+            onClick={() => router.push('/')}
+            className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-3 archive-border"
+          >
+            RETURN HOME
+          </Button>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
-      {/* Header */}
-      <header className="border-b border-slate-800 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">P</span>
-            </div>
-            <span className="font-semibold text-white">PCP</span>
-          </div>
-          <nav className="flex items-center gap-4">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => router.push('/')}
-              className="text-slate-400 hover:text-white"
-            >
-              New Profile
-            </Button>
-          </nav>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Ambient archival glow */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] opacity-20"></div>
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] opacity-20"></div>
+      </div>
 
-      <main className="max-w-6xl mx-auto px-6 py-8">
+      <Navigation />
+
+      <main className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-24">
         {/* Success Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center">
-              <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+        <div className="mb-12 animate-entry">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-primary/20 pb-8">
+            <div className="flex items-center gap-6">
+              <div className="w-16 h-16 bg-primary/10 archive-border flex items-center justify-center">
+                <CheckCircle2 className="w-8 h-8 text-primary" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                   <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-primary/10 border border-primary/20">
+                     <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                     <span className="font-mono-display text-[9px] uppercase tracking-widest text-primary">V1 INFRASTRUCTURE</span>
+                   </div>
+                   <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-mono-display text-[9px] tracking-wider rounded-none uppercase">
+                     Extraction Complete
+                   </Badge>
+                   <span className="font-mono-display text-[9px] text-muted-foreground ml-1">ID: {pcpFile.id}</span>
+                </div>
+                <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
+                  Profile <span className="text-primary italic">Generated</span>
+                </h1>
+              </div>
             </div>
-            <div>
-              <h1 className="text-3xl font-bold text-white">Profile Generated Successfully</h1>
-              <p className="text-slate-400">
-                {pcpFile.metadata.entity.name || 'Your'} personality has been extracted
-              </p>
-            </div>
-          </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap gap-3">
-            <Button
-              onClick={handleDownload}
-              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              Download .pcp File
-            </Button>
-            <Button
-              onClick={handleCopy}
-              variant="outline"
-              className="border-slate-700 hover:bg-slate-800 text-white"
-            >
-              <Copy className="w-4 h-4 mr-2" />
-              {copied ? 'Copied!' : 'Copy to Clipboard'}
-            </Button>
-            <Button
-              onClick={handleShare}
-              variant="outline"
-              className="border-slate-700 hover:bg-slate-800 text-white"
-            >
-              <Share2 className="w-4 h-4 mr-2" />
-              Share Link
-            </Button>
+            {/* Action Buttons */}
+            <div className="flex flex-wrap gap-3">
+              <Button
+                onClick={handleDownload}
+                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-6 py-3 archive-border emboss-raised hover-lift"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                DOWNLOAD .PCP
+              </Button>
+              <Button
+                onClick={handleShare}
+                variant="outline"
+                className="bg-transparent border-primary/30 text-foreground hover:bg-primary/5 hover:border-primary/50 font-mono-display text-sm px-6 py-3 rounded-none transition-all"
+              >
+                <Share2 className="w-4 h-4 mr-2" />
+                {copied ? 'COPIED!' : 'SHARE'}
+              </Button>
+            </div>
           </div>
         </div>
 
         {/* Personality Dashboard */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className="grid md:grid-cols-2 gap-8 mb-8 animate-entry animate-entry-2">
           {/* Voice Visualization */}
-          <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <MessageCircle className="w-5 h-5 text-cyan-400" />
-                Voice Profile
-              </CardTitle>
-              <CardDescription>Your communication style analyzed</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
+          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+            <div className="flex items-center gap-3 mb-8 border-b border-primary/10 pb-4">
+              <MessageCircle className="w-5 h-5 text-primary" />
+              <div>
+                <h2 className="font-display text-xl font-light text-foreground">Voice Profile</h2>
+                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Communication DNA</p>
+              </div>
+            </div>
+            
+            <div className="space-y-8">
               {/* Primary Tone Badge */}
-              <div className="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+              <div className="flex items-center justify-between p-6 bg-primary/5 archive-border">
                 <div>
-                  <p className="text-sm text-slate-400 mb-1">Primary Tone</p>
-                  <p className="text-2xl font-bold text-white capitalize">
+                  <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase tracking-wider">Primary Tone</p>
+                  <p className="font-display text-3xl text-foreground capitalize">
                     {pcpFile.personality.voice.tone.primary}
                   </p>
                   {pcpFile.personality.voice.tone.secondary && (
-                    <p className="text-sm text-slate-500">
-                      with {pcpFile.personality.voice.tone.secondary} undertones
+                    <p className="font-mono-display text-xs text-primary mt-1">
+                      + {pcpFile.personality.voice.tone.secondary} undertones
                     </p>
                   )}
                 </div>
                 <div className="text-right">
-                  <div className="text-3xl font-bold text-cyan-400">
+                  <div className="font-display text-4xl text-primary">
                     {Math.round(pcpFile.personality.voice.tone.confidence * 100)}%
                   </div>
-                  <p className="text-xs text-slate-500">confidence</p>
+                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Confidence</p>
                 </div>
               </div>
 
               {/* Voice Attributes */}
-              <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm text-slate-300">Formality</span>
-                    <span className="text-sm text-cyan-400">
-                      {Math.round(pcpFile.personality.voice.formality * 100)}%
-                    </span>
+              <div className="space-y-5">
+                {[
+                  { label: 'Formality', value: pcpFile.personality.voice.formality },
+                  { label: 'Humor', value: pcpFile.personality.voice.humor },
+                  { label: 'Sarcasm', value: pcpFile.personality.voice.sarcasm },
+                  { label: 'Enthusiasm', value: pcpFile.personality.voice.enthusiasm },
+                  { label: 'Directness', value: pcpFile.personality.voice.directness }
+                ].map((attr) => (
+                  <div key={attr.label}>
+                    <div className="flex justify-between mb-2 font-mono-display text-xs tracking-wider">
+                      <span className="text-muted-foreground uppercase">{attr.label}</span>
+                      <span className="text-primary">{Math.round(attr.value * 100)}%</span>
+                    </div>
+                    <div className="relative h-1.5 bg-secondary w-full overflow-hidden">
+                      <div 
+                        className="absolute h-full bg-primary transition-all duration-500"
+                        style={{ width: `${attr.value * 100}%` }}
+                      />
+                    </div>
                   </div>
-                  <Progress
-                    value={pcpFile.personality.voice.formality * 100}
-                    className="h-2"
-                  />
-                </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Emoji & Patterns Usage */}
+          <div className="space-y-8">
+            <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+              <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+                <Sparkles className="w-5 h-5 text-primary" />
                 <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm text-slate-300">Humor</span>
-                    <span className="text-sm text-cyan-400">
-                      {Math.round(pcpFile.personality.voice.humor * 100)}%
-                    </span>
-                  </div>
-                  <Progress
-                    value={pcpFile.personality.voice.humor * 100}
-                    className="h-2"
-                  />
-                </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm text-slate-300">Sarcasm</span>
-                    <span className="text-sm text-cyan-400">
-                      {Math.round(pcpFile.personality.voice.sarcasm * 100)}%
-                    </span>
-                  </div>
-                  <Progress
-                    value={pcpFile.personality.voice.sarcasm * 100}
-                    className="h-2"
-                  />
-                </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm text-slate-300">Enthusiasm</span>
-                    <span className="text-sm text-cyan-400">
-                      {Math.round(pcpFile.personality.voice.enthusiasm * 100)}%
-                    </span>
-                  </div>
-                  <Progress
-                    value={pcpFile.personality.voice.enthusiasm * 100}
-                    className="h-2"
-                  />
-                </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm text-slate-300">Directness</span>
-                    <span className="text-sm text-cyan-400">
-                      {Math.round(pcpFile.personality.voice.directness * 100)}%
-                    </span>
-                  </div>
-                  <Progress
-                    value={pcpFile.personality.voice.directness * 100}
-                    className="h-2"
-                  />
+                  <h2 className="font-display text-xl font-light text-foreground">Expression Patterns</h2>
+                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Digital Body Language</p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-
-          {/* Emoji Usage */}
-          <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-cyan-400" />
-                Emoji Usage
-              </CardTitle>
-              <CardDescription>Your emoji patterns revealed</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="mb-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <Badge
-                    className={`${
-                      pcpFile.personality.patterns.emoji_usage.frequency === 'high'
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                        : pcpFile.personality.patterns.emoji_usage.frequency === 'medium'
-                        ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30'
-                        : 'bg-slate-700/50 text-slate-400 border-slate-600'
-                    }`}
-                  >
+              
+              <div className="mb-8">
+                <div className="flex gap-4 mb-4">
+                  <Badge variant="outline" className="rounded-none border-primary/20 text-primary font-mono-display text-xs uppercase bg-primary/5">
                     Frequency: {pcpFile.personality.patterns.emoji_usage.frequency}
                   </Badge>
                   {pcpFile.personality.patterns.emoji_usage.position && (
-                    <Badge variant="outline" className="border-slate-700 text-slate-400">
+                    <Badge variant="outline" className="rounded-none border-border text-muted-foreground font-mono-display text-xs uppercase">
                       Position: {pcpFile.personality.patterns.emoji_usage.position}
                     </Badge>
                   )}
                 </div>
-              </div>
 
-              <div className="mb-6">
-                <p className="text-sm text-slate-400 mb-3">Top Emojis</p>
                 <div className="flex flex-wrap gap-3">
                   {pcpFile.personality.patterns.emoji_usage.top_emojis.map((emoji, index) => (
                     <div
                       key={index}
-                      className="w-16 h-16 bg-slate-800/50 rounded-lg flex items-center justify-center text-3xl hover:bg-slate-800 transition-colors cursor-pointer"
-                      title={`#${index + 1} most used emoji`}
+                      className="w-14 h-14 bg-card archive-border flex items-center justify-center text-2xl hover:bg-accent/10 transition-colors cursor-default"
+                      title={`#${index + 1} most used`}
                     >
                       {emoji}
                     </div>
@@ -495,204 +443,180 @@ export default function ResultsPage() {
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-800/30 rounded-lg">
-                <p className="text-sm text-slate-400 mb-1">Punctuation Patterns</p>
-                <div className="grid grid-cols-2 gap-4 mt-3">
+              <div className="p-5 bg-card/50 archive-border">
+                <p className="font-mono-display text-xs text-muted-foreground mb-4 uppercase tracking-wider">Punctuation DNA</p>
+                <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <p className="text-xs text-slate-500">Exclamations</p>
-                    <p className="text-lg font-semibold text-white">
+                    <p className="text-xs text-muted-foreground font-mono-display mb-1">EXCLAMATIONS</p>
+                    <p className="font-display text-2xl text-foreground">
                       {Math.round(pcpFile.personality.patterns.punctuation.exclamation_frequency * 100)}%
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500">Questions</p>
-                    <p className="text-lg font-semibold text-white">
+                    <p className="text-xs text-muted-foreground font-mono-display mb-1">QUESTIONS</p>
+                    <p className="font-display text-2xl text-foreground">
                       {Math.round(pcpFile.personality.patterns.punctuation.question_frequency * 100)}%
                     </p>
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
 
-        {/* Patterns Section */}
-        <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm mb-8">
-          <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-cyan-400" />
-              Writing Patterns
-            </CardTitle>
-            <CardDescription>Your communication structure analysis</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="p-4 bg-slate-800/30 rounded-lg">
-                <p className="text-sm text-slate-400 mb-1">Sentence Length</p>
-                <p className="text-2xl font-bold text-white">
-                  {pcpFile.personality.patterns.sentence_length.mean.toFixed(1)}
-                </p>
-                <p className="text-xs text-slate-500">words average</p>
-                <div className="mt-2 text-xs text-slate-600">
-                  ±{pcpFile.personality.patterns.sentence_length.stddev.toFixed(1)} stddev
+            {/* Writing Patterns */}
+            <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+              <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+                <TrendingUp className="w-5 h-5 text-primary" />
+                <div>
+                  <h2 className="font-display text-xl font-light text-foreground">Structure</h2>
+                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Writing Mechanics</p>
                 </div>
               </div>
-
-              <div className="p-4 bg-slate-800/30 rounded-lg">
-                <p className="text-sm text-slate-400 mb-1">Paragraph Length</p>
-                <p className="text-2xl font-bold text-white">
-                  {pcpFile.personality.patterns.paragraph_length?.mean.toFixed(1) || 'N/A'}
-                </p>
-                <p className="text-xs text-slate-500">sentences average</p>
-                {pcpFile.personality.patterns.paragraph_length && (
-                  <div className="mt-2 text-xs text-slate-600">
-                    ±{pcpFile.personality.patterns.paragraph_length.stddev.toFixed(1)} stddev
-                  </div>
-                )}
+              
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase">Avg. Sentence</p>
+                  <p className="font-display text-2xl text-foreground">
+                    {pcpFile.personality.patterns.sentence_length.mean.toFixed(1)} <span className="text-sm text-muted-foreground">words</span>
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase">All Caps</p>
+                  <p className="font-display text-2xl text-foreground">
+                    {pcpFile.personality.patterns.capitalization ? Math.round(pcpFile.personality.patterns.capitalization.all_caps_frequency * 100) : 0}%
+                  </p>
+                </div>
               </div>
-
-              <div className="p-4 bg-slate-800/30 rounded-lg">
-                <p className="text-sm text-slate-400 mb-1">Ellipsis Usage</p>
-                <p className="text-2xl font-bold text-white capitalize">
-                  {pcpFile.personality.patterns.punctuation.ellipsis_usage}
-                </p>
-                <p className="text-xs text-slate-500">frequency</p>
-              </div>
-
-              {pcpFile.personality.patterns.capitalization && (
-                <>
-                  <div className="p-4 bg-slate-800/30 rounded-lg">
-                    <p className="text-sm text-slate-400 mb-1">All Caps Usage</p>
-                    <p className="text-2xl font-bold text-white">
-                      {Math.round(pcpFile.personality.patterns.capitalization.all_caps_frequency * 100)}%
-                    </p>
-                    <p className="text-xs text-slate-500">of content</p>
-                  </div>
-
-                  <div className="p-4 bg-slate-800/30 rounded-lg">
-                    <p className="text-sm text-slate-400 mb-1">Random Caps</p>
-                    <p className="text-2xl font-bold text-white">
-                      {pcpFile.personality.patterns.capitalization.random_caps ? 'Yes' : 'No'}
-                    </p>
-                    <p className="text-xs text-slate-500">detected</p>
-                  </div>
-                </>
-              )}
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* Domains & Values Grid */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className="grid md:grid-cols-2 gap-8 mb-8 animate-entry animate-entry-3">
           {/* Domains Section */}
-          <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-cyan-400" />
-                Expertise Domains
-              </CardTitle>
-              <CardDescription>Areas of knowledge identified</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {pcpFile.personality.domains
-                  .sort((a, b) => b.confidence - a.confidence)
-                  .map((domain) => (
-                    <div key={domain.name} className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-slate-300 capitalize">{domain.name}</span>
-                        <span
-                          className={`text-sm font-semibold ${getConfidenceTextColor(
-                            domain.confidence
-                          )}`}
-                        >
-                          {Math.round(domain.confidence * 100)}%
-                        </span>
-                      </div>
-                      <div className="relative h-2 bg-slate-800 rounded-full overflow-hidden">
-                        <div
-                          className={`absolute top-0 left-0 h-full ${getConfidenceColor(
-                            domain.confidence
-                          )} transition-all duration-500`}
-                          style={{ width: `${domain.confidence * 100}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
+          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+            <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <BarChart3 className="w-5 h-5 text-primary" />
+              <div>
+                <h2 className="font-display text-xl font-light text-foreground">Knowledge Base</h2>
+                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Detected Expertise</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+            <div className="py-2">
+              <DomainBarChart data={pcpFile.personality.domains} />
+            </div>
+          </div>
 
           {/* Values Section */}
-          <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <Brain className="w-5 h-5 text-cyan-400" />
-                Values & Beliefs
-              </CardTitle>
-              <CardDescription>What you care about</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
+          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+            <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
+              <Brain className="w-5 h-5 text-primary" />
+              <div>
+                <h2 className="font-display text-xl font-light text-foreground">Core Values</h2>
+                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Signal Detection</p>
+              </div>
+            </div>
+            <div className="py-2">
+              <div className="flex flex-wrap gap-2">
                 {pcpFile.personality.values.map((value) => (
                   <div
                     key={value.name}
-                    className={`p-3 rounded-lg border ${
-                      value.sentiment === 'positive'
-                        ? 'bg-emerald-500/10 border-emerald-500/20'
+                    className={cn(
+                      "group flex items-center justify-between p-3 archive-border transition-all w-full",
+                      value.sentiment === 'positive' 
+                        ? "bg-primary/5 border-primary/20" 
                         : value.sentiment === 'negative'
-                        ? 'bg-red-500/10 border-red-500/20'
-                        : 'bg-slate-800/30 border-slate-700'
-                    }`}
+                        ? "bg-destructive/5 border-destructive/20"
+                        : "bg-card/30"
+                    )}
                   >
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`text-xs px-2 py-0.5 rounded ${
-                            value.sentiment === 'positive'
-                              ? 'bg-emerald-500/20 text-emerald-400'
-                              : value.sentiment === 'negative'
-                              ? 'bg-red-500/20 text-red-400'
-                              : 'bg-slate-700 text-slate-400'
-                          }`}
-                        >
-                          {value.sentiment}
-                        </span>
-                        <span className="text-sm text-white capitalize">{value.name}</span>
-                      </div>
-                      <span className="text-xs text-slate-500">
-                        {Math.round(value.confidence * 100)}% confidence
-                      </span>
+                    <div className="flex items-center gap-3">
+                      <Badge 
+                        variant="outline" 
+                        className={cn(
+                          "rounded-none font-mono-display text-[10px] uppercase tracking-wider border-opacity-50",
+                          value.sentiment === 'positive' ? "text-primary border-primary" : 
+                          value.sentiment === 'negative' ? "text-destructive border-destructive" :
+                          "text-muted-foreground border-border"
+                        )}
+                      >
+                        {value.sentiment}
+                      </Badge>
+                      <span className="font-display text-sm font-medium capitalize">{value.name}</span>
                     </div>
+                    <span className="font-mono-display text-xs text-muted-foreground opacity-60">
+                      {Math.round(value.confidence * 100)}%
+                    </span>
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
+        </div>
+
+        {/* Advanced Visualizations */}
+        <div className="grid md:grid-cols-2 gap-8 mb-12 animate-entry animate-entry-3">
+          {/* Voice Radar Chart */}
+          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift flex flex-col items-center">
+            <div className="w-full flex items-center gap-3 mb-8 border-b border-primary/10 pb-4">
+              <MessageCircle className="w-5 h-5 text-primary" />
+              <div>
+                <h2 className="font-display text-xl font-light text-foreground">Radar Analysis</h2>
+                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Multi-axis Evaluation</p>
+              </div>
+            </div>
+            <div className="py-4">
+              <VoiceRadarChart
+                metrics={[
+                  { name: 'Formal', value: pcpFile.personality.voice.formality, label: 'FORMAL' },
+                  { name: 'Humor', value: pcpFile.personality.voice.humor, label: 'HUMOR' },
+                  { name: 'Sarcasm', value: pcpFile.personality.voice.sarcasm, label: 'SARCASM' },
+                  { name: 'Enthusiasm', value: pcpFile.personality.voice.enthusiasm, label: 'ENTHUSIASM' },
+                  { name: 'Directness', value: pcpFile.personality.voice.directness, label: 'DIRECT' }
+                ]}
+                size={300}
+              />
+            </div>
+          </div>
+
+          {/* Values Word Cloud */}
+          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+            <div className="flex items-center gap-3 mb-8 border-b border-primary/10 pb-4">
+              <Brain className="w-5 h-5 text-primary" />
+              <div>
+                <h2 className="font-display text-xl font-light text-foreground">Signal Cloud</h2>
+                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Weighted Topic Graph</p>
+              </div>
+            </div>
+            <div className="py-4">
+              <ValuesWordCloud values={pcpFile.personality.values} />
+            </div>
+          </div>
         </div>
 
         {/* Metadata Footer */}
-        <Card className="bg-slate-900/30 border-slate-800">
-          <CardContent className="pt-6">
-            <div className="flex flex-wrap gap-4 text-xs text-slate-500">
-              <div>
-                <span className="text-slate-600">ID:</span> {pcpFile.id}
-              </div>
-              <div>
-                <span className="text-slate-600">Sample Size:</span>{' '}
-                {pcpFile.metadata.extraction.sample_size.toLocaleString()} posts
-              </div>
-              <div>
-                <span className="text-slate-600">Sources:</span>{' '}
-                {pcpFile.metadata.entity.sources.map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(', ')}
-              </div>
-              <div>
-                <span className="text-slate-600">PCP Version:</span> {pcpFile.pcp}
-              </div>
+        <div className="archive-border bg-card/30 p-6">
+          <div className="flex flex-wrap gap-8 text-xs font-mono-display text-muted-foreground uppercase tracking-wider justify-center md:justify-start">
+            <div>
+              <span className="opacity-50 mr-2">SESSION ID:</span>
+              <span className="text-foreground">{pcpFile.id}</span>
             </div>
-          </CardContent>
-        </Card>
+            <div>
+              <span className="opacity-50 mr-2">SAMPLE SIZE:</span>
+              <span className="text-foreground">{pcpFile.metadata.extraction.sample_size.toLocaleString()} ITEMS</span>
+            </div>
+            <div>
+              <span className="opacity-50 mr-2">VERSION:</span>
+              <span className="text-foreground">{pcpFile.pcp}</span>
+            </div>
+            <div>
+              <span className="opacity-50 mr-2">GENERATED:</span>
+              <span className="text-foreground">{new Date(pcpFile.created).toLocaleDateString()}</span>
+            </div>
+          </div>
+        </div>
       </main>
+
+      <Footer />
     </div>
   )
 }

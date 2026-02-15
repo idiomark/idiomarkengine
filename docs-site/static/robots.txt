@@ -1,0 +1,15 @@
+# PCP Protocol - robots.txt
+# Allow all crawlers
+
+User-agent: *
+Allow: /
+
+# Disallowed paths
+Disallow: /search
+Disallow: /tags
+
+# Sitemap
+Sitemap: https://pcp-protocol.dev/sitemap.xml
+
+# Crawl delay (optional, adjust based on server capacity)
+Crawl-delay: 1

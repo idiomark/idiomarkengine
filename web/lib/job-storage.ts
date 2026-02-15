@@ -4,25 +4,27 @@
  * TODO: Replace with database persistence (Redis, PostgreSQL, etc.)
  */
 
+import { PCPFile } from '@pcp/core'
+
 export type JobStatus = 'processing' | 'completed' | 'failed'
 
-export interface Job {
+export interface PCPJob {
   id: string
   status: JobStatus
   platforms: string[]
   sampleSize: number
   filename: string
   createdAt: string
-  result?: any // PCPFile from @pcp/core
+  result?: PCPFile // Properly typed result
   error?: string
 }
 
 class JobStorage {
-  private jobs: Map<string, Job> = new Map()
+  private jobs: Map<string, PCPJob> = new Map()
 
-  create(job: Omit<Job, 'id' | 'createdAt' | 'status'>): Job {
+  createJob(job: Omit<PCPJob, 'id' | 'createdAt' | 'status'>): PCPJob {
     const id = this.generateId()
-    const newJob: Job = {
+    const newJob: PCPJob = {
       ...job,
       id,
       status: 'processing',
@@ -32,11 +34,11 @@ class JobStorage {
     return newJob
   }
 
-  get(id: string): Job | undefined {
+  get(id: string): PCPJob | undefined {
     return this.jobs.get(id)
   }
 
-  update(id: string, updates: Partial<Job>): Job | undefined {
+  update(id: string, updates: Partial<PCPJob>): PCPJob | undefined {
     const job = this.jobs.get(id)
     if (!job) return undefined
 
@@ -49,7 +51,7 @@ class JobStorage {
     return this.jobs.delete(id)
   }
 
-  list(): Job[] {
+  list(): PCPJob[] {
     return Array.from(this.jobs.values())
   }
 

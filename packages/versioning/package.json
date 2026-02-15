@@ -1,0 +1,71 @@
+{
+  "name": "@pcp/versioning",
+  "version": "1.0.0",
+  "description": "PCP Version History - Git-based file versioning with rollback",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./git": {
+      "types": "./dist/git/index.d.ts",
+      "import": "./dist/git/index.js"
+    },
+    "./diff": {
+      "types": "./dist/diff/index.d.ts",
+      "import": "./dist/diff/index.js"
+    },
+    "./merge": {
+      "types": "./dist/merge/index.d.ts",
+      "import": "./dist/merge/index.js"
+    },
+    "./rollback": {
+      "types": "./dist/rollback/index.d.ts",
+      "import": "./dist/rollback/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pcp/core": "workspace:*",
+    "@pcp/storage": "workspace:*",
+    "zod": "^3.22.4",
+    "uuid": "^9.0.1",
+    "diff": "^5.2.0",
+    "isomorphic-git": "^0.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/diff": "^5.2.0",
+    "@types/uuid": "^9.0.7",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0",
+    "@vitest/coverage-v8": "^1.1.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.18.0",
+    "@typescript-eslint/parser": "^6.18.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "pcp",
+    "versioning",
+    "git",
+    "history",
+    "rollback"
+  ],
+  "author": "PCP Protocol",
+  "license": "MIT"
+}

@@ -1,0 +1,558 @@
+# PCP Adapter Bounties
+# Last updated: 2026-02-10T00:00:00.000Z
+#
+# Bounty Structure:
+# - P0 (High): $100+ - Major platforms with millions of users
+# - P1 (Medium): $50-99 - Popular platforms with good demand
+# - P2 (Low): $25-49 - Niche platforms or experimental features
+#
+# To claim a bounty:
+# 1. Find an adapter with status: open
+# 2. Comment on the GitHub issue or run: pnpm tsx scripts/bounty.ts claim <platform> <username>
+# 3. Implement the adapter following the guidelines in docs/CONTRIBUTING_ADAPTERS.md
+# 4. Submit a PR with the adapter implementation
+# 5. Once merged, the bounty will be paid
+#
+# Payment Methods: PayPal, Stripe, or GitHub Sponsors
+
+P0_High:
+  - name: reddit
+    display_name: "Reddit"
+    bounty: 100
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 12
+    tags:
+      - social
+      - forum
+      - oauth2
+      - high-traffic
+
+  - name: discord
+    display_name: "Discord"
+    bounty: 100
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 12
+    tags:
+      - chat
+      - community
+      - bot-api
+      - real-time
+
+  - name: youtube
+    display_name: "YouTube"
+    bounty: 100
+    currency: USD
+    status: open
+    difficulty: hard
+    estimated_hours: 16
+    tags:
+      - video
+      - comments
+      - google-api
+      - oauth2
+
+  - name: linkedin
+    display_name: "LinkedIn"
+    bounty: 100
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 12
+    tags:
+      - professional
+      - oauth2
+      - strict-limits
+      - business
+
+  - name: tiktok
+    display_name: "TikTok"
+    bounty: 100
+    currency: USD
+    status: open
+    difficulty: hard
+    estimated_hours: 16
+    tags:
+      - video
+      - social
+      - oauth2
+      - mobile-first
+
+P1_Medium:
+  - name: stackoverflow
+    display_name: "Stack Overflow"
+    bounty: 75
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 8
+    tags:
+      - q&a
+      - technical
+      - api-key
+      - developer-focused
+
+  - name: medium
+    display_name: "Medium"
+    bounty: 50
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 6
+    tags:
+      - blogging
+      - oauth2
+      - content
+
+  - name: devto
+    display_name: "DEV.to"
+    bounty: 50
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 6
+    tags:
+      - blogging
+      - developer
+      - api-key
+      - community
+
+  - name: hackernews
+    display_name: "Hacker News"
+    bounty: 50
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 4
+    tags:
+      - news
+      - technical
+      - public-api
+      - no-auth
+
+  - name: twitch
+    display_name: "Twitch"
+    bounty: 75
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 10
+    tags:
+      - streaming
+      - chat
+      - oauth2
+      - gaming
+
+  - name: wordpress
+    display_name: "WordPress"
+    bounty: 50
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 6
+    tags:
+      - blogging
+      - cms
+      - rest-api
+      - oauth2
+
+P2_Low:
+  - name: tumblr
+    display_name: "Tumblr"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 6
+    tags:
+      - blogging
+      - social
+      - oauth2
+      - legacy
+
+  - name: pinterest
+    display_name: "Pinterest"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - social
+      - visual
+      - oauth2
+      - creative
+
+  - name: instagram
+    display_name: "Instagram"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: hard
+    estimated_hours: 10
+    tags:
+      - social
+      - visual
+      - oauth2
+      - limited-api
+
+  - name: facebook
+    display_name: "Facebook"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: hard
+    estimated_hours: 12
+    tags:
+      - social
+      - oauth2
+      - strict-limits
+      - privacy-focused
+
+  - name: slack
+    display_name: "Slack"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - chat
+      - workplace
+      - oauth2
+      - team
+
+  - name: telegram
+    display_name: "Telegram"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - messaging
+      - bot-api
+      - privacy-focused
+      - global
+
+  - name: whatsapp
+    display_name: "WhatsApp"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: hard
+    estimated_hours: 10
+    tags:
+      - messaging
+      - business-api
+      - privacy-focused
+      - global
+
+  - name: mastodon
+    display_name: "Mastodon"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 6
+    tags:
+      - social
+      - federated
+      - oauth2
+      - open-source
+
+  - name: bluesky
+    display_name: "Bluesky"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 6
+    tags:
+      - social
+      - at-protocol
+      - oauth2
+      - decentralized
+
+  - name: substack
+    display_name: "Substack"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - newsletter
+      - blogging
+      - rss
+      - content
+
+  - name: vimeo
+    display_name: "Vimeo"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - video
+      - oauth2
+      - creative
+      - professional
+
+  - name: soundcloud
+    display_name: "SoundCloud"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - audio
+      - oauth2
+      - creative
+      - music
+
+# Forum Software Adapters
+  - name: discourse
+    display_name: "Discourse"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - forum
+      - open-source
+      - api-key
+      - community
+
+  - name: phpbb
+    display_name: "phpBB"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - forum
+      - legacy
+      - scraping
+      - open-source
+
+  - name: xenforo
+    display_name: "XenForo"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - forum
+      - scraping
+      - community
+      - proprietary
+
+# Email Adapters
+  - name: gmail
+    display_name: "Gmail"
+    bounty: 50
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 10
+    tags:
+      - email
+      - oauth2
+      - google-api
+      - privacy-sensitive
+
+  - name: outlook
+    display_name: "Outlook"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 10
+    tags:
+      - email
+      - oauth2
+      - microsoft-graph
+      - business
+
+# Developer Platforms
+  - name: gitlab
+    display_name: "GitLab"
+    bounty: 50
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 10
+    tags:
+      - git
+      - developer
+      - oauth2
+      - open-source
+
+  - name: bitbucket
+    display_name: "Bitbucket"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - git
+      - developer
+      - oauth2
+      - atlassian
+
+  - name: codewars
+    display_name: "Codewars"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: easy
+    estimated_hours: 6
+    tags:
+      - coding
+      - challenges
+      - api-key
+      - developer
+
+  - name: leetcode
+    display_name: "LeetCode"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - coding
+      - challenges
+      - scraping
+      - developer
+
+# Gaming Platforms
+  - name: steam
+    display_name: "Steam"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - gaming
+      - api-key
+      - reviews
+      - community
+
+  - name: epic-games
+    display_name: "Epic Games"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - gaming
+      - oauth2
+      - store
+      - community
+
+# Content Platforms
+  - name: goodreads
+    display_name: "Goodreads"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - books
+      - reviews
+      - oauth2
+      - amazon
+
+  - name: letterboxd
+    display_name: "Letterboxd"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - films
+      - reviews
+      - scraping
+      - community
+
+  - name: spotify
+    display_name: "Spotify"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - music
+      - oauth2
+      - playlists
+      - listening-history
+
+# Review Platforms
+  - name: yelp
+    display_name: "Yelp"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - reviews
+      - local
+      - api-key
+      - business
+
+  - name: tripadvisor
+    display_name: "TripAdvisor"
+    bounty: 30
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 8
+    tags:
+      - reviews
+      - travel
+      - scraping
+      - business
+
+# Q&A Platforms
+  - name: quora
+    display_name: "Quora"
+    bounty: 40
+    currency: USD
+    status: open
+    difficulty: hard
+    estimated_hours: 12
+    tags:
+      - q&a
+      - scraping
+      - social
+      - knowledge
+
+  - name: askfm
+    display_name: "Ask.fm"
+    bounty: 25
+    currency: USD
+    status: open
+    difficulty: medium
+    estimated_hours: 6
+    tags:
+      - q&a
+      - social
+      - scraping
+      - youth

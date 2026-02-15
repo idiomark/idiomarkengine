@@ -1,0 +1,39 @@
+{
+  "name": "@pcp/storage",
+  "version": "0.1.0",
+  "description": "Cloud storage adapters for PCP files with sync support",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./types": "./dist/types.js"
+  },
+  "files": ["src"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pcp/core": "workspace:*",
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@cloudflare/workers-types": "^4.20260212.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "vitest": "^2.1.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.6.0"
+  }
+}

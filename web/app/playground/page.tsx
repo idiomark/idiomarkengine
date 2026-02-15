@@ -1,17 +1,42 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useRouter } from 'next/navigation'
+import dynamic from 'next/dynamic'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { PCPUploader, ResultsDisplay, SavePrompt } from '@/components/playground'
+import { PCPUploader, SavePrompt } from '@/components/playground'
 import { getGuestSession, createGuestSession } from '@/lib/guest-session'
-import { Archive, Sparkles } from 'lucide-react'
+import { Archive, Sparkles, Github, Upload } from 'lucide-react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+// Code split heavy components for better initial load performance
+const ResultsDisplay = dynamic(() => import('@/components/playground/results-display').then(mod => ({ default: mod.ResultsDisplay })), {
+  loading: () => (
+    <div className="animate-pulse bg-card/50 p-8 rounded-lg space-y-4">
+      <div className="h-6 bg-muted rounded w-1/3" />
+      <div className="h-32 bg-muted rounded" />
+      <div className="h-32 bg-muted rounded" />
+    </div>
+  ),
+  ssr: false,
+})
+
+const GithubGenerator = dynamic(() => import('@/components/playground/github-generator').then(mod => ({ default: mod.GithubGenerator })), {
+  loading: () => (
+    <div className="animate-pulse bg-card/50 p-8 rounded-lg space-y-4">
+      <div className="h-6 bg-muted rounded w-1/2" />
+      <div className="h-12 bg-muted rounded" />
+    </div>
+  ),
+  ssr: false,
+})
 
 export default function PlaygroundPage() {
   const router = useRouter()
   const [pcpData, setPcpData] = useState<any>(null)
   const [mounted, setMounted] = useState(false)
+  const [inputMode, setInputMode] = useState<'upload' | 'generate'>('upload')
 
   useEffect(() => {
     // Initialize guest session on mount
@@ -29,6 +54,10 @@ export default function PlaygroundPage() {
     setPcpData(data)
   }
 
+  const handleGeneratedData = (data: any) => {
+    setPcpData(data)
+  }
+
   const handleError = (error: string) => {
     console.error('PCP load error:', error)
     // Could add toast notification here
@@ -41,11 +70,13 @@ export default function PlaygroundPage() {
       <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
         {/* Header */}
         <div className="text-center mb-16 animate-entry">
-          <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/10 rounded-full mb-6">
-            <Archive className="w-4 h-4 text-primary" />
-            <span className="font-mono-display text-xs text-primary uppercase tracking-wider">
-              Guest Playground
-            </span>
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/10 rounded-full">
+                <Archive className="w-4 h-4 text-primary" />
+                <span className="font-mono-display text-xs text-primary uppercase tracking-wider">
+                  Guest Playground
+                </span>
+              </div>
           </div>
 
           <h1 className="font-display text-5xl md:text-7xl font-light mb-4">
@@ -54,19 +85,60 @@ export default function PlaygroundPage() {
 
           <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Upload your PCP file to explore your AI-generated personality profile.
-            No account required — but we'd love for you to join.
+            No account required.
           </p>
+
+          {/* Breadcrumb */}
+          <div className="flex items-center justify-center gap-2 mt-4 text-sm text-muted-foreground">
+            <button
+              onClick={() => router.push('/')}
+              className="hover:text-primary transition-colors"
+            >
+              Home
+            </button>
+            <span>/</span>
+            <span className="text-foreground">Playground</span>
+          </div>
         </div>
 
         {/* Main Content Grid */}
         {mounted && (
           <div className="grid lg:grid-cols-2 gap-8">
-            {/* Left Column - Upload */}
+            {/* Left Column - Upload / Generate */}
             <div className="space-y-6 animate-entry animate-entry-2">
-              <PCPUploader
-                onFileLoaded={handleFileLoaded}
-                onError={handleError}
-              />
+              <Tabs value={inputMode} onValueChange={(v) => setInputMode(v as 'upload' | 'generate')} className="w-full">
+                <TabsList className="grid w-full grid-cols-2 mb-6">
+                  <TabsTrigger value="upload" className="gap-2">
+                    <Upload className="w-4 h-4" />
+                    Upload File
+                  </TabsTrigger>
+                  <TabsTrigger value="generate" className="gap-2">
+                    <Github className="w-4 h-4" />
+                    Generate from GitHub
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="upload">
+                  <PCPUploader
+                    onFileLoaded={handleFileLoaded}
+                    onError={handleError}
+                  />
+                </TabsContent>
+
+                <TabsContent value="generate">
+                  <Suspense fallback={
+                    <div className="animate-pulse bg-card/50 p-8 rounded-lg">
+                      <div className="h-6 bg-muted rounded w-1/2 mb-4" />
+                      <div className="h-12 bg-muted rounded" />
+                    </div>
+                  }>
+                    <GithubGenerator
+                      onDataGenerated={handleGeneratedData}
+                      onError={handleError}
+                    />
+                  </Suspense>
+                </TabsContent>
+              </Tabs>
 
               {/* Save Prompt */}
               {pcpData && (
@@ -77,8 +149,16 @@ export default function PlaygroundPage() {
             </div>
 
             {/* Right Column - Results */}
-            <div className="animate-entry animate-entry-2">
-              <ResultsDisplay pcpData={pcpData} />
+            <div className="space-y-6 animate-entry animate-entry-2">
+              <Suspense fallback={
+                <div className="animate-pulse bg-card/50 p-8 rounded-lg space-y-4">
+                  <div className="h-6 bg-muted rounded w-1/3" />
+                  <div className="h-32 bg-muted rounded" />
+                  <div className="h-32 bg-muted rounded" />
+                </div>
+              }>
+                <ResultsDisplay pcpData={pcpData} />
+              </Suspense>
             </div>
           </div>
         )}
@@ -110,28 +190,30 @@ export default function PlaygroundPage() {
                 </h2>
 
                 <p className="font-mono-display text-sm text-muted-foreground max-w-md mx-auto mb-8">
-                  Upload your .pcp file to visualize your AI-generated personality profile,
-                  communication patterns, and core values.
+                  Upload your .pcp file or generate from GitHub to visualize your AI-generated
+                  personality profile, communication patterns, and core values.
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-4">
                   <button
-                    onClick={() => document.getElementById('pcp-upload')?.click()}
+                    type="button"
+                    onClick={() => setInputMode('upload')}
                     className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-4 rounded-lg archive-border-thick emboss-raised hover-lift transition-all"
                   >
                     Upload .PCP File
                   </button>
 
                   <button
-                    onClick={() => router.push('/extract')}
+                    type="button"
+                    onClick={() => setInputMode('generate')}
                     className="bg-transparent archive-border-thick font-mono-display text-sm px-8 py-4 rounded-lg hover:bg-card/50 hover-lift transition-all"
                   >
-                    Create New Profile
+                    Generate from GitHub
                   </button>
                 </div>
 
                 <p className="font-mono-display text-xs text-muted-foreground mt-6">
-                  Don't have a PCP file? Generate one from your social accounts.
+                  Free • No account required • Uses public data only
                 </p>
               </div>
             </div>

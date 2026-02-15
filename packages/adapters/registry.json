@@ -1,0 +1,2607 @@
+{
+  "version": "1.0.2",
+  "last_updated": "2026-02-12T16:00:00.000Z",
+  "important_notice": "Most adapters can ONLY access the authenticated user's own data via OAuth. They CANNOT access arbitrary user data by username alone. See ADAPTER_LIMITATIONS.md for details.",
+  "packages": [
+    {
+      "name": "storage",
+      "package": "@pcp/storage",
+      "version": "1.0.0",
+      "status": "stable",
+      "type": "infrastructure",
+      "maintainer": "@pcp-team",
+      "description": "Multi-provider cloud storage for PCP files with S3, Cloudflare R2, and filesystem support",
+      "features": ["encryption", "sync", "etag", "versioning", "retry", "caching", "rate-limiting"],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/storage"
+      },
+      "documentation": "https://docs.pcp-protocol.dev/packages/storage"
+    },
+    {
+      "name": "sync",
+      "package": "@pcp/sync",
+      "version": "1.0.0",
+      "status": "stable",
+      "type": "infrastructure",
+      "maintainer": "@pcp-team",
+      "description": "Real-time WebSocket synchronization service for PCP files",
+      "features": ["websocket", "presence", "offline-queue", "merkle-tree", "reconnection", "backpressure"],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/sync"
+      },
+      "documentation": "https://docs.pcp-protocol.dev/packages/sync"
+    },
+    {
+      "name": "identity",
+      "package": "@pcp/identity",
+      "version": "1.0.0",
+      "status": "stable",
+      "type": "infrastructure",
+      "maintainer": "@pcp-team",
+      "description": "Identity verification service with ZK proofs and DID support",
+      "features": ["zk-proofs", "did", "claims", "trust-scoring", "platform-ownership"],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/identity"
+      },
+      "documentation": "https://docs.pcp-protocol.dev/packages/identity"
+    },
+    {
+      "name": "teams",
+      "package": "@pcp/teams",
+      "version": "1.0.0",
+      "status": "stable",
+      "type": "infrastructure",
+      "maintainer": "@pcp-team",
+      "description": "Team collaboration and access control with RBAC",
+      "features": ["rbac", "permissions", "roles", "resource-sharing", "invitations", "audit-logs"],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/teams"
+      },
+      "documentation": "https://docs.pcp-protocol.dev/packages/teams"
+    },
+    {
+      "name": "versioning",
+      "package": "@pcp/versioning",
+      "version": "1.0.0",
+      "status": "stable",
+      "type": "infrastructure",
+      "maintainer": "@pcp-team",
+      "description": "Git-based version control for PCP files with diff, merge, and rollback",
+      "features": ["git-wrapper", "diff-generation", "3-way-merge", "snapshots", "rollback", "branches"],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/versioning"
+      },
+      "documentation": "https://docs.pcp-protocol.dev/packages/versioning"
+    },
+    {
+      "name": "mobile-sdk-ios",
+      "package": "@pcp/mobile-sdk-ios",
+      "version": "1.0.0",
+      "status": "stable",
+      "type": "sdk",
+      "platform": "ios",
+      "maintainer": "@pcp-team",
+      "description": "Official iOS SDK for PCP Protocol with Swift and SwiftUI",
+      "features": ["storage", "sync", "inference", "encryption", "widgets", "live-activities", "app-clips"],
+      "requirements": {
+        "ios": "15.0+",
+        "xcode": "14.0+",
+        "swift": "5.7+",
+        "package_manager": "Swift Package Manager"
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/mobile-sdk-ios"
+      },
+      "distribution": "https://github.com/pcp-protocol/pcp-protocol-ios"
+    },
+    {
+      "name": "mobile-sdk-android",
+      "package": "@pcp/mobile-sdk-android",
+      "version": "1.0.0",
+      "status": "stable",
+      "type": "sdk",
+      "platform": "android",
+      "maintainer": "@pcp-team",
+      "description": "Official Android SDK for PCP Protocol with Kotlin and Coroutines",
+      "features": ["storage", "sync", "inference", "stateflow", "encryption", "okhttp"],
+      "requirements": {
+        "api": "21+",
+        "kotlin": "1.9+",
+        "gradle": "8.0+",
+        "package_manager": "Maven Central"
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/mobile-sdk-android"
+      },
+      "distribution": "https://repo.maven.apache.org/maven2/xyz/pcp/sdk/"
+    }
+  ],
+  "adapters": [
+    {
+      "name": "github",
+      "package": "@pcp/adapter-github",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "GitHub",
+        "website": "https://github.com",
+        "category": "development",
+        "documentation": "https://docs.github.com/en/rest"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://docs.github.com/en/developers/apps/building-oauth-apps"
+      },
+      "data_access": {
+        "description": "OAuth token grants access to YOUR own GitHub data only",
+        "what": "Your public profile, commits, issues, PRs, comments. Your private repos if token has repo scope.",
+        "cannot_access": "Anyone else's private data. Arbitrary user data without their token."
+      },
+      "rate_limit": {
+        "requests": 5000,
+        "window": "hour",
+        "documentation": "https://docs.github.com/en/rest/overview/rate-limits-for-the-rest-api"
+      },
+      "coverage": {
+        "data_types": ["commits", "issues", "pull_requests", "comments", "discussions"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/github"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/github/README.md"
+    },
+    {
+      "name": "twitter",
+      "package": "@pcp/adapter-twitter",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Twitter / X",
+        "website": "https://twitter.com",
+        "category": "social",
+        "documentation": "https://developer.twitter.com/en/docs/twitter-api"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developer.twitter.com/en/docs/authentication/oauth-2-0"
+      },
+      "data_access": {
+        "description": "Bearer token grants access to YOUR own Twitter data only",
+        "what": "Your tweets, replies, likes, retweets (last 3200 tweets). Profile info.",
+        "cannot_access": "DMs, protected tweets, anyone else's private data. Cannot scrape by username alone."
+      },
+      "rate_limit": {
+        "requests": 300,
+        "window": "3hours",
+        "documentation": "https://developer.twitter.com/en/docs/twitter-api/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["tweets", "replies", "likes", "retweets", "quotes"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/twitter"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/twitter/README.md"
+    },
+    {
+      "name": "reddit",
+      "package": "@pcp/adapter-reddit",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Reddit",
+        "website": "https://reddit.com",
+        "category": "social",
+        "documentation": "https://www.reddit.com/dev/api/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://www.reddit.com/dev/api/oauth"
+      },
+      "rate_limit": {
+        "requests": 60,
+        "window": "minute",
+        "documentation": "https://www.reddit.com/dev/api/#rate_limits"
+      },
+      "coverage": {
+        "data_types": ["posts", "comments", "upvotes", "subreddit_activity"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/reddit"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/reddit/README.md"
+    },
+    {
+      "name": "discord",
+      "package": "@pcp/adapter-discord",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Discord",
+        "website": "https://discord.com",
+        "category": "chat",
+        "documentation": "https://discord.com/developers/docs/intro"
+      },
+      "authentication": {
+        "type": "bot_token",
+        "documentation": "https://discord.com/developers/docs/topics/oauth2"
+      },
+      "data_access": {
+        "description": "Bot token grants access to servers where YOUR bot is invited only",
+        "what": "Messages from servers your bot has been added to. User profile data from those servers.",
+        "cannot_access": "Servers without your bot. Others' private DMs. Cannot access arbitrary servers."
+      },
+      "rate_limit": {
+        "requests": 50,
+        "window": "second",
+        "documentation": "https://discord.com/developers/docs/topics/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["messages", "reactions", "presence", "guild_activity"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": true
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/discord"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/discord/README.md"
+    },
+    {
+      "name": "youtube",
+      "package": "@pcp/adapter-youtube",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "YouTube",
+        "website": "https://youtube.com",
+        "category": "content",
+        "documentation": "https://developers.google.com/youtube/v3"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://developers.google.com/youtube/v3/guides/authentication"
+      },
+      "rate_limit": {
+        "requests": 10000,
+        "window": "day",
+        "documentation": "https://developers.google.com/youtube/v3/determine_quota_cost"
+      },
+      "coverage": {
+        "data_types": ["videos", "comments", "descriptions", "playlists", "channel_info"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/youtube"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/youtube/README.md"
+    },
+    {
+      "name": "stackexchange",
+      "package": "@pcp/adapter-stackexchange",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Stack Exchange",
+        "website": "https://stackexchange.com",
+        "category": "forum",
+        "documentation": "https://api.stackexchange.com/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://api.stackexchange.com/docs/authentication"
+      },
+      "rate_limit": {
+        "requests": 300,
+        "window": "day",
+        "documentation": "https://api.stackexchange.com/docs/throttle"
+      },
+      "coverage": {
+        "data_types": ["questions", "answers", "comments", "reputation"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/stackexchange"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/stackexchange/README.md"
+    },
+    {
+      "name": "mastodon",
+      "package": "@pcp/adapter-mastodon",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Mastodon",
+        "website": "https://joinmastodon.org",
+        "category": "social",
+        "documentation": "https://docs.joinmastodon.org/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://docs.joinmastodon.org/client/authorized"
+      },
+      "rate_limit": {
+        "requests": 300,
+        "window": "5minutes",
+        "documentation": "https://docs.joinmastodon.org/client/limitations"
+      },
+      "coverage": {
+        "data_types": ["toots", "replies", "boosts", "favorites"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/mastodon"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/mastodon/README.md"
+    },
+    {
+      "name": "bluesky",
+      "package": "@pcp/adapter-bluesky",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Bluesky",
+        "website": "https://bsky.app",
+        "category": "social",
+        "documentation": "https://docs.bsky.app/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://docs.bsky.app/docs/api/auth"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "https://docs.bsky.app/docs/api/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["posts", "likes", "follows"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/bluesky"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/bluesky/README.md"
+    },
+    {
+      "name": "linkedin",
+      "package": "@pcp/adapter-linkedin",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "LinkedIn",
+        "website": "https://linkedin.com",
+        "category": "professional",
+        "documentation": "https://learn.microsoft.com/en-us/linkedin/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+      },
+      "rate_limit": {
+        "requests": 500,
+        "window": "day",
+        "documentation": "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/api-limits"
+      },
+      "coverage": {
+        "data_types": ["profile", "posts", "comments", "connections"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/linkedin"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/linkedin/README.md"
+    },
+    {
+      "name": "telegram",
+      "package": "@pcp/adapter-telegram",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Telegram",
+        "website": "https://telegram.org",
+        "category": "chat",
+        "documentation": "https://core.telegram.org/bots/api"
+      },
+      "authentication": {
+        "type": "bot_token",
+        "documentation": "https://core.telegram.org/bots/features#botfather"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "second",
+        "documentation": "https://core.telegram.org/bots/faq#what-happens-if-i-send-requests-to-the-bot-api-too-frequently"
+      },
+      "coverage": {
+        "data_types": ["messages", "channels", "edited_messages", "forwarded_content"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": true,
+        "real_time": true
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/telegram"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/telegram/README.md"
+    },
+    {
+      "name": "slack",
+      "package": "@pcp/adapter-slack",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Slack",
+        "website": "https://slack.com",
+        "category": "chat",
+        "documentation": "https://api.slack.com/web-api"
+      },
+      "authentication": {
+        "type": "bot_token",
+        "documentation": "https://api.slack.com/authentication"
+      },
+      "rate_limit": {
+        "requests": 200,
+        "window": "minute",
+        "documentation": "https://api.slack.com/docs/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["messages", "threads", "reactions", "files", "channels"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": true
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/slack"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/slack/README.md"
+    },
+    {
+      "name": "twitch",
+      "package": "@pcp/adapter-twitch",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Twitch",
+        "website": "https://twitch.tv",
+        "category": "content",
+        "documentation": "https://dev.twitch.tv/docs/api/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://dev.twitch.tv/docs/authentication"
+      },
+      "rate_limit": {
+        "requests": 800,
+        "window": "minute",
+        "documentation": "https://dev.twitch.tv/docs/api/#rate-limits"
+      },
+      "coverage": {
+        "data_types": ["streams", "videos", "clips", "chat_messages", "channel_info"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": true
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/twitch"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/twitch/README.md"
+    },
+    {
+      "name": "pinterest",
+      "package": "@pcp/adapter-pinterest",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Pinterest",
+        "website": "https://pinterest.com",
+        "category": "social",
+        "documentation": "https://developers.pinterest.com/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.pinterest.com/docs/api/v5/#tag/Authentication"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "https://developers.pinterest.com/docs/api/v5/#tag/Authentication"
+      },
+      "coverage": {
+        "data_types": ["pins", "boards", "comments", "likes", "board_sections"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/pinterest"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/pinterest/README.md"
+    },
+    {
+      "name": "flickr",
+      "package": "@pcp/adapter-flickr",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Flickr",
+        "website": "https://flickr.com",
+        "category": "content",
+        "documentation": "https://www.flickr.com/services/api/"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://www.flickr.com/services/api/misc.api_keys.html"
+      },
+      "rate_limit": {
+        "requests": 3600,
+        "window": "hour",
+        "documentation": "https://www.flickr.com/services/api/flickr.reflection.getMethods.html"
+      },
+      "coverage": {
+        "data_types": ["photos", "comments", "favorites", "albums", "groups"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/flickr"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/flickr/README.md"
+    },
+    {
+      "name": "medium",
+      "package": "@pcp/adapter-medium",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Medium",
+        "website": "https://medium.com",
+        "category": "content",
+        "documentation": "https://medium.com/feed"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://github.com/Medium/medium-api-docs"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "RSS feed access, OAuth API varies"
+      },
+      "coverage": {
+        "data_types": ["posts", "publications", "comments", "highlights", "series"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": false,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/medium"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/medium/README.md"
+    },
+    {
+      "name": "gitlab",
+      "package": "@pcp/adapter-gitlab",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "GitLab",
+        "website": "https://gitlab.com",
+        "category": "development",
+        "documentation": "https://docs.gitlab.com/ee/api/"
+      },
+      "authentication": {
+        "type": "personal_token",
+        "documentation": "https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html"
+      },
+      "rate_limit": {
+        "requests": 2000,
+        "window": "minute",
+        "documentation": "https://docs.gitlab.com/ee/user/admin_area/settings/user_and_ip_rate_limits.html"
+      },
+      "coverage": {
+        "data_types": ["commits", "issues", "merge_requests", "comments", "snippets"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/gitlab"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/gitlab/README.md"
+    },
+    {
+      "name": "instagram",
+      "package": "@pcp/adapter-instagram",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Instagram",
+        "website": "https://instagram.com",
+        "category": "social",
+        "documentation": "https://developers.facebook.com/docs/instagram-api/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.facebook.com/docs/instagram-api/getting-started"
+      },
+      "rate_limit": {
+        "requests": 200,
+        "window": "hour",
+        "documentation": "https://developers.facebook.com/docs/graph-api/overview/rate-limiting"
+      },
+      "coverage": {
+        "data_types": ["posts", "stories", "comments", "likes", "reels"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/instagram"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/instagram/README.md"
+    },
+    {
+      "name": "minecraft",
+      "package": "@pcp/adapter-minecraft",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Minecraft",
+        "website": "https://minecraft.net",
+        "category": "gaming",
+        "documentation": "https://minecraft.fandom.com/wiki/Minecraft_Wiki"
+      },
+      "authentication": {
+        "type": "log_file",
+        "documentation": "https://minecraft.fandom.com/wiki/Debugging#server-log-files"
+      },
+      "rate_limit": {
+        "requests": 0,
+        "window": "n/a",
+        "documentation": "Local file parsing - no rate limit"
+      },
+      "coverage": {
+        "data_types": ["chat_logs", "player_stats", "achievements", "commands"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": false,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/minecraft"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/minecraft/README.md"
+    },
+    {
+      "name": "roblox",
+      "package": "@pcp/adapter-roblox",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Roblox",
+        "website": "https://roblox.com",
+        "category": "gaming",
+        "documentation": "https://create.roblox.com/docs"
+      },
+      "authentication": {
+        "type": "cookie",
+        "documentation": "https://create.roblox.com/docs"
+      },
+      "rate_limit": {
+        "requests": 60,
+        "window": "minute",
+        "documentation": "https://create.roblox.com/docs"
+      },
+      "coverage": {
+        "data_types": ["user_profiles", "games", "friends", "groups"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/roblox"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/roblox/README.md"
+    },
+    {
+      "name": "vrchat",
+      "package": "@pcp/adapter-vrchat",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "VRChat",
+        "website": "https://vrchat.com",
+        "category": "gaming",
+        "documentation": "https://docs.vrchat.com/"
+      },
+      "authentication": {
+        "type": "auth_token",
+        "documentation": "https://docs.vrchat.com/docs/api/authentication"
+      },
+      "rate_limit": {
+        "requests": 100,
+        "window": "minute",
+        "documentation": "https://docs.vrchat.com/docs/api/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["user_profiles", "worlds", "friends", "chat"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/vrchat"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/vrchat/README.md"
+    },
+    {
+      "name": "steam",
+      "package": "@pcp/adapter-steam",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Steam",
+        "website": "https://steampowered.com",
+        "category": "gaming",
+        "documentation": "https://steamcommunity.com/dev"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://steamcommunity.com/dev"
+      },
+      "rate_limit": {
+        "requests": 300,
+        "window": "minute",
+        "documentation": "Steam API: ~100k calls/day, conservative: 300/min"
+      },
+      "coverage": {
+        "data_types": ["games", "achievements", "reviews", "workshop_items"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/steam"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/steam/README.md"
+    },
+    {
+      "name": "xbox",
+      "package": "@pcp/adapter-xbox",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Xbox",
+        "website": "https://xbox.com",
+        "category": "gaming",
+        "documentation": "https://learn.microsoft.com/en-us/gaming/gdk/_content/gc/reference/live/cs"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://learn.microsoft.com/en-us/gaming/gdk/_content/gc/reference/live/cs"
+      },
+      "rate_limit": {
+        "requests": 200,
+        "window": "minute",
+        "documentation": "Xbox Live API: ~200 requests/min"
+      },
+      "coverage": {
+        "data_types": ["games", "achievements", "clips", "activity"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/xbox"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/xbox/README.md"
+    },
+    {
+      "name": "fortnite",
+      "package": "@pcp/adapter-fortnite",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Fortnite",
+        "website": "https://fortnite.com",
+        "category": "gaming",
+        "documentation": "https://fortnitetracker.com/"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "Third-party tracker APIs"
+      },
+      "rate_limit": {
+        "requests": 60,
+        "window": "minute",
+        "documentation": "Varies by tracker service"
+      },
+      "coverage": {
+        "data_types": ["player_stats", "match_history", "season_data"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/fortnite"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/fortnite/README.md"
+    },
+    {
+      "name": "signal",
+      "package": "@pcp/adapter-signal",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Signal",
+        "website": "https://signal.org",
+        "category": "chat",
+        "documentation": "https://support.signal.org/"
+      },
+      "authentication": {
+        "type": "local-export",
+        "documentation": "https://support.signal.org/hc/en-us/articles/360031908511"
+      },
+      "data_access": {
+        "description": "Reads from local Signal Desktop SQLite database - full private message access",
+        "what": "ALL messages (direct + group), reactions, attachments, contacts. Conversation metadata including timestamps and read status.",
+        "cannot_access": "Others' Signal data without their exported database file. Requires manual export/import."
+      },
+      "rate_limit": {
+        "requests": 0,
+        "window": "n/a",
+        "documentation": "Local database processing - no rate limit"
+      },
+      "coverage": {
+        "data_types": ["messages", "group_chats", "attachments", "contacts"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": false,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/signal"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/signal/README.md"
+    },
+    {
+      "name": "tiktok",
+      "package": "@pcp/adapter-tiktok",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "TikTok",
+        "website": "https://tiktok.com",
+        "category": "social",
+        "documentation": "https://developers.tiktok.com/"
+      },
+      "authentication": {
+        "type": "session_cookie",
+        "documentation": "Web scraping approach - no official public API"
+      },
+      "data_access": {
+        "description": "Public data scraping only - no official API access. Fragile and may violate ToS.",
+        "what": "Public videos, comments, likes, shares. User profile info from public pages only.",
+        "cannot_access": "Private videos, friends-only content, anyone's private data. Very limited access."
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Conservative limit for web scraping"
+      },
+      "coverage": {
+        "data_types": ["videos", "comments", "likes", "shares", "user_profile"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/tiktok"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/tiktok/README.md"
+    },
+    {
+      "name": "whatsapp",
+      "package": "@pcp/adapter-whatsapp",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "WhatsApp",
+        "website": "https://whatsapp.com",
+        "category": "chat",
+        "documentation": "https://faq.whatsapp.com/general/how-to-save-and-export-your-chat-history"
+      },
+      "authentication": {
+        "type": "local-export",
+        "documentation": "https://faq.whatsapp.com/general/how-to-save-and-export-your-chat-history"
+      },
+      "rate_limit": {
+        "requests": 0,
+        "window": "n/a",
+        "documentation": "Local file processing - no rate limit"
+      },
+      "coverage": {
+        "data_types": ["messages", "group_chats", "timestamps", "contact_info"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": false,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/whatsapp"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/whatsapp/README.md"
+    },
+    {
+      "name": "gmail",
+      "package": "@pcp/adapter-gmail",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Gmail",
+        "website": "https://gmail.com",
+        "category": "email",
+        "documentation": "https://developers.google.com/gmail/api/guides/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.google.com/gmail/api/quickstart/nodejs"
+      },
+      "rate_limit": {
+        "requests": 250,
+        "window": "day",
+        "documentation": "https://developers.google.com/gmail/api/guides/quota"
+      },
+      "coverage": {
+        "data_types": ["messages", "threads", "drafts", "labels"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/gmail"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/gmail/README.md"
+    },
+    {
+      "name": "outlook",
+      "package": "@pcp/adapter-outlook",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Outlook",
+        "website": "https://outlook.com",
+        "category": "email",
+        "documentation": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://learn.microsoft.com/en-us/graph/auth/"
+      },
+      "rate_limit": {
+        "requests": 20000,
+        "window": "10minutes",
+        "documentation": "https://learn.microsoft.com/en-us/graph/throttling"
+      },
+      "coverage": {
+        "data_types": ["messages", "calendar", "contacts", "tasks"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/outlook"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/outlook/README.md"
+    },
+    {
+      "name": "behance",
+      "package": "@pcp/adapter-behance",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Behance",
+        "website": "https://behance.net",
+        "category": "professional",
+        "documentation": "https://www.behance.net/dev/"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "Web scraping approach - no official public API"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Conservative limit for web scraping"
+      },
+      "coverage": {
+        "data_types": ["projects", "comments", "likes", "followers", "user_profile"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/behance"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/behance/README.md"
+    },
+    {
+      "name": "threads",
+      "package": "@pcp/adapter-threads",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Threads",
+        "website": "https://threads.net",
+        "category": "social",
+        "documentation": "https://developers.facebook.com/docs/threads"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.facebook.com/docs/threads/getting-started"
+      },
+      "rate_limit": {
+        "requests": 200,
+        "window": "hour",
+        "documentation": "https://developers.facebook.com/docs/graph-api/usage/rate-limiting"
+      },
+      "coverage": {
+        "data_types": ["posts", "replies", "quotes", "media"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/threads"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/threads/README.md"
+    },
+    {
+      "name": "tumblr",
+      "package": "@pcp/adapter-tumblr",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Tumblr",
+        "website": "https://tumblr.com",
+        "category": "social",
+        "documentation": "https://www.tumblr.com/docs/en/api_agreement"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://www.tumblr.com/oauth/apps"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "https://www.tumblr.com/docs/en/api_agreement"
+      },
+      "coverage": {
+        "data_types": ["posts", "reblogs", "notes", "likes"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/tumblr"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/tumblr/README.md"
+    },
+    {
+      "name": "bitbucket",
+      "package": "@pcp/adapter-bitbucket",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Bitbucket",
+        "website": "https://bitbucket.org",
+        "category": "development",
+        "documentation": "https://developer.atlassian.com/cloud/bitbucket/rest/api"
+      },
+      "authentication": {
+        "type": "basic_auth",
+        "documentation": "https://support.atlassian.com/bitbucket/cloud/docs/app-passwords"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "https://developer.atlassian.com/cloud/bitbucket/rest/api/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["commits", "pull_requests", "issues", "comments"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/bitbucket"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/bitbucket/README.md"
+    },
+    {
+      "name": "vimeo",
+      "package": "@pcp/adapter-vimeo",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Vimeo",
+        "website": "https://vimeo.com",
+        "category": "content",
+        "documentation": "https://developer.vimeo.com/api/reference"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developer.vimeo.com/api/guides/start"
+      },
+      "rate_limit": {
+        "requests": 100,
+        "window": "minute",
+        "documentation": "https://developer.vimeo.com/api/guides/rate-limit"
+      },
+      "coverage": {
+        "data_types": ["videos", "comments", "likes", "channels"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/vimeo"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/vimeo/README.md"
+    },
+    {
+      "name": "soundcloud",
+      "package": "@pcp/adapter-soundcloud",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "SoundCloud",
+        "website": "https://soundcloud.com",
+        "category": "content",
+        "documentation": "https://developers.soundcloud.com/docs/api/reference"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.soundcloud.com/docs/api/reference#authentication"
+      },
+      "rate_limit": {
+        "requests": 500,
+        "window": "hour",
+        "documentation": "https://developers.soundcloud.com/docs/api/reference#rate-limits"
+      },
+      "coverage": {
+        "data_types": ["tracks", "comments", "likes", "playlists"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/soundcloud"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/soundcloud/README.md"
+    },
+    {
+      "name": "spotify",
+      "package": "@pcp/adapter-spotify",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Spotify",
+        "website": "https://spotify.com",
+        "category": "content",
+        "documentation": "https://developer.spotify.com/documentation/web-api"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developer.spotify.com/documentation/web-api/concepts/authorization"
+      },
+      "rate_limit": {
+        "requests": 180,
+        "window": "10minutes",
+        "documentation": "https://developer.spotify.com/documentation/web-api/concepts/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["tracks", "playlists", "artists", "albums"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/spotify"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/spotify/README.md"
+    },
+    {
+      "name": "snapchat",
+      "package": "@pcp/adapter-snapchat",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Snapchat",
+        "website": "https://snapchat.com",
+        "category": "social",
+        "documentation": "https://developer.snapchat.com/docs"
+      },
+      "authentication": {
+        "type": "session_token",
+        "documentation": "https://developer.snapchat.com/docs"
+      },
+      "rate_limit": {
+        "requests": 0,
+        "window": "n/a",
+        "documentation": "Local data processing - no rate limit"
+      },
+      "coverage": {
+        "data_types": ["stories", "memories", "conversations", "spots"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": false,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/snapchat"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/snapchat/README.md"
+    },
+    {
+      "name": "codeberg",
+      "package": "@pcp/adapter-codeberg",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Codeberg",
+        "website": "https://codeberg.org",
+        "category": "development",
+        "documentation": "https://codeberg.org/api/v1/"
+      },
+      "authentication": {
+        "type": "access_token",
+        "documentation": "https://codeberg.org/user/settings/applications"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "https://codeberg.org/api/v1/"
+      },
+      "coverage": {
+        "data_types": ["commits", "issues", "pull_requests", "comments"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/codeberg"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/codeberg/README.md"
+    },
+    {
+      "name": "strava",
+      "package": "@pcp/adapter-strava",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Strava",
+        "website": "https://strava.com",
+        "category": "fitness",
+        "documentation": "https://developers.strava.com/docs/reference/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.strava.com/docs/getting-started"
+      },
+      "rate_limit": {
+        "requests": 100,
+        "window": "15minutes",
+        "documentation": "https://developers.strava.com/docs/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["activities", "routes", "comments", "stats"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/strava"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/strava/README.md"
+    },
+    {
+      "name": "oura",
+      "package": "@pcp/adapter-oura",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Oura Ring",
+        "website": "https://ouraring.com",
+        "category": "health",
+        "documentation": "https://cloud.ouraring.com/docs/authentication"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://cloud.ouraring.com/docs/authentication"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "day",
+        "documentation": "https://cloud.ouraring.com/docs/rate-limits"
+      },
+      "coverage": {
+        "data_types": ["sleep", "activity", "readiness", "heart_rate", "workouts", "tags"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/oura"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/oura/README.md"
+    },
+    {
+      "name": "whoop",
+      "package": "@pcp/adapter-whoop",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Whoop",
+        "website": "https://whoop.com",
+        "category": "health",
+        "documentation": "https://developer.whoop.com/docs/developing-guide"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developer.whoop.com/docs/developing-guide"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "15minutes",
+        "documentation": "https://developer.whoop.com/docs/developing-guide"
+      },
+      "coverage": {
+        "data_types": ["cycles", "sleep", "workouts", "body_metrics", "journal"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/whoop"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/whoop/README.md"
+    },
+    {
+      "name": "fitbit",
+      "package": "@pcp/adapter-fitbit",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Fitbit",
+        "website": "https://fitbit.com",
+        "category": "health",
+        "documentation": "https://dev.fitbit.com/build/reference/web-api/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://dev.fitbit.com/build/reference/web-api/oauth2/"
+      },
+      "rate_limit": {
+        "requests": 150,
+        "window": "hour",
+        "documentation": "https://dev.fitbit.com/build/reference/web-api/#rate-limiting"
+      },
+      "coverage": {
+        "data_types": ["activities", "sleep", "heart_rate", "weight", "badges", "friends"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/fitbit"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/fitbit/README.md"
+    },
+    {
+      "name": "notion",
+      "package": "@pcp/adapter-notion",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Notion",
+        "website": "https://notion.so",
+        "category": "productivity",
+        "documentation": "https://developers.notion.com/reference/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.notion.com/docs/authorization"
+      },
+      "rate_limit": {
+        "requests": 3,
+        "window": "second",
+        "documentation": "https://developers.notion.com/reference/intro"
+      },
+      "coverage": {
+        "data_types": ["pages", "databases", "blocks", "content"],
+        "user_content": true,
+        "public_data": false,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/notion"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/notion/README.md"
+    },
+    {
+      "name": "devto",
+      "package": "@pcp/adapter-devto",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "DEV.to",
+        "website": "https://dev.to",
+        "category": "development",
+        "documentation": "https://developers.forem.com/api"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://dev.to/settings/api-keys"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "https://developers.forem.com/api/#section/Rate-limiting"
+      },
+      "coverage": {
+        "data_types": ["posts", "comments", "user_profile"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/devto"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/devto/README.md"
+    },
+    {
+      "name": "hackernews",
+      "package": "@pcp/adapter-hackernews",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Hacker News",
+        "website": "https://news.ycombinator.com",
+        "category": "forum",
+        "documentation": "https://github.com/HackerNews/API"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public API, no authentication required"
+      },
+      "rate_limit": {
+        "requests": 10000,
+        "window": "day",
+        "documentation": "https://github.com/HackerNews/API"
+      },
+      "coverage": {
+        "data_types": ["submissions", "comments", "upvoted"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/hackernews"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/hackernews/README.md"
+    },
+    {
+      "name": "wordpress",
+      "package": "@pcp/adapter-wordpress",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "WordPress",
+        "website": "https://wordpress.org",
+        "category": "content",
+        "documentation": "https://developer.wordpress.org/rest-api/"
+      },
+      "authentication": {
+        "type": "basic_auth",
+        "documentation": "https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/"
+      },
+      "rate_limit": {
+        "requests": 100,
+        "window": "minute",
+        "documentation": "Site-specific, no global rate limit"
+      },
+      "coverage": {
+        "data_types": ["posts", "pages", "comments", "media"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/wordpress"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/wordpress/README.md"
+    },
+    {
+      "name": "facebook",
+      "package": "@pcp/adapter-facebook",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Facebook",
+        "website": "https://facebook.com",
+        "category": "social",
+        "documentation": "https://developers.facebook.com/docs/graph-api/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://developers.facebook.com/docs/facebook-login/access-tokens/"
+      },
+      "rate_limit": {
+        "requests": 200,
+        "window": "hour",
+        "documentation": "https://developers.facebook.com/docs/graph-api/overview/rate-limiting/"
+      },
+      "coverage": {
+        "data_types": ["posts", "comments", "reactions"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/facebook"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/facebook/README.md"
+    },
+    {
+      "name": "substack",
+      "package": "@pcp/adapter-substack",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Substack",
+        "website": "https://substack.com",
+        "category": "content",
+        "documentation": "RSS feed access"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public RSS feeds, no authentication required"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "Polite scraping recommended"
+      },
+      "coverage": {
+        "data_types": ["posts", "newsletters"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": false,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/substack"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/substack/README.md"
+    },
+    {
+      "name": "discourse",
+      "package": "@pcp/adapter-discourse",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Discourse",
+        "website": "https://discourse.org",
+        "category": "forum",
+        "documentation": "https://docs.discourse.org/"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://docs.discourse.org/#/api"
+      },
+      "rate_limit": {
+        "requests": 100,
+        "window": "minute",
+        "documentation": "Site-specific rate limits"
+      },
+      "coverage": {
+        "data_types": ["posts", "comments", "topics"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": true,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/discourse"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/discourse/README.md"
+    },
+    {
+      "name": "phpbb",
+      "package": "@pcp/adapter-phpbb",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "phpBB",
+        "website": "https://phpbb.com",
+        "category": "forum",
+        "documentation": "Web scraping (no native API)"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public access via web scraping"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Polite scraping required"
+      },
+      "coverage": {
+        "data_types": ["posts", "comments"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/phpbb"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/phpbb/README.md"
+    },
+    {
+      "name": "xenforo",
+      "package": "@pcp/adapter-xenforo",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "XenForo",
+        "website": "https://xenforo.com",
+        "category": "forum",
+        "documentation": "Web scraping (no public API)"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public access via web scraping"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Polite scraping required"
+      },
+      "coverage": {
+        "data_types": ["posts", "comments"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/xenforo"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/xenforo/README.md"
+    },
+    {
+      "name": "codewars",
+      "package": "@pcp/adapter-codewars",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Codewars",
+        "website": "https://codewars.com",
+        "category": "development",
+        "documentation": "https://dev.codewars.com/"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://dev.codewars.com/#user-settings-api-key"
+      },
+      "rate_limit": {
+        "requests": 500,
+        "window": "hour",
+        "documentation": "https://dev.codewars.com/#"
+      },
+      "coverage": {
+        "data_types": ["completed_challenges", "authored_challenges", "user_stats"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/codewars"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/codewars/README.md"
+    },
+    {
+      "name": "leetcode",
+      "package": "@pcp/adapter-leetcode",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "LeetCode",
+        "website": "https://leetcode.com",
+        "category": "development",
+        "documentation": "https://leetcode.com/graphql/"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public GraphQL API for most data"
+      },
+      "rate_limit": {
+        "requests": 500,
+        "window": "hour",
+        "documentation": "No official rate limit published"
+      },
+      "coverage": {
+        "data_types": ["solved_problems", "submissions", "discussions"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/leetcode"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/leetcode/README.md"
+    },
+    {
+      "name": "epic-games",
+      "package": "@pcp/adapter-epic-games",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Epic Games",
+        "website": "https://epicgames.com",
+        "category": "gaming",
+        "documentation": "https://dev.epicgames.com/docs/"
+      },
+      "authentication": {
+        "type": "oauth2",
+        "documentation": "https://dev.epicgames.com/docs/services/"
+      },
+      "rate_limit": {
+        "requests": 1000,
+        "window": "hour",
+        "documentation": "Epic Games Services API"
+      },
+      "coverage": {
+        "data_types": ["game_library", "achievements", "friends"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": true
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/epic-games"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/epic-games/README.md"
+    },
+    {
+      "name": "goodreads",
+      "package": "@pcp/adapter-goodreads",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Goodreads",
+        "website": "https://goodreads.com",
+        "category": "content",
+        "documentation": "Web scraping (API deprecated)"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public access via web scraping"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Polite scraping required"
+      },
+      "coverage": {
+        "data_types": ["books", "reviews", "reading_activity"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/goodreads"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/goodreads/README.md"
+    },
+    {
+      "name": "letterboxd",
+      "package": "@pcp/adapter-letterboxd",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Letterboxd",
+        "website": "https://letterboxd.com",
+        "category": "content",
+        "documentation": "Web scraping"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public access via web scraping"
+      },
+      "rate_limit": {
+        "requests": 40,
+        "window": "minute",
+        "documentation": "Polite scraping required"
+      },
+      "coverage": {
+        "data_types": ["films", "reviews", "watchlist"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/letterboxd"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/letterboxd/README.md"
+    },
+    {
+      "name": "yelp",
+      "package": "@pcp/adapter-yelp",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Yelp",
+        "website": "https://yelp.com",
+        "category": "professional",
+        "documentation": "https://www.yelp.com/developers/documentation/v3"
+      },
+      "authentication": {
+        "type": "api_key",
+        "documentation": "https://www.yelp.com/developers/documentation/v3/authentication"
+      },
+      "rate_limit": {
+        "requests": 5000,
+        "window": "day",
+        "documentation": "https://www.yelp.com/developers/documentation/v3/rate_limiting"
+      },
+      "coverage": {
+        "data_types": ["reviews", "businesses"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": true,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/yelp"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/yelp/README.md"
+    },
+    {
+      "name": "tripadvisor",
+      "package": "@pcp/adapter-tripadvisor",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "TripAdvisor",
+        "website": "https://tripadvisor.com",
+        "category": "content",
+        "documentation": "Web scraping"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public access via web scraping"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Polite scraping required"
+      },
+      "coverage": {
+        "data_types": ["reviews", "ratings", "destinations"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/tripadvisor"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/tripadvisor/README.md"
+    },
+    {
+      "name": "quora",
+      "package": "@pcp/adapter-quora",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Quora",
+        "website": "https://quora.com",
+        "category": "forum",
+        "documentation": "Web scraping"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public access via web scraping"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Polite scraping required"
+      },
+      "coverage": {
+        "data_types": ["answers", "questions", "upvotes"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/quora"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/quora/README.md"
+    },
+    {
+      "name": "askfm",
+      "package": "@pcp/adapter-askfm",
+      "version": "1.0.0",
+      "status": "stable",
+      "maintainer": "@pcp-team",
+      "platform": {
+        "name": "Ask.fm",
+        "website": "https://ask.fm",
+        "category": "social",
+        "documentation": "Web scraping"
+      },
+      "authentication": {
+        "type": "none",
+        "documentation": "Public access via web scraping"
+      },
+      "rate_limit": {
+        "requests": 30,
+        "window": "minute",
+        "documentation": "Polite scraping required"
+      },
+      "coverage": {
+        "data_types": ["answers", "questions", "likes"],
+        "user_content": true,
+        "public_data": true,
+        "private_data": false
+      },
+      "features": {
+        "pagination": true,
+        "search": false,
+        "webhooks": false,
+        "real_time": false
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "directory": "packages/adapters/askfm"
+      },
+      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/askfm/README.md"
+    }
+  ],
+  "categories": {
+    "social": {
+      "name": "Social Media",
+      "description": "Social networking platforms",
+      "count": 11,
+      "adapters": ["twitter", "reddit", "mastodon", "bluesky", "pinterest", "instagram", "tiktok", "threads", "tumblr", "snapchat", "facebook", "askfm"]
+    },
+    "development": {
+      "name": "Development",
+      "description": "Developer platforms and tools",
+      "count": 6,
+      "adapters": ["github", "gitlab", "bitbucket", "codeberg", "devto", "codewars", "leetcode"]
+    },
+    "forum": {
+      "name": "Forums",
+      "description": "Forum and discussion platforms",
+      "count": 5,
+      "adapters": ["stackexchange", "hackernews", "discourse", "phpbb", "xenforo", "quora"]
+    },
+    "chat": {
+      "name": "Chat & Messaging",
+      "description": "Real-time messaging platforms",
+      "count": 5,
+      "adapters": ["discord", "telegram", "slack", "whatsapp", "signal"]
+    },
+    "content": {
+      "name": "Content Platforms",
+      "description": "Blogging and content creation",
+      "count": 11,
+      "adapters": ["youtube", "flickr", "medium", "twitch", "vimeo", "soundcloud", "spotify", "wordpress", "substack", "goodreads", "letterboxd", "tripadvisor"]
+    },
+    "professional": {
+      "name": "Professional",
+      "description": "Professional networking and services",
+      "count": 3,
+      "adapters": ["linkedin", "behance", "yelp"]
+    },
+    "gaming": {
+      "name": "Gaming",
+      "description": "Gaming and streaming platforms",
+      "count": 7,
+      "adapters": ["minecraft", "roblox", "vrchat", "fortnite", "steam", "xbox", "epic-games"]
+    },
+    "email": {
+      "name": "Email",
+      "description": "Email providers",
+      "count": 2,
+      "adapters": ["gmail", "outlook"]
+    },
+    "fitness": {
+      "name": "Fitness & Health",
+      "description": "Fitness tracking and health platforms",
+      "count": 4,
+      "adapters": ["strava", "oura", "whoop", "fitbit"]
+    },
+    "productivity": {
+      "name": "Productivity",
+      "description": "Productivity and note-taking platforms",
+      "count": 1,
+      "adapters": ["notion"]
+    }
+  },
+  "statistics": {
+    "total_adapters": 60,
+    "stable_adapters": 60,
+    "beta_adapters": 0,
+    "experimental_adapters": 0,
+    "deprecated_adapters": 0,
+    "categories_with_adapters": 10,
+    "total_categories": 10,
+    "completion_percentage": 100,
+    "total_packages": 66,
+    "infrastructure_packages": 6,
+    "sdk_packages": 2,
+    "platform_breakdown": {
+      "ios": 1,
+      "android": 1,
+      "web": 4
+    }
+  },
+  "metadata": {
+    "project_name": "PCP Protocol",
+    "project_url": "https://github.com/pcp-protocol/pcp-protocol",
+    "documentation_url": "https://docs.pcp-protocol.dev",
+    "api_version": "1.0.0",
+    "schema_version": "1.0.0"
+  }
+}

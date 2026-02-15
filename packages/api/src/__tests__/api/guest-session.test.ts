@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
-import { testContext, cleanupTestServer } from '../../helpers'
+import { testContext, cleanupTestServer } from '../helpers'
 
 describe('Guest Session API', () => {
   beforeAll(async () => {

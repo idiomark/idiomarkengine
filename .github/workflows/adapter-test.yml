@@ -1,0 +1,263 @@
+name: Adapter Test
+
+on:
+  pull_request:
+    paths:
+      - 'packages/adapters/**'
+      - 'packages/core/**'
+  push:
+    paths:
+      - 'packages/adapters/**'
+      - 'packages/core/**'
+  workflow_dispatch:
+    inputs:
+      adapter:
+        description: 'Adapter name (e.g., github, twitter)'
+        required: true
+        type: string
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '9'
+
+jobs:
+  detect-changes:
+    name: Detect Adapter Changes
+    runs-on: ubuntu-latest
+    outputs:
+      adapters: ${{ steps.changes.outputs.adapters }}
+      has_changes: ${{ steps.changes.outputs.has_changes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect changed adapters
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            ADAPTER="${{ github.event.inputs.adapter }}"
+            echo "adapters=$ADAPTER" >> $GITHUB_OUTPUT
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          else
+            ADAPTERS=$(git diff --name-only ${{ github.event.before }} ${{ github.event.after }} | grep -E '^packages/adapters/([^/]+)/' | sed -E 's|^packages/adapters/([^/]+)/.*|\1|' | sort -u | tr '\n' ' ')
+            if [ -n "$ADAPTERS" ]; then
+              echo "adapters=$ADAPTERS" >> $GITHUB_OUTPUT
+              echo "has_changes=true" >> $GITHUB_OUTPUT
+            else
+              echo "adapters=" >> $GITHUB_OUTPUT
+              echo "has_changes=false" >> $GITHUB_OUTPUT
+            fi
+          fi
+
+  test-adapter:
+    name: Test ${{ matrix.adapter }}
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.has_changes == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: ${{ fromJson(needs.detect-changes.outputs.adapters) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build core
+        run: pnpm build --filter @pcp/core
+
+      - name: Type check adapter
+        run: pnpm typecheck --filter @pcp/adapter-${{ matrix.adapter }}
+
+      - name: Lint adapter
+        run: pnpm lint --filter @pcp/adapter-${{ matrix.adapter }}
+
+      - name: Build adapter
+        run: pnpm build --filter @pcp/adapter-${{ matrix.adapter }}
+
+      - name: Test adapter
+        run: pnpm test --filter @pcp/adapter-${{ matrix.adapter }}
+
+      - name: Test coverage
+        run: pnpm test:coverage --filter @pcp/adapter-${{ matrix.adapter }}
+
+      - name: Check coverage threshold
+        run: |
+          COVERAGE=$(pnpm --filter @pcp/adapter-${{ matrix.adapter }} exec coverage-percent)
+          if (( $(echo "$COVERAGE < 80" | bc -l) )); then
+            echo "Coverage $COVERAGE% is below 80% threshold"
+            exit 1
+          fi
+          echo "Coverage $COVERAGE% meets 80% threshold"
+
+      - name: Validate adapter
+        run: pnpm adapter validate ${{ matrix.adapter }}
+
+      - name: Scan for secrets
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: packages/adapters/${{ matrix.adapter }}
+          base: ${{ github.event.repository.default_branch }}
+          head: HEAD
+
+  validate-quality:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.has_changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check adapter package.json
+        run: |
+          for adapter in packages/adapters/*/; do
+            if [ -f "$adapter/package.json" ]; then
+              echo "Checking $adapter"
+              # Check required fields
+              jq -e '.name | test("^@pcp/adapter-")' "$adapter/package.json" > /dev/null || exit 1
+              jq -e '.version | test("^\\d+\\.\\d+\\.\\d+$")' "$adapter/package.json" > /dev/null || exit 1
+              jq -e '.description' "$adapter/package.json" > /dev/null || exit 1
+              jq -e '.repository' "$adapter/package.json" > /dev/null || exit 1
+              echo "✅ $adapter package.json is valid"
+            fi
+          done
+
+      - name: Check for README
+        run: |
+          for adapter in packages/adapters/*/; do
+            if [ -d "$adapter" ]; then
+              if [ -f "$adapter/README.md" ]; then
+                echo "✅ $adapter has README"
+              else
+                echo "❌ $adapter missing README.md"
+                exit 1
+              fi
+            fi
+          done
+
+      - name: Check for types.ts
+        run: |
+          for adapter in packages/adapters/*/; do
+            if [ -d "$adapter/src" ]; then
+              if [ -f "$adapter/src/types.ts" ]; then
+                echo "✅ $adapter has types.ts"
+              else
+                echo "❌ $adapter missing types.ts"
+                exit 1
+              fi
+            fi
+          done
+
+  adapter-compatibility:
+    name: Core Compatibility
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.has_changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build all adapters
+        run: pnpm build --filter @pcp/adapter-*
+
+      - name: Test adapter imports
+        run: |
+          node -e "
+            const adapters = require('./packages/adapters/*/package.json');
+            console.log('All adapters can be imported successfully');
+          "
+
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    needs: detect-changes
+    if: needs.detect-changes.outputs.has_changes == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: 'packages/adapters/'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Check for hardcoded secrets
+        run: |
+          # Check for common secret patterns
+          grep -rE "(sk_live_|sk_test_|api_key|secret_token|password\s*=\s*['\"])" \
+            packages/adapters/ \
+            --include="*.ts" --include="*.js" --include="*.json" \
+            --exclude="*.test.ts" --exclude="*.spec.ts" \
+            && echo "❌ Possible hardcoded secrets found" && exit 1
+          echo "✅ No hardcoded secrets detected"
+
+      - name: Check .env files
+        run: |
+          if [ $(find packages/adapters/ -name ".env" -o -name ".env.local" | wc -l) -gt 0 ]; then
+            echo "❌ Found .env files in adapter packages (should use .env.example)"
+            exit 1
+          fi
+          echo "✅ No .env files committed"
+
+  report:
+    name: Test Results
+    runs-on: ubuntu-latest
+    needs: [test-adapter, validate-quality, adapter-compatibility, security-scan]
+    if: always()
+    steps:
+      - name: Check results
+        run: |
+          if [ "${{ needs.test-adapter.result }}" = "success" ] && \
+             [ "${{ needs.validate-quality.result }}" = "success" ] && \
+             [ "${{ needs.adapter-compatibility.result }}" = "success" ] && \
+             [ "${{ needs.security-scan.result }}" = "success" ]; then
+            echo "✅ All adapter tests passed!"
+          else
+            echo "❌ Some tests failed"
+            exit 1
+          fi

@@ -1,0 +1,29 @@
+{
+  "name": "@pcp/mobile-sdk-ios",
+  "version": "0.1.0",
+  "description": "iOS SDK for PCP personality storage and inference",
+  "type": "module",
+  "main": "./Sources/PCPSDK.swift",
+  "exports": {
+    ".": {
+      "types": "./Sources/PCPSDK.swift"
+    }
+  },
+  "files": ["Sources"],
+  "scripts": {
+    "build": "xcodebuild -scheme PCPSDK -sdk mac-silicon",
+    "test": "xcodebuild test -scheme PCPSDK -sdk mac-silicon -destination 'platform=iOS Simulator,name=iPhone 16'",
+    "lint": "swiftlint Sources/**/*.swift --strict",
+    "format": "swiftformat Sources/**/*.swift",
+    "typecheck": "swift -type-check Sources/**/*.swift"
+  },
+  "dependencies": {
+    "@pcp/storage": "workspace:*",
+    "@pcp/sync": "workspace:*",
+    "@pcp/inference": "workspace:*"
+  },
+  "devDependencies": {},
+  "peerDependencies": {
+    "ios": "*"
+  }
+}

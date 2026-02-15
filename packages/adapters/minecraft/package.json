@@ -1,0 +1,47 @@
+{
+  "name": "@pcp/adapter-minecraft",
+  "version": "1.0.0",
+  "description": "Minecraft adapter for PCP - extracts personality from server logs and chat",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pcp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "tsup": "^8.4.0",
+    "vitest": "^3.0.7",
+    "eslint": "^9.18.0"
+  },
+  "keywords": [
+    "pcp",
+    "adapter",
+    "minecraft",
+    "gaming",
+    "personality",
+    "extraction"
+  ],
+  "author": "PCP Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "directory": "packages/adapters/minecraft"
+  }
+}

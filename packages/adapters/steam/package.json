@@ -1,0 +1,32 @@
+{
+  "name": "@pcp/adapter-steam",
+  "version": "1.0.0",
+  "description": "Steam adapter for PCP Protocol - Fetches game library, achievements, reviews, and profile data",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "pcp",
+    "steam",
+    "gaming",
+    "adapter",
+    "personality",
+    "games"
+  ],
+  "author": "@pcp-team",
+  "license": "MIT",
+  "dependencies": {
+    "@pcp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}

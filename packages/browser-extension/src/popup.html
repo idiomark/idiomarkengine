@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCP Personality Injector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+        </svg>
+        <span>PCP</span>
+      </div>
+      <div class="status" id="status">
+        <span class="status-dot"></span>
+        <span class="status-text">Checking...</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Platform Detection -->
+      <section class="section platform-info" id="platformInfo">
+        <div class="platform-card">
+          <div class="platform-icon" id="platformIcon">?</div>
+          <div class="platform-details">
+            <div class="platform-name" id="platformName">Detecting platform...</div>
+            <div class="platform-status" id="platformStatus"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Profile -->
+      <section class="section" id="activeProfileSection" style="display: none;">
+        <h3 class="section-title">Active Personality</h3>
+        <div class="active-profile" id="activeProfile">
+          <!-- Populated by JS -->
+        </div>
+        <button class="btn btn-secondary btn-full" id="clearBtn">
+          Clear Personality
+        </button>
+      </section>
+
+      <!-- Profile Selection -->
+      <section class="section">
+        <div class="section-header">
+          <h3 class="section-title">Select Personality</h3>
+          <button type="button" class="btn-icon" id="createProfileBtn" title="Create New Profile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+        </div>
+        <div class="profile-list" id="profileList">
+          <div class="loading">Loading profiles...</div>
+        </div>
+      </section>
+
+      <!-- Import Profile -->
+      <section class="section">
+        <h3 class="section-title">Import Profile</h3>
+        <div class="import-section">
+          <input type="file" id="fileInput" accept=".pcp,.pcp.json,.json" style="display: none;">
+          <button class="btn btn-outline btn-full" id="importBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            Import .pcp File
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="https://github.com/pcp-protocol/pcp-protocol" target="_blank" class="link">
+        View Documentation
+      </a>
+    </footer>
+
+    <!-- Profile Editor Modal -->
+    <div id="profileEditorModal" class="modal-overlay" style="display: none;">
+      <div class="modal-content">
+        <button type="button" class="modal-close" id="closeEditorBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <pcp-profile-editor id="profileEditor"></pcp-profile-editor>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="components/index.ts"></script>
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>

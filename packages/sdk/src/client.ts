@@ -1,11 +1,12 @@
 /**
  * PCP Client
  *
+ * @deprecated Use PCPSDK instead. This class is kept for backward compatibility.
+ *
  * Main client for interacting with PCP services
  */
 
-import type { PCPClientOptions, GenerateOptions, GenerateResponse } from './types'
-import { generatePrompt } from './prompt'
+import type { PCPClientOptions } from './index'
 
 export class PCPClient {
   private options: Required<PCPClientOptions>
@@ -18,10 +19,11 @@ export class PCPClient {
     }
   }
 
-  async generate(options: GenerateOptions): Promise<GenerateResponse> {
+  async generate(options: any): Promise<any> {
     const { message, personality, temperature = 0.7, maxTokens = 500 } = options
 
     // Generate the personality-enhanced prompt
+    const { generatePrompt } = require('./prompt')
     const prompt = generatePrompt(message, personality)
 
     // TODO: Implement actual API call

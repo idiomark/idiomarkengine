@@ -8,9 +8,9 @@ build/
 *.tsbuildinfo
 
 # Environment files
-.env
-.env.local
-.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
 
 # IDE
 .vscode/
@@ -37,3 +37,7 @@ coverage/
 # Misc
 .turbo/
 .cache/
+
+# Build output files
+build_output*.txt
+nul

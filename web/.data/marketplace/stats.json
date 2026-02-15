@@ -1,0 +1,14 @@
+{
+  "totalVolume": 125000,
+  "totalProfiles": 47,
+  "totalTransactions": 234,
+  "avgPrice": 534,
+  "topCategories": [
+    "social",
+    "development",
+    "media"
+  ],
+  "activeTraders": 89,
+  "premiumListings": 12,
+  "activeAuctions": 8
+}

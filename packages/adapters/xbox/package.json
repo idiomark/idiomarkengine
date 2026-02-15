@@ -1,0 +1,33 @@
+{
+  "name": "@pcp/adapter-xbox",
+  "version": "1.0.0",
+  "description": "Xbox adapter for PCP Protocol - Fetches game library, achievements, clips, and profile data using Xbox Live API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "pcp",
+    "xbox",
+    "gaming",
+    "adapter",
+    "personality",
+    "xbox-live",
+    "microsoft"
+  ],
+  "author": "@pcp-team",
+  "license": "MIT",
+  "dependencies": {
+    "@pcp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ]
+}
