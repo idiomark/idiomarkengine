@@ -3,39 +3,17 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { useState, useEffect, useRef } from 'react'
-import {
-  FlaskConical, FileText, X, Zap, ShieldCheck, BookOpen,
-  Gamepad2, ChevronDown, Menu, Sparkles, Code2
-} from 'lucide-react'
-
-interface NavItem {
-  label: string
-  href?: string
-  external?: boolean
-  icon?: React.ComponentType<{ className?: string }>
-  version?: 'v1' | 'v2'
-}
+import { useState, useEffect } from 'react'
+import { Home, FlaskConical, Menu, X } from 'lucide-react'
 
 interface NavigationProps {
   className?: string
 }
 
-// Tools for the dropdown - combines V1 and V2
-const toolsNav: NavItem[] = [
-  { label: 'Extract', href: '/extract', icon: FlaskConical, version: 'v1' },
-  { label: 'Train', href: '/train', icon: Zap, version: 'v1' },
-  { label: 'Validate', href: '/validate', icon: ShieldCheck, version: 'v1' },
-  { label: 'Research', href: '/research', icon: BookOpen, version: 'v2' },
-]
-
 export function Navigation({ className }: NavigationProps) {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [toolsOpen, setToolsOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
-  const toolsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -43,80 +21,20 @@ export function Navigation({ className }: NavigationProps) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close menus when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setMenuOpen(false)
-      }
-      if (toolsRef.current && !toolsRef.current.contains(event.target as Node)) {
-        setToolsOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [menuRef, toolsRef])
-
-  // Scroll to top on route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
     setMenuOpen(false)
-    setToolsOpen(false)
   }, [pathname])
-
-  const isActive = (href: string | undefined) => {
-    if (!href || href.startsWith('http')) return false
-    return pathname === href || pathname?.startsWith(href)
-  }
-
-  const isToolsActive = () => {
-    return toolsNav.some(item => isActive(item.href))
-  }
 
   return (
     <>
-      {/* Top Ticker Bar - adapts to page theme */}
-      <div className="fixed top-0 left-0 right-0 z-[60] bg-inherit/80 backdrop-blur-sm border-b border-current/10 overflow-hidden h-7 hidden md:flex items-center">
-        <div className="marquee font-mono-display text-[10px] uppercase tracking-[0.2em] text-current opacity-50 py-1 whitespace-nowrap">
-          <span className="mx-8 flex items-center gap-2">
-            <span className="w-1 h-1 bg-current rounded-full animate-pulse"></span>
-            SYSTEM_STATUS: PRESERVING_IDENTITY
-          </span>
-          <span className="mx-8">★ ADAPTER_REGISTRY: 512_LOADED</span>
-          <span className="mx-8">📂 ARCHIVE_INTEGRITY: 99.9%</span>
-          <span className="mx-8 opacity-80">⚠ V2_PROTOCOL_UPGRADE_PENDING</span>
-          {/* Duplicate for seamless loop */}
-          <span className="mx-8 flex items-center gap-2">
-            <span className="w-1 h-1 bg-current rounded-full animate-pulse"></span>
-            SYSTEM_STATUS: PRESERVING_IDENTITY
-          </span>
-          <span className="mx-8">★ ADAPTER_REGISTRY: 512_LOADED</span>
-          <span className="mx-8">📂 ARCHIVE_INTEGRITY: 99.9%</span>
-          <span className="mx-8 opacity-80">⚠ V2_PROTOCOL_UPGRADE_PENDING</span>
-          <span className="mx-8 flex items-center gap-2">
-            <span className="w-1 h-1 bg-current rounded-full animate-pulse"></span>
-            SYSTEM_STATUS: PRESERVING_IDENTITY
-          </span>
-          <span className="mx-8">★ ADAPTER_REGISTRY: 512_LOADED</span>
-          <span className="mx-8">📂 ARCHIVE_INTEGRITY: 99.9%</span>
-          <span className="mx-8 opacity-80">⚠ V2_PROTOCOL_UPGRADE_PENDING</span>
-          <span className="mx-8 flex items-center gap-2">
-            <span className="w-1 h-1 bg-current rounded-full animate-pulse"></span>
-            SYSTEM_STATUS: PRESERVING_IDENTITY
-          </span>
-          <span className="mx-8">★ ADAPTER_REGISTRY: 512_LOADED</span>
-          <span className="mx-8">📂 ARCHIVE_INTEGRITY: 99.9%</span>
-          <span className="mx-8 opacity-80">⚠ V2_PROTOCOL_UPGRADE_PENDING</span>
-        </div>
-      </div>
-
-      {/* Header - adapts to page theme */}
+      {/* Header - clean, minimal */}
       <header className={cn(
-        'fixed top-7 left-0 right-0 z-50 bg-inherit/80 backdrop-blur-md border-b border-current/10 transition-all duration-500',
-        scrolled && 'shadow-lg bg-inherit/95'
+        'fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50 transition-all duration-500',
+        scrolled && 'shadow-lg bg-background/95'
       , className)}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
+          <div className="flex items-center justify-between h-14 md:h-16">
 
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
@@ -127,7 +45,7 @@ export function Navigation({ className }: NavigationProps) {
                 <div className="absolute -top-0.5 -right-0.5 w-2 h-2 border-t-2 border-r-2 border-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
               </div>
               <div className="hidden sm:block">
-                <span className="font-mono-display text-xs uppercase tracking-widest text-current opacity-50 block">
+                <span className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground block">
                   Protocol
                 </span>
                 <span className="font-display font-bold text-lg leading-none">
@@ -136,125 +54,39 @@ export function Navigation({ className }: NavigationProps) {
               </div>
             </Link>
 
-            {/* Desktop Nav - Simplified */}
-            <nav className="hidden md:flex items-center gap-1">
-              {/* Tools Dropdown */}
-              <div className="relative" ref={toolsRef}>
-                <button
-                  type="button"
-                  onClick={() => setToolsOpen(!toolsOpen)}
-                  className={cn(
-                    'group flex items-center gap-2 px-4 py-2 transition-all duration-300',
-                    isToolsActive() ? 'text-primary' : 'text-current opacity-60 hover:opacity-100'
-                  )}
-                >
-                  <Zap className="w-5 h-5" />
-                  <span className="font-mono-display text-xs uppercase tracking-wider">Tools</span>
-                  <ChevronDown className={cn(
-                    'w-4 h-4 transition-transform duration-200',
-                    toolsOpen && 'rotate-180'
-                  )} />
-                </button>
-
-                {/* Dropdown Menu */}
-                {toolsOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-48 bg-card/95 backdrop-blur-md border border-primary/20 shadow-xl">
-                    {toolsNav.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href!}
-                        onClick={() => setToolsOpen(false)}
-                        className={cn(
-                          'flex items-center gap-3 px-4 py-3 transition-all duration-200',
-                          isActive(item.href)
-                            ? 'bg-primary/10 text-primary'
-                            : 'text-current opacity-70 hover:opacity-100 hover:bg-primary/5'
-                        )}
-                      >
-                        {item.icon && <item.icon className="w-4 h-4" />}
-                        <span className="font-mono-display text-xs uppercase tracking-wider flex-1">{item.label}</span>
-                        {item.version === 'v2' && (
-                          <span className="text-[9px] font-mono text-accent bg-accent/10 px-1.5 py-0.5">V2</span>
-                        )}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Playground Link */}
+            {/* Right side - Home + Lab icons */}
+            <div className="flex items-center gap-2">
               <Link
-                href="/playground"
+                href="/"
                 className={cn(
-                  'group flex items-center gap-2 px-4 py-2 transition-all duration-300',
-                  isActive('/playground') && !isActive('/playground/pcp-fun') && !isActive('/playground/pcpd')
-                    ? 'text-primary'
-                    : 'text-current opacity-60 hover:opacity-100'
+                  'w-10 h-10 archive-border flex items-center justify-center transition-all duration-300',
+                  pathname === '/' ? 'bg-primary text-primary-foreground' : 'hover:bg-primary/5'
                 )}
+                title="Home"
               >
-                <Gamepad2 className="w-5 h-5" />
-                <span className="font-mono-display text-xs uppercase tracking-wider">Playground</span>
+                <Home className="w-5 h-5" />
               </Link>
-
-              {/* PCP-Fun Link */}
               <Link
-                href="/playground/pcp-fun"
+                href="/lab"
                 className={cn(
-                  'group flex items-center gap-2 px-4 py-2 transition-all duration-300',
-                  isActive('/playground/pcp-fun')
-                    ? 'text-primary'
-                    : 'text-current opacity-60 hover:opacity-100'
+                  'w-10 h-10 archive-border flex items-center justify-center transition-all duration-300',
+                  pathname?.startsWith('/lab') ? 'bg-primary text-primary-foreground' : 'hover:bg-primary/5'
                 )}
+                title="Laboratory"
               >
-                <Sparkles className="w-5 h-5" />
-                <span className="font-mono-display text-xs uppercase tracking-wider">PCP-Fun</span>
+                <FlaskConical className="w-5 h-5" />
               </Link>
 
-              {/* PCPD Link */}
-              <Link
-                href="/playground/pcpd"
-                className={cn(
-                  'group flex items-center gap-2 px-4 py-2 transition-all duration-300',
-                  isActive('/playground/pcpd')
-                    ? 'text-primary'
-                    : 'text-current opacity-60 hover:opacity-100'
-                )}
+              {/* Mobile Menu Toggle */}
+              <button
+                type="button"
+                aria-label="Toggle menu"
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="md:hidden w-10 h-10 archive-border flex items-center justify-center hover:bg-primary/5 transition-all ml-2"
               >
-                <Code2 className="w-5 h-5" />
-                <span className="font-mono-display text-xs uppercase tracking-wider">PCPD</span>
-              </Link>
-
-              {/* Divider */}
-              <div className="w-px h-6 bg-current/10 mx-2"></div>
-
-              {/* External Links */}
-              <Link
-                href="http://localhost:3001"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono-display text-xs uppercase tracking-wider px-3 py-2 text-current opacity-50 hover:opacity-100 hover:text-primary transition-all duration-300"
-              >
-                Docs ↗
-              </Link>
-              <Link
-                href="https://github.com/pcp-protocol/pcp-protocol"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono-display text-xs uppercase tracking-wider px-3 py-2 text-current opacity-50 hover:opacity-100 hover:text-primary transition-all duration-300"
-              >
-                GitHub ↗
-              </Link>
-            </nav>
-
-            {/* Mobile Menu Toggle */}
-            <button
-              type="button"
-              aria-label="Toggle menu"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden w-10 h-10 archive-border flex items-center justify-center hover:bg-primary/5 transition-all"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -270,7 +102,7 @@ export function Navigation({ className }: NavigationProps) {
 
           {/* Menu Panel */}
           <div className="absolute right-0 top-0 bottom-0 w-72 max-w-full bg-card/95 backdrop-blur-md border-l border-primary/20 shadow-xl overflow-y-auto">
-            <div className="p-5" ref={menuRef}>
+            <div className="p-5">
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
                 <span className="font-catalog text-xs text-primary tracking-[0.2em]">NAVIGATION</span>
@@ -284,101 +116,143 @@ export function Navigation({ className }: NavigationProps) {
                 </button>
               </div>
 
-              {/* Tools Section */}
-              <div className="mb-3">
-                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Tools</span>
-              </div>
-              <div className="space-y-1 mb-6">
-                {toolsNav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href!}
-                    onClick={() => setMenuOpen(false)}
-                    className={cn(
-                      'flex items-center gap-3 py-3 px-4 font-mono-display text-sm uppercase tracking-wider transition-all duration-200',
-                      isActive(item.href!)
-                        ? 'text-primary bg-primary/10'
-                        : 'text-current opacity-70 hover:opacity-100 hover:bg-primary/5'
-                    )}
-                  >
-                    {item.icon && <item.icon className="w-4 h-4" />}
-                    <span className="flex-1">{item.label}</span>
-                    {item.version === 'v2' && (
-                      <span className="text-[8px] font-mono text-accent">V2</span>
-                    )}
-                  </Link>
-                ))}
-              </div>
-
-              {/* Community */}
-              <div className="mb-3">
-                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Community</span>
-              </div>
+              {/* Main Links */}
               <div className="space-y-1 mb-6">
                 <Link
-                  href="/playground"
-                  onClick={() => setMenuOpen(false)}
-                  className={cn(
-                    'flex items-center gap-3 py-3 px-4 font-mono-display text-sm uppercase tracking-wider transition-all duration-200',
-                    isActive('/playground')
-                      ? 'text-primary bg-primary/10'
-                      : 'text-current opacity-70 hover:opacity-100 hover:bg-primary/5'
-                  )}
-                >
-                  <Gamepad2 className="w-4 h-4" />
-                  <span>Playground</span>
-                </Link>
-                <Link
-                  href="/playground/pcp-fun"
-                  onClick={() => setMenuOpen(false)}
-                  className={cn(
-                    'flex items-center gap-3 py-3 px-4 font-mono-display text-sm uppercase tracking-wider transition-all duration-200',
-                    isActive('/playground/pcp-fun')
-                      ? 'text-primary bg-primary/10'
-                      : 'text-current opacity-70 hover:opacity-100 hover:bg-primary/5'
-                  )}
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>PCP-Fun</span>
-                </Link>
-                <Link
-                  href="/playground/pcpd"
-                  onClick={() => setMenuOpen(false)}
-                  className={cn(
-                    'flex items-center gap-3 py-3 px-4 font-mono-display text-sm uppercase tracking-wider transition-all duration-200',
-                    isActive('/playground/pcpd')
-                      ? 'text-primary bg-primary/10'
-                      : 'text-current opacity-70 hover:opacity-100 hover:bg-primary/5'
-                  )}
-                >
-                  <Code2 className="w-4 h-4" />
-                  <span>PCPD</span>
-                </Link>
-              </div>
-
-              {/* Resources - Links to footer */}
-              <div className="mb-3">
-                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Resources</span>
-              </div>
-              <div className="space-y-1 mb-6">
-                <Link
-                  href="/news"
+                  href="/"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 py-3 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
                 >
-                  News
+                  <Home className="w-4 h-4" />
+                  <span>Home</span>
                 </Link>
                 <Link
-                  href="/white-paper"
+                  href="/lab"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 py-3 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
                 >
-                  White Paper
+                  <FlaskConical className="w-4 h-4" />
+                  <span>Laboratory</span>
                 </Link>
               </div>
 
               <div className="border-t border-current/10 pt-6">
-                {/* External Links */}
+                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Platform</span>
+              </div>
+              <div className="space-y-1 mt-3">
+                <Link
+                  href="/extract"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Extract</span>
+                </Link>
+                <Link
+                  href="/train"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Train</span>
+                </Link>
+                <Link
+                  href="/validate"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Validate</span>
+                </Link>
+                <Link
+                  href="/playground"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Playground</span>
+                </Link>
+                <Link
+                  href="/marketplace"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Marketplace</span>
+                </Link>
+                <Link
+                  href="/fun"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Fun</span>
+                </Link>
+                <Link
+                  href="/pcpd"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>PCPD</span>
+                </Link>
+              </div>
+
+              <div className="border-t border-current/10 pt-6 mt-4">
+                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Enterprise</span>
+              </div>
+              <div className="space-y-1 mt-3">
+                <Link
+                  href="/teams"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Teams</span>
+                </Link>
+                <Link
+                  href="/identity"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Identity</span>
+                </Link>
+                <Link
+                  href="/storage"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Storage</span>
+                </Link>
+                <Link
+                  href="/sync"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Sync</span>
+                </Link>
+              </div>
+
+              <div className="border-t border-current/10 pt-6 mt-4">
+                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Protocol</span>
+              </div>
+              <div className="space-y-1 mt-3">
+                <Link
+                  href="/news"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>News</span>
+                </Link>
+                <Link
+                  href="/research"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>Research</span>
+                </Link>
+                <Link
+                  href="/white-paper"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <span>White Paper</span>
+                </Link>
+              </div>
+
+              <div className="border-t border-current/10 pt-6 mt-6">
                 <div className="space-y-1">
                   <Link
                     href="http://localhost:3001"
@@ -408,4 +282,9 @@ export function Navigation({ className }: NavigationProps) {
   )
 }
 
-export { toolsNav }
+export const toolsNav = [
+  { id: 'extract', label: 'Extract', href: '/extract' },
+  { id: 'train', label: 'Train', href: '/train' },
+  { id: 'validate', label: 'Validate', href: '/validate' },
+  { id: 'research', label: 'Research', href: '/research' },
+]

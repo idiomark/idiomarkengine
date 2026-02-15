@@ -176,9 +176,9 @@ export default function PCPDPage() {
       {/* Header */}
       <header className="relative z-10 border-b border-white/10">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/playground" className="flex items-center gap-2 text-cyan-400/60 hover:text-cyan-400 transition-colors">
+          <Link href="/" className="flex items-center gap-2 text-cyan-400/60 hover:text-cyan-400 transition-colors">
             <ArrowLeft className="w-4 h-4" />
-            <span className="text-xs font-mono uppercase tracking-widest">Back to Playground</span>
+            <span className="text-xs font-mono uppercase tracking-widest">PCP Protocol</span>
           </Link>
           <div className="flex items-center gap-2">
             <Code2 className="w-5 h-5 text-cyan-400" />

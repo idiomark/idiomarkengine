@@ -1,0 +1,525 @@
+/**
+ * PCP-Fun Playground Theme
+ * A playful graffiti-inspired theme for the PCP-Fun playground page
+ */
+
+/* === Google Fonts for Playground === */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* === CSS Variables === */
+:root {
+  /* Graffiti Void Background */
+  --graffiti-void: #0A0612;
+  --graffiti-void-lighter: #12091C;
+
+  /* Neon Colors */
+  --neon-cyan: #00E5FF;
+  --neon-pink: #FF00FF;
+  --neon-purple: #BF00FF;
+  --neon-lime: #00FF88;
+
+  /* Text Colors */
+  --ink-white: #F5F5F5;
+  --ink-muted: #8888AA;
+
+  /* Fonts */
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --font-display: 'Permanent Marker', cursive;
+
+  /* Glows */
+  --glow-cyan: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+  --glow-pink: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+  --glow-lime: 0 0 10px var(--neon-lime), 0 0 20px var(--neon-lime);
+}
+
+/* === Base Page Styles === */
+.graffiti-page {
+  min-height: 100vh;
+  background: var(--graffiti-void);
+  color: var(--ink-white);
+  font-family: var(--font-mono);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* === Animated Background Grid === */
+.graffiti-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* === Scanlines Overlay === */
+.graffiti-scanlines::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* === Floating Decorations === */
+.graffiti-float {
+  position: fixed;
+  font-size: 2rem;
+  opacity: 0.3;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+}
+
+.graffiti-float--1 { top: 10%; left: 5%; animation-delay: 0s; }
+.graffiti-float--2 { top: 20%; right: 10%; animation-delay: 1s; }
+.graffiti-float--3 { bottom: 30%; left: 8%; animation-delay: 2s; }
+.graffiti-float--4 { bottom: 15%; right: 5%; animation-delay: 3s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* === Back Alley Stamp === */
+.back-alley-stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--neon-lime);
+  opacity: 0.6;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--neon-lime);
+  transform: rotate(-2deg);
+}
+
+/* === Hero Section === */
+.graffiti-hero {
+  text-align: center;
+  padding: 4rem 1rem 2rem;
+  position: relative;
+}
+
+/* === Glitch Text Effect === */
+.glitch-text {
+  font-family: var(--font-display);
+  color: var(--ink-white);
+  text-shadow: var(--glow-pink);
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: var(--neon-cyan);
+  animation: glitch-1 2s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+
+.glitch-text::after {
+  color: var(--neon-pink);
+  animation: glitch-2 3s infinite linear alternate-reverse;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes glitch-2 {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(2px); }
+  40% { transform: translateX(-2px); }
+  60% { transform: translateX(1px); }
+  80% { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}
+
+/* === Tagline === */
+.graffiti-tagline {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-top: 1rem;
+}
+
+/* === Main Content === */
+.graffiti-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* === Tab Navigation === */
+.graffiti-tabs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.graffiti-tab {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.graffiti-tab:hover:not(:disabled) {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.graffiti-tab--active {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+  border-color: transparent;
+  color: var(--graffiti-void);
+  font-weight: 600;
+}
+
+/* === Cards === */
+.graffiti-card {
+  background: rgba(10, 6, 18, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.graffiti-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-lime));
+}
+
+/* === Headings === */
+.graffiti-heading {
+  font-family: var(--font-display);
+  color: var(--ink-white);
+  text-shadow: var(--glow-pink);
+  margin-bottom: 1rem;
+}
+
+.graffiti-heading--cyan {
+  text-shadow: var(--glow-cyan);
+  color: var(--neon-cyan);
+}
+
+.graffiti-heading--pink {
+  text-shadow: var(--glow-pink);
+  color: var(--neon-pink);
+}
+
+/* === Tags === */
+.graffiti-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid;
+}
+
+.graffiti-tag--pink {
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+  background: rgba(255, 0, 255, 0.1);
+}
+
+.graffiti-tag--cyan {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  background: rgba(0, 229, 255, 0.1);
+}
+
+.graffiti-tag--lime {
+  border-color: var(--neon-lime);
+  color: var(--neon-lime);
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.graffiti-tag--purple {
+  border-color: var(--neon-purple);
+  color: var(--neon-purple);
+  background: rgba(191, 0, 255, 0.1);
+}
+
+/* === Buttons === */
+.graffiti-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: transparent;
+  border: 2px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.graffiti-button:hover {
+  background: var(--neon-cyan);
+  color: var(--graffiti-void);
+  box-shadow: var(--glow-cyan);
+}
+
+.graffiti-button--primary {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+  border-color: transparent;
+  color: var(--graffiti-void);
+  font-weight: 600;
+}
+
+.graffiti-button--primary:hover {
+  box-shadow: var(--glow-pink);
+  transform: translateY(-2px);
+}
+
+.graffiti-button--lime {
+  border-color: var(--neon-lime);
+  color: var(--neon-lime);
+}
+
+.graffiti-button--lime:hover {
+  background: var(--neon-lime);
+  color: var(--graffiti-void);
+  box-shadow: var(--glow-lime);
+}
+
+/* === Code Blocks === */
+.graffiti-code {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-white);
+  line-height: 1.6;
+}
+
+.graffiti-code code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* === Alerts === */
+.graffiti-alert {
+  padding: 1.25rem;
+  border-left: 4px solid;
+  margin-bottom: 1rem;
+}
+
+.graffiti-alert-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.graffiti-alert--warning {
+  background: rgba(255, 0, 255, 0.1);
+  border-left-color: var(--neon-pink);
+}
+
+.graffiti-alert--warning .graffiti-alert-title {
+  color: var(--neon-pink);
+}
+
+.graffiti-alert--tip {
+  background: rgba(0, 255, 136, 0.1);
+  border-left-color: var(--neon-lime);
+}
+
+.graffiti-alert--tip .graffiti-alert-title {
+  color: var(--neon-lime);
+}
+
+.graffiti-alert--info {
+  background: rgba(0, 229, 255, 0.1);
+  border-left-color: var(--neon-cyan);
+}
+
+.graffiti-alert--info .graffiti-alert-title {
+  color: var(--neon-cyan);
+}
+
+/* === Features Grid === */
+.graffiti-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.graffiti-feature {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.graffiti-feature:hover {
+  border-color: var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+.graffiti-feature-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.graffiti-feature h3 {
+  font-family: var(--font-display);
+  color: var(--ink-white);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.graffiti-feature p {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* === Divider === */
+.graffiti-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-pink), transparent);
+  margin: 2rem 0;
+  opacity: 0.3;
+}
+
+/* === Progress Bar === */
+.graffiti-progress {
+  height: 8px;
+  background: var(--graffiti-void);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.graffiti-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+  transition: width 1s ease;
+}
+
+/* === Input Fields === */
+.graffiti-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 2.5rem;
+  background: var(--graffiti-void);
+  border: 2px solid rgba(0, 229, 255, 0.3);
+  color: var(--ink-white);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.graffiti-input:focus {
+  border-color: var(--neon-cyan);
+}
+
+.graffiti-input::placeholder {
+  color: var(--ink-muted);
+}
+
+/* === Spinner === */
+.graffiti-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .graffiti-hero {
+    padding: 3rem 1rem 1rem;
+  }
+
+  .graffiti-tabs {
+    flex-direction: column;
+  }
+
+  .graffiti-tab {
+    width: 100%;
+    text-align: center;
+  }
+
+  .graffiti-features {
+    grid-template-columns: 1fr;
+  }
+
+  .graffiti-float {
+    display: none;
+  }
+
+  .back-alley-stamp {
+    position: relative;
+    top: auto;
+    right: auto;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+}

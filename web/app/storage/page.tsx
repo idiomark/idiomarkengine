@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { cn } from '@/lib/utils'
+import { EarlyAccess } from '@/components/early-access'
 import {
   FolderOpen,
   Upload,
@@ -355,6 +356,19 @@ export default function StoragePage() {
           <p className="font-display text-xl text-muted-foreground max-w-2xl leading-relaxed">
             Manage your PCP files — upload, view, edit, delete, and sync your digital personality archives
           </p>
+        </div>
+
+        {/* Early Access */}
+        <div className="mb-12">
+          <EarlyAccess
+            feature="storage"
+            headline="Be first to store your personality in the cloud"
+            benefits={[
+              'Priority access at launch',
+              'Founding member pricing',
+              'Shape the cloud storage features'
+            ]}
+          />
         </div>
 
         {/* Storage Health Indicator */}

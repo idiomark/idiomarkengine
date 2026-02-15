@@ -15,8 +15,11 @@ const footerLinks: Record<string, FooterLink[]> = {
     { name: 'Extract', href: '/extract' },
     { name: 'Train', href: '/train' },
     { name: 'Validate', href: '/validate' },
-    { name: 'Marketplace', href: '/marketplace' },
     { name: 'Playground', href: '/playground' },
+    { name: 'Marketplace', href: '/marketplace' },
+    { name: 'Fun', href: '/fun' },
+    { name: 'PCPD', href: '/pcpd' },
+    { name: 'Lab', href: '/lab' },
   ],
   standards: [
     { name: 'Documentation', href: 'https://github.com/pcp-protocol/pcp-protocol/blob/main/docs/QUICKSTART.md', external: true },
@@ -31,6 +34,8 @@ const footerLinks: Record<string, FooterLink[]> = {
     { name: 'Identity', href: '/identity' },
     { name: 'Storage', href: '/storage' },
     { name: 'Sync', href: '/sync' },
+    { name: 'Account', href: '/account' },
+    { name: 'Sign Up', href: '/signup' },
   ],
   protocol: [
     { name: 'News', href: '/news' },
@@ -274,9 +279,9 @@ export function Footer() {
 
         {/* Archival Catalog Number - Like a museum piece */}
         <div className="max-w-7xl mx-auto py-6 flex items-center justify-between border-t border-current/10">
-          {/* Barcode-style decoration */}
-          <div className="barcode-line barcode-invert">
-            {Array.from({ length: 40 }).map((_, i) => (
+          {/* Barcode-style decoration - left side */}
+          <div className="barcode-line barcode-invert h-3 w-2/5 opacity-25">
+            {Array.from({ length: 35 }).map((_, i) => (
               <div
                 key={i}
                 className={i % 3 === 0 || i % 7 === 0 ? 'barcode-thick' : 'barcode-thin'}
@@ -289,9 +294,9 @@ export function Footer() {
             PCP-PROTOCOL-V1.0-STABLE
           </div>
 
-          {/* Barcode-style decoration */}
-          <div className="barcode-line barcode-invert">
-            {Array.from({ length: 40 }).map((_, i) => (
+          {/* Barcode-style decoration - right side */}
+          <div className="barcode-line barcode-invert h-3 w-2/5 opacity-25">
+            {Array.from({ length: 35 }).map((_, i) => (
               <div
                 key={i}
                 className={i % 3 === 0 || i % 7 === 0 ? 'barcode-thick' : 'barcode-thin'}

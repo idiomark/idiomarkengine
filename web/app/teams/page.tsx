@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { EarlyAccess } from "@/components/early-access"
 import {
   Users,
   UserPlus,
@@ -269,6 +270,19 @@ export default function TeamsPage() {
               <span className="tracking-wider">CREATE_TEAM()</span>
             </Button>
           </div>
+        </section>
+
+        {/* Early Access */}
+        <section className="mb-12">
+          <EarlyAccess
+            feature="teams"
+            headline="Be first to collaborate on AI personalities"
+            benefits={[
+              'Priority access at launch',
+              'Founding member pricing for teams',
+              'Shape the collaboration features'
+            ]}
+          />
         </section>
 
         {/* Section Divider */}

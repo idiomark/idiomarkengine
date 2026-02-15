@@ -5,6 +5,7 @@ import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { EarlyAccess } from '@/components/early-access'
 import {
   Wifi,
   WifiOff,
@@ -376,6 +377,19 @@ export default function SyncPage() {
             Real-time sync, presence awareness, and collaborative features for your PCP workflow.
             Connect with the community and keep your profiles synchronized.
           </p>
+        </section>
+
+        {/* Early Access */}
+        <section className="mb-12">
+          <EarlyAccess
+            feature="sync"
+            headline="Be first to sync across all your devices"
+            benefits={[
+              'Priority access at launch',
+              'Founding member pricing',
+              'Shape the real-time sync features'
+            ]}
+          />
         </section>
 
         {/* Main Grid */}

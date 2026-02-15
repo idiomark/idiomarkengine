@@ -3,6 +3,7 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
+import { EarlyAccess } from "@/components/early-access"
 import {
   Key,
   Shield,
@@ -273,6 +274,19 @@ export default function IdentityPage() {
           </p>
 
           <div className="section-divider mt-8"></div>
+        </section>
+
+        {/* Early Access */}
+        <section className="mb-12">
+          <EarlyAccess
+            feature="identity"
+            headline="Be first to prove your digital identity"
+            benefits={[
+              'Priority access at launch',
+              'Founding member pricing',
+              'Shape the identity verification features'
+            ]}
+          />
         </section>
 
         {/* Status Overview */}

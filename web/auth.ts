@@ -12,6 +12,10 @@ export const authConfig = {
     signup: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/api/v1/auth/signup`,
     logout: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/api/v1/auth/logout`,
     verify: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/api/v1/auth/verify`,
+    oauth: {
+      github: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/api/v1/auth/oauth/github`,
+      githubCallback: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/api/v1/auth/oauth/github/callback`,
+    },
   },
 
   // Session configuration
@@ -29,11 +33,18 @@ export const authConfig = {
     session: 'session_token',
     guest: 'guest_session_id',
   },
+
+  // OAuth configuration
+  oauth: {
+    github: {
+      clientId: process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID || '',
+      enabled: !!process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID,
+    },
+  },
 }
 
 /**
  * Authentication provider configuration
- * This can be extended with OAuth providers in the future
  */
 export const authProviders = {
   credentials: {
@@ -41,9 +52,12 @@ export const authProviders = {
     name: 'Email and Password',
     type: 'credentials' as const,
   },
-  // Future OAuth providers can be added here
-  // github: { id: 'github', name: 'GitHub', type: 'oauth' as const },
-  // google: { id: 'google', name: 'Google', type: 'oauth' as const },
+  github: {
+    id: 'github',
+    name: 'GitHub',
+    type: 'oauth' as const,
+    enabled: authConfig.oauth.github.enabled,
+  },
 }
 
 export default authConfig

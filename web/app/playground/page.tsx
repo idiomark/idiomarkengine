@@ -1,3 +1,16 @@
+/**
+ * DEPRECATED: This page is deprecated and no longer linked from navigation.
+ *
+ * The playground functionality has been split into:
+ * - /fun - PCP-Fun (personality extraction and play)
+ * - /pcpd - PCPD (code personality analysis)
+ * - /train - Chat-based PCP creation
+ * - /extract - Data extraction for PCP
+ * - /validate - PCP validation
+ *
+ * This file remains for backwards compatibility but should not be used.
+ * See ARCHITECTURE.md for details on the PEP structure.
+ */
 'use client'
 
 import { useState, useEffect, Suspense } from 'react'
