@@ -154,6 +154,35 @@ export const initDatabase = async (pg: any) => {
     await client.query(`CREATE INDEX IF NOT EXISTS idx_posts_created_at ON posts(created_at DESC)`);
     await client.query(`CREATE INDEX IF NOT EXISTS idx_posts_user_platform ON posts(user_id, platform)`);
 
+    // Create robot_profiles table
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS robot_profiles (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        name VARCHAR(255) NOT NULL,
+        manufacturer VARCHAR(255) NOT NULL,
+        model VARCHAR(255) NOT NULL,
+        robot_persona JSONB NOT NULL,
+        capabilities JSONB DEFAULT '[]'::jsonb,
+        performance_metrics JSONB,
+        cloud_id UUID UNIQUE DEFAULT gen_random_uuid(),
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        is_public BOOLEAN DEFAULT TRUE
+      )
+    `);
+
+    // Create indexes for robot_profiles
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_profiles_user_id ON robot_profiles(user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_profiles_manufacturer ON robot_profiles(manufacturer)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_profiles_model ON robot_profiles(model)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_profiles_cloud_id ON robot_profiles(cloud_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_profiles_is_public ON robot_profiles(is_public)`);
+    // GIN index for JSONB queries on capabilities
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_profiles_capabilities ON robot_profiles USING GIN(capabilities)`);
+    // GIN index for JSONB queries on robot_persona constraints
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_persona_constraints ON robot_profiles USING GIN((robot_persona->'constraints'))`);
+
     console.log('Database tables initialized successfully');
   } catch (error) {
     console.error('Error initializing database:', error);
