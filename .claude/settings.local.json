@@ -107,7 +107,10 @@
       "Bash(lsof:*)",
       "Read(//e/dev/projects/pcp-protocol/**)",
       "Bash(NODE_PATH=\"E:/dev/projects/pcp-protocol/node_modules\" node:*)",
-      "Bash(NODE_OPTIONS=\"--experimental-vm-modules\" npx vitest run:*)"
+      "Bash(NODE_OPTIONS=\"--experimental-vm-modules\" npx vitest run:*)",
+      "Bash(~/.gitmessage_global:*)",
+      "Bash(~/.git-hooks/pre-commit:*)",
+      "Bash(git rm:*)"
     ]
   }
 }
