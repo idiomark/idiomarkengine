@@ -26,7 +26,10 @@ export enum SectionNumber {
   EMERGENCY_DATA = 14,       // Emergency response data
   MCL_INTERACTIONS = 15,     // PCPA storage - interaction history
   ROBOT_EFFECTIVENESS = 16,  // PCPA storage - effectiveness metrics
-  BEHAVIORAL_STREAM = 17     // Real-time behavioral data
+  BEHAVIORAL_STREAM = 17,    // Real-time behavioral data
+
+  // Robot Profile sections (18+)
+  ROBOT_PROFILE = 18         // PCP-R robot persona profile
 }
 
 export interface PCPFile {
@@ -77,6 +80,29 @@ export type {
 } from './types-mcl'
 
 export { validateEmergencyAccess } from './types-mcl'
+
+/**
+ * Robot Profile type import (PCP-R)
+ * Robot persona profiles for human-robot matching
+ */
+export type {
+  PCPRFile,
+  RobotPersona,
+  RobotVoice,
+  RobotPersonalityTraits,
+  RobotConstraints,
+  RobotCapability,
+  RobotMetadata,
+  RobotPerformanceMetrics,
+  PCPRInput,
+  RobotValidationResult
+} from './types-robot'
+
+export {
+  validateRobotProfile,
+  validateRobotVoice,
+  validateRobotTraits
+} from './types-robot'
 
 export interface PCPMetadata {
   entity: {
