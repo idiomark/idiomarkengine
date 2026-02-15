@@ -9,6 +9,8 @@ import { serve } from './commands/serve'
 import { info } from './commands/info'
 import { chat, respond } from './commands/chat'
 import { apply } from './commands/apply'
+import { init } from './commands/init'
+import { config } from './commands/config'
 import { registerAdapterCommands } from './commands/adapter'
 import { registerProjectionAdapterCommands } from './commands/projection-adapter'
 
@@ -40,6 +42,15 @@ program
   .option('-s, --sample-size <number>', 'Number of posts to analyze', '1000')
   .option('-v, --verbose', 'Verbose output')
   .action(extract)
+
+// Init command
+program
+  .command('init')
+  .description('Create a new PCP file interactively')
+  .option('-n, --name <name>', 'Entity name')
+  .option('-t, --type <type>', 'Entity type (human, ai, fictional)')
+  .option('-o, --output <file>', 'Output filename')
+  .action(init)
 
 // Extract developer command (PCPD)
 program
@@ -116,6 +127,26 @@ program
   .option('--provider <anthropic|openai|auto>', 'LLM provider', 'auto')
   .option('--llm-model <model>', 'AI model to use')
   .action((file, opts) => apply({ file, ...opts }))
+
+// Config command
+program
+  .command('config')
+  .description('View and edit PCP CLI configuration')
+  .option('-l, --list', 'List all config values (non-interactive)')
+  .option('-g, --get <key>', 'Get a specific config value')
+  .option('-s, --set <key> <value>', 'Set a config value', (value, prev: string[]) => [...prev, value], [])
+  .option('-d, --delete <key>', 'Delete a config value')
+  .option('--reset', 'Reset configuration to defaults')
+  .option('--path', 'Show config file path')
+  .action((options) => {
+    // Handle --set which can have two arguments
+    const setValues = options.set
+    if (setValues && setValues.length === 1) {
+      // If only key provided, we need to get the value from remaining args
+      // Commander limitation - we'll handle this in the config command
+    }
+    config(options)
+  })
 
 // Register adapter commands
 registerAdapterCommands(program)

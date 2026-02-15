@@ -1,5 +1,38 @@
 // CLI option types for each command
 
+/**
+ * Supported API providers
+ */
+export type APIProvider = 'anthropic' | 'openai' | 'openai-compatible'
+
+/**
+ * PCP CLI Configuration structure
+ */
+export interface PCPConfig {
+  apiKey: {
+    anthropic?: string
+    openai?: string
+    'openai-compatible'?: string
+  }
+  defaults: {
+    provider?: APIProvider
+    model?: string
+    output?: string
+  }
+}
+
+/**
+ * Config command options
+ */
+export interface ConfigOptions {
+  list?: boolean
+  set?: string[]
+  get?: string
+  delete?: string
+  reset?: boolean
+  path?: boolean
+}
+
 export interface ExtractOptions {
   twitter?: boolean
   github?: boolean
@@ -19,6 +52,12 @@ export interface ExtractDeveloperOptions {
   token?: string
   username?: string
   repos?: string[]
+}
+
+export interface InitOptions {
+  name?: string
+  type?: 'human' | 'ai' | 'fictional'
+  output?: string
 }
 
 export interface ValidateOptions {

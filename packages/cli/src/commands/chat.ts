@@ -9,6 +9,7 @@ import ora from 'ora'
 import readline from 'readline'
 import { PCPReader, loadPCPFile } from '@pcp/core'
 import type { ChatOptions } from '../types'
+import { getApiKey, getDefault } from '../config'
 
 export async function chat(options: ChatOptions) {
   const { file, provider, model, verbose, stream } = options
@@ -26,12 +27,28 @@ export async function chat(options: ChatOptions) {
 
     spinner.succeed(chalk.green(`Loaded personality: ${chalk.bold(loadResult.file.metadata.entity?.name || loadResult.file.id)}\n`))
 
+    // Determine provider and model from config or options
+    const effectiveProvider = provider || getDefault('provider') || 'anthropic'
+    const effectiveModel = model || getDefault('model') || undefined
+
+    // Get API key from config or environment
+    const apiKey = getApiKey(effectiveProvider)
+
+    if (!apiKey) {
+      spinner.fail(chalk.red(`No API key found for provider: ${effectiveProvider}`))
+      console.log(chalk.gray('\nSet an API key with:'))
+      console.log(chalk.gray(`  pcp config --set apiKey.${effectiveProvider} <your-key>`))
+      console.log(chalk.gray('\nOr set environment variable:'))
+      console.log(chalk.gray(`  ${effectiveProvider.toUpperCase()}_API_KEY=<your-key>`))
+      process.exit(1)
+    }
+
     // Create reader
     const reader = await PCPReader.fromFile(file, {
-      provider: provider || 'anthropic',
-      model: model || undefined,
+      provider: effectiveProvider,
+      model: effectiveModel,
       stream: stream !== false,
-      apiKey: process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY
+      apiKey
     })
 
     // Display personality summary
@@ -139,10 +156,26 @@ export async function respond(options: ChatOptions & { message: string }) {
 
     spinner.text = 'Generating response...'
 
+    // Determine provider and model from config or options
+    const effectiveProvider = provider || getDefault('provider') || 'anthropic'
+    const effectiveModel = model || getDefault('model') || undefined
+
+    // Get API key from config or environment
+    const apiKey = getApiKey(effectiveProvider)
+
+    if (!apiKey) {
+      spinner.fail(chalk.red(`No API key found for provider: ${effectiveProvider}`))
+      console.log(chalk.gray('\nSet an API key with:'))
+      console.log(chalk.gray(`  pcp config --set apiKey.${effectiveProvider} <your-key>`))
+      console.log(chalk.gray('\nOr set environment variable:'))
+      console.log(chalk.gray(`  ${effectiveProvider.toUpperCase()}_API_KEY=<your-key>`))
+      process.exit(1)
+    }
+
     const reader = await PCPReader.fromFile(file, {
-      provider: provider || 'anthropic',
-      model: model || undefined,
-      apiKey: process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY
+      provider: effectiveProvider,
+      model: effectiveModel,
+      apiKey
     })
 
     const result = await reader.respond(message)

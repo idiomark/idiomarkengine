@@ -31,6 +31,24 @@ import { testAdapter } from '../utils/test-runner'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
+/**
+ * Find the monorepo root directory by traversing up from the current file location.
+ * The CLI is bundled to packages/cli/dist/index.mjs, so we need to go up 3 levels
+ * to reach the monorepo root: dist -> cli -> packages -> root
+ */
+function findMonorepoRoot(): string {
+  // From packages/cli/dist/index.mjs -> monorepo root
+  // Go up 3 levels: dist -> cli -> packages -> root
+  return path.resolve(__dirname, '..', '..', '..')
+}
+
+/**
+ * Get the path to the adapters directory in the monorepo
+ */
+function getAdaptersPath(): string {
+  return path.join(findMonorepoRoot(), 'packages', 'adapters')
+}
+
 // Types
 interface CreateOptions {
   template: 'rest' | 'graphql' | 'scrape' | 'rss' | 'email' | 'forum'
@@ -306,7 +324,7 @@ export async function listAdapters(): Promise<void> {
   const spinner = ora('Scanning for adapters...').start()
 
   try {
-    const adaptersPath = path.join(process.cwd(), 'packages', 'adapters')
+    const adaptersPath = getAdaptersPath()
     const adapters: AdapterInfo[] = []
 
     // Check if adapters directory exists
@@ -314,7 +332,8 @@ export async function listAdapters(): Promise<void> {
       await fs.access(adaptersPath)
     } catch {
       spinner.fail('Adapters directory not found')
-      console.error(chalk.red('Create the packages/adapters/ directory first'))
+      console.error(chalk.red(`Expected adapters at: ${adaptersPath}`))
+      console.error(chalk.gray('Make sure you are running the CLI from within the pcp-protocol monorepo'))
       process.exit(1)
     }
 
@@ -467,8 +486,12 @@ function statusColor(status: string): string {
 
 async function findAdapterPath(name: string): Promise<string | null> {
   const possiblePaths = [
+    // First try relative to monorepo root
+    path.join(findMonorepoRoot(), 'packages', 'adapters', name),
+    // Then try relative to current working directory (for local development)
     path.join(process.cwd(), 'packages', 'adapters', name),
-    path.join(process.cwd(), '..', 'adapters', name),
+    // Also check if CWD is inside an adapter directory
+    path.join(process.cwd(), name),
   ]
 
   for (const p of possiblePaths) {
