@@ -2,15 +2,67 @@
  * PCP Protocol Types
  */
 
+/**
+ * Section numbers for PCP V2 binary format
+ * Each section contains different types of personality/consumption data
+ */
+export enum SectionNumber {
+  // Core personality sections (1-12)
+  CORE_PERSONALITY = 1,
+  VOICE = 2,
+  PATTERNS = 3,
+  DOMAINS = 4,
+  VALUES = 5,
+  KNOWLEDGE = 6,
+  BIG_FIVE = 7,
+  LINGUISTIC_MARKERS = 8,
+  COMMUNICATION_STYLE = 9,
+  COGNITIVE_PATTERNS = 10,
+  EMOTIONAL_PATTERNS = 11,
+  SOCIAL_DYNAMICS = 12,
+
+  // Machine Consumer Loop sections (13-17)
+  MCL_PREFERENCES = 13,      // Robot interaction preferences
+  EMERGENCY_DATA = 14,       // Emergency response data
+  MCL_INTERACTIONS = 15,     // PCPA storage - interaction history
+  ROBOT_EFFECTIVENESS = 16,  // PCPA storage - effectiveness metrics
+  BEHAVIORAL_STREAM = 17     // Real-time behavioral data
+}
+
 export interface PCPFile {
-  pcp: string
+  pcp: string                     // Version: "1.0.0", "1.1.0", "2.0.0-beta", etc.
   id: string
   created: string
   updated: string
   metadata: PCPMetadata
-  personality: Personality
+  personality: Personality          // V1 core (stable)
+  personality_v2?: PersonalityV2  // V2 experimental (optional, for beta features)
   signature?: string
 }
+
+/**
+ * Personality V2 type import
+ * Import the experimental V2 types if needed
+ */
+export type { PersonalityV2, BigFiveTraits, LinguisticMarkers, CommunicationStyle, CognitivePatterns, EmotionalPatterns, SocialDynamics } from './types-v2'
+
+/**
+ * MCL-Preferences type import (Section 13)
+ * Machine Consumer Loop preferences for robot interactions
+ */
+export type {
+  MCLPreferencesSection,
+  MCLPreferencesInput,
+  RestaurantPreferences,
+  MedicalData,
+  LearningProfile,
+  InteractionPreferences,
+  Medication,
+  Contact,
+  MCLValidationResult
+} from './types-mcl'
+
+export { validateMCLPreferences } from './types-mcl'
 
 export interface PCPMetadata {
   entity: {
@@ -43,11 +95,20 @@ export interface Voice {
     secondary?: string
     confidence: number
   }
-  formality: number        // 0.0 - 1.0
-  humor: number            // 0.0 - 1.0
-  sarcasm: number          // 0.0 - 1.0
-  enthusiasm: number       // 0.0 - 1.0
-  directness: number       // 0.0 - 1.0
+  // Core communication style (0.0 - 1.0)
+  formality: number
+  humor: number
+  sarcasm: number
+  enthusiasm: number
+  directness: number
+
+  // Big Five / OCEAN traits (scientifically validated)
+  // Based on meta-analyses of linguistic markers
+  openness?: number      // 0.0 - 1.0: Complex vocabulary, curiosity, creativity
+  conscientiousness?: number  // 0.0 - 1.0: Achievement words, work focus
+  extraversion?: number     // 0.0 - 1.0: Social words, positive emotion
+  agreeableness?: number    // 0.0 - 1.0: Collaboration, social harmony
+  neuroticism?: number      // 0.0 - 1.0: Negative emotion, anxiety markers
 }
 
 export interface Patterns {
@@ -72,6 +133,21 @@ export interface Patterns {
   capitalization?: {
     all_caps_frequency: number
     random_caps: boolean
+  }
+
+  // LIWC-inspired linguistic markers (scientifically validated)
+  liwc_categories?: {
+    first_person_singular: number     // I, me, my - self-focus indicator
+    first_person_plural: number       // we, us - collective focus
+    third_person: number              // he, she, they - other focus
+    positive_emotion: number          // Positive emotion words ratio
+    negative_emotion: number          // Negative emotion words ratio
+    cognitive_process: number         // Insight, cause, know - thinking style
+    social_words: number             // Social process words ratio
+    work_words: number               // Work-related terms ratio
+    achievement_words: number         // Award, earn, success - goal focus
+    articles: number                // a, an, the - complexity indicator
+    long_words: number              // Words > 6 letters - sophistication
   }
 }
 
