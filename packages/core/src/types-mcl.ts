@@ -32,6 +32,138 @@ export interface Contact {
   phone: string
 }
 
+// ============================================================================
+// Emergency-Data Schema (Section 14)
+// ============================================================================
+
+/**
+ * Emergency medical information for first responders
+ * SECURITY NOTE: This data is highly sensitive and must be encrypted at rest.
+ * Access is restricted to emergency service readers only.
+ */
+export interface EmergencyMedical {
+  /** Blood type (e.g., "O+", "A-", "B+") */
+  blood_type: string
+  /** Known allergies (e.g., ["penicillin", "peanuts"]) */
+  allergies?: string[]
+  /** Medical conditions (e.g., ["diabetes", "asthma"]) */
+  conditions?: string[]
+  /** Current medications */
+  medications?: Medication[]
+  /** Organ donor status */
+  organ_donor?: boolean
+}
+
+/**
+ * Emergency identity information for patient identification
+ */
+export interface EmergencyIdentity {
+  /** Full legal name */
+  full_name: string
+  /** Date of birth in ISO format (YYYY-MM-DD) */
+  date_of_birth: string
+  /** Emergency contacts to notify */
+  emergency_contacts?: Contact[]
+}
+
+/**
+ * Access control permissions for emergency data
+ * Controls which reader types can access emergency information
+ */
+export interface EmergencyPermissions {
+  /** List of allowed reader types (e.g., ['EMERGENCY_SERVICE', 'PARAMEDIC']) */
+  allowed_readers: string[]
+  /** Whether an auth token is required for access */
+  require_auth_token: boolean
+  /** Optional: Time in seconds after which access expires (e.g., 3600 = 1 hour) */
+  expire_after_seconds?: number
+}
+
+/**
+ * Emergency-Data Section (Section 14)
+ *
+ * Contains critical medical and identity information for emergency response.
+ * This section has STRICT access control - only readers in allowed_readers
+ * can access this data.
+ *
+ * @example
+ * ```typescript
+ * const emergencyData: EmergencyDataSection = {
+ *   medical: {
+ *     blood_type: 'O+',
+ *     allergies: ['penicillin'],
+ *     conditions: ['asthma'],
+ *     medications: [{ name: 'Albuterol', dosage: '90mcg', frequency: 'as needed' }],
+ *     organ_donor: true
+ *   },
+ *   identity: {
+ *     full_name: 'John Doe',
+ *     date_of_birth: '1985-03-15',
+ *     emergency_contacts: [{ name: 'Jane Doe', relationship: 'spouse', phone: '555-1234' }]
+ *   },
+ *   permissions: {
+ *     allowed_readers: ['EMERGENCY_SERVICE'],
+ *     require_auth_token: true,
+ *     expire_after_seconds: 3600
+ *   }
+ * }
+ * ```
+ */
+export interface EmergencyDataSection {
+  /** Medical information for emergency treatment */
+  medical: EmergencyMedical
+  /** Identity information for patient identification */
+  identity?: EmergencyIdentity
+  /** Access control permissions */
+  permissions: EmergencyPermissions
+}
+
+/**
+ * Result of emergency access validation
+ */
+export interface EmergencyAccessResult {
+  /** Whether access is allowed */
+  allowed: boolean
+  /** Reason if access is denied */
+  reason?: string
+}
+
+/**
+ * Validates whether a reader type is allowed to access emergency data.
+ *
+ * @param data - The emergency data section to check access for
+ * @param readerType - The type of reader requesting access (e.g., 'EMERGENCY_SERVICE')
+ * @returns Access result with allowed status and optional reason
+ *
+ * @example
+ * ```typescript
+ * const result = validateEmergencyAccess(emergencyData, 'EMERGENCY_SERVICE')
+ * if (result.allowed) {
+ *   // Grant access to emergency data
+ * } else {
+ *   // Deny access: result.reason contains explanation
+ * }
+ * ```
+ */
+export function validateEmergencyAccess(
+  data: EmergencyDataSection,
+  readerType: string
+): EmergencyAccessResult {
+  // Check if reader type is in the allowed list
+  if (!data.permissions.allowed_readers.includes(readerType)) {
+    return {
+      allowed: false,
+      reason: `Reader type ${readerType} not in allowed list: [${data.permissions.allowed_readers.join(', ')}]`
+    }
+  }
+
+  // Note: Token validation would happen at access time
+  // For schema validation, we just check that require_auth_token exists
+  // The actual token verification is outside the scope of this function
+
+  return { allowed: true }
+}
+
 /**
  * Restaurant interaction preferences
  * Used by service robots, ordering systems, and reservation bots

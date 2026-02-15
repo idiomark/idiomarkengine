@@ -64,6 +64,20 @@ export type {
 
 export { validateMCLPreferences } from './types-mcl'
 
+/**
+ * Emergency-Data type import (Section 14)
+ * Emergency response data with strict access control
+ */
+export type {
+  EmergencyDataSection,
+  EmergencyMedical,
+  EmergencyIdentity,
+  EmergencyPermissions,
+  EmergencyAccessResult
+} from './types-mcl'
+
+export { validateEmergencyAccess } from './types-mcl'
+
 export interface PCPMetadata {
   entity: {
     name?: string
