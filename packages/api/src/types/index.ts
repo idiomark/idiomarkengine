@@ -172,3 +172,21 @@ export interface UpdatePostRequest {
   };
   metadata?: Record<string, any>;
 }
+
+// ============================================
+// Robot Types
+// ============================================
+
+export type {
+  RobotProfile,
+  CreateRobotProfileRequest,
+  UpdateRobotProfileRequest,
+  RobotProfileResponse,
+  MatchRobotsRequest,
+  RobotMatchScore,
+  MatchRobotsResponse,
+  ListRobotsQuery,
+  ListRobotsResponse,
+  UpdatePerformanceMetricsRequest,
+  PerformanceMetricsResponse
+} from './robot';
