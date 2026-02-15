@@ -57,7 +57,7 @@ export class PCPDOptimizer {
     // Filter by file size
     const maxFileSize = this.options.maxFileSize || 100 * 1024
     let fileSizeFiltered = 0
-    const tooLargeCount = { fileSize: 0; language: number }[]
+    const tooLargeCount = { fileSize: 0, language: 0 }
 
     for (const sample of samples) {
       const size = Buffer.byteLength(sample.content, 'utf8')
@@ -89,7 +89,7 @@ export class PCPDOptimizer {
       optimized: { sampleCount: uniqueSamples.length },
       timeSaved: timeWithoutOptimization,
       filters: {
-        fileSize: tooLargeCount.fileSize
+        fileSize: tooLargeCount.fileSize,
         language: 0
       }
     }

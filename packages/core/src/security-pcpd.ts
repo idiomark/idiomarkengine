@@ -129,7 +129,7 @@ export class PCPDSanitizer {
    */
   sanitizeSamples(samples: CodeSample[]): SanitizationResult {
     const sanitized: CodeSample[] = []
-    const removed: { count: 0; patterns: string[] } = { count: 0; patterns: [] }
+    const removed: { count: number; patterns: string[] } = { count: 0, patterns: [] }
     const warnings: string[] = []
 
     for (const sample of samples) {

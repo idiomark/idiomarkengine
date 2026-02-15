@@ -196,7 +196,7 @@ Return ONLY valid JSON matching this structure:
 Common focus areas: architecture, maintainability, security, performance, code_quality, testing, documentation, error_handling, asynchronous_patterns, naming
 
 **Nit Picks:**
-Common nit picks: inconsistency, no_tests, silent_failures, magic_numbers, console_logs, unused_imports, missing_types, poor_error_messages`
+Common nit picks: inconsistency, no_tests, silent_failures, magic_numbers, console_logs, unused_imports, missing_types, poor_error_messages
 
 /* Confidence Scoring
 - **0.9-1.0**: Very confident - clear patterns, abundant evidence
@@ -291,7 +291,6 @@ Common nit picks: inconsistency, no_tests, silent_failures, magic_numbers, conso
 
 Remember: Return ONLY valid JSON. No explanations, no markdown formatting outside the JSON block.`
 
-`
 
 /**
  * Build behavioral analysis prompt for LLM

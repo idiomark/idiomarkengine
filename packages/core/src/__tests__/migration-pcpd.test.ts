@@ -178,7 +178,7 @@ describe('PCPD: Migration from PCP', () => {
   it('should validate profile_type is developer', () => {
     const pcpdWrongType: PCPDFile = {
       pcp: '1.1.0',
-      profile_type: 'personality'  // Wrong type
+      profile_type: 'personality',  // Wrong type
       behavioral: {
         cognitive_style: {
           problem_solving: 'iterative_refinement'

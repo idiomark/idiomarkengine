@@ -232,6 +232,13 @@ export interface DeveloperExtractionOptions {
 
   verbose?: boolean
 }
+
+/**
+ * Developer Behavior Types
+ *
+ * How a developer approaches problems, structures code, names things, etc.
+ */
+export interface DeveloperBehavior {
   // HOW you approach problems
   cognitive_style: {
     problem_solving: 'iterative_refinement' | 'divide_conquer' | 'mvp_first' | 'spike_first'
