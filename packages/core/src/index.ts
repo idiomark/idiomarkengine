@@ -191,3 +191,6 @@ export {
   DEFAULT_WEIGHTS,
   ALGORITHM_VERSION
 } from './matching/matcher'
+
+// PCPG Types
+export * from './types-pcpg'
