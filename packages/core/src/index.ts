@@ -146,3 +146,48 @@ export type {
   AnalysisOptions,
   AnalysisResult
 } from './analyzer'
+
+// MCL Robot Profile Types
+export type {
+  PCPRFile,
+  RobotPersona,
+  RobotVoice,
+  RobotPersonalityTraits,
+  RobotConstraints,
+  RobotCapability,
+  RobotMetadata,
+  RobotPerformanceMetrics,
+  PCPRInput,
+  RobotValidationResult,
+  HumanRobotMatchScore,
+  MatchingFactors,
+  MatchRecommendation,
+  MatchingRequest,
+  MatchingResponse,
+  MatchOptions
+} from './types-robot'
+
+export {
+  validateRobotProfile,
+  validateRobotVoice,
+  validateRobotTraits
+} from './types-robot'
+
+// MCL Matching Functions
+export {
+  cosineSimilarity,
+  jaccardSimilarity,
+  voiceToneToVector,
+  calculatePersonalitySimilarity,
+  calculateCommunicationMatch,
+  calculateTaskAlignment,
+  calculateDomainOverlap
+} from './matching/similarity'
+
+export {
+  computeMatchScore,
+  findBestMatches,
+  validateWeights,
+  DEFAULT_WEIGHTS,
+  ALGORITHM_VERSION
+} from './matching/matcher'
