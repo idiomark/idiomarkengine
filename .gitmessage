@@ -1,0 +1,41 @@
+# <type>(<scope>): <subject>
+#
+# Subject line rules:
+# - 50 chars max
+# - Lowercase, no period at end
+# - Use imperative mood ("add" not "added")
+#
+# Types:
+#   feat     New feature
+#   fix      Bug fix
+#   docs     Documentation
+#   style    Formatting (no code change)
+#   refactor Code refactor
+#   perf     Performance
+#   test     Adding tests
+#   chore    Maintenance
+#   ci       CI/CD changes
+#   revert   Revert commit
+#
+# Scopes (examples):
+#   adapter, api, web, sdk, core, cli, docs
+#
+# Examples:
+#   feat(adapter): add discord integration
+#   fix(api): resolve race condition in user creation
+#   docs(readme): add setup instructions
+#   refactor(auth): simplify validation logic
+#
+# Body (optional):
+# - Explain WHY, not what
+# - Wrap at 72 chars
+#
+# Footer (optional):
+# - Breaking changes: BREAKING CHANGE: description
+# - Closes issue: Closes #123
+#
+
+# --- COMMIT SIZE CHECK ---
+# If staging 20+ files, consider splitting into smaller commits.
+# Atomic commits = easier review + easier revert + cleaner history.
+#

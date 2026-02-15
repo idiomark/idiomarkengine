@@ -296,6 +296,116 @@ export interface RobotValidationResult {
 }
 
 // ============================================================================
+// HUMAN-ROBOT MATCHING TYPES
+// ============================================================================
+
+/**
+ * Matching factors contributing to compatibility score
+ */
+export interface MatchingFactors {
+  /** Personality similarity (0.0-1.0) - do they "get" each other? */
+  personality_similarity: number;
+
+  /** Communication style match (0.0-1.0) */
+  communication_style_match: number;
+
+  /** Task capability alignment (0.0-1.0) */
+  task_capability_alignment: number;
+
+  /** Shared knowledge domains */
+  shared_domains: string[];
+}
+
+/**
+ * Recommendation details for a match
+ */
+export interface MatchRecommendation {
+  /** Confidence in this recommendation (0.0-1.0) */
+  confidence: number;
+
+  /** Expected satisfaction if they interact (0.0-1.0) */
+  expected_satisfaction: number;
+
+  /** Potential issues to be aware of */
+  potential_issues: string[];
+}
+
+/**
+ * Human-Robot Match Score
+ *
+ * Result of computing compatibility between a human PCP and robot profile
+ */
+export interface HumanRobotMatchScore {
+  /** Robot identifier */
+  robot_id: string;
+
+  /** Hash of human PCP for verification */
+  human_pcp_hash: string;
+
+  /** Overall compatibility score (0.0-1.0) */
+  compatibility_score: number;
+
+  /** Detailed matching factors */
+  matching_factors: MatchingFactors;
+
+  /** Recommendation details */
+  recommendation: MatchRecommendation;
+}
+
+/**
+ * Request options for matching
+ */
+export interface MatchingRequest {
+  /** Human PCP ID to match against */
+  human_pcp_id: string;
+
+  /** Match against specific robot (optional) */
+  robot_id?: string;
+
+  /** Filter by task type */
+  task_type?: string;
+
+  /** Minimum compatibility threshold */
+  min_compatibility?: number;
+
+  /** Maximum number of results */
+  limit?: number;
+}
+
+/**
+ * Response from matching endpoint
+ */
+export interface MatchingResponse {
+  /** List of match scores, sorted by compatibility descending */
+  matches: HumanRobotMatchScore[];
+
+  /** Algorithm version used for computation */
+  algorithm_version: string;
+
+  /** Timestamp of computation */
+  computed_at: string;
+}
+
+/**
+ * Options for matching algorithm
+ */
+export interface MatchOptions {
+  /** Weights for different matching factors */
+  weights?: {
+    personality_similarity?: number;    // Default: 0.35
+    communication_style_match?: number; // Default: 0.25
+    task_capability_alignment?: number; // Default: 0.25
+    shared_domains?: number;            // Default: 0.15
+  };
+
+  /** Include potential issues in results */
+  include_issues?: boolean;
+
+  /** Minimum confidence threshold */
+  min_confidence?: number;
+}
+
+// ============================================================================
 // VALIDATION FUNCTIONS
 // ============================================================================
 

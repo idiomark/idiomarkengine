@@ -104,6 +104,18 @@ export {
   validateRobotTraits
 } from './types-robot'
 
+/**
+ * Human-Robot Matching types
+ */
+export type {
+  HumanRobotMatchScore,
+  MatchingFactors,
+  MatchRecommendation,
+  MatchingRequest,
+  MatchingResponse,
+  MatchOptions
+} from './types-robot'
+
 export interface PCPMetadata {
   entity: {
     name?: string
