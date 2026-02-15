@@ -194,3 +194,7 @@ export {
 
 // PCPG Types
 export * from './types-pcpg'
+
+// PCPG Normalizer
+export { PCPGNormalizer, pcpgNormalizer } from './pcpg-normalizer'
+export type { RawPlatformData, AggregatedPlatformData } from './pcpg-normalizer'
