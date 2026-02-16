@@ -60,14 +60,15 @@ import { PCP } from '@pcp/core'`
 
               {/* Headline */}
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground mb-6 tracking-tight leading-[1.05]">
-                Portable Personality
+                Intelligent
                 <br />
-                <span className="text-primary">Profiles for AI</span>
+                <span className="text-primary">Interoperability</span>
               </h1>
 
               <p className="text-lg text-muted-foreground max-w-lg mb-8 leading-relaxed">
-                Extract <strong>you</strong> from any platform. Generate a single <code className="text-primary font-mono bg-primary/5 px-2 py-0.5 text-sm">.pcp</code> file
-                that works with any AI system—consistent, every time.
+                The reference implementation for AI systems to exchange, interpret, and act on personality data
+                across platforms. Extract <strong>you</strong> from any source into a single <code className="text-primary font-mono bg-primary/5 px-2 py-0.5 text-sm">.pcp</code> file
+                that works everywhere—no lock-in.
               </p>
 
               {/* CTA - Documentation only */}

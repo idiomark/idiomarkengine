@@ -9,7 +9,9 @@
 
 ## Abstract
 
-The Personality Characterization Protocol (PCP) is an open standard for representing human personality and communication style in a structured, machine-readable format. This paper presents PCP as a solution to the fundamental problem of generic, impersonal AI interactions — enabling durable, portable personality profiles that can be extracted from **any** digital footprint and injected into **any** AI system.
+**Intelligent Interoperability** is the ability for AI systems to exchange, interpret, and act on personality and behavioral data across platforms without platform lock-in. It sits between identity (who you are) and application (what you do), enabling the "Cheers effect" — everywhere you go, everything knows you — without surrendering your data to walled gardens.
+
+The Personality Characterization Protocol (PCP) is the **reference implementation** of Intelligent Interoperability — an open standard for representing human personality and communication style in a structured, machine-readable format. PCP enables durable, portable personality profiles that can be extracted from **any** digital footprint and injected into **any** AI system.
 
 Our vision is **universal personality capture**: the ability to represent any human's communication style so authentically that AI interactions become indistinguishable from talking to the actual person. PCP addresses the growing disconnect between AI capabilities and human communication expectations by providing a standardized approach to capturing, storing, and consuming personality characteristics across **infinite** platforms and applications.
 
@@ -60,7 +62,15 @@ The ability to represent and inject personality becomes a fundamental requiremen
 
 ### 1.3 PCP Vision
 
-> **"OAuth for personality"** — a universal standard that enables any AI system to communicate with authentic, personalized voice.
+> **"The reference implementation of Intelligent Interoperability"** — a universal standard that enables any AI system to communicate with authentic, personalized voice.
+
+The protocol stack for AI identity:
+
+| Layer | Protocol | Purpose |
+|-------|----------|---------|
+| **Who you are** | OAuth | Identity verification |
+| **What you can do** | MCP | Tool/action access |
+| **Who you are as a person** | PCP | Personality/behavioral data |
 
 PCP aims to become the de facto standard for personality injection across:
 - AI model providers (OpenAI, Anthropic, Meta, etc.)

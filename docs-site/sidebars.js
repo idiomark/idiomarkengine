@@ -66,6 +66,7 @@ const sidebars = {
       collapsed: false,
       items: [
         'intro',
+        'why-pcp',
         'getting-started',
         'quickstart',
         'installation',
@@ -166,12 +167,41 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'Extensions (PEPs)',
+      label: 'Extensions',
       collapsible: true,
       collapsed: false,
+      link: { type: 'doc', id: 'extensions/index' },
       items: [
-        'peps',
-        'pcpd/index',
+        {
+          type: 'category',
+          label: 'PCP-Fun',
+          link: { type: 'doc', id: 'extensions/pcp-fun/index' },
+          items: [
+            'extensions/pcp-fun/index',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'PCPD',
+          link: { type: 'doc', id: 'pcpd/index' },
+          items: [
+            'pcpd/index',
+            'pcpd/v2-future',
+          ],
+        },
+      ],
+    },
+    {
+      type: 'category',
+      label: 'PEPs (Governance)',
+      collapsible: true,
+      collapsed: true,
+      items: [
+        'whitepaper/peps/index',
+        'whitepaper/peps/pep-0000',
+        'whitepaper/peps/pep-0001',
+        'whitepaper/peps/pep-0002',
+        'whitepaper/peps/pep-0003',
       ],
     },
     {
