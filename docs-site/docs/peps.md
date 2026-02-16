@@ -15,7 +15,7 @@ A PEP (PCP Extension Protocol) is a specialized module that:
 | PEP | Port | Purpose | Status |
 |-----|------|---------|--------|
 | **PCP-Fun** | 3002 | Social media personality roasts | ✅ Live |
-| **PCPD** | 3003 | Developer code analysis | ✅ Live |
+| **PCPD** | 4000 | Developer code analysis | ✅ Live |
 
 ## PCP-Fun
 
@@ -44,12 +44,12 @@ curl -X POST http://localhost:3002/api/v1/roast \
 
 **Access:**
 - Web: [http://localhost:3000/playground/pcpd](http://localhost:3000/playground/pcpd)
-- API: `http://localhost:3003`
+- API: `http://localhost:4000`
 
 **Example:**
 
 ```bash
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "code_samples": [
@@ -83,7 +83,7 @@ curl -X POST http://localhost:3003/api/v1/analyze \
 │           ▼                  ▼                  ▼               │
 │  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐    │
 │  │    Main API     │ │   PCP-Fun API   │ │    PCPD API     │    │
-│  │    :3000        │ │    :3002        │ │    :3003        │    │
+│  │    :3000        │ │    :3002        │ │    :4000        │    │
 │  │                 │ │                 │ │                 │    │
 │  │ - Auth          │ │ - Roasts        │ │ - Code Analysis │    │
 │  │ - Extraction    │ │ - Personality   │ │ - Behavioral    │    │

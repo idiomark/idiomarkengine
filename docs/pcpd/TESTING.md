@@ -32,7 +32,7 @@ npm run test:coverage
 
 ### HTTP API Testing
 
-The PCPD API server runs on port 3003.
+The PCPD API server runs on port 4000.
 
 ```bash
 # Start the server
@@ -43,14 +43,14 @@ pnpm dev
 **Health Check:**
 
 ```bash
-curl http://localhost:3003/health
+curl http://localhost:4000/health
 # Expected: {"status":"ok","service":"pcpd-api","version":"1.0.0","timestamp":"..."}
 ```
 
 **Analyze Endpoint:**
 
 ```bash
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{"code_samples":[{"filePath":"test.ts","content":"const x = 1","language":"typescript"}]}'
 ```
@@ -64,13 +64,13 @@ curl -X POST http://localhost:3003/api/v1/analyze \
 
 ```bash
 # Missing code_samples
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{}'
 # Expected: {"error":"code_samples array required","statusCode":400}
 
 # Too many samples
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{"code_samples":['$(seq 1 101 | xargs -I{} echo '{"filePath":"test{}.ts","content":"x"}' | tr '\n' ',')']}'
 # Expected: {"error":"max 100 samples per request","statusCode":400}

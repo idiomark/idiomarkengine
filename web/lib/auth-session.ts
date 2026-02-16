@@ -3,20 +3,37 @@
  *
  * Client-side session management for authenticated users.
  * Handles session storage, retrieval, and validation.
+ * Supports both email/password and OAuth authentication.
  */
 
 import { authConfig } from '../auth'
 
 /**
+ * User data from session
+ */
+export interface AuthUser {
+  id: string
+  email: string
+  displayName?: string
+  avatarUrl?: string
+  oauthProvider?: string
+}
+
+/**
  * User session data
  */
 export interface AuthSession {
-  user: {
-    id: string
-    email: string
-  }
+  user: AuthUser
   sessionToken: string
   expiresAt: number
+}
+
+/**
+ * OAuth callback data from URL fragment
+ */
+interface OAuthCallbackData {
+  user: AuthUser
+  sessionToken: string
 }
 
 /**
@@ -58,7 +75,7 @@ export function getSessionToken(): string | null {
  * Get the current user
  * @returns The current user or null if not authenticated
  */
-export function getCurrentUser(): { id: string; email: string } | null {
+export function getCurrentUser(): AuthUser | null {
   const session = getAuthSession()
   return session?.user || null
 }
@@ -69,7 +86,7 @@ export function getCurrentUser(): { id: string; email: string } | null {
  * @param sessionToken - Session token from API
  */
 export function setAuthSession(
-  user: { id: string; email: string },
+  user: AuthUser,
   sessionToken: string
 ): void {
   if (typeof window === 'undefined') return
@@ -112,6 +129,95 @@ export function clearAuthSession(): void {
  */
 export function isAuthenticated(): boolean {
   return getAuthSession() !== null
+}
+
+/**
+ * Handle OAuth callback from URL fragment
+ * Called after OAuth redirect to extract session data
+ * @returns OAuth callback data or null if not present
+ */
+export function handleOAuthCallback(): OAuthCallbackData | null {
+  if (typeof window === 'undefined') return null
+
+  const hash = window.location.hash
+  if (!hash) return null
+
+  try {
+    // Parse URL fragment: #session=encoded_json
+    const params = new URLSearchParams(hash.substring(1))
+    const sessionParam = params.get('session')
+
+    if (!sessionParam) return null
+
+    const data: OAuthCallbackData = JSON.parse(decodeURIComponent(sessionParam))
+
+    // Store the session
+    if (data.user && data.sessionToken) {
+      setAuthSession(data.user, data.sessionToken)
+
+      // Clean up URL by removing the fragment
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+
+      return data
+    }
+
+    return null
+  } catch (error) {
+    console.error('Failed to parse OAuth callback:', error)
+    return null
+  }
+}
+
+/**
+ * Initiate GitHub OAuth flow
+ * Redirects user to GitHub authorization page
+ */
+export function initiateGitHubOAuth(redirect?: string): void {
+  if (typeof window === 'undefined') return
+
+  const clientId = process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID
+  if (!clientId) {
+    console.error('GitHub OAuth not configured: NEXT_PUBLIC_GITHUB_CLIENT_ID not set')
+    return
+  }
+
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
+  const redirectUri = `${apiUrl}/api/v1/auth/oauth/github/callback`
+
+  const githubAuthUrl = new URL('https://github.com/login/oauth/authorize')
+  githubAuthUrl.searchParams.set('client_id', clientId)
+  githubAuthUrl.searchParams.set('redirect_uri', redirectUri)
+  githubAuthUrl.searchParams.set('scope', 'read:user user:email')
+  githubAuthUrl.searchParams.set('state', crypto.randomUUID())
+
+  // Store redirect path for after OAuth
+  if (redirect) {
+    sessionStorage.setItem('oauth_redirect', redirect)
+  }
+
+  window.location.href = githubAuthUrl.toString()
+}
+
+/**
+ * Check for OAuth callback on page load
+ * Call this in useEffect on pages that might receive OAuth callbacks
+ * @returns True if OAuth callback was handled
+ */
+export function checkOAuthCallback(): boolean {
+  const callbackData = handleOAuthCallback()
+  return callbackData !== null
+}
+
+/**
+ * Get stored OAuth redirect path and clear it
+ * @returns The redirect path or default '/account'
+ */
+export function getOAuthRedirect(): string {
+  if (typeof window === 'undefined') return '/account'
+
+  const redirect = sessionStorage.getItem('oauth_redirect') || '/account'
+  sessionStorage.removeItem('oauth_redirect')
+  return redirect
 }
 
 /**
@@ -225,6 +331,9 @@ export function useAuthSession() {
       login,
       signup,
       logout,
+      initiateGitHubOAuth,
+      checkOAuthCallback,
+      getOAuthRedirect,
     }
   }
 
@@ -239,5 +348,8 @@ export function useAuthSession() {
     login,
     signup,
     logout,
+    initiateGitHubOAuth,
+    checkOAuthCallback,
+    getOAuthRedirect,
   }
 }

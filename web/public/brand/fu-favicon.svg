@@ -1,0 +1,12 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- PEP Favicon - Fu (Fun) - Element 12 -->
+  <rect width="32" height="32" fill="#12121C"/>
+  <rect x="1" y="1" width="30" height="30" fill="#12121C" stroke="#FF00FF" stroke-width="2"/>
+  <!-- Diagonal corner marks -->
+  <path d="M8 1 L1 1 L1 8" fill="none" stroke="#FF00FF" stroke-width="1.5"/>
+  <path d="M24 31 L31 31 L31 24" fill="none" stroke="#FF00FF" stroke-width="1.5"/>
+  <!-- Number -->
+  <text x="2" y="7" font-family="monospace" font-size="4" fill="#FF00FF" fill-opacity="0.5">12</text>
+  <!-- Symbol -->
+  <text x="16" y="22" text-anchor="middle" font-family="Syne, sans-serif" font-size="12" font-weight="bold" fill="#FF00FF">Fu</text>
+</svg>

@@ -3,7 +3,7 @@ title: PCP Protocol | Personality Characterization for AI
 description: A standardized format for capturing, storing, and using human personality traits for AI generation. Create consistent, portable AI personalities.
 keywords: [pcp, personality, ai, protocol, characterization, ai personality, digital twin, portable personality]
 sidebar_position: 1
-slug: /
+slug: /intro
 ---
 
 # PCP — Personality Characterization Protocol

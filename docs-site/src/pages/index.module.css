@@ -6,7 +6,7 @@
 
 /* === NEW HERO LAYOUT === */
 .hero {
-  background: linear-gradient(135deg, #1A1D23 0%, #0F1115 100%);
+  background: linear-gradient(135deg, #0A0C0F 0%, #111318 100%);
   position: relative;
   overflow: hidden;
   border-bottom: 2px solid rgba(74, 69, 56, 0.5);
@@ -221,7 +221,7 @@
 }
 
 .artifactBody {
-  background: #1A1D23;
+  background: #0A0C0F;
   border: 2px solid rgba(74, 69, 56, 0.5);
   border-top: none;
   position: relative;
@@ -264,7 +264,7 @@
 
 /* === CLI STRIP === */
 .cliStrip {
-  background: rgba(17, 19, 24, 0.8);
+  background: rgba(10, 12, 15, 0.9);
   border-top: 1px solid rgba(74, 69, 56, 0.3);
   border-bottom: 2px solid rgba(74, 69, 56, 0.5);
   position: relative;
@@ -492,7 +492,7 @@
 /* === WHY CARDS === */
 .whyCard {
   padding: 2rem;
-  background: rgba(17, 19, 24, 0.5);
+  background: rgba(10, 12, 15, 0.7);
   border: 2px solid rgba(74, 69, 56, 0.5);
   border-radius: 0.125rem;
   margin-bottom: 1rem;
@@ -523,7 +523,7 @@
 /* === FEATURES SECTION === */
 .features {
   padding: 4rem 0;
-  background: rgba(17, 19, 24, 0.3);
+  background: rgba(10, 12, 15, 0.5);
 }
 
 .features .container {
@@ -538,7 +538,7 @@
   height: 100%;
   padding: 2rem 1.5rem;
   border: 2px solid rgba(74, 69, 56, 0.5);
-  background: rgba(26, 29, 35, 0.8);
+  background: rgba(10, 12, 15, 0.9);
   border-radius: 0.125rem;
   transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
@@ -578,7 +578,7 @@
 
 /* === CODE SECTION === */
 .codeSection {
-  background: rgba(17, 19, 24, 0.5);
+  background: rgba(10, 12, 15, 0.6);
   padding: 4rem 0;
   position: relative;
 }
@@ -597,7 +597,7 @@
 /* === CODE CARD === */
 .codeCard {
   border: 2px solid rgba(74, 69, 56, 0.5);
-  background: #1A1D23;
+  background: #0A0C0F;
   border-radius: 0.125rem;
   overflow: hidden;
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
@@ -655,7 +655,7 @@
 
 .codeCardContent {
   padding: 1.5rem;
-  background: rgba(26, 29, 35, 0.5);
+  background: rgba(10, 12, 15, 0.6);
 }
 
 .codeCardContent pre {
@@ -671,7 +671,7 @@
 }
 
 .codeBlock {
-  background: #1A1D23;
+  background: #0A0C0F;
   border: 2px solid rgba(74, 69, 56, 0.5);
   border-radius: 0.125rem;
   padding: 1.5rem;
@@ -824,7 +824,7 @@
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #1A1D23 0%, #0F1115 100%);
+  background: linear-gradient(135deg, #0A0C0F 0%, #111318 100%);
   border-bottom: 2px solid rgba(74, 69, 56, 0.5);
 }
 

@@ -7,6 +7,25 @@
 /* === Google Fonts Import === */
 @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,400&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap');
 
+/* === NUCLEAR BACKGROUND OVERRIDE - Kill all Docusaurus defaults === */
+html,
+html[data-theme='dark'],
+html[data-theme='light'],
+body,
+#__docusaurus,
+.main-wrapper,
+.docusaurus-wrapper {
+  background-color: #0A0C0F !important;
+  background: #0A0C0F !important;
+}
+
+[data-theme='dark'] body,
+[data-theme='dark'] #__docusaurus,
+[data-theme='dark'] .main-wrapper {
+  background-color: #0A0C0F !important;
+  background: #0A0C0F !important;
+}
+
 /* === Digital Archaeology Color Palette - Exact Match with Main Site === */
 :root {
   /* Primary - Preservation Gold */
@@ -21,7 +40,7 @@
   /* Background - Deep Archival (Solid, no texture) */
   --ifm-background-color: #1A1D23;
   --ifm-background-surface-color: #111318;
-  --ifm-color-emphasis-100: #2F343D;
+  --ifm-color-emphasis-100: #15181E;
   --ifm-color-emphasis-200: #4A4538;
   --ifm-color-emphasis-300: #4A5568;
   --ifm-color-emphasis-400: #718096;
@@ -80,9 +99,9 @@
 [data-theme='dark'] {
   --ifm-background-color: #0A0C0F;
   --ifm-background-surface-color: #111318;
-  --ifm-color-emphasis-100: rgba(201, 168, 108, 0.08);
-  --ifm-color-emphasis-200: rgba(201, 168, 108, 0.12);
-  --ifm-color-emphasis-300: rgba(201, 168, 108, 0.18);
+  --ifm-color-emphasis-100: rgba(201, 168, 108, 0.06);
+  --ifm-color-emphasis-200: rgba(201, 168, 108, 0.1);
+  --ifm-color-emphasis-300: rgba(201, 168, 108, 0.15);
   --ifm-color-emphasis-400: #C9A86C;
   --ifm-color-emphasis-600: #D4A574;
   --ifm-color-emphasis-700: #E8D5A8;
@@ -91,7 +110,7 @@
 
   --ifm-font-color-base: #F5F1E8;
   --ifm-color-content: #E8D5A8;
-  --ifm-color-secondary: #E8B87A;
+  --ifm-color-secondary: #8B919A;
 
   /* Admonition colors - Brand palette only */
   --ifm-color-info: #C9A86C;
@@ -103,29 +122,34 @@
   --ifm-color-warning: #E8B87A;
   --ifm-color-warning-dark: #D4A574;
   --ifm-color-warning-contrast-background: rgba(232, 184, 122, 0.1);
-  --ifm-color-danger: #B85C5C;
-  --ifm-color-danger-dark: #9A4A4A;
-  --ifm-color-danger-contrast-background: rgba(184, 92, 92, 0.1);
+  --ifm-color-danger: #A34D4D;
+  --ifm-color-danger-dark: #8B3D3D;
+  --ifm-color-danger-contrast-background: rgba(163, 77, 77, 0.1);
 
   --pcp-primary: #C9A86C;
-  --pcp-accent: #E8D5A8;
-  --pcp-aged: #242830;
-  --pcp-dark: #0F1115;
+  --pcp-accent: #D4A574;
+  --pcp-aged: #15181E;
+  --pcp-dark: #0A0C0F;
   --pcp-border: #3D3830;
-  --pcp-ink: #F5E6D3;
+  --pcp-ink: #F5F1E8;
 
-  --code-header-bg: #2F343D;
-  --code-copy-bg: #374151;
+  --code-header-bg: #15181E;
+  --code-copy-bg: #1E2126;
   --code-copy-hover: #D4A574;
 }
 
-/* === SOLID Background - No Marble Texture === */
+/* === SOLID Background with Paper Texture === */
 html,
 body {
   background-color: var(--ifm-background-color) !important;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Archaeological paper texture - aged document feel */
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperTexture'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperTexture)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+  background-blend-mode: soft-light;
 }
 
 /* Override any Docusaurus background layers */
@@ -137,7 +161,6 @@ body {
 article,
 main {
   background-color: transparent !important;
-  background-image: none !important;
 }
 
 /* Selection styling - amber highlight for "preserved" feel */
@@ -305,9 +328,9 @@ h3 {
   );
 }
 
-/* === Hero Section - Solid Dark Background === */
+/* === Hero Section - Deep Dark Background === */
 .hero--primary {
-  background: linear-gradient(135deg, #1A1D23 0%, #0F1115 100%);
+  background: linear-gradient(135deg, #0A0C0F 0%, #111318 100%);
   color: var(--pcp-ink);
   position: relative;
   overflow: hidden;
@@ -479,13 +502,13 @@ h3 {
   color: var(--pcp-dark);
 }
 
-/* === Navbar - Premium Tech Header === */
+/* === Navbar - Deep Dark Header === */
 .navbar {
-  border-bottom: 1px solid rgba(201, 168, 108, 0.2);
-  background: rgba(10, 12, 15, 0.95);
+  border-bottom: 1px solid rgba(201, 168, 108, 0.15);
+  background: rgba(10, 12, 15, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 rgba(201, 168, 108, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   padding: 0 2rem;
   height: 64px;
 }
@@ -784,11 +807,11 @@ h3 {
   opacity: 1;
 }
 
-/* === Code Blocks - Clean & Readable === */
+/* === Code Blocks - Deep Dark === */
 .theme-code-block {
   border: 1px solid var(--pcp-border);
   border-radius: 0.125rem;
-  background: #0F1115;
+  background: #0A0C0F;
   position: relative;
 }
 
@@ -797,7 +820,7 @@ pre {
   border: 1px solid var(--pcp-border);
   position: relative;
   overflow: hidden;
-  background: #0F1115;
+  background: #0A0C0F;
 }
 
 /* Copy button - archival style */
@@ -932,10 +955,10 @@ td {
   transform: scale(1.05);
 }
 
-/* === Footer - Refined Minimal Style === */
+/* === Footer - Deep Dark === */
 .footer {
   border-top: 1px solid rgba(201, 168, 108, 0.15);
-  background: rgba(10, 12, 15, 0.5);
+  background: rgba(10, 12, 15, 0.95);
   padding: 3rem 2rem 2rem;
 }
 
@@ -1106,9 +1129,9 @@ a:hover {
 
 .markdown pre,
 div[class*='codeBlockContent'] {
-  background: #0D0E10 !important;
-  border: none !important;
-  border-radius: 8px !important;
+  background: #0A0C0F !important;
+  border: 1px solid var(--pcp-border) !important;
+  border-radius: 0.125rem !important;
   padding: 1.5rem;
   overflow-x: auto;
 }

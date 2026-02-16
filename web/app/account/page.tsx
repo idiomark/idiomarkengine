@@ -6,11 +6,13 @@
  * Protected page for authenticated users to manage:
  * - Profile settings (email, password)
  * - Billing information (tier, usage)
+ * - Handles OAuth callback redirects
  */
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/app/providers/auth-provider'
+import { checkOAuthCallback } from '@/lib/auth-session'
 import { Button } from '@/components/ui/button'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
@@ -68,8 +70,15 @@ export default function AccountPage() {
     storage: { used: 2.4, limit: 10, unit: 'GB' },
   })
 
-  // Redirect to home if not authenticated
+  // Handle OAuth callback or redirect to home if not authenticated
   useEffect(() => {
+    // Check for OAuth callback first
+    const wasOAuthCallback = checkOAuthCallback()
+    if (wasOAuthCallback) {
+      // OAuth callback was processed, page will re-render with authenticated state
+      return
+    }
+
     if (!isLoading && !isAuthenticated) {
       router.push('/')
     }

@@ -1,0 +1,26 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- PCP Store - S (Coral) -->
+
+  <rect width="100" height="100" fill="#140A0A"/>
+
+  <!-- Price tag pattern -->
+  <defs>
+    <pattern id="pricePattern" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#FF6B6B" fill-opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#pricePattern)"/>
+
+  <!-- Border -->
+  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#FF6B6B" stroke-width="2"/>
+
+  <!-- Monogram: S -->
+  <text x="50" y="68" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-weight="400" font-size="52" fill="#FF6B6B">S</text>
+
+  <!-- Corner accents -->
+  <path d="M2 15V2H15" fill="none" stroke="#FF6B6B" stroke-width="3"/>
+  <path d="M85 2H98V15" fill="none" stroke="#FF6B6B" stroke-width="3"/>
+
+  <!-- Small price tag accent -->
+  <circle cx="85" cy="85" r="6" fill="none" stroke="#FF6B6B" stroke-width="1.5" stroke-opacity="0.5"/>
+</svg>

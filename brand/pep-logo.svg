@@ -1,0 +1,110 @@
+<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- PEP Unified Logo - Periodic Elements of Protocol -->
+
+  <!-- Background -->
+  <rect width="160" height="120" fill="#08080A"/>
+
+  <!-- Element P (Protocol) - Large, prominent -->
+  <g transform="translate(8, 8)">
+    <rect width="48" height="48" fill="#0A0C0F" stroke="#C9A86C" stroke-width="2"/>
+    <!-- DNA pattern -->
+    <defs>
+      <pattern id="dnaP" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+        <circle cx="6" cy="6" r="1" fill="#C9A86C" fill-opacity="0.15"/>
+      </pattern>
+    </defs>
+    <rect width="48" height="48" fill="url(#dnaP)"/>
+    <!-- Corner marks -->
+    <path d="M12 0 L0 0 L0 12" fill="none" stroke="#C9A86C" stroke-width="2"/>
+    <path d="M36 0 L48 0 L48 12" fill="none" stroke="#C9A86C" stroke-width="2"/>
+    <!-- Symbol -->
+    <text x="24" y="34" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="32" font-weight="bold" fill="#C9A86C">P</text>
+    <!-- Number -->
+    <text x="6" y="12" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#C9A86C" fill-opacity="0.7">1</text>
+  </g>
+
+  <!-- Element Fu (Fun) -->
+  <g transform="translate(60, 8)">
+    <rect width="28" height="28" fill="#12121C" stroke="#FF00FF" stroke-width="2"/>
+    <path d="M8 0 L0 0 L0 8" fill="none" stroke="#FF00FF" stroke-width="2"/>
+    <path d="M20 28 L28 28 L28 20" fill="none" stroke="#FF00FF" stroke-width="2"/>
+    <text x="14" y="20" text-anchor="middle" font-family="Syne, sans-serif" font-size="16" font-weight="bold" fill="#FF00FF">Fu</text>
+    <text x="4" y="10" font-family="monospace" font-size="6" fill="#FF00FF" fill-opacity="0.5">12</text>
+  </g>
+
+  <!-- Element H (Human) -->
+  <g transform="translate(92, 8)">
+    <rect width="28" height="28" fill="#0A0E14" stroke="#3B82F6" stroke-width="2"/>
+    <path d="M8 0 L0 0 L0 8" fill="none" stroke="#3B82F6" stroke-width="2"/>
+    <path d="M20 0 L28 0 L28 8" fill="none" stroke="#3B82F6" stroke-width="2"/>
+    <text x="14" y="20" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="20" font-weight="bold" fill="#3B82F6">H</text>
+    <text x="4" y="10" font-family="monospace" font-size="6" fill="#3B82F6" fill-opacity="0.7">2</text>
+  </g>
+
+  <!-- Element Fn (Fund) -->
+  <g transform="translate(124, 8)">
+    <rect width="28" height="28" fill="#0D1210" stroke="#4A9B7F" stroke-width="2"/>
+    <path d="M8 0 L0 0 L0 8" fill="none" stroke="#4A9B7F" stroke-width="2"/>
+    <path d="M20 0 L28 0 L28 8" fill="none" stroke="#4A9B7F" stroke-width="2"/>
+    <text x="14" y="20" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#4A9B7F">Fn</text>
+    <text x="4" y="10" font-family="monospace" font-size="6" fill="#4A9B7F" fill-opacity="0.7">3</text>
+  </g>
+
+  <!-- Element Lx (Labs) -->
+  <g transform="translate(60, 40)">
+    <rect width="28" height="28" fill="#110C14" stroke="#8B6BB5" stroke-width="2"/>
+    <path d="M8 0 L0 0 L0 8" fill="none" stroke="#8B6BB5" stroke-width="2"/>
+    <path d="M20 0 L28 0 L28 8" fill="none" stroke="#8B6BB5" stroke-width="2"/>
+    <text x="14" y="20" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#8B6BB5">Lx</text>
+    <text x="4" y="10" font-family="monospace" font-size="6" fill="#8B6BB5" fill-opacity="0.7">4</text>
+  </g>
+
+  <!-- Element D (PCPD) -->
+  <g transform="translate(92, 40)">
+    <rect width="28" height="28" fill="#0A0E14" stroke="#5B8DBE" stroke-width="2"/>
+    <path d="M8 0 L0 0 L0 8" fill="none" stroke="#5B8DBE" stroke-width="2"/>
+    <path d="M20 0 L28 0 L28 8" fill="none" stroke="#5B8DBE" stroke-width="2"/>
+    <text x="14" y="20" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="20" font-weight="bold" fill="#5B8DBE">D</text>
+    <text x="4" y="10" font-family="monospace" font-size="6" fill="#5B8DBE" fill-opacity="0.7">5</text>
+  </g>
+
+  <!-- Element Ep (PEPs) -->
+  <g transform="translate(124, 40)">
+    <rect width="28" height="28" fill="#0D1117" stroke="#00FF41" stroke-width="2"/>
+    <!-- Scanlines -->
+    <defs>
+      <pattern id="scanEp" x="0" y="0" width="28" height="3" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="28" y2="0" stroke="#00FF41" stroke-width="0.5" stroke-opacity="0.1"/>
+      </pattern>
+    </defs>
+    <rect width="28" height="28" fill="url(#scanEp)"/>
+    <path d="M8 0 L0 0 L0 8" fill="none" stroke="#00FF41" stroke-width="2"/>
+    <path d="M20 0 L28 0 L28 8" fill="none" stroke="#00FF41" stroke-width="2"/>
+    <text x="14" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="500" fill="#00FF41">Ep</text>
+    <text x="4" y="10" font-family="monospace" font-size="6" fill="#00FF41" fill-opacity="0.7">6</text>
+  </g>
+
+  <!-- Element M (MCL) - Bottom center -->
+  <g transform="translate(8, 60)">
+    <rect width="28" height="28" fill="#1A1D21" stroke="#B8BFC6" stroke-width="2"/>
+    <!-- Circuit pattern -->
+    <defs>
+      <pattern id="circuitM" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="7" x2="5" y2="7" stroke="#B8BFC6" stroke-width="0.5" stroke-opacity="0.3"/>
+        <line x1="9" y1="7" x2="14" y2="7" stroke="#B8BFC6" stroke-width="0.5" stroke-opacity="0.3"/>
+        <circle cx="7" cy="7" r="1" fill="#B8BFC6" fill-opacity="0.4"/>
+      </pattern>
+    </defs>
+    <rect width="28" height="28" fill="url(#circuitM)"/>
+    <!-- Chip pins -->
+    <rect x="0" y="6" width="4" height="2" fill="#8B9298"/>
+    <rect x="0" y="20" width="4" height="2" fill="#8B9298"/>
+    <rect x="24" y="6" width="4" height="2" fill="#8B9298"/>
+    <rect x="24" y="20" width="4" height="2" fill="#8B9298"/>
+    <text x="14" y="20" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="20" font-weight="bold" fill="#B8BFC6">M</text>
+    <text x="4" y="10" font-family="monospace" font-size="6" fill="#B8BFC6" fill-opacity="0.7">7</text>
+  </g>
+
+  <!-- Label -->
+  <text x="80" y="108" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#6A6560" letter-spacing="0.2em">PERIODIC ELEMENTS OF PROTOCOL</text>
+</svg>

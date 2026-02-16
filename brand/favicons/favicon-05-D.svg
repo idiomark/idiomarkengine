@@ -1,0 +1,19 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- PEP Favicon - D (PCPD) - Element 5 - Terminal Green -->
+  <rect width="32" height="32" fill="#0D1117"/>
+  <rect x="1" y="1" width="30" height="30" fill="#0D1117" stroke="#00FF41" stroke-width="2"/>
+  <!-- Scanlines pattern -->
+  <defs>
+    <pattern id="scanlines" x="0" y="0" width="32" height="3" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1.5" x2="32" y2="1.5" stroke="#00FF41" stroke-width="0.5" stroke-opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="32" height="32" fill="url(#scanlines)"/>
+  <!-- Corner marks with glow -->
+  <path d="M8 1 L1 1 L1 8" fill="none" stroke="#00FF41" stroke-width="1.5" style="filter: drop-shadow(0 0 2px #00FF41)"/>
+  <path d="M24 1 L31 1 L31 8" fill="none" stroke="#00FF41" stroke-width="1.5" style="filter: drop-shadow(0 0 2px #00FF41)"/>
+  <!-- Number -->
+  <text x="3" y="7" font-family="monospace" font-size="5" fill="#00FF41" fill-opacity="0.7">5</text>
+  <!-- Symbol -->
+  <text x="16" y="22" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="16" font-weight="bold" fill="#00FF41">D</text>
+</svg>

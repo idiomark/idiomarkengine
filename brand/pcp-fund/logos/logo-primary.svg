@@ -1,0 +1,19 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background: Ledger Black -->
+  <rect width="100" height="100" fill="#0D1210"/>
+  <!-- DNA pattern overlay -->
+  <defs>
+    <pattern id="dnaFund" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.5" fill="#4A9B7F"/>
+      <line x1="10" y1="0" x2="10" y2="20" stroke="#4A9B7F" stroke-width="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#dnaFund)" fill-opacity="0.15"/>
+  <!-- Border frame -->
+  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#4A9B7F" stroke-width="2"/>
+  <!-- Monogram: Fn -->
+  <text x="50" y="68" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-weight="400" font-size="48" fill="#4A9B7F">Fn</text>
+  <!-- Corner accents -->
+  <path d="M2 15V2H15" fill="none" stroke="#4A9B7F" stroke-width="3"/>
+  <path d="M85 2H98V15" fill="none" stroke="#4A9B7F" stroke-width="3"/>
+</svg>

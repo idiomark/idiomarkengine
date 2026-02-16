@@ -1,0 +1,35 @@
+<svg viewBox="0 0 450 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Monogram Part - Chip -->
+  <g transform="translate(0, 0)">
+    <rect width="100" height="100" fill="#1A1D21"/>
+    <defs>
+      <pattern id="circuitWm" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="10" x2="8" y2="10" stroke="#8B9298" stroke-width="0.5" stroke-opacity="0.3"/>
+        <line x1="12" y1="10" x2="20" y2="10" stroke="#8B9298" stroke-width="0.5" stroke-opacity="0.3"/>
+        <line x1="10" y1="0" x2="10" y2="8" stroke="#8B9298" stroke-width="0.5" stroke-opacity="0.3"/>
+        <line x1="10" y1="12" x2="10" y2="20" stroke="#8B9298" stroke-width="0.5" stroke-opacity="0.3"/>
+        <circle cx="10" cy="10" r="1" fill="#8B9298" fill-opacity="0.4"/>
+      </pattern>
+    </defs>
+    <rect width="100" height="100" fill="url(#circuitWm)"/>
+    <rect x="2" y="2" width="96" height="96" fill="none" stroke="#B8BFC6" stroke-width="2"/>
+    <text x="50" y="68" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-weight="400" font-size="60" fill="#B8BFC6">M</text>
+    <!-- Chip pins -->
+    <rect x="0" y="12" width="6" height="3" fill="#8B9298"/>
+    <rect x="0" y="42" width="6" height="3" fill="#8B9298"/>
+    <rect x="0" y="72" width="6" height="3" fill="#8B9298"/>
+    <rect x="94" y="12" width="6" height="3" fill="#8B9298"/>
+    <rect x="94" y="42" width="6" height="3" fill="#8B9298"/>
+    <rect x="94" y="72" width="6" height="3" fill="#8B9298"/>
+  </g>
+
+  <!-- Text Part -->
+  <g transform="translate(120, 0)">
+    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em">MCL</text>
+    <text x="0" y="75" font-family="'IBM Plex Mono', monospace" font-weight="400" font-size="12" fill="#8B9298" letter-spacing="0.3em">MACHINE LEARNING • V1.0</text>
+    <rect x="0" y="85" width="280" height="1" fill="#5F6368"/>
+    <rect x="0" y="88" width="40" height="4" fill="#B8BFC6"/>
+    <rect x="50" y="88" width="10" height="4" fill="#5F6368"/>
+    <rect x="65" y="88" width="100" height="4" fill="#B8BFC6" fill-opacity="0.3"/>
+  </g>
+</svg>

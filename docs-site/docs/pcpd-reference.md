@@ -22,7 +22,7 @@ PCPD runs as a standalone API server for isolation:
 ```
 Main API (3000)    → Social media personality extraction
 PCP-Fun API (3002) → Social media personality roasts
-PCPD API (3003)    → Developer code analysis ← YOU ARE HERE
+PCPD API (4000)    → Developer code analysis ← YOU ARE HERE
 ```
 
 ## Quick Start
@@ -34,7 +34,7 @@ Visit [http://localhost:3000/playground/pcpd](http://localhost:3000/playground/p
 ### Option 2: API Direct
 
 ```bash
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "code_samples": [
@@ -226,7 +226,7 @@ cd packages/pcpd-api
 pnpm install
 pnpm dev
 
-# Server runs on http://localhost:3003
+# Server runs on http://localhost:4000
 ```
 
 ## v1 vs v2

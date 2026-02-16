@@ -67,12 +67,12 @@ export function Navigation({ className }: NavigationProps) {
                 <Home className="w-5 h-5" />
               </Link>
               <Link
-                href="/lab"
+                href="/labs"
                 className={cn(
                   'w-10 h-10 archive-border flex items-center justify-center transition-all duration-300',
-                  pathname?.startsWith('/lab') ? 'bg-primary text-primary-foreground' : 'hover:bg-primary/5'
+                  pathname?.startsWith('/labs') ? 'bg-primary text-primary-foreground' : 'hover:bg-primary/5'
                 )}
-                title="Laboratory"
+                title="Labs"
               >
                 <FlaskConical className="w-5 h-5" />
               </Link>
@@ -127,67 +127,33 @@ export function Navigation({ className }: NavigationProps) {
                   <span>Home</span>
                 </Link>
                 <Link
-                  href="/lab"
+                  href="/labs"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 py-3 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
                 >
                   <FlaskConical className="w-4 h-4" />
-                  <span>Laboratory</span>
+                  <span>Labs</span>
                 </Link>
               </div>
 
               <div className="border-t border-current/10 pt-6">
-                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Platform</span>
+                <span className="font-catalog text-[10px] text-primary/60 tracking-[0.2em] uppercase">Explore</span>
               </div>
               <div className="space-y-1 mt-3">
                 <Link
-                  href="/extract"
+                  href="/labs"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
                 >
-                  <span>Extract</span>
+                  <span>Labs</span>
+                  <span className="text-[10px] text-primary">All Experiments →</span>
                 </Link>
                 <Link
-                  href="/train"
+                  href="/elements"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
                 >
-                  <span>Train</span>
-                </Link>
-                <Link
-                  href="/validate"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
-                >
-                  <span>Validate</span>
-                </Link>
-                <Link
-                  href="/playground"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
-                >
-                  <span>Playground</span>
-                </Link>
-                <Link
-                  href="/marketplace"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
-                >
-                  <span>Marketplace</span>
-                </Link>
-                <Link
-                  href="/fun"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
-                >
-                  <span>Fun</span>
-                </Link>
-                <Link
-                  href="/pcpd"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-2.5 px-4 font-mono-display text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
-                >
-                  <span>PCPD</span>
+                  <span>Elements</span>
                 </Link>
               </div>
 

@@ -1,0 +1,28 @@
+<svg viewBox="0 0 450 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Monogram Part -->
+  <g transform="translate(0, 0)">
+    <rect width="100" height="100" fill="#110C14"/>
+    <defs>
+      <pattern id="dnaLabsWm" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="10" cy="10" r="1.5" fill="#8B6BB5"/>
+        <line x1="10" y1="0" x2="10" y2="20" stroke="#8B6BB5" stroke-width="0.3"/>
+      </pattern>
+    </defs>
+    <rect width="100" height="100" fill="url(#dnaLabsWm)" fill-opacity="0.15"/>
+    <rect x="2" y="2" width="96" height="96" fill="none" stroke="#8B6BB5" stroke-width="2"/>
+    <text x="50" y="68" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-weight="400" font-size="48" fill="#8B6BB5">Lx</text>
+    <path d="M2 15V2H15" fill="none" stroke="#8B6BB5" stroke-width="3"/>
+    <path d="M85 2H98V15" fill="none" stroke="#8B6BB5" stroke-width="3"/>
+  </g>
+
+  <!-- Text Part -->
+  <g transform="translate(120, 0)">
+    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em">PCP LABS</text>
+    <text x="0" y="75" font-family="'IBM Plex Mono', monospace" font-weight="400" font-size="12" fill="#8B6BB5" letter-spacing="0.3em">EXPERIMENTAL • V1.0</text>
+    <!-- Metadata decoration -->
+    <rect x="0" y="85" width="280" height="1" fill="#5A4A6E"/>
+    <rect x="0" y="88" width="40" height="4" fill="#8B6BB5"/>
+    <rect x="50" y="88" width="10" height="4" fill="#5A4A6E"/>
+    <rect x="65" y="88" width="100" height="4" fill="#8B6BB5" fill-opacity="0.3"/>
+  </g>
+</svg>

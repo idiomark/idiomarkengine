@@ -115,7 +115,8 @@
       "Bash(python3:*)",
       "Bash(code:*)",
       "Bash(git ls-tree:*)",
-      "Bash(git fsck:*)"
+      "Bash(git fsck:*)",
+      "Bash(git reset:*)"
     ]
   }
 }

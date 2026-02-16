@@ -4,12 +4,12 @@ Complete API reference for PCPD (PCP for Developers) implementation and usage.
 
 ## HTTP API
 
-PCPD v1 runs as a standalone HTTP server on port 3003.
+PCPD v1 runs as a standalone HTTP server on port 4000.
 
 ### Base URL
 
 ```
-http://localhost:3003
+http://localhost:4000
 ```
 
 ### Endpoints
@@ -27,7 +27,7 @@ Analyzes code samples for behavioral patterns.
 **Request:**
 
 ```bash
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "code_samples": [
@@ -82,7 +82,7 @@ interface AnalyzeResponse {
 Health check endpoint.
 
 ```bash
-curl http://localhost:3003/health
+curl http://localhost:4000/health
 ```
 
 **Response:**

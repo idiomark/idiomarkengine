@@ -16,11 +16,12 @@ import {
   signup,
   logout,
   AuthSession,
+  AuthUser,
 } from '@/lib/auth-session'
 
 interface AuthContextType {
   session: AuthSession | null
-  user: { id: string; email: string } | null
+  user: AuthUser | null
   isAuthenticated: boolean
   isLoading: boolean
   login: (email: string, password: string) => Promise<AuthSession>

@@ -25,7 +25,7 @@ Analyzes developer behavioral patterns from static code samples - no git history
 
 Analyzes code samples for developer behavioral patterns.
 
-**Base URL:** `http://localhost:3003`
+**Base URL:** `http://localhost:4000`
 
 #### Request
 
@@ -152,7 +152,7 @@ See: [v2 Future Work](./v2-future)
 ### GET /health
 
 ```bash
-curl http://localhost:3003/health
+curl http://localhost:4000/health
 ```
 
 ```json
@@ -170,7 +170,7 @@ curl http://localhost:3003/health
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `PORT` | Server port | 3003 |
+| `PORT` | Server port | 4000 |
 | `HOST` | Server host | 0.0.0.0 |
 | `GITHUB_TOKEN` | GitHub API token (future use) | - |
 | `RATE_LIMIT_PER_MIN` | Requests per minute | 100 |
@@ -203,12 +203,12 @@ const result: BehavioralAnalysisResult = await analyzeDeveloperBehavior(samples)
 
 ## Architecture
 
-PCPD v1 runs on **port 3003** as a separate service:
+PCPD v1 runs on **port 4000** as a separate service:
 
 | Service | Port | Purpose |
 |---------|------|---------|
 | **Main API** | 3000 | PCP for social media profiles |
-| **PCPD API** | 3003 | Static behavioral analysis for developers |
+| **PCPD API** | 4000 | Static behavioral analysis for developers |
 
 **Why separate?**
 - PCPD is CPU-intensive (code parsing)

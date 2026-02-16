@@ -1,0 +1,76 @@
+<svg viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg">
+  <!-- PEP Logo - Horizontal Variant -->
+
+  <!-- Background -->
+  <rect width="280" height="44" fill="#08080A"/>
+
+  <!-- Element P (Protocol) - Slightly larger -->
+  <g transform="translate(4, 4)">
+    <rect width="36" height="36" fill="#0A0C0F" stroke="#C9A86C" stroke-width="2"/>
+    <path d="M10 0 L0 0 L0 10" fill="none" stroke="#C9A86C" stroke-width="2"/>
+    <path d="M26 0 L36 0 L36 10" fill="none" stroke="#C9A86C" stroke-width="2"/>
+    <text x="18" y="26" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="24" font-weight="bold" fill="#C9A86C">P</text>
+    <text x="4" y="9" font-family="monospace" font-size="6" fill="#C9A86C" fill-opacity="0.7">1</text>
+  </g>
+
+  <!-- Fu -->
+  <g transform="translate(44, 8)">
+    <rect width="24" height="24" fill="#12121C" stroke="#FF00FF" stroke-width="1.5"/>
+    <path d="M6 0 L0 0 L0 6" fill="none" stroke="#FF00FF" stroke-width="1.5"/>
+    <path d="M18 24 L24 24 L24 18" fill="none" stroke="#FF00FF" stroke-width="1.5"/>
+    <text x="12" y="17" text-anchor="middle" font-family="Syne, sans-serif" font-size="12" font-weight="bold" fill="#FF00FF">Fu</text>
+  </g>
+
+  <!-- H -->
+  <g transform="translate(72, 8)">
+    <rect width="24" height="24" fill="#0A0E14" stroke="#3B82F6" stroke-width="1.5"/>
+    <path d="M6 0 L0 0 L0 6" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <path d="M18 0 L24 0 L24 6" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="12" y="17" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#3B82F6">H</text>
+  </g>
+
+  <!-- Fn -->
+  <g transform="translate(100, 8)">
+    <rect width="24" height="24" fill="#0D1210" stroke="#4A9B7F" stroke-width="1.5"/>
+    <path d="M6 0 L0 0 L0 6" fill="none" stroke="#4A9B7F" stroke-width="1.5"/>
+    <path d="M18 0 L24 0 L24 6" fill="none" stroke="#4A9B7F" stroke-width="1.5"/>
+    <text x="12" y="17" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="12" font-weight="bold" fill="#4A9B7F">Fn</text>
+  </g>
+
+  <!-- Lx -->
+  <g transform="translate(128, 8)">
+    <rect width="24" height="24" fill="#110C14" stroke="#8B6BB5" stroke-width="1.5"/>
+    <path d="M6 0 L0 0 L0 6" fill="none" stroke="#8B6BB5" stroke-width="1.5"/>
+    <path d="M18 0 L24 0 L24 6" fill="none" stroke="#8B6BB5" stroke-width="1.5"/>
+    <text x="12" y="17" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="12" font-weight="bold" fill="#8B6BB5">Lx</text>
+  </g>
+
+  <!-- D -->
+  <g transform="translate(156, 8)">
+    <rect width="24" height="24" fill="#0A0E14" stroke="#5B8DBE" stroke-width="1.5"/>
+    <path d="M6 0 L0 0 L0 6" fill="none" stroke="#5B8DBE" stroke-width="1.5"/>
+    <path d="M18 0 L24 0 L24 6" fill="none" stroke="#5B8DBE" stroke-width="1.5"/>
+    <text x="12" y="17" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#5B8DBE">D</text>
+  </g>
+
+  <!-- Ep -->
+  <g transform="translate(184, 8)">
+    <rect width="24" height="24" fill="#0D1117" stroke="#00FF41" stroke-width="1.5"/>
+    <path d="M6 0 L0 0 L0 6" fill="none" stroke="#00FF41" stroke-width="1.5"/>
+    <path d="M18 0 L24 0 L24 6" fill="none" stroke="#00FF41" stroke-width="1.5"/>
+    <text x="12" y="17" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="500" fill="#00FF41">Ep</text>
+  </g>
+
+  <!-- M -->
+  <g transform="translate(212, 8)">
+    <rect width="24" height="24" fill="#1A1D21" stroke="#B8BFC6" stroke-width="1.5"/>
+    <rect x="0" y="5" width="3" height="1.5" fill="#8B9298"/>
+    <rect x="0" y="17.5" width="3" height="1.5" fill="#8B9298"/>
+    <rect x="21" y="5" width="3" height="1.5" fill="#8B9298"/>
+    <rect x="21" y="17.5" width="3" height="1.5" fill="#8B9298"/>
+    <text x="12" y="17" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#B8BFC6">M</text>
+  </g>
+
+  <!-- Label -->
+  <text x="252" y="28" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#6A6560" letter-spacing="0.15em">PEPs</text>
+</svg>

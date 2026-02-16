@@ -11,6 +11,7 @@ import { ArrowLeft, Menu, X } from 'lucide-react'
 const pepElements = [
   { id: 'fun', symbol: 'Fu', name: 'Fun', path: '/fun', number: 12, color: '#FF00FF' },
   { id: 'pcpd', symbol: 'D', name: 'PCPD', path: '/pcpd', number: 8, color: '#00E5FF' },
+  { id: 'pcpg', symbol: 'Gg', name: 'PCPG', path: '/pcpg', number: 4, color: '#00FF88' },
   // Future PEPs will be added here
   // { id: 'h', symbol: 'H', name: 'H', path: '/pcph', number: 1, color: '#C9A86C' },
 ]

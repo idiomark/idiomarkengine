@@ -5,7 +5,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'PCP - Personality Characterization Protocol',
+  title: 'PCP',
   tagline: 'The missing standard for AI personality',
   favicon: 'img/logo.svg',
 
@@ -13,8 +13,8 @@ const config = {
     v4: true,
   },
 
-  url: 'https://pcp-protocol.dev',
-  baseUrl: '/',
+  url: 'https://pcp.sh',
+  baseUrl: '/docs/',
 
   organizationName: 'pcp-protocol',
   projectName: 'pcp-protocol',
@@ -61,6 +61,7 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
+          routeBasePath: '/',
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/pcp-protocol/pcp-protocol/tree/main/docs-site/docs/',
           editCurrentVersion: true,
@@ -105,7 +106,7 @@ const config = {
       <span style="margin-right: 60px;">📦 TypeScript SDK with full type safety</span>
       <span style="margin-right: 60px;">🔄 Portable profiles across all AI systems</span>
       <span style="margin-right: 60px;">🛠️ CLI for quick extraction & chat</span>
-      <span>📖 <a href="/docs/quickstart" style="color: inherit; text-decoration: underline;">Get Started in 5 Minutes</a></span>
+      <span>📖 <a href="/quickstart" style="color: inherit; text-decoration: underline;">Get Started in 5 Minutes</a></span>
     </marquee>
   `,
         backgroundColor: '#C9A86C',
@@ -248,15 +249,15 @@ const config = {
             items: [
               {
                 label: 'Quick Start',
-                to: '/docs/quickstart',
+                to: '/quickstart',
               },
               {
                 label: 'Specification',
-                to: '/docs/spec',
+                to: '/spec',
               },
               {
                 label: 'CLI Reference',
-                to: '/docs/cli',
+                to: '/cli',
               },
             ],
           },
@@ -269,7 +270,7 @@ const config = {
               },
               {
                 label: 'Contributing',
-                to: '/docs/contributing',
+                to: '/contributing',
               },
             ],
           },
@@ -278,15 +279,15 @@ const config = {
             items: [
               {
                 label: 'Adapter Framework',
-                to: '/docs/adapters',
+                to: '/adapters',
               },
               {
                 label: 'V2 Features',
-                to: '/docs/v2-usage',
+                to: '/v2-usage',
               },
               {
                 label: 'Roadmap',
-                to: '/docs/roadmap',
+                to: '/roadmap',
               },
             ],
           },

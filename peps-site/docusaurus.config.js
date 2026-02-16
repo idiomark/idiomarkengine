@@ -5,8 +5,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'PCP Enhancement Proposals',
-  tagline: 'Extensions to the PCP Protocol',
+  title: 'Ep: PEPs - PCP Enhancement Proposals',
+  tagline: 'Developer proposals for extending the PCP Protocol',
   favicon: 'img/logo.svg',
 
   future: {
@@ -66,7 +66,7 @@ const config = {
 
       metadata: [
         {name: 'description', content: 'PCP Enhancement Proposals - Extensions to the Personality Characterization Protocol'},
-        {name: 'theme-color', content: '#C9A86C'},
+        {name: 'theme-color', content: '#B8BFC6'},
       ],
 
       colorMode: {
@@ -76,12 +76,13 @@ const config = {
       navbar: {
         title: 'PEPs',
         logo: {
-          alt: 'PCP Logo',
+          alt: 'Ep - PCP Enhancement Proposals',
           src: 'img/logo.svg',
+          height: 28,
         },
         items: [
           {
-            to: '/',
+            to: '/overview',
             label: 'All PEPs',
             position: 'left',
           },

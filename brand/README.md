@@ -1,0 +1,197 @@
+# PCP Protocol Brand Ecosystem
+
+## The Periodic Identity System
+
+The PCP Protocol uses a periodic table-inspired brand system where each sub-brand is represented as a distinct "element" with its own symbol, color scheme, and visual identity while maintaining cohesive design DNA.
+
+---
+
+## Element Grid
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PCP PROTOCOL ECOSYSTEM                                                      │
+├─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬───────┤
+│             │             │             │             │             │       │
+│   ┌───┐     │   ┌───┐     │   ┌───┐     │   ┌───┐     │   ┌───┐     │  ...  │
+│   │ P │     │   │Fn │     │   │Lx │     │   │ D │     │   │Ep │     │       │
+│   └───┘     │   └───┘     │   └───┘     │   └───┘     │   └───┘     │       │
+│   Gold      │   Green     │   Purple    │   Blue      │   Amber     │       │
+│  Protocol   │   Fund      │   Labs      │   PCPD      │   PEPs      │       │
+│             │             │             │             │             │       │
+└─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴───────┘
+```
+
+---
+
+## Quick Reference
+
+| Symbol | Brand | Color | Hex | Purpose | Folder |
+|:------:|:------|:------|:----|:--------|:-------|
+| **P** | PCP Protocol | Preservation Gold | `#C9A86C` | Core protocol | [pcp-protocol/](./pcp-protocol/) |
+| **Fu** | PCP Fun | Neon Magenta | `#FF00FF` | Playground, hook | [pcp-fun/](./pcp-fun/) |
+| **H** | PCP Human | Verification Blue | `#3B82F6` | Human verification | [pcph/](./pcph/) |
+| **Fn** | PCP Fund | Vault Green | `#4A9B7F` | Treasury, funding | [pcp-fund/](./pcp-fund/) |
+| **Lx** | PCP Labs | Catalyst Purple | `#8B6BB5` | R&D, experimental | [pcp-labs/](./pcp-labs/) |
+| **D** | PCPD | Stream Blue | `#5B8DBE` | Data layer | [pcpd/](./pcpd/) |
+| **Ep** | PEPs | Terminal Green | `#00FF41` | Developer proposals | [peps/](./peps/) |
+| **M** | MCL | Silicon Silver | `#B8BFC6` | Machine learning | [mcl/](./mcl/) |
+
+---
+
+## Design System
+
+### Shared DNA
+
+Every element shares:
+- **DNA Dot Pattern** - Scientific/archival texture
+- **Corner Accent Marks** - Top corners only, 3px stroke
+- **Serif Monogram** - Crimson Pro, centered
+- **Border Frame** - 2px stroke, primary color
+- **Near-Black Background** - Hue-tinted undertone
+
+### Typography (All Brands)
+
+| Font | Role | Example |
+|:-----|:-----|:--------|
+| Crimson Pro | Monograms, display | `P`, `Fn`, `Lx` |
+| Instrument Sans | UI text, labels | `PCP PROTOCOL` |
+| IBM Plex Mono | Metadata, code | `DIGITAL ARCHEOLOGY` |
+
+---
+
+## File Structure
+
+```
+brand/
+├── README.md                    (this file)
+├── ECOSYSTEM.md                 (full system spec)
+├── GUIDELINES.md                (main brand guidelines)
+│
+├── pcp-protocol/                (core brand)
+│   ├── README.md
+│   ├── logos/
+│   │   ├── logo-primary.svg
+│   │   ├── logo-monochrome-light.svg
+│   │   └── wordmark-horizontal.svg
+│   └── colors.md
+│
+├── pcp-fun/                     (playground/hook)
+│   └── ... (same structure)
+│
+├── pcp-fund/                    (treasury)
+│   ├── README.md
+│   ├── logos/
+│   │   ├── logo-primary.svg
+│   │   ├── logo-monochrome-light.svg
+│   │   └── wordmark-horizontal.svg
+│   └── colors.md
+│
+├── pcp-labs/                    (experimental)
+│   └── ... (same structure)
+│
+├── pcpd/                        (data layer)
+│   └── ... (same structure)
+│
+├── peps/                        (governance)
+│   └── ... (same structure)
+│
+└── mcl/                         (mobile)
+    └── ... (same structure)
+```
+
+---
+
+## Creating New Elements
+
+To add a new sub-brand:
+
+1. **Choose a symbol** (1-2 letters, unique)
+2. **Define purpose** (clear functional role)
+3. **Select color** (hue based on function)
+4. **Create background** (near-black with hue tint)
+5. **Generate logos** using the template in ECOSYSTEM.md
+6. **Create brand kit folder** following the structure above
+
+### Color Selection Guide
+
+| Function | Hue Range | Example |
+|:---------|:----------|:--------|
+| Playful/Hook | 300° (magenta) | Fun |
+| Verification | 210° (blue) | Human |
+| Financial | 140-160° (green) | Fund |
+| Experimental | 260-280° (purple) | Labs |
+| Data/Infrastructure | 200-220° (blue) | PCPD |
+| Developer | 120° (terminal green) | PEPs |
+| Machine Learning | 0° (metallic silver) | MCL |
+| Core/Foundation | 40-50° (gold) | Protocol |
+
+---
+
+## Unified PEP Logo
+
+The unified PEP logo combines all elements into a single mark representing the entire Periodic Elements of Protocol system.
+
+### Files
+
+| File | Use Case | Layout |
+|:-----|:---------|:-------|
+| `pep-logo.svg` | Documentation, presentations | Grid with P prominent |
+| `pep-logo-horizontal.svg` | Headers, navigation bars | Single row strip |
+
+### Layout
+
+The unified logo features **P (Protocol)** larger and more prominent, with the other 7 elements arranged around it. This hierarchy reinforces that P is the core/foundation of the ecosystem.
+
+### React Component
+
+For web applications, use the `PEPLogo` component from `web/components/pep-logo.tsx`:
+
+```tsx
+import { PEPLogo } from '@/components/pep-logo'
+
+// Full grid layout
+<PEPLogo variant="full" size="md" />
+
+// Compact 3x2 grid
+<PEPLogo variant="compact" size="sm" />
+
+// Horizontal strip
+<PEPLogo variant="horizontal" size="md" />
+```
+
+---
+
+## Export Guidelines
+
+### SVG (Web/Scalable)
+- Use SVGO for optimization
+- Keep pattern IDs unique (e.g., `dnaFund`, `dnaLabs`)
+- Maintain viewBox="0 0 100 100"
+
+### PNG (Social/Favicons)
+- Export at: 512, 256, 128, 64, 32px
+- Provide @2x for retina: 1024, 512, 256, 128, 64px
+- Use transparent backgrounds for overlays
+
+### App Icons
+- iOS: 1024x1024 (no alpha)
+- Android: 512x512 (adaptive icon safe zone)
+- Maintain 10% padding on all sides
+
+---
+
+## Contact
+
+For brand questions or new element requests:
+- Open an issue in the PCP Protocol repository
+- Tag with `brand` label
+
+---
+
+[ ARCHIVE METADATA ]
+**Protocol**: PCP Brand Ecosystem
+**Version**: 1.0
+**Created**: FEB 2026
+**Status**: ACTIVE
+**Elements**: 8

@@ -38,7 +38,7 @@ PCPD solves these by providing **machine-readable behavioral profiles** that AI 
 ### Option 2: HTTP API
 
 ```bash
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "code_samples": [

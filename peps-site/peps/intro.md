@@ -2,7 +2,7 @@
 title: PCP Enhancement Proposals (PEPs)
 sidebar_label: Overview
 sidebar_position: 1
-slug: /
+slug: /overview
 description: Extensions and variants of the core PCP Protocol
 ---
 
@@ -37,6 +37,7 @@ These PEPs define new features and extensions to the protocol:
 | [PEP-1](./pep-0001) | **PCPD**    | Active | Development extension (coding style, workflow, tools)         |
 | [PEP-2](./pep-0002) | **PCPH**    | Draft  | Healthcare extension (patient communication, health literacy) |
 | [PEP-3](./pep-0003) | **PCPA**    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
+| [PEP-4](./pep-0004) | **PCPG**    | Draft  | Gaming extension (cross-platform identity, matchmaking)       |
 
 ### Informational
 
@@ -68,6 +69,7 @@ These PEPs provide guidelines and best practices:
 - 💻 **Developer-focused app?** → Use PEP-1 (PCPD)
 - 🏥 **Healthcare application?** → Use PEP-2 (PCPH) [Draft]
 - 📊 **Analytics platform?** → Use PEP-3 (PCPA) [Draft]
+- 🎮 **Gaming platform?** → Use PEP-4 (PCPG) [Draft]
 
 **PEPs are modular** - you can combine multiple PEPs in a single profile:
 

@@ -198,3 +198,9 @@ export * from './types-pcpg'
 // PCPG Normalizer
 export { PCPGNormalizer, pcpgNormalizer } from './pcpg-normalizer'
 export type { RawPlatformData, AggregatedPlatformData } from './pcpg-normalizer'
+
+// PCPF Types (PCP Forms)
+export * from './types-pcpf'
+
+// PCPF Jobs Extension
+export * from './types-pcpf-jobs'

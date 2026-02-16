@@ -1,11 +1,10 @@
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <pattern id="dnaPatternSmall" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="10" r="2" fill="#C9A86C"/>
-      <line x1="10" y1="0" x2="10" y2="20" stroke="#C9A86C" stroke-width="0.5"/>
-    </pattern>
-  </defs>
-  <rect width="100" height="100" fill="url(#dnaPatternSmall)" fill-opacity="0.2"/>
-  <rect x="0" y="0" width="100" height="100" fill="none" stroke="#C9A86C" stroke-width="4"/>
-  <text x="50" y="65" text-anchor="middle" font-family="serif" font-weight="bold" font-size="50" fill="#C9A86C">P</text>
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- PCP Protocol - Main Website Favicon -->
+  <rect width="32" height="32" fill="#0A0C0F"/>
+  <rect x="1" y="1" width="30" height="30" fill="#0A0C0F" stroke="#C9A86C" stroke-width="2"/>
+  <!-- Corner marks -->
+  <path d="M8 1 L1 1 L1 8" fill="none" stroke="#C9A86C" stroke-width="1.5"/>
+  <path d="M24 1 L31 1 L31 8" fill="none" stroke="#C9A86C" stroke-width="1.5"/>
+  <!-- Symbol -->
+  <text x="16" y="22" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#C9A86C">P</text>
 </svg>

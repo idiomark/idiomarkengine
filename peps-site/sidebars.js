@@ -4,10 +4,9 @@
 const sidebars = {
   pepsSidebar: [
     {
-      type: 'category',
+      type: 'doc',
+      id: 'intro',
       label: 'Overview',
-      collapsed: false,
-      items: ['intro'],
     },
     {
       type: 'category',
@@ -18,6 +17,7 @@ const sidebars = {
         'pep-0001',
         'pep-0002',
         'pep-0003',
+        'pep-0004',
       ],
     },
     {
