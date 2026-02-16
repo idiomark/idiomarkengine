@@ -3,7 +3,7 @@
  * Bypasses complex dependency issues by using Node.js built-ins
  */
 
-const PORT = parseInt(process.env.PORT || '3003')
+const PORT = parseInt(process.env.PORT || '4000')
 const HOST = process.env.HOST || '0.0.0.0'
 
 // Rate limiting

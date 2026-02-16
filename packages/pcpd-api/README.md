@@ -21,7 +21,7 @@ pnpm install
 # Start development server
 pnpm dev
 
-# Server runs on http://localhost:3003
+# Server runs on http://localhost:4000
 ```
 
 ## API Usage
@@ -29,7 +29,7 @@ pnpm dev
 ### Analyze Code Samples
 
 ```bash
-curl -X POST http://localhost:3003/api/v1/analyze \
+curl -X POST http://localhost:4000/api/v1/analyze \
   -H "Content-Type: application/json" \
   -d '{
     "code_samples": [
@@ -116,7 +116,7 @@ Environment variables:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PORT` | 3003 | Server port |
+| `PORT` | 4000 | Server port |
 | `HOST` | 0.0.0.0 | Server host |
 | `RATE_LIMIT_PER_MIN` | 100 | Requests per minute per IP |
 
@@ -129,7 +129,7 @@ Environment variables:
 │                                                             │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
 │  │   Web UI    │  │  Main API   │  │     PCPD API        │  │
-│  │  :3000      │  │  :3000      │  │     :3003           │  │
+│  │  :3000      │  │  :3000      │  │     :4000           │  │
 │  │  (Next.js)  │  │  (Hono)     │  │     (Hono)          │  │
 │  └─────────────┘  └─────────────┘  └─────────────────────┘  │
 │                                                             │
@@ -143,7 +143,7 @@ Environment variables:
 
 ## Why Separate Server?
 
-| Aspect | Main API (3000) | PCPD API (3003) |
+| Aspect | Main API (3000) | PCPD API (4000) |
 |--------|-----------------|-----------------|
 | Workload | Database reads | Heavy CPU (code parsing) |
 | Rate limits | Internal | GitHub API external limits |

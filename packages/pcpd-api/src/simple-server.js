@@ -6,7 +6,7 @@
 import http from 'node:http'
 import { analyzeDeveloperBehavior } from '@pcp/core/src/analyzer-dev.js'
 
-const PORT = parseInt(process.env.PORT || '3003')
+const PORT = parseInt(process.env.PORT || '4000')
 const HOST = process.env.HOST || '0.0.0.0'
 
 // Simple in-memory rate limiting

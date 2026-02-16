@@ -18,22 +18,66 @@ export interface DatabaseConfig {
 export const initDatabase = async (pg: any) => {
   const client = await pg.connect();
   try {
-    // Create users table with email/password support
+    // Create users table with unified auth support
+    // Supports: email/password, OAuth (GitHub, etc.), or both
     await client.query(`
       CREATE TABLE IF NOT EXISTS users (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-        oauth_provider VARCHAR(50),
-        oauth_id VARCHAR(255),
+        last_active_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+
+        -- Auth methods (at least one required)
         email VARCHAR(255) UNIQUE,
         password_hash VARCHAR(255),
+        oauth_provider VARCHAR(50),
+        oauth_id VARCHAR(255),
+
+        -- Profile
+        display_name VARCHAR(255),
+        avatar_url TEXT,
+
+        -- Reputation (unified across ecosystem)
+        karma INTEGER DEFAULT 0,
+        trust_score DECIMAL(3,2) DEFAULT 0.50,
+        bounty_earnings INTEGER DEFAULT 0,
+        hall_of_fame_rank INTEGER,
+
+        -- GDPR/Consent
         gdpr_consent_at TIMESTAMP WITH TIME ZONE,
         marketing_consent_at TIMESTAMP WITH TIME ZONE,
-        CONSTRAINT auth_method_check CHECK (
-          (oauth_provider IS NOT NULL AND oauth_id IS NOT NULL AND email IS NULL AND password_hash IS NULL) OR
-          (oauth_provider IS NULL AND oauth_id IS NULL AND email IS NOT NULL AND password_hash IS NOT NULL)
+
+        CONSTRAINT has_auth_method CHECK (
+          (email IS NOT NULL AND password_hash IS NOT NULL) OR
+          (oauth_provider IS NOT NULL AND oauth_id IS NOT NULL)
         )
       )
+    `);
+
+    // Add new columns to existing users table if they don't exist
+    await client.query(`DO $$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'display_name') THEN
+          ALTER TABLE users ADD COLUMN display_name VARCHAR(255);
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'avatar_url') THEN
+          ALTER TABLE users ADD COLUMN avatar_url TEXT;
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'last_active_at') THEN
+          ALTER TABLE users ADD COLUMN last_active_at TIMESTAMP WITH TIME ZONE DEFAULT NOW();
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'karma') THEN
+          ALTER TABLE users ADD COLUMN karma INTEGER DEFAULT 0;
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'trust_score') THEN
+          ALTER TABLE users ADD COLUMN trust_score DECIMAL(3,2) DEFAULT 0.50;
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'bounty_earnings') THEN
+          ALTER TABLE users ADD COLUMN bounty_earnings INTEGER DEFAULT 0;
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'hall_of_fame_rank') THEN
+          ALTER TABLE users ADD COLUMN hall_of_fame_rank INTEGER;
+        END IF;
+      END $$;
     `);
 
     // Create profiles table
@@ -182,6 +226,43 @@ export const initDatabase = async (pg: any) => {
     await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_profiles_capabilities ON robot_profiles USING GIN(capabilities)`);
     // GIN index for JSONB queries on robot_persona constraints
     await client.query(`CREATE INDEX IF NOT EXISTS idx_robot_persona_constraints ON robot_profiles USING GIN((robot_persona->'constraints'))`);
+
+    // Create activity_events table for unified tracking
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS activity_events (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        event_type VARCHAR(50) NOT NULL,
+        service VARCHAR(30) NOT NULL,
+        title VARCHAR(255) NOT NULL,
+        description TEXT,
+        metadata JSONB DEFAULT '{}',
+        points_earned INTEGER DEFAULT 0,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `);
+
+    // Create indexes for activity_events
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_user_id ON activity_events(user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_created_at ON activity_events(created_at DESC)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_type ON activity_events(event_type)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_service ON activity_events(service)`);
+
+    // Create service_connections table for cross-service auth
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS service_connections (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        service VARCHAR(30) NOT NULL,
+        connected_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        metadata JSONB DEFAULT '{}',
+        UNIQUE(user_id, service)
+      )
+    `);
+
+    // Create index for service_connections
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_service_connections_user_id ON service_connections(user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_service_connections_service ON service_connections(service)`);
 
     console.log('Database tables initialized successfully');
   } catch (error) {

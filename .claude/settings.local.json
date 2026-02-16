@@ -110,7 +110,12 @@
       "Bash(NODE_OPTIONS=\"--experimental-vm-modules\" npx vitest run:*)",
       "Bash(~/.gitmessage_global:*)",
       "Bash(~/.git-hooks/pre-commit:*)",
-      "Bash(git rm:*)"
+      "Bash(git rm:*)",
+      "Bash(git push:*)",
+      "Bash(python3:*)",
+      "Bash(code:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git fsck:*)"
     ]
   }
 }

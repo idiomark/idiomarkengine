@@ -9,7 +9,7 @@ import { cors } from 'hono/cors'
 import { analyzeDeveloperBehavior } from '@pcp/core/analyzer-dev'
 import type { CodeSample } from '@pcp/core/types-dev'
 
-const PORT = parseInt(process.env.PORT || '3003')
+const PORT = parseInt(process.env.PORT || '4000')
 const HOST = process.env.HOST || '0.0.0.0'
 
 // Rate limiting (simple in-memory for now)

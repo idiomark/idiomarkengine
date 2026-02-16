@@ -7,7 +7,6 @@
  */
 
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-import { PoolClient } from 'pg';
 
 // GitHub OAuth configuration
 const GITHUB_CONFIG = {
@@ -45,12 +44,6 @@ interface GitHubEmail {
   email: string;
   primary: boolean;
   verified: boolean;
-}
-
-let pgClient: PoolClient;
-
-export function initGitHubOAuth(pg: PoolClient) {
-  pgClient = pg;
 }
 
 /**
@@ -122,6 +115,9 @@ async function handleGitHubCallback(
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
     return reply.redirect(`${frontendUrl}/login?error=missing_code`);
   }
+
+  // Get database client from pool
+  const pgClient = await request.server.pg.connect();
 
   try {
     // Exchange code for access token
@@ -260,6 +256,9 @@ async function handleGitHubCallback(
     request.log.error('GitHub OAuth error:', error);
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
     reply.redirect(`${frontendUrl}/login?error=${encodeURIComponent(error.message || 'OAuth failed')}`);
+  } finally {
+    // Always release the database client back to the pool
+    pgClient.release();
   }
 }
 
@@ -267,12 +266,8 @@ async function handleGitHubCallback(
  * Register GitHub OAuth routes
  */
 export async function githubOAuthRoutes(fastify: FastifyInstance): Promise<void> {
-  // Initialize with database connection
-  if (fastify.pg) {
-    // Get a client from the pool
-    const client = await fastify.pg.connect();
-    initGitHubOAuth(client);
-  }
+  // Note: We use fastify.pg directly in handlers instead of storing a client
+  // This ensures we always have a valid connection from the pool
 
   // Initiate OAuth flow
   fastify.get('/oauth/github', initiateGitHubOAuth);

@@ -78,10 +78,22 @@ async function buildServer() {
     connectionString: process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/pcp_cloud',
   });
 
-  await server.register(redis, {
-    host: process.env.REDIS_HOST || 'localhost',
-    port: parseInt(process.env.REDIS_PORT || '6379'),
-  });
+  // Redis is optional - used for session caching (disabled by default in development)
+  const redisEnabled = process.env.REDIS_ENABLED === 'true';
+  if (redisEnabled) {
+    try {
+      await server.register(redis, {
+        host: process.env.REDIS_HOST || 'localhost',
+        port: parseInt(process.env.REDIS_PORT || '6379'),
+        closeClient: true,
+      });
+      server.log.info('Redis connected');
+    } catch (error) {
+      server.log.warn('Redis not available - session caching disabled');
+    }
+  } else {
+    server.log.info('Redis disabled - using in-memory sessions for development');
+  }
 
   // Register Swagger documentation
   await server.register(swagger, {
@@ -128,22 +140,28 @@ async function buildServer() {
     // Continue anyway - tables might already exist
   }
 
-  // Initialize guest session store with Redis
-  try {
-    initGuestSessionStore(server.redis);
-    server.log.info('Guest session store initialized');
-  } catch (error) {
-    server.log.error('Failed to initialize guest session store:', error);
-    // Continue anyway - Redis might be unavailable in development
+  // Initialize guest session store with Redis (if available)
+  if (server.redis) {
+    try {
+      initGuestSessionStore(server.redis);
+      server.log.info('Guest session store initialized with Redis');
+    } catch (error) {
+      server.log.warn('Failed to initialize Redis guest session store:', error);
+    }
+  } else {
+    server.log.info('Guest session store using in-memory fallback');
   }
 
-  // Initialize guest rate limit store with Redis
-  try {
-    initGuestRateLimitStore(server.redis);
-    server.log.info('Guest rate limit store initialized');
-  } catch (error) {
-    server.log.error('Failed to initialize guest rate limit store:', error);
-    // Continue anyway - Redis might be unavailable in development
+  // Initialize guest rate limit store with Redis (if available)
+  if (server.redis) {
+    try {
+      initGuestRateLimitStore(server.redis);
+      server.log.info('Guest rate limit store initialized with Redis');
+    } catch (error) {
+      server.log.warn('Failed to initialize Redis rate limit store:', error);
+    }
+  } else {
+    server.log.info('Guest rate limit store using in-memory fallback');
   }
 
   // Register routes
@@ -174,7 +192,7 @@ async function buildServer() {
         robots: '/api/v1/robots',
       },
       services: {
-        pcpd: process.env.PCPD_API_URL || 'http://localhost:3003/api/v1',
+        pcpd: process.env.PCPD_API_URL || 'http://localhost:4000/api/v1',
       },
     });
   });

@@ -3,8 +3,8 @@
  */
 
 import { FastifyInstance } from 'fastify';
-import { RobotService } from '../services/robot.service';
-import { authenticateToken } from '../middleware/auth.middleware';
+import { RobotService } from '../../services/robot.service';
+import { authenticateToken } from '../../middleware/auth.middleware';
 
 export async function robotRoutes(fastify: FastifyInstance) {
   // All robot routes require authentication

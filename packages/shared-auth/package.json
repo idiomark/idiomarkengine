@@ -1,0 +1,72 @@
+{
+  "name": "@pcp/shared-auth",
+  "version": "0.1.0",
+  "description": "Shared authentication middleware for PCP Protocol services",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./fastify": {
+      "import": "./dist/fastify.mjs",
+      "require": "./dist/fastify.js",
+      "types": "./dist/fastify.d.ts"
+    },
+    "./hono": {
+      "import": "./dist/hono.mjs",
+      "require": "./dist/hono.js",
+      "types": "./dist/hono.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/fastify.ts src/hono.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts src/fastify.ts src/hono.ts --format cjs,esm --dts --watch",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "jose": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "fastify": "^4.26.0",
+    "hono": "^4.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  },
+  "peerDependencies": {
+    "fastify": "^4.0.0",
+    "hono": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "fastify": {
+      "optional": true
+    },
+    "hono": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "pcp",
+    "auth",
+    "jwt",
+    "middleware",
+    "fastify",
+    "hono"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "directory": "packages/shared-auth"
+  }
+}
