@@ -43,7 +43,7 @@ export const DeveloperBehaviorSchema = z.object({
     functional_preference: z.number().min(0).max(1),
     max_function_length: z.number().positive(),
     complexity_tolerance: z.enum(['minimal', 'moderate', 'high']),
-    file_organization: z.enum(['co_located', 'domain_driven', 'layered'])
+    file_organization: z.enum(['co-located', 'domain_driven', 'layered'])
   }),
 
   // Naming: HOW you name things
@@ -92,8 +92,8 @@ export const DeveloperAIPersonalitySchema = z.object({
   // Voice: HOW AI should represent you
   voice: z.object({
     tone: z.object({
-      primary: z.enum(['casual', 'professional', 'technical', 'friendly']),
-      certainty: z.enum(['confident_with_hedges', 'very_certain', 'uncertain_and_ask']),
+      primary: z.enum(['casual', 'professional', 'technical', 'friendly', 'professional_but_casual']),
+      certainty: z.enum(['confident_with_hedges', 'very_certain', 'uncertain_and_ask', 'confident_with_edges']),
       }),
     formality: z.number().min(0).max(1),
     humor: z.number().min(0).max(1),
@@ -159,7 +159,7 @@ export const DeveloperEnvironmentSchema = z.object({
  */
 export const PCPDSchema = z.object({
   // Identification
-  pcp: z.string().regex(/^d+\.\d+\.\d+$/),
+  pcp: z.string().regex(/^\d+\.\d+\.\d+$/),
   profile_type: z.literal('developer'),
 
   // Metadata

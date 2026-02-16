@@ -187,18 +187,18 @@ export function applyCodeStyle(
   }
 
   // Apply comment style
-  if (behavior.behavioral.documentation_preference) {
-    const { documentation_preference } = behavior.behavioral.documentation_preference
+  const docPref = behavior.behavioral.cognitive_style?.documentation_preference
+  if (docPref) {
 
-    if (documentation_preference === 'code_first_comments_selective') {
+    if (docPref === 'code_first_comments_selective') {
       // Add selective comments to complex logic
       transformations.commentStyle = 'selective inline comments'
       confidence *= 0.8
-    } else if (documentation_preference === 'comments_first_code_second') {
+    } else if (docPref === 'comments_first_code_second') {
       // Add comprehensive comments
       transformations.commentStyle = 'comprehensive block comments'
       confidence *= 0.8
-    } else if (documentation_preference === 'docstring_driven') {
+    } else if (docPref === 'docstring_driven') {
       // Use JSDoc/TSDoc style
       transformations.commentStyle = 'docstring documentation'
       confidence *= 0.8
@@ -239,7 +239,8 @@ export function generateComment(
   let comment = ''
 
   // Apply documentation preference
-  if (behavior.behavioral.documentation_preference === 'code_first_comments_selective') {
+  const docPreference = behavior.behavioral.cognitive_style?.documentation_preference
+  if (docPreference === 'code_first_comments_selective') {
     if (depth === 'why-focused') {
       comment = `// ${code}: ${explanation(code, depth)}`
     } else if (type === 'jsdoc') {
@@ -247,7 +248,7 @@ export function generateComment(
     } else {
       comment = `// ${code}`
     }
-  } else if (behavior.behavioral.documentation_preference === 'comments_first_code_second') {
+  } else if (docPreference === 'comments_first_code_second') {
     comment = `//\n// ${code}\n// ${explanation(code, depth)}\n`
   }
 
