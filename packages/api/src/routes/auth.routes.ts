@@ -10,6 +10,7 @@ import { logoutRoutes } from './api/auth/logout';
 import { meRoutes } from './api/auth/me';
 import { githubOAuthRoutes } from './api/auth/oauth-github';
 import { serviceTokenRoutes } from './api/auth/service-token';
+import { adapterSignupRoutes } from './api/auth/adapter-signup';
 
 export async function authRoutes(fastify: FastifyInstance) {
   // Initialize user store with database connection
@@ -44,4 +45,7 @@ export async function authRoutes(fastify: FastifyInstance) {
 
   // Service-to-service authentication routes
   await fastify.register(serviceTokenRoutes);
+
+  // Adapter-based signup with identity generation
+  await fastify.register(adapterSignupRoutes);
 }
