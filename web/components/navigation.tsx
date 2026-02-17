@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useState, useEffect } from 'react'
-import { Home, Menu, X, FlaskConical } from 'lucide-react'
+import { Menu, X, FlaskConical, Home } from 'lucide-react'
 
 interface NavigationProps {
   className?: string
@@ -31,49 +31,39 @@ export function Navigation({ className }: NavigationProps) {
     <>
       {/* Header - clean, minimal */}
       <header className={cn(
-        'fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50 transition-all duration-500',
-        scrolled && 'shadow-lg bg-background/95'
+        'fixed top-0 left-0 right-0 z-50 bg-background transition-all duration-500',
+        scrolled && 'bg-background'
       , className)}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 md:h-16">
 
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-10 h-10 group-hover:scale-105 transition-transform duration-300">
+            <Link href="/" className="flex items-center group">
+              <div className="relative w-12 h-12">
                 <Image
-                  src="/brand/logos/logo-pcp.png"
-                  alt="PCP Logo"
+                  src="/brand/logos/pcp.bl.gld.png"
+                  alt="PCP"
                   fill
-                  className="object-contain brightness-110 saturate-110"
+                  className="object-contain"
                   priority
                 />
               </div>
-              <div className="hidden sm:block">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block">
-                  Protocol
-                </span>
-                <span className="font-display font-bold text-lg leading-none">
-                  PCP
-                </span>
-              </div>
             </Link>
 
-            {/* Right side - Home icon only */}
-            <div className="flex items-center gap-1">
+            {/* Center/Right nav - minimal links */}
+            <div className="flex items-center gap-6">
+              {/* Desktop nav links */}
               <Link
-                href="/"
+                href="/labs"
                 className={cn(
-                  'relative w-9 h-9 flex items-center justify-center transition-all duration-300',
-                  pathname === '/'
+                  'hidden md:flex items-center gap-2 font-mono text-sm uppercase tracking-wider transition-all',
+                  pathname === '/labs'
                     ? 'text-primary'
                     : 'text-muted-foreground hover:text-primary/80'
                 )}
-                title="Home"
               >
-                <Home className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                {pathname === '/' && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full" />
-                )}
+                <FlaskConical className="w-4 h-4" strokeWidth={1.5} />
+                <span>Labs</span>
               </Link>
 
               {/* Mobile Menu Toggle */}
@@ -81,7 +71,7 @@ export function Navigation({ className }: NavigationProps) {
                 type="button"
                 aria-label="Toggle menu"
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary/80 transition-all ml-1"
+                className="w-9 h-9 flex items-center justify-center text-muted-foreground hover:text-primary/80 transition-all"
               >
                 <Menu className="w-[18px] h-[18px]" strokeWidth={1.5} />
               </button>

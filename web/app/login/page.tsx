@@ -33,6 +33,21 @@ function LoginForm() {
   // Get redirect URL from query params
   const redirectTo = searchParams.get('redirect') || '/account'
 
+  // Check for OAuth error parameters
+  useEffect(() => {
+    const errorParam = searchParams.get('error')
+    const messageParam = searchParams.get('message')
+    if (errorParam && messageParam) {
+      setError(decodeURIComponent(messageParam))
+      // Clean up URL
+      const newUrl = new URL(window.location.href)
+      newUrl.searchParams.delete('error')
+      newUrl.searchParams.delete('message')
+      newUrl.searchParams.delete('detail')
+      window.history.replaceState({}, '', newUrl.toString())
+    }
+  }, [searchParams])
+
   // Redirect if already authenticated
   useEffect(() => {
     // Check for OAuth callback first
@@ -68,7 +83,6 @@ function LoginForm() {
       await login(email, password)
       router.push(redirectTo)
     } catch (err: any) {
-      console.error('Login failed:', err)
       setError(err.message || 'Failed to sign in. Please check your credentials.')
       setIsLoading(false)
     }
@@ -82,7 +96,6 @@ function LoginForm() {
       // Use centralized OAuth function
       initiateGitHubOAuth(redirectTo !== '/account' ? redirectTo : undefined)
     } catch (err: any) {
-      console.error('GitHub OAuth failed:', err)
       setError(err.message || 'Failed to initiate GitHub OAuth. Please try again.')
       setIsOAuthLoading(false)
     }

@@ -1,10 +1,12 @@
 <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <!-- PCP Protocol - Main Website Favicon -->
+  <!-- PEP Favicon - P (Protocol) - Element 1 -->
   <rect width="32" height="32" fill="#0A0C0F"/>
   <rect x="1" y="1" width="30" height="30" fill="#0A0C0F" stroke="#C9A86C" stroke-width="2"/>
   <!-- Corner marks -->
   <path d="M8 1 L1 1 L1 8" fill="none" stroke="#C9A86C" stroke-width="1.5"/>
   <path d="M24 1 L31 1 L31 8" fill="none" stroke="#C9A86C" stroke-width="1.5"/>
+  <!-- Number -->
+  <text x="3" y="7" font-family="monospace" font-size="5" fill="#C9A86C" fill-opacity="0.7">1</text>
   <!-- Symbol -->
   <text x="16" y="22" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#C9A86C">P</text>
 </svg>

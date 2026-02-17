@@ -3,8 +3,8 @@
  * A playful graffiti-inspired theme for the PCP-Fun playground page
  */
 
-/* === Google Fonts for Playground === */
-@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* === Bunny Fonts for Playground === */
+@import url('https://fonts.bunny.net/css?family=permanent-marker:400|jetbrains-mono:400,500,600,700&display=swap');
 
 /* === CSS Variables === */
 :root {

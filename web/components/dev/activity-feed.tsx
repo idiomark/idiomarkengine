@@ -262,15 +262,29 @@ export function useActivityFeed(limit = 10) {
     setError(null)
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
-      const response = await fetch(`${apiUrl}/api/v1/activity?limit=${limit}`)
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002'
+      const response = await fetch(`${apiUrl}/api/v1/activity/recent?limit=${limit}`)
 
       if (!response.ok) {
         throw new Error('Failed to fetch activities')
       }
 
       const data = await response.json()
-      setActivities(data.activities || [])
+
+      // Map API response to ActivityEvent format
+      const mappedActivities: ActivityEvent[] = (data.events || []).map((event: any) => ({
+        id: event.id,
+        type: mapEventType(event.eventType),
+        userId: event.userId,
+        username: event.displayName || 'anonymous',
+        title: event.title,
+        description: event.description,
+        points: event.points || 0,
+        metadata: event.metadata,
+        createdAt: event.createdAt,
+      }))
+
+      setActivities(mappedActivities)
     } catch (err) {
       setError(err instanceof Error ? err : new Error('Unknown error'))
     } finally {
@@ -288,6 +302,17 @@ export function useActivityFeed(limit = 10) {
     error,
     refresh: fetchActivities,
   }
+}
+
+// Map backend event types to frontend types
+function mapEventType(eventType: string): ActivityEvent['type'] {
+  const typeMap: Record<string, ActivityEvent['type']> = {
+    'contribution': 'contribution',
+    'achievement': 'hall_of_fame',
+    'milestone': 'bounty_claimed',
+    'social': 'forum_post',
+  }
+  return typeMap[eventType] || 'contribution'
 }
 
 export default ActivityFeed

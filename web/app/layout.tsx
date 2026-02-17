@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "./providers/auth-provider";
-import { Instrument_Sans, Crimson_Pro, IBM_Plex_Mono } from "next/font/google";
+import { Crimson_Pro, IBM_Plex_Mono } from "next/font/google";
 
-// Optimized Google Fonts with font-display: swap for better FID
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-  preload: true,
-});
-
+// Two fonts only: Crimson Pro (display) + IBM Plex Mono (code)
 const crimsonPro = Crimson_Pro({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-display",
   display: "swap",
   preload: true,
   weight: ["200", "300", "400", "600", "700"],
@@ -29,12 +22,16 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "PCP - Personality Characterization Protocol",
-  description: "Extract your personality from social platforms and generate a portable .pcp file that any AI can use to sound exactly like you.",
+  description: "An open standard for portable AI personality. Schema-validated JSON files that work with any LLM, any platform, forever.",
   keywords: ["PCP", "personality", "AI", "protocol", "digital twin", "voice cloning"],
   icons: {
-    icon: '/logo.svg',
-    shortcut: '/logo.svg',
-    apple: '/logo.svg',
+    icon: [
+      { url: '/favicon.ico?v=2026-02-17-d' },
+      { url: '/favicon-192.png?v=2026-02-17-d', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon-512.png?v=2026-02-17-d', sizes: '512x512', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico?v=2026-02-17-d',
+    apple: '/apple-touch-icon.png?v=2026-02-17-d',
   },
 };
 
@@ -46,10 +43,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${crimsonPro.variable} ${ibmPlexMono.variable} dark`}
+      className={`${crimsonPro.variable} ${ibmPlexMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className={`${instrumentSans.className} antialiased`} suppressHydrationWarning>
+      <body className="font-display antialiased" suppressHydrationWarning>
         <AuthProvider>
           {children}
         </AuthProvider>

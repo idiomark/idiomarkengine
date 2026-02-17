@@ -117,15 +117,16 @@ export function FunLogoSVG({ size = 48, className }: { size?: number; className?
       {/* Bottom-right corner */}
       <path d="M82 98H98V82" fill="none" stroke="#FF00FF" strokeWidth="3" />
 
-      {/* Atomic number */}
+      {/* Atomic number - GOLD */}
       <text
         x="8"
         y="14"
         fontFamily="JetBrains Mono, monospace"
         fontSize="10"
-        fill="#505060"
+        fontWeight="600"
+        fill="#C9A86C"
       >
-        12
+        1
       </text>
 
       {/* Element symbol */}
