@@ -1,0 +1,47 @@
+{
+  "name": "@pcp/extraction-service",
+  "version": "1.0.0",
+  "description": "Unified extraction service that orchestrates platform adapters to produce PCP files",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "dev": "tsup src/index.ts --format esm --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pcp/core": "workspace:*",
+    "@pcp/adapters-github": "workspace:*",
+    "@pcp/adapters-twitter": "workspace:*",
+    "@pcp/adapters-reddit": "workspace:*",
+    "@pcp/adapters-linkedin": "workspace:*",
+    "@pcp/adapters-mastodon": "workspace:*",
+    "@pcp/adapters-bluesky": "workspace:*",
+    "@pcp/adapters-devto": "workspace:*",
+    "@pcp/adapters-medium": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "tsup": "^8.3.5",
+    "@types/node": "^22.10.5"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "keywords": [
+    "pcp",
+    "personality",
+    "extraction",
+    "ai",
+    "context"
+  ],
+  "license": "MIT"
+}

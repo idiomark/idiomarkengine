@@ -1,0 +1,68 @@
+{
+  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "id": "v1/edge-cases/all-ones",
+  "version": "1.0.0",
+  "description": "Edge case: All numeric fields at maximum value (1)",
+  "category": "edge-case",
+  "input": {
+    "pcp": "1.0.0",
+    "id": "pcp_test_all_ones",
+    "created": "2026-01-01T00:00:00Z",
+    "updated": "2026-01-01T00:00:00Z",
+    "metadata": {
+      "entity": {
+        "type": "human",
+        "sources": ["test"]
+      },
+      "extraction": {
+        "date": "2026-01-01T00:00:00Z",
+        "sample_size": 1,
+        "timeframe": {
+          "from": "2026-01-01T00:00:00Z",
+          "to": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "personality": {
+      "voice": {
+        "tone": {
+          "primary": "enthusiastic",
+          "confidence": 1
+        },
+        "formality": 1,
+        "humor": 1,
+        "sarcasm": 1,
+        "enthusiasm": 1,
+        "directness": 1
+      },
+      "patterns": {
+        "sentence_length": {
+          "mean": 50,
+          "stddev": 25
+        },
+        "emoji_usage": {
+          "frequency": "high",
+          "top_emojis": ["🎉", "🔥", "💯"]
+        },
+        "punctuation": {
+          "exclamation_frequency": 1,
+          "question_frequency": 1,
+          "ellipsis_usage": "high"
+        }
+      },
+      "domains": [],
+      "values": [],
+      "knowledge": {
+        "frequent_terms": [],
+        "topics": {
+          "primary": []
+        }
+      }
+    }
+  },
+  "expected": {
+    "valid": true,
+    "version": "1.0.0",
+    "note": "Value 1 should be valid for all 0-1 range fields"
+  }
+}

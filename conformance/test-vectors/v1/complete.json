@@ -1,0 +1,148 @@
+{
+  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "id": "v1/complete",
+  "version": "1.0.0",
+  "description": "Complete V1 PCP file with all fields populated",
+  "category": "valid",
+  "input": {
+    "pcp": "1.0.0",
+    "id": "pcp_test_complete",
+    "created": "2026-01-15T10:30:00Z",
+    "updated": "2026-01-20T14:45:00Z",
+    "metadata": {
+      "entity": {
+        "name": "Test User",
+        "type": "human",
+        "sources": ["github", "twitter", "discord"]
+      },
+      "extraction": {
+        "date": "2026-01-20T14:45:00Z",
+        "sample_size": 500,
+        "timeframe": {
+          "from": "2025-01-01T00:00:00Z",
+          "to": "2026-01-20T00:00:00Z"
+        }
+      },
+      "validator": "pcp-analyzer-v1.2.0"
+    },
+    "personality": {
+      "voice": {
+        "tone": {
+          "primary": "casual",
+          "secondary": "friendly",
+          "confidence": 0.85
+        },
+        "formality": 0.3,
+        "humor": 0.7,
+        "sarcasm": 0.4,
+        "enthusiasm": 0.8,
+        "directness": 0.6,
+        "openness": 0.75,
+        "conscientiousness": 0.6,
+        "extraversion": 0.65,
+        "agreeableness": 0.7,
+        "neuroticism": 0.35
+      },
+      "patterns": {
+        "sentence_length": {
+          "mean": 12.5,
+          "stddev": 4.2
+        },
+        "paragraph_length": {
+          "mean": 3.2,
+          "stddev": 1.5
+        },
+        "emoji_usage": {
+          "frequency": "medium",
+          "top_emojis": ["😊", "👍", "🚀", "💡", "😄"],
+          "position": "end"
+        },
+        "punctuation": {
+          "exclamation_frequency": 0.15,
+          "question_frequency": 0.08,
+          "ellipsis_usage": "low"
+        },
+        "capitalization": {
+          "all_caps_frequency": 0.02,
+          "random_caps": false
+        },
+        "liwc_categories": {
+          "first_person_singular": 0.08,
+          "first_person_plural": 0.04,
+          "third_person": 0.06,
+          "positive_emotion": 0.12,
+          "negative_emotion": 0.03,
+          "cognitive_process": 0.15,
+          "social_words": 0.18,
+          "work_words": 0.22,
+          "achievement_words": 0.08,
+          "articles": 0.11,
+          "long_words": 0.25
+        }
+      },
+      "domains": [
+        {
+          "name": "software-engineering",
+          "confidence": 0.92,
+          "evidence": ["frequent code discussions", "technical terminology", "project references"]
+        },
+        {
+          "name": "open-source",
+          "confidence": 0.85,
+          "evidence": ["github activity", "community engagement", "collaboration patterns"]
+        },
+        {
+          "name": "devops",
+          "confidence": 0.65,
+          "evidence": ["infrastructure discussions", "deployment mentions"]
+        }
+      ],
+      "values": [
+        {
+          "name": "collaboration",
+          "sentiment": "positive",
+          "confidence": 0.88
+        },
+        {
+          "name": "privacy",
+          "sentiment": "positive",
+          "confidence": 0.75
+        },
+        {
+          "name": "efficiency",
+          "sentiment": "positive",
+          "confidence": 0.82
+        },
+        {
+          "name": "bureaucracy",
+          "sentiment": "negative",
+          "confidence": 0.60
+        }
+      ],
+      "knowledge": {
+        "frequent_terms": ["typescript", "api", "react", "node", "docker", "kubernetes", "testing", "code review"],
+        "mentions": {
+          "people": ["colleague-1", "colleague-2"],
+          "projects": ["project-alpha", "open-source-lib"],
+          "organizations": ["company-inc", "open-source-foundation"]
+        },
+        "topics": {
+          "primary": ["web-development", "devops", "open-source"],
+          "secondary": ["security", "performance", "testing"]
+        }
+      }
+    },
+    "signature": "ed25519:abc123signature"
+  },
+  "expected": {
+    "valid": true,
+    "version": "1.0.0",
+    "normalized": {
+      "id": "pcp_test_complete",
+      "entityType": "human",
+      "sourceCount": 3,
+      "domainCount": 3,
+      "valueCount": 4
+    }
+  }
+}

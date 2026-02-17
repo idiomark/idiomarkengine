@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-02-17T00:00:00Z",
+  "description": "Official registry of certified PCP Protocol implementations",
+  "implementations": [
+    {
+      "id": "pcp-typescript",
+      "name": "PCP TypeScript SDK",
+      "language": "typescript",
+      "repository": "https://github.com/pcp-protocol/pcp-protocol",
+      "package": "@pcp/core",
+      "certification": {
+        "level": "official",
+        "version": "1.0.0",
+        "date": "2026-02-17",
+        "vectorsPassed": 10,
+        "vectorsTotal": 10
+      },
+      "maintainer": {
+        "name": "PCP Protocol Team",
+        "contact": "https://github.com/pcp-protocol"
+      }
+    }
+  ],
+  "pending": [],
+  "revoked": []
+}

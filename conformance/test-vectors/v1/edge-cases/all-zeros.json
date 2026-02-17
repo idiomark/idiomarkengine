@@ -1,0 +1,68 @@
+{
+  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "id": "v1/edge-cases/all-zeros",
+  "version": "1.0.0",
+  "description": "Edge case: All numeric fields at minimum value (0)",
+  "category": "edge-case",
+  "input": {
+    "pcp": "1.0.0",
+    "id": "pcp_test_all_zeros",
+    "created": "2026-01-01T00:00:00Z",
+    "updated": "2026-01-01T00:00:00Z",
+    "metadata": {
+      "entity": {
+        "type": "human",
+        "sources": ["test"]
+      },
+      "extraction": {
+        "date": "2026-01-01T00:00:00Z",
+        "sample_size": 1,
+        "timeframe": {
+          "from": "2026-01-01T00:00:00Z",
+          "to": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "personality": {
+      "voice": {
+        "tone": {
+          "primary": "neutral",
+          "confidence": 0
+        },
+        "formality": 0,
+        "humor": 0,
+        "sarcasm": 0,
+        "enthusiasm": 0,
+        "directness": 0
+      },
+      "patterns": {
+        "sentence_length": {
+          "mean": 0,
+          "stddev": 0
+        },
+        "emoji_usage": {
+          "frequency": "none",
+          "top_emojis": []
+        },
+        "punctuation": {
+          "exclamation_frequency": 0,
+          "question_frequency": 0,
+          "ellipsis_usage": "none"
+        }
+      },
+      "domains": [],
+      "values": [],
+      "knowledge": {
+        "frequent_terms": [],
+        "topics": {
+          "primary": []
+        }
+      }
+    }
+  },
+  "expected": {
+    "valid": true,
+    "version": "1.0.0",
+    "note": "Zero values should be valid for all numeric fields"
+  }
+}

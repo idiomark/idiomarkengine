@@ -1,0 +1,44 @@
+{
+  "name": "@pcp/conformance",
+  "version": "1.0.0",
+  "description": "PCP Protocol conformance test runner",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "pcp-conformance": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check src/",
+    "format": "biome format src/ --write"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "glob": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/glob": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "files": [
+    "dist/"
+  ],
+  "keywords": [
+    "pcp",
+    "protocol",
+    "conformance",
+    "validation",
+    "personality"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "directory": "conformance/runners/typescript"
+  }
+}

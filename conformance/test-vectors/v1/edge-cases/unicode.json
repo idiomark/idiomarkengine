@@ -1,0 +1,75 @@
+{
+  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "id": "v1/edge-cases/unicode",
+  "version": "1.0.0",
+  "description": "Edge case: Unicode characters in text fields",
+  "category": "edge-case",
+  "input": {
+    "pcp": "1.0.0",
+    "id": "pcp_test_unicode",
+    "created": "2026-01-01T00:00:00Z",
+    "updated": "2026-01-01T00:00:00Z",
+    "metadata": {
+      "entity": {
+        "name": "测试用户 Тест Пользователь",
+        "type": "human",
+        "sources": ["тест", "测试"]
+      },
+      "extraction": {
+        "date": "2026-01-01T00:00:00Z",
+        "sample_size": 1,
+        "timeframe": {
+          "from": "2026-01-01T00:00:00Z",
+          "to": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "personality": {
+      "voice": {
+        "tone": {
+          "primary": "neutral",
+          "confidence": 0.5
+        },
+        "formality": 0.5,
+        "humor": 0.5,
+        "sarcasm": 0.5,
+        "enthusiasm": 0.5,
+        "directness": 0.5
+      },
+      "patterns": {
+        "sentence_length": {
+          "mean": 10,
+          "stddev": 2
+        },
+        "emoji_usage": {
+          "frequency": "medium",
+          "top_emojis": ["🎉", "🔥", "中文", "日本語", "한국어"]
+        },
+        "punctuation": {
+          "exclamation_frequency": 0.1,
+          "question_frequency": 0.1,
+          "ellipsis_usage": "low"
+        }
+      },
+      "domains": [
+        {
+          "name": "国际化-localization",
+          "confidence": 0.8,
+          "evidence": ["多语言支持", "поддержка языков"]
+        }
+      ],
+      "values": [],
+      "knowledge": {
+        "frequent_terms": ["编码", "encoding", "кодировка"],
+        "topics": {
+          "primary": ["unicode", "编码"]
+        }
+      }
+    }
+  },
+  "expected": {
+    "valid": true,
+    "version": "1.0.0",
+    "note": "Unicode should be supported in all string fields"
+  }
+}

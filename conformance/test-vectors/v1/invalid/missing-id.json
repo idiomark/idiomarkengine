@@ -1,0 +1,72 @@
+{
+  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "id": "v1/invalid/missing-id",
+  "version": "1.0.0",
+  "description": "Invalid: Missing required 'id' field",
+  "category": "invalid",
+  "input": {
+    "pcp": "1.0.0",
+    "created": "2026-01-01T00:00:00Z",
+    "updated": "2026-01-01T00:00:00Z",
+    "metadata": {
+      "entity": {
+        "type": "human",
+        "sources": ["test"]
+      },
+      "extraction": {
+        "date": "2026-01-01T00:00:00Z",
+        "sample_size": 1,
+        "timeframe": {
+          "from": "2026-01-01T00:00:00Z",
+          "to": "2026-01-01T00:00:00Z"
+        }
+      }
+    },
+    "personality": {
+      "voice": {
+        "tone": {
+          "primary": "neutral",
+          "confidence": 0.5
+        },
+        "formality": 0.5,
+        "humor": 0.5,
+        "sarcasm": 0.5,
+        "enthusiasm": 0.5,
+        "directness": 0.5
+      },
+      "patterns": {
+        "sentence_length": {
+          "mean": 10,
+          "stddev": 2
+        },
+        "emoji_usage": {
+          "frequency": "none",
+          "top_emojis": []
+        },
+        "punctuation": {
+          "exclamation_frequency": 0,
+          "question_frequency": 0,
+          "ellipsis_usage": "none"
+        }
+      },
+      "domains": [],
+      "values": [],
+      "knowledge": {
+        "frequent_terms": [],
+        "topics": {
+          "primary": []
+        }
+      }
+    }
+  },
+  "expected": {
+    "valid": false,
+    "errors": [
+      {
+        "path": "/id",
+        "code": "REQUIRED",
+        "message": "Missing required property: id"
+      }
+    ]
+  }
+}
