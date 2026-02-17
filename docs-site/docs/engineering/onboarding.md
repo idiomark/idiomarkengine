@@ -186,9 +186,9 @@ cat packages/web/app/page.tsx
 
 **Reading** (1 hour):
 
-1. [Core Types](../../packages/core/src/types.ts) - Data structures
-2. [Extractor](../../packages/core/src/extractor.ts) - Main extraction logic
-3. [Analyzer](../../packages/core/src/analyzer.ts) - LLM integration
+1. [Core Types](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/types.ts) - Data structures
+2. [Extractor](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/extractor.ts) - Main extraction logic
+3. [Analyzer](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/analyzer.ts) - LLM integration
 
 **Activity** (2 hours):
 
@@ -219,9 +219,9 @@ Run it: `node --loader ts-node/esm test-file.ts`
 
 **Reading** (1 hour):
 
-1. [Base Adapter](../../packages/core/src/adapters/base.ts) - Base class
-2. [GitHub Adapter](../../packages/adapters/github/src/index.ts) - Example implementation
-3. [Adapter Registry](../../packages/core/src/adapters/registry.ts) - Discovery
+1. [Base Adapter](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/adapters/base.ts) - Base class
+2. [GitHub Adapter](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/github/src/index.ts) - Example implementation
+3. [Adapter Registry](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/adapters/registry.ts) - Discovery
 
 **Activity** (2 hours):
 

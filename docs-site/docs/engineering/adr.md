@@ -33,10 +33,12 @@ Architecture Decision Records (ADRs) document significant architectural decision
 | [008](#adr-008) | In-Memory Cache with TTL | Accepted | 2025-02-01 |
 | [009](#adr-009) | Adapter Registry Pattern | Accepted | 2025-02-05 |
 | [010](#adr-010) | PCP File Format with Digital Signatures | Accepted | 2025-02-10 |
+| [011](#adr-011) | Reproducible Builds | Proposed | 2026-02-17 |
+| [012](#adr-012) | Forward Secrecy (Double Ratchet) | Proposed | 2026-02-17 |
 
 ---
 
-## ADR-001: Monorepo with pnpm Workspaces
+## ADR-001: Monorepo with pnpm Workspaces {#adr-001}
 
 **Status**: Accepted
 **Date**: 2025-01-15
@@ -155,7 +157,7 @@ packages:
 
 ---
 
-## ADR-002: TypeScript Strict Mode for All Packages
+## ADR-002: TypeScript Strict Mode for All Packages {#adr-002}
 
 **Status**: Accepted
 **Date**: 2025-01-15
@@ -231,7 +233,7 @@ All packages MUST use **strict TypeScript mode** with additional strict options:
 
 ---
 
-## ADR-003: Base Adapter Class with Built-in Infrastructure
+## ADR-003: Base Adapter Class with Built-in Infrastructure {#adr-003}
 
 **Status**: Accepted
 **Date**: 2025-01-20
@@ -362,7 +364,7 @@ export abstract class BaseAdapter {
 
 ---
 
-## ADR-004: Token Bucket Rate Limiting
+## ADR-004: Token Bucket Rate Limiting {#adr-004}
 
 **Status**: Accepted
 **Date**: 2025-01-20
@@ -485,7 +487,7 @@ class RateLimiter {
 
 ---
 
-## ADR-005: Multi-Level Caching Strategy
+## ADR-005: Multi-Level Caching Strategy {#adr-005}
 
 **Status**: Accepted
 **Date**: 2025-01-22
@@ -622,7 +624,7 @@ function getCacheKey(options: FetchOptions): string {
 
 ---
 
-## ADR-006: Zod for Runtime Validation
+## ADR-006: Zod for Runtime Validation {#adr-006}
 
 **Status**: Accepted
 **Date**: 2025-01-25
@@ -762,7 +764,7 @@ const pcpFile = PCPFileSchema.parse(rawFile);
 
 ---
 
-## ADR-007: Chunking for Large Text Analysis
+## ADR-007: Chunking for Large Text Analysis {#adr-007}
 
 **Status**: Accepted
 **Date**: 2025-02-01
@@ -881,7 +883,7 @@ function chunkText(text: string): string[] {
 
 ---
 
-## ADR-008: In-Memory Cache with TTL
+## ADR-008: In-Memory Cache with TTL {#adr-008}
 
 **Status**: Accepted
 **Date**: 2025-02-01
@@ -1016,7 +1018,7 @@ private getCacheKey(text: string, options?: AnalysisOptions): string {
 
 ---
 
-## ADR-009: Adapter Registry Pattern
+## ADR-009: Adapter Registry Pattern {#adr-009}
 
 **Status**: Accepted
 **Date**: 2025-02-05
@@ -1172,7 +1174,7 @@ const adapter = new GitHubAdapter({ token });
 
 ---
 
-## ADR-010: PCP File Format with Digital Signatures
+## ADR-010: PCP File Format with Digital Signatures {#adr-010}
 
 **Status**: Accepted
 **Date**: 2025-02-10
@@ -1315,6 +1317,84 @@ hash: string; // SHA256 of content
 - Complex
 
 **Rejected**: Traditional crypto is sufficient.
+
+---
+
+## ADR-011: Reproducible Builds {#adr-011}
+
+**Status**: Proposed
+**Date**: 2026-02-17
+**Authors**: @pcp-core-team
+
+### Context
+
+PCP Protocol is open source, but users cannot verify that published npm packages match the source code. This creates a trust gap for supply chain security.
+
+### Decision
+
+Implement reproducible builds with deterministic configuration and cryptographic verification:
+
+1. Deterministic `tsup` and TypeScript configuration
+2. Build manifest with SHA-256 hashes of all artifacts
+3. SLSA attestations via GitHub Actions
+4. CLI verification command (`pcp verify @pcp/core`)
+
+### Consequences
+
+#### Positive
+
+- Supply chain security: Users can verify package integrity
+- Trust by default: Published packages match source code exactly
+- Audit trail: Every release has cryptographic proof
+
+#### Negative
+
+- No minification: Larger bundle sizes
+- Build complexity: Additional scripts required
+- Strict ordering: Builds must happen in consistent environment
+
+### Full Specification
+
+See [docs/proposals/ADR-011-reproducible-builds.md](../../proposals/ADR-011-reproducible-builds.md)
+
+---
+
+## ADR-012: Forward Secrecy (Double Ratchet) {#adr-012}
+
+**Status**: Proposed
+**Date**: 2026-02-17
+**Authors**: @pcp-core-team
+
+### Context
+
+Current symmetric encryption with static keys means key compromise exposes all historical and future data. For an identity protocol handling sensitive personality profiles, forward secrecy is essential.
+
+### Decision
+
+Implement the Double Ratchet Algorithm (Signal Protocol) for session-based encryption:
+
+1. X25519 Diffie-Hellman key exchange
+2. Per-message key derivation with automatic deletion
+3. Root key, chain key, message key hierarchy
+4. Support for out-of-order message delivery
+
+### Consequences
+
+#### Positive
+
+- Forward secrecy: Compromised keys don't expose historical messages
+- Post-compromise security: Security can recover after compromise
+- Standard algorithm: Based on proven Signal Protocol
+
+#### Negative
+
+- Complexity: Significantly more complex than symmetric encryption
+- State management: Must persist and protect ratchet state
+- Performance overhead: DH operations for each ratchet step
+
+### Full Specification
+
+See [docs/proposals/ADR-012-forward-secrecy.md](../../proposals/ADR-012-forward-secrecy.md)
 
 ---
 

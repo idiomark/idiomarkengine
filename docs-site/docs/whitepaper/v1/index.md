@@ -1,121 +1,80 @@
-# PCP Protocol White Paper v1.0
+# PCP Protocol v1.0
 
-## Personality Characterization Protocol v1.0
+## The Open Standard for AI-Human Context
 
 **Status**: Stable | **Version**: 1.1.0 | **Date**: February 2026
 
-*This is the **stable specification** for PCP v1.0 - what's implemented and working today. For aspirational vision of what PCP could become, see [roadmap](/docs/roadmap).*
+*This is the **stable specification** for PCP — what's implemented and working today.*
 
 ---
 
 ## Abstract
 
-The Personality Characterization Protocol (PCP) is an open standard for representing human personality and communication style in a structured, machine-readable format. This paper presents PCP as a solution to fundamental problem of generic, impersonal AI interactions — enabling durable, portable personality profiles that can be extracted from **any** digital footprint and injected into **any** AI system.
+The Personal Context Protocol (PCP) is the open standard for capturing, storing, and transmitting human personality to AI systems.
 
-Our vision is **universal personality capture**: ability to represent any human's communication style so authentically that AI interactions become indistinguishable from talking to actual person. PCP addresses growing disconnect between AI capabilities and human communication expectations by providing a standardized approach to capturing, storing, and consuming personality characteristics across **infinite** platforms and applications.
-
-This document outlines technical specification, architecture, implementation patterns and current status for PCP v1.0 — with 60+ platform adapters, multi-language documentation, and a growing ecosystem.
+PCP enables durable, portable personality profiles that can be extracted from any digital footprint and injected into any AI system. With 60+ platform adapters, multi-language documentation, and a growing ecosystem, PCP is the foundation for AI interactions that feel authentically human.
 
 ---
 
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
-2. [Problem Statement](#2-problem-statement)
-3. [Solution Overview](#3-solution-overview)
-4. [Technical Specification](#4-technical-specification)
+2. [The PCP Standard](#2-the-pcp-standard)
+3. [Technical Specification](#3-technical-specification)
+4. [Personality Model](#4-personality-model)
 5. [System Architecture](#5-system-architecture)
-6. [Personality Model](#6-personality-model)
-7. [Implementation Patterns](#7-implementation-patterns)
-8. [Security and Privacy](#8-security-and-privacy)
-9. [Use Cases](#9-use-cases)
-10. [Conclusion](#10-conclusion)
+6. [Implementation Patterns](#6-implementation-patterns)
+7. [Security and Privacy](#7-security-and-privacy)
+8. [Use Cases](#8-use-cases)
+9. [Quick Start](#9-quick-start)
 
 ---
 
 ## 1. Introduction
 
-### 1.1 The Missing Standard
+### 1.1 What PCP Is
 
-The AI landscape has established standards for many aspects of human-computer interaction:
+PCP is the open standard for personality representation in AI systems.
 
-| Domain | Standard | Purpose |
-|---------|-----------|---------|
-| Authentication | OAuth 2.0, OpenID Connect | Identity verification |
-| Data Exchange | JSON:API, GraphQL | Structured data transfer |
-| Messaging | ActivityPub, Matrix | Federated communication |
-| Payments | ISO 8583, EMV | Financial transactions |
-
-**Personality representation has no equivalent standard.**
+Just as OAuth standardized authentication, and JSON standardized data exchange, PCP standardizes how human personality and communication style are captured, stored, and transmitted to AI.
 
 ### 1.2 Why Personality Matters
 
-As AI systems become integrated into:
-- **Customer service**: Brand consistency across automated support
-- **Content creation**: Authentic voice in generated materials
-- **Personal assistants**: Familiar, trusted interactions
-- **Social platforms**: Engaging, personalized experiences
-- **Gaming and virtual worlds**: NPCs with distinct personalities
+AI systems are everywhere:
+- **Customer service** — Brand consistency across automated support
+- **Content creation** — Authentic voice in generated materials
+- **Personal assistants** — Familiar, trusted interactions
+- **Social platforms** — Engaging, personalized experiences
+- **Gaming and virtual worlds** — NPCs with distinct personalities
+- **Agent teams** — Coordinated AI workers with consistent communication
 
-The ability to represent and inject personality becomes a fundamental requirement, not a feature.
+In all these contexts, the ability to represent and inject personality is a **fundamental requirement**, not a feature.
 
 ### 1.3 PCP Vision
 
 > **"OAuth for personality"** — a universal standard that enables any AI system to communicate with an authentic, personalized voice.
 
-PCP aims to become de facto standard for personality injection across:
-- AI model providers (OpenAI, Anthropic, Meta, etc.)
+PCP is the de facto standard for personality injection across:
+- AI model providers (OpenAI, Anthropic, Google, Meta)
 - Application platforms (customer service, content tools, social apps)
 - Developer frameworks (SDKs, APIs, middleware)
 
 ---
 
-## 2. Problem Statement
+## 2. The PCP Standard
 
-### 2.1 The Generic AI Problem
-
-Current AI systems default to a generic, corporate persona characterized by:
-- Excessive politeness and hedging
-- Lack of opinion or stance
-- Inconsistent responses across sessions
-- No recognition of user preferences or context
-
-**Result**: Interactions feel transactional, impersonal, and mechanical.
-
-### 2.2 Existing Solutions' Limitations
-
-| Approach | Limitations |
-|-----------|-------------|
-| **Manual prompting** | Not scalable, inconsistent, requires expertise |
-| **Fine-tuning** | Expensive, platform-specific, slow to iterate |
-| **Proprietary systems** | Vendor lock-in, no portability, closed ecosystems |
-| **Template libraries** | Static, rigid, don't capture authentic personality |
-
-### 2.3 Market Gap
-
-**No standardized, portable format exists for:**
-1. Extracting personality from existing digital content
-2. Storing personality profiles in a structured format
-3. Injecting personality into any AI system
-4. Maintaining personality consistency across platforms
-
-PCP fills this gap with an open, extensible protocol.
-
----
-
-## 3. Solution Overview
-
-### 3.1 PCP Design Principles
+### 2.1 Design Principles
 
 | Principle | Description |
 |-----------|-------------|
-| **Model Agnostic** | Works with any AI provider (OpenAI, Anthropic, open source) |
-| **Platform Universal** | Extract from any platform with public/published content |
-| **Privacy First** | Raw data never leaves user control; PCP files are owner-controlled |
-| **Extensible** | New personality dimensions add without breaking compatibility |
+| **Model Agnostic** | Works with any AI provider |
+| **Platform Universal** | Extract from any platform with public content |
+| **Privacy First** | Files are user-controlled; raw data never stored |
+| **Extensible** | New dimensions add without breaking compatibility |
 | **Human Readable** | JSON format; debuggable and inspectable |
+| **Open Source** | MIT licensed; free for any use |
 
-### 3.2 High-Level Architecture
+### 2.2 High-Level Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -138,7 +97,7 @@ PCP fills this gap with an open, extensible protocol.
 └─────────────────────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────┐
-│                  .PCP FILE OUTPUT                      │
+│                  .PCP FILE                      │
 │ {                                                  │
 │    "pcp": "1.0.0",                               │
 │    "personality": { ... }                           │
@@ -151,9 +110,9 @@ PCP fills this gap with an open, extensible protocol.
 └─────────────────────────────────────────────────────┘
 ```
 
-### 3.3 Key Innovation: Portable Personality
+### 2.3 Personality Portability
 
-PCP enables **personality portability**:
+Extract once, use everywhere:
 
 ```typescript
 // Extract once
@@ -170,11 +129,11 @@ await llama.generate('Explain this concept', { personality: pcp })
 
 ---
 
-## 4. Technical Specification
+## 3. Technical Specification
 
-### 4.1 File Format
+### 3.1 File Format
 
-A `.pcp` file is a JSON document with following structure:
+A `.pcp` file is a JSON document:
 
 ```json
 {
@@ -207,11 +166,11 @@ A `.pcp` file is a JSON document with following structure:
 }
 ```
 
-### 4.2 Personality Dimensions
+### 3.2 Personality Dimensions
 
 #### Voice
 
-Defines *how* an entity communicates:
+How an entity communicates:
 
 ```json
 {
@@ -221,11 +180,11 @@ Defines *how* an entity communicates:
       "secondary": "humorous",
       "confidence": 0.87
     },
-    "formality": 0.3,      // 0.0 = casual, 1.0 = formal
-    "humor": 0.8,         // 0.0 = serious, 1.0 = very humorous
-    "sarcasm": 0.6,        // 0.0 = sincere, 1.0 = heavily sarcastic
-    "enthusiasm": 0.7,     // 0.0 = flat, 1.0 = high energy
-    "directness": 0.5       // 0.0 = euphemistic, 1.0 = blunt
+    "formality": 0.3,
+    "humor": 0.8,
+    "sarcasm": 0.6,
+    "enthusiasm": 0.7,
+    "directness": 0.5
   }
 }
 ```
@@ -248,8 +207,7 @@ Statistical communication patterns:
     },
     "punctuation": {
       "exclamation_frequency": 0.12,
-      "question_frequency": 0.08,
-      "ellipsis_usage": "low"
+      "question_frequency": 0.08
     }
   }
 }
@@ -266,11 +224,6 @@ Areas of expertise:
       "name": "javascript",
       "confidence": 0.92,
       "evidence": ["technical_terms", "code_blocks"]
-    },
-    {
-      "name": "web3",
-      "confidence": 0.78,
-      "evidence": ["three_js", "next_js", "react_hooks"]
     }
   ]
 }
@@ -287,11 +240,6 @@ Inferred beliefs and positions:
       "name": "open_source",
       "sentiment": "positive",
       "confidence": 0.89
-    },
-    {
-      "name": "privacy",
-      "sentiment": "positive",
-      "confidence": 0.85
     }
   ]
 }
@@ -306,9 +254,9 @@ Specific entities and concepts:
   "knowledge": {
     "frequent_terms": ["react", "typescript", "web3"],
     "mentions": {
-      "people": ["@dan_abramov", "@sebastianlorber"],
+      "people": ["@dan_abramov"],
       "projects": ["react", "nextjs"],
-      "organizations": ["vercel", "facebook"]
+      "organizations": ["vercel"]
     },
     "topics": {
       "primary": ["frontend", "web_development"],
@@ -318,17 +266,41 @@ Specific entities and concepts:
 }
 ```
 
-### 4.3 Versioning Strategy
-
-PCP follows **Meta-style parallel development**:
+### 3.3 Versioning
 
 | Version | Status | Features |
 |---------|--------|-----------|
-| `1.x.x` | **Stable** | V1 Core personality dimensions (voice, patterns, domains, values, knowledge) |
-| `2.x.x-beta` | **Beta** | V1 Core + Experimental dimensions (Big Five, linguistic markers, cognitive patterns) |
-| `1.1.x` | **Graduated** | Proven V2 features promoted to core; backward compatible with 1.x.x |
+| `1.x.x` | **Stable** | Core personality dimensions |
+| `2.x.x-beta` | **Beta** | Extended dimensions (Big Five, linguistic markers) |
 
-**Key Principle**: Never break compatibility. New features are optional extensions.
+**Principle**: Never break compatibility. New features are optional extensions.
+
+---
+
+## 4. Personality Model
+
+### 4.1 Theoretical Foundations
+
+PCP's personality model draws from established psychological frameworks:
+
+| Framework | Integration |
+|-----------|-------------|
+| **Big Five (OCEAN)** | Optional v2 dimension |
+| **LIWC Categories** | Linguistic marker analysis |
+| **Communication Theory** | Tone, formality, directness |
+| **Domain Expertise** | TF-IDF + topic modeling |
+
+### 4.2 Dimension Ranges
+
+All numeric dimensions use **0.0 to 1.0**:
+
+| Dimension | 0.0 | 0.5 | 1.0 |
+|-----------|------|------|------|
+| **Formality** | Very casual | Mixed | Very formal |
+| **Humor** | Serious | Occasional jokes | Constant humor |
+| **Sarcasm** | Literal | Some sarcasm | Heavy sarcasm |
+| **Enthusiasm** | Flat | Normal energy | High energy |
+| **Directness** | Euphemistic | Balanced | Blunt |
 
 ---
 
@@ -339,98 +311,36 @@ PCP follows **Meta-style parallel development**:
 ```
 PCP Protocol (Monorepo)
 ├── @pcp/core           # Extraction, validation, generation
-├── @pcp/adapters       # Platform integrations (Twitter, GitHub, etc.)
-├── @pcp/storage        # Multi-provider cloud storage
-├── @pcp/sync           # Real-time WebSocket synchronization
-├── @pcp/identity        # Privacy-preserving identity verification
-├── @pcp/teams          # Team collaboration with RBAC
-├── @pcp/versioning      # Git-based version control for PCP files
+├── @pcp/adapters       # Platform integrations
 ├── @pcp/cli            # Command-line interface
-├── @pcp/mobile-sdk-ios  # Native iOS SDK
-├── @pcp/mobile-sdk-android # Native Android SDK
 ├── @pcp/web            # Web application
+├── @pcp/mobile-sdk-*   # Native mobile SDKs
 ```
 
-### 5.2 Extraction Pipeline
+### 5.2 Supported Platforms
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant CLI
-    participant Adapter
-    participant Analyzer
-    participant Output
-    User->>CLI: pcp extract --twitter --github
-    CLI->>Adapter: OAuth authorization
-    Adapter-->>CLI: Access token
-    CLI->>Adapter: Fetch recent content
-    Adapter-->>CLI: Raw data (posts, comments)
-    CLI->>Analyzer: Normalize and analyze
-    Analyzer->>Analyzer: NLP processing
-    Analyzer-->>Output: Personality metrics
-    Output-->>User: entity.pcp file
-```
+**60+ adapters** across 10 categories:
 
-### 5.3 Supported Platforms
-
-**Current Coverage (as of February 2026)**: PCP supports **60+ adapters** across 10 categories:
-
-| Category | Adapters | Examples |
-|----------|----------|----------|
-| **Social Media** | 12+ | Twitter, Reddit, Mastodon, Bluesky, Pinterest, Instagram, TikTok, Threads, Tumblr, Snapchat, Facebook, Ask.fm |
-| **Development** | 7+ | GitHub, GitLab, Bitbucket, Codeberg, DEV.to, Codewars, LeetCode |
-| **Forums** | 6+ | Stack Exchange, Hacker News, Discourse, phpBB, XenForo, Quora |
-| **Chat & Messaging** | 5+ | Discord, Slack, Telegram, WhatsApp, Signal |
-| **Content Platforms** | 12+ | YouTube, Flickr, Medium, Twitch, Vimeo, SoundCloud, Spotify, WordPress, Substack, Goodreads, Letterboxd, TripAdvisor |
-| **Professional** | 3+ | LinkedIn, Behance, Yelp |
-| **Gaming** | 7+ | Steam, Xbox, PlayStation, Roblox, Minecraft, VRChat |
-| **Health & Fitness** | 4+ | Strava, Oura Ring, Whoop, Fitbit |
-| **Email** | 2+ | Gmail, Outlook |
-| **Forums** | 6+ | Hacker News, Discourse, phpBB, XenForo, Quora |
-| **Productivity** | 1+ | Notion |
+| Category | Count | Examples |
+|----------|-------|----------|
+| Social Media | 12+ | Twitter, Reddit, Mastodon, Bluesky |
+| Development | 7+ | GitHub, GitLab, DEV.to, LeetCode |
+| Forums | 6+ | Stack Exchange, Hacker News, Quora |
+| Chat | 5+ | Discord, Slack, Telegram |
+| Content | 12+ | YouTube, Medium, Twitch, Spotify |
+| Professional | 3+ | LinkedIn, Behance |
+| Gaming | 7+ | Steam, Xbox, PlayStation |
+| Health | 4+ | Strava, Oura, Fitbit |
+| Email | 2+ | Gmail, Outlook |
+| Productivity | 1+ | Notion |
 
 ---
 
-## 6. Personality Model
+## 6. Implementation Patterns
 
-### 6.1 Theoretical Foundations
+### 6.1 Personality Injection
 
-PCP's personality model draws from established psychological frameworks:
-
-| Framework | Integration |
-|-----------|-------------|
-| **Big Five (OCEAN)** | Optional V2 dimension |
-| **LIWC Categories** | Linguistic marker analysis |
-| **Communication Theory** | Tone, formality, directness |
-| **Domain Expertise** | TF-IDF + topic modeling (LDA/BERTopic) |
-
-### 6.2 Dimension Ranges
-
-All numeric dimensions use **0.0 to 1.0** range:
-
-| Dimension | 0.0 | 0.5 | 1.0 |
-|-----------|------|------|------|
-| **Formality** | Very casual (slang, no punctuation) | Mixed (professional but approachable) | Very formal (complete sentences, proper grammar) |
-| **Humor** | Serious/no humor | Occasional jokes | Constant humor, jokes, puns |
-| **Sarcasm** | Literal, sincere | Some sarcasm, irony | Heavy sarcasm, irony |
-| **Enthusiasm** | Flat, deadpan | Normal energy | High energy, many exclamations |
-| **Directness** | Euphemistic | Balanced | Blunt, straightforward |
-
-### 6.3 Analysis Algorithms
-
-| Component | Method | Validation |
-|-----------|---------|-------------|
-| **Tone Classification** | Transformer-based sentiment + pattern matching | Social media corpus with labeled tones |
-| **Pattern Extraction** | Statistical analysis of n-grams, punctuation, emoji | Moving average over time |
-| **Domain Extraction** | TF-IDF + topic modeling (LDA/BERTopic) | Cross-reference with known vocabularies |
-
----
-
-## 7. Implementation Patterns
-
-### 7.1 Personality Injection
-
-The core innovation is converting PCP data into enhanced system prompts:
+Convert PCP data into enhanced system prompts:
 
 ```typescript
 function generatePCPPrompt(userQuery: string, pcpData: PCPFile): string {
@@ -440,172 +350,77 @@ function generatePCPPrompt(userQuery: string, pcpData: PCPFile): string {
 
 VOICE:
 - Tone: ${voice.tone.primary} (confidence: ${voice.tone.confidence})
-- Formality: ${voice.formality} (0.0=casual, 1.0=formal)
-- Humor: ${voice.humor} (0.0=serious, 1.0=very humorous)
-- Sarcasm: ${voice.sarcasm} (0.0=sincere, 1.0=heavily sarcastic)
-- Enthusiasm: ${voice.enthusiasm} (0.0=flat, 1.0=high energy)
-- Directness: ${voice.directness} (0.0=euphemistic, 1.0=blunt)
-
-COMMUNICATION PATTERNS:
-- Emoji usage: ${patterns.emoji_usage.frequency}
-- Sentence length: ~${patterns.sentence_length.mean} words
-- Exclamation frequency: ${patterns.punctuation.exclamation_frequency}
-- Question frequency: ${patterns.punctuation.question_frequency}
+- Formality: ${voice.formality}
+- Humor: ${voice.humor}
+- Sarcasm: ${voice.sarcasm}
+- Enthusiasm: ${voice.enthusiasm}
+- Directness: ${voice.directness}
 
 DOMAINS: ${domains.map(d => d.name).join(', ')}
 
 VALUES: ${values.map(v => v.name).join(', ')}
 
-Respond to the user's query following these personality characteristics.
-Stay in character. Be authentic to this personality.`
+Respond following these personality characteristics. Stay in character.`
 }
 ```
 
-### 7.2 Model Compatibility
+### 6.2 Model Compatibility
 
-| Model | Integration Method | Status |
-|-------|-------------------|--------|
-| GPT-4/GPT-4o | System prompt | ✅ Supported |
-| GPT-3.5 | System prompt | ✅ Supported |
-| Claude 3/3.5/3.6 | System prompt | ✅ Supported |
-| Claude 3/3.6 Haiku | System prompt | ✅ Supported |
-| Llama 2/3 | Prompt prefix | ✅ Supported |
-| Mistral | Prompt prefix | ✅ Supported |
-| Gemini | System instructions | ✅ Supported |
-
-### 7.3 Quality Metrics
-
-```typescript
-interface QualityMetrics {
-  tone_match: number          // 0.0 - 1.0
-  pattern_match: number       // 0.0 - 1.0
-  vocabulary_match: number    // 0.0 - 1.0
-  overall_score: number       // 0.0 - 1.0
-}
-```
+| Model | Integration | Status |
+|-------|-------------|--------|
+| GPT-4/GPT-4o | System prompt | ✅ |
+| Claude 3/3.5/3.6 | System prompt | ✅ |
+| Llama 2/3 | Prompt prefix | ✅ |
+| Mistral | Prompt prefix | ✅ |
+| Gemini | System instructions | ✅ |
 
 ---
 
-## 8. Security and Privacy
+## 7. Security and Privacy
 
-### 8.1 Privacy Requirements
+### 7.1 Privacy by Design
 
 | Requirement | Implementation |
 |-------------|----------------|
 | **User Consent** | Explicit consent required for extraction |
 | **Data Minimization** | Only collect necessary data |
-| **Right to Deletion** | Users can delete PCP files |
+| **Right to Deletion** | Users can delete PCP files anytime |
 | **No Raw Storage** | Raw platform data not stored permanently |
-| **Client-Side Encryption** | AES-256-GCM before upload |
+| **User Control** | Files are portable and user-owned |
 
-### 8.2 File Integrity
-
-PCP files support optional cryptographic signatures:
-
-```json
-{
-  "signature": {
-    "algorithm": "sha256",
-    "hash": "a1b2c3d4e5f6...",
-    "signed_by": "optional-identity"
-  }
-}
-```
-
-### 8.3 OAuth Scopes
+### 7.2 OAuth Scopes
 
 | Platform | Required Scopes |
 |----------|-----------------|
 | Twitter | `tweet.read`, `users.read` |
 | GitHub | `read:org`, `read:user`, `repo` |
-| Reddit | `history`, `read`, `subscribe` |
-
-### 8.4 Rate Limiting
-
-All extraction respects platform rate limits:
-
-```javascript
-const RATE_LIMITS = {
-  twitter: { requests: 300, window: '3h' },
-  github: { requests: 5000, window: '1h' },
-  reddit: { requests: 60, window: '1m' }
-}
-```
+| Reddit | `history`, `read` |
 
 ---
 
-## 9. Use Cases
+## 8. Use Cases
 
-### 9.1 Customer Service
+### 8.1 Customer Service
+Extract brand personality from existing content; inject into AI support agents. Result: consistent brand voice across all automated interactions.
 
-**Problem**: Generic support responses damage brand perception.
+### 8.2 Content Creation
+Authors extract their personality; use to generate first drafts in their voice. Result: reduced editing time; consistent personal brand.
 
-**Solution**: Extract brand personality from existing content; inject into AI support agents.
+### 8.3 Social Media Management
+Single PCP file injected into content generation for all platforms. Result: coherent presence everywhere.
 
-**Result**: Consistent brand voice across all automated interactions.
+### 8.4 Digital Legacy
+PCP files preserve communication style for future generations. Result: authentic representation of voices for descendants.
 
-### 9.2 Content Creation
+### 8.5 Gaming and Virtual Worlds
+PCP files define distinct personalities for each character. Result: rich, varied NPC interactions.
 
-**Problem**: AI-generated content lacks authentic voice.
-
-**Solution**: Authors extract their personality; use to generate first drafts in their voice.
-
-**Result**: Reduced editing time; consistent personal brand.
-
-### 9.3 Social Media Management
-
-**Problem**: Maintaining consistent voice across platforms at scale.
-
-**Solution**: Single PCP file injected into content generation for all platforms.
-
-**Result**: Coherent personal/brand presence everywhere.
-
-### 9.4 Digital Legacy
-
-**Problem**: Loss of personal voice when creators pass away.
-
-**Solution**: PCP files preserve communication style for future generations.
-
-**Result**: Authentic representation of lost voices for descendants.
-
-### 9.5 Gaming and Virtual Worlds
-
-**Problem**: Generic NPC dialogue breaks immersion.
-
-**Solution**: PCP files define distinct personalities for each character.
-
-**Result**: Rich, varied interactions in game worlds.
+### 8.6 Agent Teams
+Multiple AI workers with coordinated, consistent communication. Result: seamless team experiences.
 
 ---
 
-## 10. Conclusion
-
-### 10.1 Summary
-
-PCP Protocol addresses a fundamental gap in AI landscape: lack of a standardized format for personality representation. By providing:
-
-1. **Open specification** - Free for anyone to implement
-2. **Model agnostic** - Works with any AI system
-3. **Privacy first** - Raw data never leaves user control; PCP files are owner-controlled
-4. **Extensible** - New personality dimensions add without breaking compatibility
-5. **Human readable** - JSON format; debuggable and inspectable
-
-PCP enables a future where AI interactions feel authentic, personalized, and human — not mechanical, corporate, or generic.
-
-### 10.2 Call to Action
-
-We invite participation in building future of AI personality:
-
-| Role | Contribution |
-|-------|-------------|
-| **Developers** | Build adapters, SDKs, integrations |
-| **Researchers** | Validate personality models, publish findings |
-| **Organizations** | Adopt PCP for customer-facing AI |
-| **Individuals** | Create and share your PCP files |
-
----
-
-## Appendix A: Quick Start
+## 9. Quick Start
 
 ### Installation
 
@@ -642,6 +457,27 @@ const reader = await PCPReader.fromFile('./profile.pcp.json', {
 const response = await reader.respond("What's your opinion on React?")
 console.log(response.content)
 ```
+
+---
+
+## Conclusion
+
+PCP Protocol is the open standard for AI-human context:
+
+- **Open specification** — MIT licensed, free for any use
+- **Model agnostic** — Works with any AI system
+- **Privacy first** — Files are user-controlled
+- **Extensible** — New dimensions add without breaking compatibility
+- **Production ready** — 60+ adapters, stable API, growing ecosystem
+
+**Join the ecosystem:**
+
+| Role | Contribution |
+|-------|-------------|
+| **Developers** | Build adapters, SDKs, integrations |
+| **Researchers** | Validate personality models, publish findings |
+| **Organizations** | Adopt PCP for customer-facing AI |
+| **Individuals** | Create and share your PCP files |
 
 ---
 

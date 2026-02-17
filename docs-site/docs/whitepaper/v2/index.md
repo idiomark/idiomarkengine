@@ -1,18 +1,16 @@
-# PCP v2.0: Universal Personality Capture
+# PCP v2: The Future of Personality Capture
 
 **Status**: Vision | **Version**: 2.0.0 | **Date**: February 2026
 
-*This document captures the aspirational vision for PCP v2.0. For current stable specification, see [v1.0](../v1/). For historical origins, see [v0.0](../v0/).*
+*This document captures the future vision for PCP. For the current stable specification, see [v1.0](/whitepaper/v1).*
 
 ---
 
 ## Abstract
 
-PCP Protocol v2.0 represents the **universal vision** — extending beyond 60 stable adapters to **infinite platform support** through community-driven framework expansion.
+PCP v2 extends the protocol toward **universal personality capture** — expanding platform support through community-driven adapters and deepening personality analysis through established psychological frameworks.
 
-This document describes the aspirational architecture where any developer can build adapters for any platform, and where PCP evolves from capturing basic communication style to modeling complete human personality across psychological frameworks.
-
-**v2.0 is experimental and aspirational.** Features described here are forward-looking and may not be fully implemented.
+This document describes the roadmap for PCP's evolution: from 60+ adapters to infinite platform support, and from core personality dimensions to comprehensive psychological modeling.
 
 ---
 
@@ -24,35 +22,34 @@ This document describes the aspirational architecture where any developer can bu
 4. [Cross-Platform Knowledge Graphs](#4-cross-platform-knowledge-graphs)
 5. [Cultural Adaptation](#5-cultural-adaptation)
 6. [Temporal Personality Evolution](#6-temporal-personality-evolution)
-7. [Implementation Roadmap](#7-implementation-roadmap)
+7. [Binary Format](#7-binary-format)
+8. [Roadmap](#8-roadmap)
 
 ---
 
 ## 1. Universal Vision
 
-### 1.1 From 60 to Infinity
+### 1.1 From Many to Infinite
 
-**PCP v1.0**: 60 stable adapters across 10 categories
-**PCP v2.0 Vision**: Unlimited adapters through community framework
+PCP v2 introduces a **community adapter framework** where any developer can build adapters for any platform.
 
-The transition from fixed platform set to universal framework enables:
-
-- **Any Platform**: Developers can create adapters for any platform with public content
-- **Future-Proof**: New platforms automatically supported as community builds adapters
-- **Global Scale**: Local platforms, regional networks, niche communities
+This enables:
+- **Any Platform** — Developers create adapters for platforms with public content
+- **Future-Proof** — New platforms supported as community builds adapters
+- **Global Scale** — Local platforms, regional networks, niche communities
 
 ### 1.2 Universal Personality Capture
 
-Beyond current dimensions (voice, patterns, domains, values, knowledge), v2.0 introduces:
+Beyond current dimensions (voice, patterns, domains, values, knowledge), v2 introduces:
 
-| Category | v1.0 | v2.0 Vision |
-|----------|-------|----------------|
-| **Core Dimensions** | Voice, patterns, domains, values, knowledge | ✓ |
-| **Big Five** | ✗ | Openness, conscientiousness, extraversion, agreeableness, neuroticism |
-| **Linguistic Markers** | ✗ | First/third person usage, pronoun patterns, article ratios |
-| **Cognitive Patterns** | ✗ | Analytical/concrete thinking, narrative structure, reasoning style |
-| **Cultural Dimensions** | ✗ | Communication style by culture, formality levels |
-| **Temporal Evolution** | ✗ | Personality changes over time |
+| Category | Status |
+|----------|--------|
+| **Core Dimensions** | ✅ Voice, patterns, domains, values, knowledge |
+| **Big Five** | 🔄 Openness, conscientiousness, extraversion, agreeableness, neuroticism |
+| **Linguistic Markers** | 🔄 First/third person usage, pronoun patterns, article ratios |
+| **Cognitive Patterns** | 🔄 Analytical/concrete thinking, narrative structure |
+| **Cultural Dimensions** | ⏳ Communication style by culture |
+| **Temporal Evolution** | ⏳ Personality changes over time |
 
 ---
 
@@ -84,10 +81,8 @@ Beyond current dimensions (voice, patterns, domains, values, knowledge), v2.0 in
       "first_person_plural": 0.03,
       "second_person": 0.12,
       "third_person": 0.04,
-      "impersonal_pronouns": 0.02,
       "articles": 0.15,
-      "prepositions": 0.11,
-      "conjunctions": 0.06
+      "prepositions": 0.11
     }
   }
 }
@@ -135,25 +130,25 @@ export default class MyPlatformAdapter implements UniversalAdapter {
 }
 ```
 
-### 3.2 Adapter Verification
+### 3.2 Adapter Requirements
 
-- **Schema Compliance**: Must output PCP intermediate format
-- **Privacy**: Only public data, no private content
-- **Rate Limits**: Respect platform rate limits
-- **Testing**: Must include test suite
+- **Schema Compliance** — Must output PCP intermediate format
+- **Privacy** — Only public data, no private content
+- **Rate Limits** — Respect platform rate limits
+- **Testing** — Must include test suite
 
-### 3.3 Platform Categories (Vision)
+### 3.3 Platform Categories
 
-| Category | v1.0 Count | v2.0 Vision |
-|----------|------------|---------------|
-| Social Media | 12+ | ∞ (all platforms) |
-| Development | 7+ | ∞ (all platforms) |
-| Forums | 6+ | ∞ (all forums) |
-| Content | 12+ | ∞ (all platforms) |
-| Professional | 3+ | ∞ (all networks) |
-| Gaming | 7+ | ∞ (all platforms) |
-| Health | 4+ | ∞ (all platforms) |
-| Email | 2+ | ∞ (all providers) |
+| Category | Current | Vision |
+|----------|---------|--------|
+| Social Media | 12+ | ∞ |
+| Development | 7+ | ∞ |
+| Forums | 6+ | ∞ |
+| Content | 12+ | ∞ |
+| Professional | 3+ | ∞ |
+| Gaming | 7+ | ∞ |
+| Health | 4+ | ∞ |
+| Email | 2+ | ∞ |
 | **TOTAL** | 60 | ∞ |
 
 ---
@@ -171,12 +166,6 @@ Extract expertise that emerges from content across multiple platforms:
         "confidence": 0.94,
         "sources": ["github", "stackoverflow", "devto", "reddit"],
         "evidence_count": 847
-      },
-      {
-        "name": "technical_leadership",
-        "confidence": 0.89,
-        "sources": ["linkedin", "github", "medium"],
-        "evidence_count": 234
       }
     ]
   }
@@ -187,15 +176,15 @@ Extract expertise that emerges from content across multiple platforms:
 
 ## 5. Cultural Adaptation
 
-V2.0 enables AI responses that adapt to cultural context:
+V2 enables AI responses that adapt to cultural context:
 
 ```typescript
 const culturalResponse = await reader.respond(
   "Explain this concept",
   {
-    targetCulture: "jp",  // Japanese communication style
-    formality: "high",    // Keigo (honorifics)
-    indirectness: 0.8      // High context communication
+    targetCulture: "jp",
+    formality: "high",
+    indirectness: 0.8
   }
 )
 ```
@@ -227,37 +216,50 @@ Track how personality evolves over time:
 
 ---
 
-## 7. Implementation Roadmap
+## 7. Binary Format
 
-### 7.1 Phase 1: Foundation (v1.0)
-- ✅ Core PCP format (voice, patterns, domains, values, knowledge)
-- ✅ 60 stable adapters
-- ✅ CLI, SDK, Web demo
-- ✅ Multi-language documentation
+V2 introduces `.pcpb` binary files for:
+- Efficient storage and fast parsing
+- Support for additional data types
+- Section-level permissions
+- Compression and encryption
 
-### 7.2 Phase 2: Extended Dimensions (v2.0-beta)
-- 🔄 Big Five integration
-- 🔄 Linguistic markers
-- 🔄 Cognitive patterns
-- 🔄 Universal adapter framework
+---
 
-### 7.3 Phase 3: Universal Platform (v2.0)
-- ⏳ Cultural adaptation
-- ⏳ Temporal evolution
-- ⏳ Community adapter marketplace
-- ⏳ ∞ platform support
+## 8. Roadmap
+
+### Phase 1: Foundation ✅
+- Core PCP format
+- 60+ adapters
+- CLI, SDK, Web
+- Multi-language documentation
+
+### Phase 2: Extended Dimensions 🔄
+- Big Five integration
+- Linguistic markers
+- Cognitive patterns
+- Universal adapter framework
+
+### Phase 3: Universal Platform ⏳
+- Cultural adaptation
+- Temporal evolution
+- Community adapter marketplace
+- Infinite platform support
+- Binary format
 
 ---
 
 ## Conclusion
 
-PCP v2.0 represents the aspirational vision for universal personality capture:
-- **Infinite Platform Support**: Any platform through community adapters
-- **Extended Dimensions**: Big Five, linguistic markers, cognitive patterns
-- **Cultural Adaptation**: Personality varies by cultural context
-- **Temporal Evolution**: Personality tracked over time
+PCP v2 represents the future of personality capture:
 
-This vision builds on the stable foundation of PCP v1.0 to enable AI that feels authentically human across every platform, culture, and context.
+- **Infinite Platform Support** — Any platform through community adapters
+- **Extended Dimensions** — Big Five, linguistic markers, cognitive patterns
+- **Cultural Adaptation** — Personality varies by cultural context
+- **Temporal Evolution** — Personality tracked over time
+- **Binary Format** — Efficient, encrypted, permissioned
+
+This vision builds on the stable foundation of PCP v1 to enable AI that feels authentically human across every platform, culture, and context.
 
 ---
 

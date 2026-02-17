@@ -26,7 +26,7 @@ PCPD profiles capture your behavioral coding patterns:
 | **Code Review** | Focus areas, nitpicks | Review comments style |
 
 :::info What is PCPD?
-PCPD (PCP for Developers) is an extension of the PCP protocol specifically designed for developer behavioral profiles. It uses `profile_type: "developer"` to distinguish from general personality profiles. See [PCPD Documentation](/pcpd/index) for more details.
+PCPD (PCP for Developers) is an extension of the PCP protocol specifically designed for developer behavioral profiles. It uses `profile_type: "developer"` to distinguish from general personality profiles. See [PCPD Documentation](/pcpd) for more details.
 :::
 
 ---

@@ -26,25 +26,25 @@
 
 | File | LOC | Purpose | Documented? |
 |-------|------|----------|--------------|
-| [index.ts](packages/core/src/index.ts) | ~105 | Public API exports | Partially |
-| [types.ts](packages/core/src/types.ts) | ~235 | Core TypeScript interfaces | Yes |
-| [schema.ts](packages/core/src/schema.ts) | ? | Zod validation schema | No |
-| [validator.ts](packages/core/src/validator.ts) | ? | PCP file validation | No |
-| [analyzer.ts](packages/core/src/analyzer.ts) | ~705 | Personality analysis LLM wrapper | No |
-| [generator.ts](packages/core/src/generator.ts) | ~495 | Response generation with personality | No |
-| [reader.ts](packages/core/src/reader.ts) | ~275 | High-level PCP file consumer | No |
-| [loader.ts](packages/core/src/loader.ts) | ~167 | File I/O operations | No |
-| [extractor.ts](packages/core/src/extractor.ts) | ~570 | Platform data extraction orchestration | No |
-| [personality-prompt.ts](packages/core/src/personality-prompt.ts) | ? | System/response prompt builders | Partially |
-| [prompts.ts](packages/core/src/prompts.ts) | ~269 | LLM analysis prompts | No |
-| [inference.ts](packages/core/src/inference.ts) | ~262 | HTTP inference server | Partially |
-| [adapters/base.ts](packages/core/src/adapters/base.ts) | ~1033 | Base adapter class with rate limiting, caching, retry | No |
-| [adapters/index.ts](packages/core/src/adapters/index.ts) | ? | Adapter registry | No |
-| [adapters/testing/index.ts](packages/core/src/adapters/testing/index.ts) | ? | Test utilities | No |
-| [adapters/rest.ts](packages/core/src/adapters/templates/rest.ts) | ? | REST API template | No |
-| [adapters/registry.ts](packages/core/src/adapters/registry.ts) | ? | Dynamic adapter loading | No |
-| [types-v2.ts](packages/core/src/types-v2.ts) | ? | V2 experimental types | Partially |
-| [all-types.ts](packages/core/src/all-types.ts) | ? | Type aggregation | No |
+| [index.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/index.ts) | ~105 | Public API exports | Partially |
+| [types.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/types.ts) | ~235 | Core TypeScript interfaces | Yes |
+| [schema.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/schema.ts) | ? | Zod validation schema | No |
+| [validator.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/validator.ts) | ? | PCP file validation | No |
+| [analyzer.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/analyzer.ts) | ~705 | Personality analysis LLM wrapper | No |
+| [generator.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/generator.ts) | ~495 | Response generation with personality | No |
+| [reader.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/reader.ts) | ~275 | High-level PCP file consumer | No |
+| [loader.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/loader.ts) | ~167 | File I/O operations | No |
+| [extractor.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/extractor.ts) | ~570 | Platform data extraction orchestration | No |
+| [personality-prompt.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/personality-prompt.ts) | ? | System/response prompt builders | Partially |
+| [prompts.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/prompts.ts) | ~269 | LLM analysis prompts | No |
+| [inference.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/inference.ts) | ~262 | HTTP inference server | Partially |
+| [adapters/base.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/adapters/base.ts) | ~1033 | Base adapter class with rate limiting, caching, retry | No |
+| [adapters/index.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/adapters/index.ts) | ? | Adapter registry | No |
+| [adapters/testing/index.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/adapters/testing/index.ts) | ? | Test utilities | No |
+| [adapters/rest.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/adapters/templates/rest.ts) | ? | REST API template | No |
+| [adapters/registry.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/adapters/registry.ts) | ? | Dynamic adapter loading | No |
+| [types-v2.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/types-v2.ts) | ? | V2 experimental types | Partially |
+| [all-types.ts](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/all-types.ts) | ? | Type aggregation | No |
 
 ---
 

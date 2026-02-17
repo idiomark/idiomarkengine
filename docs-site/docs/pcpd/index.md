@@ -220,6 +220,5 @@ PCPD v1 runs on **port 4000** as a separate service:
 
 ## See Also
 
-- [API Reference](/pcpd/API_REFERENCE)
-- [Testing Guide](/pcpd/TESTING)
-- [Main API Docs](/api)
+- [SDK Guide](../sdk.md) - Programmatic PCP usage
+- [CLI Reference](../cli.md) - Command-line tools

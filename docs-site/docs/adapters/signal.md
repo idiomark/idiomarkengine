@@ -372,8 +372,8 @@ Contributions are welcome! Please read the contributing guidelines before submit
 
 ## Related Packages
 
-- [@pcp/core](../core/) - Core PCP protocol types and utilities
-- [@pcp/cli](../../cli/) - CLI tool for PCP extraction
+- [@pcp/core](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/core) - Core PCP protocol types and utilities
+- [@pcp/cli](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/cli) - CLI tool for PCP extraction
 
 ## Support
 

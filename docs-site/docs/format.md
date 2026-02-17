@@ -256,7 +256,7 @@ For file integrity verification.
 
 ## Example Complete File
 
-See [`examples/demo.pcp`](../examples/demo.pcp) for a complete example.
+See [`examples/demo.pcp`](https://github.com/pcp-protocol/pcp-protocol/blob/main/examples/demo.pcp) for a complete example.
 
 ## Validation
 

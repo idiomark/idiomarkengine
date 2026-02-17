@@ -21,7 +21,7 @@ PCP adapters connect the protocol to various platforms, enabling personality ext
 ### Why Contribute?
 
 - **Recognition**: Your name in the Hall of Fame and adapter README
-- **Bounty Rewards**: Earn bounties for high-priority adapters (see [bounties.yaml](../bounties.yaml))
+- **Bounty Rewards**: Earn bounties for high-priority adapters (see [bounties.yaml](https://github.com/pcp-protocol/pcp-protocol/blob/main/bounties.yaml))
 - **Impact**: Help thousands of users extract their personality from your favorite platform
 - **Learning**: Gain experience with TypeScript, API integration, and open source contribution
 
@@ -84,7 +84,7 @@ See [GitHub Issues](https://github.com/your-org/pcp-protocol/issues?q=label%3Aad
 
 ### Check Bounties
 
-High-priority adapters with bounties are listed in [bounties.yaml](../bounties.yaml):
+High-priority adapters with bounties are listed in [bounties.yaml](https://github.com/pcp-protocol/pcp-protocol/blob/main/bounties.yaml):
 
 ```bash
 # View available bounties
@@ -690,8 +690,8 @@ Maintainers will check:
 
 ### Example Good Adapters
 
-- [`@pcp/adapter-github`](../packages/adapters/github/) - OAuth 2.0, pagination, comprehensive types
-- [`@pcp/adapter-twitter`](../packages/adapters/twitter/) - Rate limiting, error handling, caching
+- [`@pcp/adapter-github`](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters/github) - OAuth 2.0, pagination, comprehensive types
+- [`@pcp/adapter-twitter`](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters/twitter) - Rate limiting, error handling, caching
 
 ## Getting Help
 
@@ -699,8 +699,8 @@ Maintainers will check:
 
 - [adapters-guide.md](./adapters-guide.md) - Detailed adapter implementation guide
 - [adapter-quality.md](adapter-quality.md) - Quality standards checklist
-- [PCP Core Types](../packages/core/src/types.ts) - Type definitions
-- [Example Adapters](../packages/adapters/) - Reference implementations
+- [PCP Core Types](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/types.ts) - Type definitions
+- [Example Adapters](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters) - Reference implementations
 
 ### Community
 
@@ -714,4 +714,4 @@ For urgent issues or security concerns, email: dev.23.xyz@gmail.com
 
 ---
 
-**Ready to contribute? Check out [bounties.yaml](../bounties.yaml) and claim an adapter today!**
+**Ready to contribute? Check out [bounties.yaml](https://github.com/pcp-protocol/pcp-protocol/blob/main/bounties.yaml) and claim an adapter today!**

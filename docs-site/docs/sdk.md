@@ -1947,7 +1947,7 @@ const sdk = new PCPSDK({
 
 # Examples
 
-See the [examples](../examples/) directory for full working examples.
+See the [examples](https://github.com/pcp-protocol/pcp-protocol/tree/main/examples) directory for full working examples.
 
 ## Complete Application Example
 

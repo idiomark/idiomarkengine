@@ -19,7 +19,7 @@ Extensions are **implemented** PCP enhancements that extend the core protocol fo
 
 | Extension | PEP | Status | Description |
 |-----------|-----|--------|-------------|
-| [**PCP-Fun**](./pcp-fun) | [PEP-0](/docs/whitepaper/peps/pep-0000) | ✅ Final | Viral personality minting tool for GitHub/Twitter |
+| [**PCP-Fun**](pcp-fun) | [PEP-0](/docs/whitepaper/peps/pep-0000) | ✅ Final | Viral personality minting tool for GitHub/Twitter |
 | [**PCPD**](/docs/pcpd) | [PEP-1](/docs/whitepaper/peps/pep-0001) | ✅ Active | Developer behavioral analysis from code samples |
 | **PCPH** | [PEP-2](/docs/whitepaper/peps/pep-0002) | 📝 Draft | Healthcare extension (patient communication) |
 | **PCPA** | [PEP-3](/docs/whitepaper/peps/pep-0003) | 📝 Draft | Analytics extension (temporal tracking) |

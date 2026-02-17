@@ -457,9 +457,9 @@ The template includes:
 ## Resources
 
 - [Adapter Implementation Guide](./contributing-adapters.md)
-- [PlatformAdapter Interface](../packages/core/src/types.ts)
-- [Example Adapters](../packages/adapters/)
-- [Validation Script](../scripts/validate-adapter.ts)
+- [PlatformAdapter Interface](https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/core/src/types.ts)
+- [Example Adapters](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters)
+- [Validation Script](https://github.com/pcp-protocol/pcp-protocol/blob/main/scripts/validate-adapter.ts)
 
 ---
 

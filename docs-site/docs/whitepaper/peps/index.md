@@ -31,10 +31,10 @@ These PEPs define new features and extensions to the protocol:
 
 | PEP                 | Title       | Status | Description                                                   |
 | ------------------- | ----------- | ------ | ------------------------------------------------------------- |
-| [PEP-0](./pep-0000) | **PCP-Fun** | Final  | Viral personality minting tool for GitHub/Twitter             |
-| [PEP-1](./pep-0001) | **PCPD**    | Active | Development extension (coding style, workflow, tools)         |
-| [PEP-2](./pep-0002) | **PCPH**    | Draft  | Healthcare extension (patient communication, health literacy) |
-| [PEP-3](./pep-0003) | **PCPA**    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
+| [PEP-0](/whitepaper/peps/pep-0000) | **PCP-Fun** | Final  | Viral personality minting tool for GitHub/Twitter             |
+| [PEP-1](/whitepaper/peps/pep-0001) | **PCPD**    | Active | Development extension (coding style, workflow, tools)         |
+| [PEP-2](/whitepaper/peps/pep-0002) | **PCPH**    | Draft  | Healthcare extension (patient communication, health literacy) |
+| [PEP-3](/whitepaper/peps/pep-0003) | **PCPA**    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
 
 ### Informational
 
@@ -127,7 +127,7 @@ Review the [active PEPs](#active-peps) to avoid duplication.
 
 ### 2. Use the Template
 
-Start with the [PEP template](./template) to structure your proposal.
+Start with the [PEP template](https://github.com/pcp-protocol/pcp-protocol/blob/main/docs-site/docs/whitepaper/peps/template.md) to structure your proposal.
 
 ### 3. Draft Your PEP
 
@@ -269,10 +269,8 @@ PEPs should:
 
 ## Related Documentation
 
-- [Protocol Versioning Guide](./PROTOCOL-VERSIONING) - How PCP manages versions
-- [Core Protocol Specification](../v1/specification) - The base PCP spec
-- [Contributing Guide](../../contributing) - How to contribute to PCP
-- [PEP Template](./template) - Template for new proposals
+- [Core Protocol Specification](/whitepaper/v1/specification) - The base PCP spec
+- [Contributing Guide](/contributing) - How to contribute to PCP
 
 ## Get Involved
 

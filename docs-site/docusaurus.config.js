@@ -6,8 +6,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'PCP',
-  tagline: 'The missing standard for AI personality',
-  favicon: 'img/logo.svg',
+  tagline: 'An open standard for portable AI personality',
+  favicon: 'img/favicon.ico?v=2026-02-17-d',
 
   future: {
     v4: true,
@@ -40,18 +40,14 @@ const config = {
   // Hardening: Add trailing slash for consistent URLs
   trailingSlash: false,
 
+  // i18n temporarily disabled - re-enable when content is stable
+  // Original locales: ['en', 'zh-Hans', 'ja', 'ko', 'es', 'pt-BR', 'fr', 'de']
+  // i18n folder preserved at ./i18n/ for future translation work
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'zh-Hans', 'ja', 'ko', 'es', 'pt-BR', 'fr', 'de'],
+    locales: ['en'],
     localeConfigs: {
       'en': { label: 'English' },
-      'zh-Hans': { label: '简体中文' },
-      'ja': { label: '日本語' },
-      'ko': { label: '한국어' },
-      'es': { label: 'Español' },
-      'pt-BR': { label: 'Português (Brasil)' },
-      'fr': { label: 'Français' },
-      'de': { label: 'Deutsch' },
     },
   },
 
@@ -96,25 +92,7 @@ const config = {
     ({
       image: 'img/docusaurus-social-card.jpg',
 
-      // Announcement bar for v1.0 release
-      announcementBar: {
-        id: 'pcp_ticker',
-        content: `
-    <marquee behavior="scroll" direction="left" scrollamount="3" style="width: 100%;">
-      <span style="margin-right: 60px;">🚀 PCP v1.0 Stable — 20+ Platform Adapters</span>
-      <span style="margin-right: 60px;">⚡ Extract personality from Twitter, GitHub, Reddit & more</span>
-      <span style="margin-right: 60px;">📦 TypeScript SDK with full type safety</span>
-      <span style="margin-right: 60px;">🔄 Portable profiles across all AI systems</span>
-      <span style="margin-right: 60px;">🛠️ CLI for quick extraction & chat</span>
-      <span>📖 <a href="/quickstart" style="color: inherit; text-decoration: underline;">Get Started in 5 Minutes</a></span>
-    </marquee>
-  `,
-        backgroundColor: '#C9A86C',
-        textColor: '#1a1a1a',
-        isCloseable: true,
-      },
-
-      // Hardening: SEO metadata
+      // SEO metadata
       metadata: [
         {name: 'description', content: 'PCP - Personality Characterization Protocol. The missing standard for AI personality. Define, share, and use personality profiles across AI platforms.'},
         {name: 'keywords', content: 'PCP, AI, personality, protocol, Claude, ChatGPT, AI agents, prompt engineering, character system'},
@@ -134,7 +112,7 @@ const config = {
         title: 'PCP',
         logo: {
           alt: 'PCP Logo',
-          src: 'img/logo.svg',
+          src: 'img/logo.png',
         },
         items: [
           {
