@@ -2,9 +2,9 @@
 
 import { cn } from '@/lib/utils'
 
-export type PEPSymbol = 'P' | 'Fu' | 'H' | 'Fn' | 'Lx' | 'D' | 'Ep' | 'M' | 'Gg' | 'V' | 'Ff' | 'L' | 'S'
+export type ElementSymbol = 'P' | 'Fu' | 'H' | 'Fn' | 'Lx' | 'D' | 'Ep' | 'M' | 'Gg' | 'V' | 'Ff' | 'L' | 'S'
 
-interface PEPConfig {
+interface ElementConfig {
   symbol: string
   name: string
   number: number
@@ -15,7 +15,7 @@ interface PEPConfig {
   ready?: boolean
 }
 
-export const PEP_CONFIGS: Record<PEPSymbol, PEPConfig> = {
+export const ELEMENT_CONFIGS: Record<ElementSymbol, ElementConfig> = {
   P: {
     symbol: 'P',
     name: 'Protocol',
@@ -70,7 +70,7 @@ export const PEP_CONFIGS: Record<PEPSymbol, PEPConfig> = {
   },
   Ep: {
     symbol: 'Ep',
-    name: 'PEPs',
+    name: 'Elements',
     number: 6,
     color: '#D4915C',
     bg: '#0F0A05',
@@ -133,8 +133,8 @@ export const PEP_CONFIGS: Record<PEPSymbol, PEPConfig> = {
   },
 }
 
-interface PEPIconProps {
-  symbol: PEPSymbol
+interface ElementIconProps {
+  symbol: ElementSymbol
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'
   showName?: boolean
   showNumber?: boolean
@@ -152,7 +152,7 @@ const sizeConfig = {
   xxl: { container: 'w-44 h-48', number: 'text-sm', symbol: 'text-7xl', name: 'text-sm' },
 }
 
-export function PEPIcon({
+export function ElementIcon({
   symbol,
   size = 'md',
   showName = true,
@@ -160,8 +160,8 @@ export function PEPIcon({
   animated = false,
   className,
   onClick,
-}: PEPIconProps) {
-  const config = PEP_CONFIGS[symbol]
+}: ElementIconProps) {
+  const config = ELEMENT_CONFIGS[symbol]
   const sizes = sizeConfig[size]
   const isReady = config.ready !== false
 
@@ -377,23 +377,23 @@ export function PEPIcon({
   )
 }
 
-// Grid component for displaying all PEPs
-interface PEPGridProps {
+// Grid component for displaying all Elements
+interface ElementGridProps {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   animated?: boolean
   className?: string
-  onElementClick?: (symbol: PEPSymbol) => void
-  exclude?: PEPSymbol[]
+  onElementClick?: (symbol: ElementSymbol) => void
+  exclude?: ElementSymbol[]
 }
 
-export function PEPGrid({ size = 'md', animated = true, className, onElementClick, exclude = [] }: PEPGridProps) {
-  const allPeps: PEPSymbol[] = ['P', 'Fu', 'H', 'Fn', 'Lx', 'D', 'Ep', 'M']
-  const visiblePeps = allPeps.filter((p) => !exclude.includes(p))
+export function ElementGrid({ size = 'md', animated = true, className, onElementClick, exclude = [] }: ElementGridProps) {
+  const allElements: ElementSymbol[] = ['P', 'Fu', 'H', 'Fn', 'Lx', 'D', 'Ep', 'M']
+  const visibleElements = allElements.filter((p) => !exclude.includes(p))
 
   return (
     <div className={cn('flex flex-wrap gap-3 justify-center', className)}>
-      {visiblePeps.map((symbol) => (
-        <PEPIcon
+      {visibleElements.map((symbol) => (
+        <ElementIcon
           key={symbol}
           symbol={symbol}
           size={size}
