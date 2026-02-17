@@ -1,7 +1,11 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/all-types.ts'],
+  entry: {
+    'index': 'src/index.ts',
+    'all-types': 'src/all-types.ts',
+    'crypto/index': 'src/crypto/index.ts'
+  },
   format: ['esm'],
   dts: false,
   splitting: false,

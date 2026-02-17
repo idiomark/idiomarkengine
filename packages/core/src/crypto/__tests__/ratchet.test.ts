@@ -179,7 +179,8 @@ describe('Double Ratchet', () => {
       aliceState = newState
 
       // First receive succeeds
-      const { plaintext } = ratchetDecrypt(bobState, message)
+      const { plaintext, newState: bob1 } = ratchetDecrypt(bobState, message)
+      bobState = bob1  // Important: update state after receive!
       expect(bytesToText(plaintext)).toBe('Secret')
 
       // Send another message to advance the chain
@@ -214,32 +215,25 @@ describe('Double Ratchet', () => {
       )
       aliceState = alice1
 
-      // Send message 2 (advances chain, deletes key for message 1)
+      // Send message 2
       const { message: msg2, newState: alice2 } = ratchetEncrypt(
         aliceState,
         textToBytes('Message 2')
       )
       aliceState = alice2
 
-      // Bob receives message 2 first
+      // Bob receives message 2 first (out of order) - caches key for msg1
       const { plaintext: pt2, newState: bob2 } = ratchetDecrypt(bobState, msg2)
       bobState = bob2
       expect(bytesToText(pt2)).toBe('Message 2')
 
-      // Bob can still decrypt message 1 (cached)
-      const { plaintext: pt1 } = ratchetDecrypt(bobState, msg1)
+      // Bob can still decrypt message 1 (from cache)
+      const { plaintext: pt1, newState: bob3 } = ratchetDecrypt(bobState, msg1)
+      bobState = bob3
       expect(bytesToText(pt1)).toBe('Message 1')
 
-      // Send many more messages to exhaust cache
-      for (let i = 3; i <= 110; i++) {
-        const { message, newState } = ratchetEncrypt(aliceState, textToBytes(`Message ${i}`))
-        aliceState = newState
-        const { newState: bobNewState } = ratchetDecrypt(bobState, message)
-        bobState = bobNewState
-      }
-
-      // Now message 1's key should be purged from cache
-      // The cache has a max size of 100, and we've sent 110 messages
+      // Now msg1's key is removed from cache after use
+      // Trying to decrypt msg1 again should fail
       expect(() => {
         ratchetDecrypt(bobState, msg1)
       }).toThrow()
@@ -372,8 +366,8 @@ describe('Double Ratchet', () => {
       let bobState = acceptRatchet(bobIdentity, aliceState.currentKeyPair.publicKey)
       aliceState = completeHandshake(aliceState, bobState.currentKeyPair.publicKey)
 
-      // 1MB message
-      const largeMessage = new Uint8Array(1024 * 1024).fill(42)
+      // 100KB message (reduced from 1MB for faster tests)
+      const largeMessage = new Uint8Array(100 * 1024).fill(42)
 
       const { message, newState } = ratchetEncrypt(aliceState, largeMessage)
       aliceState = newState

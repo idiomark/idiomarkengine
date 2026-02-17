@@ -11,6 +11,7 @@ PCP Protocol handles your **personality profile** - who you are, how you communi
 These privacy features ensure:
 1. The code you install is actually the code we published
 2. Even if you're hacked, your past conversations stay secret
+3. Your sync data is encrypted end-to-end - even our servers can't read it
 
 ---
 
@@ -171,12 +172,167 @@ Exposed:                                    [Jul] only  😌
 
 ---
 
+## Feature 3: Secure Sync
+
+### The Problem
+
+You want to sync your PCP profile across devices. But...
+
+**How do you sync without revealing your data to the server?**
+
+```
+Your Device ──sync──> Server ──sync──> Your Other Device
+
+        ??? Can the server read your data ???
+```
+
+Traditional sync: the server sees everything. Even if it's encrypted "at rest," the server can decrypt it when needed.
+
+### The Solution
+
+**End-to-end encryption with forward secrecy.**
+
+```
+Your Device ──encrypted──> Server ──encrypted──> Your Other Device
+
+        The server only sees encrypted blobs
+        It can NEVER read your data
+```
+
+Plus, every sync message uses a different key. So even if:
+- The server is hacked
+- Your device is stolen
+- Someone records all traffic
+
+...your past syncs stay secret.
+
+### How It Works
+
+When two devices want to sync:
+
+1. **They shake hands** - exchange public keys (safe to share publicly)
+2. **They derive shared secrets** - both devices compute the same encryption keys
+3. **Each sync uses a new key** - old keys are deleted after use
+4. **The server just passes messages** - it can't decrypt anything
+
+```
+Device A: "Here's my public key"
+Device B: "Here's mine too"
+Both:     *secretly compute the same keys*
+Device A: "Here's encrypted sync data (Key #1)"
+Both:     *delete Key #1*
+Device B: "Here's encrypted reply (Key #2)"
+Both:     *delete Key #2*
+```
+
+### What This Protects Against
+
+| Threat | Protected? |
+|--------|------------|
+| Server reads your data | ✅ Yes |
+| Server hacked | ✅ Past syncs safe |
+| Your device stolen | ✅ Past syncs safe |
+| Network traffic recorded | ✅ Can't decrypt later |
+| Malicious server admin | ✅ Can't read your data |
+
+---
+
 ## TL;DR
 
 | Feature | Plain English | Why It Matters |
 |---------|---------------|----------------|
 | **Reproducible Builds** | Verify nobody tampered with the code you downloaded | Trust the software you're running |
 | **Forward Secrecy** | If you get hacked today, your past stays secret | Your history is protected |
+| **Secure Sync** | Your sync data is encrypted end-to-end with forward secrecy | Even the server can't read your data |
+
+---
+
+## For Developers: Using Secure Sync
+
+PCP Sync now includes end-to-end encrypted synchronization with forward secrecy. Here's how to use it:
+
+### Setting Up a Secure Session
+
+```typescript
+import { SecureSyncSession } from '@pcp/sync'
+
+// Alice (initiator) creates an offer
+const aliceSession = new SecureSyncSession()
+const offer = await aliceSession.createOffer()
+
+// Send offer to Bob (via any channel - it's safe to share)
+sendToBob(offer)
+
+// Bob (responder) accepts the offer
+const bobSession = new SecureSyncSession()
+const answer = await bobSession.acceptOffer(offer)
+
+// Send answer back to Alice
+sendToAlice(answer)
+
+// Alice completes the handshake
+await aliceSession.completeHandshake(answer)
+
+// Now both can send encrypted messages!
+```
+
+### Sending Encrypted Data
+
+```typescript
+// Alice sends a sync update
+const encrypted = await aliceSession.send({
+  type: 'sync',
+  data: { /* your sync data */ },
+  timestamp: Date.now()
+})
+
+// Bob receives and decrypts
+const decrypted = await bobSession.receive(encrypted)
+console.log(decrypted.data) // { /* your sync data */ }
+```
+
+### Why This Is Safe
+
+1. **Every message uses a different key** - even if someone gets one key, they can't read other messages
+2. **Keys are deleted after use** - past messages can't be decrypted
+3. **The server never sees plaintext** - only encrypted blobs
+4. **Session state can be saved** - but it's encrypted with your own key
+
+### Saving Session State
+
+```typescript
+// Save session for later (encrypt with your own key)
+const savedState = await aliceSession.exportState('my-secret-password')
+
+// Later, restore the session
+const newSession = new SecureSyncSession()
+await newSession.importState(savedState, 'my-secret-password')
+
+// Continue where you left off
+const encrypted = await newSession.send({ ... })
+```
+
+### What Happens Under the Hood
+
+```
+Alice                                          Bob
+  │                                              │
+  │───── Offer (public key) ────────────────────>│
+  │                                              │
+  │<──── Answer (public key) ───────────────────│
+  │                                              │
+  │    Both derive SAME encryption keys         │
+  │    from the exchanged public keys           │
+  │                                              │
+  │───── Encrypted Message #1 ─────────────────>│
+  │       (Key A, then delete Key A)            │
+  │                                              │
+  │<──── Encrypted Message #2 ─────────────────│
+  │       (Key B, then delete Key B)            │
+  │                                              │
+```
+
+Even if someone records all the encrypted messages AND steals your device later, they **cannot** decrypt the old messages - those keys are gone.
 
 ---
 

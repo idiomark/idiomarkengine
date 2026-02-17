@@ -73,3 +73,15 @@ export { SyncServer } from './server/index'
 // ============================================================================
 
 export { SyncClient } from './client/index'
+
+// ============================================================================
+// Secure Sync (Forward Secrecy)
+// ============================================================================
+
+export { SecureSyncSession } from './secure-sync'
+export type {
+  SecureSessionState,
+  EncryptedSyncMessage,
+  SyncPayload,
+  SecureSyncOptions
+} from './secure-sync'

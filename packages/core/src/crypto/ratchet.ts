@@ -219,6 +219,48 @@ function deriveChainKey(
 }
 
 /**
+ * Derive initial chain keys for both sending and receiving
+ * Used during handshake to set up both chains from the same DH output
+ *
+ * IMPORTANT: Both parties derive the SAME two chains, but use them differently:
+ * - Alice (initiator) uses chain1 for sending, chain2 for receiving
+ * - Bob (responder) uses chain1 for receiving, chain2 for sending
+ *
+ * The chains MUST only depend on the symmetric DH output, NOT on the root key
+ * (which differs between parties due to identity key differences).
+ */
+function deriveInitialChains(
+  rootKeyBytes: Uint8Array,
+  dhOutput: Uint8Array
+): { rootKey: RootKey; chain1: ChainKey; chain2: ChainKey } {
+  // First derive root key
+  const rootKey: RootKey = { key: rootKeyBytes }
+
+  // Derive chain 1 (for initiator -> responder messages)
+  // Use zero salt so both parties get the same chain
+  const chain1Bytes = hkdf(
+    dhOutput,
+    new Uint8Array(32), // Zero salt - same for both parties
+    new TextEncoder().encode('PCP_InitiatorChain_v1'),
+    CHAIN_KEY_SIZE
+  )
+
+  // Derive chain 2 (for responder -> initiator messages)
+  const chain2Bytes = hkdf(
+    dhOutput,
+    new Uint8Array(32), // Zero salt - same for both parties
+    new TextEncoder().encode('PCP_ResponderChain_v1'),
+    CHAIN_KEY_SIZE
+  )
+
+  return {
+    rootKey,
+    chain1: { key: chain1Bytes, index: 0 },
+    chain2: { key: chain2Bytes, index: 0 }
+  }
+}
+
+/**
  * Advance chain key and derive message key
  *
  * This is the "symmetric ratchet" - each message advances the chain:
@@ -344,23 +386,18 @@ export function acceptRatchet(
   // Initial root key from combined DH
   const rootKeyBytes = blake2b(combined, { dkLen: ROOT_KEY_SIZE })
 
-  // Derive receiving chain (from their key)
-  const { rootKey: rootKey1, chainKey: receivingChain } = deriveChainKey(
-    { key: rootKeyBytes },
-    dh2
-  )
+  // Derive both chains
+  const { rootKey, chain1, chain2 } = deriveInitialChains(rootKeyBytes, dh2)
 
-  // Derive sending chain (from our key)
-  const { rootKey, chainKey: sendingChain } = deriveChainKey(rootKey1, dh2)
-
+  // Bob (responder): chain1 = receiving (from Alice), chain2 = sending (to Alice)
   return {
     identityKey,
     currentKeyPair,
     sendingPublicKey: currentKeyPair.publicKey, // Our key for this chain
     remotePublicKey,
     rootKey,
-    sendingChain,
-    receivingChain,
+    sendingChain: chain2,  // For Bob's messages to Alice
+    receivingChain: chain1, // For Alice's messages to Bob
     messageKeyCache: new Map(),
     sendCount: 0,
     receiveCount: 0
@@ -392,7 +429,7 @@ export function completeHandshake(
   // Save the public key used for this sending chain BEFORE generating new key
   const sendingPublicKey = state.currentKeyPair.publicKey
 
-  // Perform DH exchanges (mirror of acceptRatchet)
+  // Perform DH exchanges (same as acceptRatchet)
   const dh1 = dh(state.identityKey.privateKey, remotePublicKey)
   const dh2 = dh(state.currentKeyPair.privateKey, remotePublicKey)
 
@@ -402,26 +439,21 @@ export function completeHandshake(
 
   const rootKeyBytes = blake2b(combined, { dkLen: ROOT_KEY_SIZE })
 
-  // Derive sending chain using current (old) key pair
-  const { rootKey: rootKey1, chainKey: sendingChain } = deriveChainKey(
-    { key: rootKeyBytes },
-    dh2
-  )
-
-  // Derive receiving chain (same DH, but this is Alice's receiving from Bob)
-  const { rootKey, chainKey: receivingChain } = deriveChainKey(rootKey1, dh2)
+  // Derive both chains
+  const { rootKey, chain1, chain2 } = deriveInitialChains(rootKeyBytes, dh2)
 
   // Generate new ephemeral key for NEXT ratchet step
   const newKeyPair = generateDHKeyPair()
 
+  // Alice (initiator): chain1 = sending (to Bob), chain2 = receiving (from Bob)
   return {
     ...state,
     currentKeyPair: newKeyPair,
     sendingPublicKey, // Keep the old public key for this chain
     remotePublicKey,
     rootKey,
-    sendingChain,
-    receivingChain,
+    sendingChain: chain1,  // For Alice's messages to Bob
+    receivingChain: chain2, // For Bob's messages to Alice
     sendCount: 0,
     receiveCount: 0
   }

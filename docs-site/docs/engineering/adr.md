@@ -33,8 +33,8 @@ Architecture Decision Records (ADRs) document significant architectural decision
 | [008](#adr-008) | In-Memory Cache with TTL | Accepted | 2025-02-01 |
 | [009](#adr-009) | Adapter Registry Pattern | Accepted | 2025-02-05 |
 | [010](#adr-010) | PCP File Format with Digital Signatures | Accepted | 2025-02-10 |
-| [011](#adr-011) | Reproducible Builds | Proposed | 2026-02-17 |
-| [012](#adr-012) | Forward Secrecy (Double Ratchet) | Proposed | 2026-02-17 |
+| [011](#adr-011) | Reproducible Builds | ✅ Accepted | 2026-02-17 |
+| [012](#adr-012) | Forward Secrecy (Double Ratchet) | ✅ Accepted | 2026-02-17 |
 
 ---
 
@@ -1322,7 +1322,7 @@ hash: string; // SHA256 of content
 
 ## ADR-011: Reproducible Builds {#adr-011}
 
-**Status**: Proposed
+**Status**: ✅ Accepted
 **Date**: 2026-02-17
 **Authors**: @pcp-core-team
 
@@ -1338,6 +1338,12 @@ Implement reproducible builds with deterministic configuration and cryptographic
 2. Build manifest with SHA-256 hashes of all artifacts
 3. SLSA attestations via GitHub Actions
 4. CLI verification command (`pcp verify @pcp/core`)
+
+### Implementation
+
+- `tsup.config.base.ts` - Deterministic build configuration
+- `scripts/verify-build.mjs` - Build verification and manifest generation
+- See [ADR-011 full spec](../../proposals/ADR-011-reproducible-builds.md)
 
 ### Consequences
 
@@ -1361,7 +1367,7 @@ See [docs/proposals/ADR-011-reproducible-builds.md](../../proposals/ADR-011-repr
 
 ## ADR-012: Forward Secrecy (Double Ratchet) {#adr-012}
 
-**Status**: Proposed
+**Status**: ✅ Accepted
 **Date**: 2026-02-17
 **Authors**: @pcp-core-team
 
@@ -1377,6 +1383,13 @@ Implement the Double Ratchet Algorithm (Signal Protocol) for session-based encry
 2. Per-message key derivation with automatic deletion
 3. Root key, chain key, message key hierarchy
 4. Support for out-of-order message delivery
+
+### Implementation
+
+- `packages/core/src/crypto/ratchet.ts` - Double Ratchet implementation (16 tests ✅)
+- `packages/sync/src/secure-sync.ts` - SecureSyncSession wrapper (17 tests ✅)
+- `@noble/curves` dependency for X25519
+- See [ADR-012 full spec](../../proposals/ADR-012-forward-secrecy.md)
 
 ### Consequences
 

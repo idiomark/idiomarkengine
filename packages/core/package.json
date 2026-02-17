@@ -12,6 +12,12 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.mjs"
     },
+    "./crypto": {
+      "import": "./dist/crypto/index.mjs",
+      "require": "./dist/crypto/index.mjs",
+      "types": "./dist/crypto/index.d.ts",
+      "default": "./dist/crypto/index.mjs"
+    },
     "./loader": {
       "import": "./dist/index.mjs",
       "require": "./dist/index.mjs",
