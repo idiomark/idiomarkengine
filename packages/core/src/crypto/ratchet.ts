@@ -88,8 +88,11 @@ export interface RatchetState {
   /** Long-term identity key (never changes for this device) */
   identityKey: DHKeyPair
 
-  /** Current ephemeral key pair (changes with each ratchet step) */
+  /** Current ephemeral key pair (for NEXT ratchet step) */
   currentKeyPair: DHKeyPair
+
+  /** Public key associated with current sending chain (may differ from currentKeyPair) */
+  sendingPublicKey: Uint8Array | null
 
   /** Remote party's current public key */
   remotePublicKey: Uint8Array | null
@@ -139,6 +142,7 @@ export interface RatchetMessage {
 export interface SerializedRatchetState {
   identityKey: { publicKey: string; privateKey: string }
   currentKeyPair: { publicKey: string; privateKey: string }
+  sendingPublicKey: string | null
   remotePublicKey: string | null
   rootKey: string | null
   sendingChain: { key: string; index: number } | null
@@ -297,6 +301,7 @@ export function initiateRatchet(identityKey: DHKeyPair): RatchetState {
   return {
     identityKey,
     currentKeyPair,
+    sendingPublicKey: null,
     remotePublicKey: null,
     rootKey: null,
     sendingChain: null,
@@ -349,6 +354,7 @@ export function acceptRatchet(
   return {
     identityKey,
     currentKeyPair,
+    sendingPublicKey: currentKeyPair.publicKey, // Our key for this chain
     remotePublicKey,
     rootKey,
     sendingChain,

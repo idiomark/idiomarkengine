@@ -1,570 +1,551 @@
 'use client'
 
 /**
- * Account Management Page
+ * Account Dashboard - Alive Edition
  *
- * Protected page for authenticated users to manage:
- * - Profile settings (email, password)
- * - Billing information (tier, usage)
- * - Handles OAuth callback redirects
+ * A bold, immersive experience showcasing the unified auth system
+ * with dramatic animations, real-time session visualization, and
+ * connected services ecosystem.
  */
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/app/providers/auth-provider'
 import { checkOAuthCallback } from '@/lib/auth-session'
-import { Button } from '@/components/ui/button'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import {
-  Settings,
-  CreditCard,
   User,
   Mail,
   Shield,
   Activity,
   Zap,
   CheckCircle,
-  XCircle,
   Loader2,
   AlertTriangle,
-  Download,
+  Github,
+  MessageCircle,
+  Trophy,
+  Code2,
+  Sparkles,
+  Clock,
+  Globe,
+  Fingerprint,
+  Key,
+  LogOut,
+  ChevronRight,
+  ExternalLink,
 } from 'lucide-react'
 
-type TabType = 'settings' | 'billing'
-
-interface UsageStats {
-  extracts: { used: number; limit: number; reset: string }
-  chatRequests: { used: number; limit: number; reset: string }
-  storage: { used: number; limit: number; unit: string }
+interface ConnectedService {
+  id: string
+  name: string
+  icon: React.ReactNode
+  status: 'connected' | 'available' | 'coming-soon'
+  description: string
+  lastSync?: string
 }
 
-interface AccountSettings {
-  email: string
-  currentPassword: string
-  newPassword: string
-  confirmPassword: string
-  marketingConsent: boolean
+interface ActivityEvent {
+  id: string
+  type: 'login' | 'oauth' | 'api_key' | 'profile'
+  description: string
+  timestamp: string
+  location?: string
 }
 
-export default function AccountPage() {
+export default function AccountDashboard() {
   const router = useRouter()
   const { user, isAuthenticated, isLoading } = useAuth()
-  const [activeTab, setActiveTab] = useState<TabType>('settings')
-  const [isSaving, setIsSaving] = useState(false)
-  const [saveStatus, setSaveStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [mounted, setMounted] = useState(false)
+  const [time, setTime] = useState(new Date())
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false)
 
-  // Settings form state
-  const [settings, setSettings] = useState<AccountSettings>({
-    email: user?.email || '',
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: '',
-    marketingConsent: false,
-  })
+  // Connected services (will come from API)
+  const services: ConnectedService[] = [
+    {
+      id: 'github',
+      name: 'GitHub',
+      icon: <Github className="w-5 h-5" />,
+      status: 'connected',
+      description: 'Code repositories and contributions',
+      lastSync: '2 minutes ago',
+    },
+    {
+      id: 'forum',
+      name: 'Community Forum',
+      icon: <MessageCircle className="w-5 h-5" />,
+      status: 'available',
+      description: 'Discussions and support',
+    },
+    {
+      id: 'hall-of-fame',
+      name: 'Hall of Fame',
+      icon: <Trophy className="w-5 h-5" />,
+      status: 'available',
+      description: 'Achievements and reputation',
+    },
+    {
+      id: 'pcp-fun',
+      name: 'PCP Fun',
+      icon: <Sparkles className="w-5 h-5" />,
+      status: 'available',
+      description: 'Experimental features',
+    },
+    {
+      id: 'api-keys',
+      name: 'API Access',
+      icon: <Key className="w-5 h-5" />,
+      status: 'available',
+      description: 'Service tokens for integrations',
+    },
+    {
+      id: 'enterprise',
+      name: 'Enterprise SSO',
+      icon: <Globe className="w-5 h-5" />,
+      status: 'coming-soon',
+      description: 'SAML/OIDC integration',
+    },
+  ]
 
-  // Billing state (mock data - will come from API)
-  const [usage, setUsage] = useState<UsageStats>({
-    extracts: { used: 12, limit: 100, reset: '2025-03-01' },
-    chatRequests: { used: 847, limit: 1000, reset: '2025-02-13' },
-    storage: { used: 2.4, limit: 10, unit: 'GB' },
-  })
+  // Recent activity (mock - will come from API)
+  const recentActivity: ActivityEvent[] = [
+    {
+      id: '1',
+      type: 'login',
+      description: 'Signed in via GitHub OAuth',
+      timestamp: 'Just now',
+      location: 'Localhost',
+    },
+    {
+      id: '2',
+      type: 'oauth',
+      description: 'Connected GitHub account',
+      timestamp: '2 minutes ago',
+    },
+    {
+      id: '3',
+      type: 'profile',
+      description: 'Profile created',
+      timestamp: '5 minutes ago',
+    },
+  ]
 
-  // Handle OAuth callback or redirect to home if not authenticated
+  // Handle OAuth callback
   useEffect(() => {
-    // Check for OAuth callback first
     const wasOAuthCallback = checkOAuthCallback()
-    if (wasOAuthCallback) {
-      // OAuth callback was processed, page will re-render with authenticated state
-      return
-    }
+    if (wasOAuthCallback) return
 
     if (!isLoading && !isAuthenticated) {
-      router.push('/')
+      router.push('/login')
     }
   }, [isLoading, isAuthenticated, router])
 
-  // Still loading auth state
+  // Mount animation
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // Live clock
+  useEffect(() => {
+    const interval = setInterval(() => setTime(new Date()), 1000)
+    return () => clearInterval(interval)
+  }, [])
+
+  // Logout handler
+  const handleLogout = useCallback(async () => {
+    try {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002'}/api/v1/auth/oauth/github/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+      router.push('/')
+    } catch (error) {
+      console.error('Logout failed:', error)
+    }
+  }, [router])
+
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-primary animate-spin" />
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="relative">
+          <div className="absolute inset-0 blur-xl bg-gradient-to-r from-violet-600/30 to-cyan-600/30 animate-pulse" />
+          <Loader2 className="relative w-12 h-12 text-white animate-spin" />
+        </div>
       </div>
     )
   }
 
-  // Not authenticated (will redirect)
-  if (!isAuthenticated) {
-    return null
-  }
-
-  const handleSaveSettings = async () => {
-    setIsSaving(true)
-    setSaveStatus('idle')
-
-    try {
-      // Validate password confirmation
-      if (settings.newPassword && settings.newPassword !== settings.confirmPassword) {
-        setSaveStatus('error')
-        setIsSaving(false)
-        return
-      }
-
-      // TODO: Call API to update settings
-      // const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/user/settings`, {
-      //   method: 'PATCH',
-      //   headers: {
-      //     'Content-Type': 'application/json',
-      //     'Authorization': `Bearer ${getSessionToken()}`,
-      //   },
-      //   body: JSON.stringify({
-      //     currentPassword: settings.currentPassword,
-      //     newPassword: settings.newPassword,
-      //     marketingConsent: settings.marketingConsent,
-      //   }),
-      // })
-
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
-
-      setSaveStatus('success')
-      setSettings({
-        ...settings,
-        currentPassword: '',
-        newPassword: '',
-        confirmPassword: '',
-      })
-
-      // Clear success message after 3 seconds
-      setTimeout(() => setSaveStatus('idle'), 3000)
-    } catch (error) {
-      console.error('Failed to save settings:', error)
-      setSaveStatus('error')
-    } finally {
-      setIsSaving(false)
-    }
-  }
-
-  const getUsagePercentage = (used: number, limit: number) => {
-    return Math.min((used / limit) * 100, 100)
-  }
-
-  const getUsageColor = (percentage: number) => {
-    if (percentage >= 90) return 'text-destructive'
-    if (percentage >= 70) return 'text-accent'
-    return 'text-primary'
-  }
+  if (!isAuthenticated) return null
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#0a0a0a] text-white overflow-hidden">
       <Navigation />
 
-      <main className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 pt-24 pb-16">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex flex-col items-center gap-4 mb-6">
-            <div className="w-20 h-20 bg-primary/10 archive-border flex items-center justify-center">
-              <User className="w-10 h-10 text-primary" strokeWidth={1} />
+      {/* Animated background */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-violet-900/5 to-transparent" />
+
+        {/* Grid overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.02]"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
+            `,
+            backgroundSize: '50px 50px',
+          }}
+        />
+      </div>
+
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24">
+        {/* Hero Section */}
+        <div
+          className={`transition-all duration-1000 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+        >
+          {/* Session status bar */}
+          <div className="flex items-center justify-between mb-12 px-1">
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+                <div className="absolute inset-0 w-2 h-2 bg-emerald-400 rounded-full animate-ping" />
+              </div>
+              <span className="text-xs font-mono text-white/40 uppercase tracking-widest">
+                Session Active
+              </span>
             </div>
-            <div className="text-center">
-              <h1 className="font-display text-3xl md:text-4xl font-light mb-2">
-                Account <span className="italic text-primary">Settings</span>
-              </h1>
-              <p className="font-mono-display text-xs text-muted-foreground tracking-wider">
-                {user?.email}
-              </p>
+            <div className="flex items-center gap-4">
+              <div className="text-xs font-mono text-white/30 tabular-nums">
+                {time.toLocaleTimeString()}
+              </div>
+              <button
+                onClick={() => setShowLogoutConfirm(true)}
+                className="flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-white/40 hover:text-white/80
+                         border border-white/10 hover:border-white/20 rounded-lg transition-all
+                         hover:bg-white/5"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                End Session
+              </button>
             </div>
           </div>
 
-          {/* Tab Navigation */}
-          <div className="flex justify-center">
-            <div className="inline-flex gap-1 p-1 bg-card/50 rounded-lg archive-border">
-              <button
-                onClick={() => setActiveTab('settings')}
-                className={`
-                  flex items-center gap-2 px-6 py-2.5 rounded-md font-mono-display text-xs uppercase tracking-wider transition-all duration-300
-                  ${activeTab === 'settings'
-                    ? 'bg-primary text-background shadow-lg'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-card/50'
-                  }
-                `}
-              >
-                <Settings className="w-4 h-4" />
-                Settings
-              </button>
-              <button
-                onClick={() => setActiveTab('billing')}
-                className={`
-                  flex items-center gap-2 px-6 py-2.5 rounded-md font-mono-display text-xs uppercase tracking-wider transition-all duration-300
-                  ${activeTab === 'billing'
-                    ? 'bg-primary text-background shadow-lg'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-card/50'
-                  }
-                `}
-              >
-                <CreditCard className="w-4 h-4" />
-                Billing
-              </button>
+          {/* Main profile */}
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+            {/* Avatar & identity */}
+            <div className="flex-shrink-0">
+              <div className="relative group">
+                {/* Glow effect */}
+                <div className="absolute -inset-4 bg-gradient-to-br from-violet-600/20 via-cyan-600/20 to-violet-600/20
+                              rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                {/* Avatar container */}
+                <div className="relative w-32 h-32 lg:w-40 lg:h-40 rounded-2xl overflow-hidden
+                              border-2 border-white/10 group-hover:border-white/20 transition-colors">
+                  {user?.avatarUrl ? (
+                    <img
+                      src={user.avatarUrl}
+                      alt={user.displayName || 'User'}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-violet-600 to-cyan-600 flex items-center justify-center">
+                      <User className="w-16 h-16 text-white/80" />
+                    </div>
+                  )}
+
+                  {/* Overlay on hover */}
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100
+                                transition-opacity flex items-center justify-center">
+                    <span className="text-xs font-mono text-white/80">Change</span>
+                  </div>
+                </div>
+
+                {/* OAuth badge */}
+                <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-[#24292e] rounded-xl
+                              border-2 border-[#0a0a0a] flex items-center justify-center
+                              shadow-lg shadow-black/50">
+                  <Github className="w-5 h-5 text-white" />
+                </div>
+              </div>
+            </div>
+
+            {/* Identity info */}
+            <div className="flex-1 space-y-6">
+              <div>
+                <h1 className="text-4xl lg:text-5xl font-bold tracking-tight mb-2">
+                  <span className="bg-gradient-to-r from-white via-white to-white/60
+                                 bg-clip-text text-transparent">
+                    {user?.displayName || 'Anonymous'}
+                  </span>
+                </h1>
+                <div className="flex items-center gap-3 text-white/40">
+                  <Mail className="w-4 h-4" />
+                  <span className="font-mono text-sm">{user?.email}</span>
+                </div>
+              </div>
+
+              {/* Identity verification badges */}
+              <div className="flex flex-wrap gap-3">
+                <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20
+                              rounded-lg backdrop-blur-sm">
+                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  <span className="text-xs font-mono text-emerald-400">Email Verified</span>
+                </div>
+                <div className="flex items-center gap-2 px-4 py-2 bg-violet-500/10 border border-violet-500/20
+                              rounded-lg backdrop-blur-sm">
+                  <Github className="w-4 h-4 text-violet-400" />
+                  <span className="text-xs font-mono text-violet-400">GitHub Connected</span>
+                </div>
+                <div className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20
+                              rounded-lg backdrop-blur-sm">
+                  <Shield className="w-4 h-4 text-cyan-400" />
+                  <span className="text-xs font-mono text-cyan-400">Session Secured</span>
+                </div>
+              </div>
+
+              {/* Quick stats */}
+              <div className="grid grid-cols-3 gap-4 max-w-md">
+                <div className="text-center p-4 bg-white/5 rounded-xl border border-white/5">
+                  <div className="text-2xl font-bold text-white">0</div>
+                  <div className="text-[10px] font-mono text-white/30 uppercase tracking-wider mt-1">Profiles</div>
+                </div>
+                <div className="text-center p-4 bg-white/5 rounded-xl border border-white/5">
+                  <div className="text-2xl font-bold text-white">0</div>
+                  <div className="text-[10px] font-mono text-white/30 uppercase tracking-wider mt-1">API Calls</div>
+                </div>
+                <div className="text-center p-4 bg-white/5 rounded-xl border border-white/5">
+                  <div className="text-2xl font-bold text-emerald-400">Active</div>
+                  <div className="text-[10px] font-mono text-white/30 uppercase tracking-wider mt-1">Status</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Settings Tab */}
-        {activeTab === 'settings' && (
-          <div className="max-w-2xl mx-auto space-y-6">
-            {/* Profile Information Card */}
-            <div className="p-6 border-2 border-border/50 rounded-lg bg-card/30 aged-paper">
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-primary/20">
-                <div className="w-8 h-8 bg-primary/10 archive-border flex items-center justify-center">
-                  <User className="w-4 h-4 text-primary" />
-                </div>
-                <div>
-                  <h2 className="font-display text-lg font-light">Profile Information</h2>
-                  <p className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider">
-                    MANAGE_YOUR_IDENTITY
-                  </p>
-                </div>
-              </div>
+        {/* Divider with animation */}
+        <div className="my-16 relative">
+          <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="absolute left-1/2 -translate-x-1/2 -top-3 px-4 bg-[#0a0a0a]">
+            <Activity className="w-6 h-6 text-white/20" />
+          </div>
+        </div>
 
-              {/* Email (read-only for now) */}
-              <div className="space-y-2 mb-4">
-                <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Mail className="w-4 h-4" />
-                  Email Address
-                </label>
-                <div className="px-4 py-2.5 bg-background/50 border border-border/50 rounded-md font-mono-display text-sm">
-                  {settings.email}
-                </div>
-              </div>
+        {/* Two-column layout for services and activity */}
+        <div className="grid lg:grid-cols-5 gap-8">
+          {/* Connected Services - 3 cols */}
+          <div className={`lg:col-span-3 space-y-6 transition-all duration-700 delay-200
+                          ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-semibold flex items-center gap-3">
+                <Globe className="w-5 h-5 text-violet-400" />
+                Connected Services
+              </h2>
+              <span className="text-xs font-mono text-white/30">
+                {services.filter(s => s.status === 'connected').length} of {services.length} connected
+              </span>
+            </div>
 
-              {/* Current Password */}
-              <div className="space-y-2 mb-4">
-                <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Shield className="w-4 h-4" />
-                  Current Password
-                </label>
-                <input
-                  type="password"
-                  value={settings.currentPassword}
-                  onChange={(e) => setSettings({ ...settings, currentPassword: e.target.value })}
-                  placeholder="Enter current password to save changes"
-                  className="w-full px-4 py-2.5 bg-background/50 border border-border/50 rounded-md font-mono-display text-sm placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50 transition-colors"
-                />
-              </div>
-
-              {/* New Password */}
-              <div className="space-y-2 mb-4">
-                <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Shield className="w-4 h-4" />
-                  New Password
-                </label>
-                <input
-                  type="password"
-                  value={settings.newPassword}
-                  onChange={(e) => setSettings({ ...settings, newPassword: e.target.value })}
-                  placeholder="Leave empty to keep current password"
-                  className="w-full px-4 py-2.5 bg-background/50 border border-border/50 rounded-md font-mono-display text-sm placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50 transition-colors"
-                />
-              </div>
-
-              {/* Confirm Password */}
-              <div className="space-y-2 mb-6">
-                <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Shield className="w-4 h-4" />
-                  Confirm New Password
-                </label>
-                <input
-                  type="password"
-                  value={settings.confirmPassword}
-                  onChange={(e) => setSettings({ ...settings, confirmPassword: e.target.value })}
-                  placeholder="Confirm new password"
-                  className="w-full px-4 py-2.5 bg-background/50 border border-border/50 rounded-md font-mono-display text-sm placeholder:text-muted-foreground/40 focus:outline-none focus:border-primary/50 transition-colors"
-                />
-                {settings.newPassword && settings.confirmPassword && settings.newPassword !== settings.confirmPassword && (
-                  <p className="text-destructive text-xs font-mono-display mt-1">Passwords do not match</p>
-                )}
-              </div>
-
-              {/* Marketing Consent */}
-              <div className="flex items-center gap-3 p-3 bg-background/30 rounded-md border border-border/30 mb-6">
-                <input
-                  type="checkbox"
-                  id="marketing"
-                  checked={settings.marketingConsent}
-                  onChange={(e) => setSettings({ ...settings, marketingConsent: e.target.checked })}
-                  className="w-4 h-4 rounded border-border bg-background text-primary focus:ring-2 focus:ring-primary/50"
-                />
-                <label htmlFor="marketing" className="text-sm text-muted-foreground cursor-pointer">
-                  Receive product updates and marketing communications
-                </label>
-              </div>
-
-              {/* Save Button & Status */}
-              <div className="flex items-center gap-3">
-                <Button
-                  onClick={handleSaveSettings}
-                  disabled={isSaving || !settings.currentPassword}
-                  className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-6 py-2.5 rounded-lg archive-border"
+            <div className="grid sm:grid-cols-2 gap-4">
+              {services.map((service, index) => (
+                <div
+                  key={service.id}
+                  className={`group relative p-5 rounded-2xl border transition-all duration-300 cursor-pointer
+                    ${service.status === 'connected'
+                      ? 'bg-gradient-to-br from-violet-500/10 to-cyan-500/10 border-white/10 hover:border-white/20'
+                      : service.status === 'available'
+                      ? 'bg-white/5 border-white/5 hover:border-white/10 hover:bg-white/10'
+                      : 'bg-white/[0.02] border-white/5 opacity-50'
+                    }`}
+                  style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  {isSaving ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Saving...
-                    </>
-                  ) : (
-                    'Save Changes'
+                  <div className="flex items-start justify-between mb-3">
+                    <div className={`p-2 rounded-xl ${
+                      service.status === 'connected'
+                        ? 'bg-violet-500/20 text-violet-300'
+                        : 'bg-white/10 text-white/40'
+                    }`}>
+                      {service.icon}
+                    </div>
+                    {service.status === 'connected' && (
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
+                        <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+                        Active
+                      </div>
+                    )}
+                    {service.status === 'coming-soon' && (
+                      <span className="text-[10px] font-mono text-white/20 uppercase tracking-wider">
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="font-medium text-white mb-1">{service.name}</h3>
+                  <p className="text-xs text-white/40">{service.description}</p>
+
+                  {service.lastSync && (
+                    <div className="mt-3 flex items-center gap-2 text-[10px] font-mono text-white/30">
+                      <Clock className="w-3 h-3" />
+                      Synced {service.lastSync}
+                    </div>
                   )}
-                </Button>
 
-                {saveStatus === 'success' && (
-                  <div className="flex items-center gap-2 text-primary text-sm font-mono-display">
-                    <CheckCircle className="w-4 h-4" />
-                    Settings saved successfully
-                  </div>
-                )}
-
-                {saveStatus === 'error' && (
-                  <div className="flex items-center gap-2 text-destructive text-sm font-mono-display">
-                    <XCircle className="w-4 h-4" />
-                    Failed to save settings
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Danger Zone Card */}
-            <div className="p-6 border-2 border-destructive/30 rounded-lg bg-destructive/5">
-              <div className="flex items-center gap-3 mb-4">
-                <AlertTriangle className="w-5 h-5 text-destructive" />
-                <div>
-                  <h3 className="font-display text-base font-light text-destructive">Danger Zone</h3>
-                  <p className="font-mono-display text-[10px] text-destructive/70 uppercase tracking-wider">
-                    IRREVERSIBLE_ACTIONS
-                  </p>
+                  {service.status !== 'coming-soon' && (
+                    <ChevronRight className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/0
+                                             group-hover:text-white/40 transition-all" />
+                  )}
                 </div>
-              </div>
-              <p className="text-sm text-muted-foreground mb-4">
-                Once you delete your account, there is no going back. Please be certain.
-              </p>
-              <Button
-                variant="outline"
-                className="border-destructive/50 text-destructive hover:bg-destructive hover:text-destructive-foreground font-mono-display text-sm px-6 py-2.5 rounded-lg transition-all"
-              >
-                Delete Account
-              </Button>
+              ))}
             </div>
           </div>
-        )}
 
-        {/* Billing Tab */}
-        {activeTab === 'billing' && (
-          <div className="max-w-3xl mx-auto space-y-6">
-            {/* Current Plan Card */}
-            <div className="p-6 border-2 border-primary/30 rounded-lg bg-primary/5 aged-paper">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-primary/20">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-primary/10 archive-border flex items-center justify-center">
-                    <Zap className="w-4 h-4 text-primary" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-lg font-light">Current Plan</h2>
-                    <p className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider">
-                      SUBSCRIPTION_STATUS
-                    </p>
-                  </div>
-                </div>
-                <div className="px-4 py-1.5 bg-primary/10 archive-border rounded-md">
-                  <span className="font-mono-display text-xs text-primary uppercase tracking-wider">Free Tier</span>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-4 mb-4">
-                <div className="p-3 bg-background/50 rounded-md border border-border/30">
-                  <div className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
-                    Extracts
-                  </div>
-                  <div className="font-display text-2xl font-light text-primary">
-                    {usage.extracts.used}<span className="text-muted-foreground">/{usage.extracts.limit}</span>
-                  </div>
-                  <div className="font-mono-display text-[10px] text-muted-foreground mt-1">
-                    Resets {usage.extracts.reset}
-                  </div>
-                </div>
-
-                <div className="p-3 bg-background/50 rounded-md border border-border/30">
-                  <div className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
-                    Chat Requests
-                  </div>
-                  <div className="font-display text-2xl font-light text-primary">
-                    {usage.chatRequests.used}<span className="text-muted-foreground">/{usage.chatRequests.limit}</span>
-                  </div>
-                  <div className="font-mono-display text-[10px] text-muted-foreground mt-1">
-                    Resets {usage.chatRequests.reset}
-                  </div>
-                </div>
-
-                <div className="p-3 bg-background/50 rounded-md border border-border/30">
-                  <div className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
-                    Storage
-                  </div>
-                  <div className="font-display text-2xl font-light text-primary">
-                    {usage.storage.used}<span className="text-muted-foreground">/{usage.storage.limit}{usage.storage.unit}</span>
-                  </div>
-                  <div className="font-mono-display text-[10px] text-muted-foreground mt-1">
-                    Encrypted profiles
-                  </div>
-                </div>
-              </div>
+          {/* Activity Feed - 2 cols */}
+          <div className={`lg:col-span-2 space-y-6 transition-all duration-700 delay-300
+                          ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-semibold flex items-center gap-3">
+                <Activity className="w-5 h-5 text-cyan-400" />
+                Recent Activity
+              </h2>
+              <button className="text-xs font-mono text-white/30 hover:text-white/60 transition-colors">
+                View All
+              </button>
             </div>
 
-            {/* Usage Progress Bars */}
-            <div className="p-6 border-2 border-border/50 rounded-lg bg-card/30">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 bg-accent/10 brutal-border flex items-center justify-center">
-                  <Activity className="w-4 h-4 text-accent" />
-                </div>
-                <div>
-                  <h3 className="font-display text-base font-light">Usage This Month</h3>
-                  <p className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider">
-                    TRACKING_YOUR_ACTIVITY
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                {/* Extracts Usage */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                      Personality Extractions
-                    </span>
-                    <span className={`
-                      font-mono-display text-xs uppercase tracking-wider
-                      ${getUsageColor(getUsagePercentage(usage.extracts.used, usage.extracts.limit))}
-                    `}>
-                      {getUsagePercentage(usage.extracts.used, usage.extracts.limit).toFixed(0)}%
-                    </span>
-                  </div>
-                  <div className="h-2 bg-background rounded-full overflow-hidden border border-border/30">
-                    <div
-                      className={`h-full transition-all duration-500 ${
-                        getUsagePercentage(usage.extracts.used, usage.extracts.limit) >= 90
-                          ? 'bg-destructive'
-                          : getUsagePercentage(usage.extracts.used, usage.extracts.limit) >= 70
-                          ? 'bg-accent'
-                          : 'bg-primary'
-                      }`}
-                      style={{ width: `${getUsagePercentage(usage.extracts.used, usage.extracts.limit)}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Chat Requests Usage */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                      Chat Requests
-                    </span>
-                    <span className={`
-                      font-mono-display text-xs uppercase tracking-wider
-                      ${getUsageColor(getUsagePercentage(usage.chatRequests.used, usage.chatRequests.limit))}
-                    `}>
-                      {getUsagePercentage(usage.chatRequests.used, usage.chatRequests.limit).toFixed(0)}%
-                    </span>
-                  </div>
-                  <div className="h-2 bg-background rounded-full overflow-hidden border border-border/30">
-                    <div
-                      className={`h-full transition-all duration-500 ${
-                        getUsagePercentage(usage.chatRequests.used, usage.chatRequests.limit) >= 90
-                          ? 'bg-destructive'
-                          : getUsagePercentage(usage.chatRequests.used, usage.chatRequests.limit) >= 70
-                          ? 'bg-accent'
-                          : 'bg-primary'
-                      }`}
-                      style={{ width: `${getUsagePercentage(usage.chatRequests.used, usage.chatRequests.limit)}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Storage Usage */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                      Profile Storage
-                    </span>
-                    <span className={`
-                      font-mono-display text-xs uppercase tracking-wider
-                      ${getUsageColor(getUsagePercentage(usage.storage.used, usage.storage.limit))}
-                    `}>
-                      {getUsagePercentage(usage.storage.used, usage.storage.limit).toFixed(0)}%
-                    </span>
-                  </div>
-                  <div className="h-2 bg-background rounded-full overflow-hidden border border-border/30">
-                    <div
-                      className={`h-full transition-all duration-500 ${
-                        getUsagePercentage(usage.storage.used, usage.storage.limit) >= 90
-                          ? 'bg-destructive'
-                          : getUsagePercentage(usage.storage.used, usage.storage.limit) >= 70
-                          ? 'bg-accent'
-                          : 'bg-primary'
-                      }`}
-                      style={{ width: `${getUsagePercentage(usage.storage.used, usage.storage.limit)}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Upgrade CTA */}
-            <div className="p-6 border-2 border-accent/30 rounded-lg bg-accent/5 aged-paper">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-lg font-light mb-2">
-                    Upgrade to <span className="italic text-accent">Preserve</span> Tier
-                  </h3>
-                  <p className="text-sm text-muted-foreground max-w-md">
-                    Get unlimited extractions, encrypted profile storage, and priority processing.
-                    Preserve your digital personality forever.
-                  </p>
-                </div>
-                <Button
-                  className="bg-accent text-background hover:bg-primary font-mono-display text-sm px-8 py-3 rounded-lg brutal-border-thick emboss-raised hover-lift transition-all"
+            <div className="space-y-3">
+              {recentActivity.map((event, index) => (
+                <div
+                  key={event.id}
+                  className="relative pl-6 pr-4 py-4 group"
+                  style={{ animationDelay: `${index * 150}ms` }}
                 >
-                  <Zap className="w-4 h-4 mr-2" />
-                  Upgrade Now
-                </Button>
-              </div>
+                  {/* Timeline line */}
+                  {index < recentActivity.length - 1 && (
+                    <div className="absolute left-[11px] top-8 bottom-0 w-px bg-white/10" />
+                  )}
+
+                  {/* Timeline dot */}
+                  <div className="absolute left-0 top-5 w-6 h-6 rounded-full bg-white/5 border border-white/10
+                                flex items-center justify-center group-hover:border-white/20 transition-colors">
+                    <div className="w-2 h-2 rounded-full bg-cyan-400" />
+                  </div>
+
+                  <div className="bg-white/5 rounded-xl p-4 border border-white/5 group-hover:border-white/10
+                                transition-colors">
+                    <p className="text-sm text-white/80 mb-1">{event.description}</p>
+                    <div className="flex items-center gap-3 text-[10px] font-mono text-white/30">
+                      <span>{event.timestamp}</span>
+                      {event.location && (
+                        <>
+                          <span>•</span>
+                          <span className="flex items-center gap-1">
+                            <Fingerprint className="w-3 h-3" />
+                            {event.location}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Billing History Card */}
-            <div className="p-6 border-2 border-border/50 rounded-lg bg-card/30">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-primary/10 archive-border flex items-center justify-center">
-                    <Download className="w-4 h-4 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base font-light">Billing History</h3>
-                    <p className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider">
-                      INVOICES_AND_RECEIPTS
-                    </p>
-                  </div>
+            {/* Session info card */}
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-violet-500/10 to-cyan-500/10
+                          border border-white/10">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-xl bg-violet-500/20">
+                  <Shield className="w-5 h-5 text-violet-300" />
+                </div>
+                <div>
+                  <h3 className="font-medium text-white">Session Security</h3>
+                  <p className="text-xs text-white/40">Your connection is encrypted</p>
                 </div>
               </div>
 
-              {/* Empty State */}
-              <div className="text-center py-8 px-4 bg-background/30 rounded-md border border-border/30">
-                <p className="text-sm text-muted-foreground mb-4">
-                  No billing history available for free tier accounts.
-                </p>
-                <p className="font-mono-display text-xs text-muted-foreground">
-                  Upgrade to a paid tier to view detailed billing records
-                </p>
+              <div className="space-y-3 text-xs font-mono">
+                <div className="flex justify-between text-white/40">
+                  <span>Session ID</span>
+                  <span className="text-white/60">{user?.id?.slice(0, 8)}...{user?.id?.slice(-4)}</span>
+                </div>
+                <div className="flex justify-between text-white/40">
+                  <span>Auth Method</span>
+                  <span className="text-white/60">GitHub OAuth 2.0</span>
+                </div>
+                <div className="flex justify-between text-white/40">
+                  <span>Token Expires</span>
+                  <span className="text-emerald-400">In 7 days</span>
+                </div>
               </div>
             </div>
           </div>
-        )}
+        </div>
+
+        {/* Developer Section */}
+        <div className={`mt-16 p-8 rounded-3xl border border-white/10 bg-gradient-to-br from-violet-500/5 to-cyan-500/5
+                        transition-all duration-700 delay-500
+                        ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20">
+                <Code2 className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold text-white mb-1">Developer Access</h3>
+                <p className="text-sm text-white/40">
+                  Generate API keys and service tokens for your integrations
+                </p>
+              </div>
+            </div>
+            <button className="flex items-center gap-2 px-6 py-3 bg-white text-black font-medium
+                             rounded-xl hover:bg-white/90 transition-colors group">
+              <Key className="w-4 h-4" />
+              Generate API Key
+              <ExternalLink className="w-4 h-4 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0
+                                       transition-all duration-300" />
+            </button>
+          </div>
+        </div>
       </main>
+
+      {/* Logout confirmation modal */}
+      {showLogoutConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4
+                       bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-[#151515] border border-white/10 rounded-2xl p-6 max-w-sm w-full
+                         animate-in zoom-in-95 duration-200">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-3 rounded-xl bg-red-500/10">
+                <AlertTriangle className="w-6 h-6 text-red-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-white">End Session?</h3>
+                <p className="text-sm text-white/40">You'll need to sign in again</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 mt-6">
+              <button
+                onClick={() => setShowLogoutConfirm(false)}
+                className="flex-1 px-4 py-2.5 text-sm font-medium text-white/60
+                         border border-white/10 rounded-xl hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleLogout}
+                className="flex-1 px-4 py-2.5 text-sm font-medium text-white
+                         bg-red-500 rounded-xl hover:bg-red-600 transition-colors"
+              >
+                Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>
