@@ -1,9 +1,9 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { PEPIcon, type PEPSymbol } from './pep-icon'
+import { ElementIcon, type ElementSymbol } from './element-icon'
 
-interface PEPLogoProps {
+interface ElementLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl'
   variant?: 'full' | 'compact' | 'horizontal'
   showLabels?: boolean
@@ -11,7 +11,7 @@ interface PEPLogoProps {
 }
 
 // Element arrangement for different variants
-const ELEMENTS_FULL: { symbol: PEPSymbol; position: string }[] = [
+const ELEMENTS_FULL: { symbol: ElementSymbol; position: string }[] = [
   { symbol: 'P', position: 'col-span-1 row-span-1' },
   { symbol: 'Fu', position: '' },
   { symbol: 'H', position: '' },
@@ -22,26 +22,26 @@ const ELEMENTS_FULL: { symbol: PEPSymbol; position: string }[] = [
   { symbol: 'M', position: '' },
 ]
 
-const ELEMENTS_COMPACT: PEPSymbol[] = ['P', 'Fu', 'H', 'Fn', 'Lx', 'D']
+const ELEMENTS_COMPACT: ElementSymbol[] = ['P', 'Fu', 'H', 'Fn', 'Lx', 'D']
 
-const ELEMENTS_HORIZONTAL: PEPSymbol[] = ['P', 'Fu', 'H', 'Fn', 'Lx', 'D', 'Ep', 'M']
+const ELEMENTS_HORIZONTAL: ElementSymbol[] = ['P', 'Fu', 'H', 'Fn', 'Lx', 'D', 'Ep', 'M']
 
-export function PEPLogo({
+export function ElementLogo({
   size = 'md',
   variant = 'full',
   showLabels = false,
   className,
-}: PEPLogoProps) {
+}: ElementLogoProps) {
   const iconSize = size === 'sm' ? 'xs' : size === 'lg' || size === 'xl' ? 'md' : 'sm'
   const pIconSize = size === 'sm' ? 'sm' : size === 'lg' || size === 'xl' ? 'lg' : 'md'
 
   if (variant === 'horizontal') {
     return (
       <div className={cn('flex items-center gap-1', className)}>
-        <PEPIcon symbol="P" size={pIconSize} showName={false} showNumber={false} />
+        <ElementIcon symbol="P" size={pIconSize} showName={false} showNumber={false} />
         <div className="flex items-center gap-0.5">
           {ELEMENTS_HORIZONTAL.slice(1).map((symbol) => (
-            <PEPIcon key={symbol} symbol={symbol} size="xs" showName={false} showNumber={false} />
+            <ElementIcon key={symbol} symbol={symbol} size="xs" showName={false} showNumber={false} />
           ))}
         </div>
       </div>
@@ -52,7 +52,7 @@ export function PEPLogo({
     return (
       <div className={cn('grid grid-cols-3 gap-1', className)}>
         {ELEMENTS_COMPACT.map((symbol, i) => (
-          <PEPIcon
+          <ElementIcon
             key={symbol}
             symbol={symbol}
             size={i === 0 ? pIconSize : iconSize}
@@ -69,30 +69,30 @@ export function PEPLogo({
     <div className={cn('flex flex-col items-center gap-1', className)}>
       {/* Top row - P prominent + 2 elements */}
       <div className="flex items-center gap-1">
-        <PEPIcon symbol="P" size={pIconSize} showName={false} showNumber={false} />
+        <ElementIcon symbol="P" size={pIconSize} showName={false} showNumber={false} />
         <div className="flex flex-col gap-1">
           <div className="flex gap-1">
-            <PEPIcon symbol="Fu" size="xs" showName={false} showNumber={false} />
-            <PEPIcon symbol="H" size="xs" showName={false} showNumber={false} />
+            <ElementIcon symbol="Fu" size="xs" showName={false} showNumber={false} />
+            <ElementIcon symbol="H" size="xs" showName={false} showNumber={false} />
           </div>
           <div className="flex gap-1">
-            <PEPIcon symbol="Fn" size="xs" showName={false} showNumber={false} />
-            <PEPIcon symbol="Lx" size="xs" showName={false} showNumber={false} />
+            <ElementIcon symbol="Fn" size="xs" showName={false} showNumber={false} />
+            <ElementIcon symbol="Lx" size="xs" showName={false} showNumber={false} />
           </div>
         </div>
       </div>
       {/* Bottom row - 4 elements */}
       <div className="flex gap-1">
-        <PEPIcon symbol="D" size="xs" showName={false} showNumber={false} />
-        <PEPIcon symbol="Ep" size="xs" showName={false} showNumber={false} />
-        <PEPIcon symbol="M" size="xs" showName={false} showNumber={false} />
+        <ElementIcon symbol="D" size="xs" showName={false} showNumber={false} />
+        <ElementIcon symbol="Ep" size="xs" showName={false} showNumber={false} />
+        <ElementIcon symbol="M" size="xs" showName={false} showNumber={false} />
       </div>
     </div>
   )
 }
 
 // SVG version for static exports
-export function PEPLogoSVG({ size = 120 }: { size?: number }) {
+export function ElementLogoSVG({ size = 120 }: { size?: number }) {
   const scale = size / 120
   const elementSize = 28 * scale
   const pSize = 44 * scale
