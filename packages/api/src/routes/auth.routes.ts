@@ -11,6 +11,7 @@ import { meRoutes } from './api/auth/me';
 import { githubOAuthRoutes } from './api/auth/oauth-github';
 import { serviceTokenRoutes } from './api/auth/service-token';
 import { adapterSignupRoutes } from './api/auth/adapter-signup';
+import { challengeRoutes } from './api/auth/challenge';
 
 export async function authRoutes(fastify: FastifyInstance) {
   // Initialize user store with database connection
@@ -48,4 +49,7 @@ export async function authRoutes(fastify: FastifyInstance) {
 
   // Adapter-based signup with identity generation
   await fastify.register(adapterSignupRoutes);
+
+  // Challenge-based authentication for self-sovereign identity
+  await fastify.register(challengeRoutes);
 }
