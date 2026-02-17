@@ -1,0 +1,317 @@
+/**
+ * PCP Cloud Theme System
+ * "Cloud Service" Aesthetic
+ *
+ * Modern cloud dashboard design with gradient backgrounds,
+ * glass morphism effects, and adapter-focused authentication.
+ */
+
+/* === CSS Variables - Cloud Palette === */
+:root {
+  /* Primary - Cloud Blue/Purple */
+  --cloud-primary: #6366F1;
+  --cloud-primary-hover: #818CF8;
+  --cloud-primary-dim: #4F46E5;
+  --cloud-bg: #0F0F1A;
+  --cloud-bg-subtle: #1A1A2E;
+  --cloud-surface: #16162A;
+
+  /* Secondary */
+  --cloud-border: #2D2D44;
+  --cloud-accent: #A855F7;
+  --cloud-gold: #C9A86C;
+
+  /* Gradient Colors */
+  --cloud-gradient-1: #6366F1;
+  --cloud-gradient-2: #8B5CF6;
+  --cloud-gradient-3: #A855F7;
+  --cloud-gradient-4: #EC4899;
+
+  /* Text */
+  --cloud-text: #F8FAFC;
+  --cloud-text-muted: #94A3B8;
+  --cloud-text-ghost: #475569;
+
+  /* Adapter Colors */
+  --adapter-github: #6e5494;
+  --adapter-twitter: #1DA1F2;
+  --adapter-reddit: #FF4500;
+  --adapter-discord: #5865F2;
+  --adapter-youtube: #FF0000;
+  --adapter-bluesky: #0285FF;
+  --adapter-mastodon: #6364FF;
+  --adapter-linkedin: #0A66C2;
+
+  /* Fonts */
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+
+  /* Glass Effect */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Gradients */
+  --gradient-cloud: linear-gradient(135deg, var(--cloud-gradient-1), var(--cloud-gradient-2), var(--cloud-gradient-3));
+  --gradient-radial: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+}
+
+/* === Base Page === */
+.cloud-page {
+  min-height: 100vh;
+  background: var(--cloud-bg);
+  color: var(--cloud-text);
+  font-family: var(--font-mono);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* === Gradient Background === */
+.cloud-bg-gradient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    var(--gradient-radial),
+    linear-gradient(180deg, var(--cloud-bg) 0%, var(--cloud-bg-subtle) 50%, var(--cloud-bg) 100%);
+}
+
+/* === Grid Overlay === */
+.cloud-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.02;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* === Navigation === */
+.cloud-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(15, 15, 26, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cloud-border);
+}
+
+.cloud-logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cloud-text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cloud-logo:hover {
+  color: var(--cloud-primary);
+}
+
+.cloud-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cloud-nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cloud-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cloud-nav-links a:hover,
+.cloud-nav-links a.active {
+  color: var(--cloud-primary);
+}
+
+/* === Main Content === */
+.cloud-main {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 3rem;
+}
+
+/* === Glass Card === */
+.cloud-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--glass-shadow);
+  max-width: 480px;
+  width: 100%;
+}
+
+/* === Typography === */
+.cloud-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--cloud-text);
+  margin-bottom: 0.5rem;
+}
+
+.cloud-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--cloud-text-muted);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* === Adapter Grid === */
+.adapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.adapter-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cloud-border);
+  border-radius: 12px;
+  color: var(--cloud-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.adapter-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--cloud-primary);
+  color: var(--cloud-text);
+  transform: translateY(-2px);
+}
+
+.adapter-button:active {
+  transform: translateY(0);
+}
+
+.adapter-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.adapter-button[data-adapter="github"]:hover { border-color: var(--adapter-github); color: var(--adapter-github); }
+.adapter-button[data-adapter="twitter"]:hover { border-color: var(--adapter-twitter); color: var(--adapter-twitter); }
+.adapter-button[data-adapter="reddit"]:hover { border-color: var(--adapter-reddit); color: var(--adapter-reddit); }
+.adapter-button[data-adapter="discord"]:hover { border-color: var(--adapter-discord); color: var(--adapter-discord); }
+.adapter-button[data-adapter="youtube"]:hover { border-color: var(--adapter-youtube); color: var(--adapter-youtube); }
+.adapter-button[data-adapter="bluesky"]:hover { border-color: var(--adapter-bluesky); color: var(--adapter-bluesky); }
+.adapter-button[data-adapter="mastodon"]:hover { border-color: var(--adapter-mastodon); color: var(--adapter-mastodon); }
+.adapter-button[data-adapter="linkedin"]:hover { border-color: var(--adapter-linkedin); color: var(--adapter-linkedin); }
+
+/* === Footer Text === */
+.cloud-footer-text {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cloud-text-ghost);
+  line-height: 1.5;
+}
+
+/* === Responsive === */
+@media (max-width: 640px) {
+  .cloud-nav {
+    padding: 1rem;
+  }
+
+  .cloud-nav-links {
+    gap: 1rem;
+  }
+
+  .cloud-card {
+    padding: 1.5rem;
+  }
+
+  .adapter-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .adapter-button {
+    padding: 1rem 0.5rem;
+  }
+}
+
+/* === Animations === */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+  }
+}
+
+.cloud-animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.cloud-animate-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* === Scrollbar === */
+.cloud-page ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cloud-page ::-webkit-scrollbar-track {
+  background: var(--cloud-bg);
+}
+
+.cloud-page ::-webkit-scrollbar-thumb {
+  background: var(--cloud-surface);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 3px;
+}
+
+.cloud-page ::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.3);
+}
+
+/* === Selection === */
+.cloud-page ::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: var(--cloud-text);
+}
