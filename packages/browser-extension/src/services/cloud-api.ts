@@ -35,6 +35,45 @@ interface AuthState {
 }
 
 /**
+ * Stored identity for challenge-response authentication
+ */
+interface StoredIdentity {
+  publicKey: string // Base64 encoded public key
+  privateKey: CryptoKey // Web Crypto API key object (not serializable)
+  userId?: string
+  provider?: string
+  createdAt: number
+}
+
+/**
+ * Serializable identity for storage (private key exported as JWK)
+ */
+interface SerializableIdentity {
+  publicKey: string
+  privateKeyJwk: JsonWebKey
+  userId?: string
+  provider?: string
+  createdAt: number
+}
+
+/**
+ * Challenge response from server
+ */
+interface ChallengeResponse {
+  challenge: string
+  expiresAt: number
+}
+
+/**
+ * Adapter signup response
+ */
+interface AdapterSignupResponse {
+  userId: string
+  publicKey: string
+  message: string
+}
+
+/**
  * API response wrapper
  */
 interface APIResponse<T> {
@@ -73,6 +112,7 @@ interface SyncState {
  */
 export class CloudAPIClient {
   private authState: AuthState = {}
+  private identity: StoredIdentity | null = null
   private syncState: SyncState = {
     lastSyncAt: 0,
     pendingUploads: [],
@@ -87,11 +127,15 @@ export class CloudAPIClient {
     // Load auth state from storage
     await this.loadAuthState()
 
+    // Load identity from storage
+    await this.loadIdentity()
+
     // Load sync state from storage
     await this.loadSyncState()
 
     console.log('[PCP Cloud] Initialized', {
       authenticated: !!this.authState.accessToken,
+      hasIdentity: !!this.identity,
       lastSync: new Date(this.syncState.lastSyncAt)
     })
   }
@@ -177,6 +221,346 @@ export class CloudAPIClient {
   isAuthenticated(): boolean {
     const { accessToken, expiresAt } = this.authState
     return !!accessToken && (!expiresAt || expiresAt > Date.now())
+  }
+
+  /**
+   * ===== IDENTITY-BASED AUTHENTICATION =====
+   */
+
+  /**
+   * Generate a new Ed25519 key pair for identity
+   */
+  private async generateKeyPair(): Promise<CryptoKeyPair> {
+    const keyPair = await crypto.subtle.generateKey(
+      {
+        name: 'Ed25519',
+        namedCurve: 'Ed25519'
+      } as EcKeyGenParams,
+      true, // extractable
+      ['sign', 'verify']
+    )
+    return keyPair
+  }
+
+  /**
+   * Export public key to base64 string
+   */
+  private async exportPublicKey(publicKey: CryptoKey): Promise<string> {
+    const exported = await crypto.subtle.exportKey('raw', publicKey)
+    return btoa(String.fromCharCode(...new Uint8Array(exported)))
+  }
+
+  /**
+   * Export private key to JWK for storage
+   */
+  private async exportPrivateKey(privateKey: CryptoKey): Promise<JsonWebKey> {
+    return await crypto.subtle.exportKey('jwk', privateKey)
+  }
+
+  /**
+   * Import private key from JWK
+   */
+  private async importPrivateKey(jwk: JsonWebKey): Promise<CryptoKey> {
+    return await crypto.subtle.importKey(
+      'jwk',
+      jwk,
+      {
+        name: 'Ed25519',
+        namedCurve: 'Ed25519'
+      } as EcKeyImportParams,
+      true, // extractable
+      ['sign']
+    )
+  }
+
+  /**
+   * Sign a challenge using the stored private key
+   */
+  async signChallenge(challenge: string, privateKey?: CryptoKey): Promise<string> {
+    const key = privateKey || this.identity?.privateKey
+    if (!key) {
+      throw new Error('No private key available for signing')
+    }
+
+    const encoder = new TextEncoder()
+    const data = encoder.encode(challenge)
+
+    const signature = await crypto.subtle.sign(
+      {
+        name: 'Ed25519'
+      },
+      key,
+      data
+    )
+
+    // Return base64 encoded signature
+    return btoa(String.fromCharCode(...new Uint8Array(signature)))
+  }
+
+  /**
+   * Sign up via adapter OAuth and create identity
+   * This initiates the OAuth flow and creates a new identity
+   */
+  async adapterSignup(provider: string): Promise<{ authUrl: string; state: string }> {
+    // Generate a new key pair for this identity
+    const keyPair = await this.generateKeyPair()
+    const publicKeyBase64 = await this.exportPublicKey(keyPair.publicKey)
+
+    // Generate state for CSRF protection
+    const state = btoa(JSON.stringify({
+      provider,
+      timestamp: Date.now(),
+      publicKey: publicKeyBase64
+    }))
+
+    // Store the private key temporarily during OAuth flow
+    const tempIdentity: StoredIdentity = {
+      publicKey: publicKeyBase64,
+      privateKey: keyPair.privateKey,
+      createdAt: Date.now(),
+      provider
+    }
+    this.identity = tempIdentity
+
+    // Store temporarily (will be confirmed after OAuth callback)
+    await this.saveIdentityTemp(publicKeyBase64, keyPair.privateKey, provider)
+
+    // Construct OAuth URL
+    const authUrl = new URL(`${CLOUD_API_CONFIG.baseUrl}/oauth/${provider}/authorize`)
+    authUrl.searchParams.set('response_type', 'code')
+    authUrl.searchParams.set('client_id', 'pcp-browser-extension')
+    authUrl.searchParams.set('redirect_uri', chrome.identity.getRedirectURL())
+    authUrl.searchParams.set('state', state)
+    authUrl.searchParams.set('scope', 'identity')
+    authUrl.searchParams.set('public_key', publicKeyBase64)
+
+    return {
+      authUrl: authUrl.toString(),
+      state
+    }
+  }
+
+  /**
+   * Complete adapter signup after OAuth callback
+   */
+  async completeAdapterSignup(authCode: string, provider: string): Promise<AdapterSignupResponse> {
+    // Load the temp identity
+    const tempIdentity = await this.loadIdentityTemp()
+    if (!tempIdentity) {
+      throw new Error('No pending identity found. Please restart the signup process.')
+    }
+
+    const response = await this.fetchAPI<AdapterSignupResponse>('/auth/adapter/complete', {
+      method: 'POST',
+      body: JSON.stringify({
+        code: authCode,
+        provider,
+        public_key: tempIdentity.publicKey,
+        client_id: 'pcp-browser-extension',
+        redirect_uri: chrome.identity.getRedirectURL()
+      })
+    })
+
+    if (response.success && response.data) {
+      // Store the identity permanently
+      this.identity = {
+        publicKey: tempIdentity.publicKey,
+        privateKey: tempIdentity.privateKey,
+        userId: response.data.userId,
+        provider,
+        createdAt: Date.now()
+      }
+
+      await this.saveIdentity()
+
+      // Clear temp identity
+      await chrome.storage.local.remove('pcp_temp_identity')
+
+      console.log('[PCP Cloud] Identity created for user:', response.data.userId)
+      return response.data
+    }
+
+    throw new Error(response.error?.message || 'Adapter signup failed')
+  }
+
+  /**
+   * Authenticate using stored identity (challenge-response)
+   */
+  async authenticateWithIdentity(): Promise<AuthState> {
+    if (!this.identity) {
+      await this.loadIdentity()
+    }
+
+    if (!this.identity) {
+      throw new Error('No identity stored. Please connect an adapter first.')
+    }
+
+    // Request challenge from server
+    const challengeResponse = await this.fetchAPI<ChallengeResponse>('/auth/challenge', {
+      method: 'POST',
+      body: JSON.stringify({
+        public_key: this.identity.publicKey
+      })
+    })
+
+    if (!challengeResponse.success || !challengeResponse.data) {
+      throw new Error(challengeResponse.error?.message || 'Failed to get challenge')
+    }
+
+    // Sign the challenge
+    const signature = await this.signChallenge(challengeResponse.data.challenge)
+
+    // Submit signed challenge
+    const authResponse = await this.fetchAPI<{
+      access_token: string
+      refresh_token: string
+      user_id: string
+      expires_in: number
+    }>('/auth/challenge/verify', {
+      method: 'POST',
+      body: JSON.stringify({
+        public_key: this.identity.publicKey,
+        challenge: challengeResponse.data.challenge,
+        signature
+      })
+    })
+
+    if (authResponse.success && authResponse.data) {
+      this.authState = {
+        accessToken: authResponse.data.access_token,
+        refreshToken: authResponse.data.refresh_token,
+        userId: authResponse.data.user_id,
+        expiresAt: Date.now() + (authResponse.data.expires_in * 1000)
+      }
+
+      // Update identity with userId if not set
+      if (!this.identity.userId) {
+        this.identity.userId = authResponse.data.user_id
+        await this.saveIdentity()
+      }
+
+      await this.saveAuthState()
+      console.log('[PCP Cloud] Authenticated via identity:', this.identity.userId)
+      return this.authState
+    }
+
+    throw new Error(authResponse.error?.message || 'Challenge authentication failed')
+  }
+
+  /**
+   * Check if identity is stored
+   */
+  hasIdentity(): boolean {
+    return !!this.identity
+  }
+
+  /**
+   * Get identity info (without private key)
+   */
+  getIdentityInfo(): { publicKey: string; userId?: string; provider?: string; createdAt: number } | null {
+    if (!this.identity) return null
+    return {
+      publicKey: this.identity.publicKey,
+      userId: this.identity.userId,
+      provider: this.identity.provider,
+      createdAt: this.identity.createdAt
+    }
+  }
+
+  /**
+   * Clear identity (for logout/disconnect)
+   */
+  async clearIdentity(): Promise<void> {
+    this.identity = null
+    await chrome.storage.local.remove('pcp_identity')
+    console.log('[PCP Cloud] Identity cleared')
+  }
+
+  /**
+   * Save identity to chrome.storage
+   */
+  private async saveIdentity(): Promise<void> {
+    if (!this.identity) return
+
+    const privateKeyJwk = await this.exportPrivateKey(this.identity.privateKey)
+
+    const serializable: SerializableIdentity = {
+      publicKey: this.identity.publicKey,
+      privateKeyJwk,
+      userId: this.identity.userId,
+      provider: this.identity.provider,
+      createdAt: this.identity.createdAt
+    }
+
+    await chrome.storage.local.set({ pcp_identity: serializable })
+    console.log('[PCP Cloud] Identity saved to storage')
+  }
+
+  /**
+   * Load identity from chrome.storage
+   */
+  private async loadIdentity(): Promise<void> {
+    const result = await chrome.storage.local.get('pcp_identity')
+    if (result.pcp_identity) {
+      const stored = result.pcp_identity as SerializableIdentity
+
+      try {
+        const privateKey = await this.importPrivateKey(stored.privateKeyJwk)
+
+        this.identity = {
+          publicKey: stored.publicKey,
+          privateKey,
+          userId: stored.userId,
+          provider: stored.provider,
+          createdAt: stored.createdAt
+        }
+
+        console.log('[PCP Cloud] Identity loaded from storage')
+      } catch (error) {
+        console.error('[PCP Cloud] Failed to load identity:', error)
+        // Clear corrupted identity
+        await chrome.storage.local.remove('pcp_identity')
+      }
+    }
+  }
+
+  /**
+   * Save temporary identity during OAuth flow
+   */
+  private async saveIdentityTemp(publicKey: string, privateKey: CryptoKey, provider: string): Promise<void> {
+    const privateKeyJwk = await this.exportPrivateKey(privateKey)
+
+    await chrome.storage.local.set({
+      pcp_temp_identity: {
+        publicKey,
+        privateKeyJwk,
+        provider,
+        createdAt: Date.now()
+      }
+    })
+  }
+
+  /**
+   * Load temporary identity during OAuth flow
+   */
+  private async loadIdentityTemp(): Promise<{ publicKey: string; privateKey: CryptoKey; provider: string } | null> {
+    const result = await chrome.storage.local.get('pcp_temp_identity')
+    if (result.pcp_temp_identity) {
+      const stored = result.pcp_temp_identity
+
+      try {
+        const privateKey = await this.importPrivateKey(stored.privateKeyJwk)
+        return {
+          publicKey: stored.publicKey,
+          privateKey,
+          provider: stored.provider
+        }
+      } catch (error) {
+        console.error('[PCP Cloud] Failed to load temp identity:', error)
+        return null
+      }
+    }
+    return null
   }
 
   /**

@@ -40,12 +40,31 @@ async function init() {
   if (cloudAPI.isAuthenticated()) {
     console.log('[PCP] User authenticated, starting sync...')
     await performSync()
+  } else if (cloudAPI.hasIdentity()) {
+    // Auto-authenticate with stored identity
+    console.log('[PCP] Found stored identity, attempting auto-authentication...')
+    try {
+      await cloudAPI.authenticateWithIdentity()
+      console.log('[PCP] Auto-authentication successful, starting sync...')
+      await performSync()
+    } catch (error) {
+      console.error('[PCP] Auto-authentication failed:', error)
+      // Don't clear identity - user may need to re-connect
+    }
   }
 
   // Set up periodic sync (every 5 minutes)
   syncInterval = setInterval(async () => {
     if (cloudAPI.isAuthenticated()) {
       await performSync()
+    } else if (cloudAPI.hasIdentity()) {
+      // Try to re-authenticate if we have identity but no session
+      try {
+        await cloudAPI.authenticateWithIdentity()
+        await performSync()
+      } catch (error) {
+        console.error('[PCP] Periodic re-auth failed:', error)
+      }
     }
   }, 5 * 60 * 1000) as unknown as number
 
@@ -297,12 +316,110 @@ async function handleOAuthCallback(authCode: string) {
  */
 async function logout() {
   await cloudAPI.logout()
+  // Note: We don't clear identity on logout - user can re-auth automatically
 
   chrome.runtime.sendMessage({
     type: 'LOGOUT_SUCCESS'
   }).catch(() => {})
 
   return { success: true }
+}
+
+/**
+ * ===== IDENTITY-BASED AUTH FLOW =====
+ */
+
+/**
+ * Initiate adapter signup flow (creates identity)
+ */
+async function handleAdapterSignup(provider: string) {
+  try {
+    const result = await cloudAPI.adapterSignup(provider)
+
+    // Open OAuth tab
+    chrome.tabs.create({ url: result.authUrl })
+
+    return { success: true, state: result.state }
+  } catch (error) {
+    console.error('[PCP] Adapter signup failed:', error)
+    return { success: false, error: (error as Error).message }
+  }
+}
+
+/**
+ * Handle OAuth callback from adapter
+ */
+async function handleAdapterCallback(code: string, provider: string) {
+  try {
+    const result = await cloudAPI.completeAdapterSignup(code, provider)
+    console.log('[PCP] Adapter signup completed:', result.userId)
+
+    // Perform initial sync
+    await performSync()
+
+    // Notify success
+    chrome.runtime.sendMessage({
+      type: 'AUTH_SUCCESS',
+      data: {
+        ...cloudAPI.getClientInfo(),
+        identity: cloudAPI.getIdentityInfo()
+      }
+    }).catch(() => {})
+
+    // Close auth tabs
+    const tabs = await chrome.tabs.query({})
+    for (const tab of tabs) {
+      if (tab.url?.includes('cloud.pcp.cloud') || tab.url?.includes('localhost:3001')) {
+        chrome.tabs.remove(tab.id)
+      }
+    }
+
+    return { success: true, userId: result.userId }
+  } catch (error) {
+    console.error('[PCP] Adapter callback failed:', error)
+    return { success: false, error: (error as Error).message }
+  }
+}
+
+/**
+ * Clear identity (disconnect adapter)
+ */
+async function handleClearIdentity() {
+  await cloudAPI.clearIdentity()
+  await cloudAPI.logout()
+
+  chrome.runtime.sendMessage({
+    type: 'IDENTITY_CLEARED'
+  }).catch(() => {})
+
+  return { success: true }
+}
+
+/**
+ * Re-authenticate with stored identity
+ */
+async function handleReauthIdentity() {
+  try {
+    if (!cloudAPI.hasIdentity()) {
+      return { success: false, error: 'No identity stored. Please connect an adapter first.' }
+    }
+
+    await cloudAPI.authenticateWithIdentity()
+    await performSync()
+
+    chrome.runtime.sendMessage({
+      type: 'AUTH_SUCCESS',
+      data: {
+        ...cloudAPI.getClientInfo(),
+        identity: cloudAPI.getIdentityInfo()
+      }
+    }).catch(() => {})
+
+    return { success: true }
+  } catch (error) {
+    console.error('[PCP] Re-auth failed:', error)
+    return { success: false, error: (error as Error).message }
+  }
 }
 
 /**
@@ -404,6 +521,31 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     case 'LOGOUT':
       logout().then(result => sendResponse(result))
+      return true
+
+    // Identity-based auth messages
+    case 'ADAPTER_SIGNUP':
+      handleAdapterSignup(message.provider).then(result => sendResponse(result))
+      return true
+
+    case 'ADAPTER_CALLBACK':
+      handleAdapterCallback(message.code, message.provider).then(result => sendResponse(result))
+      return true
+
+    case 'GET_IDENTITY':
+      sendResponse(cloudAPI.getIdentityInfo())
+      return true
+
+    case 'HAS_IDENTITY':
+      sendResponse({ hasIdentity: cloudAPI.hasIdentity() })
+      return true
+
+    case 'CLEAR_IDENTITY':
+      handleClearIdentity().then(result => sendResponse(result))
+      return true
+
+    case 'REAUTH_IDENTITY':
+      handleReauthIdentity().then(result => sendResponse(result))
       return true
   }
 
