@@ -387,6 +387,9 @@ export function completeHandshake(
     throw new Error('No current key pair - ratchet not initialized')
   }
 
+  // Save the public key used for this sending chain BEFORE generating new key
+  const sendingPublicKey = state.currentKeyPair.publicKey
+
   // Perform DH exchanges (mirror of acceptRatchet)
   const dh1 = dh(state.identityKey.privateKey, remotePublicKey)
   const dh2 = dh(state.currentKeyPair.privateKey, remotePublicKey)
@@ -397,19 +400,20 @@ export function completeHandshake(
 
   const rootKeyBytes = blake2b(combined, { dkLen: ROOT_KEY_SIZE })
 
-  // Derive sending chain
+  // Derive sending chain using current (old) key pair
   const dh3 = dh(state.currentKeyPair.privateKey, remotePublicKey)
   const { rootKey, chainKey: sendingChain } = deriveChainKey(
     { key: rootKeyBytes },
     dh3
   )
 
-  // Generate new ephemeral key for next ratchet step
+  // Generate new ephemeral key for NEXT ratchet step
   const newKeyPair = generateDHKeyPair()
 
   return {
     ...state,
     currentKeyPair: newKeyPair,
+    sendingPublicKey, // Keep the old public key for this chain
     remotePublicKey,
     rootKey,
     sendingChain,
@@ -451,7 +455,7 @@ export function ratchetEncrypt(
 
   const message: RatchetMessage = {
     version: 1,
-    ephemeralKey: state.currentKeyPair.publicKey,
+    ephemeralKey: state.sendingPublicKey!, // Public key for this sending chain
     messageNumber: messageKey.index,
     previousChainLength: 0, // TODO: Track for skipped messages
     ciphertext
