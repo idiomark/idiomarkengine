@@ -1,93 +1,93 @@
 /**
- * Encryption utilities using Libsodium
+ * Encryption utilities using noble-ciphers and noble-hashes
+ *
+ * Migrated from libsodium-wrappers to use:
+ * - XChaCha20-Poly1305 for authenticated encryption
+ * - BLAKE2b for token hashing
  *
  * For development, this uses a simplified implementation.
  * In production, proper key management should be used.
  */
 
-import _sodium from 'libsodium-wrappers';
+import { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
+import { managedNonce } from '@noble/ciphers/utils.js';
+import { blake2b } from '@noble/hashes/blake2b';
+import { randomBytes } from '@noble/hashes/utils';
+import * as base from '@scure/base';
 
-let sodium: typeof _sodium | null = null;
+// XChaCha20-Poly1305 key size is 32 bytes
+const KEY_SIZE = 32;
 
 /**
- * Initialize sodium - call this during app startup
+ * Initialize encryption - kept as no-op for backward compatibility
+ * Previously required for libsodium async initialization
  */
 export async function initEncryption() {
-  if (!sodium) {
-    sodium = await _sodium.ready;
-  }
+  // No-op - noble libraries are synchronous
 }
 
 /**
  * Generate a random encryption key
+ * @returns Hex-encoded 32-byte key
  */
 export function generateKey(): string {
-  if (!sodium) throw new Error('Encryption not initialized');
-  return sodium.crypto_secretbox_keygen();
+  const keyBytes = randomBytes(KEY_SIZE);
+  return base.base16.encode(keyBytes).toLowerCase();
 }
 
 /**
- * Encrypt data using symmetric encryption
+ * Encrypt data using symmetric encryption (XChaCha20-Poly1305)
  * @param data - JSON-serializable object to encrypt
  * @param key - Encryption key (hex string)
- * @returns Base64-encoded encrypted data
+ * @returns Base64-encoded encrypted data (with embedded nonce)
  */
 export function encrypt(data: any, key: string): string {
-  if (!sodium) throw new Error('Encryption not initialized');
-
   const plaintext = JSON.stringify(data);
-  const nonce = sodium.randombytes_buf(sodium.crypto_secretbox_NONCEBYTES);
+  const keyBytes = base.base16.decode(key.toUpperCase());
+  const plaintextBytes = new TextEncoder().encode(plaintext);
 
-  const keyBytes = sodium.from_hex(key);
-  const plaintextBytes = sodium.from_string(plaintext);
+  // managedNonce automatically handles nonce generation and embedding
+  const cipher = managedNonce(xchacha20poly1305)(keyBytes);
+  const encrypted = cipher.encrypt(plaintextBytes);
 
-  const encrypted = sodium.crypto_secretbox_easy(plaintextBytes, nonce, keyBytes);
-
-  // Combine nonce and ciphertext for storage
-  const combined = new Uint8Array(nonce.length + encrypted.length);
-  combined.set(nonce);
-  combined.set(encrypted, nonce.length);
-
-  return sodium.to_base64(combined, sodium.base64_variants.ORIGINAL);
+  return base.base64.encode(encrypted);
 }
 
 /**
- * Decrypt data using symmetric encryption
- * @param ciphertext - Base64-encoded encrypted data
+ * Decrypt data using symmetric encryption (XChaCha20-Poly1305)
+ * @param ciphertext - Base64-encoded encrypted data (with embedded nonce)
  * @param key - Encryption key (hex string)
  * @returns Decrypted JSON object
  */
 export function decrypt(ciphertext: string, key: string): any {
-  if (!sodium) throw new Error('Encryption not initialized');
+  const combined = base.base64.decode(ciphertext);
+  const keyBytes = base.base16.decode(key.toUpperCase());
 
-  const combined = sodium.from_base64(ciphertext, sodium.base64_variants.ORIGINAL);
+  // managedNonce automatically extracts and uses the embedded nonce
+  const cipher = managedNonce(xchacha20poly1305)(keyBytes);
+  const decrypted = cipher.decrypt(combined);
 
-  const nonce = combined.slice(0, sodium.crypto_secretbox_NONCEBYTES);
-  const encrypted = combined.slice(sodium.crypto_secretbox_NONCEBYTES);
-
-  const keyBytes = sodium.from_hex(key);
-
-  const decrypted = sodium.crypto_secretbox_open_easy(encrypted, nonce, keyBytes);
-  const plaintext = sodium.to_string(decrypted);
-
+  const plaintext = new TextDecoder().decode(decrypted);
   return JSON.parse(plaintext);
 }
 
 /**
  * Generate a random share token
+ * @returns Hex-encoded 32-byte random token
  */
 export function generateShareToken(): string {
-  if (!sodium) throw new Error('Encryption not initialized');
-  const bytes = sodium.randombytes_buf(32);
-  return sodium.to_hex(bytes);
+  const bytes = randomBytes(32);
+  return base.base16.encode(bytes).toLowerCase();
 }
 
 /**
  * Hash a token for verification (e.g., for share tokens)
+ * Uses BLAKE2b for fast, secure hashing
+ * @param token - Token string to hash
+ * @returns Hex-encoded 32-byte hash
  */
 export function hashToken(token: string): string {
-  if (!sodium) throw new Error('Encryption not initialized');
-  const bytes = sodium.from_string(token);
-  const hash = sodium.crypto_generichash(32, bytes);
-  return sodium.to_hex(hash);
+  const bytes = new TextEncoder().encode(token);
+  const hash = blake2b(bytes, { dkLen: 32 });
+  return base.base16.encode(hash).toLowerCase();
 }

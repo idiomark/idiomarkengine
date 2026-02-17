@@ -109,8 +109,8 @@ export function requireAuth(
  * Sets user if token is valid, but doesn't require it
  */
 export function optionalAuth(
-  request: FastifyRequest,
-  reply: FastifyReply,
+  _request: FastifyRequest,
+  _reply: FastifyReply,
   done: HookHandlerDoneFunction
 ) {
   // User is already set by middleware if token was valid

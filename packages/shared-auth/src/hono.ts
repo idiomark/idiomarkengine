@@ -2,19 +2,19 @@
  * Hono Authentication Middleware
  *
  * JWT verification middleware for Hono-based services.
+ * Supports token from:
+ * - Authorization: Bearer <token> header
+ * - session_token cookie
  */
 
 import { Context, Next } from 'hono'
-import { verifyToken, extractBearerToken, AuthConfig, AuthUser } from './index'
-
-// User context variable type
-type Variables = {
-  user?: AuthUser
-}
+import { verifyToken, extractToken, AuthConfig, AuthUser } from './index'
 
 export interface HonoAuthOptions extends AuthConfig {
   // Routes that don't require authentication (prefixes)
   publicRoutes?: string[]
+  // Cookie name to check for token (default: 'session_token')
+  cookieName?: string
   // Custom error handler
   onError?: (c: Context, error: Error) => Response
 }
@@ -24,6 +24,7 @@ export interface HonoAuthOptions extends AuthConfig {
  */
 export function createHonoAuthMiddleware(options: HonoAuthOptions) {
   const publicRoutes = options.publicRoutes || []
+  const cookieName = options.cookieName || 'session_token'
 
   return async function authMiddleware(c: Context, next: Next) {
     const path = c.req.path
@@ -34,9 +35,10 @@ export function createHonoAuthMiddleware(options: HonoAuthOptions) {
       return next()
     }
 
-    // Extract token
+    // Extract token from Authorization header or cookie
     const authHeader = c.req.header('Authorization')
-    const token = extractBearerToken(authHeader)
+    const cookieHeader = c.req.header('Cookie')
+    const token = extractToken(authHeader, cookieHeader, cookieName)
 
     if (!token) {
       if (options.onError) {

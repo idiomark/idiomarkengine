@@ -74,8 +74,18 @@ async function buildServer() {
     secret: process.env.JWT_SECRET || 'dev-jwt-secret-do-not-use-in-prod',
   });
 
+  // Parse DATABASE_URL and add SSL for Neon
+  const databaseUrl = process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/pcp_cloud';
+  const isNeon = databaseUrl.includes('neon.tech');
+
   await server.register(postgres, {
-    connectionString: process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/pcp_cloud',
+    connectionString: databaseUrl,
+    // Neon requires SSL - add explicit config
+    ...(isNeon && {
+      ssl: {
+        rejectUnauthorized: false,
+      },
+    }),
   });
 
   // Redis is optional - used for session caching (disabled by default in development)
@@ -228,8 +238,8 @@ async function start() {
 
   try {
     await server.listen({ port: PORT, host: HOST });
-    console.log(`Server listening on http://${HOST}:${PORT}`);
-    console.log(`API Documentation available at http://${HOST}:${PORT}/docs`);
+    server.log.info(`Server listening on http://${HOST}:${PORT}`);
+    server.log.info(`API Documentation available at http://${HOST}:${PORT}/docs`);
   } catch (error) {
     server.log.error(error);
     process.exit(1);

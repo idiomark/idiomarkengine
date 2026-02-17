@@ -57,7 +57,7 @@ export function getAuthSession(): AuthSession | null {
 
     return session
   } catch (error) {
-    console.error('Failed to parse auth session:', error)
+    // Session parse failure - return null to force re-auth
     return null
   }
 }
@@ -163,39 +163,32 @@ export function handleOAuthCallback(): OAuthCallbackData | null {
 
     return null
   } catch (error) {
-    console.error('Failed to parse OAuth callback:', error)
+    // OAuth callback parse failure - return null to allow normal flow
     return null
   }
 }
 
 /**
  * Initiate GitHub OAuth flow
- * Redirects user to GitHub authorization page
+ * Redirects user through the API's OAuth endpoint for proper state management
  */
 export function initiateGitHubOAuth(redirect?: string): void {
   if (typeof window === 'undefined') return
 
-  const clientId = process.env.NEXT_PUBLIC_GITHUB_CLIENT_ID
-  if (!clientId) {
-    console.error('GitHub OAuth not configured: NEXT_PUBLIC_GITHUB_CLIENT_ID not set')
-    return
-  }
-
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
-  const redirectUri = `${apiUrl}/api/v1/auth/oauth/github/callback`
-
-  const githubAuthUrl = new URL('https://github.com/login/oauth/authorize')
-  githubAuthUrl.searchParams.set('client_id', clientId)
-  githubAuthUrl.searchParams.set('redirect_uri', redirectUri)
-  githubAuthUrl.searchParams.set('scope', 'read:user user:email')
-  githubAuthUrl.searchParams.set('state', crypto.randomUUID())
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002'
 
   // Store redirect path for after OAuth
   if (redirect) {
     sessionStorage.setItem('oauth_redirect', redirect)
   }
 
-  window.location.href = githubAuthUrl.toString()
+  // Redirect to API's OAuth endpoint which handles state generation
+  const oauthUrl = new URL(`${apiUrl}/api/v1/auth/oauth/github`)
+  if (redirect) {
+    oauthUrl.searchParams.set('redirect', redirect)
+  }
+
+  window.location.href = oauthUrl.toString()
 }
 
 /**
@@ -308,9 +301,8 @@ export async function logout(): Promise<void> {
       method: 'POST',
       credentials: 'include',
     })
-  } catch (error) {
-    console.error('Logout API call failed:', error)
-    // Continue with local cleanup even if API call fails
+  } catch {
+    // Logout API call failed - continue with local cleanup
   } finally {
     // Always clear local session
     clearAuthSession()

@@ -80,6 +80,22 @@ export const initDatabase = async (pg: any) => {
       END $$;
     `);
 
+    // Fix refresh_tokens token_hash column if it's too small (VARCHAR(64) -> TEXT)
+    await client.query(`
+      DO $$
+      BEGIN
+        IF EXISTS (
+          SELECT 1 FROM information_schema.columns
+          WHERE table_name = 'refresh_tokens'
+          AND column_name = 'token_hash'
+          AND data_type = 'character varying'
+          AND character_maximum_length = 64
+        ) THEN
+          ALTER TABLE refresh_tokens ALTER COLUMN token_hash TYPE TEXT;
+        END IF;
+      END $$;
+    `);
+
     // Create profiles table
     await client.query(`
       CREATE TABLE IF NOT EXISTS profiles (
@@ -107,7 +123,7 @@ export const initDatabase = async (pg: any) => {
       CREATE TABLE IF NOT EXISTS refresh_tokens (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-        token_hash VARCHAR(64) NOT NULL UNIQUE,
+        token_hash TEXT NOT NULL UNIQUE,
         expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
       )
@@ -232,21 +248,19 @@ export const initDatabase = async (pg: any) => {
       CREATE TABLE IF NOT EXISTS activity_events (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-        event_type VARCHAR(50) NOT NULL,
-        service VARCHAR(30) NOT NULL,
-        title VARCHAR(255) NOT NULL,
-        description TEXT,
+        event_type VARCHAR(100) NOT NULL,
+        service VARCHAR(50) NOT NULL,
         metadata JSONB DEFAULT '{}',
-        points_earned INTEGER DEFAULT 0,
+        ip_address VARCHAR(45),
+        user_agent TEXT,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
       )
     `);
 
     // Create indexes for activity_events
     await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_user_id ON activity_events(user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_event_type ON activity_events(event_type)`);
     await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_created_at ON activity_events(created_at DESC)`);
-    await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_type ON activity_events(event_type)`);
-    await client.query(`CREATE INDEX IF NOT EXISTS idx_activity_events_service ON activity_events(service)`);
 
     // Create service_connections table for cross-service auth
     await client.query(`
@@ -263,6 +277,26 @@ export const initDatabase = async (pg: any) => {
     // Create index for service_connections
     await client.query(`CREATE INDEX IF NOT EXISTS idx_service_connections_user_id ON service_connections(user_id)`);
     await client.query(`CREATE INDEX IF NOT EXISTS idx_service_connections_service ON service_connections(service)`);
+
+    // Create service_tokens table for service-to-service authentication
+    // This allows tracking and revoking service tokens if needed
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS service_tokens (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        service_id VARCHAR(50) NOT NULL,
+        token_hash TEXT NOT NULL UNIQUE,
+        issued_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        expires_at TIMESTAMP WITH TIME ZONE NOT NULL,
+        revoked_at TIMESTAMP WITH TIME ZONE,
+        issued_by VARCHAR(50),
+        metadata JSONB DEFAULT '{}'
+      )
+    `);
+
+    // Create indexes for service_tokens
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_service_tokens_service_id ON service_tokens(service_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_service_tokens_token_hash ON service_tokens(token_hash)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_service_tokens_expires_at ON service_tokens(expires_at)`);
 
     console.log('Database tables initialized successfully');
   } catch (error) {
@@ -297,5 +331,97 @@ export function rowToProfile(row: any): any {
     is_public: row.is_public,
     share_token: row.share_token,
     share_expires_at: row.share_expires_at,
+  };
+}
+
+// ============================================
+// Activity Events Types
+// ============================================
+
+/**
+ * Supported event types for activity tracking
+ */
+export type ActivityEventType =
+  | 'login'
+  | 'logout'
+  | 'pcp_created'
+  | 'pcp_updated'
+  | 'pcp_deleted'
+  | 'pcp_shared'
+  | 'adapter_used'
+  | 'api_key_created'
+  | 'api_key_revoked'
+  | 'profile_updated'
+  | 'avatar_changed'
+  | 'password_changed'
+  | 'oauth_connected'
+  | 'oauth_disconnected'
+  | 'email_verified'
+  | 'account_deleted'
+  | 'bounty_created'
+  | 'bounty_completed'
+  | 'bounty_claimed'
+  | 'forum_post_created'
+  | 'forum_reply_created'
+  | 'hall_of_fame_entry';
+
+/**
+ * Supported services in the PCP ecosystem
+ */
+export type ActivityService =
+  | 'forum'
+  | 'bounties'
+  | 'hall_of_fame'
+  | 'api'
+  | 'web'
+  | 'cli';
+
+/**
+ * Activity event metadata structure - flexible for event-specific data
+ */
+export interface ActivityEventMetadata {
+  [key: string]: string | number | boolean | null | undefined;
+}
+
+/**
+ * Activity event database row type
+ */
+export interface ActivityEvent {
+  id: string;
+  user_id: string;
+  event_type: ActivityEventType | string;
+  service: ActivityService | string;
+  metadata: ActivityEventMetadata;
+  ip_address: string | null;
+  user_agent: string | null;
+  created_at: Date;
+}
+
+/**
+ * Input type for creating a new activity event
+ */
+export interface CreateActivityEventInput {
+  user_id: string;
+  event_type: ActivityEventType | string;
+  service: ActivityService | string;
+  metadata?: ActivityEventMetadata;
+  ip_address?: string | null;
+  user_agent?: string | null;
+}
+
+/**
+ * Convert database row to ActivityEvent object
+ */
+export function rowToActivityEvent(row: any): ActivityEvent | null {
+  if (!row) return null;
+  return {
+    id: row.id,
+    user_id: row.user_id,
+    event_type: row.event_type,
+    service: row.service,
+    metadata: row.metadata || {},
+    ip_address: row.ip_address,
+    user_agent: row.user_agent,
+    created_at: row.created_at,
   };
 }
