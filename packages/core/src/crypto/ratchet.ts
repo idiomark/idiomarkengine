@@ -344,12 +344,14 @@ export function acceptRatchet(
   // Initial root key from combined DH
   const rootKeyBytes = blake2b(combined, { dkLen: ROOT_KEY_SIZE })
 
-  // Derive initial sending chain with another DH step
-  const dh3 = dh(currentKeyPair.privateKey, remotePublicKey)
-  const { rootKey, chainKey: sendingChain } = deriveChainKey(
+  // Derive receiving chain (from their key)
+  const { rootKey: rootKey1, chainKey: receivingChain } = deriveChainKey(
     { key: rootKeyBytes },
-    dh3
+    dh2
   )
+
+  // Derive sending chain (from our key)
+  const { rootKey, chainKey: sendingChain } = deriveChainKey(rootKey1, dh2)
 
   return {
     identityKey,
@@ -358,7 +360,7 @@ export function acceptRatchet(
     remotePublicKey,
     rootKey,
     sendingChain,
-    receivingChain: null, // Will be set after receiving first message
+    receivingChain,
     messageKeyCache: new Map(),
     sendCount: 0,
     receiveCount: 0
@@ -401,11 +403,13 @@ export function completeHandshake(
   const rootKeyBytes = blake2b(combined, { dkLen: ROOT_KEY_SIZE })
 
   // Derive sending chain using current (old) key pair
-  const dh3 = dh(state.currentKeyPair.privateKey, remotePublicKey)
-  const { rootKey, chainKey: sendingChain } = deriveChainKey(
+  const { rootKey: rootKey1, chainKey: sendingChain } = deriveChainKey(
     { key: rootKeyBytes },
-    dh3
+    dh2
   )
+
+  // Derive receiving chain (same DH, but this is Alice's receiving from Bob)
+  const { rootKey, chainKey: receivingChain } = deriveChainKey(rootKey1, dh2)
 
   // Generate new ephemeral key for NEXT ratchet step
   const newKeyPair = generateDHKeyPair()
@@ -417,6 +421,7 @@ export function completeHandshake(
     remotePublicKey,
     rootKey,
     sendingChain,
+    receivingChain,
     sendCount: 0,
     receiveCount: 0
   }
@@ -631,6 +636,9 @@ export function serializeRatchetState(state: RatchetState): Uint8Array {
       publicKey: bufferToBase64(state.currentKeyPair.publicKey),
       privateKey: bufferToBase64(state.currentKeyPair.privateKey)
     },
+    sendingPublicKey: state.sendingPublicKey
+      ? bufferToBase64(state.sendingPublicKey)
+      : null,
     remotePublicKey: state.remotePublicKey
       ? bufferToBase64(state.remotePublicKey)
       : null,
@@ -678,6 +686,9 @@ export function deserializeRatchetState(data: Uint8Array): RatchetState {
       publicKey: base64ToBuffer(json.currentKeyPair.publicKey),
       privateKey: base64ToBuffer(json.currentKeyPair.privateKey)
     },
+    sendingPublicKey: json.sendingPublicKey
+      ? base64ToBuffer(json.sendingPublicKey)
+      : null,
     remotePublicKey: json.remotePublicKey
       ? base64ToBuffer(json.remotePublicKey)
       : null,
