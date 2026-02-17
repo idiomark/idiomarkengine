@@ -589,12 +589,13 @@ function performDHRatchet(state: RatchetState, remotePublicKey: Uint8Array): Rat
   // Step 3: DH with new key pair
   const dh2 = dh(newKeyPair.privateKey, remotePublicKey)
 
-  // Derive new sending chain
+  // Derive new sending chain (uses NEW key pair, so sendingPublicKey = newKeyPair.publicKey)
   const { rootKey, chainKey: sendingChain } = deriveChainKey(newRootKey, dh2)
 
   return {
     ...state,
     currentKeyPair: newKeyPair,
+    sendingPublicKey: newKeyPair.publicKey, // New chain uses new public key
     remotePublicKey,
     rootKey,
     sendingChain,
