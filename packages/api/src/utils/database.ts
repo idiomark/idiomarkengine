@@ -122,13 +122,13 @@ export const initDatabase = async (pg: any) => {
     await client.query(`DO $$
       BEGIN
         IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'profiles' AND column_name = 'public_key') THEN
-          ALTER TABLE profiles ADD COLUMN public_key TEXT;
+          ALTER TABLE profiles ADD COLUMN public_key TEXT UNIQUE;
         END IF;
       END $$;
     `);
 
-    // Create index for public_key lookups
-    await client.query(`CREATE INDEX IF NOT EXISTS idx_profiles_public_key ON profiles(public_key)`);
+    // Create unique index for public_key lookups (partial - only non-null values)
+    await client.query(`CREATE UNIQUE INDEX IF NOT EXISTS idx_profiles_public_key ON profiles(public_key) WHERE public_key IS NOT NULL`);
 
     // Create refresh_tokens table
     await client.query(`
