@@ -1,93 +1,98 @@
 /**
  * PCP Cloud Theme System
- * "Cloud Service" Aesthetic
+ * "Identity Infrastructure" Aesthetic
  *
- * Modern cloud dashboard design with gradient backgrounds,
- * glass morphism effects, and adapter-focused authentication.
+ * Refined editorial design with strong typography.
+ * Luxury meets identity infrastructure.
+ * Confident. Minimal. Impactful.
  */
 
-/* === CSS Variables - Cloud Palette === */
+/* === Imports === */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap');
+
+/* === CSS Variables === */
 :root {
-  /* Primary - Cloud Blue/Purple */
-  --cloud-primary: #6366F1;
-  --cloud-primary-hover: #818CF8;
-  --cloud-primary-dim: #4F46E5;
-  --cloud-bg: #0F0F1A;
-  --cloud-bg-subtle: #1A1A2E;
-  --cloud-surface: #16162A;
+  /* Core Palette - Warm Dark */
+  --cloud-void: #09090B;
+  --cloud-surface: #18181B;
+  --cloud-elevated: #27272A;
+  --cloud-border: #3F3F46;
 
-  /* Secondary */
-  --cloud-border: #2D2D44;
-  --cloud-accent: #A855F7;
-  --cloud-gold: #C9A86C;
+  /* Accent - Warm Copper */
+  --cloud-accent: #C9A962;
+  --cloud-accent-dim: #A88B4A;
+  --cloud-accent-glow: rgba(201, 169, 98, 0.15);
 
-  /* Gradient Colors */
-  --cloud-gradient-1: #6366F1;
-  --cloud-gradient-2: #8B5CF6;
-  --cloud-gradient-3: #A855F7;
-  --cloud-gradient-4: #EC4899;
+  /* Text Hierarchy */
+  --cloud-text: #FAFAFA;
+  --cloud-text-secondary: #A1A1AA;
+  --cloud-text-tertiary: #71717A;
+  --cloud-text-ghost: #52525B;
 
-  /* Text */
-  --cloud-text: #F8FAFC;
-  --cloud-text-muted: #94A3B8;
-  --cloud-text-ghost: #475569;
+  /* Adapter Colors - Muted Brand Colors */
+  --adapter-github: #8B5CF6;
+  --adapter-twitter: #38BDF8;
+  --adapter-reddit: #FB923C;
+  --adapter-discord: #818CF8;
+  --adapter-youtube: #F87171;
+  --adapter-bluesky: #60A5FA;
+  --adapter-mastodon: #A78BFA;
+  --adapter-linkedin: #60A5FA;
 
-  /* Adapter Colors */
-  --adapter-github: #6e5494;
-  --adapter-twitter: #1DA1F2;
-  --adapter-reddit: #FF4500;
-  --adapter-discord: #5865F2;
-  --adapter-youtube: #FF0000;
-  --adapter-bluesky: #0285FF;
-  --adapter-mastodon: #6364FF;
-  --adapter-linkedin: #0A66C2;
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
 
-  /* Fonts */
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
-  --font-serif: 'Crimson Pro', Georgia, serif;
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
 
-  /* Glass Effect */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-
-  /* Gradients */
-  --gradient-cloud: linear-gradient(135deg, var(--cloud-gradient-1), var(--cloud-gradient-2), var(--cloud-gradient-3));
-  --gradient-radial: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
 }
 
-/* === Base Page === */
+/* === Dark Theme Base === */
 .cloud-page {
   min-height: 100vh;
-  background: var(--cloud-bg);
+  background: var(--cloud-void);
   color: var(--cloud-text);
-  font-family: var(--font-mono);
-  position: relative;
-  overflow-x: hidden;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* === Gradient Background === */
-.cloud-bg-gradient {
+/* === Ambient Background === */
+.cloud-ambient {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    var(--gradient-radial),
-    linear-gradient(180deg, var(--cloud-bg) 0%, var(--cloud-bg-subtle) 50%, var(--cloud-bg) 100%);
+    radial-gradient(ellipse 80% 50% at 50% -20%, var(--cloud-accent-glow), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(139, 92, 246, 0.08), transparent);
 }
 
-/* === Grid Overlay === */
-.cloud-grid {
+/* === Subtle Grid Pattern === */
+.cloud-grid-pattern {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.02;
+  opacity: 0.03;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(var(--cloud-text-ghost) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cloud-text-ghost) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
 }
 
 /* === Navigation === */
@@ -96,48 +101,80 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 2rem;
-  background: rgba(15, 15, 26, 0.8);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--cloud-border);
+  padding: var(--space-lg) var(--space-2xl);
+  background: linear-gradient(to bottom, var(--cloud-void), transparent);
 }
 
 .cloud-logo {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
   color: var(--cloud-text);
   text-decoration: none;
-  transition: color 0.2s ease;
+  letter-spacing: -0.02em;
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .cloud-logo:hover {
-  color: var(--cloud-primary);
+  opacity: 0.8;
+}
+
+.cloud-logo-icon {
+  width: 28px;
+  height: 28px;
+  opacity: 0.9;
 }
 
 .cloud-nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: var(--space-xl);
 }
 
 .cloud-nav-links a {
+  position: relative;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--cloud-text-muted);
+  letter-spacing: 0.08em;
+  color: var(--cloud-text-tertiary);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
-.cloud-nav-links a:hover,
+.cloud-nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--cloud-accent);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.cloud-nav-links a:hover {
+  color: var(--cloud-text);
+}
+
+.cloud-nav-links a:hover::after {
+  width: 100%;
+}
+
 .cloud-nav-links a.active {
-  color: var(--cloud-primary);
+  color: var(--cloud-text);
+}
+
+.cloud-nav-links a.active::after {
+  width: 100%;
 }
 
 /* === Main Content === */
@@ -149,169 +186,339 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6rem 1.5rem 3rem;
+  padding: 8rem var(--space-xl) var(--space-3xl);
 }
 
-/* === Glass Card === */
+/* === Content Card === */
 .cloud-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 2.5rem;
-  backdrop-filter: blur(20px);
-  box-shadow: var(--glass-shadow);
-  max-width: 480px;
+  max-width: 420px;
   width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* === Hero Section === */
+.cloud-hero {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+}
+
+.cloud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cloud-accent);
+  background: var(--cloud-accent-glow);
+  border: 1px solid rgba(201, 169, 98, 0.2);
+  border-radius: 100px;
+}
+
+.cloud-badge-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--cloud-accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
 }
 
 /* === Typography === */
 .cloud-title {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: var(--cloud-text);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.cloud-title-accent {
+  font-style: italic;
+  color: var(--cloud-accent);
 }
 
 .cloud-subtitle {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--cloud-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
   line-height: 1.6;
-  margin-bottom: 2rem;
+  color: var(--cloud-text-secondary);
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* === Adapter Section === */
+.cloud-adapters {
+  margin-bottom: var(--space-2xl);
+}
+
+.cloud-adapters-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cloud-text-ghost);
+}
+
+.cloud-adapters-label::before,
+.cloud-adapters-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cloud-border);
 }
 
 /* === Adapter Grid === */
 .adapter-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
 }
 
+/* === Adapter Button === */
 .adapter-button {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 1.25rem 0.75rem;
-  background: rgba(255, 255, 255, 0.03);
+  gap: var(--space-sm);
+  aspect-ratio: 1;
+  padding: var(--space-md);
+  background: var(--cloud-surface);
   border: 1px solid var(--cloud-border);
   border-radius: 12px;
-  color: var(--cloud-text-muted);
+  color: var(--cloud-text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  overflow: hidden;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.adapter-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, currentColor);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
 }
 
 .adapter-button:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--cloud-primary);
-  color: var(--cloud-text);
+  background: var(--cloud-elevated);
+  border-color: transparent;
   transform: translateY(-2px);
+}
+
+.adapter-button:hover::before {
+  opacity: 0.05;
 }
 
 .adapter-button:active {
   transform: translateY(0);
 }
 
+.adapter-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .adapter-button svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  z-index: 1;
+  transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.adapter-button[data-adapter="github"]:hover { border-color: var(--adapter-github); color: var(--adapter-github); }
-.adapter-button[data-adapter="twitter"]:hover { border-color: var(--adapter-twitter); color: var(--adapter-twitter); }
-.adapter-button[data-adapter="reddit"]:hover { border-color: var(--adapter-reddit); color: var(--adapter-reddit); }
-.adapter-button[data-adapter="discord"]:hover { border-color: var(--adapter-discord); color: var(--adapter-discord); }
-.adapter-button[data-adapter="youtube"]:hover { border-color: var(--adapter-youtube); color: var(--adapter-youtube); }
-.adapter-button[data-adapter="bluesky"]:hover { border-color: var(--adapter-bluesky); color: var(--adapter-bluesky); }
-.adapter-button[data-adapter="mastodon"]:hover { border-color: var(--adapter-mastodon); color: var(--adapter-mastodon); }
-.adapter-button[data-adapter="linkedin"]:hover { border-color: var(--adapter-linkedin); color: var(--adapter-linkedin); }
+.adapter-button:hover svg {
+  transform: scale(1.1);
+}
 
-/* === Footer Text === */
-.cloud-footer-text {
-  text-align: center;
+.adapter-button span {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--cloud-text-ghost);
-  line-height: 1.5;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  position: relative;
+  z-index: 1;
 }
+
+/* === Adapter Hover Colors === */
+.adapter-button[data-adapter="github"]:hover { color: var(--adapter-github); }
+.adapter-button[data-adapter="twitter"]:hover { color: var(--adapter-twitter); }
+.adapter-button[data-adapter="reddit"]:hover { color: var(--adapter-reddit); }
+.adapter-button[data-adapter="discord"]:hover { color: var(--adapter-discord); }
+.adapter-button[data-adapter="youtube"]:hover { color: var(--adapter-youtube); }
+.adapter-button[data-adapter="bluesky"]:hover { color: var(--adapter-bluesky); }
+.adapter-button[data-adapter="mastodon"]:hover { color: var(--adapter-mastodon); }
+.adapter-button[data-adapter="linkedin"]:hover { color: var(--adapter-linkedin); }
+
+/* === Footer === */
+.cloud-footer {
+  text-align: center;
+}
+
+.cloud-footer-text {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--cloud-text-ghost);
+}
+
+.cloud-footer-text strong {
+  font-weight: 500;
+  color: var(--cloud-text-secondary);
+}
+
+/* === Decorative Line === */
+.cloud-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: var(--space-xl) 0;
+  color: var(--cloud-text-ghost);
+}
+
+.cloud-divider::before,
+.cloud-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--cloud-border);
+}
+
+.cloud-divider-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.5;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.cloud-animate-in {
+  animation: fadeIn 0.6s var(--ease-out) forwards;
+}
+
+.cloud-animate-in-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.cloud-animate-in-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.cloud-animate-in-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.cloud-animate-in-delay-4 { animation-delay: 0.4s; opacity: 0; }
 
 /* === Responsive === */
 @media (max-width: 640px) {
   .cloud-nav {
-    padding: 1rem;
+    padding: var(--space-md) var(--space-lg);
   }
 
   .cloud-nav-links {
-    gap: 1rem;
+    gap: var(--space-md);
   }
 
-  .cloud-card {
-    padding: 1.5rem;
+  .cloud-nav-links a {
+    font-size: 0.625rem;
+  }
+
+  .cloud-main {
+    padding: 7rem var(--space-lg) var(--space-2xl);
+  }
+
+  .cloud-title {
+    font-size: 2rem;
+  }
+
+  .cloud-subtitle {
+    font-size: 0.875rem;
   }
 
   .adapter-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xs);
   }
 
   .adapter-button {
-    padding: 1rem 0.5rem;
+    padding: var(--space-sm);
+    border-radius: 10px;
   }
-}
 
-/* === Animations === */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  .adapter-button svg {
+    width: 18px;
+    height: 18px;
   }
-  50% {
-    box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+
+  .adapter-button span {
+    font-size: 0.5rem;
   }
-}
-
-.cloud-animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.cloud-animate-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
 }
 
 /* === Scrollbar === */
 .cloud-page ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 .cloud-page ::-webkit-scrollbar-track {
-  background: var(--cloud-bg);
+  background: var(--cloud-void);
 }
 
 .cloud-page ::-webkit-scrollbar-thumb {
-  background: var(--cloud-surface);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 3px;
+  background: var(--cloud-elevated);
+  border-radius: 4px;
 }
 
 .cloud-page ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.3);
+  background: var(--cloud-border);
 }
 
 /* === Selection === */
 .cloud-page ::selection {
-  background: rgba(99, 102, 241, 0.3);
-  color: var(--cloud-text);
+  background: var(--cloud-accent);
+  color: var(--cloud-void);
+}
+
+/* === Focus States === */
+.adapter-button:focus-visible {
+  outline: 2px solid var(--cloud-accent);
+  outline-offset: 2px;
+}
+
+.cloud-nav-links a:focus-visible {
+  outline: 2px solid var(--cloud-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
 }

@@ -3,9 +3,8 @@
 /**
  * PCP Cloud Dashboard Page
  *
- * Main cloud signup/dashboard page with adapter-based authentication.
- * Users can create their PCP Cloud account using any supported adapter.
- * The connected account IS their identity - no password required.
+ * Refined editorial design with strong typography.
+ * Your identity, everywhere.
  */
 
 import { useState } from 'react'
@@ -15,13 +14,14 @@ import {
   MessageCircle,
   Youtube,
   Linkedin,
-  Loader2
+  Loader2,
+  Shield
 } from 'lucide-react'
 
 // Adapter configuration
 const adapters = [
   { id: 'github', name: 'GitHub', icon: Github },
-  { id: 'twitter', name: 'Twitter', icon: Twitter },
+  { id: 'twitter', name: 'X', icon: Twitter },
   { id: 'reddit', name: 'Reddit', icon: MessageCircle },
   { id: 'discord', name: 'Discord', icon: MessageCircle },
   { id: 'youtube', name: 'YouTube', icon: Youtube },
@@ -87,12 +87,8 @@ export default function CloudPage() {
 
   const handleAdapterClick = (adapterId: AdapterId) => {
     setLoadingAdapter(adapterId)
-
-    // For now, just log to console - OAuth flow to be implemented
     console.log(`[PCP Cloud] Initiating ${adapterId} OAuth flow...`)
 
-    // Simulate OAuth initiation
-    // In production, this would redirect to the OAuth endpoint
     setTimeout(() => {
       console.log(`[PCP Cloud] Would redirect to ${adapterId} OAuth endpoint`)
       setLoadingAdapter(null)
@@ -100,42 +96,67 @@ export default function CloudPage() {
   }
 
   return (
-    <div className="cloud-card cloud-animate-glow">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <h1 className="cloud-title text-3xl mb-2">
-          Create Your <span className="text-[var(--cloud-primary)]">PCP Cloud</span> Account
-        </h1>
-        <p className="cloud-subtitle">
-          Sign up using any supported adapter. Your personality profile will be linked to your chosen identity provider.
-        </p>
-      </div>
+    <div className="cloud-page">
+      {/* Ambient Background */}
+      <div className="cloud-ambient" />
+      <div className="cloud-grid-pattern" />
 
-      {/* Adapter Grid */}
-      <div className="adapter-grid">
-        {adapters.map((adapter) => (
-          <button
-            key={adapter.id}
-            data-adapter={adapter.id}
-            className="adapter-button"
-            onClick={() => handleAdapterClick(adapter.id)}
-            disabled={loadingAdapter !== null}
-          >
-            {loadingAdapter === adapter.id ? (
-              <Loader2 className="w-6 h-6 animate-spin" />
-            ) : (
-              getAdapterIcon(adapter.id, 'w-6 h-6')
-            )}
-            <span>{adapter.name}</span>
-          </button>
-        ))}
-      </div>
+      {/* Content */}
+      <div className="cloud-card cloud-animate-in">
+        {/* Hero */}
+        <div className="cloud-hero cloud-animate-in cloud-animate-in-delay-1">
+          <div className="cloud-badge">
+            <span className="cloud-badge-dot" />
+            Identity Infrastructure
+          </div>
 
-      {/* Footer */}
-      <p className="cloud-footer-text">
-        No password required.<br />
-        Your connected account <strong>IS</strong> your identity.
-      </p>
+          <h1 className="cloud-title">
+            Your <span className="cloud-title-accent">identity</span>,<br />
+            everywhere.
+          </h1>
+
+          <p className="cloud-subtitle">
+            One account. Any adapter. Your personality synced across every AI.
+          </p>
+        </div>
+
+        {/* Adapters */}
+        <div className="cloud-adapters cloud-animate-in cloud-animate-in-delay-2">
+          <div className="cloud-adapters-label">
+            Connect with
+          </div>
+
+          <div className="adapter-grid">
+            {adapters.map((adapter) => (
+              <button
+                key={adapter.id}
+                data-adapter={adapter.id}
+                className="adapter-button"
+                onClick={() => handleAdapterClick(adapter.id)}
+                disabled={loadingAdapter !== null}
+              >
+                {loadingAdapter === adapter.id ? (
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                ) : (
+                  getAdapterIcon(adapter.id, 'w-5 h-5')
+                )}
+                <span>{adapter.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="cloud-footer cloud-animate-in cloud-animate-in-delay-3">
+          <div className="cloud-divider">
+            <Shield className="cloud-divider-icon" />
+          </div>
+          <p className="cloud-footer-text">
+            No password required.<br />
+            Your connected account <strong>IS</strong> your identity.
+          </p>
+        </div>
+      </div>
     </div>
   )
 }
