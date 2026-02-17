@@ -204,3 +204,6 @@ export * from './types-pcpf'
 
 // PCPF Jobs Extension
 export * from './types-pcpf-jobs'
+
+// Crypto Module
+export * from './crypto'

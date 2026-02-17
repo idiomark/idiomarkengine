@@ -7,7 +7,9 @@ import { AuthService } from '../services/auth.service';
 import { signupRoutes, initSignupRoute } from './api/auth/signup';
 import { loginRoutes, initLoginRoute } from './api/auth/login';
 import { logoutRoutes } from './api/auth/logout';
+import { meRoutes } from './api/auth/me';
 import { githubOAuthRoutes } from './api/auth/oauth-github';
+import { serviceTokenRoutes } from './api/auth/service-token';
 
 export async function authRoutes(fastify: FastifyInstance) {
   // Initialize user store with database connection
@@ -36,4 +38,10 @@ export async function authRoutes(fastify: FastifyInstance) {
   await fastify.register(signupRoutes);
   await fastify.register(loginRoutes);
   await fastify.register(logoutRoutes);
+
+  // Current user endpoint (optional auth - returns guest status if not authenticated)
+  await fastify.register(meRoutes);
+
+  // Service-to-service authentication routes
+  await fastify.register(serviceTokenRoutes);
 }

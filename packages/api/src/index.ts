@@ -19,6 +19,7 @@ import { threadsRoutes } from './routes/threads.routes';
 import { postsRoutes } from './routes/posts.routes';
 import { auditRoutes } from './routes/mcl/audit.routes';
 import { robotRoutes } from './routes/robot';
+import { activityRoutes } from './routes/api/activity';
 import { initDatabase } from './utils/database';
 import { initEncryption } from './utils/encryption';
 import { initGuestSessionStore } from './lib/session-store';
@@ -183,6 +184,7 @@ async function buildServer() {
   await server.register(postsRoutes, { prefix: '/api/v1/posts' });
   await server.register(auditRoutes);
   await server.register(robotRoutes, { prefix: '/api/v1/robots' });
+  await server.register(activityRoutes, { prefix: '/api/v1/activity' });
 
   // Root endpoint
   server.get('/', async (request, reply) => {
@@ -200,6 +202,7 @@ async function buildServer() {
         posts: '/api/v1/posts',
         audit: '/api/v1/mcl/audit',
         robots: '/api/v1/robots',
+        activity: '/api/v1/activity',
       },
       services: {
         pcpd: process.env.PCPD_API_URL || 'http://localhost:4000/api/v1',

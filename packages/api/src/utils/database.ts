@@ -249,12 +249,30 @@ export const initDatabase = async (pg: any) => {
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
         event_type VARCHAR(100) NOT NULL,
-        service VARCHAR(50) NOT NULL,
+        service VARCHAR(50),
+        title VARCHAR(255),
+        description TEXT,
+        points INTEGER DEFAULT 0,
         metadata JSONB DEFAULT '{}',
         ip_address VARCHAR(45),
         user_agent TEXT,
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
       )
+    `);
+
+    // Add Hall of Fame columns to activity_events if they don't exist
+    await client.query(`DO $$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'activity_events' AND column_name = 'title') THEN
+          ALTER TABLE activity_events ADD COLUMN title VARCHAR(255);
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'activity_events' AND column_name = 'description') THEN
+          ALTER TABLE activity_events ADD COLUMN description TEXT;
+        END IF;
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'activity_events' AND column_name = 'points') THEN
+          ALTER TABLE activity_events ADD COLUMN points INTEGER DEFAULT 0;
+        END IF;
+      END $$;
     `);
 
     // Create indexes for activity_events
