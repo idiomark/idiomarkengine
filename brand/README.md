@@ -14,10 +14,10 @@ The PCP Protocol uses a periodic table-inspired brand system where each sub-bran
 ├─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬───────┤
 │             │             │             │             │             │       │
 │   ┌───┐     │   ┌───┐     │   ┌───┐     │   ┌───┐     │   ┌───┐     │  ...  │
-│   │ P │     │   │Fn │     │   │Lx │     │   │ D │     │   │Ep │     │       │
+│   │ P │     │   │Fn │     │   │Lx │     │   │ D │     │   │Ex │     │       │
 │   └───┘     │   └───┘     │   └───┘     │   └───┘     │   └───┘     │       │
 │   Gold      │   Green     │   Purple    │   Blue      │   Amber     │       │
-│  Protocol   │   Fund      │   Labs      │   PCPD      │   PEPs      │       │
+│  Protocol   │   Fund      │   Labs      │   PCPD      │  Elements   │       │
 │             │             │             │             │             │       │
 └─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴───────┘
 ```
@@ -34,7 +34,7 @@ The PCP Protocol uses a periodic table-inspired brand system where each sub-bran
 | **Fn** | PCP Fund | Vault Green | `#4A9B7F` | Treasury, funding | [pcp-fund/](./pcp-fund/) |
 | **Lx** | PCP Labs | Catalyst Purple | `#8B6BB5` | R&D, experimental | [pcp-labs/](./pcp-labs/) |
 | **D** | PCPD | Stream Blue | `#5B8DBE` | Data layer | [pcpd/](./pcpd/) |
-| **Ep** | PEPs | Terminal Green | `#00FF41` | Developer proposals | [peps/](./peps/) |
+| **Ex** | Elements | Terminal Green | `#00FF41` | Protocol extensions | [elements/](./elements/) |
 | **M** | MCL | Silicon Silver | `#B8BFC6` | Machine learning | [mcl/](./mcl/) |
 
 ---
@@ -93,7 +93,7 @@ brand/
 ├── pcpd/                        (data layer)
 │   └── ... (same structure)
 │
-├── peps/                        (governance)
+├── elements/                    (extensions)
 │   └── ... (same structure)
 │
 └── mcl/                         (mobile)
@@ -122,42 +122,42 @@ To add a new sub-brand:
 | Financial | 140-160° (green) | Fund |
 | Experimental | 260-280° (purple) | Labs |
 | Data/Infrastructure | 200-220° (blue) | PCPD |
-| Developer | 120° (terminal green) | PEPs |
+| Developer | 120° (terminal green) | Elements |
 | Machine Learning | 0° (metallic silver) | MCL |
 | Core/Foundation | 40-50° (gold) | Protocol |
 
 ---
 
-## Unified PEP Logo
+## Unified Element Logo
 
-The unified PEP logo combines all elements into a single mark representing the entire Periodic Elements of Protocol system.
+The unified Element logo combines all elements into a single mark representing the entire PCP Protocol ecosystem.
 
 ### Files
 
 | File | Use Case | Layout |
 |:-----|:---------|:-------|
-| `pep-logo.svg` | Documentation, presentations | Grid with P prominent |
-| `pep-logo-horizontal.svg` | Headers, navigation bars | Single row strip |
+| `element-logo.svg` | Documentation, presentations | Grid with P prominent |
+| `element-logo-horizontal.svg` | Headers, navigation bars | Single row strip |
 
 ### Layout
 
-The unified logo features **P (Protocol)** larger and more prominent, with the other 7 elements arranged around it. This hierarchy reinforces that P is the core/foundation of the ecosystem.
+The unified logo features **P (Protocol)** larger and more prominent, with the other elements arranged around it. This hierarchy reinforces that P is the core/foundation of the ecosystem.
 
 ### React Component
 
-For web applications, use the `PEPLogo` component from `web/components/pep-logo.tsx`:
+For web applications, use the `ElementLogo` component from `web/components/element-logo.tsx`:
 
 ```tsx
-import { PEPLogo } from '@/components/pep-logo'
+import { ElementLogo } from '@/components/element-logo'
 
 // Full grid layout
-<PEPLogo variant="full" size="md" />
+<ElementLogo variant="full" size="md" />
 
 // Compact 3x2 grid
-<PEPLogo variant="compact" size="sm" />
+<ElementLogo variant="compact" size="sm" />
 
 // Horizontal strip
-<PEPLogo variant="horizontal" size="md" />
+<ElementLogo variant="horizontal" size="md" />
 ```
 
 ---
