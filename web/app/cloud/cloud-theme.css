@@ -12,16 +12,17 @@
 
 /* === CSS Variables === */
 :root {
-  /* Core Palette - Warm Dark */
-  --cloud-void: #09090B;
-  --cloud-surface: #18181B;
-  --cloud-elevated: #27272A;
-  --cloud-border: #3F3F46;
+  /* Core Palette - Black/Gold/White */
+  --cloud-void: #000000;
+  --cloud-surface: #0A0A0A;
+  --cloud-elevated: #1A1A1A;
+  --cloud-border: #2A2A2A;
 
-  /* Accent - Warm Copper */
-  --cloud-accent: #C9A962;
-  --cloud-accent-dim: #A88B4A;
-  --cloud-accent-glow: rgba(201, 169, 98, 0.15);
+  /* Accent - Gold */
+  --cloud-accent: #D4AF37;
+  --cloud-accent-bright: #F4CF47;
+  --cloud-accent-dim: #B8962F;
+  --cloud-accent-glow: rgba(212, 175, 55, 0.15);
 
   /* Text Hierarchy */
   --cloud-text: #FAFAFA;
@@ -129,7 +130,14 @@
 .cloud-logo-icon {
   width: 28px;
   height: 28px;
-  opacity: 0.9;
+}
+
+.cloud-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--cloud-accent);
+  letter-spacing: -0.02em;
 }
 
 .cloud-nav-links {
