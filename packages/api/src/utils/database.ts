@@ -118,6 +118,18 @@ export const initDatabase = async (pg: any) => {
     await client.query(`CREATE INDEX IF NOT EXISTS idx_profiles_cloud_id ON profiles(cloud_id)`);
     await client.query(`CREATE INDEX IF NOT EXISTS idx_profiles_share_token ON profiles(share_token)`);
 
+    // Add public_key column to profiles table for self-sovereign identity
+    await client.query(`DO $$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'profiles' AND column_name = 'public_key') THEN
+          ALTER TABLE profiles ADD COLUMN public_key TEXT;
+        END IF;
+      END $$;
+    `);
+
+    // Create index for public_key lookups
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_profiles_public_key ON profiles(public_key)`);
+
     // Create refresh_tokens table
     await client.query(`
       CREATE TABLE IF NOT EXISTS refresh_tokens (
