@@ -18,7 +18,7 @@ export interface PcpIdentity {
   /** DID method identifier */
   method: 'did:pcp'
   /** ISO timestamp of creation */
-  createdAt: string
+  created: string
 }
 
 /**
@@ -41,7 +41,7 @@ export async function generateIdentity(): Promise<PcpIdentity> {
     publicKey: publicKey.toString('base64'),
     privateKey: privateKey.toString('base64'),
     method: 'did:pcp',
-    createdAt: new Date().toISOString(),
+    created: new Date().toISOString(),
   }
 }
 
