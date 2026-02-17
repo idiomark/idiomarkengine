@@ -1,0 +1,138 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100" height="100" fill="#0A0C0F"/>
+
+  <!-- Minimal DNA Pattern Background -->
+  <defs>
+    <pattern id="dnaMinimal" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.8" fill="#C9A86C" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#dnaMinimal)"/>
+
+  <!-- Outer Border -->
+  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#C9A86C" stroke-width="2"/>
+
+  <!-- Refined Fingerprint P v3 - Premium, balanced, clearer P shape -->
+
+  <!-- Vertical stem - 4 tapered columns for depth -->
+  <g fill="#C9A86C" opacity="0.25">
+    <circle cx="14" cy="24" r="0.9"/>
+    <circle cx="14" cy="34" r="0.9"/>
+    <circle cx="14" cy="44" r="0.9"/>
+    <circle cx="14" cy="54" r="0.9"/>
+    <circle cx="14" cy="64" r="0.9"/>
+    <circle cx="14" cy="74" r="0.9"/>
+  </g>
+
+  <g fill="#C9A86C" opacity="0.45">
+    <circle cx="18" cy="20" r="1.1"/>
+    <circle cx="18" cy="29" r="1.1"/>
+    <circle cx="18" cy="38" r="1.1"/>
+    <circle cx="18" cy="47" r="1.1"/>
+    <circle cx="18" cy="56" r="1.1"/>
+    <circle cx="18" cy="65" r="1.1"/>
+    <circle cx="18" cy="74" r="1.1"/>
+    <circle cx="18" cy="83" r="1.1"/>
+  </g>
+
+  <g fill="#C9A86C" opacity="0.7">
+    <circle cx="23" cy="17" r="1.4"/>
+    <circle cx="23" cy="26" r="1.4"/>
+    <circle cx="23" cy="35" r="1.4"/>
+    <circle cx="23" cy="44" r="1.4"/>
+    <circle cx="23" cy="53" r="1.4"/>
+    <circle cx="23" cy="62" r="1.4"/>
+    <circle cx="23" cy="71" r="1.4"/>
+    <circle cx="23" cy="80" r="1.4"/>
+  </g>
+
+  <!-- Main spine -->
+  <g fill="#C9A86C">
+    <circle cx="29" cy="15" r="1.8"/>
+    <circle cx="29" cy="24" r="1.8"/>
+    <circle cx="29" cy="33" r="1.8"/>
+    <circle cx="29" cy="42" r="1.8"/>
+    <circle cx="29" cy="51" r="1.8"/>
+    <circle cx="29" cy="60" r="1.8"/>
+    <circle cx="29" cy="69" r="1.8"/>
+    <circle cx="29" cy="78" r="1.8"/>
+  </g>
+
+  <!-- Bowl - Layer 1 (outer, full opacity) -->
+  <g fill="#C9A86C">
+    <!-- Top arc -->
+    <circle cx="37" cy="15" r="1.8"/>
+    <circle cx="45" cy="12" r="1.8"/>
+    <circle cx="53" cy="12" r="1.8"/>
+    <circle cx="61" cy="14" r="1.8"/>
+    <circle cx="68" cy="18" r="1.8"/>
+    <!-- Right side -->
+    <circle cx="73" cy="25" r="1.8"/>
+    <circle cx="76" cy="33" r="1.8"/>
+    <circle cx="77" cy="42" r="1.8"/>
+    <circle cx="76" cy="51" r="1.8"/>
+    <!-- Bottom return -->
+    <circle cx="72" cy="58" r="1.8"/>
+    <circle cx="66" cy="63" r="1.8"/>
+    <circle cx="58" cy="66" r="1.8"/>
+    <circle cx="50" cy="66" r="1.8"/>
+    <circle cx="42" cy="63" r="1.8"/>
+    <circle cx="35" cy="57" r="1.8"/>
+  </g>
+
+  <!-- Bowl - Layer 2 (75% opacity) -->
+  <g fill="#C9A86C" opacity="0.75">
+    <circle cx="41" cy="18" r="1.4"/>
+    <circle cx="49" cy="16" r="1.4"/>
+    <circle cx="57" cy="17" r="1.4"/>
+    <circle cx="64" cy="21" r="1.4"/>
+    <circle cx="69" cy="28" r="1.4"/>
+    <circle cx="71" cy="36" r="1.4"/>
+    <circle cx="71" cy="45" r="1.4"/>
+    <circle cx="68" cy="53" r="1.4"/>
+    <circle cx="62" cy="58" r="1.4"/>
+    <circle cx="54" cy="60" r="1.4"/>
+    <circle cx="46" cy="59" r="1.4"/>
+    <circle cx="39" cy="54" r="1.4"/>
+    <circle cx="34" cy="47" r="1.4"/>
+  </g>
+
+  <!-- Bowl - Layer 3 (50% opacity) -->
+  <g fill="#C9A86C" opacity="0.5">
+    <circle cx="45" cy="22" r="1.1"/>
+    <circle cx="53" cy="21" r="1.1"/>
+    <circle cx="60" cy="24" r="1.1"/>
+    <circle cx="65" cy="30" r="1.1"/>
+    <circle cx="66" cy="38" r="1.1"/>
+    <circle cx="64" cy="46" r="1.1"/>
+    <circle cx="59" cy="52" r="1.1"/>
+    <circle cx="52" cy="54" r="1.1"/>
+    <circle cx="45" cy="52" r="1.1"/>
+    <circle cx="40" cy="46" r="1.1"/>
+  </g>
+
+  <!-- Bowl - Layer 4 (innermost, 30% opacity) -->
+  <g fill="#C9A86C" opacity="0.35">
+    <circle cx="49" cy="27" r="0.9"/>
+    <circle cx="56" cy="29" r="0.9"/>
+    <circle cx="60" cy="35" r="0.9"/>
+    <circle cx="59" cy="43" r="0.9"/>
+    <circle cx="54" cy="47" r="0.9"/>
+    <circle cx="48" cy="46" r="0.9"/>
+    <circle cx="44" cy="40" r="0.9"/>
+  </g>
+
+  <!-- Core whorl -->
+  <g fill="#C9A86C" opacity="0.6">
+    <circle cx="54" cy="35" r="1"/>
+    <circle cx="57" cy="39" r="1"/>
+    <circle cx="54" cy="43" r="1"/>
+    <circle cx="50" cy="39" r="1"/>
+  </g>
+  <circle cx="54" cy="39" r="1.6" fill="#C9A86C"/>
+
+  <!-- Archival corner accents -->
+  <path d="M2 15V2H15" fill="none" stroke="#C9A86C" stroke-width="3"/>
+  <path d="M85 2H98V15" fill="none" stroke="#C9A86C" stroke-width="3"/>
+</svg>

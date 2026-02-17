@@ -1,0 +1,21 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background: Chaos Void -->
+  <rect width="100" height="100" fill="#12121C"/>
+  <!-- Gold dots pattern background -->
+  <defs>
+    <pattern id="dnaFunGold" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.5" fill="#C9A86C"/>
+      <line x1="10" y1="0" x2="10" y2="20" stroke="#C9A86C" stroke-width="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#dnaFunGold)" fill-opacity="0.15"/>
+  <!-- Border frame -->
+  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#FF00FF" stroke-width="2"/>
+  <!-- Atomic number - GOLD + bold -->
+  <text x="8" y="14" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#C9A86C">12</text>
+  <!-- Element symbol: Fu -->
+  <text x="50" y="62" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="36" fill="#FF00FF">Fu</text>
+  <!-- Corner accents (diagonal) -->
+  <path d="M2 18V2H18" fill="none" stroke="#FF00FF" stroke-width="3"/>
+  <path d="M82 98H98V82" fill="none" stroke="#FF00FF" stroke-width="3"/>
+</svg>

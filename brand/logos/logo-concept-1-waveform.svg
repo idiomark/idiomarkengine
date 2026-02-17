@@ -1,0 +1,43 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100" height="100" fill="#0A0C0F"/>
+
+  <!-- DNA Pattern Background -->
+  <defs>
+    <pattern id="dnaGold" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.5" fill="#C9A86C"/>
+      <line x1="10" y1="0" x2="10" y2="20" stroke="#C9A86C" stroke-width="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#dnaGold)" fill-opacity="0.15"/>
+
+  <!-- Outer Border -->
+  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#C9A86C" stroke-width="2"/>
+
+  <!-- Personality Waveform "P" -->
+  <!-- Vertical stroke as waveform -->
+  <path d="M32 20
+           L32 22 L30 24 L34 28 L30 32 L34 36 L30 40 L34 44 L30 48 L34 52 L30 56 L34 60 L30 64 L32 66 L32 80"
+        fill="none" stroke="#C9A86C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bowl of P as captured waveform arc -->
+  <path d="M32 20
+           Q32 18 36 18
+           Q58 18 62 36
+           Q66 54 50 58
+           Q40 60 32 52"
+        fill="none" stroke="#C9A86C" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Inner waveform detail in bowl -->
+  <path d="M38 28 Q52 30 54 40 Q56 48 46 50"
+        fill="none" stroke="#C9A86C" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Capture point markers -->
+  <circle cx="30" cy="32" r="2" fill="#C9A86C"/>
+  <circle cx="34" cy="48" r="2" fill="#C9A86C"/>
+  <circle cx="46" cy="50" r="2" fill="#C9A86C"/>
+
+  <!-- Archival corner accents -->
+  <path d="M2 15V2H15" fill="none" stroke="#C9A86C" stroke-width="3"/>
+  <path d="M85 2H98V15" fill="none" stroke="#C9A86C" stroke-width="3"/>
+</svg>
