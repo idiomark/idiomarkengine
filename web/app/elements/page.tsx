@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Footer } from '@/components/footer'
 import { Navigation } from '@/components/navigation'
-import { PEPIcon, type PEPSymbol, PEP_CONFIGS } from '@/components/pep-icon'
+import { ElementIcon, type ElementSymbol, ELEMENT_CONFIGS } from '@/components/element-icon'
 
 // Descriptions for tooltips
-const ELEMENT_DESCRIPTIONS: Record<PEPSymbol, string> = {
+const ELEMENT_DESCRIPTIONS: Record<ElementSymbol, string> = {
   P: 'Core Protocol',
   Fu: 'Playground → /fun',
   H: 'Verification',
@@ -24,7 +24,7 @@ const ELEMENT_DESCRIPTIONS: Record<PEPSymbol, string> = {
 }
 
 // Element links
-const ELEMENT_LINKS: Partial<Record<PEPSymbol, string>> = {
+const ELEMENT_LINKS: Partial<Record<ElementSymbol, string>> = {
   P: '/core',
   Fu: '/fun',
   Lx: '/labs',
@@ -34,9 +34,9 @@ const ELEMENT_LINKS: Partial<Record<PEPSymbol, string>> = {
 }
 
 // Wrapper component with tooltip and scale effect
-function ElementWithTooltip({ symbol, size }: { symbol: PEPSymbol; size?: 'xxl' | 'xl' | 'lg' }) {
+function ElementWithTooltip({ symbol, size }: { symbol: ElementSymbol; size?: 'xxl' | 'xl' | 'lg' }) {
   const [hovered, setHovered] = useState(false)
-  const config = PEP_CONFIGS[symbol]
+  const config = ELEMENT_CONFIGS[symbol]
   const isReady = config.ready !== false
   const href = ELEMENT_LINKS[symbol]
 
@@ -47,7 +47,7 @@ function ElementWithTooltip({ symbol, size }: { symbol: PEPSymbol; size?: 'xxl' 
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <PEPIcon symbol={symbol} size={size || 'lg'} showName animated />
+      <ElementIcon symbol={symbol} size={size || 'lg'} showName animated />
 
       {/* Hover tooltip */}
       <div
@@ -215,24 +215,24 @@ export default function ProtocolTablePage() {
             </h3>
             <div className="grid grid-cols-4 md:grid-cols-6 gap-4">
               {[
-                { symbol: 'P' as PEPSymbol, name: 'Core', desc: 'Foundation' },
-                { symbol: 'Fu' as PEPSymbol, name: 'Playground', desc: 'Hook' },
-                { symbol: 'H' as PEPSymbol, name: 'Identity', desc: 'Verification' },
-                { symbol: 'Fn' as PEPSymbol, name: 'Finance', desc: 'Treasury' },
-                { symbol: 'D' as PEPSymbol, name: 'Developer', desc: 'Tools' },
-                { symbol: 'Lx' as PEPSymbol, name: 'Labs', desc: 'R&D' },
-                { symbol: 'M' as PEPSymbol, name: 'Intelligence', desc: 'ML/AI' },
-                { symbol: 'Gg' as PEPSymbol, name: 'PCPG', desc: 'Gaming' },
-                { symbol: 'V' as PEPSymbol, name: 'Voting', desc: 'Governance' },
-                { symbol: 'Ff' as PEPSymbol, name: 'Forms', desc: 'Sign-up' },
-                { symbol: 'S' as PEPSymbol, name: 'Store', desc: 'Commerce' },
-                { symbol: 'L' as PEPSymbol, name: 'Life', desc: 'Living' },
+                { symbol: 'P' as ElementSymbol, name: 'Core', desc: 'Foundation' },
+                { symbol: 'Fu' as ElementSymbol, name: 'Playground', desc: 'Hook' },
+                { symbol: 'H' as ElementSymbol, name: 'Identity', desc: 'Verification' },
+                { symbol: 'Fn' as ElementSymbol, name: 'Finance', desc: 'Treasury' },
+                { symbol: 'D' as ElementSymbol, name: 'Developer', desc: 'Tools' },
+                { symbol: 'Lx' as ElementSymbol, name: 'Labs', desc: 'R&D' },
+                { symbol: 'M' as ElementSymbol, name: 'Intelligence', desc: 'ML/AI' },
+                { symbol: 'Gg' as ElementSymbol, name: 'PCPG', desc: 'Gaming' },
+                { symbol: 'V' as ElementSymbol, name: 'Voting', desc: 'Governance' },
+                { symbol: 'Ff' as ElementSymbol, name: 'Forms', desc: 'Sign-up' },
+                { symbol: 'S' as ElementSymbol, name: 'Store', desc: 'Commerce' },
+                { symbol: 'L' as ElementSymbol, name: 'Life', desc: 'Living' },
               ].map((cat) => {
-                const config = PEP_CONFIGS[cat.symbol]
+                const config = ELEMENT_CONFIGS[cat.symbol]
                 const isReady = config.ready !== false
                 return (
                   <div key={cat.symbol} className="flex items-center gap-2" style={{ opacity: isReady ? 1 : 0.4 }}>
-                    <PEPIcon symbol={cat.symbol} size="xs" showName={false} showNumber={false} />
+                    <ElementIcon symbol={cat.symbol} size="xs" showName={false} showNumber={false} />
                     <div>
                       <div className="text-sm font-mono" style={{ color: config.color }}>{cat.name}</div>
                       <div className="text-xs text-[#6A6560]">{cat.desc}</div>
