@@ -5,14 +5,17 @@
  * Matches main site's "Digital Archaeology" aesthetic
  */
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { cn } from '@/lib/utils'
 import {
   Github,
   Twitter,
   MessageCircle,
   Youtube,
   Linkedin,
-  Loader2
+  Loader2,
+  ArrowRight,
+  Shield
 } from 'lucide-react'
 
 // Adapter configuration
@@ -75,7 +78,13 @@ function getAdapterIcon(adapterId: AdapterId, className?: string) {
 }
 
 export default function CloudPage() {
+  const [mounted, setMounted] = useState(false)
   const [loadingAdapter, setLoadingAdapter] = useState<AdapterId | null>(null)
+
+  useEffect(() => {
+    const timer = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(timer)
+  }, [])
 
   const handleAdapterClick = (adapterId: AdapterId) => {
     setLoadingAdapter(adapterId)
@@ -88,57 +97,89 @@ export default function CloudPage() {
   }
 
   return (
-    <div className="cloud-page">
-      <div className="cloud-content">
-        {/* Badge */}
-        <div className="cloud-badge">
-          <span className="cloud-badge-dot" />
-          Identity Infrastructure
-        </div>
+    <>
+      {/* Background */}
+      <div className="absolute inset-0 archive-grid opacity-30" />
 
-        {/* Title */}
-        <h1 className="cloud-title">
-          Your <span className="cloud-title-accent">identity</span>, everywhere.
-        </h1>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-        <p className="cloud-subtitle">
-          One account. Any adapter. Your personality synced across every AI.
-        </p>
+        <div className="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-24 md:py-32">
+          <div className={cn(
+            "max-w-3xl transition-all duration-700",
+            mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          )}>
+            {/* Badge */}
+            <div className="inline-flex items-center gap-3 mb-8">
+              <div className="h-px w-8 bg-primary/40" />
+              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-primary/70">
+                Identity Infrastructure
+              </span>
+            </div>
 
-        {/* Adapters */}
-        <div className="cloud-adapters-section">
-          <div className="cloud-adapters-label">
-            Connect with
+            {/* Headline */}
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.1] tracking-tight">
+              Your identity,
+              <br />
+              <span className="text-primary font-normal">everywhere.</span>
+            </h1>
+
+            {/* Subheadline */}
+            <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed mb-10 font-light">
+              One account. Any adapter. Your personality synced across every AI.
+            </p>
+
+            {/* Adapters */}
+            <div className={cn(
+              "transition-all duration-700 delay-100",
+              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            )}>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-primary/60">
+                  Connect with
+                </span>
+                <div className="flex-1 h-px bg-border/50" />
+              </div>
+
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {adapters.map((adapter) => (
+                  <button
+                    key={adapter.id}
+                    type="button"
+                    onClick={() => handleAdapterClick(adapter.id)}
+                    disabled={loadingAdapter !== null}
+                    className={cn(
+                      "flex items-center gap-3 p-4 border border-border/50 bg-card/50",
+                      "font-mono text-sm text-muted-foreground",
+                      "hover:border-primary/50 hover:text-foreground hover:bg-card",
+                      "transition-all duration-200",
+                      "disabled:opacity-50 disabled:cursor-not-allowed"
+                    )}
+                  >
+                    {loadingAdapter === adapter.id ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      getAdapterIcon(adapter.id, 'w-4 h-4')
+                    )}
+                    <span>{adapter.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className={cn(
+              "mt-12 pt-8 border-t border-border/50 transition-all duration-700 delay-200",
+              mounted ? "opacity-100" : "opacity-0"
+            )}>
+              <p className="font-mono text-xs text-muted-foreground/60">
+                No password required. Your connected account <span className="text-primary/80">IS</span> your identity.
+              </p>
+            </div>
           </div>
-
-          <div className="cloud-adapters-list">
-            {adapters.map((adapter) => (
-              <button
-                key={adapter.id}
-                type="button"
-                className="cloud-adapter-link"
-                onClick={() => handleAdapterClick(adapter.id)}
-                disabled={loadingAdapter !== null}
-              >
-                {loadingAdapter === adapter.id ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  getAdapterIcon(adapter.id)
-                )}
-                <span>{adapter.name}</span>
-              </button>
-            ))}
-          </div>
         </div>
-
-        {/* Footer */}
-        <div className="cloud-footer">
-          <p className="cloud-footer-text">
-            No password required.<br />
-            Your connected account <strong>IS</strong> your identity.
-          </p>
-        </div>
-      </div>
-    </div>
+      </section>
+    </>
   )
 }
