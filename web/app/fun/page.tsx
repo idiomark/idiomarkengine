@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useSearchParams } from 'next/navigation'
 import { Star, Eye } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -27,6 +28,7 @@ import './cabinet-theme.css'
 
 export default function CollectionRoomPage() {
   const categories = getActiveCategories(allPersonalities)
+  const searchParams = useSearchParams()
 
   // Use the localStorage hook for state management
   const {
@@ -54,6 +56,24 @@ export default function CollectionRoomPage() {
       .filter((p): p is PersonalityProfile => p !== undefined)
     setStagedProfiles(profiles)
   }, [storage.stagedIds])
+
+  // Handle direct link with ?character=X parameter
+  useEffect(() => {
+    const characterId = searchParams.get('character')
+    if (characterId && isLoaded) {
+      const profile = allPersonalities.find(p => p.id === characterId)
+      if (profile) {
+        // Stage the profile if not already staged
+        if (!storage.stagedIds.includes(characterId)) {
+          stageProfile(profile)
+        }
+        // Set for extraction
+        setExtractedProfile(profile)
+        // On mobile, switch to extract tab
+        setMobileTab('extract')
+      }
+    }
+  }, [searchParams, isLoaded, storage.stagedIds, stageProfile, setExtractedProfile])
 
   // Derive extracted profile from ID
   const extractProfile = useMemo(() => {
