@@ -29,6 +29,10 @@ export default function AccountPage() {
   const [adapters, setAdapters] = useState<Adapter[]>([])
   const [loading, setLoading] = useState(true)
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+  const [deleteConfirmText, setDeleteConfirmText] = useState('')
+
+  const DELETE_CONFIRM_STRING = 'DELETE MY IDENTITY'
+  const canDelete = deleteConfirmText === DELETE_CONFIRM_STRING
 
   useEffect(() => {
     const timer = requestAnimationFrame(() => setMounted(true))
@@ -231,23 +235,46 @@ export default function AccountPage() {
                   Delete Identity
                 </button>
               ) : (
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      console.log('Deleting identity...')
-                    }}
-                    className="font-mono text-xs px-4 py-2 bg-destructive text-destructive-foreground"
-                  >
-                    Confirm Delete
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowDeleteConfirm(false)}
-                    className="font-mono text-xs px-4 py-2 border border-border hover:bg-muted/50 transition-colors"
-                  >
-                    Cancel
-                  </button>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-2">
+                      Type <span className="text-destructive">{DELETE_CONFIRM_STRING}</span> to confirm:
+                    </label>
+                    <input
+                      type="text"
+                      value={deleteConfirmText}
+                      onChange={(e) => setDeleteConfirmText(e.target.value)}
+                      className="w-full max-w-xs font-mono text-sm px-3 py-2 bg-background border border-border focus:border-destructive/50 focus:outline-none"
+                      placeholder={DELETE_CONFIRM_STRING}
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      disabled={!canDelete}
+                      onClick={() => {
+                        console.log('Deleting identity...')
+                      }}
+                      className={cn(
+                        "font-mono text-xs px-4 py-2 transition-colors",
+                        canDelete
+                          ? "bg-destructive text-destructive-foreground"
+                          : "bg-muted text-muted-foreground cursor-not-allowed"
+                      )}
+                    >
+                      Delete Forever
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowDeleteConfirm(false)
+                        setDeleteConfirmText('')
+                      }}
+                      className="font-mono text-xs px-4 py-2 border border-border hover:bg-muted/50 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

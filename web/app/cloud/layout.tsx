@@ -1,17 +1,11 @@
-import type { Metadata } from 'next'
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { ArrowLeft, User, Settings, LayoutDashboard } from 'lucide-react'
+import { User, Settings, LayoutDashboard, LogOut } from 'lucide-react'
 import './cloud-theme.css'
-
-export const metadata: Metadata = {
-  title: 'PCP Cloud - Identity Infrastructure',
-  description: 'One account. Any adapter. Your personality synced across every AI.',
-  icons: {
-    icon: '/favicon.ico',
-  },
-}
 
 const navItems = [
   { href: '/cloud', label: 'Dashboard', icon: LayoutDashboard },
@@ -24,6 +18,15 @@ export default function CloudLayout({
 }: {
   children: React.ReactNode
 }) {
+  const pathname = usePathname()
+
+  const handleLogout = () => {
+    // TODO: Call logout API and clear session
+    console.log('[PCP Cloud] Logging out...')
+    // Redirect to home
+    window.location.href = '/'
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-background relative">
       {/* Grain texture overlay */}
@@ -49,8 +52,7 @@ export default function CloudLayout({
             <div className="flex items-center gap-1">
               {navItems.map((item) => {
                 const Icon = item.icon
-                // Check if this is the current page
-                const isActive = typeof window !== 'undefined' && window.location.pathname === item.href
+                const isActive = pathname === item.href
                 return (
                   <Link
                     key={item.href}
@@ -67,6 +69,16 @@ export default function CloudLayout({
                   </Link>
                 )
               })}
+
+              {/* Logout */}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center gap-2 px-4 py-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} />
+                Logout
+              </button>
             </div>
           </div>
         </div>
