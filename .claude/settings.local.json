@@ -132,7 +132,8 @@
       "Bash(wc:*)",
       "Bash(git leaks:*)",
       "Bash(gitleaks detect:*)",
-      "Bash(gitleaks protect:*)"
+      "Bash(gitleaks protect:*)",
+      "Bash(GIT_TRACE=1 git commit:*)"
     ]
   }
 }
