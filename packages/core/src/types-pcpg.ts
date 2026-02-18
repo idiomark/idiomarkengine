@@ -24,7 +24,8 @@ export const GamingPlatformSchema = z.enum([
   'roblox',
   'mobile',
   'riot',
-  'battlenet'
+  'battlenet',
+  'activity'
 ])
 export type GamingPlatform = z.infer<typeof GamingPlatformSchema>
 

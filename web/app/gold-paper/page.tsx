@@ -444,6 +444,75 @@ export default function GoldPaperPage() {
           </div>
         </section>
 
+        {/* Technical Specifications */}
+        <section className="gold-section">
+          <div className="gold-section-header">
+            <div className="gold-section-number" data-number="09">09</div>
+            <h2 className="gold-section-title">Technical Specifications</h2>
+          </div>
+          <div className="gold-body">
+            <p>
+              The PCP Protocol is formally specified through <span className="gold-highlight">PCIPs</span> —
+              PCP Implementation Proposals. These documents define everything from the core protocol
+              to file formats, security model, and extensions.
+            </p>
+          </div>
+
+          <table className="gold-table">
+            <thead>
+              <tr>
+                <th>PCIP</th>
+                <th>Title</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PCIP-0</strong></td>
+                <td>Process & Guidelines</td>
+                <td>How PCIPs work, acceptance criteria, governance</td>
+              </tr>
+              <tr>
+                <td><strong>PCIP-1</strong></td>
+                <td>Core Protocol</td>
+                <td>Five-dimension personality model, extraction process</td>
+              </tr>
+              <tr>
+                <td><strong>PCIP-2</strong></td>
+                <td>File Format</td>
+                <td>.pcp JSON structure, validation, versioning</td>
+              </tr>
+              <tr>
+                <td><strong>PCIP-3</strong></td>
+                <td>Security Model</td>
+                <td>Threat model, guarantees, privacy properties, cryptography</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div className="gold-body" style={{ marginTop: 'var(--space-lg)' }}>
+            <p>
+              <strong>Personality Model (PCIP-1)</strong> defines five dimensions:
+              Voice (how you communicate), Patterns (statistical habits),
+              Domains (expertise), Values (beliefs), and Knowledge (entities).
+            </p>
+            <p>
+              <strong>File Format (PCIP-2)</strong> specifies the portable .pcp container —
+              a JSON file you own, can audit, and control access to.
+            </p>
+            <p>
+              <strong>Security (PCIP-3)</strong> ensures cryptographic integrity,
+              user ownership, consent requirements, and revocability.
+            </p>
+          </div>
+
+          <div className="gold-body" style={{ marginTop: 'var(--space-lg)' }}>
+            <p className="gold-highlight" style={{ textAlign: 'center' }}>
+              View all specifications at: <code>github.com/pcp-protocol/specs</code>
+            </p>
+          </div>
+        </section>
+
         {/* Footer */}
         <footer className="gold-footer gold-section">
           <p className="gold-footer-text">PCP Protocol Team</p>

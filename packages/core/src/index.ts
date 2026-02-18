@@ -205,5 +205,14 @@ export * from './types-pcpf'
 // PCPF Jobs Extension
 export * from './types-pcpf-jobs'
 
+// Activity Stream Types
+export * from './types-activity'
+
+// Activity factory
+export * from './activity-factory'
+
+// Activity processor
+export * from './activity-processor'
+
 // Crypto Module
 export * from './crypto'
