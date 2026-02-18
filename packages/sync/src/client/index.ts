@@ -170,7 +170,7 @@ export class SyncClient extends EventEmitter {
       return
     }
 
-    const message: JSON.stringify({
+    const message = JSON.stringify({
       ...event,
       id: `msg_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
       timestamp: new Date().toISOString(),

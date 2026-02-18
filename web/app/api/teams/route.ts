@@ -2,9 +2,58 @@
  * PCP Teams API Routes
  *
  * Next.js API routes for team collaboration operations
+ * Wired to @pcp/teams package
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import {
+  TeamManager,
+  MemberManager,
+  ResourceManager,
+  InvitationManager,
+  PermissionChecker,
+  InMemoryTeamStore,
+  InMemoryAuditLogger,
+  type Team,
+  type TeamMember,
+  type SharedResource,
+  type Invitation
+} from '@pcp/teams'
+
+// ============================================================================
+// Teams Managers (Singleton)
+// ============================================================================
+
+const globalForTeams = global as unknown as {
+  teamStore: InMemoryTeamStore | undefined
+  auditLogger: InMemoryAuditLogger | undefined
+  teamManager: TeamManager | undefined
+  memberManager: MemberManager | undefined
+  resourceManager: ResourceManager | undefined
+  invitationManager: InvitationManager | undefined
+}
+
+// Initialize store and audit logger
+const teamStore = globalForTeams.teamStore ?? new InMemoryTeamStore()
+const auditLogger = globalForTeams.auditLogger ?? new InMemoryAuditLogger()
+
+if (!globalForTeams.teamStore) {
+  globalForTeams.teamStore = teamStore
+  globalForTeams.auditLogger = auditLogger
+}
+
+// Initialize managers
+const teamManager = globalForTeams.teamManager ?? new TeamManager(teamStore, auditLogger)
+const memberManager = globalForTeams.memberManager ?? new MemberManager(teamStore, auditLogger)
+const resourceManager = globalForTeams.resourceManager ?? new ResourceManager(teamStore, auditLogger)
+const invitationManager = globalForTeams.invitationManager ?? new InvitationManager(teamStore as any, auditLogger)
+
+if (!globalForTeams.teamManager) {
+  globalForTeams.teamManager = teamManager
+  globalForTeams.memberManager = memberManager
+  globalForTeams.resourceManager = resourceManager
+  globalForTeams.invitationManager = invitationManager
+}
 
 // ============================================================================
 // Teams API Routes
@@ -15,18 +64,34 @@ import { NextRequest, NextResponse } from 'next/server'
  */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const { searchParams } = new URL(request.url)
+  const userId = searchParams.get('userId')
   const limit = parseInt(searchParams.get('limit') || '10')
   const offset = parseInt(searchParams.get('offset') || '0')
 
-  return NextResponse.json({
-    teams: [],
-    pagination: {
-      limit,
-      offset,
-      total: 0,
-      hasMore: false
+  try {
+    // List teams for user or all teams
+    let teams: Team[]
+    if (userId) {
+      teams = await teamManager.listByUser(userId, { limit, offset })
+    } else {
+      teams = await teamManager.listAll({ limit, offset })
     }
-  })
+
+    return NextResponse.json({
+      teams: teams.map(formatTeamResponse),
+      pagination: {
+        limit,
+        offset,
+        total: teams.length,
+        hasMore: teams.length === limit
+      }
+    })
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Failed to list teams',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
 }
 
 /**
@@ -42,49 +107,25 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       }, { status: 400 })
     }
 
-    return NextResponse.json({
-      slug: body.name.toLowerCase().replace(/\s+/g, '-'),
-      name: body.name,
-      owner: body.owner || 'system',
-      createdAt: new Date().toISOString(),
-      members: [{
-        userId: body.owner || 'system',
-        roles: ['owner'],
-        joinedAt: new Date().toISOString()
-      }]
+    if (!body.owner) {
+      return NextResponse.json({
+        error: 'Owner ID is required'
+      }, { status: 400 })
+    }
+
+    // Create team using TeamManager
+    const team = await teamManager.create(body.name, body.owner, {
+      description: body.description,
+      slug: body.slug,
+      tier: body.tier || 'free',
+      ownerDisplayName: body.ownerDisplayName,
+      ownerEmail: body.ownerEmail
     })
+
+    return NextResponse.json(formatTeamResponse(team), { status: 201 })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to create team',
-      message: (error as Error).message
-    }, { status: 500 })
-  }
-}
-
-/**
- * GET /api/teams - List user's teams (legacy)
- */
-export async function GET_teams(request: NextRequest): Promise<NextResponse> {
-  try {
-    const { searchParams } = new URL(request.url)
-    const limit = parseInt(searchParams.get('limit') || '10')
-    const offset = parseInt(searchParams.get('offset') || '0')
-
-    // Return mock teams
-    const teams: any[] = []
-
-    return NextResponse.json({
-      teams,
-      pagination: {
-        limit,
-        offset,
-        total: teams.length,
-        hasMore: offset + teams.length < teams.length
-      }
-    })
-  } catch (error) {
-    return NextResponse.json({
-      error: 'Failed to list teams',
       message: (error as Error).message
     }, { status: 500 })
   }
@@ -97,17 +138,17 @@ export async function GET_team(request: NextRequest, { params }: { params: { slu
   try {
     const slug = params.slug
 
-    // Return mock team details
-    return NextResponse.json({
-      slug,
-      name: 'Example Team',
-      createdAt: '2026-01-01T00:00:00.000Z',
-      owner: 'user-id',
-      members: [],
-      settings: {
-        allowPublicSharing: false
-      }
-    })
+    // Get team by slug using TeamManager
+    const team = await teamManager.getBySlug(slug)
+
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
+
+    return NextResponse.json(formatTeamResponse(team))
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to get team',
@@ -117,34 +158,67 @@ export async function GET_team(request: NextRequest, { params }: { params: { slu
 }
 
 /**
- * POST /api/teams - Create team
+ * PUT /api/teams/:slug - Update team
  */
-export async function POST_teams(request: NextRequest): Promise<NextResponse> {
+export async function PUT_team(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
   try {
     const body = await request.json()
+    const slug = params.slug
 
-    // Validate team name
-    if (!body.name || body.name.length < 3 || body.name.length > 50) {
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
       return NextResponse.json({
-        error: 'Invalid team name (3-50 characters)'
-      }, { status: 400 })
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
     }
 
-    // Return created team
-    return NextResponse.json({
-      slug: body.name.toLowerCase().replace(/\s+/g, '-'),
+    // Update team using TeamManager
+    const updated = await teamManager.update(team.id, {
       name: body.name,
-      owner: body.owner || 'system',
-      createdAt: new Date().toISOString(),
-      members: [{
-        userId: body.owner || 'system',
-        roles: ['owner'],
-        joinedAt: new Date().toISOString()
-      }]
+      description: body.description,
+      settings: body.settings
+    }, body.actor || team.owner)
+
+    return NextResponse.json(formatTeamResponse(updated))
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Failed to update team',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
+}
+
+/**
+ * DELETE /api/teams/:slug - Delete team
+ */
+export async function DELETE_team(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
+  try {
+    const { searchParams } = new URL(request.url)
+    const actor = searchParams.get('actor') || ''
+    const slug = params.slug
+
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
+
+    // Delete team using TeamManager
+    await teamManager.delete(team.id, actor || team.owner)
+
+    return NextResponse.json({
+      deleted: true,
+      slug,
+      timestamp: new Date().toISOString()
     })
   } catch (error) {
     return NextResponse.json({
-      error: 'Failed to create team',
+      error: 'Failed to delete team',
       message: (error as Error).message
     }, { status: 500 })
   }
@@ -155,10 +229,23 @@ export async function POST_teams(request: NextRequest): Promise<NextResponse> {
  */
 export async function GET_members(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
   try {
-    // Return mock members
-    const members: any[] = []
+    const slug = params.slug
 
-    return NextResponse.json({ members })
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
+
+    // List members using MemberManager
+    const members = await memberManager.listMembers(team.id)
+
+    return NextResponse.json({
+      members: members.map(formatMemberResponse)
+    })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to list members',
@@ -173,6 +260,16 @@ export async function GET_members(request: NextRequest, { params }: { params: { 
 export async function POST_members(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
   try {
     const body = await request.json()
+    const slug = params.slug
+
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
 
     // Validate user ID and roles
     if (!body.userId || !body.roles || !Array.isArray(body.roles)) {
@@ -181,12 +278,16 @@ export async function POST_members(request: NextRequest, { params }: { params: {
       }, { status: 400 })
     }
 
-    // Return added member
-    return NextResponse.json({
-      userId: body.userId,
+    // Add member using MemberManager
+    const member = await memberManager.addMember(team.id, body.userId, {
       roles: body.roles,
-      joinedAt: new Date().toISOString()
+      status: 'active',
+      displayName: body.displayName,
+      email: body.email,
+      actor: body.actor || team.owner
     })
+
+    return NextResponse.json(formatMemberResponse(member), { status: 201 })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to add member',
@@ -200,9 +301,25 @@ export async function POST_members(request: NextRequest, { params }: { params: {
  */
 export async function DELETE_member(request: NextRequest, { params }: { params: { slug: string; id: string } }): Promise<NextResponse> {
   try {
-    // Return removal result
+    const { searchParams } = new URL(request.url)
+    const actor = searchParams.get('actor') || ''
+    const { slug, id } = params
+
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
+
+    // Remove member using MemberManager
+    await memberManager.removeMember(team.id, id, actor || team.owner)
+
     return NextResponse.json({
       removed: true,
+      memberId: id,
       timestamp: new Date().toISOString()
     })
   } catch (error) {
@@ -218,10 +335,23 @@ export async function DELETE_member(request: NextRequest, { params }: { params: 
  */
 export async function GET_resources(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
   try {
-    // Return mock resources
-    const resources: any[] = []
+    const slug = params.slug
 
-    return NextResponse.json({ resources })
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
+
+    // List resources using ResourceManager
+    const resources = await resourceManager.listResources(team.id)
+
+    return NextResponse.json({
+      resources: resources.map(formatResourceResponse)
+    })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to list resources',
@@ -236,6 +366,16 @@ export async function GET_resources(request: NextRequest, { params }: { params: 
 export async function POST_resources(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
   try {
     const body = await request.json()
+    const slug = params.slug
+
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
 
     // Validate resource
     if (!body.type || !body.resourceId || !body.name) {
@@ -244,12 +384,17 @@ export async function POST_resources(request: NextRequest, { params }: { params:
       }, { status: 400 })
     }
 
-    // Return shared resource
-    return NextResponse.json({
-      id: `res_${Date.now()}`,
-      ...body,
-      createdAt: new Date().toISOString()
+    // Share resource using ResourceManager
+    const resource = await resourceManager.shareResource(team.id, {
+      type: body.type,
+      resourceId: body.resourceId,
+      name: body.name,
+      description: body.description,
+      permissions: body.permissions || ['read'],
+      sharedBy: body.actor || team.owner
     })
+
+    return NextResponse.json(formatResourceResponse(resource), { status: 201 })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to share resource',
@@ -263,8 +408,25 @@ export async function POST_resources(request: NextRequest, { params }: { params:
  */
 export async function DELETE_resource(request: NextRequest, { params }: { params: { slug: string; id: string } }): Promise<NextResponse> {
   try {
+    const { searchParams } = new URL(request.url)
+    const actor = searchParams.get('actor') || ''
+    const { slug, id } = params
+
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
+
+    // Unshare resource using ResourceManager
+    await resourceManager.unshareResource(team.id, id, actor || team.owner)
+
     return NextResponse.json({
       unshared: true,
+      resourceId: id,
       timestamp: new Date().toISOString()
     })
   } catch (error) {
@@ -280,10 +442,23 @@ export async function DELETE_resource(request: NextRequest, { params }: { params
  */
 export async function GET_invitations(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
   try {
-    // Return mock invitations
-    const invitations: any[] = []
+    const slug = params.slug
 
-    return NextResponse.json({ invitations })
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
+
+    // List invitations using InvitationManager
+    const invitations = await invitationManager.list(team.id)
+
+    return NextResponse.json({
+      invitations: invitations.map(formatInvitationResponse)
+    })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to list invitations',
@@ -295,23 +470,36 @@ export async function GET_invitations(request: NextRequest, { params }: { params
 /**
  * POST /api/teams/:slug/invitations - Create invitation
  */
-export async function POST_invitations(request: NextRequest): Promise<NextResponse> {
+export async function POST_invitations(request: NextRequest, { params }: { params: { slug: string } }): Promise<NextResponse> {
   try {
     const body = await request.json()
+    const slug = params.slug
+
+    // Get team by slug
+    const team = await teamManager.getBySlug(slug)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found',
+        slug
+      }, { status: 404 })
+    }
 
     // Validate invitation
-    if (!body.email || !body.roles || body.expiresInDays) {
+    if (!body.email || !body.roles || !Array.isArray(body.roles)) {
       return NextResponse.json({
-        error: 'Email, roles, and expiry required'
+        error: 'Email and roles required'
       }, { status: 400 })
     }
 
-    // Return invitation
-    return NextResponse.json({
-      token: `inv_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
-      ...body,
-      createdAt: new Date().toISOString()
-    })
+    // Create invitation using InvitationManager
+    const invitation = await invitationManager.create(team.id, {
+      email: body.email,
+      roles: body.roles,
+      message: body.message,
+      expiresInSeconds: body.expiresInDays ? body.expiresInDays * 86400 : undefined
+    }, body.actor || team.owner)
+
+    return NextResponse.json(formatInvitationResponse(invitation), { status: 201 })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to create invitation',
@@ -325,14 +513,28 @@ export async function POST_invitations(request: NextRequest): Promise<NextRespon
  */
 export async function GET_invitation(request: NextRequest, { params }: { params: { token: string } }): Promise<NextResponse> {
   try {
-    // Return invitation details
-    return NextResponse.json({
-      token: params.token,
-      valid: true,
-      team: 'example-team',
-      roles: ['member'],
-      createdAt: '2026-01-01T00:00:00.000Z'
-    })
+    const token = params.token
+
+    // Find invitation by token
+    const invitation = await invitationManager.findByToken(token)
+
+    if (!invitation) {
+      return NextResponse.json({
+        error: 'Invalid or expired invitation',
+        token
+      }, { status: 404 })
+    }
+
+    // Check if expired
+    if (invitation.expiresAt < new Date()) {
+      return NextResponse.json({
+        error: 'Invitation has expired',
+        token,
+        expiredAt: invitation.expiresAt.toISOString()
+      }, { status: 410 })
+    }
+
+    return NextResponse.json(formatInvitationResponse(invitation))
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to get invitation',
@@ -346,19 +548,155 @@ export async function GET_invitation(request: NextRequest, { params }: { params:
  */
 export async function POST_accept(request: NextRequest, { params }: { params: { token: string } }): Promise<NextResponse> {
   try {
-    // Return acceptance result
+    const body = await request.json()
+    const token = params.token
+
+    // Accept invitation using InvitationManager
+    const { team, member } = await invitationManager.accept(token, body.userId, {
+      displayName: body.displayName,
+      email: body.email,
+      avatarUrl: body.avatarUrl
+    })
+
     return NextResponse.json({
       joined: true,
-      member: {
-        userId: 'new-user-id',
-        roles: ['member'],
-        joinedAt: new Date().toISOString()
-      }
+      team: formatTeamResponse(team),
+      member: formatMemberResponse(member)
     })
   } catch (error) {
     return NextResponse.json({
       error: 'Failed to accept invitation',
       message: (error as Error).message
     }, { status: 500 })
+  }
+}
+
+/**
+ * POST /api/invitations/:token/decline - Decline invitation
+ */
+export async function POST_decline(request: NextRequest, { params }: { params: { token: string } }): Promise<NextResponse> {
+  try {
+    const body = await request.json()
+    const token = params.token
+
+    // Decline invitation using InvitationManager
+    await invitationManager.decline(token, body.userId)
+
+    return NextResponse.json({
+      declined: true,
+      timestamp: new Date().toISOString()
+    })
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Failed to decline invitation',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
+}
+
+/**
+ * Check permissions for a user on a resource
+ */
+export async function POST_check_permission(request: NextRequest): Promise<NextResponse> {
+  try {
+    const body = await request.json()
+
+    if (!body.teamId || !body.userId || !body.resource || !body.action) {
+      return NextResponse.json({
+        error: 'teamId, userId, resource, and action required'
+      }, { status: 400 })
+    }
+
+    // Get team
+    const team = await teamManager.get(body.teamId)
+    if (!team) {
+      return NextResponse.json({
+        error: 'Team not found'
+      }, { status: 404 })
+    }
+
+    // Check permission using PermissionChecker
+    const checker = new PermissionChecker()
+    const result = await checker.check({
+      team,
+      userId: body.userId,
+      resource: body.resource,
+      action: body.action,
+      context: body.context
+    })
+
+    return NextResponse.json({
+      allowed: result.allowed,
+      reason: result.reason,
+      timestamp: new Date().toISOString()
+    })
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Permission check failed',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
+}
+
+// ============================================================================
+// Response Formatters
+// ============================================================================
+
+function formatTeamResponse(team: Team) {
+  return {
+    id: team.id,
+    slug: team.slug,
+    name: team.name,
+    description: team.description,
+    owner: team.owner,
+    createdAt: team.createdAt.toISOString(),
+    updatedAt: team.updatedAt.toISOString(),
+    tier: team.tier,
+    active: team.active,
+    memberCount: team.members.filter(m => m.status === 'active').length,
+    settings: team.settings
+  }
+}
+
+function formatMemberResponse(member: TeamMember) {
+  return {
+    id: member.id,
+    userId: member.userId,
+    roles: member.roles,
+    status: member.status,
+    joinedAt: member.joinedAt.toISOString(),
+    lastActive: member.lastActive.toISOString(),
+    displayName: member.metadata?.displayName,
+    email: member.metadata?.email,
+    avatarUrl: member.metadata?.avatarUrl
+  }
+}
+
+function formatResourceResponse(resource: SharedResource) {
+  return {
+    id: resource.id,
+    type: resource.type,
+    resourceId: resource.resourceId,
+    name: resource.name,
+    description: resource.description,
+    permissions: resource.permissions,
+    sharedBy: resource.sharedBy,
+    createdAt: resource.createdAt.toISOString(),
+    updatedAt: resource.updatedAt.toISOString()
+  }
+}
+
+function formatInvitationResponse(invitation: Invitation) {
+  return {
+    id: invitation.id,
+    token: invitation.token,
+    email: invitation.email,
+    roles: invitation.roles,
+    status: invitation.status,
+    invitedBy: invitation.invitedBy,
+    message: invitation.message,
+    createdAt: invitation.createdAt.toISOString(),
+    expiresAt: invitation.expiresAt.toISOString(),
+    respondedAt: invitation.respondedAt?.toISOString()
   }
 }

@@ -2,21 +2,44 @@
  * PCP Storage API Routes
  *
  * Next.js API routes for storage operations
+ * Wired to @pcp/storage package
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import {
+  StorageManager,
+  MemoryAdapter,
+  StorageValidator,
+  type PCPFile,
+  type StorageResult,
+  type StorageHealth
+} from '@pcp/storage'
+
+// ============================================================================
+// In-Memory Storage Instance (for demo)
+// ============================================================================
+
+// Create a singleton storage manager with memory adapter for demo purposes
+// In production, this would use S3Adapter, R2Adapter, or FilesystemAdapter
+const globalForStorage = global as unknown as { storageManager: StorageManager | undefined }
+
+const storageManager = globalForStorage.storageManager ?? new StorageManager()
+if (!globalForStorage.storageManager) {
+  // Register memory adapter as default for demo
+  storageManager.registerProvider('default', new MemoryAdapter())
+  storageManager.registerProvider('memory', new MemoryAdapter())
+  globalForStorage.storageManager = storageManager
+}
+
+const validator = new StorageValidator()
 
 // ============================================================================
 // Types
 // ============================================================================
 
-interface PCPFile {
-  id: string
-  pcp: string
-  metadata: any
-  personality: any
-  createdAt: string
-  updatedAt: string
+interface PCPFileWithMeta extends PCPFile {
+  createdAt?: string
+  updatedAt?: string
 }
 
 // ============================================================================
@@ -37,7 +60,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       'DELETE /api/storage/files/:id',
       'GET /api/storage/sync',
       'GET /api/storage/health',
-    ]
+    ],
+    providers: ['memory', 'default']
   })
 }
 
@@ -59,11 +83,10 @@ export async function GET_files(request: NextRequest): Promise<NextResponse> {
     const { searchParams } = new URL(request.url)
     const limit = parseInt(searchParams.get('limit') || '50')
     const offset = parseInt(searchParams.get('offset') || '0')
-    const sort = searchParams.get('sort') || 'updated'
+    const provider = searchParams.get('provider') || undefined
 
-    // Return list of files
-    // This would integrate with storage package
-    const files: PCPFile[] = []
+    // List files using storage manager
+    const files = await storageManager.list({ limit, offset }, provider)
 
     return NextResponse.json({
       files,
@@ -71,7 +94,7 @@ export async function GET_files(request: NextRequest): Promise<NextResponse> {
         limit,
         offset,
         total: files.length,
-        hasMore: offset + files.length < files.length
+        hasMore: files.length === limit
       }
     })
   } catch (error) {
@@ -88,9 +111,11 @@ export async function GET_files(request: NextRequest): Promise<NextResponse> {
 export async function GET_file(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {
     const fileId = params.id
+    const { searchParams } = new URL(request.url)
+    const provider = searchParams.get('provider') || undefined
 
-    // This would integrate with storage package
-    const file: PCPFile | null = null
+    // Read file using storage manager
+    const file = await storageManager.read(fileId, provider)
 
     if (!file) {
       return NextResponse.json({
@@ -114,6 +139,8 @@ export async function GET_file(request: NextRequest, { params }: { params: { id:
 export async function POST_files(request: NextRequest): Promise<NextResponse> {
   try {
     const body = await request.json()
+    const { searchParams } = new URL(request.url)
+    const provider = searchParams.get('provider') || undefined
 
     // Validate PCP file
     if (!body.pcp || !body.id) {
@@ -123,11 +150,28 @@ export async function POST_files(request: NextRequest): Promise<NextResponse> {
       }, { status: 400 })
     }
 
-    // This would integrate with storage package
-    const file = body
+    // Use storage validator to validate the file
+    const validation = validator.validateFile(body)
+    if (!validation.valid) {
+      return NextResponse.json({
+        error: 'Invalid PCP file structure',
+        errors: validation.errors
+      }, { status: 400 })
+    }
+
+    // Add timestamps if not present
+    const file: PCPFileWithMeta = {
+      ...body,
+      createdAt: body.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }
+
+    // Write file using storage manager
+    const result: StorageResult = await storageManager.write(file, provider)
 
     return NextResponse.json({
       file,
+      result,
       created: true,
       message: 'File created successfully'
     }, { status: 201 })
@@ -146,12 +190,32 @@ export async function PUT_file(request: NextRequest, { params }: { params: { id:
   try {
     const fileId = params.id
     const body = await request.json()
+    const { searchParams } = new URL(request.url)
+    const provider = searchParams.get('provider') || undefined
 
-    // This would integrate with storage package
-    const file = body
+    // Check if file exists
+    const existing = await storageManager.read(fileId, provider)
+    if (!existing) {
+      return NextResponse.json({
+        error: 'File not found',
+        fileId
+      }, { status: 404 })
+    }
+
+    // Merge updates with existing file
+    const file: PCPFileWithMeta = {
+      ...existing,
+      ...body,
+      id: fileId, // Preserve original ID
+      updatedAt: new Date().toISOString()
+    }
+
+    // Write updated file
+    const result = await storageManager.write(file, provider)
 
     return NextResponse.json({
       file,
+      result,
       updated: true
     })
   } catch (error) {
@@ -168,12 +232,24 @@ export async function PUT_file(request: NextRequest, { params }: { params: { id:
 export async function DELETE_file(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {
     const fileId = params.id
+    const { searchParams } = new URL(request.url)
+    const provider = searchParams.get('provider') || undefined
 
-    // This would integrate with storage package
-    const success = true
+    // Check if file exists
+    const existing = await storageManager.read(fileId, provider)
+    if (!existing) {
+      return NextResponse.json({
+        error: 'File not found',
+        fileId
+      }, { status: 404 })
+    }
+
+    // Delete file using storage manager
+    const success = await storageManager.delete(fileId, provider)
 
     return NextResponse.json({
       success,
+      fileId,
       message: 'File deleted successfully'
     })
   } catch (error) {
@@ -189,10 +265,13 @@ export async function DELETE_file(request: NextRequest, { params }: { params: { 
  */
 export async function GET_sync(request: NextRequest): Promise<NextResponse> {
   try {
-    // This would trigger a sync operation
+    // This would trigger a sync operation using @pcp/sync
+    // For now, return sync status
     return NextResponse.json({
       message: 'Sync triggered',
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
+      status: 'pending',
+      note: 'Connect @pcp/sync for full sync functionality'
     })
   } catch (error) {
     return NextResponse.json({
@@ -207,18 +286,46 @@ export async function GET_sync(request: NextRequest): Promise<NextResponse> {
  */
 export async function GET_health(request: NextRequest): Promise<NextResponse> {
   try {
-    // This would check storage health
-    const health = {
-      status: 'healthy',
-      providers: ['local', 's3', 'cloudflare'],
-      timestamp: new Date().toISOString()
-    }
+    const { searchParams } = new URL(request.url)
+    const provider = searchParams.get('provider') || undefined
 
-    return NextResponse.json(health)
+    // Health check using storage manager
+    const health: StorageHealth = await storageManager.healthCheck(provider)
+
+    return NextResponse.json({
+      status: health.status,
+      providers: ['memory', 'default'],
+      latency: health.latency,
+      details: health.details,
+      timestamp: new Date().toISOString()
+    })
   } catch (error) {
     return NextResponse.json({
       status: 'unhealthy',
       error: (error as Error).message
+    }, { status: 500 })
+  }
+}
+
+/**
+ * GET /api/storage/exists/:id - Check if file exists
+ */
+export async function GET_exists(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
+  try {
+    const fileId = params.id
+    const { searchParams } = new URL(request.url)
+    const provider = searchParams.get('provider') || undefined
+
+    const exists = await storageManager.exists(fileId, provider)
+
+    return NextResponse.json({
+      fileId,
+      exists
+    })
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Failed to check file existence',
+      message: (error as Error).message
     }, { status: 500 })
   }
 }

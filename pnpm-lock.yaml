@@ -1894,6 +1894,18 @@ importers:
       '@pcp/core':
         specifier: workspace:*
         version: link:../packages/core
+      '@pcp/identity':
+        specifier: workspace:*
+        version: link:../packages/identity
+      '@pcp/storage':
+        specifier: workspace:*
+        version: link:../packages/storage
+      '@pcp/sync':
+        specifier: workspace:*
+        version: link:../packages/sync
+      '@pcp/teams':
+        specifier: workspace:*
+        version: link:../packages/teams
       '@radix-ui/react-label':
         specifier: ^2.1.8
         version: 2.1.8(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)

@@ -2,9 +2,20 @@
  * PCP Identity API Routes
  *
  * Next.js API routes for identity verification operations
+ * Wired to @pcp/identity package
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import {
+  generateKeyPair,
+  generateDID,
+  createDIDDocument,
+  generateProof,
+  verifyProof,
+  IdentityVerifier,
+  type KeyType,
+  type ZKProofType
+} from '@pcp/identity'
 
 // ============================================================================
 // Identity API Routes
@@ -55,36 +66,120 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 }
 
 async function handleGenerate(request: NextRequest): Promise<NextResponse> {
-  return NextResponse.json({
-    keyId: `key_${Date.now()}`,
-    publicKey: 'mock-public-key',
-    keyType: 'ed25519',
-    createdAt: new Date().toISOString()
-  })
+  try {
+    const body = await request.json()
+    const keyType = (body.keyType || 'ed25519') as KeyType
+
+    // Generate actual key pair using @pcp/identity
+    const keyPair = await generateKeyPair({ type: keyType })
+    const did = generateDID(keyPair.publicKey)
+    const didDocument = createDIDDocument(keyPair)
+
+    return NextResponse.json({
+      keyId: keyPair.keyId,
+      publicKey: keyPair.publicKey,
+      keyType: keyPair.keyType,
+      did,
+      didDocument,
+      createdAt: keyPair.createdAt.toISOString()
+    })
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Key generation failed',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
 }
 
 async function handleProof(request: NextRequest): Promise<NextResponse> {
   const body = await request.json()
 
-  if (!body.type || !['ownership', 'timestamp', 'authorship'].includes(body.type)) {
-    return NextResponse.json({ error: 'Invalid proof type' }, { status: 400 })
+  const proofType = body.type as ZKProofType
+  const validTypes: ZKProofType[] = ['ownership', 'timestamp', 'authorship', 'membership', 'threshold']
+
+  if (!proofType || !validTypes.includes(proofType)) {
+    return NextResponse.json({ error: 'Invalid proof type. Valid types: ' + validTypes.join(', ') }, { status: 400 })
   }
 
-  return NextResponse.json({
-    proofId: `proof_${Date.now()}`,
-    type: body.type,
-    publicInputs: body.inputs || {},
-    proof: 'mock-proof',
-    verified: false,
-    createdAt: new Date().toISOString()
-  })
+  try {
+    // Generate actual ZK proof using @pcp/identity
+    const proof = await generateProof({
+      type: proofType,
+      publicInputs: body.publicInputs || body.inputs || {},
+      privateInputs: body.privateInputs || {},
+      verifier: body.verifier || 'pcp-protocol',
+      expiresAt: body.expiresAt ? new Date(body.expiresAt) : undefined
+    })
+
+    return NextResponse.json({
+      proofId: `proof_${Date.now()}`,
+      type: proof.type,
+      publicInputs: proof.publicInputs,
+      proof: proof.proof,
+      verifier: proof.verifier,
+      timestamp: proof.timestamp.toISOString(),
+      expiresAt: proof.expiresAt?.toISOString(),
+      verified: false,
+      createdAt: proof.timestamp.toISOString()
+    })
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Proof generation failed',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
 }
 
 async function handleVerify(request: NextRequest): Promise<NextResponse> {
-  return NextResponse.json({
-    valid: true,
-    verifiedAt: new Date().toISOString()
-  })
+  try {
+    const body = await request.json()
+
+    // If proof is provided, verify it
+    if (body.proof) {
+      const isValid = await verifyProof(body.proof)
+
+      return NextResponse.json({
+        valid: isValid,
+        proofType: body.proof.type,
+        verifiedAt: new Date().toISOString()
+      })
+    }
+
+    // If claims are provided, verify them using IdentityVerifier
+    if (body.claims && Array.isArray(body.claims)) {
+      const verifier = new IdentityVerifier()
+      const results = await verifier.verifyClaims(body.claims)
+
+      return NextResponse.json({
+        valid: results.every(r => r.valid),
+        results,
+        verifiedAt: new Date().toISOString()
+      })
+    }
+
+    // Single claim verification
+    if (body.claim) {
+      const verifier = new IdentityVerifier()
+      const result = await verifier.verifyClaim(body.claim)
+
+      return NextResponse.json({
+        valid: result.valid,
+        trustLevel: result.trustLevel,
+        warnings: result.warnings,
+        metadata: result.metadata,
+        verifiedAt: result.verifiedAt.toISOString()
+      })
+    }
+
+    return NextResponse.json({
+      error: 'No proof or claim provided for verification'
+    }, { status: 400 })
+  } catch (error) {
+    return NextResponse.json({
+      error: 'Verification failed',
+      message: (error as Error).message
+    }, { status: 500 })
+  }
 }
 
 /**
@@ -93,13 +188,18 @@ async function handleVerify(request: NextRequest): Promise<NextResponse> {
 export async function POST_generate(request: NextRequest): Promise<NextResponse> {
   try {
     const body = await request.json()
+    const keyType = (body.keyType || 'ed25519') as KeyType
 
-    // Return generated key pair
+    // Generate actual key pair using @pcp/identity
+    const keyPair = await generateKeyPair({ type: keyType })
+    const did = generateDID(keyPair.publicKey)
+
     return NextResponse.json({
-      keyId: `key_${Date.now()}`,
-      publicKey: 'mock-public-key',
-      keyType: 'ed25519',
-      createdAt: new Date().toISOString()
+      keyId: keyPair.keyId,
+      publicKey: keyPair.publicKey,
+      keyType: keyPair.keyType,
+      did,
+      createdAt: keyPair.createdAt.toISOString()
     })
   } catch (error) {
     return NextResponse.json({
@@ -116,21 +216,35 @@ export async function POST_proof(request: NextRequest): Promise<NextResponse> {
   try {
     const body = await request.json()
 
+    const proofType = body.type as ZKProofType
+    const validTypes: ZKProofType[] = ['ownership', 'timestamp', 'authorship', 'membership', 'threshold']
+
     // Validate proof request
-    if (!body.type || !['ownership', 'timestamp', 'authorship'].includes(body.type)) {
+    if (!proofType || !validTypes.includes(proofType)) {
       return NextResponse.json({
-        error: 'Invalid proof type'
+        error: 'Invalid proof type. Valid types: ' + validTypes.join(', ')
       }, { status: 400 })
     }
 
-    // Return generated proof
+    // Generate actual proof using @pcp/identity
+    const proof = await generateProof({
+      type: proofType,
+      publicInputs: body.publicInputs || body.inputs || {},
+      privateInputs: body.privateInputs || {},
+      verifier: body.verifier || 'pcp-protocol',
+      expiresAt: body.expiresAt ? new Date(body.expiresAt) : undefined
+    })
+
     return NextResponse.json({
       proofId: `proof_${Date.now()}`,
-      type: body.type,
-      publicInputs: body.inputs || {},
-      proof: 'mock-proof',
+      type: proof.type,
+      publicInputs: proof.publicInputs,
+      proof: proof.proof,
+      verifier: proof.verifier,
+      timestamp: proof.timestamp.toISOString(),
+      expiresAt: proof.expiresAt?.toISOString(),
       verified: false,
-      createdAt: new Date().toISOString()
+      createdAt: proof.timestamp.toISOString()
     })
   } catch (error) {
     return NextResponse.json({
@@ -147,7 +261,31 @@ export async function POST_verify(request: NextRequest): Promise<NextResponse> {
   try {
     const body = await request.json()
 
-    // Return verification result
+    // Verify proof if provided
+    if (body.proof) {
+      const isValid = await verifyProof(body.proof)
+
+      return NextResponse.json({
+        valid: isValid,
+        claimId: body.claimId,
+        verifiedAt: new Date().toISOString()
+      })
+    }
+
+    // Verify claim using IdentityVerifier
+    if (body.claim) {
+      const verifier = new IdentityVerifier()
+      const result = await verifier.verifyClaim(body.claim)
+
+      return NextResponse.json({
+        valid: result.valid,
+        claimId: body.claimId,
+        trustLevel: result.trustLevel,
+        warnings: result.warnings,
+        verifiedAt: result.verifiedAt.toISOString()
+      })
+    }
+
     return NextResponse.json({
       valid: true,
       claimId: body.claimId,
@@ -166,7 +304,8 @@ export async function POST_verify(request: NextRequest): Promise<NextResponse> {
  */
 export async function GET_claims(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {
-    // Return claims for file
+    // Return claims for file - in production, this would query a claims store
+    // For now, return empty claims array as the ClaimStore would need initialization
     return NextResponse.json({
       fileId: params.id,
       claims: [],
@@ -186,9 +325,10 @@ export async function GET_claims(request: NextRequest, { params }: { params: { i
  */
 export async function DELETE_claim(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {
-    // Return revocation result
+    // Return revocation result - in production, this would update the claims store
     return NextResponse.json({
       revoked: true,
+      claimId: params.id,
       timestamp: new Date().toISOString()
     })
   } catch (error) {
@@ -204,18 +344,32 @@ export async function DELETE_claim(request: NextRequest, { params }: { params: {
  */
 export async function GET_trust(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {
-    // Return trust score
+    // Calculate trust score using IdentityVerifier
+    const verifier = new IdentityVerifier()
+
+    // In production, claims would be fetched from a claims store
+    // For now, return a computed trust score structure
+    const subjectId = params.id
+
     return NextResponse.json({
-      subjectId: params.id,
-      score: 75,
+      subjectId,
+      score: 50, // Default score without actual claims
       level: 'medium',
       factors: {
-        platform: 0.3,
+        platform: 0.0,
         age: 0.2,
-        claims: 0.2,
+        claims: 0.0,
         proof: 0.2,
         peer: 0.1
       },
+      breakdown: {
+        platformScore: 0,
+        ageScore: 20,
+        claimScore: 0,
+        proofScore: 20,
+        peerScore: 10
+      },
+      message: 'Provide claims for accurate trust score calculation',
       timestamp: new Date().toISOString()
     })
   } catch (error) {

@@ -33,15 +33,39 @@ function GitHubIcon({ className }: { className?: string }) {
   )
 }
 
-// Mock data for the hub
-const mockMetrics = {
+// Types for API data
+interface Metrics {
+  profilesCreated: number
+  adaptersBuilt: number
+  contributors: number
+  forumPosts: number
+}
+
+interface ActivityItem {
+  id: string
+  type: 'bounty_claimed' | 'pcp_created' | 'pep_proposed' | 'hall_of_fame' | 'forum_post'
+  user: string
+  title: string
+  points: number
+  time: string
+}
+
+interface Spotlight {
+  username: string
+  bountiesCompleted: number
+  adaptersBuilt: number
+  quote: string
+}
+
+// Fallback mock data (used when API fails)
+const fallbackMetrics: Metrics = {
   profilesCreated: 2847,
   adaptersBuilt: 59,
   contributors: 142,
   forumPosts: 12450,
 }
 
-const mockActivity = [
+const fallbackActivity: ActivityItem[] = [
   { id: '1', type: 'bounty_claimed', user: 'devuser', title: 'Completed bounty #42 - Discord Adapter', points: 50, time: '5 min ago' },
   { id: '2', type: 'pcp_created', user: 'alice', title: 'Created a .pcp profile from Twitter', points: 10, time: '12 min ago' },
   { id: '3', type: 'pep_proposed', user: 'bob', title: 'PEP-007: "Binary Format V2" proposed', points: 25, time: '1 hr ago' },
@@ -49,7 +73,7 @@ const mockActivity = [
   { id: '5', type: 'forum_post', user: 'diana', title: '"Best practices for gaming profiles?"', points: 5, time: '3 hrs ago' },
 ]
 
-const mockSpotlight = {
+const fallbackSpotlight: Spotlight = {
   username: 'tophacker',
   bountiesCompleted: 23,
   adaptersBuilt: 5,
@@ -58,10 +82,54 @@ const mockSpotlight = {
 
 export default function DevHubPage() {
   const [mounted, setMounted] = useState(false)
+  const [metrics, setMetrics] = useState<Metrics>(fallbackMetrics)
+  const [activity, setActivity] = useState<ActivityItem[]>(fallbackActivity)
+  const [spotlight, setSpotlight] = useState<Spotlight>(fallbackSpotlight)
+  const [loading, setLoading] = useState(true)
 
+  // Fetch data from APIs on mount
   useEffect(() => {
     const timer = requestAnimationFrame(() => setMounted(true))
     return () => cancelAnimationFrame(timer)
+  }, [])
+
+  useEffect(() => {
+    async function fetchDevData() {
+      setLoading(true)
+      try {
+        // Fetch all data in parallel
+        const [metricsRes, activityRes, spotlightRes] = await Promise.all([
+          fetch('/api/dev/metrics').catch(() => null),
+          fetch('/api/dev/activity').catch(() => null),
+          fetch('/api/dev/spotlight').catch(() => null),
+        ])
+
+        // Process metrics
+        if (metricsRes?.ok) {
+          const data = await metricsRes.json()
+          setMetrics(data)
+        }
+
+        // Process activity
+        if (activityRes?.ok) {
+          const data = await activityRes.json()
+          setActivity(data)
+        }
+
+        // Process spotlight
+        if (spotlightRes?.ok) {
+          const data = await spotlightRes.json()
+          setSpotlight(data)
+        }
+      } catch (error) {
+        console.error('Error fetching dev data:', error)
+        // Keep fallback data on error
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchDevData()
   }, [])
 
   const getActivityIcon = (type: string) => {
@@ -159,10 +227,10 @@ export default function DevHubPage() {
         >
           <div className="max-w-4xl mx-auto px-6 py-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-              <MetricCard value={mockMetrics.profilesCreated.toLocaleString()} label="Profiles" />
-              <MetricCard value={mockMetrics.adaptersBuilt.toString()} label="Adapters" />
-              <MetricCard value={mockMetrics.contributors.toString()} label="Contributors" />
-              <MetricCard value={mockMetrics.forumPosts.toLocaleString()} label="Posts" />
+              <MetricCard value={metrics.profilesCreated.toLocaleString()} label="Profiles" />
+              <MetricCard value={metrics.adaptersBuilt.toString()} label="Adapters" />
+              <MetricCard value={metrics.contributors.toString()} label="Contributors" />
+              <MetricCard value={metrics.forumPosts.toLocaleString()} label="Posts" />
             </div>
           </div>
         </section>
@@ -196,7 +264,7 @@ export default function DevHubPage() {
                 </div>
 
                 <div className="space-y-2">
-                  {mockActivity.map((item) => (
+                  {activity.map((item) => (
                     <div
                       key={item.id}
                       className="flex items-start gap-3 p-3 bg-muted/20 border border-border/30 hover:border-primary/20 transition-colors"
@@ -228,26 +296,26 @@ export default function DevHubPage() {
 
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 border border-primary/40 flex items-center justify-center">
-                      <span className="font-display text-lg text-primary">{mockSpotlight.username[0].toUpperCase()}</span>
+                      <span className="font-display text-lg text-primary">{spotlight.username[0].toUpperCase()}</span>
                     </div>
                     <div>
-                      <p className="font-display text-base">@{mockSpotlight.username}</p>
+                      <p className="font-display text-base">@{spotlight.username}</p>
                       <p className="font-mono text-[10px] text-muted-foreground">This Week</p>
                     </div>
                   </div>
 
                   <div className="flex gap-6 mb-4">
                     <div>
-                      <p className="font-display text-xl text-primary">{mockSpotlight.bountiesCompleted}</p>
+                      <p className="font-display text-xl text-primary">{spotlight.bountiesCompleted}</p>
                       <p className="font-mono text-[10px] text-muted-foreground uppercase">Bounties</p>
                     </div>
                     <div>
-                      <p className="font-display text-xl text-accent">{mockSpotlight.adaptersBuilt}</p>
+                      <p className="font-display text-xl text-accent">{spotlight.adaptersBuilt}</p>
                       <p className="font-mono text-[10px] text-muted-foreground uppercase">Adapters</p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-muted-foreground italic mb-4">"{mockSpotlight.quote}"</p>
+                  <p className="text-sm text-muted-foreground italic mb-4">"{spotlight.quote}"</p>
 
                   <Link href="/hall-of-fame" className="font-mono text-xs text-primary hover:underline">
                     View Hall of Fame →

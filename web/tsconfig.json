@@ -19,7 +19,15 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@pcp/identity": ["../packages/identity/src"],
+      "@pcp/identity/*": ["../packages/identity/src/*"],
+      "@pcp/storage": ["../packages/storage/src"],
+      "@pcp/storage/*": ["../packages/storage/src/*"],
+      "@pcp/sync": ["../packages/sync/src"],
+      "@pcp/sync/*": ["../packages/sync/src/*"],
+      "@pcp/teams": ["../packages/teams/src"],
+      "@pcp/teams/*": ["../packages/teams/src/*"]
     }
   },
   "include": [

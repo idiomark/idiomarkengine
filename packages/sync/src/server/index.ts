@@ -6,7 +6,7 @@
  */
 
 import { EventEmitter } from 'events'
-import { createServer } from 'http'
+import { createServer, IncomingMessage } from 'http'
 import { WebSocketServer, WebSocket } from 'ws'
 
 import type {
@@ -66,8 +66,8 @@ export class SyncServer extends EventEmitter {
     // Create HTTP server for WebSocket upgrade
     this.httpServer = createServer((req, res) => {
       // Upgrade WebSocket requests
-      if (req.url?.endsWith?.(path) || '/') && req.headers?.upgrade?.toLowerCase() === 'websocket') {
-        this.handleUpgrade(req, res.socket, req.headers)
+      if ((req.url?.endsWith?.(path || '/') && req.headers?.upgrade?.toLowerCase() === 'websocket')) {
+        this.handleUpgrade(req, res.socket!, req.headers)
         return
       }
 
