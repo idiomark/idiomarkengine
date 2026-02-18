@@ -1,26 +1,43 @@
 'use client'
 
+/**
+ * Bounties Page
+ *
+ * Matches the "Digital Archaeology" aesthetic of the homepage.
+ * Displays available bounties, stats, and filters.
+ */
+
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
-import { BountyCard } from '@/components/bounties/bounty-card'
-import { StatsCard } from '@/components/bounties/stats-card'
-import { ContributorBadge } from '@/components/bounties/contributor-badge'
-import { ActivityFeed } from '@/components/bounties/activity-feed'
+import Link from 'next/link'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { getAllBounties, getBountyStats, getAllCategories, getAllTags, mockStats, mockActivity } from '@/lib/bounty-data'
+import { BountyCard } from '@/components/bounties/bounty-card'
+import { getAllBounties, getBountyStats, getAllCategories, getAllTags, mockStats } from '@/lib/bounty-data'
 import type { Bounty, BountyFilters } from '@/lib/bounty-types'
-import { Search, Filter, Trophy, TrendingUp, Users, Zap, Code2, X, Loader2 } from 'lucide-react'
+import { Search, Zap, Code2, X, ChevronRight, Bug } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+// GitHub icon SVG
+function GitHubIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+    </svg>
+  )
+}
 
 export default function BountiesPage() {
-  const router = useRouter()
+  const [mounted, setMounted] = useState(false)
   const [filters, setFilters] = useState<BountyFilters>({})
   const [searchQuery, setSearchQuery] = useState('')
-  const [activeTab, setActiveTab] = useState<'all' | 'claimed' | 'completed'>('all')
   const [bounties, setBounties] = useState<Bounty[]>([])
   const [stats, setStats] = useState(mockStats)
   const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const timer = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(timer)
+  }, [])
 
   useEffect(() => {
     async function loadData() {
@@ -47,364 +64,205 @@ export default function BountiesPage() {
 
   const categories = getAllCategories()
   const tags = getAllTags()
-
   const hasActiveFilters = Object.keys(filters).length > 0 || searchQuery.length > 0
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background relative">
+      {/* Grain texture overlay */}
+      <div className="grain-overlay" />
+
       <Navigation />
 
-      {/* Marquee Banner */}
-      <div className="overflow-hidden border-b-2 border-foreground bg-accent flex items-center">
-        <div className="marquee whitespace-nowrap font-mono-display text-sm font-medium py-2">
-          <span className="mx-8">★ BUILD ADAPTERS • EARN PCP SCORE</span>
-          <span className="mx-8">★ OPEN SOURCE • COMMUNITY DRIVEN</span>
-          <span className="mx-8">★ 30+ PLATFORMS • INFINITE POSSIBILITIES</span>
-          <span className="mx-8">★ BUILD ADAPTERS • EARN PCP SCORE</span>
-          <span className="mx-8">★ OPEN SOURCE • COMMUNITY DRIVEN</span>
-          <span className="mx-8">★ 30+ PLATFORMS • INFINITE POSSIBILITIES</span>
-        </div>
-      </div>
+      <main className="flex-1 pt-20 md:pt-24">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 archive-grid opacity-20" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-      <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-12">
-        {/* Loading State */}
-        {loading ? (
-          <div className="flex flex-col items-center justify-center py-32">
-            <Loader2 className="w-12 h-12 text-primary animate-spin" />
-            <p className="font-mono-display text-sm text-muted-foreground mt-4">
-              LOADING_REGISTRY_DATA
+          <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
+            {/* Badge */}
+            <div
+              className={cn(
+                "inline-flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 mb-8 transition-all duration-700",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              <Zap className="w-3 h-3 text-primary" strokeWidth={1.5} />
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary">Bounty Program</span>
+            </div>
+
+            {/* Headline */}
+            <h1
+              className={cn(
+                "text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.05] tracking-tight transition-all duration-700 delay-100",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Build. Ship.
+              <br />
+              <span className="text-primary italic">Earn.</span>
+            </h1>
+
+            {/* Subheadline */}
+            <p
+              className={cn(
+                "text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-10 font-light transition-all duration-700 delay-200",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Create adapters for your favorite platforms.
+              Get rewarded with PCP Score.
             </p>
           </div>
-        ) : (
-          <>
-        {/* Header */}
-        <section className="mb-12 animate-entry">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="lab-badge">
-              <span>BOUNTY</span>
-              <span className="w-2 h-2 bg-foreground animate-pulse"></span>
-              <span>PROGRAM</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-accent animate-pulse"></div>
-              <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                ACTIVE
-              </span>
-            </div>
-          </div>
+        </section>
 
-          <div className="grid md:grid-cols-2 gap-8 items-start">
-            <div>
-              <h1 className="font-display text-5xl md:text-7xl font-bold leading-[0.9] tracking-tight mb-4">
-                Build.<br />
-                <span className="text-accent px-2 bg-foreground">Ship.</span><br />
-                Earn.
-              </h1>
-              <p className="font-display text-xl text-muted-foreground max-w-md leading-relaxed">
-                Create adapters for your favorite platforms. Get rewarded with PCP Score.
-                <span className="text-foreground font-semibold"> Join the pioneers.</span>
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="brutal-border bg-secondary p-6 sharp-shadow">
-                <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                  [ TOTAL_POOL ]
-                </div>
-                <div className="font-display text-4xl font-bold">
-                  {stats.totalPointsPool.toLocaleString()}
-                </div>
-                <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                  PCP SCORE
-                </div>
-              </div>
-              <div className="brutal-border bg-secondary p-6 sharp-shadow">
-                <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                  [ ACTIVE ]
-                </div>
-                <div className="font-display text-4xl font-bold text-accent">
-                  {stats.activeBounties}
-                </div>
-                <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                  BOUNTIES
-                </div>
-              </div>
-              <div className="brutal-border bg-secondary p-6 sharp-shadow">
-                <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                  [ SHIPPED ]
-                </div>
-                <div className="font-display text-4xl font-bold">
-                  {stats.completedAdapters}
-                </div>
-                <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                  ADAPTERS
-                </div>
-              </div>
-              <div className="brutal-border bg-secondary p-6 sharp-shadow">
-                <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                  [ PIONEERS ]
-                </div>
-                <div className="font-display text-4xl font-bold">
-                  {stats.totalContributors}
-                </div>
-                <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                  JOINED
-                </div>
-              </div>
+        {/* Stats */}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-300",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+              <StatCard value={stats.totalPointsPool.toLocaleString()} label="Total Pool" highlight />
+              <StatCard value={stats.activeBounties.toString()} label="Active" />
+              <StatCard value={stats.completedAdapters.toString()} label="Shipped" />
+              <StatCard value={stats.totalContributors.toString()} label="Pioneers" />
             </div>
           </div>
         </section>
 
-        {/* Divider */}
-        <div className="section-divider my-12"></div>
-
-        {/* Search and Filters */}
-        <section className="mb-8 animate-entry animate-entry-1">
-          <div className="brutal-border-thick bg-card p-6">
-            <div className="flex flex-col md:flex-row gap-6">
+        {/* Search & Filters */}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-400",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-8">
+            <div className="flex flex-col md:flex-row gap-4">
               {/* Search */}
-              <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              <div className="relative flex-1 max-w-md">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" strokeWidth={1.5} />
                 <input
                   type="text"
-                  placeholder="SEARCH_BOUNTIES..."
+                  placeholder="Search bounties..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 brutal-border bg-secondary font-mono-display text-sm uppercase tracking-wider text-foreground placeholder:text-muted-foreground focus:outline-none focus:bg-foreground focus:text-background transition-colors"
+                  className="w-full pl-11 pr-4 py-2.5 bg-muted/20 border border-border/50 font-mono text-sm focus:outline-none focus:border-primary/50 transition-colors"
                 />
               </div>
 
               {/* Filters */}
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2">
                 <select
-                  id="category-filter"
                   value={filters.category || ''}
                   onChange={(e) => setFilters({ ...filters, category: e.target.value as any || undefined })}
-                  className="px-4 py-3 brutal-border bg-card font-mono-display text-sm uppercase tracking-wider text-foreground focus:outline-none focus:bg-foreground focus:text-background transition-colors cursor-pointer"
-                  aria-label="Filter by category"
-                  title="Filter bounties by category"
+                  className="px-3 py-2 bg-muted/20 border border-border/50 font-mono text-xs focus:outline-none focus:border-primary/50"
+                  title="Filter by category"
                 >
-                  <option value="">ALL_CATEGORIES</option>
+                  <option value="">All Categories</option>
                   {categories.map(cat => (
-                    <option key={cat} value={cat}>{cat.toUpperCase()}</option>
+                    <option key={cat} value={cat}>{cat}</option>
                   ))}
                 </select>
 
                 <select
-                  id="priority-filter"
                   value={filters.priority || ''}
                   onChange={(e) => setFilters({ ...filters, priority: e.target.value as any || undefined })}
-                  className="px-4 py-3 brutal-border bg-card font-mono-display text-sm uppercase tracking-wider text-foreground focus:outline-none focus:bg-foreground focus:text-background transition-colors cursor-pointer"
-                  aria-label="Filter by priority"
-                  title="Filter bounties by priority level"
+                  className="px-3 py-2 bg-muted/20 border border-border/50 font-mono text-xs focus:outline-none focus:border-primary/50"
+                  title="Filter by priority"
                 >
-                  <option value="">ALL_PRIORITIES</option>
-                  <option value="P0">P0_CRITICAL</option>
-                  <option value="P1">P1_HIGH</option>
-                  <option value="P2">P2_NORMAL</option>
+                  <option value="">All Priorities</option>
+                  <option value="P0">P0 Critical</option>
+                  <option value="P1">P1 High</option>
+                  <option value="P2">P2 Normal</option>
                 </select>
 
                 <select
-                  id="difficulty-filter"
                   value={filters.difficulty || ''}
                   onChange={(e) => setFilters({ ...filters, difficulty: e.target.value as any || undefined })}
-                  className="px-4 py-3 brutal-border bg-card font-mono-display text-sm uppercase tracking-wider text-foreground focus:outline-none focus:bg-foreground focus:text-background transition-colors cursor-pointer"
-                  aria-label="Filter by difficulty"
+                  className="px-3 py-2 bg-muted/20 border border-border/50 font-mono text-xs focus:outline-none focus:border-primary/50"
                   title="Filter by difficulty"
                 >
-                  <option value="">ALL_DIFFICULTIES</option>
-                  <option value="easy">EASY</option>
-                  <option value="medium">MEDIUM</option>
-                  <option value="hard">HARD</option>
+                  <option value="">All Difficulties</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
                 </select>
 
                 {hasActiveFilters && (
                   <button
                     type="button"
-                    onClick={() => {
-                      setFilters({})
-                      setSearchQuery('')
-                    }}
-                    className="px-4 py-3 brutal-border bg-foreground text-background font-mono-display text-sm uppercase tracking-wider hover:bg-accent hover:text-foreground transition-colors flex items-center gap-2"
+                    onClick={() => { setFilters({}); setSearchQuery('') }}
+                    className="px-3 py-2 bg-primary/10 text-primary border border-primary/30 font-mono text-xs hover:bg-primary/20 transition-colors flex items-center gap-1"
                   >
-                    <X className="w-4 h-4" />
-                    CLEAR
+                    <X className="w-3 h-3" />
+                    Clear
                   </button>
                 )}
               </div>
             </div>
+
+            {/* Results count */}
+            <p className="mt-4 font-mono text-xs text-muted-foreground">
+              {filteredBounties.length} bounties
+            </p>
           </div>
         </section>
 
-        {/* Tabs */}
-        <div className="flex gap-3 mb-8 animate-entry animate-entry-2">
-          <button type="button"
-            onClick={() => setActiveTab('all')}
-            className={`px-6 py-3 font-mono-display text-sm uppercase tracking-wider brutal-border-thick transition-all hover-lift ${
-              activeTab === 'all'
-                ? 'bg-foreground text-background sharp-shadow'
-                : 'bg-card text-foreground hover:bg-secondary'
-            }`}
-          >
-            ALL ({filteredBounties.length})
-          </button>
-          <button type="button"
-            onClick={() => setActiveTab('claimed')}
-            className={`px-6 py-3 font-mono-display text-sm uppercase tracking-wider brutal-border-thick transition-all hover-lift ${
-              activeTab === 'claimed'
-                ? 'bg-foreground text-background sharp-shadow'
-                : 'bg-card text-foreground hover:bg-secondary'
-            }`}
-          >
-            CLAIMED
-          </button>
-          <button type="button"
-            onClick={() => setActiveTab('completed')}
-            className={`px-6 py-3 font-mono-display text-sm uppercase tracking-wider brutal-border-thick transition-all hover-lift ${
-              activeTab === 'completed'
-                ? 'bg-foreground text-background sharp-shadow'
-                : 'bg-card text-foreground hover:bg-secondary'
-            }`}
-          >
-            COMPLETED
-          </button>
-        </div>
-
-        {/* Two Column Layout */}
-        <div className="grid lg:grid-cols-3 gap-8 animate-entry animate-entry-3">
-          {/* Bounties Grid */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-mono-display text-sm uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                <TrendingUp className="w-4 h-4" />
-                [ AVAILABLE_BOUNTIES ]
-              </h2>
-              <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                {filteredBounties.length} RESULTS
-              </span>
-            </div>
-
-            {filteredBounties.length === 0 ? (
-              <div className="brutal-border-thick bg-secondary p-16 text-center">
-                <p className="font-display text-2xl text-muted-foreground mb-6">NO_BOUNTIES_FOUND</p>
-                <Button
-                  onClick={() => {
-                    setFilters({})
-                    setSearchQuery('')
-                  }}
-                  className="bg-foreground text-background hover:bg-accent hover:text-foreground font-mono-display text-sm uppercase tracking-wider px-8 py-4 brutal-border-thick sharp-shadow-lg hover-lift"
+        {/* Bounties Grid */}
+        <section
+          className={cn(
+            "transition-all duration-700 delay-500",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-8">
+            {loading ? (
+              <div className="flex flex-col items-center justify-center py-24">
+                <div className="w-8 h-8 border border-primary border-t-transparent animate-spin" />
+                <p className="font-mono text-xs text-muted-foreground mt-4">Loading...</p>
+              </div>
+            ) : filteredBounties.length === 0 ? (
+              <div className="text-center py-16 bg-muted/20 border border-border/30">
+                <Bug className="w-10 h-10 mx-auto text-muted-foreground mb-4" strokeWidth={1.5} />
+                <p className="text-muted-foreground mb-4">No bounties found</p>
+                <button
+                  type="button"
+                  onClick={() => { setFilters({}); setSearchQuery('') }}
+                  className="px-4 py-2 bg-primary text-primary-foreground font-mono text-xs hover:bg-accent transition-colors"
                 >
-                  CLEAR_FILTERS
-                </Button>
+                  Clear Filters
+                </button>
               </div>
             ) : (
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-4">
                 {filteredBounties.slice(0, 12).map(bounty => (
                   <BountyCard key={bounty.id} bounty={bounty} />
                 ))}
               </div>
             )}
           </div>
+        </section>
 
-          {/* Sidebar - Stats Summary */}
-          <div className="space-y-8 animate-entry animate-entry-4">
-            {/* Registry Stats */}
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="font-mono-display text-sm uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-accent" />
-                  [ REGISTRY_STATS ]
-                </h3>
-                <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                  60_ADAPTERS_COMPLETED
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 text-center">
-                <div>
-                  <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                    TOTAL_POINTS_POOL
-                  </div>
-                  <div className="font-display text-3xl font-bold">
-                    {stats.totalPointsPool.toLocaleString()}
-                  </div>
-                  <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                    PCP_SCORE
-                  </div>
-                </div>
-                <div>
-                  <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                    ACTIVE_BOUNTIES
-                  </div>
-                  <div className="font-display text-4xl font-bold text-accent">
-                    {stats.activeBounties}
-                  </div>
-                  <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                    OPEN_NOW
-                  </div>
-                </div>
-                <div>
-                  <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                    SHIPPED_ADAPTERS
-                  </div>
-                  <div className="font-display text-4xl font-bold">
-                    {stats.completedAdapters}
-                  </div>
-                  <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                    TOTAL_CONTRIBUTORS
-                  </div>
-                </div>
-                <div>
-                  <div className="font-mono-display text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                    ALL_BUILT_BY
-                  </div>
-                  <div className="font-display text-4xl font-bold">
-                    @pcp-team
-                  </div>
-                  <div className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground mt-1">
-                    100%_COMPLETE
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Activity Feed */}
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="font-mono-display text-sm uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-accent" />
-                  [ ACTIVITY_FEED ]
-                </h3>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-accent animate-pulse"></div>
-                  <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                    LIVE
-                  </span>
-                </div>
-              </div>
-
-              <ActivityFeed activities={mockActivity.slice(0, 6)} />
-            </div>
-          </div>
-        </div>
-
-        {/* Popular Tags */}
-        <section className="mt-16 animate-entry animate-entry-5">
-          <div className="brutal-border bg-secondary p-8">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="font-mono-display text-sm uppercase tracking-widest text-muted-foreground">
-                [ POPULAR_TECHNOLOGIES ]
-              </h3>
-              <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                CLICK_TO_FILTER
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              {tags.slice(0, 20).map((tag, i) => (
-                <button type="button"
+        {/* Tags */}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-600",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-10">
+            <h3 className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider mb-4">Technologies</h3>
+            <div className="flex flex-wrap gap-2">
+              {tags.slice(0, 16).map((tag) => (
+                <button
+                  type="button"
                   key={tag}
                   onClick={() => setSearchQuery(tag)}
-                  className="font-mono-display text-xs uppercase tracking-wider px-3 py-2 brutal-border bg-card hover:bg-foreground hover:text-background transition-colors hover-lift"
+                  className="px-3 py-1.5 bg-muted/20 border border-border/30 font-mono text-xs hover:border-primary/30 hover:text-primary transition-colors"
                 >
                   {tag}
                 </button>
@@ -413,43 +271,37 @@ export default function BountiesPage() {
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="mt-16 border-t-2 border-foreground pt-16">
-          <div className="grid-bg brutal-border-thick bg-secondary/50 p-12 md:p-16 text-center relative overflow-hidden">
-            {/* Ambient Glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,168,108,0.08)_0%,transparent_70%)] pointer-events-none"></div>
-            {/* Decorative corner */}
-            <div className="absolute top-0 left-0 w-16 h-16 bg-accent border-b-2 border-r-2 border-foreground"></div>
-            <div className="absolute bottom-0 right-0 w-16 h-16 bg-accent border-t-2 border-l-2 border-foreground"></div>
-
-            <h2 className="font-display text-4xl md:text-6xl font-bold mb-6 relative z-10">
-              Ready to Build?
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8 relative z-10">
-              Join the pioneer program. Create adapters. Earn rewards.
-              <span className="text-foreground font-semibold"> Shape the future of portable AI personality.</span>
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 relative z-10">
-              <Button
-                onClick={() => router.push('/extract')}
-                className="bg-foreground text-background hover:bg-accent hover:text-foreground font-mono-display text-sm uppercase tracking-wider px-10 py-6 brutal-border-thick sharp-shadow-lg hover-lift"
-              >
-                <span>START_BUILDING()</span>
-              </Button>
-              <a
-                href="https://github.com/pcp-protocol/pcp-protocol"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center font-mono-display text-sm uppercase tracking-wider px-10 py-6 brutal-border-thick bg-transparent hover:bg-background hover-lift"
-              >
-                <span>VIEW_ON_GITHUB</span>
-                <span className="ml-2">⭐</span>
-              </a>
-            </div>
+        {/* CTA */}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-700",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-10">
+            <Link
+              href="https://github.com/pcp-protocol/pcp-protocol"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 border border-border/50 hover:border-primary/30 transition-colors group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="p-3 border border-primary/30">
+                  <Code2 className="w-5 h-5 text-primary" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h3 className="font-display text-base font-light">Start Contributing</h3>
+                  <p className="text-sm text-muted-foreground">Join the community and build adapters</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider hover:bg-accent transition-colors">
+                <GitHubIcon className="w-4 h-4" />
+                GitHub
+                <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+              </div>
+            </Link>
           </div>
         </section>
-          </>
-        )}
       </main>
 
       <Footer />
@@ -457,6 +309,12 @@ export default function BountiesPage() {
   )
 }
 
-function cn(...classes: (string | undefined | false | null | 0)[]) {
-  return classes.filter(Boolean).join(' ');
+// Component: Stat Card
+function StatCard({ value, label, highlight }: { value: string; label: string; highlight?: boolean }) {
+  return (
+    <div className={cn("text-center p-4", highlight && "bg-primary/5 border border-primary/20")}>
+      <p className={cn("font-display text-2xl md:text-3xl font-light mb-1", highlight ? "text-primary" : "text-foreground")}>{value}</p>
+      <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">{label}</p>
+    </div>
+  )
 }

@@ -21,6 +21,18 @@ const nextConfig: NextConfig = {
   // Production source maps (disable for smaller bundles)
   productionBrowserSourceMaps: false,
 
+  // NOTE: Forum proxy disabled until forum is deployed
+  // To enable: uncomment and run forum on port 3003
+  // async rewrites() {
+  //   const forumUrl = process.env.FORUM_URL || "http://localhost:3003";
+  //   return [
+  //     {
+  //       source: "/community/:path*",
+  //       destination: `${forumUrl}/:path*`,
+  //     },
+  //   ];
+  // },
+
   // Headers for caching and security
   async headers() {
     return [

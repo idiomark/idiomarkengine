@@ -118,7 +118,7 @@ export const researchPapers: ResearchPaper[] = [
     published: 'February 2026',
     category: 'research',
     tags: ['Competitive Analysis', 'Market Research', 'Identity', 'Standards', 'Strategy'],
-    url: 'https://docs.pcp-protocol.org/research/competitive-landscape',
+    url: '/research/competitive-platform-research',
     pages: 48,
     status: 'final',
     citations: [

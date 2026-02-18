@@ -3,33 +3,37 @@
 /**
  * Developer Hub Page (/dev)
  *
- * React.dev-inspired developer hub for PCP Protocol.
+ * Minimal, refined developer hub for PCP Protocol.
  * Features: Hero, Activity Feed, Metrics, Contributor Spotlight.
- * Separate from main homepage to allow incremental development.
+ * Matches the "Digital Archaeology" aesthetic of the homepage.
  */
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { cn } from '@/lib/utils'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { Button } from '@/components/ui/button'
 import {
-  Zap,
-  Users,
-  Code2,
-  MessageSquare,
   Trophy,
-  ArrowRight,
   Sparkles,
   GitBranch,
   Star,
   Activity,
   BookOpen,
-  Rocket,
   Terminal,
+  ArrowRight,
 } from 'lucide-react'
 
-// Mock data for the hub (will be replaced with real API calls)
+// GitHub icon SVG
+function GitHubIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+    </svg>
+  )
+}
+
+// Mock data for the hub
 const mockMetrics = {
   profilesCreated: 2847,
   adaptersBuilt: 59,
@@ -38,306 +42,225 @@ const mockMetrics = {
 }
 
 const mockActivity = [
-  {
-    id: '1',
-    type: 'bounty_claimed',
-    user: 'devuser',
-    title: 'Completed bounty #42 - Discord Adapter',
-    points: 50,
-    time: '5 minutes ago',
-  },
-  {
-    id: '2',
-    type: 'pcp_created',
-    user: 'alice',
-    title: 'Created a .pcp profile from Twitter',
-    points: 10,
-    time: '12 minutes ago',
-  },
-  {
-    id: '3',
-    type: 'pep_proposed',
-    user: 'bob',
-    title: 'NEW PEP-007: "Binary Format V2" proposed',
-    points: 25,
-    time: '1 hour ago',
-  },
-  {
-    id: '4',
-    type: 'hall_of_fame',
-    user: 'charlie',
-    title: 'Added to Hall of Fame (10 bounties completed)',
-    points: 100,
-    time: '2 hours ago',
-  },
-  {
-    id: '5',
-    type: 'forum_post',
-    user: 'diana',
-    title: 'Forum: "Best practices for gaming profiles?"',
-    points: 5,
-    time: '3 hours ago',
-  },
+  { id: '1', type: 'bounty_claimed', user: 'devuser', title: 'Completed bounty #42 - Discord Adapter', points: 50, time: '5 min ago' },
+  { id: '2', type: 'pcp_created', user: 'alice', title: 'Created a .pcp profile from Twitter', points: 10, time: '12 min ago' },
+  { id: '3', type: 'pep_proposed', user: 'bob', title: 'PEP-007: "Binary Format V2" proposed', points: 25, time: '1 hr ago' },
+  { id: '4', type: 'hall_of_fame', user: 'charlie', title: 'Added to Hall of Fame', points: 100, time: '2 hrs ago' },
+  { id: '5', type: 'forum_post', user: 'diana', title: '"Best practices for gaming profiles?"', points: 5, time: '3 hrs ago' },
 ]
 
 const mockSpotlight = {
   username: 'tophacker',
-  avatar: null,
   bountiesCompleted: 23,
   adaptersBuilt: 5,
   quote: 'Building the future of identity, one adapter at a time.',
 }
 
 export default function DevHubPage() {
-  const [activity] = useState(mockActivity)
-  const [metrics] = useState(mockMetrics)
-  const [spotlight] = useState(mockSpotlight)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    const timer = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(timer)
+  }, [])
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case 'bounty_claimed':
-        return <Trophy className="w-4 h-4 text-accent" />
-      case 'pcp_created':
-        return <Sparkles className="w-4 h-4 text-primary" />
-      case 'pep_proposed':
-        return <GitBranch className="w-4 h-4 text-blue-400" />
-      case 'hall_of_fame':
-        return <Star className="w-4 h-4 text-yellow-400" />
-      case 'forum_post':
-        return <MessageSquare className="w-4 h-4 text-green-400" />
-      default:
-        return <Activity className="w-4 h-4 text-muted-foreground" />
+      case 'bounty_claimed': return <Trophy className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
+      case 'pcp_created': return <Sparkles className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
+      case 'pep_proposed': return <GitBranch className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
+      case 'hall_of_fame': return <Star className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
+      case 'forum_post': return <Activity className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
+      default: return <Activity className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
     }
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background relative">
+      {/* Grain texture overlay */}
+      <div className="grain-overlay" />
+
       <Navigation />
 
-      <main>
+      <main className="flex-1 pt-20 md:pt-24">
         {/* Hero Section */}
-        <section className="relative py-24 px-4 overflow-hidden">
-          {/* Background gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 archive-grid opacity-20" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-          <div className="relative max-w-5xl mx-auto text-center">
+          <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full mb-8">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span className="font-mono-display text-xs uppercase tracking-wider text-primary">
-                Developer Preview
-              </span>
+            <div
+              className={cn(
+                "inline-flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 mb-8 transition-all duration-700",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              <Sparkles className="w-3 h-3 text-primary" strokeWidth={1.5} />
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary">Developer Preview</span>
             </div>
 
-            {/* Title */}
-            <h1 className="font-display text-5xl md:text-7xl font-light mb-6">
-              Build the Future of{' '}
-              <span className="italic text-primary">Identity</span>
+            {/* Headline */}
+            <h1
+              className={cn(
+                "text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.05] tracking-tight transition-all duration-700 delay-100",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Build the future of
+              <br />
+              <span className="text-primary italic">identity</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-              Standardized personality profiles that AI can use to personalize responses.
+            {/* Subheadline */}
+            <p
+              className={cn(
+                "text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-10 font-light transition-all duration-700 delay-200",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Standardized personality profiles for AI personalization.
               Open source. Privacy-first. Community-driven.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button
-                asChild
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-6 rounded-lg archive-border hover-lift transition-all"
+            <div
+              className={cn(
+                "flex flex-wrap gap-3 transition-all duration-700 delay-300",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              <Link
+                href="/dev/learn"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider hover:bg-accent transition-colors"
               >
-                <Link href="/dev/learn">
-                  <BookOpen className="w-5 h-5 mr-2" />
-                  Start Learning
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-border/50 hover:bg-card/50 font-mono-display text-sm px-8 py-6 rounded-lg transition-all"
+                <BookOpen className="w-4 h-4" strokeWidth={1.5} />
+                Start Learning
+              </Link>
+              <a
+                href="https://github.com/pcp-protocol"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-muted-foreground font-mono text-xs uppercase tracking-wider hover:border-primary/40 hover:text-foreground transition-colors"
               >
-                <Link href="/playground">
-                  <Rocket className="w-5 h-5 mr-2" />
-                  Try PCP Fun
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="border-border/50 hover:bg-card/50 font-mono-display text-sm px-8 py-6 rounded-lg transition-all"
-              >
-                <Link href="https://github.com/pcp-protocol" target="_blank">
-                  <GitBranch className="w-5 h-5 mr-2" />
-                  View on GitHub
-                </Link>
-              </Button>
+                <GitHubIcon className="w-4 h-4" />
+                GitHub
+              </a>
             </div>
           </div>
         </section>
 
-        {/* Project Metrics */}
-        <section className="py-12 px-4 border-y border-border/50 bg-card/30">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <MetricCard
-                value={metrics.profilesCreated.toLocaleString()}
-                label="Profiles Created"
-                icon={<Users className="w-6 h-6 text-primary" />}
-              />
-              <MetricCard
-                value={metrics.adaptersBuilt.toString()}
-                label="Adapters Built"
-                icon={<Code2 className="w-6 h-6 text-accent" />}
-              />
-              <MetricCard
-                value={metrics.contributors.toString()}
-                label="Contributors"
-                icon={<Zap className="w-6 h-6 text-yellow-400" />}
-              />
-              <MetricCard
-                value={metrics.forumPosts.toLocaleString()}
-                label="Forum Posts"
-                icon={<MessageSquare className="w-6 h-6 text-green-400" />}
-              />
+        {/* Metrics */}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-400",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+              <MetricCard value={mockMetrics.profilesCreated.toLocaleString()} label="Profiles" />
+              <MetricCard value={mockMetrics.adaptersBuilt.toString()} label="Adapters" />
+              <MetricCard value={mockMetrics.contributors.toString()} label="Contributors" />
+              <MetricCard value={mockMetrics.forumPosts.toLocaleString()} label="Posts" />
             </div>
           </div>
         </section>
 
-        {/* Main Content Grid */}
-        <section className="py-16 px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-3 gap-8">
-              {/* Activity Feed (2 cols) */}
-              <div className="md:col-span-2">
-                <div className="p-6 border-2 border-border/50 rounded-lg bg-card/30 aged-paper">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-primary/10 archive-border flex items-center justify-center">
-                        <Activity className="w-4 h-4 text-primary" />
-                      </div>
-                      <div>
-                        <h2 className="font-display text-lg font-light">Live Activity</h2>
-                        <p className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider">
-                          COMMUNITY_FEED
-                        </p>
-                      </div>
+        {/* Main Content */}
+        <section
+          className={cn(
+            "transition-all duration-700 delay-500",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="absolute -top-px left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+
+          <div className="max-w-4xl mx-auto px-6 py-12 md:py-16">
+            <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+              {/* Activity Feed - 3 cols */}
+              <div className="lg:col-span-3">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-6 h-6 border border-primary/40 flex items-center justify-center">
+                      <Activity className="w-3 h-3 text-primary" strokeWidth={1.5} />
                     </div>
-                    <Link
-                      href="/community"
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors font-mono-display"
-                    >
-                      View All
-                    </Link>
+                    <div>
+                      <h2 className="font-display text-base font-light">Live Activity</h2>
+                      <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">Community Feed</p>
+                    </div>
                   </div>
+                  <Link href="/community" className="font-mono text-xs text-muted-foreground hover:text-primary transition-colors">
+                    View All →
+                  </Link>
+                </div>
 
-                  <div className="space-y-3">
-                    {activity.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-start gap-3 p-3 bg-background/50 rounded-md border border-border/30 hover:border-primary/30 transition-colors"
-                      >
-                        <div className="mt-0.5">{getActivityIcon(item.type)}</div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm">
-                            <span className="font-medium text-primary">@{item.user}</span>{' '}
-                            <span className="text-muted-foreground">{item.title}</span>
-                          </p>
-                          <p className="font-mono-display text-[10px] text-muted-foreground mt-1">
-                            {item.time}
-                          </p>
-                        </div>
-                        {item.points > 0 && (
-                          <span className="font-mono-display text-xs text-accent">
-                            +{item.points}
-                          </span>
-                        )}
+                <div className="space-y-2">
+                  {mockActivity.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-start gap-3 p-3 bg-muted/20 border border-border/30 hover:border-primary/20 transition-colors"
+                    >
+                      <div className="mt-0.5">{getActivityIcon(item.type)}</div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm">
+                          <span className="text-primary">@{item.user}</span>{' '}
+                          <span className="text-muted-foreground">{item.title}</span>
+                        </p>
+                        <p className="font-mono text-[10px] text-muted-foreground/60 mt-1">{item.time}</p>
                       </div>
-                    ))}
-                  </div>
+                      {item.points > 0 && (
+                        <span className="font-mono text-[10px] text-accent">+{item.points}</span>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Sidebar */}
-              <div className="space-y-6">
-                {/* Contributor Spotlight */}
-                <div className="p-6 border-2 border-primary/30 rounded-lg bg-primary/5 aged-paper">
-                  <div className="flex items-center gap-3 mb-4">
-                    <Trophy className="w-5 h-5 text-yellow-400" />
-                    <span className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
-                      Spotlight
-                    </span>
+              {/* Sidebar - 2 cols */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* Spotlight */}
+                <div className="p-5 border border-primary/30 bg-primary/5">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Trophy className="w-4 h-4 text-primary" strokeWidth={1.5} />
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Spotlight</span>
                   </div>
 
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-primary/20 archive-border flex items-center justify-center">
-                      <span className="font-display text-xl text-primary">
-                        {spotlight.username[0].toUpperCase()}
-                      </span>
+                    <div className="w-10 h-10 border border-primary/40 flex items-center justify-center">
+                      <span className="font-display text-lg text-primary">{mockSpotlight.username[0].toUpperCase()}</span>
                     </div>
                     <div>
-                      <p className="font-display text-lg">@{spotlight.username}</p>
-                      <p className="font-mono-display text-[10px] text-muted-foreground">
-                        This Week
-                      </p>
+                      <p className="font-display text-base">@{mockSpotlight.username}</p>
+                      <p className="font-mono text-[10px] text-muted-foreground">This Week</p>
                     </div>
                   </div>
 
-                  <div className="flex gap-4 mb-4">
+                  <div className="flex gap-6 mb-4">
                     <div>
-                      <p className="font-display text-2xl text-primary">
-                        {spotlight.bountiesCompleted}
-                      </p>
-                      <p className="font-mono-display text-[10px] text-muted-foreground uppercase">
-                        Bounties
-                      </p>
+                      <p className="font-display text-xl text-primary">{mockSpotlight.bountiesCompleted}</p>
+                      <p className="font-mono text-[10px] text-muted-foreground uppercase">Bounties</p>
                     </div>
                     <div>
-                      <p className="font-display text-2xl text-accent">
-                        {spotlight.adaptersBuilt}
-                      </p>
-                      <p className="font-mono-display text-[10px] text-muted-foreground uppercase">
-                        Adapters
-                      </p>
+                      <p className="font-display text-xl text-accent">{mockSpotlight.adaptersBuilt}</p>
+                      <p className="font-mono text-[10px] text-muted-foreground uppercase">Adapters</p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-muted-foreground italic">
-                    "{spotlight.quote}"
-                  </p>
+                  <p className="text-sm text-muted-foreground italic mb-4">"{mockSpotlight.quote}"</p>
 
-                  <Link
-                    href="/hall-of-fame"
-                    className="block mt-4 text-center text-sm text-primary hover:underline font-mono-display"
-                  >
-                    View Hall of Fame
+                  <Link href="/hall-of-fame" className="font-mono text-xs text-primary hover:underline">
+                    View Hall of Fame →
                   </Link>
                 </div>
 
                 {/* Quick Links */}
-                <div className="p-6 border-2 border-border/50 rounded-lg bg-card/30">
-                  <h3 className="font-display text-base mb-4">Quick Start</h3>
-                  <div className="space-y-3">
-                    <QuickLink
-                      icon={<Terminal className="w-4 h-4" />}
-                      label="CLI Quickstart"
-                      href="/docs/cli"
-                    />
-                    <QuickLink
-                      icon={<Code2 className="w-4 h-4" />}
-                      label="Build an Adapter"
-                      href="/docs/adapters"
-                    />
-                    <QuickLink
-                      icon={<BookOpen className="w-4 h-4" />}
-                      label="PCP Format Spec"
-                      href="/docs/spec"
-                    />
-                    <QuickLink
-                      icon={<MessageSquare className="w-4 h-4" />}
-                      label="Join Discussion"
-                      href="/community"
-                    />
+                <div className="p-5 border border-border/50">
+                  <h3 className="font-display text-sm mb-4">Quick Start</h3>
+                  <div className="space-y-2">
+                    <QuickLink icon={<Terminal className="w-3.5 h-3.5" strokeWidth={1.5} />} label="CLI Quickstart" href="/docs/cli" />
+                    <QuickLink icon={<BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />} label="Format Spec" href="/docs/spec" />
+                    <QuickLink icon={<Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} />} label="Build Adapter" href="/docs/adapters" />
                   </div>
                 </div>
               </div>
@@ -345,53 +268,50 @@ export default function DevHubPage() {
           </div>
         </section>
 
-        {/* Learn Section Preview */}
-        <section className="py-16 px-4 border-t border-border/50 bg-card/20">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-10">
-              <h2 className="font-display text-3xl md:text-4xl font-light mb-4">
-                Start <span className="italic text-primary">Building</span>
+        {/* Learn Section */}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-600",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-12 md:py-16">
+            <div className="mb-8">
+              <h2 className="font-display text-2xl md:text-3xl font-light mb-2">
+                Start <span className="text-primary italic">building</span>
               </h2>
-              <p className="font-display text-muted-foreground">
-                Learn how to create, manage, and use PCP profiles
-              </p>
+              <p className="text-sm text-muted-foreground">Learn how to create, manage, and use PCP profiles</p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-4">
               <LearnCard
-                title="Create Your First .pcp File"
-                description="Interactive guide to generating your personality profile from social media."
-                difficulty="Beginner"
+                title="Create Your First .pcp"
+                description="Generate your personality profile from social media."
                 duration="10 min"
                 href="/dev/learn/first-pcp"
               />
               <LearnCard
-                title="Understanding Personality Dimensions"
-                description="Deep dive into the 5 core dimensions that make up a PCP profile."
-                difficulty="Beginner"
+                title="Personality Dimensions"
+                description="Deep dive into the 5 core dimensions of a PCP profile."
                 duration="15 min"
                 href="/dev/learn/dimensions"
               />
               <LearnCard
                 title="Build an Adapter"
-                description="Create a custom adapter to extract personality from any platform."
-                difficulty="Advanced"
+                description="Extract personality from any platform."
                 duration="45 min"
                 href="/dev/learn/adapters"
               />
             </div>
 
-            <div className="text-center mt-8">
-              <Button
-                asChild
-                variant="outline"
-                className="border-border/50 hover:bg-card/50 font-mono-display text-sm px-8 py-4 rounded-lg"
+            <div className="mt-8">
+              <Link
+                href="/dev/learn"
+                className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
               >
-                <Link href="/dev/learn">
-                  View All Tutorials
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-              </Button>
+                View All Tutorials
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
           </div>
         </section>
@@ -403,87 +323,38 @@ export default function DevHubPage() {
 }
 
 // Component: Metric Card
-function MetricCard({
-  value,
-  label,
-  icon,
-}: {
-  value: string
-  label: string
-  icon: React.ReactNode
-}) {
+function MetricCard({ value, label }: { value: string; label: string }) {
   return (
     <div className="text-center">
-      <div className="flex justify-center mb-2">{icon}</div>
-      <p className="font-display text-3xl md:text-4xl font-light text-primary mb-1">
-        {value}
-      </p>
-      <p className="font-mono-display text-[10px] text-muted-foreground uppercase tracking-wider">
-        {label}
-      </p>
+      <p className="font-display text-2xl md:text-3xl font-light text-primary mb-1">{value}</p>
+      <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">{label}</p>
     </div>
   )
 }
 
 // Component: Quick Link
-function QuickLink({
-  icon,
-  label,
-  href,
-}: {
-  icon: React.ReactNode
-  label: string
-  href: string
-}) {
+function QuickLink({ icon, label, href }: { icon: React.ReactNode; label: string; href: string }) {
   return (
     <Link
       href={href}
-      className="flex items-center gap-3 p-2 rounded-md hover:bg-primary/10 transition-colors group"
+      className="flex items-center gap-3 p-2 hover:bg-primary/5 transition-colors group"
     >
-      <span className="text-muted-foreground group-hover:text-primary transition-colors">
-        {icon}
-      </span>
-      <span className="text-sm group-hover:text-primary transition-colors">{label}</span>
+      <span className="text-muted-foreground group-hover:text-primary transition-colors">{icon}</span>
+      <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">{label}</span>
     </Link>
   )
 }
 
 // Component: Learn Card
-function LearnCard({
-  title,
-  description,
-  difficulty,
-  duration,
-  href,
-}: {
-  title: string
-  description: string
-  difficulty: string
-  duration: string
-  href: string
-}) {
-  const difficultyColor =
-    difficulty === 'Beginner'
-      ? 'text-green-400 bg-green-400/10'
-      : 'text-accent bg-accent/10'
-
+function LearnCard({ title, description, duration, href }: { title: string; description: string; duration: string; href: string }) {
   return (
     <Link
       href={href}
-      className="block p-6 border-2 border-border/50 rounded-lg bg-card/30 hover:border-primary/30 transition-all group"
+      className="block p-4 border border-border/50 hover:border-primary/30 transition-colors group"
     >
-      <div className="flex items-center gap-2 mb-3">
-        <span className={`font-mono-display text-[10px] uppercase tracking-wider px-2 py-1 rounded ${difficultyColor}`}>
-          {difficulty}
-        </span>
-        <span className="font-mono-display text-[10px] text-muted-foreground">
-          {duration}
-        </span>
-      </div>
-      <h3 className="font-display text-lg mb-2 group-hover:text-primary transition-colors">
-        {title}
-      </h3>
-      <p className="text-sm text-muted-foreground">{description}</p>
+      <p className="font-mono text-[10px] text-muted-foreground mb-2">{duration}</p>
+      <h3 className="font-display text-sm mb-1 group-hover:text-primary transition-colors">{title}</h3>
+      <p className="text-xs text-muted-foreground">{description}</p>
     </Link>
   )
 }
