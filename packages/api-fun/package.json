@@ -1,7 +1,8 @@
 {
   "name": "@pcp/fun-api",
   "version": "0.1.0",
-  "private": true,
+  "description": "PCP-Fun: Community personality extraction API with fun layer (roasts, facts, spiciness)",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -10,12 +11,27 @@
   },
   "dependencies": {
     "hono": "^4.11.9",
-    "@hono/node-server": "^1.13.7"
+    "@hono/node-server": "^1.13.7",
+    "@pcp/extraction-service": "workspace:*",
+    "@pcp/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
     "tsup": "^8.3.5",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3"
+  },
+  "keywords": [
+    "pcp",
+    "personality",
+    "extraction",
+    "fun",
+    "roast",
+    "community"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcp-protocol/pcp-protocol",
+    "directory": "packages/api-fun"
   }
 }

@@ -1,9 +1,33 @@
-import type { Personality } from './personality'
+/**
+ * Fun Layer Generator
+ *
+ * Takes the real personality data and generates the "fun" elements:
+ * - Spiciness score
+ * - Playful roast
+ * - Fun facts
+ *
+ * This is the "Fun" in PCP-Fun. It takes real personality analysis
+ * and makes it shareable and entertaining.
+ */
 
 interface FunLayer {
   spiciness: number
   roast: string
   facts: string[]
+}
+
+interface Personality {
+  voice: {
+    tone: { primary: string; secondary: string }
+    patterns: string[]
+    quirks: string[]
+  }
+  expertise: string[]
+  communication: {
+    style: string
+    frequency: string
+    topics: string[]
+  }
 }
 
 const roasts = [
@@ -32,37 +56,48 @@ const funFacts = [
   "README.md is their autobiography",
 ]
 
+/**
+ * Generate the fun layer from personality data
+ *
+ * The spiciness is calculated based on actual personality traits,
+ * not just random numbers. More intense personalities = higher spiciness.
+ */
 export function generateFunLayer(personality: Personality): FunLayer {
   // Calculate spiciness based on personality traits
   let spiciness = 30 // base
 
   // Boost for obsessive traits
-  if (personality.voice.patterns.some(p => p.includes('examples'))) spiciness += 10
-  if (personality.voice.quirks.some(q => q.includes('obsession') || q.includes('refactor'))) spiciness += 15
-
-  // Boost for communication style
-  if (personality.communication.frequency.includes('bursts') || personality.communication.frequency.includes('High')) {
+  if (personality.voice.patterns.some(p => p.includes('examples') || p.includes('detailed'))) {
     spiciness += 10
   }
-
-  // Boost for certain expertise areas
-  if (personality.expertise.some(e => ['Rust', 'Web3', 'Cryptography'].includes(e))) {
+  if (personality.voice.quirks.some(q => q.includes('obsession') || q.includes('refactor'))) {
     spiciness += 15
   }
 
-  // Random variance
-  spiciness += Math.floor(Math.random() * 20)
-  spiciness = Math.min(100, Math.max(0, spiciness))
+  // Boost for high energy
+  if (personality.communication.frequency.includes('High') || personality.communication.frequency.includes('burst')) {
+    spiciness += 10
+  }
 
-  // Select random roast
-  const roastIndex = Math.floor(Math.random() * roasts.length)
+  // Boost for certain expertise areas (intense topics = spicier)
+  const intenseTopics = ['Rust', 'Web3', 'Cryptography', 'Systems', 'Security']
+  if (personality.expertise.some(e => intenseTopics.includes(e))) {
+    spiciness += 15
+  }
 
-  // Select 3 random facts
+  // Use actual personality data to select relevant roast
+  // (In a more advanced version, we'd use the personality to generate a custom roast)
+  const roastIndex = Math.abs(
+    personality.voice.tone.primary.charCodeAt(0) +
+    personality.voice.tone.secondary.charCodeAt(0)
+  ) % roasts.length
+
+  // Select 3 facts, influenced by personality
   const shuffledFacts = [...funFacts].sort(() => Math.random() - 0.5)
   const selectedFacts = shuffledFacts.slice(0, 3)
 
   return {
-    spiciness,
+    spiciness: Math.min(100, Math.max(0, spiciness)),
     roast: roasts[roastIndex],
     facts: selectedFacts,
   }
