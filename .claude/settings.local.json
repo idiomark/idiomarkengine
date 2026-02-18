@@ -133,7 +133,10 @@
       "Bash(git leaks:*)",
       "Bash(gitleaks detect:*)",
       "Bash(gitleaks protect:*)",
-      "Bash(GIT_TRACE=1 git commit:*)"
+      "Bash(GIT_TRACE=1 git commit:*)",
+      "Bash(git merge:*)",
+      "Bash(git branch:*)",
+      "Bash(git stash:*)"
     ]
   }
 }

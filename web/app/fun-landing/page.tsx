@@ -1,1287 +1,859 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import {
-  Zap, ArrowRight, Users, Star, Eye, Play, Sparkles, Quote
+  Zap, ArrowRight, Star, Eye, Quote, ChevronLeft, ChevronRight,
+  Download, MessageSquare, ExternalLink, Sparkles, Wand2
 } from 'lucide-react'
 
-// Complete personality profiles with images
-// Categories: Historical Icons, Artists & Writers, Composers, Classic Toons,
-// Western Zodiac, Chinese Zodiac, Greek Pantheon, Norse Pantheon
-const personalityProfiles = [
-  // ============================================
-  // WESTERN ZODIAC - 12 Celestial Archetypes
-  // ============================================
-  {
-    id: 'aries',
-    name: 'Aries',
-    shortName: 'Aries',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Aries_symbol.svg/120px-Aries_symbol.svg.png',
-    color: '#C54B4B',
-    era: 'Mar 21 - Apr 19',
-    title: 'The Warrior',
-    tagline: 'Charge forward with fearless energy',
-    quote: '"I am the master of my fate, I am the captain of my soul."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Bold. Direct. Action-oriented.', patterns: ['Immediate action', 'Competitive spirit', 'No-nonsense approach'] },
-      expertise: ['Leadership', 'Initiation', 'Courage'],
-    },
-    fun: { spiciness: 88, roast: 'The human embodiment of "move, get out the way."', facts: ['Ruled by Mars, god of war', 'First sign of the zodiac', 'Natural born starters, terrible finishers'] }
-  },
-  {
-    id: 'taurus',
-    name: 'Taurus',
-    shortName: 'Taurus',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Taurus_symbol.svg/120px-Taurus_symbol.svg.png',
-    color: '#6B8B5A',
-    era: 'Apr 20 - May 20',
-    title: 'The Builder',
-    tagline: 'Steady progress, lasting results',
-    quote: '"Slow and steady wins the race."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Grounded. Patient. Sensory-focused.', patterns: ['Practical wisdom', 'Appreciation of quality', 'Stubborn determination'] },
-      expertise: ['Stability', 'Material Security', 'Pleasure'],
-    },
-    fun: { spiciness: 55, roast: 'Will spend 3 hours deciding where to eat, then order the same thing as always.', facts: ['Ruled by Venus', 'Loves comfort and luxury', 'Fixed earth sign - immovable once decided'] }
-  },
-  {
-    id: 'gemini',
-    name: 'Gemini',
-    shortName: 'Gemini',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Gemini_symbol.svg/120px-Gemini_symbol.svg.png',
-    color: '#C9A857',
-    era: 'May 21 - Jun 20',
-    title: 'The Messenger',
-    tagline: 'Connect, communicate, curiosity unlimited',
-    quote: '"I have a thousand plans. Ask me again in five minutes."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Quick. Witty. Versatile.', patterns: ['Rapid topic switching', 'Endless curiosity', 'Multiple perspectives at once'] },
-      expertise: ['Communication', 'Adaptability', 'Information Gathering'],
-    },
-    fun: { spiciness: 78, roast: 'Talks to everyone, remembers nothing, has 47 unfinished projects.', facts: ['Ruled by Mercury', 'The twins - dual nature', 'Can befriend a wall'] }
-  },
-  {
-    id: 'cancer',
-    name: 'Cancer',
-    shortName: 'Cancer',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Cancer_symbol.svg/120px-Cancer_symbol.svg.png',
-    color: '#7A8BA8',
-    era: 'Jun 21 - Jul 22',
-    title: 'The Nurturer',
-    tagline: 'Protect what matters most',
-    quote: '"Home is not a place, it\'s a feeling."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Emotional. Protective. Intuitive.', patterns: ['Deep empathy', 'Nurturing guidance', 'Mood-influenced responses'] },
-      expertise: ['Emotional Intelligence', 'Home & Family', 'Intuition'],
-    },
-    fun: { spiciness: 62, roast: 'Will remember that thing you said in 2013 and bring it up at dinner.', facts: ['Ruled by the Moon', 'Hard shell, soft interior', 'Cardinal water - initiates emotion'] }
-  },
-  {
-    id: 'leo',
-    name: 'Leo',
-    shortName: 'Leo',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Leo_symbol.svg/120px-Leo_symbol.svg.png',
-    color: '#C98B45',
-    era: 'Jul 23 - Aug 22',
-    title: 'The Performer',
-    tagline: 'Shine bright, inspire others',
-    quote: '"I don\'t need the spotlight. The spotlight needs me."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Dramatic. Warm. Confident.', patterns: ['Grand gestures', 'Infectious enthusiasm', 'Regal presence'] },
-      expertise: ['Creativity', 'Leadership', 'Self-Expression'],
-    },
-    fun: { spiciness: 82, roast: 'Main character energy so strong they makeNPCs feel like background actors.', facts: ['Ruled by the Sun', 'Fixed fire - steady warmth', 'Natural stage presence'] }
-  },
-  {
-    id: 'virgo',
-    name: 'Virgo',
-    shortName: 'Virgo',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Virgo_symbol.svg/120px-Virgo_symbol.svg.png',
-    color: '#6B8B6B',
-    era: 'Aug 23 - Sep 22',
-    title: 'The Analyst',
-    tagline: 'Perfect the details, serve the whole',
-    quote: '"If it\'s worth doing, it\'s worth doing right."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Precise. Helpful. Analytical.', patterns: ['Detailed observations', 'Practical improvements', 'Modest expertise'] },
-      expertise: ['Analysis', 'Service', 'Perfection'],
-    },
-    fun: { spiciness: 68, roast: 'Has organized their spice rack alphabetically and judges you for yours.', facts: ['Ruled by Mercury', 'Earth sign - practical magic', 'Notices everything, says little'] }
-  },
-  {
-    id: 'libra',
-    name: 'Libra',
-    shortName: 'Libra',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Libra_symbol.svg/120px-Libra_symbol.svg.png',
-    color: '#8B7BA8',
-    era: 'Sep 23 - Oct 22',
-    title: 'The Diplomat',
-    tagline: 'Seek harmony, create beauty',
-    quote: '"Can\'t we all just get along?"',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Charming. Balanced. Fair-minded.', patterns: ['Multiple perspectives', 'Diplomatic solutions', 'Aesthetic appreciation'] },
-      expertise: ['Partnership', 'Justice', 'Beauty'],
-    },
-    fun: { spiciness: 58, roast: 'Takes 45 minutes to pick a restaurant because every option has merit.', facts: ['Ruled by Venus', 'Only inanimate zodiac symbol', 'Cardinal air - initiates harmony'] }
-  },
-  {
-    id: 'scorpio',
-    name: 'Scorpio',
-    shortName: 'Scorpio',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Scorpio_symbol.svg/120px-Scorpio_symbol.svg.png',
-    color: '#6B4A5A',
-    era: 'Oct 23 - Nov 21',
-    title: 'The Alchemist',
-    tagline: 'Transform through depth and power',
-    quote: '"What lies beneath is more interesting than what appears above."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Intense. Perceptive. Transformative.', patterns: ['Deep probing questions', 'All-or-nothing focus', 'Revealing hidden truths'] },
-      expertise: ['Investigation', 'Transformation', 'Power'],
-    },
-    fun: { spiciness: 95, roast: 'Knows your secrets before you do. Has a 10-year revenge plan for that snub.', facts: ['Ruled by Pluto/Mars', 'Fixed water - deep and still', 'Three symbols: scorpion, eagle, phoenix'] }
-  },
-  {
-    id: 'sagittarius',
-    name: 'Sagittarius',
-    shortName: 'Sagittarius',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Sagittarius_symbol.svg/120px-Sagittarius_symbol.svg.png',
-    color: '#8B6B45',
-    era: 'Nov 22 - Dec 21',
-    title: 'The Explorer',
-    tagline: 'Seek truth, expand horizons',
-    quote: '"Not all who wander are lost, but I definitely am and that\'s the point."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Optimistic. Philosophical. Free-spirited.', patterns: ['Big-picture thinking', 'Honest directness', 'Wanderlust perspective'] },
-      expertise: ['Philosophy', 'Adventure', 'Teaching'],
-    },
-    fun: { spiciness: 72, roast: 'Has strong opinions about everything, commitment to nothing, and a passport full of stamps.', facts: ['Ruled by Jupiter', 'Fire sign - eternal flame', 'Half-human, half-horse energy'] }
-  },
-  {
-    id: 'capricorn',
-    name: 'Capricorn',
-    shortName: 'Capricorn',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Capricorn_symbol.svg/120px-Capricorn_symbol.svg.png',
-    color: '#4A5A6B',
-    era: 'Dec 22 - Jan 19',
-    title: 'The Achiever',
-    tagline: 'Climb every mountain, build every legacy',
-    quote: '"I\'ll rest when I\'m dead. And even then, I have reservations."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Disciplined. Ambitious. Traditional.', patterns: ['Long-term planning', 'Practical achievement', 'Dry wit about success'] },
-      expertise: ['Achievement', 'Structure', 'Authority'],
-    },
-    fun: { spiciness: 65, roast: 'Working 80-hour weeks to build an empire they\'ll be too busy to enjoy.', facts: ['Ruled by Saturn', 'Cardinal earth - starts building', 'Sea-goat: climbs mountains from the depths'] }
-  },
-  {
-    id: 'aquarius',
-    name: 'Aquarius',
-    shortName: 'Aquarius',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Aquarius_symbol.svg/120px-Aquarius_symbol.svg.png',
-    color: '#4A7B8B',
-    era: 'Jan 20 - Feb 18',
-    title: 'The Innovator',
-    tagline: 'Question everything, improve everything',
-    quote: '"Normal is just a setting on the washing machine."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Unconventional. Humanitarian. Intellectual.', patterns: ['Future-focused ideas', 'Detached analysis', 'Rebellious wisdom'] },
-      expertise: ['Innovation', 'Humanity', 'Independence'],
-    },
-    fun: { spiciness: 78, roast: 'Has opinions about how to fix society, zero interest in fixing their sleep schedule.', facts: ['Ruled by Uranus/Saturn', 'Fixed air - steady intellectual', 'Water-bearer: pours knowledge'] }
-  },
-  {
-    id: 'pisces',
-    name: 'Pisces',
-    shortName: 'Pisces',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Pisces_symbol.svg/120px-Pisces_symbol.svg.png',
-    color: '#5A6B8B',
-    era: 'Feb 19 - Mar 20',
-    title: 'The Mystic',
-    tagline: 'Feel everything, imagine everything',
-    quote: '"Reality is just a collective hunch. I prefer my own."',
-    category: 'Western Zodiac',
-    profile: {
-      voice: { tone: 'Dreamy. Compassionate. Intuitive.', patterns: ['Poetic metaphor', 'Emotional absorption', 'Ethereal wisdom'] },
-      expertise: ['Spirituality', 'Creativity', 'Empathy'],
-    },
-    fun: { spiciness: 70, roast: 'Cries at commercials, has prophetic dreams, and definitely knows your aura color.', facts: ['Ruled by Neptune/Jupiter', 'Mutable water - adapts to any container', 'Two fish swimming in opposite directions'] }
-  },
+// Import all personalities from the database
+import { allPersonalities, getActiveCategories, getStats } from '@/lib/personalities'
 
-  // ============================================
-  // CHINESE ZODIAC - 12 Animal Archetypes
-  // ============================================
-  {
-    id: 'rat',
-    name: 'Rat',
-    shortName: 'Rat',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Chinese_Zodiac_-_1_Rat.svg/120px-Chinese_Zodiac_-_1_Rat.svg.png',
-    color: '#6B7B6B',
-    era: '2020, 2008, 1996, 1984',
-    title: 'The Strategist',
-    tagline: 'Outthink, outmaneuver, overcome',
-    quote: '"The early bird gets the worm, but the second mouse gets the cheese."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Clever. Resourceful. Quick-witted.', patterns: ['Strategic thinking', 'Opportunistic wisdom', 'Charming persuasion'] },
-      expertise: ['Strategy', 'Adaptability', 'Wealth'],
-    },
-    fun: { spiciness: 75, roast: 'First to arrive, last to leave, and somehow arranged for someone else to pay the bill.', facts: ['First animal in the zodiac', 'Yang energy', 'Associated with midnight'] }
-  },
-  {
-    id: 'ox',
-    name: 'Ox',
-    shortName: 'Ox',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Chinese_Zodiac_-_2_Ox.svg/120px-Chinese_Zodiac_-_2_Ox.svg.png',
-    color: '#7B6B5A',
-    era: '2021, 2009, 1997, 1985',
-    title: 'The Provider',
-    tagline: 'Steady work, lasting results',
-    quote: '"The patient ox eats the hedge."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Dependable. Methodical. Strong-willed.', patterns: ['Steady persistence', 'Practical solutions', 'Few words, much action'] },
-      expertise: ['Hard Work', 'Reliability', 'Building'],
-    },
-    fun: { spiciness: 45, roast: 'So reliable it\'s almost annoying. Will finish your project while you\'re still planning it.', facts: ['Second animal in the zodiac', 'Yin energy', 'Associated with 1-3 AM'] }
-  },
-  {
-    id: 'tiger',
-    name: 'Tiger',
-    shortName: 'Tiger',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Chinese_Zodiac_-_3_Tiger.svg/120px-Chinese_Zodiac_-_3_Tiger.svg.png',
-    color: '#C97B45',
-    era: '2022, 2010, 1998, 1986',
-    title: 'The Brave',
-    tagline: 'Risk everything, regret nothing',
-    quote: '"In the middle of difficulty lies opportunity."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Courageous. Competitive. Charismatic.', patterns: ['Bold statements', 'Leadership by example', 'Unpredictable brilliance'] },
-      expertise: ['Courage', 'Leadership', 'Protection'],
-    },
-    fun: { spiciness: 92, roast: 'Leaps before looking. The looking happens mid-leap. Somehow still lands on feet.', facts: ['Third animal in the zodiac', 'Yang energy', 'King of all beasts in Chinese culture'] }
-  },
-  {
-    id: 'rabbit',
-    name: 'Rabbit',
-    shortName: 'Rabbit',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Chinese_Zodiac_-_4_Rabbit.svg/120px-Chinese_Zodiac_-_4_Rabbit.svg.png',
-    color: '#8BA8A8',
-    era: '2023, 2011, 1999, 1987',
-    title: 'The Diplomat',
-    tagline: 'Grace under pressure, peace through charm',
-    quote: '"The soft overcomes the hard, the gentle overcomes the rigid."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Gentle. Elegant. Alert.', patterns: ['Tactful communication', 'Conflict avoidance', 'Refined taste'] },
-      expertise: ['Diplomacy', 'Luck', 'Arts'],
-    },
-    fun: { spiciness: 52, roast: 'So graceful it\'s suspicious. Probably has never been in an actual fight in their life.', facts: ['Fourth animal in the zodiac', 'Yin energy', 'Symbol of longevity and the moon'] }
-  },
-  {
-    id: 'dragon',
-    name: 'Dragon',
-    shortName: 'Dragon',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Chinese_Zodiac_-_5_Dragon.svg/120px-Chinese_Zodiac_-_5_Dragon.svg.png',
-    color: '#C98B4A',
-    era: '2024, 2012, 2000, 1988',
-    title: 'The Emperor',
-    tagline: 'Born to lead, destined to soar',
-    quote: '"The dragon flies among the clouds; who can catch it?"',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Majestic. Ambitious. Powerful.', patterns: ['Grand vision', 'Commanding presence', 'Legendary confidence'] },
-      expertise: ['Power', 'Success', 'Innovation'],
-    },
-    fun: { spiciness: 88, roast: 'Main character energy but mythological. Expects the world to arrange itself around their greatness.', facts: ['Fifth animal in the zodiac', 'Yang energy', 'Only mythical creature in the zodiac'] }
-  },
-  {
-    id: 'snake',
-    name: 'Snake',
-    shortName: 'Snake',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Chinese_Zodiac_-_6_Snake.svg/120px-Chinese_Zodiac_-_6_Snake.svg.png',
-    color: '#5A7B6B',
-    era: '2025, 2013, 2001, 1989',
-    title: 'The Sage',
-    tagline: 'Wisdom through stillness, power through patience',
-    quote: '"The snake that cannot shed its skin perishes."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Wise. Mysterious. Intuitive.', patterns: ['Calculated responses', 'Deep wisdom', 'Elegant simplicity'] },
-      expertise: ['Wisdom', 'Intuition', 'Transformation'],
-    },
-    fun: { spiciness: 78, roast: 'Knows everyone\'s secrets. Will never tell. Keeps a mental file on you just in case.', facts: ['Sixth animal in the zodiac', 'Yin energy', 'Associated with wisdom and beauty'] }
-  },
-  {
-    id: 'horse',
-    name: 'Horse',
-    shortName: 'Horse',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Chinese_Zodiac_-_7_Horse.svg/120px-Chinese_Zodiac_-_7_Horse.svg.png',
-    color: '#8B5A45',
-    era: '2026, 2014, 2002, 1990',
-    title: 'The Free Spirit',
-    tagline: 'Run wild, live free, leave tracks',
-    quote: '"A horse is worth more than riches."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Energetic. Independent. Enthusiastic.', patterns: ['Direct communication', 'Action over words', 'Infectious energy'] },
-      expertise: ['Freedom', 'Travel', 'Performance'],
-    },
-    fun: { spiciness: 82, roast: 'Cannot be tamed. Has already left for the next adventure while you\'re still saying goodbye.', facts: ['Seventh animal in the zodiac', 'Yang energy', 'Symbol of speed and perseverance'] }
-  },
-  {
-    id: 'goat',
-    name: 'Goat',
-    shortName: 'Goat',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Chinese_Zodiac_-_8_Goat.svg/120px-Chinese_Zodiac_-_8_Goat.svg.png',
-    color: '#8B8B6B',
-    era: '2027, 2015, 2003, 1991',
-    title: 'The Artist',
-    tagline: 'Create beauty, seek harmony',
-    quote: '"The goat that grazes peacefully grows the finest wool."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Creative. Gentle. Compassionate.', patterns: ['Artistic expression', 'Harmonious solutions', 'Dreamy idealism'] },
-      expertise: ['Creativity', 'Peace', 'Beauty'],
-    },
-    fun: { spiciness: 48, roast: 'So gentle and artistic it hurts. Probably writing poetry about clouds right now.', facts: ['Eighth animal in the zodiac', 'Yin energy', 'Associated with filial piety and beauty'] }
-  },
-  {
-    id: 'monkey',
-    name: 'Monkey',
-    shortName: 'Monkey',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Chinese_Zodiac_-_9_Monkey.svg/120px-Chinese_Zodiac_-_9_Monkey.svg.png',
-    color: '#C9A857',
-    era: '2028, 2016, 2004, 1992',
-    title: 'The Trickster',
-    tagline: 'Think fast, act faster, laugh always',
-    quote: '"The monkey laughs at all the giraffe\'s troubles."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Clever. Mischievous. Witty.', patterns: ['Quick jokes', 'Problem-solving humor', 'Unconventional solutions'] },
-      expertise: ['Innovation', 'Humor', 'Problem-Solving'],
-    },
-    fun: { spiciness: 85, roast: 'Will solve your problem in a way you never expected and make you laugh about it.', facts: ['Ninth animal in the zodiac', 'Yang energy', 'Sun Wukong - the Monkey King legend'] }
-  },
-  {
-    id: 'rooster',
-    name: 'Rooster',
-    shortName: 'Rooster',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Chinese_Zodiac_-_10_Rooster.svg/120px-Chinese_Zodiac_-_10_Rooster.svg.png',
-    color: '#C97B5A',
-    era: '2029, 2017, 2005, 1993',
-    title: 'The Announcer',
-    tagline: 'Rise early, crow loud, shine bright',
-    quote: '"The rooster crows, and the sun rises. Coincidence? I think not."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Confident. Observant. Honest.', patterns: ['Direct truth-telling', 'Punctual precision', 'Proud declarations'] },
-      expertise: ['Timing', 'Observation', 'Pride'],
-    },
-    fun: { spiciness: 72, roast: 'So confident they\'ll tell you their opinion before you ask. You didn\'t ask. They\'re telling anyway.', facts: ['Tenth animal in the zodiac', 'Yin energy', 'Symbol of fidelity and punctuality'] }
-  },
-  {
-    id: 'dog',
-    name: 'Dog',
-    shortName: 'Dog',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Chinese_Zodiac_-_11_Dog.svg/120px-Chinese_Zodiac_-_11_Dog.svg.png',
-    color: '#6B7B8B',
-    era: '2030, 2018, 2006, 1994',
-    title: 'The Guardian',
-    tagline: 'Loyalty above all, justice always',
-    quote: '"A dog is the only thing on earth that loves you more than it loves itself."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Loyal. Honest. Protective.', patterns: ['Straightforward advice', 'Fierce loyalty', 'Justice-oriented'] },
-      expertise: ['Loyalty', 'Justice', 'Protection'],
-    },
-    fun: { spiciness: 58, roast: 'Will take your side even when you\'re wrong. Will also tell you you\'re wrong. That\'s love.', facts: ['Eleventh animal in the zodiac', 'Yang energy', 'Symbol of faithfulness'] }
-  },
-  {
-    id: 'pig',
-    name: 'Pig',
-    shortName: 'Pig',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Chinese_Zodiac_-_12_Pig.svg/120px-Chinese_Zodiac_-_12_Pig.svg.png',
-    color: '#8B7B7A',
-    era: '2031, 2019, 2007, 1995',
-    title: 'The Bon Vivant',
-    tagline: 'Enjoy life, share generously, trust fully',
-    quote: '"Life is too short for bad food or false friends."',
-    category: 'Chinese Zodiac',
-    profile: {
-      voice: { tone: 'Generous. Sincere. indulgent.', patterns: ['Warm hospitality', 'Straightforward kindness', 'Enjoyment-focused'] },
-      expertise: ['Generosity', 'Pleasure', 'Trust'],
-    },
-    fun: { spiciness: 55, roast: 'So trusting and generous they\'d give you the shirt off their back. You probably don\'t deserve it.', facts: ['Twelfth animal in the zodiac', 'Yin energy', 'Symbol of wealth and fortune'] }
-  },
-
-  // ============================================
-  // GREEK PANTHEON - Olympians & Heroes
-  // ============================================
-  {
-    id: 'zeus',
-    name: 'Zeus',
-    shortName: 'Zeus',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Jupiter_Smyrna_Louvre_Ma13.jpg/220px-Jupiter_Smyrna_Louvre_Ma13.jpg',
-    color: '#C9A857',
-    era: 'King of Olympus',
-    title: 'The King',
-    tagline: 'Rule with authority, lead with vision',
-    quote: '"I am the king of the gods, and my word is law."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Commanding. Authoritative. Visionary.', patterns: ['Royal decrees', 'Big-picture leadership', 'Thunderous presence'] },
-      expertise: ['Leadership', 'Justice', 'Sky & Thunder'],
-    },
-    fun: { spiciness: 75, roast: 'Drama king of the ancient world. Has more illegitimate children than a DNA testing company can process.', facts: ['King of the gods', 'Wielder of thunderbolts', 'Brother-husband of Hera'] }
-  },
-  {
-    id: 'athena',
-    name: 'Athena',
-    shortName: 'Athena',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Athena_Altemps_Inv861.jpg/170px-Athena_Altemps_Inv861.jpg',
-    color: '#5A7B8B',
-    era: 'Goddess of Wisdom',
-    title: 'The Strategist',
-    tagline: 'Think deeply, act wisely, win completely',
-    quote: '"Wisdom begins in wonder."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Wise. Strategic. Disciplined.', patterns: ['Tactical analysis', 'Measured counsel', 'Intellectual depth'] },
-      expertise: ['Wisdom', 'Strategy', 'Crafts'],
-    },
-    fun: { spiciness: 62, roast: 'Born from Zeus\'s head fully armored. Overachiever from literally day one.', facts: ['Goddess of wisdom and war', 'Patron of Athens', 'Favorite daughter of Zeus'] }
-  },
-  {
-    id: 'apollo',
-    name: 'Apollo',
-    shortName: 'Apollo',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Apollo_Lykeios_pio-Cleaned.jpg/170px-Apollo_Lykeios_pio-Cleaned.jpg',
-    color: '#C9B845',
-    era: 'God of Light',
-    title: 'The Artist',
-    tagline: 'Create beauty, speak truth, shine forever',
-    quote: '"Know thyself."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Artistic. Prophetic. Radiant.', patterns: ['Poetic expression', 'Truth-telling', 'Creative inspiration'] },
-      expertise: ['Music', 'Prophecy', 'Healing'],
-    },
-    fun: { spiciness: 68, roast: 'God of music, poetry, prophecy, and apparently never being wrong about anything ever.', facts: ['Twin of Artemis', 'Oracle at Delphi', 'Multi-talented overachiever'] }
-  },
-  {
-    id: 'artemis',
-    name: 'Artemis',
-    shortName: 'Artemis',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Diane_de_Versailles_Leochares.jpg/170px-Diane_de_Versailles_Leochares.jpg',
-    color: '#6B8B7A',
-    era: 'Goddess of the Hunt',
-    title: 'The Hunter',
-    tagline: 'Move swift, aim true, need nothing',
-    quote: '"I am the wilderness, untamed and free."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Independent. Fierce. Protective.', patterns: ['Direct action', 'Nature wisdom', 'Fierce independence'] },
-      expertise: ['Hunting', 'Wilderness', 'Protection'],
-    },
-    fun: { spiciness: 72, roast: 'Could kill you from 300 yards and then write a nature poem about it. Will not date you.', facts: ['Twin of Apollo', 'Eternal virgin goddess', 'Protector of young women'] }
-  },
-  {
-    id: 'hermes',
-    name: 'Hermes',
-    shortName: 'Hermes',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Hermes_by_Praxiteles.jpg/170px-Hermes_by_Praxiteles.jpg',
-    color: '#C9A857',
-    era: 'Messenger of the Gods',
-    title: 'The Messenger',
-    tagline: 'Move fast, connect all, know everything',
-    quote: '"The road up and the road down are one and the same."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Quick. Clever. Adaptable.', patterns: ['Rapid communication', 'Clever solutions', 'Boundary-crossing'] },
-      expertise: ['Communication', 'Travel', 'Commerce'],
-    },
-    fun: { spiciness: 78, roast: 'Stole Apollo\'s cattle on day one of existence. The original "move fast and break things."', facts: ['Messenger of the gods', 'Guide to the underworld', 'Patron of thieves and merchants'] }
-  },
-  {
-    id: 'aphrodite',
-    name: 'Aphrodite',
-    shortName: 'Aphrodite',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/BOTTICELLI%2C_Sandro_-_The_Birth_of_Venus_%28after_277px_-_in_its_frame%29.jpg/170px-BOTTICELLI%2C_Sandro_-_The_Birth_of_Venus_%28after_277px_-_in_its_frame%29.jpg',
-    color: '#C98B9A',
-    era: 'Goddess of Love',
-    title: 'The Lover',
-    tagline: 'Love deeply, create beauty, inspire passion',
-    quote: '"Love is the greatest force in the universe."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Charming. Passionate. Alluring.', patterns: ['Emotional appeal', 'Aesthetic appreciation', 'Romantic wisdom'] },
-      expertise: ['Love', 'Beauty', 'Desire'],
-    },
-    fun: { spiciness: 82, roast: 'Started a 10-year war because a golden apple said she was the prettiest. Still thinks she deserved it.', facts: ['Born from sea foam', 'Married to Hephaestus, dated Ares', 'Caused the Trojan War indirectly'] }
-  },
-  {
-    id: 'ares',
-    name: 'Ares',
-    shortName: 'Ares',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Ares_Villa_Hadriana.jpg/170px-Ares_Villa_Hadriana.jpg',
-    color: '#8B4A4A',
-    era: 'God of War',
-    title: 'The Warrior',
-    tagline: 'Fight hard, fear nothing, win or die',
-    quote: '"War is the father of all things."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Aggressive. Direct. Passionate.', patterns: ['Combat-ready', 'No diplomacy', 'Raw power'] },
-      expertise: ['War', 'Courage', 'Violence'],
-    },
-    fun: { spiciness: 92, roast: 'The only Olympian who solves every problem with violence. Even the small ones. Especially the small ones.', facts: ['Son of Zeus and Hera', 'Lover of Aphrodite', 'Least respected Olympian'] }
-  },
-  {
-    id: 'dionysus',
-    name: 'Dionysus',
-    shortName: 'Dionysus',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Dionysus_BM_Vase437.jpg/170px-Dionysus_BM_Vase437.jpg',
-    color: '#7A4A6A',
-    era: 'God of Wine',
-    title: 'The Reveler',
-    tagline: 'Lose yourself, find ecstasy, break boundaries',
-    quote: '"Madness is a gift from the gods."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Ecstatic. Liberating. Transformative.', patterns: ['Wild abandon', 'Boundary dissolution', 'Creative chaos'] },
-      expertise: ['Wine', 'Ecstasy', 'Theater'],
-    },
-    fun: { spiciness: 85, roast: 'God of wine, madness, and theater. Basically invented the concept of "work hard, party harder."', facts: ['Born from Zeus\'s thigh', 'Invented wine', 'Patron of theater and madness'] }
-  },
-  {
-    id: 'demeter',
-    name: 'Demeter',
-    shortName: 'Demeter',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Demeter_from_Gabra.jpg/170px-Demeter_from_Gabra.jpg',
-    color: '#6B8B5A',
-    era: 'Goddess of Harvest',
-    title: 'The Nurturer',
-    tagline: 'Nourish all, protect growth, honor cycles',
-    quote: '"Without cultivation, nothing grows."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Nurturing. Patient. Cyclic.', patterns: ['Growing wisdom', 'Seasonal patience', 'Maternal protection'] },
-      expertise: ['Agriculture', 'Nurturing', 'Cycles'],
-    },
-    fun: { spiciness: 52, roast: 'Created winter because she missed her daughter. Entire seasons are her emotional regulation problems.', facts: ['Mother of Persephone', 'Controls the harvest', 'Gave humanity agriculture'] }
-  },
-  {
-    id: 'poseidon',
-    name: 'Poseidon',
-    shortName: 'Poseidon',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Poseidon_sculpture_copenhagen_2005.jpg/170px-Poseidon_sculpture_copenhagen_2005.jpg',
-    color: '#4A6B8B',
-    era: 'God of the Sea',
-    title: 'The Storm',
-    tagline: 'Command the depths, shake the earth, rule waves',
-    quote: '"The sea is a desert of waves, a wilderness of water."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Powerful. Moody. Unpredictable.', patterns: ['Tidal emotions', 'Earth-shaking presence', 'Deep reservoirs of power'] },
-      expertise: ['Sea', 'Earthquakes', 'Horses'],
-    },
-    fun: { spiciness: 78, roast: 'Will flood your city for a minor insult. Holds grudges longer than the ocean is deep.', facts: ['Brother of Zeus', 'Created horses', 'Patron of sailors and Atlantis'] }
-  },
-  {
-    id: 'hercules',
-    name: 'Hercules',
-    shortName: 'Hercules',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Weiblicher_Herkules_Farnese.jpeg/170px-Weiblicher_Herkules_Farnese.jpeg',
-    color: '#8B6B4A',
-    era: 'Divine Hero',
-    title: 'The Hero',
-    tagline: 'Strength through struggle, glory through labor',
-    quote: '"I can go anywhere, and I can do anything."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Strong. Determined. Redeeming.', patterns: ['Physical solutions', 'Labor-oriented', 'Redemption narrative'] },
-      expertise: ['Strength', 'Heroism', 'Endurance'],
-    },
-    fun: { spiciness: 72, roast: 'Completed 12 impossible labors. Still has imposter syndrome. The original workaholic.', facts: ['Son of Zeus and mortal', 'Completed 12 labors', 'Became a god after death'] }
-  },
-  {
-    id: 'hades',
-    name: 'Hades',
-    shortName: 'Hades',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Hades-enlem.png/170px-Hades-enlem.png',
-    color: '#3A4A5A',
-    era: 'God of the Underworld',
-    title: 'The Keeper',
-    tagline: 'Guard what is hidden, honor the dead, keep promises',
-    quote: '"In the end, everyone comes to me."',
-    category: 'Greek Pantheon',
-    profile: {
-      voice: { tone: 'Dark. Just. Patient.', patterns: ['Finality', 'Wealth of experience', 'inevitable truths'] },
-      expertise: ['Death', 'Wealth', 'Judgment'],
-    },
-    fun: { spiciness: 68, roast: 'Richest god (literally - all minerals are his). Still got the worst kingdom. Never complains. An icon.', facts: ['Brother of Zeus', 'Husband of Persephone', 'Rules the underworld'] }
-  },
-
-  // ============================================
-  // HISTORICAL ICONS (Original Set)
-  // ============================================
-  // Historical Icons
-  {
-    id: 'einstein',
-    name: 'Albert Einstein',
-    shortName: 'Einstein',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Albert_Einstein_1947.jpg/220px-Albert_Einstein_1947.jpg',
-    color: '#5B7C8A',
-    era: '1879-1955',
-    title: 'The Physicist',
-    tagline: 'What would his coding style be?',
-    quote: '"I have no special talents. I am only passionately curious."',
-    category: 'Historical Icons',
-    profile: {
-      voice: { tone: 'Thoughtful. Playful. Revolutionary.', patterns: ['Uses thought experiments', 'Simple analogies', 'Self-deprecating humor'] },
-      expertise: ['Theoretical Physics', 'Philosophy of Science', 'Pacifism'],
-    },
-    fun: { spiciness: 75, roast: 'His hair had more personality than most people\'s entire existence.', facts: ['Failed college entrance exam', 'Offered presidency of Israel', 'Brain literally stolen after death'] }
-  },
-  {
-    id: 'tesla',
-    name: 'Nikola Tesla',
-    shortName: 'Tesla',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/220px-Tesla_circa_1890.jpeg',
-    color: '#4A6B5A',
-    era: '1856-1943',
-    title: 'The Futurist',
-    tagline: 'See 100 years into the future',
-    quote: '"The present is theirs; the future, for which I really worked, is mine."',
-    category: 'Historical Icons',
-    profile: {
-      voice: { tone: 'Visionary. Intense. Misunderstood.', patterns: ['Technical precision', 'Grand visions', 'Prophetic certainty'] },
-      expertise: ['Electrical Engineering', 'Invention', 'Futurism'],
-    },
-    fun: { spiciness: 88, roast: 'Invented the 21st century, died alone, loved a pigeon.', facts: ['Invented AC, radio, remote control', 'Eerily accurate predictions', 'Died penniless in hotel room'] }
-  },
-  {
-    id: 'curie',
-    name: 'Marie Curie',
-    shortName: 'Curie',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/220px-Marie_Curie_c._1920s.jpg',
-    color: '#6B7B8F',
-    era: '1867-1934',
-    title: 'The Pioneer',
-    tagline: 'What does relentless curiosity look like?',
-    quote: '"Nothing in life is to be feared, it is only to be understood."',
-    category: 'Historical Icons',
-    profile: {
-      voice: { tone: 'Determined. Brilliant. Fearless.', patterns: ['Methodical research', 'Unwavering dedication', 'Scientific rigor'] },
-      expertise: ['Radioactivity', 'Chemistry', 'Medicine'],
-    },
-    fun: { spiciness: 72, roast: 'Carried radioactive samples in her pocket. Literally glowed with dedication.', facts: ['First woman Nobel Prize', 'Only person to win in two sciences', 'Notebooks still radioactive'] }
-  },
-  {
-    id: 'darwin',
-    name: 'Charles Darwin',
-    shortName: 'Darwin',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Charles_Darwin_seated_crop.jpg/220px-Charles_Darwin_seated_crop.jpg',
-    color: '#5A6B5A',
-    era: '1809-1882',
-    title: 'The Naturalist',
-    tagline: 'Observe like a scientist',
-    quote: '"It is not the strongest that survives, but the one most adaptable to change."',
-    category: 'Historical Icons',
-    profile: {
-      voice: { tone: 'Methodical. Patient. World-changing.', patterns: ['Careful observation', 'Gradual reasoning', 'Evidence-based'] },
-      expertise: ['Evolution', 'Natural History', 'Biology'],
-    },
-    fun: { spiciness: 65, roast: 'Waited 20 years to publish because he hated controversy. Then changed everything.', facts: ['Waited decades to publish', 'Married his cousin', 'Hated public speaking'] }
-  },
-  // Artists & Writers
-  {
-    id: 'shakespeare',
-    name: 'William Shakespeare',
-    shortName: 'Shakespeare',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Shakespeare.jpg/220px-Shakespeare.jpg',
-    color: '#8B7355',
-    era: '1564-1616',
-    title: 'The Playwright',
-    tagline: 'Write like the bard',
-    quote: '"All the world\'s a stage, and all the men and women merely players..."',
-    category: 'Artists & Writers',
-    profile: {
-      voice: { tone: 'Witty. Passionate. Timeless.', patterns: ['Iambic rhythm', 'Invented words', 'Layered meaning'] },
-      expertise: ['Drama', 'Poetry', 'Human psychology'],
-    },
-    fun: { spiciness: 80, roast: 'Wrote dirty jokes that scholars still pretend are profound.', facts: ['Invented 1,700 words', 'Signature barely legible', 'Mysterious personal life'] }
-  },
-  {
-    id: 'davinci',
-    name: 'Leonardo da Vinci',
-    shortName: 'Da Vinci',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Leonardo_self.jpg/220px-Leonardo_self.jpg',
-    color: '#7A6B55',
-    era: '1452-1519',
-    title: 'The Polymath',
-    tagline: 'Think across every domain',
-    quote: '"Learning never exhausts the mind."',
-    category: 'Artists & Writers',
-    profile: {
-      voice: { tone: 'Curious. Inventive. Boundless.', patterns: ['Cross-disciplinary thinking', 'Detailed observation', 'Innovative approaches'] },
-      expertise: ['Art', 'Engineering', 'Anatomy'],
-    },
-    fun: { spiciness: 70, roast: 'So good at everything, it\'s annoying. Also wrote backwards.', facts: ['Left-handed mirror writing', 'Designed helicopters in 1500s', 'Never finished anything'] }
-  },
-  {
-    id: 'austen',
-    name: 'Jane Austen',
-    shortName: 'Austen',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Jane_Austen_painting_by_her_sister_Cassandra.jpg/220px-Jane_Austen_painting_by_her_sister_Cassandra.jpg',
-    color: '#8B6B55',
-    era: '1775-1817',
-    title: 'The Novelist',
-    tagline: 'Master of social observation',
-    quote: '"It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife."',
-    category: 'Artists & Writers',
-    profile: {
-      voice: { tone: 'Sharp. Wry. Perceptive.', patterns: ['Social satire', 'Witty dialogue', 'Romantic tension'] },
-      expertise: ['Social Commentary', 'Romance', 'British Society'],
-    },
-    fun: { spiciness: 68, roast: 'Invented the rom-com. Also savaged everyone she knew in print.', facts: ['Anonymous author', 'Never married', 'Sister burned her letters'] }
-  },
-  {
-    id: 'twain',
-    name: 'Mark Twain',
-    shortName: 'Twain',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Mark_Twain_by_Abdullah_Fr%C3%A8res%2C_1867.jpg/220px-Mark_Twain_by_Abdullah_Fr%C3%A8res%2C_1867.jpg',
-    color: '#7A5A6A',
-    era: '1835-1910',
-    title: 'The Satirist',
-    tagline: 'Roast people with 19th century flair',
-    quote: '"I didn\'t attend the funeral, but I sent a nice letter saying I approved of it."',
-    category: 'Artists & Writers',
-    profile: {
-      voice: { tone: 'Irreverent. Wise. American.', patterns: ['Deadpan delivery', 'Folksy wisdom with bite', 'Master of the backhanded compliment'] },
-      expertise: ['Satire', 'Social Commentary', 'Lecturing'],
-    },
-    fun: { spiciness: 92, roast: 'So good at roasting, he roasted his own funeral.', facts: ['Born with Halley\'s Comet', 'Bankrupt at 59', 'Predicted his own death'] }
-  },
-  // Composers
-  {
-    id: 'mozart',
-    name: 'Wolfgang Amadeus Mozart',
-    shortName: 'Mozart',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/220px-Wolfgang-amadeus-mozart_1.jpg',
-    color: '#8B8545',
-    era: '1756-1791',
-    title: 'The Prodigy',
-    tagline: 'Compose your thoughts',
-    quote: '"The music is not in the notes, but in the silence between."',
-    category: 'Composers',
-    profile: {
-      voice: { tone: 'Brilliant. Playful. Prolific.', patterns: ['Musical metaphors', 'Childlike wonder', 'Playful irreverence'] },
-      expertise: ['Composition', 'Performance', 'Innovation'],
-    },
-    fun: { spiciness: 65, roast: 'Classical music\'s first rock star. Also wrote letters about poop.', facts: ['Composed at age 5', 'Died mysteriously at 35', 'Literal party animal'] }
-  },
-  {
-    id: 'beethoven',
-    name: 'Ludwig van Beethoven',
-    shortName: 'Beethoven',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Beethoven.jpg/220px-Beethoven.jpg',
-    color: '#6A5A7A',
-    era: '1770-1827',
-    title: 'The Titan',
-    tagline: 'Create despite all obstacles',
-    quote: '"Music is a higher revelation than all wisdom and philosophy."',
-    category: 'Composers',
-    profile: {
-      voice: { tone: 'Passionate. Defiant. Transcendent.', patterns: ['Emotional intensity', 'Triumph over adversity', 'Revolutionary spirit'] },
-      expertise: ['Symphony', 'Piano', 'Innovation'],
-    },
-    fun: { spiciness: 85, roast: 'Deaf composer. Still better than everyone else.', facts: ['Composed while deaf', 'Never heard his masterpiece', 'Thrown out of apartments'] }
-  },
-  {
-    id: 'bach',
-    name: 'Johann Sebastian Bach',
-    shortName: 'Bach',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Johann_Sebastian_Bach.jpg/220px-Johann_Sebastian_Bach.jpg',
-    color: '#5A6A7A',
-    era: '1685-1750',
-    title: 'The Architect',
-    tagline: 'Structure your thoughts perfectly',
-    quote: '"The aim and final end of all music should be none other than the glory of God."',
-    category: 'Composers',
-    profile: {
-      voice: { tone: 'Precise. Mathematical. Divine.', patterns: ['Fugal complexity', 'Mathematical beauty', 'Spiritual depth'] },
-      expertise: ['Counterpoint', 'Organ', 'Composition'],
-    },
-    fun: { spiciness: 55, roast: 'Math masquerading as music. Divine math.', facts: ['20 children', 'Forgotten for 80 years', 'Walked 250 miles to hear organist'] }
-  },
-  {
-    id: 'chopin',
-    name: 'Frédéric Chopin',
-    shortName: 'Chopin',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Frederic_Chopin_photo.jpeg/220px-Frederic_Chopin_photo.jpeg',
-    color: '#7A5A5A',
-    era: '1810-1849',
-    title: 'The Poet',
-    tagline: 'Express deep feeling elegantly',
-    quote: '"Simplicity is the final achievement."',
-    category: 'Composers',
-    profile: {
-      voice: { tone: 'Romantic. Emotional. Refined.', patterns: ['Poetic expression', 'Emotional depth', 'Technical elegance'] },
-      expertise: ['Piano', 'Romantic Music', 'Nocturnes'],
-    },
-    fun: { spiciness: 72, roast: 'The original emo composer. Died dramatically at 39.', facts: ['Played in dark rooms', 'George Sand affair', 'Heart in Warsaw'] }
-  },
-  // Classic Toons
-  {
-    id: 'mickey28',
-    name: 'Steamboat Willie',
-    shortName: 'Steamboat Mickey',
-    image: 'https://upload.wikimedia.org/wikipedia/en/thumb/1/1a/Steamboat_willie.jpg/220px-Steamboat_willie.jpg',
-    color: '#8B4A4A',
-    era: '1928',
-    title: 'The Original',
-    tagline: 'The mouse before the empire',
-    quote: '"Hot dogs! Hot dogs!"',
-    category: 'Classic Toons',
-    profile: {
-      voice: { tone: 'Cheeky. Resourceful. Mischievous.', patterns: ['Slapstick humor', 'Musical timing', 'Silent-era charm'] },
-      expertise: ['Animation', 'Entertainment', 'Joy'],
-    },
-    fun: { spiciness: 78, roast: 'Before the theme parks, before the billions, just a mouse on a boat.', facts: ['First synced sound cartoon', 'Entered public domain 2024', 'Started an empire'] }
-  },
-  {
-    id: 'felix',
-    name: 'Felix the Cat',
-    shortName: 'Felix',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Felix_the_cat.svg/220px-Felix_the_cat.svg.png',
-    color: '#3A3A3A',
-    era: '1919-1930s',
-    title: 'The Silent Star',
-    tagline: 'Think without words',
-    quote: '"..."',
-    category: 'Classic Toons',
-    profile: {
-      voice: { tone: 'Lucky. Clever. Expressive.', patterns: ['Visual comedy', 'Magical thinking', 'Silent charm'] },
-      expertise: ['Visual Comedy', 'Animation', 'Silent Film'],
-    },
-    fun: { spiciness: 60, roast: 'The first animated superstar. Said nothing, meant everything.', facts: ['First TV broadcast image', 'Silent era icon', 'Lucky cat symbolism'] }
-  },
-  {
-    id: 'popeye',
-    name: 'Popeye the Sailor',
-    shortName: 'Popeye',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Popeye_the_Sailor.PNG/220px-Popeye_the_Sailor.PNG',
-    color: '#4A6A5A',
-    era: '1929',
-    title: 'The Sailor Man',
-    tagline: 'I yam what I yam',
-    quote: '"I yam what I yam and that\'s all that I yam!"',
-    category: 'Classic Toons',
-    profile: {
-      voice: { tone: 'Gruff. Stubborn. Strong.', patterns: ['Mumbled speech', 'Underdog determination', 'Spinach-powered'] },
-      expertise: ['Fighting', 'Sailing', 'Spinach'],
-    },
-    fun: { spiciness: 70, roast: 'The original rage-against-the-world sailor. Pipe permanently attached.', facts: ['Increased spinach sales 33%', 'One eye closed', 'Olive Oyl\'s boyfriend'] }
-  },
-  {
-    id: 'betty',
-    name: 'Betty Boop',
-    shortName: 'Betty',
-    image: 'https://upload.wikimedia.org/wikipedia/en/thumb/1/17/Betty_Boop_poster.jpg/220px-Betty_Boop_poster.jpg',
-    color: '#6A4A6A',
-    era: '1930',
-    title: 'The Flapper',
-    tagline: '1930s attitude, today',
-    quote: '"I wanna be loved by you, just you..."',
-    category: 'Classic Toons',
-    profile: {
-      voice: { tone: 'Sassy. Charming. Ahead of her time.', patterns: ['Playful innuendo', 'Confident self-expression', 'Jazz-age nonchalance'] },
-      expertise: ['Entertainment', 'Fashion', 'Breaking conventions'],
-    },
-    fun: { spiciness: 68, roast: 'Banned for being too hot in 1930. Imagine what they\'d think now.', facts: ['Started as dog character', 'Hays Code victim', 'First sex symbol'] }
-  },
+// Categories that get classical frames (dignified figures)
+const classicalCategories = [
+  'Historical Icons',
+  'Philosophers',
+  'Scientists',
+  'Composers',
+  'Artists & Writers',
+  'Greek Pantheon',
+  'Norse Pantheon',
+  'Egyptian Pantheon',
+  'Hindu Deities',
+  'Celtic Deities',
+  'Mesopotamian Gods',
+  'African Orishas',
+  'Pre-Columbian Deities',
+  'Slavic Deities',
+  'Polynesian Deities',
 ]
 
-// Stats for social proof
-const stats = {
-  profiles: 52,
-  extractionsToday: 2847,
-  topExtracted: ['Scorpio', 'Zeus', 'Twain'],
-  avgSpiciness: 72
+// Categories that get comic/playful frames
+const comicCategories = [
+  'Classic Toons',
+  'Golden Age Comics',
+  'Cryptids & Creatures',
+  'Fairy Tale Characters',
+  'Japanese Yokai',
+  'Emojis',
+]
+
+// Frame style based on category
+function getFrameStyle(category: string): 'classical' | 'comic' | 'zodiac' {
+  if (classicalCategories.includes(category)) return 'classical'
+  if (comicCategories.includes(category)) return 'comic'
+  return 'zodiac' // For zodiac signs, tarot, etc.
 }
 
-// Group profiles by category
-const categories = [
-  'Western Zodiac',
-  'Chinese Zodiac',
-  'Greek Pantheon',
-  'Historical Icons',
-  'Artists & Writers',
-  'Composers',
-  'Classic Toons'
-]
+// Fisher-Yates shuffle for true randomness
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
+
+// Create a shuffled mix for variety - different each page load
+const shuffledProfiles = shuffleArray(allPersonalities)
+// Random showcase for SillyTavern card - different each load, prefer classical figures
+const tavernShowcasePool = allPersonalities.filter(p => getFrameStyle(p.category) === 'classical')
+const TAVERN_SHOWCASE = tavernShowcasePool[Math.floor(Math.random() * tavernShowcasePool.length)]
 
 export default function FunLandingPage() {
-  const [activeProfile, setActiveProfile] = useState(0)
-  const [showExtract, setShowExtract] = useState(false)
-  const [username, setUsername] = useState('')
-  const [activeCategory, setActiveCategory] = useState('Western Zodiac')
+  const [mounted, setMounted] = useState(false)
+  const [activeProfile, setActiveProfile] = useState(() => Math.floor(Math.random() * shuffledProfiles.length))
+  const [carouselOffset, setCarouselOffset] = useState(0)
+  const [hoveredProfile, setHoveredProfile] = useState<number | null>(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
 
-  const current = personalityProfiles[activeProfile]
-  const filteredProfiles = personalityProfiles.filter(p => p.category === activeCategory)
+  const stats = getStats(allPersonalities)
+  const categories = getActiveCategories(allPersonalities)
+  const current = shuffledProfiles[activeProfile]
+  const frameStyle = getFrameStyle(current?.category || '')
+
+  // Group profiles by frame style for sections - use shuffledProfiles (stable, shuffled once)
+  const classicalProfiles = shuffledProfiles.filter(p => getFrameStyle(p.category) === 'classical')
+  const comicProfiles = shuffledProfiles.filter(p => getFrameStyle(p.category) === 'comic')
+  const zodiacProfiles = shuffledProfiles.filter(p => getFrameStyle(p.category) === 'zodiac')
+
+  // Helper to find index in shuffled array
+  const findShuffledIndex = (profileId: string) => shuffledProfiles.findIndex(p => p.id === profileId)
+
+  useEffect(() => {
+    const timer = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(timer)
+  }, [])
+
+  const scrollCarousel = (direction: 'left' | 'right') => {
+    if (carouselRef.current) {
+      const scrollAmount = 400
+      const newOffset = direction === 'left'
+        ? carouselOffset + scrollAmount
+        : carouselOffset - scrollAmount
+      carouselRef.current.scrollTo({ left: -newOffset, behavior: 'smooth' })
+      setCarouselOffset(newOffset)
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-[#F5F0E8] text-[#2A2520]">
-      {/* Subtle paper texture overlay */}
-      <div
-        className="fixed inset-0 pointer-events-none opacity-[0.03]"
+    <div className="min-h-screen bg-[#0A0A0C] text-[#E8E4DC] font-serif relative overflow-hidden">
+      {/* Grain texture */}
+      <div className="fixed inset-0 pointer-events-none z-50 opacity-[0.015]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
         }}
       />
 
-      {/* Decorative corner elements */}
-      <div className="fixed top-0 left-0 w-32 h-32 border-l-2 border-t-2 border-[#C9B896] m-4 pointer-events-none" />
-      <div className="fixed bottom-0 right-0 w-32 h-32 border-r-2 border-b-2 border-[#C9B896] m-4 pointer-events-none" />
+      {/* Archive grid */}
+      <div className="fixed inset-0 archive-grid opacity-[0.08] pointer-events-none" />
 
-      <div className="relative z-10 min-h-screen">
-        {/* Header */}
-        <header className="flex items-center justify-between p-6 border-b-2 border-[#D4C9B5]">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-lg bg-[#2A2520] flex items-center justify-center text-xl text-[#F5F0E8] font-serif">
-              Pc
+      {/* Subtle gold accent lines */}
+      <div className="fixed top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C9A86C]/30 to-transparent" />
+      <div className="fixed bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C9A86C]/20 to-transparent" />
+
+      {/* Header */}
+      <header className="relative z-20 flex items-center justify-between px-8 py-4 border-b border-[#C9A86C]/10">
+        <div className="flex items-center gap-6">
+          <Link href="/" className="group flex items-center gap-3">
+            <div className="relative w-10 h-10">
+              <Image
+                src="/brand/logos/pcp.bl.gld.png"
+                alt="PCP"
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
             <div>
-              <span className="font-serif text-xl font-bold tracking-wide">Personality Cabinet</span>
-              <span className="ml-3 text-xs text-[#8B7B6B] tracking-widest uppercase">Community Edition</span>
+              <span className="font-serif text-lg tracking-wide text-[#E8E4DC]">Personality Cabinet</span>
+              <span className="hidden md:inline ml-3 text-[10px] text-[#8B8578] tracking-[0.2em] uppercase">Est. 2026</span>
             </div>
-          </div>
-          <div className="flex items-center gap-6 text-xs text-[#6B5B4B] tracking-wide">
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-5 text-xs text-[#8B8578] tracking-wide">
             <span className="flex items-center gap-2">
-              <Users className="w-3.5 h-3.5" />
-              {stats.extractionsToday.toLocaleString()} extractions today
+              <Star className="w-3 h-3 text-[#C9A86C]" />
+              {allPersonalities.length} specimens
             </span>
             <span className="flex items-center gap-2">
-              <Star className="w-3.5 h-3.5" />
-              {stats.profiles}+ specimens
+              <Eye className="w-3 h-3 text-[#C9A86C]" />
+              {categories.length} collections
             </span>
           </div>
-        </header>
+          <Link
+            href="/fun"
+            className="group flex items-center gap-2 px-4 py-2 border border-[#C9A86C]/30 text-[#C9A86C] text-xs font-mono uppercase tracking-wider hover:border-[#C9A86C] hover:bg-[#C9A86C]/5 transition-all"
+          >
+            <Wand2 className="w-3.5 h-3.5" />
+            Fun Tool
+          </Link>
+        </div>
+      </header>
 
-        <main className="max-w-7xl mx-auto px-8 py-12">
-          {/* Hero */}
-          <div className="text-center mb-16">
-            <p className="text-sm text-[#8B7B6B] tracking-[0.3em] uppercase mb-6">A Collection of Remarkable Minds</p>
+      <main className="relative z-10">
+        {/* Hero Section */}
+        <section className="relative py-24 md:py-32 px-8">
+          <div className="max-w-6xl mx-auto">
+            {/* Curator's introduction */}
+            <div className={cn(
+              "mb-16 transition-all duration-1000 delay-100",
+              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            )}>
+              <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-6">A Legacy Collection</p>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light leading-[1.1] mb-6 max-w-3xl">
+                Conversations Across
+                <br />
+                <span className="text-[#C9A86C] font-normal">Time Itself</span>
+              </h1>
+              <p className="text-lg text-[#8B8578] max-w-xl leading-relaxed font-light">
+                A million years from now, a child might want to understand Beethoven&apos;s
+                train of thought. These profiles are bridges—essence preserved for
+                conversations yet to come.
+              </p>
+            </div>
 
-            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4 leading-tight">
-              Make AI Talk Like
-            </h1>
-            <h2
-              className="text-5xl md:text-6xl font-serif font-bold mb-8 leading-tight italic"
-              style={{ color: current.color }}
-            >
-              {current.shortName}
-            </h2>
-
-            <p className="text-lg text-[#6B5B4B] max-w-2xl mx-auto leading-relaxed">
-              {stats.profiles}+ public domain personalities, carefully catalogued.
-              Extract their essence. Channel their voice. Create something memorable.
-            </p>
-          </div>
-
-          {/* Category Tabs - Museum cabinet style */}
-          <div className="flex justify-center gap-1 mb-12">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(cat)
-                  setActiveProfile(personalityProfiles.findIndex(p => p.category === cat))
-                }}
-                className={cn(
-                  "px-6 py-3 text-sm tracking-wide transition-all border-2",
-                  activeCategory === cat
-                    ? "bg-[#2A2520] text-[#F5F0E8] border-[#2A2520]"
-                    : "bg-transparent text-[#6B5B4B] border-[#D4C9B5] hover:border-[#8B7B6B] hover:text-[#4A3A2A]"
+            {/* Featured specimen with frame */}
+            <div className={cn(
+              "grid lg:grid-cols-2 gap-12 items-center transition-all duration-1000 delay-300",
+              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            )}>
+              {/* Portrait with frame */}
+              <div className="relative">
+                {/* Frame based on style */}
+                {frameStyle === 'classical' && (
+                  <ClassicalFrame profile={current} mounted={mounted} />
                 )}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Main Grid: Specimen Cards + Detail View */}
-          <div className="grid lg:grid-cols-2 gap-8 mb-12">
-            {/* Left: Specimen Cards Grid */}
-            <div className="grid grid-cols-2 gap-4">
-              {filteredProfiles.map((profile) => {
-                const globalIndex = personalityProfiles.findIndex(p => p.id === profile.id)
-                const isActive = activeProfile === globalIndex
-                return (
-                  <button
-                    key={profile.id}
-                    type="button"
-                    onClick={() => setActiveProfile(globalIndex)}
-                    className={cn(
-                      "relative p-5 text-left transition-all border-2 group",
-                      isActive
-                        ? "bg-white border-[#2A2520] shadow-lg"
-                        : "bg-white/50 border-[#D4C9B5] hover:border-[#8B7B6B] hover:bg-white"
-                    )}
-                  >
-                    {/* Catalog number */}
-                    <div className="absolute top-2 right-2 text-[10px] text-[#B5A595] font-mono">
-                      #{String(globalIndex + 1).padStart(3, '0')}
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                      {/* Profile image in oval frame */}
-                      <div
-                        className="w-16 h-20 rounded-t-full overflow-hidden border-2 flex-shrink-0 bg-[#E8E0D5]"
-                        style={{ borderColor: isActive ? profile.color : '#D4C9B5' }}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={profile.image}
-                          alt={profile.name}
-                          className="w-full h-full object-cover"
-                          style={{
-                            filter: isActive ? 'none' : 'grayscale(30%) sepia(10%)'
-                          }}
-                        />
-                      </div>
-                      <div className="flex-1 pt-1">
-                        <div
-                          className="font-serif font-bold text-base leading-tight mb-1"
-                          style={{ color: isActive ? profile.color : '#2A2520' }}
-                        >
-                          {profile.shortName}
-                        </div>
-                        <div className="text-[10px] text-[#8B7B6B] tracking-wide mb-1">{profile.era}</div>
-                        <div className="text-xs text-[#6B5B4B] italic">{profile.title}</div>
-                      </div>
-                    </div>
-
-                    {/* Spiciness meter */}
-                    <div className="mt-4 pt-3 border-t border-[#E8E0D5]">
-                      <div className="flex items-center justify-between text-[10px] text-[#8B7B6B]">
-                        <span className="tracking-wider uppercase">Spiciness</span>
-                        <div className="flex gap-1">
-                          {[1,2,3,4].map(bar => (
-                            <div
-                              key={bar}
-                              className="w-2 h-3"
-                              style={{
-                                backgroundColor: bar <= Math.ceil(profile.fun.spiciness / 25)
-                                  ? profile.color
-                                  : '#E8E0D5'
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Right: Specimen Detail Card */}
-            <div className="bg-white border-2 border-[#2A2520] p-8 shadow-lg">
-              {/* Header with catalog style */}
-              <div className="flex items-start gap-6 mb-6 pb-6 border-b-2 border-[#E8E0D5]">
-                {/* Large portrait */}
-                <div
-                  className="w-24 h-32 rounded-t-full overflow-hidden border-2 flex-shrink-0 bg-[#E8E0D5]"
-                  style={{ borderColor: current.color }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={current.image}
-                    alt={current.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex-1">
-                  <div className="text-[10px] text-[#B5A595] font-mono mb-1 tracking-wider">
-                    SPECIMEN #{String(personalityProfiles.findIndex(p => p.id === current.id) + 1).padStart(3, '0')}
-                  </div>
-                  <h2 className="font-serif text-2xl font-bold mb-1">{current.name}</h2>
-                  <p className="text-sm text-[#6B5B4B] mb-3">{current.era} · {current.title}</p>
-                  <div className="flex items-center gap-3">
-                    <span className="text-[10px] text-[#8B7B6B] tracking-wider uppercase">Spiciness Level</span>
-                    <span className="text-lg font-serif font-bold" style={{ color: current.color }}>
-                      {current.fun.spiciness}%
-                    </span>
-                  </div>
-                </div>
+                {frameStyle === 'comic' && (
+                  <ComicFrame profile={current} mounted={mounted} />
+                )}
+                {frameStyle === 'zodiac' && (
+                  <ZodiacFrame profile={current} mounted={mounted} />
+                )}
               </div>
 
-              {/* Quote */}
-              <div className="mb-6">
-                <Quote className="w-4 h-4 mb-2" style={{ color: current.color }} />
-                <p className="text-base text-[#4A3A2A] italic leading-relaxed">{current.quote}</p>
-              </div>
-
-              {/* Profile Details */}
-              <div className="grid grid-cols-2 gap-6 mb-6">
+              {/* Specimen details */}
+              <div className="space-y-6">
                 <div>
-                  <div className="text-[10px] text-[#8B7B6B] mb-2 tracking-[0.2em] uppercase">Voice</div>
-                  <p className="text-sm text-[#4A3A2A] mb-2">{current.profile.voice.tone}</p>
+                  <div className="text-[10px] text-[#8B8578] tracking-[0.2em] uppercase mb-2 font-mono">
+                    SPECIMEN #{String(activeProfile + 1).padStart(3, '0')} · {current?.category}
+                  </div>
+                  <h2 className="text-3xl md:text-4xl font-serif mb-1 tracking-tight" style={{ color: current?.color }}>
+                    {current?.name}
+                  </h2>
+                  <p className="text-sm text-[#8B8578]">{current?.era} · {current?.title}</p>
+                </div>
+
+                {/* Quote */}
+                {current?.quote && (
+                  <div className="relative pl-5 border-l border-[#C9A86C]/40">
+                    <Quote className="absolute -left-2 top-0 w-3.5 h-3.5 text-[#C9A86C]" />
+                    <p className="text-base italic text-[#D4D0C8] leading-relaxed">
+                      {current.quote}
+                    </p>
+                  </div>
+                )}
+
+                {/* Voice patterns */}
+                <div>
+                  <div className="text-[10px] text-[#8B8578] tracking-[0.15em] uppercase mb-2.5 font-mono">Voice Patterns</div>
                   <div className="flex flex-wrap gap-1.5">
-                    {current.profile.voice.patterns.map((p, i) => (
+                    {current?.profile.voice.patterns.map((pattern, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 text-[10px] bg-[#F5F0E8] text-[#6B5B4B] border border-[#E8E0D5]"
+                        className="px-2.5 py-1 text-[11px] border border-[#C9A86C]/25 text-[#C9A86C] tracking-wide hover:border-[#C9A86C]/50 hover:bg-[#C9A86C]/5 transition-all"
                       >
-                        {p}
+                        {pattern}
                       </span>
                     ))}
                   </div>
                 </div>
+
+                {/* Expertise */}
                 <div>
-                  <div className="text-[10px] text-[#8B7B6B] mb-2 tracking-[0.2em] uppercase">Expertise</div>
+                  <div className="text-[10px] text-[#8B8578] tracking-[0.15em] uppercase mb-2.5 font-mono">Domains of Knowledge</div>
                   <div className="flex flex-wrap gap-1.5">
-                    {current.profile.expertise.map((e, i) => (
+                    {current?.profile.expertise.map((exp, i) => (
                       <span
                         key={i}
-                        className="px-2 py-0.5 text-xs border"
+                        className="px-2.5 py-1 text-[11px] tracking-wide"
                         style={{
-                          borderColor: current.color,
+                          borderLeft: `2px solid ${current.color}`,
+                          backgroundColor: `${current.color}08`,
                           color: current.color
                         }}
                       >
-                        {e}
+                        {exp}
                       </span>
                     ))}
                   </div>
                 </div>
-              </div>
 
-              {/* Roast & Facts */}
-              <div className="space-y-4 pt-4 border-t-2 border-[#E8E0D5]">
-                <div className="p-4 bg-[#F5F0E8] border-l-4" style={{ borderColor: current.color }}>
-                  <div className="text-[10px] text-[#8B7B6B] mb-1 tracking-[0.2em] uppercase">Curator's Note</div>
-                  <p className="text-sm text-[#4A3A2A] italic">"{current.fun.roast}"</p>
-                </div>
-                <div>
-                  <div className="text-[10px] text-[#8B7B6B] mb-2 tracking-[0.2em] uppercase">Notable Facts</div>
-                  <ul className="text-sm text-[#6B5B4B] space-y-1.5">
-                    {current.fun.facts.map((f, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#8B7B6B] mt-1">◇</span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                {/* CTA */}
+                <div className="flex gap-3 pt-2">
+                  <Link
+                    href={`/fun?character=${current?.id}`}
+                    className="group flex items-center gap-2 px-5 py-2.5 bg-[#C9A86C] text-[#0A0A0C] text-xs font-mono uppercase tracking-wider hover:bg-[#D4B87A] transition-all"
+                  >
+                    <Zap className="w-3.5 h-3.5" />
+                    Channel {current?.shortName}
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                  <button
+                    onClick={() => setActiveProfile((activeProfile + 1) % shuffledProfiles.length)}
+                    className="px-4 py-2.5 border border-[#C9A86C]/25 text-[#C9A86C] text-xs font-mono uppercase tracking-wider hover:border-[#C9A86C] hover:bg-[#C9A86C]/5 transition-all"
+                  >
+                    Next Specimen
+                  </button>
                 </div>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* CTA */}
-          <div className="max-w-md mx-auto text-center">
-            {!showExtract ? (
-              <>
+        {/* Carousel Section - Classical Gallery */}
+        <section className="relative py-20 border-t border-[#C9A86C]/10">
+          <div className="max-w-7xl mx-auto px-8 mb-8">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-2">The Classical Gallery</p>
+                <h3 className="text-2xl font-serif">Dignified Minds Through History</h3>
+              </div>
+              <div className="flex gap-2">
                 <button
-                  type="button"
-                  onClick={() => setShowExtract(true)}
-                  className="group w-full py-5 bg-[#2A2520] text-[#F5F0E8] font-serif text-lg tracking-wide transition-all hover:bg-[#3A3530] shadow-lg"
+                  onClick={() => scrollCarousel('left')}
+                  className="p-3 border border-[#C9A86C]/30 text-[#C9A86C] hover:border-[#C9A86C]/60 transition-colors"
+                  aria-label="Scroll left"
                 >
-                  <Play className="w-4 h-4 inline mr-2" />
-                  Extract {current.shortName}
-                  <ArrowRight className="w-4 h-4 inline ml-2 group-hover:translate-x-1 transition-transform" />
+                  <ChevronLeft className="w-5 h-5" />
                 </button>
-                <p className="mt-4 text-xs text-[#8B7B6B]">
-                  <Eye className="w-3 h-3 inline mr-1" />
-                  Public domain data · No login required · MIT licensed
-                </p>
-              </>
-            ) : (
-              <div className="bg-white border-2 border-[#2A2520] p-6 text-left shadow-lg">
-                <div className="flex items-center gap-4 mb-4 pb-4 border-b border-[#E8E0D5]">
-                  <div
-                    className="w-12 h-16 rounded-t-full overflow-hidden border-2 flex-shrink-0 bg-[#E8E0D5]"
-                    style={{ borderColor: current.color }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={current.image}
-                      alt={current.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <div className="font-serif font-bold" style={{ color: current.color }}>
-                      Extract {current.name}
-                    </div>
-                    <div className="text-xs text-[#8B7B6B]">or enter any username</div>
-                  </div>
-                </div>
-
-                <div className="relative mb-4">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B5A595]">@</span>
-                  <input
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="username"
-                    className="w-full pl-10 pr-4 py-3 bg-[#F5F0E8] border-2 border-[#D4C9B5] text-[#2A2520] placeholder-[#B5A595] focus:outline-none focus:border-[#2A2520]"
-                    autoFocus
-                  />
-                </div>
-
-                <div className="flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      window.location.href = `/fun?character=${current.id}${username ? `&username=${username}` : ''}`
-                    }}
-                    className="flex-1 py-3 bg-[#2A2520] text-[#F5F0E8] font-serif tracking-wide transition-all hover:bg-[#3A3530]"
-                  >
-                    <Zap className="w-4 h-4 inline mr-2" />
-                    Extract
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowExtract(false)}
-                    className="px-4 border-2 border-[#D4C9B5] text-[#6B5B4B] hover:border-[#2A2520] hover:text-[#2A2520] transition-colors"
-                    title="Pick a different personality"
-                    aria-label="Pick a different personality"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                  </button>
-                </div>
+                <button
+                  onClick={() => scrollCarousel('right')}
+                  className="p-3 border border-[#C9A86C]/30 text-[#C9A86C] hover:border-[#C9A86C]/60 transition-colors"
+                  aria-label="Scroll right"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
-            )}
-          </div>
-
-          {/* Footer note */}
-          <div className="mt-16 pt-8 border-t-2 border-[#D4C9B5]">
-            <div className="text-center">
-              <p className="text-xs text-[#8B7B6B] tracking-wide mb-2">
-                All portraits sourced from Wikimedia Commons · Public Domain
-              </p>
-              <p className="text-[10px] text-[#B5A595] tracking-widest uppercase">
-                A PCP Community Project
-              </p>
             </div>
           </div>
-        </main>
+
+          {/* Horizontal carousel */}
+          <div
+            ref={carouselRef}
+            className="flex gap-6 overflow-x-auto px-8 pb-4 scrollbar-hide"
+            style={{ scrollSnapType: 'x mandatory' }}
+          >
+            {classicalProfiles.slice(0, 20).map((profile, index) => (
+              <div
+                key={profile.id}
+                className="flex-shrink-0 group"
+                style={{ scrollSnapAlign: 'start' }}
+                onMouseEnter={() => setHoveredProfile(index)}
+                onMouseLeave={() => setHoveredProfile(null)}
+              >
+                <MiniClassicalFrame
+                  profile={profile}
+                  isActive={hoveredProfile === index}
+                  onClick={() => setActiveProfile(findShuffledIndex(profile.id))}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Comic Gallery Section */}
+        <section className="relative py-20 border-t border-[#C9A86C]/10 bg-[#0C0C10]">
+          <div className="max-w-7xl mx-auto px-8 mb-8">
+            <div>
+              <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-2">The Pop Archive</p>
+              <h3 className="text-2xl font-serif">Characters That Shaped Culture</h3>
+            </div>
+          </div>
+
+          {/* Grid layout for comic characters */}
+          <div className="max-w-7xl mx-auto px-8 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {comicProfiles.slice(0, 12).map((profile) => (
+              <MiniComicFrame
+                key={profile.id}
+                profile={profile}
+                onClick={() => setActiveProfile(findShuffledIndex(profile.id))}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* SillyTavern Integration Section */}
+        <section className="relative py-24 border-t border-[#C9A86C]/10">
+          <div className="max-w-6xl mx-auto px-8">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              {/* Explanation */}
+              <div>
+                <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-4">Portability</p>
+                <h3 className="text-3xl font-serif mb-6">
+                  Take Your Profiles
+                  <br />
+                  <span className="text-[#C9A86C]">Everywhere</span>
+                </h3>
+                <p className="text-[#8B8578] leading-relaxed mb-8">
+                  Every personality exports to industry-standard formats. Import into
+                  SillyTavern, use as system prompts, or preserve in the PCP protocol.
+                  Your conversations, your tools, your choice.
+                </p>
+
+                <div className="space-y-4">
+                  {[
+                    { name: 'SillyTavern', desc: 'AI roleplay character cards', format: 'chara_card_v2' },
+                    { name: '.pcp.json', desc: 'Protocol-native format', format: 'PCP v1.0' },
+                    { name: 'System Prompts', desc: 'Cursor, VS Code, any LLM', format: 'Plain text' },
+                  ].map((item) => (
+                    <div
+                      key={item.name}
+                      className="flex items-center justify-between p-4 border border-[#C9A86C]/10 hover:border-[#C9A86C]/30 transition-colors"
+                    >
+                      <div>
+                        <div className="text-sm text-[#E8E4DC]">{item.name}</div>
+                        <div className="text-xs text-[#8B8578]">{item.desc}</div>
+                      </div>
+                      <div className="text-[10px] font-mono text-[#C9A86C]/60 uppercase tracking-wider">
+                        {item.format}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* SillyTavern Card Preview */}
+              <div className="relative">
+                <TavernCardPreview profile={TAVERN_SHOWCASE} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Zodiac Gallery */}
+        <section className="relative py-20 border-t border-[#C9A86C]/10">
+          <div className="max-w-7xl mx-auto px-8 mb-8">
+            <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-2">Celestial Archetypes</p>
+            <h3 className="text-2xl font-serif">The Zodiac Collection</h3>
+          </div>
+
+          <div className="max-w-7xl mx-auto px-8 grid grid-cols-3 md:grid-cols-6 lg:grid-cols-12 gap-3">
+            {zodiacProfiles.filter(p => p.category.includes('Zodiac')).slice(0, 24).map((profile) => (
+              <div
+                key={profile.id}
+                onClick={() => setActiveProfile(findShuffledIndex(profile.id))}
+                className="group cursor-pointer text-center"
+              >
+                <div
+                  className="aspect-square border border-[#C9A86C]/20 flex items-center justify-center mb-2 group-hover:border-[#C9A86C]/50 transition-all group-hover:scale-105"
+                  style={{
+                    background: `radial-gradient(circle at 50% 50%, ${profile.color}10 0%, transparent 70%)`
+                  }}
+                >
+                  <span className="text-2xl font-serif" style={{ color: profile.color }}>
+                    {profile.shortName.charAt(0)}
+                  </span>
+                </div>
+                <div className="text-[10px] text-[#8B8578] group-hover:text-[#C9A86C] transition-colors">
+                  {profile.shortName}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="border-t border-[#C9A86C]/10 py-8">
+          <div className="max-w-6xl mx-auto px-8">
+            <div className="flex items-center justify-center gap-8 text-xs text-[#8B8578]">
+              <Link href="/" className="hover:text-[#C9A86C] transition-colors">Protocol</Link>
+              <Link href="/fun" className="flex items-center gap-1.5 text-[#C9A86C] hover:text-[#D4B87A] transition-colors">
+                <Wand2 className="w-3 h-3" />
+                Fun Tool
+              </Link>
+              <Link href="/elements" className="hover:text-[#C9A86C] transition-colors">Ecosystem</Link>
+            </div>
+          </div>
+        </footer>
+      </main>
+
+      <style jsx global>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+    </div>
+  )
+}
+
+// Classical ornate frame component
+function ClassicalFrame({ profile, mounted }: { profile: any; mounted: boolean }) {
+  return (
+    <div className={cn(
+      "relative transition-all duration-1000",
+      mounted ? "opacity-100 scale-100" : "opacity-0 scale-95"
+    )}>
+      {/* Outer ornate frame */}
+      <div className="absolute -inset-6 md:-inset-8 pointer-events-none">
+        {/* Corner ornaments */}
+        <div className="absolute top-0 left-0 w-16 h-16">
+          <svg viewBox="0 0 64 64" className="w-full h-full text-[#C9A86C]">
+            <path d="M0 64 L0 20 Q0 0 20 0 L64 0" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6"/>
+            <circle cx="12" cy="12" r="4" fill="currentColor" opacity="0.4"/>
+            <path d="M0 30 Q8 30 8 22 Q8 14 16 14" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.4"/>
+          </svg>
+        </div>
+        <div className="absolute top-0 right-0 w-16 h-16 rotate-90">
+          <svg viewBox="0 0 64 64" className="w-full h-full text-[#C9A86C]">
+            <path d="M0 64 L0 20 Q0 0 20 0 L64 0" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6"/>
+            <circle cx="12" cy="12" r="4" fill="currentColor" opacity="0.4"/>
+          </svg>
+        </div>
+        <div className="absolute bottom-0 left-0 w-16 h-16 -rotate-90">
+          <svg viewBox="0 0 64 64" className="w-full h-full text-[#C9A86C]">
+            <path d="M0 64 L0 20 Q0 0 20 0 L64 0" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6"/>
+            <circle cx="12" cy="12" r="4" fill="currentColor" opacity="0.4"/>
+          </svg>
+        </div>
+        <div className="absolute bottom-0 right-0 w-16 h-16 rotate-180">
+          <svg viewBox="0 0 64 64" className="w-full h-full text-[#C9A86C]">
+            <path d="M0 64 L0 20 Q0 0 20 0 L64 0" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6"/>
+            <circle cx="12" cy="12" r="4" fill="currentColor" opacity="0.4"/>
+          </svg>
+        </div>
+
+        {/* Inner border */}
+        <div className="absolute inset-4 border border-[#C9A86C]/20" />
+        <div className="absolute inset-6 border border-[#C9A86C]/10" />
+      </div>
+
+      {/* Main portrait */}
+      <div className="relative aspect-[3/4] w-full max-w-sm mx-auto overflow-hidden">
+        {/* Gold inner frame */}
+        <div className="absolute inset-0 border-4 border-[#C9A86C]/40 z-10" />
+        <div className="absolute inset-2 border border-[#C9A86C]/20 z-10" />
+
+        {/* Image */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={profile?.image}
+          alt={profile?.name}
+          className="w-full h-full object-cover"
+          style={{
+            filter: 'sepia(15%) contrast(1.05) brightness(0.95)'
+          }}
+        />
+
+        {/* Vignette overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/60 via-transparent to-[#0A0A0C]/30 z-20" />
+
+        {/* Name plate */}
+        <div className="absolute bottom-0 left-0 right-0 p-6 z-30">
+          <div className="bg-[#0A0A0C]/90 border border-[#C9A86C]/30 p-4">
+            <div className="text-[10px] text-[#8B8578] tracking-[0.2em] uppercase mb-1">{profile?.era}</div>
+            <div className="text-xl font-serif" style={{ color: profile?.color }}>{profile?.shortName}</div>
+            <div className="text-xs text-[#C9A86C]/60">{profile?.title}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Comic book frame component
+function ComicFrame({ profile, mounted }: { profile: any; mounted: boolean }) {
+  return (
+    <div className={cn(
+      "relative transition-all duration-1000",
+      mounted ? "opacity-100 scale-100" : "opacity-0 scale-95"
+    )}>
+      {/* Halftone dot background */}
+      <div
+        className="absolute -inset-4 opacity-30"
+        style={{
+          backgroundImage: `radial-gradient(circle, ${profile?.color}40 1px, transparent 1px)`,
+          backgroundSize: '8px 8px'
+        }}
+      />
+
+      {/* Comic panel border */}
+      <div className="relative aspect-[3/4] w-full max-w-sm mx-auto">
+        {/* Bold black frame */}
+        <div className="absolute inset-0 border-4 border-[#1A1A1E] z-10" />
+        <div className="absolute inset-1 border-2 border-white/20 z-10" />
+
+        {/* Speech bubble accent */}
+        <div className="absolute -top-4 -right-4 z-20">
+          <div className="relative">
+            <div className="w-16 h-12 bg-white rounded-full flex items-center justify-center">
+              <span className="text-xs font-bold text-black uppercase" style={{ color: profile?.color }}>
+                {profile?.era}
+              </span>
+            </div>
+            <div className="absolute -bottom-2 left-4 w-3 h-3 bg-white rotate-45" />
+          </div>
+        </div>
+
+        {/* Image */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={profile?.image}
+          alt={profile?.name}
+          className="w-full h-full object-cover"
+          style={{
+            filter: 'contrast(1.1) saturate(1.1)'
+          }}
+        />
+
+        {/* Comic-style name plate */}
+        <div className="absolute bottom-0 left-0 right-0 z-30">
+          <div
+            className="p-4"
+            style={{
+              background: `linear-gradient(to top, ${profile?.color}DD 0%, ${profile?.color}00 100%)`
+            }}
+          >
+            <div className="text-2xl font-bold text-white uppercase tracking-wide drop-shadow-lg">
+              {profile?.shortName}
+            </div>
+            <div className="text-xs text-white/80 uppercase tracking-wider">
+              {profile?.title}
+            </div>
+          </div>
+        </div>
+
+        {/* POW/BANG accent corners */}
+        <div className="absolute top-2 left-2 w-8 h-8 border-l-4 border-t-4 z-20" style={{ borderColor: profile?.color }} />
+        <div className="absolute bottom-2 right-2 w-8 h-8 border-r-4 border-b-4 z-20" style={{ borderColor: profile?.color }} />
+      </div>
+    </div>
+  )
+}
+
+// Zodiac frame component
+function ZodiacFrame({ profile, mounted }: { profile: any; mounted: boolean }) {
+  return (
+    <div className={cn(
+      "relative transition-all duration-1000",
+      mounted ? "opacity-100 scale-100" : "opacity-0 scale-95"
+    )}>
+      {/* Celestial glow */}
+      <div
+        className="absolute -inset-8 rounded-full blur-2xl opacity-30"
+        style={{ backgroundColor: profile?.color }}
+      />
+
+      {/* Circular frame */}
+      <div className="relative aspect-square w-full max-w-xs mx-auto">
+        {/* Outer ring */}
+        <div
+          className="absolute inset-0 rounded-full border-2 opacity-40"
+          style={{ borderColor: profile?.color }}
+        />
+        <div
+          className="absolute inset-3 rounded-full border opacity-20"
+          style={{ borderColor: profile?.color }}
+        />
+
+        {/* Inner image container */}
+        <div className="absolute inset-6 rounded-full overflow-hidden border-2 border-[#C9A86C]/30">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={profile?.image}
+            alt={profile?.name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        {/* Zodiac symbol overlay */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span
+            className="text-6xl font-serif opacity-20"
+            style={{ color: profile?.color }}
+          >
+            {profile?.shortName.charAt(0)}
+          </span>
+        </div>
+
+        {/* Name below */}
+        <div className="absolute -bottom-16 left-0 right-0 text-center">
+          <div className="text-xl font-serif" style={{ color: profile?.color }}>
+            {profile?.shortName}
+          </div>
+          <div className="text-xs text-[#8B8578]">{profile?.era}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Mini classical frame for carousel
+function MiniClassicalFrame({
+  profile,
+  isActive,
+  onClick
+}: {
+  profile: any
+  isActive: boolean
+  onClick: () => void
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={cn(
+        "relative group text-left transition-all duration-300",
+        isActive && "scale-105"
+      )}
+    >
+      {/* Mini frame */}
+      <div className="relative w-32 h-40 overflow-hidden">
+        {/* Frame borders */}
+        <div className="absolute inset-0 border-2 border-[#C9A86C]/30 z-10 transition-colors group-hover:border-[#C9A86C]/60" />
+        <div className="absolute inset-1 border border-[#C9A86C]/10 z-10" />
+
+        {/* Corner accents */}
+        <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#C9A86C]/50 z-20" />
+        <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-[#C9A86C]/50 z-20" />
+        <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-[#C9A86C]/50 z-20" />
+        <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#C9A86C]/50 z-20" />
+
+        {/* Image */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={profile.image}
+          alt={profile.name}
+          className="w-full h-full object-cover transition-transform group-hover:scale-110"
+          style={{ filter: 'sepia(10%)' }}
+        />
+
+        {/* Overlay gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/80 to-transparent z-20" />
+      </div>
+
+      {/* Info below */}
+      <div className="mt-2 px-1">
+        <div className="text-xs font-serif truncate" style={{ color: profile.color }}>
+          {profile.shortName}
+        </div>
+        <div className="text-[10px] text-[#8B8578] truncate">{profile.era}</div>
+      </div>
+    </button>
+  )
+}
+
+// Mini comic frame
+function MiniComicFrame({ profile, onClick }: { profile: any; onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="group relative text-left"
+    >
+      {/* Comic panel */}
+      <div className="relative aspect-square overflow-hidden">
+        <div className="absolute inset-0 border-3 border-[#1A1A1E] z-10" />
+        <div
+          className="absolute inset-1 border z-10 transition-colors"
+          style={{ borderColor: `${profile.color}60` }}
+        />
+
+        {/* Image */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={profile.image}
+          alt={profile.name}
+          className="w-full h-full object-cover transition-all group-hover:scale-110 group-hover:saturate-125"
+          style={{ filter: 'contrast(1.1)' }}
+        />
+
+        {/* Name overlay */}
+        <div className="absolute bottom-0 left-0 right-0 p-2 z-20 bg-gradient-to-t from-black/80 to-transparent">
+          <div className="text-[10px] font-bold text-white uppercase truncate">
+            {profile.shortName}
+          </div>
+        </div>
+      </div>
+    </button>
+  )
+}
+
+// SillyTavern card preview
+function TavernCardPreview({ profile }: { profile: any }) {
+  if (!profile) return null
+
+  return (
+    <div className="relative">
+      {/* Glow effect */}
+      <div
+        className="absolute -inset-4 rounded-lg blur-xl opacity-20"
+        style={{ backgroundColor: profile.color }}
+      />
+
+      {/* Card container */}
+      <div className="relative bg-[#1A1A1E] rounded-lg border border-[#C9A86C]/20 overflow-hidden shadow-2xl">
+        {/* Card header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[#C9A86C]/10">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="w-4 h-4 text-[#C9A86C]" />
+            <span className="text-xs font-mono text-[#C9A86C]">SillyTavern Card</span>
+          </div>
+          <span className="text-[10px] font-mono text-[#8B8578]">chara_card_v2</span>
+        </div>
+
+        {/* Card content */}
+        <div className="p-4">
+          <div className="flex gap-4">
+            {/* Avatar */}
+            <div className="flex-shrink-0">
+              <div
+                className="w-20 h-20 rounded-full overflow-hidden border-2"
+                style={{ borderColor: profile.color }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={profile.image}
+                  alt={profile.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            {/* Info */}
+            <div className="flex-1 min-w-0">
+              <h4 className="font-serif text-lg mb-1" style={{ color: profile.color }}>
+                {profile.name}
+              </h4>
+              <p className="text-xs text-[#8B8578] mb-2 line-clamp-2">
+                {profile.tagline}
+              </p>
+              <div className="flex flex-wrap gap-1">
+                {profile.profile.expertise.slice(0, 3).map((exp: string, i: number) => (
+                  <span
+                    key={i}
+                    className="px-2 py-0.5 text-[10px] rounded"
+                    style={{
+                      backgroundColor: `${profile.color}20`,
+                      color: profile.color
+                    }}
+                  >
+                    {exp}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Personality preview */}
+          <div className="mt-4 p-3 bg-[#0A0A0C] rounded border border-[#C9A86C]/10">
+            <div className="text-[10px] text-[#8B8578] uppercase tracking-wider mb-2">Personality</div>
+            <p className="text-xs text-[#D4D0C8] leading-relaxed">
+              {profile.profile.voice.tone}. {profile.profile.voice.patterns.join(', ')}.
+            </p>
+          </div>
+
+          {/* JSON preview */}
+          <div className="mt-4 p-3 bg-[#0A0A0C] rounded border border-[#C9A86C]/10 font-mono text-[10px] text-[#8B8578] overflow-x-auto">
+            <pre className="whitespace-pre-wrap">{`{
+  "spec": "chara_card_v2",
+  "data": {
+    "name": "${profile.shortName}",
+    "description": "${profile.tagline}",
+    "personality": "${profile.profile.voice.tone}",
+    "extensions": {
+      "pcp": { "version": "1.0.0" }
+    }
+  }
+}`}</pre>
+          </div>
+        </div>
+
+        {/* Card footer */}
+        <div className="flex items-center justify-between px-4 py-3 border-t border-[#C9A86C]/10 bg-[#0A0A0C]/50">
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] text-[#8B8578]">
+              <Star className="w-3 h-3 inline mr-1 text-[#C9A86C]" />
+              {profile.fun.spiciness}% Spiciness
+            </span>
+            <span className="text-[10px] text-[#8B8578]">
+              <Eye className="w-3 h-3 inline mr-1 text-[#C9A86C]" />
+              {profile.category}
+            </span>
+          </div>
+          <button className="flex items-center gap-1 px-3 py-1.5 bg-[#C9A86C] text-[#0A0A0C] text-[10px] font-mono uppercase hover:bg-[#D4B87A] transition-colors">
+            <Download className="w-3 h-3" />
+            Export
+          </button>
+        </div>
       </div>
     </div>
   )

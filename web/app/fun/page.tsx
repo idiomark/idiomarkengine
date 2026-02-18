@@ -3,7 +3,8 @@
 import { useState, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Star, Eye } from 'lucide-react'
+import { Star, Eye, FileJson } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 // Import all personalities from the database
 import { allPersonalities, getActiveCategories } from '@/lib/personalities'
@@ -151,12 +152,83 @@ export default function CollectionRoomPage() {
           {/* Browse Zone - Left */}
           <section className="border-r border-[#C9A86C]/10 overflow-hidden">
             <div className="h-full flex flex-col">
-              <div className="p-4 border-b border-[#C9A86C]/10">
+              <div className="p-4 border-b border-[#C9A86C]/10 space-y-3">
                 <p className="cabinet-label text-[#C9A86C]">Browse Specimens</p>
+
+                {/* Search */}
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search specimens..."
+                  className="w-full bg-[#0A0A0C] border border-[#C9A86C]/20 px-3 py-2 text-sm text-[#E8E4DC] placeholder-[#8B8578] focus:outline-none focus:border-[#C9A86C]/40"
+                />
+
+                {/* Category pills */}
+                <div className="flex flex-wrap gap-1.5">
+                  {allCategories.slice(0, 6).map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => handleCategoryToggle(cat as PersonalityCategory)}
+                      className={cn(
+                        "px-2 py-0.5 text-[10px] tracking-wide transition-colors",
+                        selectedCategories.includes(cat as PersonalityCategory)
+                          ? "bg-[#C9A86C] text-[#0A0A0C]"
+                          : "border border-[#C9A86C]/25 text-[#8B8578] hover:border-[#C9A86C]/50"
+                      )}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Count */}
+                <p className="text-[10px] text-[#8B8578]">
+                  {filteredProfiles.length} of {allPersonalities.length} specimens
+                </p>
               </div>
-              <div className="flex-1 overflow-y-auto p-4">
-                {/* Specimen grid will go here */}
-                <p className="text-sm text-[#8B8578]">Specimens will appear here...</p>
+
+              {/* Specimen grid */}
+              <div className="flex-1 overflow-y-auto p-3">
+                <div className="grid grid-cols-2 gap-2">
+                  {filteredProfiles.slice(0, 50).map((profile) => (
+                    <button
+                      key={profile.id}
+                      type="button"
+                      onClick={() => handleExtract(profile)}
+                      onDoubleClick={() => handleStage(profile)}
+                      className={cn(
+                        "group text-left p-2 border transition-all",
+                        extractProfile?.id === profile.id
+                          ? "border-[#C9A86C] bg-[#C9A86C]/10"
+                          : "border-[#C9A86C]/10 hover:border-[#C9A86C]/30 hover:bg-[#C9A86C]/5"
+                      )}
+                    >
+                      {/* Mini image */}
+                      <div className="aspect-[3/4] mb-2 overflow-hidden border border-[#C9A86C]/10">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={profile.image}
+                          alt={profile.name}
+                          className="w-full h-full object-cover"
+                          style={{ filter: 'sepia(10%)' }}
+                        />
+                      </div>
+                      <p className="font-serif text-sm truncate" style={{ color: profile.color }}>
+                        {profile.shortName}
+                      </p>
+                      <p className="text-[9px] text-[#8B8578] truncate">{profile.era}</p>
+
+                      {/* Staged indicator */}
+                      {stagedProfiles.find(p => p.id === profile.id) && (
+                        <span className="inline-block mt-1 px-1.5 py-0.5 bg-[#C9A86C] text-[#0A0A0C] text-[8px] uppercase">
+                          Staged
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -164,12 +236,79 @@ export default function CollectionRoomPage() {
           {/* Staging Zone - Center */}
           <section className="border-r border-[#C9A86C]/10 bg-[#0F0F12]/50">
             <div className="h-full flex flex-col">
-              <div className="p-4 border-b border-[#C9A86C]/10">
+              <div className="p-4 border-b border-[#C9A86C]/10 flex items-center justify-between">
                 <p className="cabinet-label text-[#C9A86C]">Staging Area</p>
+                {stagedProfiles.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleClearStaging}
+                    className="text-[10px] text-[#8B8578] hover:text-[#C9A86C] transition-colors"
+                  >
+                    Clear all
+                  </button>
+                )}
               </div>
-              <div className="flex-1 p-4">
-                {/* Staging slots will go here */}
-                <p className="text-sm text-[#8B8578]">Stage specimens to compare...</p>
+              <div className="flex-1 p-4 space-y-4">
+                {/* 3 staging slots */}
+                {[0, 1, 2].map((slot) => {
+                  const profile = stagedProfiles[slot]
+                  return (
+                    <div
+                      key={slot}
+                      className={cn(
+                        "border transition-all min-h-[140px]",
+                        profile
+                          ? "border-[#C9A86C]/30 bg-[#0A0A0C]"
+                          : "border-dashed border-[#C9A86C]/20"
+                      )}
+                    >
+                      {profile ? (
+                        <div className="p-3 flex gap-3">
+                          {/* Mini image */}
+                          <div className="w-16 h-20 flex-shrink-0 overflow-hidden border border-[#C9A86C]/10">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={profile.image}
+                              alt={profile.name}
+                              className="w-full h-full object-cover"
+                              style={{ filter: 'sepia(10%)' }}
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-serif text-sm truncate" style={{ color: profile.color }}>
+                              {profile.shortName}
+                            </p>
+                            <p className="text-[9px] text-[#8B8578] mb-2">{profile.era}</p>
+                            <div className="flex flex-wrap gap-1">
+                              {profile.profile.expertise.slice(0, 3).map((exp, i) => (
+                                <span key={i} className="text-[8px] px-1 py-0.5 border border-[#C9A86C]/15 text-[#8B8578]">
+                                  {exp}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          {/* Remove button */}
+                          <button
+                            type="button"
+                            onClick={() => handleUnstage(profile.id)}
+                            className="self-start text-[#8B8578] hover:text-[#C9A86C] transition-colors"
+                            aria-label="Remove from staging"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="h-full flex items-center justify-center text-[#8B8578]/40 text-xs">
+                          Slot {slot + 1}
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
+
+                <p className="text-[10px] text-[#8B8578] text-center">
+                  Double-click specimens to stage them for comparison
+                </p>
               </div>
             </div>
           </section>
@@ -180,9 +319,105 @@ export default function CollectionRoomPage() {
               <div className="p-4 border-b border-[#C9A86C]/10">
                 <p className="cabinet-label text-[#C9A86C]">Extract</p>
               </div>
-              <div className="flex-1 p-4">
-                {/* Extract panel will go here */}
-                <p className="text-sm text-[#8B8578]">Select a specimen to extract...</p>
+              <div className="flex-1 overflow-y-auto p-4">
+                {extractProfile ? (
+                  <div className="space-y-4">
+                    {/* Profile image */}
+                    <div className="aspect-[3/4] overflow-hidden border border-[#C9A86C]/20">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={extractProfile.image}
+                        alt={extractProfile.name}
+                        className="w-full h-full object-cover"
+                        style={{ filter: 'sepia(15%) contrast(1.05)' }}
+                      />
+                    </div>
+
+                    {/* Info */}
+                    <div>
+                      <p className="font-serif text-xl" style={{ color: extractProfile.color }}>
+                        {extractProfile.name}
+                      </p>
+                      <p className="text-xs text-[#8B8578]">{extractProfile.era} · {extractProfile.title}</p>
+                    </div>
+
+                    {/* Spiciness */}
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] text-[#8B8578] uppercase tracking-wider">Spiciness</span>
+                      <div className="flex gap-1 flex-1">
+                        {[1, 2, 3, 4].map((bar) => (
+                          <div
+                            key={bar}
+                            className={cn(
+                              "h-1.5 flex-1 transition-colors",
+                              bar <= Math.ceil(extractProfile.fun.spiciness / 25)
+                                ? "bg-[#C9A86C]"
+                                : "bg-[#C9A86C]/10"
+                            )}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-sm text-[#C9A86C]">{extractProfile.fun.spiciness}%</span>
+                    </div>
+
+                    {/* Quote */}
+                    {extractProfile.quote && (
+                      <div className="relative pl-3 border-l border-[#C9A86C]/20">
+                        <p className="text-sm italic text-[#D4D0C8] leading-relaxed">
+                          {extractProfile.quote}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Roast */}
+                    <div className="p-3 border border-[#C9A86C]/10 bg-[#0A0A0C]">
+                      <p className="text-[10px] text-[#C9A86C] uppercase tracking-wider mb-1">The Vibe</p>
+                      <p className="text-sm text-[#E8E4DC]">{extractProfile.fun.roast}</p>
+                    </div>
+
+                    {/* Expertise */}
+                    <div>
+                      <p className="text-[10px] text-[#8B8578] uppercase tracking-wider mb-2">Expertise</p>
+                      <div className="flex flex-wrap gap-1">
+                        {extractProfile.profile.expertise.slice(0, 6).map((exp, i) => (
+                          <span
+                            key={i}
+                            className="px-2 py-0.5 text-[10px] border border-[#C9A86C]/20 text-[#E8E4DC]"
+                          >
+                            {exp}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Export button */}
+                    <button
+                      type="button"
+                      className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-3 bg-[#C9A86C] text-[#0A0A0C] text-xs font-mono uppercase tracking-wider hover:bg-[#D4B87A] transition-colors"
+                    >
+                      <FileJson className="w-4 h-4" />
+                      Download .pcp.json
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleStage(extractProfile)}
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-[#C9A86C]/20 text-[#C9A86C] text-xs font-mono uppercase tracking-wider hover:border-[#C9A86C]/40 transition-colors"
+                    >
+                      Add to Staging
+                    </button>
+                  </div>
+                ) : (
+                  <div className="h-full flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="w-16 h-16 mx-auto mb-4 border border-[#C9A86C]/10 flex items-center justify-center">
+                        <Eye className="w-6 h-6 text-[#C9A86C]/30" />
+                      </div>
+                      <p className="text-sm text-[#8B8578]">Select a specimen to extract</p>
+                      <p className="text-[10px] text-[#5A5850] mt-1">Click any specimen from the left panel</p>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </section>

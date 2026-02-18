@@ -15,7 +15,8 @@ This document covers all backend API routes wired to their respective packages.
 4. [Sync API](#sync-api)
 5. [Teams API](#teams-api)
 6. [Marketplace API](#marketplace-api)
-7. [Error Handling](#error-handling)
+7. [Key Provider API (HSM)](#key-provider-api-hsm)
+8. [Error Handling](#error-handling)
 
 ---
 
@@ -711,6 +712,170 @@ Place a new bid.
 
 ---
 
+## Key Provider API (HSM)
+
+Hardware Security Module abstraction layer for cryptographic key management. Supports software, SoftHSM2, HashiCorp Vault, AWS KMS, and Azure Key Vault.
+
+### Overview
+
+The Key Provider API provides a unified interface for cryptographic operations across different backends:
+
+| Provider | Type | Cost | Best For |
+|----------|------|------|----------|
+| `software` | In-memory | Free | Development, testing |
+| `softhsm` | PKCS#11 | Free | Development with HSM simulation |
+| `vault-transit` | Self-hosted | Server costs | Production, self-hosted |
+| `aws-kms` | Cloud HSM | ~$1/key/month + ops | Cloud production |
+| `azure-kv` | Cloud HSM | ~$1-5/key/month | Cloud production |
+
+### Configuration
+
+Set the provider via environment variable:
+
+```bash
+PCP_KEY_PROVIDER=software  # or: softhsm, vault-transit, aws-kms, azure-kv
+```
+
+### Provider-Specific Configuration
+
+#### Software Provider (Default)
+
+```bash
+# No configuration needed - keys stored in memory
+PCP_KEY_PROVIDER=software
+```
+
+#### SoftHSM2 (Free Development HSM)
+
+```bash
+PCP_KEY_PROVIDER=softhsm
+SOFTHSM2_MODULE=/usr/lib/softhsm/libsofthsm2.so
+SOFTHSM2_TOKEN=pcp-token
+SOFTHSM2_PIN=1234
+```
+
+Setup:
+```bash
+# Ubuntu/Debian
+apt install softhsm2
+
+# macOS
+brew install softhsm
+
+# Initialize token
+softhsm2-util --init-token --slot 0 --label "pcp-token"
+```
+
+#### HashiCorp Vault Transit
+
+```bash
+PCP_KEY_PROVIDER=vault-transit
+VAULT_ADDR=http://localhost:8200
+VAULT_TOKEN=your-token
+# Optional
+VAULT_NAMESPACE=your-namespace
+```
+
+Setup:
+```bash
+# Enable Transit engine
+vault secrets enable transit
+```
+
+#### AWS KMS
+
+```bash
+PCP_KEY_PROVIDER=aws-kms
+AWS_KMS_REGION=us-east-1
+AWS_KMS_KEY_ALIAS=alias/pcp-identity
+
+# Credentials (or use IAM roles)
+AWS_ACCESS_KEY_ID=your-access-key
+AWS_SECRET_ACCESS_KEY=your-secret-key
+```
+
+#### Azure Key Vault
+
+```bash
+PCP_KEY_PROVIDER=azure-kv
+AZURE_KEY_VAULT_URL=https://your-vault.vault.azure.net/
+AZURE_TENANT_ID=your-tenant-id
+AZURE_CLIENT_ID=your-client-id
+AZURE_CLIENT_SECRET=your-client-secret
+```
+
+### Programmatic Usage
+
+```typescript
+import { createKeyProvider } from '@pcp/core/crypto/key-provider'
+
+// Create provider (uses PCP_KEY_PROVIDER env var)
+const provider = await createKeyProvider()
+
+// Or specify explicitly
+const provider = await createKeyProvider({ type: 'software' })
+
+// Generate a signing key
+const keyRef = await provider.generateKey('ed25519', ['sign', 'verify'])
+
+// Sign data
+const data = new TextEncoder().encode('Hello, world!')
+const result = await provider.sign(keyRef, data)
+
+// Verify signature
+const valid = await provider.verify(keyRef, result.signature, data)
+console.log('Signature valid:', valid)
+
+// Check if HSM-backed
+console.log('HSM backed:', provider.isHSMBacked())
+```
+
+### Supported Algorithms
+
+| Algorithm | Operations | All Providers |
+|-----------|------------|---------------|
+| `ed25519` | sign, verify | ✅ |
+| `secp256k1` | sign, verify | ✅ |
+| `x25519` | deriveKey | Software only |
+| `aes-256-gcm` | encrypt, decrypt | Software, Vault |
+
+### Key Reference Format
+
+Keys are returned as references (not raw key material):
+
+```typescript
+interface KeyReference {
+  id: string              // Unique identifier
+  algorithm: KeyAlgorithm // ed25519, secp256k1, etc.
+  provider: string        // software, aws-kms, etc.
+  extractable: boolean    // Can key be exported? (false for HSM)
+  createdAt: Date         // Creation timestamp
+  hsmBacked: boolean      // True if in hardware security module
+  publicKeyHex?: string   // Public key in hex (if applicable)
+}
+```
+
+### Key Migration
+
+Migrate keys from software to HSM:
+
+```typescript
+import { migrateToHSM, createMigrationPlan } from '@pcp/core/crypto/key-provider'
+
+// Plan migration first
+const plan = await createMigrationPlan(softwareProvider, hsmProvider)
+console.log(plan.description)
+console.log('Requires re-signing:', plan.requiresResign)
+
+// Execute migration
+const result = await migrateToHSM(legacyKeyPair, hsmProvider)
+if (result.success) {
+  console.log('New key:', result.newKeyRef.id)
+}
+```
+
+---
+
 ## Error Handling
 
 All API errors follow a consistent format:
@@ -745,6 +910,23 @@ All API errors follow a consistent format:
 | Storage | `@pcp/storage` | Multi-cloud storage adapters |
 | Sync | `@pcp/sync` | WebSocket sync, conflict resolution |
 | Teams | `@pcp/teams` | RBAC, team management, invitations |
+| Key Provider | `@pcp/core/crypto` | HSM abstraction, key management |
+
+### Optional Dependencies for HSM Providers
+
+```bash
+# SoftHSM2 support
+npm install pkcs11js
+
+# HashiCorp Vault support
+npm install node-vault
+
+# AWS KMS support
+npm install @aws-sdk/client-kms
+
+# Azure Key Vault support
+npm install @azure/keyvault-keys @azure/identity
+```
 
 ---
 
@@ -765,6 +947,31 @@ STORAGE_R2_ACCOUNT_ID=xxx
 
 # Identity
 IDENTITY_PRIVATE_KEY=xxx
+
+# Key Provider / HSM Configuration
+PCP_KEY_PROVIDER=software  # software, softhsm, vault-transit, aws-kms, azure-kv
+
+# SoftHSM2 (free dev HSM)
+SOFTHSM2_MODULE=/usr/lib/softhsm/libsofthsm2.so
+SOFTHSM2_TOKEN=pcp-token
+SOFTHSM2_PIN=1234
+
+# HashiCorp Vault
+VAULT_ADDR=http://localhost:8200
+VAULT_TOKEN=your-token
+VAULT_NAMESPACE=optional-namespace
+
+# AWS KMS
+AWS_KMS_REGION=us-east-1
+AWS_KMS_KEY_ALIAS=alias/pcp-identity
+AWS_ACCESS_KEY_ID=your-access-key
+AWS_SECRET_ACCESS_KEY=your-secret-key
+
+# Azure Key Vault
+AZURE_KEY_VAULT_URL=https://your-vault.vault.azure.net/
+AZURE_TENANT_ID=your-tenant-id
+AZURE_CLIENT_ID=your-client-id
+AZURE_CLIENT_SECRET=your-client-secret
 ```
 
 ---

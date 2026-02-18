@@ -1,0 +1,642 @@
+/**
+ * PCP Cabinet Theme System
+ * "Archive Extraction Room" Aesthetic
+ *
+ * Matches fun-landing's museum/cabinet aesthetic.
+ * A curatorial tool for extracting and preserving personalities.
+ */
+
+/* === Custom Fonts === */
+@import url('https://fonts.bunny.net/css?family=playfair-display:400,500,600,700,800,900|cormorant-garamond:300,400,500,600,700|jetbrains-mono:300,400,500&display=swap');
+
+/* === CSS Variables - The Archive Palette === */
+:root {
+  /* Void Backgrounds */
+  --void-deep: #0A0A0C;
+  --void-surface: #0F0F12;
+  --void-card: #141418;
+  --void-border: #1A1A1E;
+
+  /* Heritage Gold */
+  --gold: #C9A86C;
+  --gold-bright: #D4B87A;
+  --gold-dim: #8B8578;
+  --gold-dark: #5A5850;
+
+  /* Text Hierarchy */
+  --text-primary: #E8E4DC;
+  --text-muted: #8B8578;
+  --text-ghost: #5A5850;
+  --text-accent: #C9A86C;
+
+  /* Extraction States */
+  --extract-ready: #C9A86C;
+  --extract-active: #D4B87A;
+  --extract-complete: #B8A25C;
+
+  /* Personality Accent Colors */
+  --accent-warm: #D4A574;
+  --accent-cool: #74A5D4;
+  --accent-earth: #8BA574;
+  --accent-rose: #D4748B;
+
+  /* Fonts */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --cabinet-gap: 2rem;
+  --frame-padding: 1.5rem;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-elegant: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* === Archive Grid Background === */
+.archive-grid {
+  background-image:
+    linear-gradient(rgba(201, 168, 108, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 108, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* === Grain Texture === */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* === Cabinet Page === */
+.cabinet-page {
+  min-height: 100vh;
+  background: var(--void-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* === Gold Accent Lines === */
+.gold-line-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold)/30%, transparent);
+  z-index: 50;
+}
+
+.gold-line-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold)/20%, transparent);
+  z-index: 50;
+}
+
+/* === Typography === */
+.cabinet-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.cabinet-title--gold {
+  color: var(--gold);
+}
+
+.cabinet-subtitle {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.cabinet-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* === Ornate Frame === */
+.ornate-frame {
+  position: relative;
+  padding: var(--frame-padding);
+}
+
+.ornate-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold)/20;
+  pointer-events: none;
+}
+
+/* Corner ornaments */
+.ornate-frame__corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.ornate-frame__corner--tl {
+  top: 0;
+  left: 0;
+  border-top: 1px solid var(--gold)/40;
+  border-left: 1px solid var(--gold)/40;
+}
+
+.ornate-frame__corner--tr {
+  top: 0;
+  right: 0;
+  border-top: 1px solid var(--gold)/40;
+  border-right: 1px solid var(--gold)/40;
+}
+
+.ornate-frame__corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid var(--gold)/40;
+  border-left: 1px solid var(--gold)/40;
+}
+
+.ornate-frame__corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--gold)/40;
+  border-right: 1px solid var(--gold)/40;
+}
+
+/* === Cabinet Cards === */
+.cabinet-card {
+  background: var(--void-surface);
+  border: 1px solid var(--gold)/10;
+  position: relative;
+  transition: all 0.4s var(--ease-elegant);
+}
+
+.cabinet-card:hover {
+  border-color: var(--gold)/25;
+}
+
+.cabinet-card__header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--gold)/10;
+}
+
+.cabinet-card__body {
+  padding: 1.25rem;
+}
+
+/* === Extraction Frame (Portrait Container) === */
+.extraction-frame {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--void-card);
+  border: 3px solid var(--gold)/30;
+  overflow: hidden;
+  transition: all 0.6s var(--ease-elegant);
+}
+
+.extraction-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--gold)/15;
+  pointer-events: none;
+}
+
+.extraction-frame--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.extraction-frame--extracting {
+  animation: frame-pulse 2s ease-in-out infinite;
+}
+
+@keyframes frame-pulse {
+  0%, 100% { border-color: var(--gold)/30; }
+  50% { border-color: var(--gold)/60; }
+}
+
+/* === Specimen Card === */
+.specimen-card {
+  background: var(--void-card);
+  border: 1px solid var(--gold)/20;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.specimen-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold)/40, transparent);
+}
+
+.specimen-card__number {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  color: var(--text-ghost);
+}
+
+/* === Character Gallery === */
+.character-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.character-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--void-card);
+  border: 1px solid var(--gold)/15;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-elegant);
+}
+
+.character-card:hover {
+  border-color: var(--gold)/40;
+  transform: translateY(-4px);
+}
+
+.character-card--selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px var(--gold)/20;
+}
+
+.character-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(15%) contrast(1.05);
+  transition: all 0.4s var(--ease-elegant);
+}
+
+.character-card:hover .character-card__image {
+  filter: sepia(10%) contrast(1.1);
+  transform: scale(1.05);
+}
+
+.character-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--void-deep)/90%, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.75rem;
+}
+
+.character-card__name {
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.character-card__era {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* === Extraction Controls === */
+.extraction-controls {
+  background: var(--void-surface);
+  border: 1px solid var(--gold)/10;
+  padding: 1.5rem;
+}
+
+.extract-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--void-deep);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.extract-button:hover {
+  background: var(--gold-bright);
+}
+
+.extract-button:disabled {
+  background: var(--gold)/30;
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.extract-button--secondary {
+  background: transparent;
+  border: 1px solid var(--gold)/30;
+  color: var(--gold);
+}
+
+.extract-button--secondary:hover {
+  background: var(--gold)/10;
+  border-color: var(--gold)/50;
+}
+
+/* === Input Fields === */
+.cabinet-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: var(--void-card);
+  border: 1px solid var(--gold)/15;
+  outline: none;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.cabinet-input::placeholder {
+  color: var(--text-ghost);
+}
+
+.cabinet-input:focus {
+  border-color: var(--gold)/40;
+}
+
+/* === Platform Tabs === */
+.platform-tabs {
+  display: flex;
+  gap: 0;
+}
+
+.platform-tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--gold)/15;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  margin-left: -1px;
+}
+
+.platform-tab:first-child {
+  margin-left: 0;
+}
+
+.platform-tab:hover {
+  color: var(--text-primary);
+  background: var(--gold)/5;
+}
+
+.platform-tab--active {
+  background: var(--gold)/10;
+  border-color: var(--gold)/30;
+  color: var(--gold);
+  z-index: 1;
+}
+
+/* === Tags === */
+.cabinet-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.cabinet-tag--gold {
+  color: var(--gold);
+  border-color: var(--gold)/30;
+  background: var(--gold)/5;
+}
+
+.cabinet-tag--muted {
+  color: var(--text-muted);
+  border-color: var(--gold)/15;
+}
+
+/* === Spiciness Meter === */
+.spiciness-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.spiciness-bars {
+  display: flex;
+  gap: 2px;
+}
+
+.spiciness-bar {
+  width: 4px;
+  height: 14px;
+  background: var(--void-border);
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.spiciness-bar--active {
+  background: var(--gold);
+}
+
+.spiciness-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* === Result Sections === */
+.result-section {
+  padding: 1.25rem;
+  border-left: 2px solid var(--gold)/30;
+  background: var(--gold)/3;
+  margin-bottom: 1rem;
+}
+
+.result-section__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.result-section__title {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* === Export Formats === */
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.export-option {
+  padding: 1rem;
+  background: var(--void-card);
+  border: 1px solid var(--gold)/10;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  text-align: left;
+}
+
+.export-option:hover {
+  border-color: var(--gold)/30;
+  background: var(--gold)/5;
+}
+
+.export-option__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.export-option__desc {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--text-muted);
+}
+
+/* === Phase Transitions === */
+.phase-enter {
+  animation: phase-in 0.5s var(--ease-elegant) forwards;
+}
+
+.phase-exit {
+  animation: phase-out 0.3s var(--ease-smooth) forwards;
+}
+
+@keyframes phase-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes phase-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* === Staggered Reveals === */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: reveal-up 0.6s var(--ease-elegant) forwards;
+}
+
+@keyframes reveal-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+.reveal-delay-4 { animation-delay: 0.4s; }
+.reveal-delay-5 { animation-delay: 0.5s; }
+
+/* === Extraction Animation === */
+.extracting-text {
+  animation: text-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes text-shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* === Scrollbar === */
+.cabinet-page ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cabinet-page ::-webkit-scrollbar-track {
+  background: var(--void-deep);
+}
+
+.cabinet-page ::-webkit-scrollbar-thumb {
+  background: var(--gold)/20;
+}
+
+.cabinet-page ::-webkit-scrollbar-thumb:hover {
+  background: var(--gold)/30;
+}
+
+/* === Responsive === */
+@media (max-width: 1024px) {
+  .character-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .export-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

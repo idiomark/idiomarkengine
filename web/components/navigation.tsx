@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useState, useEffect } from 'react'
-import { Menu, X, Home, Cloud, BookOpen } from 'lucide-react'
+import { Menu, X, Home, BookOpen } from 'lucide-react'
 
 interface NavigationProps {
   className?: string
@@ -66,18 +66,6 @@ export function Navigation({ className }: NavigationProps) {
                 <span>Research</span>
               </Link>
 
-              {/* Cloud - Primary CTA */}
-              <Link
-                href="/cloud"
-                className={cn(
-                  'hidden md:flex items-center gap-2 font-mono text-sm uppercase tracking-wider transition-all px-3 py-1.5 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20',
-                  pathname === '/cloud' && 'bg-primary/20 border-primary/50'
-                )}
-              >
-                <Cloud className="w-4 h-4" strokeWidth={1.5} />
-                <span>Cloud</span>
-              </Link>
-
               {/* Mobile Menu Toggle */}
               <button
                 type="button"
@@ -134,14 +122,6 @@ export function Navigation({ className }: NavigationProps) {
                 >
                   <BookOpen className="w-4 h-4" strokeWidth={1.5} />
                   <span>Research</span>
-                </Link>
-                <Link
-                  href="/cloud"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-3 px-4 font-mono text-sm uppercase tracking-wider text-primary bg-primary/10 rounded-lg mx-2 hover:bg-primary/20 transition-all"
-                >
-                  <Cloud className="w-4 h-4" strokeWidth={1.5} />
-                  <span>Cloud</span>
                 </Link>
               </div>
 

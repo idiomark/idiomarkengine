@@ -85,3 +85,20 @@ export type {
   SyncPayload,
   SecureSyncOptions
 } from './secure-sync'
+
+// ============================================================================
+// Tor Hidden Service (Anti-Surveillance)
+// ============================================================================
+
+export { TorController, TorHiddenSyncServer } from './server/tor'
+export type { TorHiddenServiceConfig, HiddenServiceInfo } from './server/tor'
+
+export { TorSyncClient, createTorClient } from './client/tor-client'
+export type { TorSyncClientConfig, ConnectionState } from './client/tor-client'
+
+export { AnonymousSessionManager } from './server/anonymous-session'
+export type {
+  AnonymousSessionToken,
+  AnonymousSessionConfig,
+  SessionCapabilities
+} from './server/anonymous-session'
