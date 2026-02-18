@@ -116,7 +116,23 @@
       "Bash(code:*)",
       "Bash(git ls-tree:*)",
       "Bash(git fsck:*)",
-      "Bash(git reset:*)"
+      "Bash(git reset:*)",
+      "Bash(tee:*)",
+      "Bash(tails:*)",
+      "Bash(tailscale:*)",
+      "Bash(# More aggressive - kill all node and any process on 3002 taskkill /F /IM node.exe sleep 2 # Find and kill process on port 3002 using PowerShell powershell -Command \"\"Get-NetTCPConnection -LocalPort 3002 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id \\\\$_.OwningProcess -Force -ErrorAction SilentlyContinue }\"\" sleep 2 # Verify port is free netstat -ano)",
+      "Bash(# Kill everything taskkill /F /IM node.exe sleep 3 # Check port netstat -ano)",
+      "Bash(robocopy:*)",
+      "Bash(E:)",
+      "Bash(alias mem-search)",
+      "Bash(scoop list:*)",
+      "Bash(magick:*)",
+      "Bash(cat:*)",
+      "Bash(~/scoop/apps/swift/current/Toolchains/usr/bin/swift.exe:*)",
+      "Bash(wc:*)",
+      "Bash(git leaks:*)",
+      "Bash(gitleaks detect:*)",
+      "Bash(gitleaks protect:*)"
     ]
   }
 }
