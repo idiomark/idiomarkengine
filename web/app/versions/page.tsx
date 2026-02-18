@@ -253,94 +253,130 @@ function VersionsContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Ambient archival glow */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-      </div>
+    <div className="min-h-screen flex flex-col bg-background relative">
+      {/* Grain texture overlay */}
+      <div className="grain-overlay" />
 
       <Navigation />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
-        {/* Header */}
-        <div className="mb-12 animate-entry">
-          <div className="archive-badge mb-6">
-            <span>TEMPORAL</span>
-            <span className="w-1.5 h-1.5 bg-background rounded-full animate-pulse"></span>
-            <span>ARCHIVE</span>
-          </div>
-          <h1 className="font-display text-5xl md:text-6xl font-light mb-4 text-center">
-            Version <span className="text-primary italic">History</span>
-          </h1>
-          <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-center">
-            Explore commits, manage branches, and restore previous versions
-          </p>
-        </div>
+      <main className="flex-1 pt-20 md:pt-24">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 archive-grid opacity-20" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-        {/* File Selector */}
-        <div className="archive-border-thick bg-card/50 p-6 aged-paper emboss-raised mb-8 animate-entry animate-entry-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 archive-border flex items-center justify-center bg-primary/10">
-                {getFileIcon()}
-                <span className="text-primary ml-2 font-mono-display text-sm">PCP</span>
-              </div>
-              <div>
-                <h3 className="font-display text-lg">{selectedFile}</h3>
-                <p className="font-mono-display text-xs text-muted-foreground">
-                  {commits.length} versions · {branches.length} branches · {snapshots.length} snapshots
-                </p>
-              </div>
+          <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
+            {/* Badge */}
+            <div
+              className={cn(
+                "inline-flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 mb-8 transition-all duration-700",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              <History className="w-3 h-3 text-primary" strokeWidth={1.5} />
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary">Temporal Archive</span>
             </div>
 
-            {repoStatus && (
-              <div className="flex items-center gap-4">
-                <div className="archive-badge">
-                  <GitBranch className="w-3 h-3" />
-                  <span>{repoStatus.branch}</span>
-                </div>
-                {repoStatus.ahead > 0 && (
-                  <div className="font-mono-display text-xs text-accent">
-                    ↑ {repoStatus.ahead} ahead
+            {/* Headline */}
+            <h1
+              className={cn(
+                "text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.05] tracking-tight transition-all duration-700 delay-100",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Version
+              <br />
+              <span className="text-primary italic">History</span>
+            </h1>
+
+            {/* Subheadline */}
+            <p
+              className={cn(
+                "text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed font-light transition-all duration-700 delay-200",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Explore commits, manage branches, and restore previous versions.
+            </p>
+          </div>
+        </section>
+
+        {/* File Selector */}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-300",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-8">
+            <div className="p-5 border border-border/50 bg-muted/20">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 border border-primary/40 flex items-center justify-center">
+                    <FileText className="w-4 h-4 text-primary" strokeWidth={1.5} />
                   </div>
-                )}
-                {repoStatus.behind > 0 && (
-                  <div className="font-mono-display text-xs text-destructive">
-                    ↓ {repoStatus.behind} behind
+                  <div>
+                    <h3 className="font-display text-base">{selectedFile}</h3>
+                    <p className="font-mono text-[10px] text-muted-foreground">
+                      {commits.length} versions · {branches.length} branches · {snapshots.length} snapshots
+                    </p>
+                  </div>
+                </div>
+
+                {repoStatus && (
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-1 px-2 py-1 bg-primary/10 border border-primary/20">
+                      <GitBranch className="w-3 h-3 text-primary" />
+                      <span className="font-mono text-[10px] text-primary">{repoStatus.branch}</span>
+                    </div>
+                    {repoStatus.ahead > 0 && (
+                      <span className="font-mono text-xs text-accent">↑ {repoStatus.ahead}</span>
+                    )}
+                    {repoStatus.behind > 0 && (
+                      <span className="font-mono text-xs text-destructive">↓ {repoStatus.behind}</span>
+                    )}
                   </div>
                 )}
               </div>
-            )}
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* View Mode Tabs */}
-        <div className="flex items-center justify-center mb-8 animate-entry animate-entry-3">
-          <div className="inline-flex bg-card/50 archive-border-thick">
-            {[
-              { mode: 'commits' as ViewMode, label: 'COMMITS', icon: GitCommit },
-              { mode: 'branches' as ViewMode, label: 'BRANCHES', icon: GitBranch },
-              { mode: 'snapshots' as ViewMode, label: 'SNAPSHOTS', icon: Save },
-              { mode: 'diff' as ViewMode, label: 'DIFF', icon: GitCompare }
-            ].map((tab) => (
-              <button
-                key={tab.mode}
-                type="button"
-                onClick={() => setViewMode(tab.mode)}
-                className={cn(
-                  "px-6 py-3 font-mono-display text-xs uppercase tracking-wider transition-all flex items-center gap-2",
-                  viewMode === tab.mode
-                    ? "bg-primary text-background emboss-raised"
-                    : "hover:bg-card hover:text-primary"
-                )}
-              >
-                <tab.icon className="w-4 h-4" />
-                {tab.label}
-              </button>
-            ))}
+        <section
+          className={cn(
+            "border-t border-border/50 transition-all duration-700 delay-400",
+            mounted ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <div className="max-w-4xl mx-auto px-6 py-6">
+            <div className="flex justify-center">
+              <div className="inline-flex border border-border/50">
+                {[
+                  { mode: 'commits' as ViewMode, label: 'Commits', icon: GitCommit },
+                  { mode: 'branches' as ViewMode, label: 'Branches', icon: GitBranch },
+                  { mode: 'snapshots' as ViewMode, label: 'Snapshots', icon: Save },
+                  { mode: 'diff' as ViewMode, label: 'Diff', icon: GitCompare }
+                ].map((tab) => (
+                  <button
+                    key={tab.mode}
+                    type="button"
+                    onClick={() => setViewMode(tab.mode)}
+                    className={cn(
+                      "px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all flex items-center gap-2",
+                      viewMode === tab.mode
+                        ? "bg-primary text-primary-foreground"
+                        : "hover:bg-muted/20 text-muted-foreground"
+                    )}
+                  >
+                    <tab.icon className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Content Area */}
         {isLoading && (

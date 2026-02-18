@@ -1,5 +1,12 @@
 'use client'
 
+/**
+ * Identity Page
+ *
+ * Matches the "Digital Archaeology" aesthetic of the homepage.
+ * Digital identity vault with keys, proofs, and trust management.
+ */
+
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -12,9 +19,7 @@ import {
   Plus,
   Copy,
   Check,
-  AlertCircle,
   Clock,
-  User,
   Fingerprint,
   Trash2,
   RefreshCw,
@@ -69,10 +74,13 @@ export default function IdentityPage() {
   const [claims, setClaims] = useState<Claim[]>([])
   const [loading, setLoading] = useState<Record<string, boolean>>({})
   const [copied, setCopied] = useState<string | null>(null)
-  const [status, setStatus] = useState<'online' | 'offline'>('online')
 
   useEffect(() => {
-    setMounted(true)
+    const timer = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(timer)
+  }, [])
+
+  useEffect(() => {
     loadIdentityData()
   }, [])
 
@@ -242,38 +250,53 @@ export default function IdentityPage() {
   if (!mounted) return null
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background relative">
+      {/* Grain texture overlay */}
+      <div className="grain-overlay" />
+
       <Navigation />
 
-      <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-24 pb-20">
+      <main className="flex-1 pt-20 md:pt-24">
         {/* Hero Section */}
-        <section className="mb-16 animate-entry">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="relative">
-              <span className={cn(
-                "w-3 h-3 rounded-full block",
-                status === 'online' ? "bg-accent" : "bg-muted-foreground"
-              )}></span>
-              <span className={cn(
-                "absolute inset-0 w-3 h-3 rounded-full animate-ping opacity-50",
-                status === 'online' ? "bg-accent" : ""
-              )}></span>
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 archive-grid opacity-20" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+
+          <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
+            {/* Badge */}
+            <div
+              className={cn(
+                "inline-flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 mb-8 transition-all duration-700",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              <Shield className="w-3 h-3 text-primary" strokeWidth={1.5} />
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary">Identity Vault</span>
             </div>
-            <span className="font-catalog text-xs text-primary tracking-[0.2em]">
-              IDENTITY MANAGEMENT SYSTEM
-            </span>
+
+            {/* Headline */}
+            <h1
+              className={cn(
+                "text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.05] tracking-tight transition-all duration-700 delay-100",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Digital Identity
+              <br />
+              <span className="text-primary italic">Vault</span>
+            </h1>
+
+            {/* Subheadline */}
+            <p
+              className={cn(
+                "text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed font-light transition-all duration-700 delay-200",
+                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              )}
+            >
+              Manage cryptographic keys, zero-knowledge proofs, and trust credentials.
+              Your digital identity, secured and portable.
+            </p>
           </div>
-
-          <h1 className="font-display text-5xl md:text-7xl font-light leading-tight mb-4">
-            Digital Identity <span className="italic text-primary">Vault</span>
-          </h1>
-
-          <p className="font-display text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Manage your cryptographic keys, zero-knowledge proofs, and trust credentials.
-            Your digital identity, secured and portable.
-          </p>
-
-          <div className="section-divider mt-8"></div>
         </section>
 
         {/* Early Access */}
