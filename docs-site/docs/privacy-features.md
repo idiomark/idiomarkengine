@@ -56,12 +56,57 @@ Our Published ─fingerprint─> Hash B
 ### How to Use It
 
 ```bash
-# Verify your installed package matches our published code
-npx @pcp/cli verify @pcp/core
+# Verify a specific package
+pcp verify @pcp/core
+
+# Output:
+# 🔍 Verifying package integrity...
+#    Package: @pcp/core
+#
+#    Fetching published manifest...
+# ✅ @pcp/core v1.0.0 verified
+#    12 files match published fingerprints
+```
+
+#### More Examples
+
+```bash
+# Verify with detailed file listing
+pcp verify @pcp/core --verbose
 
 # Output:
 # ✅ @pcp/core v1.0.0 verified
-#    All 12 files match published fingerprints
+#    12 files match published fingerprints
+#
+#    Files verified:
+#    ✓ index.mjs
+#    ✓ index.d.ts
+#    ✓ crypto/index.mjs
+#    ✓ crypto/index.d.ts
+#    ... and 8 more
+
+# Verify multiple packages
+pcp verify @pcp/sdk
+pcp verify @pcp/sync
+
+# For development: verify against local build
+pcp verify @pcp/core --local
+```
+
+#### What Happens When Verification Fails
+
+```bash
+pcp verify @pcp/core
+
+# Output:
+# ❌ @pcp/core v1.0.0 FAILED
+#
+#    Mismatched files:
+#    ✗ index.mjs (hash mismatch)
+#    ✗ crypto/ratchet.mjs (missing)
+#
+# ⚠️  Package may have been tampered with!
+#    Do not use this package. Reinstall from official sources.
 ```
 
 If verification fails, **don't use the package** - something is wrong.

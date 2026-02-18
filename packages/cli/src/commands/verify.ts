@@ -1,10 +1,50 @@
 /**
- * Verify Command
+ * Verify Command - Package Integrity Verification
  *
- * Verify that installed packages match published fingerprints.
- * This ensures supply chain security by confirming no tampering occurred.
+ * Verifies that installed PCP packages match the officially published
+ * cryptographic fingerprints. This ensures supply chain security by
+ * confirming no tampering occurred between publication and installation.
+ *
+ * ## How It Works
+ *
+ * 1. Fetches the official build manifest from GitHub releases
+ * 2. Hashes all files in the local package's dist directory
+ * 3. Compares local hashes against official fingerprints
+ * 4. Reports any mismatches (potential tampering)
+ *
+ * ## Usage
+ *
+ * ```bash
+ * # Verify a specific package
+ * pcp verify @pcp/core
+ *
+ * # Verify with verbose output
+ * pcp verify @pcp/core --verbose
+ *
+ * # Verify using local manifest (for development)
+ * pcp verify @pcp/core --local
+ * ```
+ *
+ * ## Exit Codes
+ *
+ * - 0: Verification successful
+ * - 1: Verification failed or error occurred
+ *
+ * ## What Gets Verified
+ *
+ * - All .mjs files (compiled JavaScript)
+ * - All .d.ts files (TypeScript declarations)
+ *
+ * ## Security Considerations
+ *
+ * - Manifest is fetched over HTTPS from GitHub
+ * - Uses SHA-256 for all file fingerprints
+ * - Any mismatch is treated as a security failure
  *
  * @see docs/proposals/ADR-011-reproducible-builds.md
+ * @see docs-site/docs/privacy-features.md
+ *
+ * @module @pcp/cli/commands/verify
  */
 
 import { Command } from 'commander'
@@ -17,22 +57,42 @@ import { join, relative } from 'path'
 // Types
 // ============================================================================
 
+/**
+ * Official build manifest structure
+ *
+ * Published to GitHub releases as build-manifest.json
+ */
 interface BuildManifest {
+  /** Manifest format version */
   version: string
+  /** When manifest was generated */
   timestamp: string
+  /** Git commit the build was created from */
   commit: string
+  /** Package fingerprints */
   packages: Record<string, {
+    /** Package version */
     version: string
+    /** File path -> SHA-256 hash */
     files: Record<string, string>
   }>
 }
 
+/**
+ * Result of verifying a single package
+ */
 interface VerifyResult {
+  /** Package name (e.g., @pcp/core) */
   packageName: string
+  /** Package version */
   version: string
+  /** Whether verification passed */
   verified: boolean
+  /** Number of files checked */
   filesChecked: number
+  /** List of mismatched files (empty if verified) */
   mismatches: string[]
+  /** Error message if verification couldn't complete */
   error?: string
 }
 
