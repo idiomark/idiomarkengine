@@ -2,9 +2,7 @@
 
 /**
  * PCP Cloud Dashboard Page
- *
- * Refined editorial design with strong typography.
- * Your identity, everywhere.
+ * Matches main site's "Digital Archaeology" aesthetic
  */
 
 import { useState } from 'react'
@@ -14,8 +12,7 @@ import {
   MessageCircle,
   Youtube,
   Linkedin,
-  Loader2,
-  Shield
+  Loader2
 } from 'lucide-react'
 
 // Adapter configuration
@@ -32,7 +29,7 @@ const adapters = [
 
 type AdapterId = typeof adapters[number]['id']
 
-// Custom icons for platforms without lucide icons
+// Custom icons
 function RedditIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -65,17 +62,12 @@ function MastodonIcon({ className }: { className?: string }) {
   )
 }
 
-// Get the icon component for an adapter
 function getAdapterIcon(adapterId: AdapterId, className?: string) {
   switch (adapterId) {
-    case 'reddit':
-      return <RedditIcon className={className} />
-    case 'discord':
-      return <DiscordIcon className={className} />
-    case 'bluesky':
-      return <BlueskyIcon className={className} />
-    case 'mastodon':
-      return <MastodonIcon className={className} />
+    case 'reddit': return <RedditIcon className={className} />
+    case 'discord': return <DiscordIcon className={className} />
+    case 'bluesky': return <BlueskyIcon className={className} />
+    case 'mastodon': return <MastodonIcon className={className} />
     default:
       const Icon = adapters.find(a => a.id === adapterId)?.icon
       return Icon ? <Icon className={className} /> : null
@@ -97,48 +89,41 @@ export default function CloudPage() {
 
   return (
     <div className="cloud-page">
-      {/* Ambient Background */}
-      <div className="cloud-ambient" />
-      <div className="cloud-grid-pattern" />
-
-      {/* Content */}
-      <div className="cloud-card cloud-animate-in">
-        {/* Hero */}
-        <div className="cloud-hero cloud-animate-in cloud-animate-in-delay-1">
-          <div className="cloud-badge">
-            <span className="cloud-badge-dot" />
-            Identity Infrastructure
-          </div>
-
-          <h1 className="cloud-title">
-            Your <span className="cloud-title-accent">identity</span>,<br />
-            everywhere.
-          </h1>
-
-          <p className="cloud-subtitle">
-            One account. Any adapter. Your personality synced across every AI.
-          </p>
+      <div className="cloud-content">
+        {/* Badge */}
+        <div className="cloud-badge">
+          <span className="cloud-badge-dot" />
+          Identity Infrastructure
         </div>
 
+        {/* Title */}
+        <h1 className="cloud-title">
+          Your <span className="cloud-title-accent">identity</span>, everywhere.
+        </h1>
+
+        <p className="cloud-subtitle">
+          One account. Any adapter. Your personality synced across every AI.
+        </p>
+
         {/* Adapters */}
-        <div className="cloud-adapters cloud-animate-in cloud-animate-in-delay-2">
+        <div className="cloud-adapters-section">
           <div className="cloud-adapters-label">
             Connect with
           </div>
 
-          <div className="adapter-grid">
+          <div className="cloud-adapters-list">
             {adapters.map((adapter) => (
               <button
                 key={adapter.id}
-                data-adapter={adapter.id}
-                className="adapter-button"
+                type="button"
+                className="cloud-adapter-link"
                 onClick={() => handleAdapterClick(adapter.id)}
                 disabled={loadingAdapter !== null}
               >
                 {loadingAdapter === adapter.id ? (
-                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <Loader2 className="animate-spin" />
                 ) : (
-                  getAdapterIcon(adapter.id, 'w-5 h-5')
+                  getAdapterIcon(adapter.id)
                 )}
                 <span>{adapter.name}</span>
               </button>
@@ -147,10 +132,7 @@ export default function CloudPage() {
         </div>
 
         {/* Footer */}
-        <div className="cloud-footer cloud-animate-in cloud-animate-in-delay-3">
-          <div className="cloud-divider">
-            <Shield className="cloud-divider-icon" />
-          </div>
+        <div className="cloud-footer">
           <p className="cloud-footer-text">
             No password required.<br />
             Your connected account <strong>IS</strong> your identity.
