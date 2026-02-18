@@ -1,8 +1,20 @@
 import { Metadata } from 'next'
 import { ResearchReader } from './reader'
+import { researchPapers } from '@/lib/research-data'
 
-// Paper content - in production this would come from MDX files or a CMS
-const paperContent = {
+// Full paper content - papers with actual readable content
+const paperContent: Record<string, {
+  title: string
+  subtitle: string
+  date: string
+  authors: string[]
+  abstract: string
+  sections: Array<{
+    id: string
+    title: string
+    content: string
+  }>
+}> = {
   'competitive-platform-research': {
     title: 'Competitive Platform Research',
     subtitle: 'Academic & Research Publishing Platforms Analysis',
@@ -87,7 +99,6 @@ const paperContent = {
           <ul>
             <li>"Legitimate Overrides in Decentralized Protocols" (arXiv:2602.12260)</li>
             <li>"Security Threat Modeling for Emerging AI-Agent Protocols: MCP, A2A, Agora, ANP" (arXiv:2602.11327)</li>
-            <li>"Bloom Filter Look-Up Tables for Private and Secure Distributed Databases in Web3" (arXiv:2602.13167)</li>
           </ul>
 
           <h4>Endorsement Requirements</h4>
@@ -96,121 +107,6 @@ const paperContent = {
             <li>Need endorsement from existing submitter OR</li>
             <li>Verified institutional affiliation OR</li>
             <li>Wait for auto-endorsement (some categories)</li>
-          </ol>
-        `
-      },
-      {
-        id: 'competitive-analysis',
-        title: 'Competitive Protocol Analysis',
-        content: `
-          <h4>How Similar Protocols Publish</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Protocol</th>
-                <th>Academic Paper</th>
-                <th>GitHub Specs</th>
-                <th>Standards Body</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Nostr</strong></td>
-                <td>❌ None</td>
-                <td>✅ NIPs (100+ specs)</td>
-                <td>❌</td>
-              </tr>
-              <tr>
-                <td><strong>ActivityPub</strong></td>
-                <td>❌ None</td>
-                <td>✅ W3C Rec</td>
-                <td>✅ W3C</td>
-              </tr>
-              <tr>
-                <td><strong>Matrix</strong></td>
-                <td>❌ None</td>
-                <td>✅ Matrix.org specs</td>
-                <td>❌</td>
-              </tr>
-              <tr>
-                <td><strong>WireGuard</strong></td>
-                <td>✅ Whitepaper</td>
-                <td>✅ RFC</td>
-                <td>✅ IETF</td>
-              </tr>
-              <tr>
-                <td><strong>Signal Protocol</strong></td>
-                <td>✅ Academic papers</td>
-                <td>✅ Docs</td>
-                <td>❌</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h4>Key Insight</h4>
-          <p><strong>Nostr's approach is notable:</strong> They skipped academic publishing entirely, focusing on:</p>
-          <ol>
-            <li>GitHub-based NIPs (Nostr Implementation Possibilities)</li>
-            <li>Community-driven standardization</li>
-            <li>Practical implementation over theoretical rigor</li>
-          </ol>
-          <p>This approach prioritizes <strong>developer adoption</strong> over <strong>academic credibility</strong>.</p>
-        `
-      },
-      {
-        id: 'recommendations',
-        title: 'Strategic Recommendations',
-        content: `
-          <h4>Phase 1: Immediate (Now)</h4>
-          <ol>
-            <li><strong>GitHub-First Approach</strong> (like Nostr)
-              <ul>
-                <li>Create <code>pcp-protocol/specs</code> repo</li>
-                <li>Document PCIPs (PCP Implementation Possibilities)</li>
-                <li>Version-controlled specifications</li>
-              </ul>
-            </li>
-            <li><strong>Whitepaper v1</strong>
-              <ul>
-                <li>Publish on website</li>
-                <li>Submit to IACR ePrint (lower barrier)</li>
-                <li>Cross-post to arXiv once endorsed</li>
-              </ul>
-            </li>
-          </ol>
-
-          <h4>Phase 2: Academic Credibility (3-6 months)</h4>
-          <ol>
-            <li><strong>arXiv Submission</strong>
-              <ul>
-                <li>Target cs.CR and cs.DC categories</li>
-                <li>Focus on cryptographic properties</li>
-                <li>Include formal security analysis</li>
-              </ul>
-            </li>
-            <li><strong>Conference Paper</strong>
-              <ul>
-                <li>Target: IEEE S&P, USENIX Security, ACM CCS</li>
-                <li>Or: IEEE P2P, Decentralized Web Summit</li>
-              </ul>
-            </li>
-          </ol>
-
-          <h4>Phase 3: Standards Track (6-12 months)</h4>
-          <ol>
-            <li><strong>IETF RFC</strong> (like WireGuard)
-              <ul>
-                <li>Requires working implementation</li>
-                <li>Industry buy-in</li>
-                <li>Longer timeline (1-2 years)</li>
-              </ul>
-            </li>
-            <li><strong>W3C Community Group</strong> (like ActivityPub)
-              <ul>
-                <li>For web-related aspects</li>
-                <li>Good for interoperability</li>
-              </ul>
-            </li>
           </ol>
         `
       },
@@ -254,9 +150,17 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const paper = paperContent[slug as keyof typeof paperContent]
+  const paper = paperContent[slug]
 
   if (!paper) {
+    // Try to find in research papers data
+    const researchPaper = researchPapers.find(p => p.url === `/research/${slug}`)
+    if (researchPaper) {
+      return {
+        title: `${researchPaper.title} | PCP Research`,
+        description: researchPaper.abstract,
+      }
+    }
     return { title: 'Research Not Found' }
   }
 
@@ -266,15 +170,61 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+export async function generateStaticParams() {
+  return Object.keys(paperContent).map((slug) => ({
+    slug,
+  }))
+}
+
 export default async function ResearchPaperPage({ params }: Props) {
   const { slug } = await params
-  const paper = paperContent[slug as keyof typeof paperContent]
+  const paper = paperContent[slug]
 
   if (!paper) {
+    // Try to find in research papers data for placeholder
+    const researchPaper = researchPapers.find(p => p.url === `/research/${slug}`)
+
+    if (researchPaper) {
+      // Show placeholder with available metadata
+      return (
+        <ResearchReader
+          paper={{
+            title: researchPaper.title,
+            subtitle: researchPaper.category.charAt(0).toUpperCase() + researchPaper.category.slice(1),
+            date: researchPaper.published,
+            authors: researchPaper.authors,
+            abstract: researchPaper.abstract,
+            sections: [
+              {
+                id: 'coming-soon',
+                title: 'Full Content Coming Soon',
+                content: `
+                  <p>This paper is currently being prepared for web publication.</p>
+                  <p>In the meantime, you can:</p>
+                  <ul>
+                    <li>Check back soon for the full content</li>
+                    <li>Review the abstract above for a summary</li>
+                    <li>Contact the research team for early access</li>
+                  </ul>
+                  <p><em>Paper ID: ${researchPaper.id}</em></p>
+                  <p><em>Status: ${researchPaper.status || 'In Progress'}</em></p>
+                `
+              }
+            ]
+          }}
+        />
+      )
+    }
+
     return (
-      <div className="research-not-found">
-        <h1>Paper Not Found</h1>
-        <p>The requested research paper could not be found.</p>
+      <div className="research-not-found min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="font-serif text-4xl mb-4">Paper Not Found</h1>
+          <p className="text-gray-600 mb-8">The requested research paper could not be found.</p>
+          <a href="/research" className="text-[#8B7355] hover:underline">
+            ← Back to Research
+          </a>
+        </div>
       </div>
     )
   }

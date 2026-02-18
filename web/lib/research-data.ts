@@ -15,28 +15,28 @@ export interface ResearchPaper {
 }
 
 export const researchPapers: ResearchPaper[] = [
-  // === WHITEPAPERS ===
+  // === GOLD PAPERS ===
   {
-    id: 'whitepaper-v1',
-    title: 'PCP Protocol White Paper v1.0',
+    id: 'gold-paper-v1',
+    title: 'PCP Protocol Gold Paper v1.0',
     authors: ['PCP Protocol Contributors'],
-    abstract: 'The foundational whitepaper defining the Personality Characterization Protocol - an open standard for portable digital personality representation. Covers the five-layer personality model, technical specification, and design philosophy.',
+    abstract: 'The foundational gold paper defining the Personality Characterization Protocol - an open standard for portable digital personality representation. Covers the five-layer personality model, technical specification, and design philosophy.',
     published: 'February 2026',
     category: 'standards',
-    tags: ['Whitepaper', 'Specification', 'Protocol', 'v1.0'],
-    url: '/research/whitepaper-v1',
+    tags: ['Gold Paper', 'Specification', 'Protocol', 'v1.0'],
+    url: '/gold-paper',
     pages: 45,
     status: 'final'
   },
   {
-    id: 'whitepaper-v2',
-    title: 'PCP Protocol White Paper v2.0 (Aspirational)',
+    id: 'gold-paper-v2',
+    title: 'PCP Protocol Gold Paper v2.0 (Aspirational)',
     authors: ['PCP Protocol Contributors'],
     abstract: 'The aspirational vision for PCP Protocol v2.0, including advanced features: real-time personality evolution, multi-modal capture, federated identity, and zero-knowledge proof integration.',
     published: 'February 2026',
     category: 'standards',
-    tags: ['Whitepaper', 'Vision', 'v2.0', 'Future'],
-    url: '/research/whitepaper-v2',
+    tags: ['Gold Paper', 'Vision', 'v2.0', 'Future'],
+    url: '/research/gold-paper-v2',
     pages: 60,
     status: 'draft'
   },
@@ -211,9 +211,9 @@ export const researchPapers: ResearchPaper[] = [
     published: 'February 2026',
     category: 'technical',
     tags: ['Specification', 'Schema', 'JSON Format', 'Personality Model'],
-    url: '/spec',
+    url: '/research/specification',
     pages: 28,
-    docFile: 'spec'
+    status: 'final'
   },
   {
     id: 'binary-format-spec',
@@ -235,9 +235,9 @@ export const researchPapers: ResearchPaper[] = [
     published: 'February 2026',
     category: 'technical',
     tags: ['Adapters', 'Architecture', 'Framework', 'Plugin System'],
-    url: '/docs/adapter-framework',
+    url: '/research/adapter-framework',
     pages: 85,
-    docFile: 'adapter-framework'
+    status: 'final'
   },
   {
     id: 'api-reference',
@@ -247,9 +247,9 @@ export const researchPapers: ResearchPaper[] = [
     published: 'February 2026',
     category: 'technical',
     tags: ['API', 'Reference', 'REST', 'WebSocket', 'OAuth'],
-    url: '/docs/api-reference',
+    url: '/research/api-reference',
     pages: 65,
-    docFile: 'api-reference'
+    status: 'final'
   },
 
   // === PRODUCT ===
@@ -261,15 +261,15 @@ export const researchPapers: ResearchPaper[] = [
     published: 'February 2026',
     category: 'product',
     tags: ['Protocol', 'Product Requirements', 'Strategy', 'Go-to-Market'],
-    url: '/docs/prd',
+    url: '/research/prd',
     pages: 42,
-    docFile: 'prd'
+    status: 'final'
   }
 ]
 
 export const categories = [
   { id: 'all', name: 'All Research', count: researchPapers.length },
-  { id: 'standards', name: 'Standards & Whitepapers', count: researchPapers.filter(p => p.category === 'standards').length },
+  { id: 'standards', name: 'Gold Papers & Standards', count: researchPapers.filter(p => p.category === 'standards').length },
   { id: 'methodology', name: 'Methodology & IRB', count: researchPapers.filter(p => p.category === 'methodology').length },
   { id: 'research', name: 'Competitive Analysis', count: researchPapers.filter(p => p.category === 'research').length },
   { id: 'technical', name: 'Technical', count: researchPapers.filter(p => p.category === 'technical').length },
