@@ -1,7 +1,7 @@
 import type { PCPFile } from '@pcp/core'
 import { PCPValidator, loadPCPFile } from '@pcp/core'
-import { db } from '../../../db'
-import { users } from '../../../db/schema'
+import { db } from '../../db'
+import { users } from '../../db/schema'
 import { eq } from 'drizzle-orm'
 
 export interface AuthResult {

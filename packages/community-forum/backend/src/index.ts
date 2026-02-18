@@ -12,7 +12,7 @@ const app = new Hono()
 
 app.use('*', logger())
 app.use('*', cors({
-  origin: ['http://localhost:3000'],
+  origin: ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:3003'],
   credentials: true
 }))
 
@@ -23,7 +23,7 @@ app.route('/api/auth', jwtAuthRouter)
 app.route('/api/auth', authRouter)
 app.route('/health', healthRouter)
 
-const port = parseInt(process.env.PORT || '3001')
+const port = parseInt(process.env.PORT || '3004')
 
 console.log(`Server starting on port ${port}`)
 
@@ -36,5 +36,6 @@ console.log(`WebSocket server initialized`)
 
 serve({
   fetch: app.fetch,
-  createServer: () => httpServer
+  createServer: () => httpServer,
+  port
 })
