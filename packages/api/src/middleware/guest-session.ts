@@ -3,19 +3,35 @@
  *
  * Fastify middleware for managing guest sessions in requests.
  * Provides session attachment and validation for routes.
+ *
+ * Supports ephemeral key signing for authenticated but anonymous requests:
+ * - Each session gets a unique Ed25519 keypair
+ * - Clients can sign requests with their private key
+ * - Server validates signature, not identity
+ *
+ * @see DATA_COVENANT.md - Commitment 1: No Cross-Session Correlation
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { createGuestSession, getGuestSession, updateGuestSession, GuestSession } from '../lib/session-store'
+import {
+  createGuestSession,
+  getGuestSession,
+  updateGuestSession,
+  verifySessionSignature,
+  GuestSession
+} from '../lib/session-store'
 
 declare module 'fastify' {
   interface FastifyRequest {
     guestSession?: GuestSession
+    /** True if the request was verified with ephemeral key signature */
+    guestSignatureVerified?: boolean
   }
 }
 
 const GUEST_SESSION_HEADER = 'x-guest-session-id'
 const GUEST_SESSION_COOKIE = 'guest_session_id'
+const GUEST_SIGNATURE_HEADER = 'x-guest-signature'
 
 /**
  * Extract guest session ID from request (header or cookie)
@@ -97,5 +113,86 @@ export async function optionalGuestSessionMiddleware(
         path: '/',
       })
     }
+  }
+}
+
+/**
+ * Ephemeral signature verification middleware
+ *
+ * Use this for routes that require authenticated requests from guest sessions.
+ * Verifies that the request was signed with the session's ephemeral private key.
+ *
+ * The signature should be in the `x-guest-signature` header.
+ * The payload to sign is the canonicalized request body.
+ *
+ * @example
+ * ```ts
+ * // Client side:
+ * const payload = { platform: 'github', username: 'octocat' }
+ * const signature = signWithEphemeralKey(payload, privateKey)
+ * fetch('/api/extract', {
+ *   method: 'POST',
+ *   headers: {
+ *     'x-guest-session-id': sessionId,
+ *     'x-guest-signature': signature,
+ *     'Content-Type': 'application/json'
+ *   },
+ *   body: JSON.stringify(payload)
+ * })
+ * ```
+ */
+export async function guestSignatureMiddleware(
+  request: FastifyRequest,
+  reply: FastifyReply
+): Promise<void> {
+  if (!request.guestSession) {
+    // No session - run regular session middleware first
+    await guestSessionMiddleware(request, reply)
+  }
+
+  const sessionId = request.guestSession?.id
+  const signature = request.headers[GUEST_SIGNATURE_HEADER] as string | undefined
+
+  if (!sessionId || !signature) {
+    // No signature provided - not verified, but still allowed
+    request.guestSignatureVerified = false
+    return
+  }
+
+  // Get the request body as the payload
+  const payload = request.body
+
+  // Verify the signature
+  const isValid = await verifySessionSignature(sessionId, payload, signature)
+  request.guestSignatureVerified = isValid
+
+  if (!isValid) {
+    // Log invalid signature attempt (but don't reject - let route decide)
+    request.log.warn({
+      msg: 'Invalid guest signature',
+      sessionId,
+      path: request.url
+    })
+  }
+}
+
+/**
+ * Require verified guest signature
+ *
+ * Use this for routes that MUST have a verified signature.
+ * Returns 401 if signature is missing or invalid.
+ */
+export async function requireGuestSignature(
+  request: FastifyRequest,
+  reply: FastifyReply
+): Promise<void> {
+  await guestSignatureMiddleware(request, reply)
+
+  if (!request.guestSignatureVerified) {
+    await reply.status(401).send({
+      error: 'Unauthorized',
+      message: 'Valid guest signature required. Sign your request body with your session key.'
+    })
+    return
   }
 }

@@ -39,7 +39,7 @@ export function ResultsDisplay({ pcpData, className }: ResultsDisplayProps) {
         // If no cached results, extract them from the PCP data
         const results = extractResultsFromPCP(pcpData)
         setAnalysisResults(results)
-        updateGuestSession({ results })
+        void updateGuestSession({ results })
       }
     }
   }, [pcpData])

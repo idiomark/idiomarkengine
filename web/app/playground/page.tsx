@@ -56,7 +56,7 @@ export default function PlaygroundPage() {
     setMounted(true)
     const session = getGuestSession()
     if (!session) {
-      createGuestSession()
+      await createGuestSession()
     } else if (session.pcpData) {
       // Restore session data
       setPcpData(session.pcpData)

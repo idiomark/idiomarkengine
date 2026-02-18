@@ -13,6 +13,7 @@ import { init } from './commands/init'
 import { config } from './commands/config'
 import { registerAdapterCommands } from './commands/adapter'
 import { registerProjectionAdapterCommands } from './commands/projection-adapter'
+import { verifyCommand } from './commands/verify'
 
 const program = new Command()
 
@@ -147,6 +148,9 @@ program
     }
     config(options)
   })
+
+// Verify command
+program.addCommand(verifyCommand)
 
 // Register adapter commands
 registerAdapterCommands(program)

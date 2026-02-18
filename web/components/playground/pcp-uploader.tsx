@@ -40,7 +40,7 @@ export function PCPUploader({ onFileLoaded, onError, className }: PCPUploaderPro
             const data = JSON.parse(content)
 
             // Update guest session with the loaded data
-            updateGuestSession({
+            void updateGuestSession({
               pcpData: data,
               uploadedFileName: selectedFile.name
             })
@@ -99,7 +99,7 @@ export function PCPUploader({ onFileLoaded, onError, className }: PCPUploaderPro
   const handleClear = useCallback(() => {
     setFile(null)
     setValidation(null)
-    updateGuestSession({ pcpData: undefined, uploadedFileName: undefined })
+    void updateGuestSession({ pcpData: undefined, uploadedFileName: undefined })
   }, [])
 
   return (
