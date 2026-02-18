@@ -25,6 +25,7 @@ export default function ProfilePage() {
   const [mounted, setMounted] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
+  const [showRawJson, setShowRawJson] = useState(false)
 
   useEffect(() => {
     const timer = requestAnimationFrame(() => setMounted(true))
@@ -201,7 +202,7 @@ export default function ProfilePage() {
             </section>
           )}
 
-          {/* JSON Preview */}
+          {/* JSON Preview - Hidden by default */}
           <section>
             <div className="flex items-center gap-3 mb-6">
               <FileJson className="w-4 h-4 text-primary/60" strokeWidth={1.5} />
@@ -209,12 +210,21 @@ export default function ProfilePage() {
                 Raw JSON
               </span>
               <div className="flex-1 h-px bg-border/50" />
+              <button
+                type="button"
+                onClick={() => setShowRawJson(!showRawJson)}
+                className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
+              >
+                {showRawJson ? 'Hide' : 'Show'}
+              </button>
             </div>
-            <div className="border border-border/50 bg-card/50 overflow-hidden">
-              <pre className="font-mono text-xs p-6 overflow-x-auto text-muted-foreground leading-relaxed">
-                {JSON.stringify(profile, null, 2)}
-              </pre>
-            </div>
+            {showRawJson && (
+              <div className="border border-border/50 bg-card/50 overflow-hidden">
+                <pre className="font-mono text-xs p-6 overflow-x-auto text-muted-foreground leading-relaxed">
+                  {JSON.stringify(profile, null, 2)}
+                </pre>
+              </div>
+            )}
           </section>
         </div>
       </div>
