@@ -12,20 +12,14 @@
     }
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts",
+    "build": "tsup src/index.ts --format esm",
     "dev": "tsup src/index.ts --format esm --watch",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@pcp/core": "workspace:*",
-    "@pcp/adapters-github": "workspace:*",
-    "@pcp/adapters-twitter": "workspace:*",
-    "@pcp/adapters-reddit": "workspace:*",
-    "@pcp/adapters-linkedin": "workspace:*",
-    "@pcp/adapters-mastodon": "workspace:*",
-    "@pcp/adapters-bluesky": "workspace:*",
-    "@pcp/adapters-devto": "workspace:*",
-    "@pcp/adapters-medium": "workspace:*"
+    "@pcp/adapter-github": "workspace:*",
+    "@pcp/adapter-twitter": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

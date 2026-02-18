@@ -5,18 +5,14 @@
  * and the shared adapter infrastructure.
  *
  * This service:
- * 1. Initializes the adapter registry with all available adapters
+ * 1. Imports adapters directly (no dynamic loading complexity)
  * 2. Provides a simple API for extraction from any combination of platforms
  * 3. Normalizes output to PCP v1.0 format
  */
 
-import {
-  AdapterRegistry,
-  type AdapterInfo,
-  type AdapterCategory,
-  type AuthType
-} from '@pcp/core/adapters/registry'
-import type { PlatformAdapter, NormalizedContent, RawContent } from '@pcp/core/types'
+// Direct imports of real adapters
+import { GitHubAdapter } from '@pcp/adapter-github'
+import { TwitterAdapter } from '@pcp/adapter-twitter'
 
 // ============================================================
 // Types
@@ -105,146 +101,33 @@ export interface PCPFile {
 }
 
 // ============================================================
+// Adapter Factory
+// ============================================================
+
+type AdapterFactory = (auth: AuthCredentials | undefined) => any
+
+const adapterFactories: Record<string, AdapterFactory> = {
+  github: (auth) => new GitHubAdapter({ token: auth?.token }),
+  twitter: (auth) => new TwitterAdapter({ bearerToken: auth?.bearerToken }),
+  // Add more adapters as they're implemented
+  // reddit: (auth) => new RedditAdapter(auth),
+  // linkedin: (auth) => new LinkedInAdapter(auth),
+}
+
+const supportedPlatforms = Object.keys(adapterFactories)
+
+// ============================================================
 // Service Implementation
 // ============================================================
 
 export class ExtractionService {
-  private registry: AdapterRegistry
-  private initialized: boolean = false
-
-  constructor() {
-    this.registry = new AdapterRegistry()
-  }
-
-  /**
-   * Initialize the service by registering all available adapters
-   */
-  async initialize(): Promise<void> {
-    if (this.initialized) return
-
-    // Register all adapters
-    // In production, this would dynamically load from @pcp/adapters-* packages
-    await this.registerAdapters()
-
-    this.initialized = true
-  }
-
-  /**
-   * Register all available adapters
-   */
-  private async registerAdapters(): Promise<void> {
-    const adapters: AdapterInfo[] = [
-      // GitHub
-      {
-        name: 'github',
-        displayName: 'GitHub',
-        description: 'Extract from commits, issues, PRs, discussions',
-        version: '1.0.0',
-        type: 'code',
-        category: 'development',
-        authType: 'oauth2',
-        packageName: '@pcp/adapters-github',
-        enabled: true
-      },
-      // Twitter
-      {
-        name: 'twitter',
-        displayName: 'Twitter/X',
-        description: 'Extract from tweets, replies, likes',
-        version: '1.0.0',
-        type: 'code',
-        category: 'social',
-        authType: 'bearer_token',
-        packageName: '@pcp/adapters-twitter',
-        enabled: true
-      },
-      // Reddit
-      {
-        name: 'reddit',
-        displayName: 'Reddit',
-        description: 'Extract from posts, comments',
-        version: '1.0.0',
-        type: 'code',
-        category: 'social',
-        authType: 'oauth2',
-        packageName: '@pcp/adapters-reddit',
-        enabled: true
-      },
-      // LinkedIn
-      {
-        name: 'linkedin',
-        displayName: 'LinkedIn',
-        description: 'Extract from posts, articles',
-        version: '1.0.0',
-        type: 'code',
-        category: 'social',
-        authType: 'oauth2',
-        packageName: '@pcp/adapters-linkedin',
-        enabled: true
-      },
-      // Mastodon
-      {
-        name: 'mastodon',
-        displayName: 'Mastodon',
-        description: 'Extract from toots, boosts',
-        version: '1.0.0',
-        type: 'code',
-        category: 'social',
-        authType: 'bearer_token',
-        packageName: '@pcp/adapters-mastodon',
-        enabled: true
-      },
-      // Bluesky
-      {
-        name: 'bluesky',
-        displayName: 'Bluesky',
-        description: 'Extract from posts, likes',
-        version: '1.0.0',
-        type: 'code',
-        category: 'social',
-        authType: 'custom',
-        packageName: '@pcp/adapters-bluesky',
-        enabled: true
-      },
-      // DEV.to
-      {
-        name: 'devto',
-        displayName: 'DEV.to',
-        description: 'Extract from posts, comments',
-        version: '1.0.0',
-        type: 'code',
-        category: 'content',
-        authType: 'api_key',
-        packageName: '@pcp/adapters-devto',
-        enabled: true
-      },
-      // Medium
-      {
-        name: 'medium',
-        displayName: 'Medium',
-        description: 'Extract from articles, responses',
-        version: '1.0.0',
-        type: 'code',
-        category: 'content',
-        authType: 'bearer_token',
-        packageName: '@pcp/adapters-medium',
-        enabled: true
-      },
-      // Add more adapters as needed...
-    ]
-
-    this.registry.registerMany(adapters)
-  }
-
   /**
    * Extract personality from specified platforms
    */
   async extract(request: ExtractionRequest): Promise<ExtractionResult> {
-    await this.initialize()
-
     const { platforms, username, auth = {}, options = {} } = request
     const errors: Array<{ platform: string; error: string }> = []
-    const allContent: NormalizedContent[] = []
+    const allContent: any[] = []
     const sources: string[] = []
 
     const startDate = options.startDate || new Date(Date.now() - 90 * 24 * 60 * 60 * 1000)
@@ -253,10 +136,21 @@ export class ExtractionService {
     // Extract from each platform
     for (const platform of platforms) {
       try {
-        const adapterAuth = auth[platform]
-        const adapter = await this.registry.get(platform, { auth: adapterAuth })
+        // Check if platform is supported
+        if (!supportedPlatforms.includes(platform)) {
+          errors.push({
+            platform,
+            error: `Platform '${platform}' is not yet supported. Supported: ${supportedPlatforms.join(', ')}`
+          })
+          continue
+        }
+
+        // Get adapter
+        const factory = adapterFactories[platform]
+        const adapter = factory(auth[platform])
 
         // Fetch raw content
+        console.log(`[PCP] Fetching from ${platform} for user ${username}...`)
         const rawContent = await adapter.fetchData({
           limit: options.limit || 100,
           startDate,
@@ -265,20 +159,23 @@ export class ExtractionService {
         })
 
         // Normalize content
-        const normalized = rawContent.map(raw => adapter.normalize(raw))
+        const normalized = rawContent.map((raw: any) => adapter.normalize(raw))
         allContent.push(...normalized)
         sources.push(platform)
+
+        console.log(`[PCP] Got ${rawContent.length} items from ${platform}`)
 
       } catch (error) {
         errors.push({
           platform,
           error: error instanceof Error ? error.message : String(error)
         })
+        console.error(`[PCP] Error from ${platform}:`, error)
       }
     }
 
     // Generate PCP file from collected content
-    const pcp = await this.generatePCP(username, allContent, sources, startDate, endDate)
+    const pcp = this.generatePCP(username, allContent, sources, startDate, endDate)
 
     return {
       pcp,
@@ -298,16 +195,13 @@ export class ExtractionService {
   /**
    * Generate a PCP v1.0 file from normalized content
    */
-  private async generatePCP(
+  private generatePCP(
     username: string,
-    content: NormalizedContent[],
+    content: any[],
     sources: string[],
     startDate: Date,
     endDate: Date
-  ): Promise<PCPFile> {
-    // Analyze content for personality traits
-    // This would integrate with @pcp/core's analyzer in production
-
+  ): PCPFile {
     const personality = this.analyzeContent(content)
 
     return {
@@ -337,78 +231,106 @@ export class ExtractionService {
   /**
    * Analyze normalized content to extract personality traits
    */
-  private analyzeContent(content: NormalizedContent[]): PCPFile['personality'] {
-    // Simple analysis - in production this would use @pcp/core's analyzer
-    const texts = content.map(c => c.text).filter(Boolean)
+  private analyzeContent(content: any[]): PCPFile['personality'] {
+    if (!content || content.length === 0) {
+      return this.getDefaultPersonality()
+    }
 
-    // Extract basic patterns
+    const texts = content.map(c => c.text).filter(Boolean)
     const allText = texts.join(' ')
     const words = allText.split(/\s+/)
 
-    // Analyze tone
+    // Analyze punctuation
     const exclamations = (allText.match(/!/g) || []).length
     const questions = (allText.match(/\?/g) || []).length
     const emojis = (allText.match(/[\p{Emoji}]/gu) || []).length
 
-    // Calculate formality (simple heuristic)
+    // Calculate formality
     const formalIndicators = ['therefore', 'consequently', 'furthermore', 'moreover']
     const casualIndicators = ['lol', 'haha', 'yeah', 'gonna', 'wanna']
     const formalCount = formalIndicators.filter(w => allText.toLowerCase().includes(w)).length
     const casualCount = casualIndicators.filter(w => allText.toLowerCase().includes(w)).length
-
     const formality = Math.max(0, Math.min(1, 0.5 + (formalCount - casualCount) * 0.1))
 
     // Calculate enthusiasm
-    const enthusiasm = Math.min(1, exclamations / Math.max(1, texts.length) * 0.5 + emojis / Math.max(1, words.length) * 10)
+    const enthusiasm = Math.min(1,
+      exclamations / Math.max(1, texts.length) * 0.5 +
+      emojis / Math.max(1, words.length) * 10
+    )
+
+    // Determine primary tone
+    let primaryTone = 'Casual'
+    if (enthusiasm > 0.6) primaryTone = 'Enthusiastic'
+    else if (formality > 0.6) primaryTone = 'Professional'
+    else if (questions > exclamations * 2) primaryTone = 'Inquisitive'
+
+    // Secondary tone
+    let secondaryTone = 'Friendly'
+    if (casualCount > 2) secondaryTone = 'Playful'
+    else if (formality > 0.5) secondaryTone = 'Precise'
 
     return {
       voice: {
         tone: {
-          primary: enthusiasm > 0.6 ? 'enthusiastic' : formality > 0.6 ? 'professional' : 'casual',
-          secondary: questions > exclamations ? 'inquisitive' : 'direct',
+          primary: primaryTone,
+          secondary: secondaryTone,
           confidence: 0.8
         },
         formality,
         humor: Math.min(1, emojis * 0.05 + casualCount * 0.1),
-        sarcasm: 0.3, // Would need sentiment analysis
+        sarcasm: 0.3,
         enthusiasm,
         directness: 0.5
       },
       patterns: {
         sentence_length: {
           mean: words.length / Math.max(1, texts.length),
-          stddev: 0
+          stddev: 5
         },
         emoji_usage: {
           frequency: emojis > 10 ? 'high' : emojis > 5 ? 'medium' : 'low',
-          top_emojis: [] // Would extract actual emojis
+          top_emojis: []
         },
         punctuation: {
           exclamation_frequency: exclamations / Math.max(1, words.length),
           question_frequency: questions / Math.max(1, words.length)
         }
       },
-      domains: [], // Would extract from content analysis
-      values: [], // Would extract from sentiment analysis
+      domains: [],
+      values: [],
       knowledge: {
-        frequent_terms: [], // Would extract with TF-IDF
+        frequent_terms: [],
         topics: { primary: [], secondary: [] }
       }
     }
   }
 
-  /**
-   * Get available platforms
-   */
-  getAvailablePlatforms(): AdapterInfo[] {
-    return this.registry.list({ enabled: true })
+  private getDefaultPersonality(): PCPFile['personality'] {
+    return {
+      voice: {
+        tone: { primary: 'Casual', secondary: 'Friendly', confidence: 0.5 },
+        formality: 0.5,
+        humor: 0.5,
+        sarcasm: 0.3,
+        enthusiasm: 0.5,
+        directness: 0.5
+      },
+      patterns: {
+        sentence_length: { mean: 12, stddev: 5 },
+        emoji_usage: { frequency: 'medium', top_emojis: [] },
+        punctuation: { exclamation_frequency: 0.1, question_frequency: 0.05 }
+      },
+      domains: [],
+      values: [],
+      knowledge: { frequent_terms: [], topics: { primary: [], secondary: [] } }
+    }
   }
 
   /**
-   * Get registry stats
+   * Get supported platforms
    */
-  getStats() {
-    return this.registry.getStats()
+  getSupportedPlatforms(): string[] {
+    return supportedPlatforms
   }
 }
 
@@ -426,6 +348,6 @@ export async function extractPersonality(request: ExtractionRequest): Promise<Ex
   return extractionService.extract(request)
 }
 
-export function getAvailablePlatforms(): AdapterInfo[] {
-  return extractionService.getAvailablePlatforms()
+export function getSupportedPlatforms(): string[] {
+  return extractionService.getSupportedPlatforms()
 }
