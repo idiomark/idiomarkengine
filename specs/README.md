@@ -64,7 +64,7 @@ PCIP stands for **PCP Implementation Proposal**. A PCIP is a design document pro
 |--------|-------|--------|------|
 | 0 | [PCIP Process and Guidelines](PCIP-0.md) | Draft | Meta |
 | 1 | [Core Protocol Specification](PCIP-1.md) | Draft | Core |
-| 2 | File Format Specification | Draft | Core |
+| 2 | [File Format Specification](PCIP-2.md) | Draft | Core |
 
 ## License
 
