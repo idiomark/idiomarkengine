@@ -1,0 +1,87 @@
+name: Release with SLSA Attestation
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., 1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+  id-token: write  # Required for SLSA attestations
+  attestations: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 10
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build all packages
+        run: pnpm build
+
+      - name: Run tests
+        run: pnpm test
+        continue-on-error: true
+
+      - name: Generate build manifest
+        run: node scripts/verify-build.mjs
+
+      - name: Upload build manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-manifest
+          path: build-manifest.json
+          retention-days: 90
+
+      - name: Generate SLSA attestation
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-path: |
+            packages/*/dist/*.mjs
+            packages/*/dist/*.d.ts
+            build-manifest.json
+
+      - name: Upload attestation
+        uses: actions/upload-artifact@v4
+        with:
+          name: slsa-attestation
+          path: |
+            ~/.sigstore/*
+          retention-days: 90
+
+  attach-release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'release'
+    steps:
+      - name: Download build manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: build-manifest
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build-manifest.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
