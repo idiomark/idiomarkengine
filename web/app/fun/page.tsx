@@ -8,11 +8,48 @@ import { cn } from '@/lib/utils'
 import {
   Sparkles, Download, Check, Share2, Terminal, MessageSquare, Target, Lightbulb,
   Zap, Users, Code2, FileText, ArrowRight, Copy, ExternalLink, Star,
-  Trophy, Eye, MousePointer, Heart, GitBranch
+  Trophy, Eye, MousePointer, Heart, GitBranch, Cloud
 } from 'lucide-react'
+
+// Alias for clarity
+const CloudIcon = Cloud
+
+// Chattering Teeth SVG Component - playful, chaotic visual
+function ChatteringTeeth({ color = '#FF00FF' }: { color?: string }) {
+  return (
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Top jaw */}
+      <path
+        d="M5 12 Q5 8 10 8 L30 8 Q35 8 35 12 L35 18 Q35 20 33 20 L7 20 Q5 20 5 18 Z"
+        fill={color}
+        opacity="0.8"
+      />
+      {/* Top teeth */}
+      <rect x="8" y="14" width="4" height="6" fill="white" rx="1" />
+      <rect x="14" y="14" width="4" height="6" fill="white" rx="1" />
+      <rect x="20" y="14" width="4" height="6" fill="white" rx="1" />
+      <rect x="26" y="14" width="4" height="6" fill="white" rx="1" />
+      {/* Bottom jaw */}
+      <path
+        d="M5 28 Q5 32 10 32 L30 32 Q35 32 35 28 L35 22 Q35 20 33 20 L7 20 Q5 20 5 22 Z"
+        fill={color}
+        opacity="0.8"
+      />
+      {/* Bottom teeth */}
+      <rect x="8" y="20" width="4" height="6" fill="white" rx="1" />
+      <rect x="14" y="20" width="4" height="6" fill="white" rx="1" />
+      <rect x="20" y="20" width="4" height="6" fill="white" rx="1" />
+      <rect x="26" y="20" width="4" height="6" fill="white" rx="1" />
+      {/* Eyes */}
+      <circle cx="12" cy="4" r="2" fill={color} />
+      <circle cx="28" cy="4" r="2" fill={color} />
+    </svg>
+  )
+}
+
 import './fun-theme.css'
 
-type Platform = 'github' | 'twitter'
+type Platform = 'github' | 'twitter' | 'character'
 type ExportFormat = 'tavern' | 'pcp' | 'prompt' | 'markdown'
 
 interface Personality {
@@ -28,6 +65,218 @@ interface FunResult {
   fun: { spiciness: number; roast: string; facts: string[] }
   generated_at: string
 }
+
+// Public domain characters for extraction - Enhanced with personality
+// Organized by category to help users discover
+const characterCategories = [
+  {
+    id: 'icons',
+    name: 'Historical Icons',
+    description: 'Scientists, thinkers, revolutionaries',
+    characters: [
+      {
+        id: 'einstein',
+        name: 'Albert Einstein',
+        shortName: 'Einstein',
+        era: '1879-1955',
+        title: 'The Physicist',
+        style: 'Thoughtful. Playful. Revolutionary.',
+        color: '#00FFFF',
+        whyTry: 'Discover how genius thinks',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Albert_Einstein_1947.jpg/200px-Albert_Einstein_1947.jpg'
+      },
+      {
+        id: 'tesla',
+        name: 'Nikola Tesla',
+        shortName: 'Tesla',
+        era: '1856-1943',
+        title: 'The Futurist',
+        style: 'Visionary. Intense. Misunderstood.',
+        color: '#00FF88',
+        whyTry: 'See into the future, 100 years ago',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/200px-Tesla_circa_1890.jpeg'
+      },
+      {
+        id: 'curie',
+        name: 'Marie Curie',
+        shortName: 'Curie',
+        era: '1867-1934',
+        title: 'The Pioneer',
+        style: 'Determined. Brilliant. Fearless.',
+        color: '#00FF88',
+        whyTry: 'What does relentless curiosity look like?',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/200px-Marie_Curie_c._1920s.jpg'
+      },
+      {
+        id: 'darwin',
+        name: 'Charles Darwin',
+        shortName: 'Darwin',
+        era: '1809-1882',
+        title: 'The Naturalist',
+        style: 'Methodical. Patient. World-changing.',
+        color: '#00FFFF',
+        whyTry: 'Observe like a scientist',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Charles_Darwin_seated_crop.jpg/200px-Charles_Darwin_seated_crop.jpg'
+      },
+    ]
+  },
+  {
+    id: 'artists',
+    name: 'Artists & Writers',
+    description: 'Creators who shaped culture',
+    characters: [
+      {
+        id: 'shakespeare',
+        name: 'William Shakespeare',
+        shortName: 'Shakespeare',
+        era: '1564-1616',
+        title: 'The Playwright',
+        style: 'Witty. Passionate. Timeless.',
+        color: '#FF00FF',
+        whyTry: 'Write like the bard',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Shakespeare.jpg/200px-Shakespeare.jpg'
+      },
+      {
+        id: 'davinci',
+        name: 'Leonardo da Vinci',
+        shortName: 'Da Vinci',
+        era: '1452-1519',
+        title: 'The Polymath',
+        style: 'Curious. Inventive. Boundless.',
+        color: '#FFD700',
+        whyTry: 'Think across every domain',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Leonardo_self.jpg/200px-Leonardo_self.jpg'
+      },
+      {
+        id: 'austen',
+        name: 'Jane Austen',
+        shortName: 'Austen',
+        era: '1775-1817',
+        title: 'The Novelist',
+        style: 'Sharp. Wry. Perceptive.',
+        color: '#FF6B00',
+        whyTry: 'Master of social observation',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Jane_Austen_painting_by_her_sister_Cassandra.jpg/200px-Jane_Austen_painting_by_her_sister_Cassandra.jpg'
+      },
+      {
+        id: 'twain',
+        name: 'Mark Twain',
+        shortName: 'Twain',
+        era: '1835-1910',
+        title: 'The Satirist',
+        style: 'Irreverent. Wise. American.',
+        color: '#FF0080',
+        whyTry: 'Roast with 19th century style',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Mark_Twain_by_Abdullah_Fr%C3%A8res%2C_1867.jpg/200px-Mark_Twain_by_Abdullah_Fr%C3%A8res%2C_1867.jpg'
+      },
+    ]
+  },
+  {
+    id: 'musicians',
+    name: 'Composers',
+    description: 'Musical geniuses whose work is free to use',
+    characters: [
+      {
+        id: 'mozart',
+        name: 'Wolfgang Amadeus Mozart',
+        shortName: 'Mozart',
+        era: '1756-1791',
+        title: 'The Prodigy',
+        style: 'Brilliant. Playful. prolific.',
+        color: '#FFD700',
+        whyTry: 'Compose thoughts like a symphony',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Wolfgang-amadeus-mozart_1.jpg/200px-Wolfgang-amadeus-mozart_1.jpg'
+      },
+      {
+        id: 'beethoven',
+        name: 'Ludwig van Beethoven',
+        shortName: 'Beethoven',
+        era: '1770-1827',
+        title: 'The Titan',
+        style: 'Passionate. Defiant. transcendent.',
+        color: '#FF00FF',
+        whyTry: 'Create despite all obstacles',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Beethoven.jpg/200px-Beethoven.jpg'
+      },
+      {
+        id: 'bach',
+        name: 'Johann Sebastian Bach',
+        shortName: 'Bach',
+        era: '1685-1750',
+        title: 'The Architect',
+        style: 'Precise. Mathematical. Divine.',
+        color: '#00FFFF',
+        whyTry: 'Structure your thoughts perfectly',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Johann_Sebastian_Bach.jpg/200px-Johann_Sebastian_Bach.jpg'
+      },
+      {
+        id: 'chopin',
+        name: 'Frédéric Chopin',
+        shortName: 'Chopin',
+        era: '1810-1849',
+        title: 'The Poet',
+        style: 'Romantic. Emotional. Refined.',
+        color: '#FF6B00',
+        whyTry: 'Express deep feeling elegantly',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Frederic_Chopin_photo.jpeg/200px-Frederic_Chopin_photo.jpeg'
+      },
+    ]
+  },
+  {
+    id: 'toons',
+    name: 'Classic Toons',
+    description: 'Early animation icons (public domain 1928+)',
+    characters: [
+      {
+        id: 'mickey28',
+        name: 'Steamboat Willie',
+        shortName: 'Steamboat Mickey',
+        era: '1928',
+        title: 'The Original',
+        style: 'Cheeky. Resourceful. Mischievous.',
+        color: '#FF0000',
+        whyTry: 'The mouse before the empire',
+        image: 'https://upload.wikimedia.org/wikipedia/en/thumb/1/1a/Steamboat_willie.jpg/200px-Steamboat_willie.jpg'
+      },
+      {
+        id: 'felix',
+        name: 'Felix the Cat',
+        shortName: 'Felix',
+        era: '1919-1930s',
+        title: 'The Silent Star',
+        style: 'Lucky. Clever. Expressive.',
+        color: '#333333',
+        whyTry: 'Think without words',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Felix_the_cat.svg/200px-Felix_the_cat.svg.png'
+      },
+      {
+        id: 'popeye',
+        name: 'Popeye the Sailor',
+        shortName: 'Popeye',
+        era: '1929',
+        title: 'The Sailor Man',
+        style: 'Gruff. Stubborn. Strong.',
+        color: '#00FF88',
+        whyTry: 'I yam what I yam',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Popeye_the_Sailor.PNG/200px-Popeye_the_Sailor.PNG'
+      },
+      {
+        id: 'betty',
+        name: 'Betty Boop',
+        shortName: 'Betty Boop',
+        era: '1930',
+        title: 'The Flapper',
+        style: 'Sassy. Charming. Ahead of her time.',
+        color: '#FF00FF',
+        whyTry: '1930s attitude, today',
+        image: 'https://upload.wikimedia.org/wikipedia/en/thumb/1/17/Betty_Boop_poster.jpg/200px-Betty_Boop_poster.jpg'
+      },
+    ]
+  },
+]
+
+// Flatten for backwards compatibility
+const publicDomainCharacters = characterCategories.flatMap(cat => cat.characters)
 
 const extractionPhases = [
   { text: 'Scanning public patterns...', emoji: '📡', trait: 'Patterns detected' },
@@ -141,6 +390,9 @@ export default function PCPFunPage() {
   const [expandedUseCase, setExpandedUseCase] = useState<number | null>(null)
   const [showConfetti, setShowConfetti] = useState(false)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+  const [selectedCharacter, setSelectedCharacter] = useState<string | null>(null)
+  const [showCloudModal, setShowCloudModal] = useState(false)
+  const [showShareCard, setShowShareCard] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   // Track mouse for glow effect
@@ -173,12 +425,72 @@ export default function PCPFunPage() {
   }, [phase])
 
   const handleExtract = async () => {
-    if (!username.trim()) return
+    if (platform !== 'character' && !username.trim()) return
+    if (platform === 'character' && !selectedCharacter) return
+
     setPhase('extracting')
     setExtractionIndex(0)
     setDiscoveredTraits([])
 
     try {
+      // For character mode, use mock data for now (public domain figures)
+      if (platform === 'character') {
+        // Simulate extraction delay
+        await new Promise(resolve => setTimeout(resolve, 3000))
+
+        const character = publicDomainCharacters.find(c => c.id === selectedCharacter)
+        const mockResult: FunResult = {
+          username: character?.name || 'Unknown',
+          platform: 'character',
+          personality: {
+            voice: {
+              tone: {
+                primary: character?.title.replace('The ', '') || 'Visionary',
+                secondary: character?.style.split('.')[0] || 'Eloquent'
+              },
+              patterns: [
+                character?.style.split('.')[1]?.trim() || 'Deep thinking',
+                'Historical depth',
+                'Timeless wisdom'
+              ],
+              quirks: [
+                `${character?.title} from ${character?.era.split('-')[0]}`,
+                character?.era.includes('18') ? 'Victorian sensibilities' : 'Timeless wisdom'
+              ]
+            },
+            expertise: character?.style.includes('Scientific')
+              ? ['Science', 'Research', 'Discovery', 'Innovation']
+              : character?.style.includes('Artistic')
+              ? ['Art', 'Design', 'Creativity', 'Vision']
+              : ['Philosophy', 'Literature', 'Wisdom', 'Human nature'],
+            communication: {
+              style: character?.style || 'Eloquent and precise',
+              frequency: 'Thoughtful',
+              topics: ['Knowledge', 'Discovery', character?.title.replace('The ', '') || 'Excellence']
+            }
+          },
+          fun: {
+            spiciness: Math.floor(Math.random() * 40) + 60,
+            roast: `${character?.shortName}'s ideas were so ahead of their time, they're still blowing minds ${character?.era.split('-')[1] ? Math.floor(2024 - parseInt(character.era.split('-')[1])) : 'centuries'} years later. Talk about evergreen content.`,
+            facts: [
+              `Ideas still referenced ${Math.floor(Math.random() * 900 + 100)} years later`,
+              `${character?.era} — lived through remarkable times`,
+              `Quote mined by people who never read the original work`,
+              `Would definitely have ${Math.random() > 0.5 ? 'a viral Twitter' : 'millions of TikTok followers'} today`,
+              character?.style
+            ]
+          },
+          generated_at: new Date().toISOString()
+        }
+
+        setResult(mockResult)
+        setShowConfetti(true)
+        setTimeout(() => setShowConfetti(false), 3000)
+        setTimeout(() => setPhase('result'), 500)
+        return
+      }
+
+      // For github/twitter, call the real API
       const response = await fetch('http://localhost:3002/api/extract', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -278,6 +590,61 @@ export default function PCPFunPage() {
 
   return (
     <div className="fun-page fun-scanlines">
+      {/* Floating Character Names Background - when in character mode */}
+      {platform === 'character' && phase === 'input' && (
+        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+          {publicDomainCharacters.map((char, i) => (
+            <div
+              key={char.id}
+              className="absolute font-mono text-[10px] whitespace-nowrap animate-float-name"
+              style={{
+                left: `${10 + (i * 12) % 80}%`,
+                top: `${15 + (i * 23) % 70}%`,
+                animationDelay: `${i * 0.7}s`,
+                animationDuration: `${15 + i * 2}s`,
+                color: char.color,
+                opacity: 0.08,
+              }}
+            >
+              {char.name.toUpperCase()} · {char.era} · {char.title.toUpperCase()}
+            </div>
+          ))}
+          {/* Chattering teeth SVG scattered - more visible */}
+          {[...Array(8)].map((_, i) => (
+            <div
+              key={`teeth-${i}`}
+              className="absolute animate-chatter"
+              style={{
+                left: `${3 + i * 12}%`,
+                top: `${15 + (i * 11) % 70}%`,
+                animationDelay: `${i * 0.25}s`,
+                transform: `rotate(${i * 20 - 40}deg) scale(${0.7 + (i % 3) * 0.3})`,
+                opacity: 0.12,
+              }}
+            >
+              <ChatteringTeeth color={i % 2 === 0 ? 'var(--neon-magenta)' : 'var(--neon-cyan)'} />
+            </div>
+          ))}
+          {/* Ha Ha Ha floating text */}
+          {[...Array(4)].map((_, i) => (
+            <div
+              key={`ha-${i}`}
+              className="absolute font-display text-2xl animate-float-ha"
+              style={{
+                left: `${20 + i * 20}%`,
+                top: `${25 + i * 15}%`,
+                animationDelay: `${i * 1.5}s`,
+                color: i % 2 === 0 ? 'var(--neon-magenta)' : 'var(--neon-cyan)',
+                opacity: 0.06,
+                transform: `rotate(${-15 + i * 10}deg)`,
+              }}
+            >
+              HA!
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Mouse glow */}
       <div
         className="fixed w-64 h-64 pointer-events-none z-0 transition-opacity duration-300"
@@ -343,9 +710,9 @@ export default function PCPFunPage() {
 
               {/* Title */}
               <h1 className="fun-title fun-title--gradient text-5xl md:text-7xl text-center mb-6 fun-animate-manifest fun-delay-1">
-                Mint Personalities.
+                Extract Personalities.
                 <br />
-                <span className="text-[var(--neon-cyan)]">Build Anything.</span>
+                <span className="text-[var(--neon-cyan)]">Have Fun With Them.</span>
               </h1>
 
               <p className="fun-subtitle text-center max-w-lg mx-auto mb-8 fun-animate-manifest fun-delay-2">
@@ -355,17 +722,18 @@ export default function PCPFunPage() {
               </p>
 
               {/* Main Input Card */}
-              <div className="max-w-md mx-auto fun-card p-8 fun-animate-manifest fun-delay-3">
+              <div className="max-w-2xl mx-auto fun-card p-8 fun-animate-manifest fun-delay-3">
                 {/* Platform Toggle */}
                 <div className="flex gap-2 mb-6">
                   {[
                     { id: 'github' as Platform, label: 'GitHub', icon: '⌘' },
                     { id: 'twitter' as Platform, label: 'Twitter', icon: '✗' },
+                    { id: 'character' as Platform, label: 'Legends', icon: '★' },
                   ].map(({ id, label, icon }) => (
                     <button
                       key={id}
                       type="button"
-                      onClick={() => setPlatform(id)}
+                      onClick={() => { setPlatform(id); setSelectedCharacter(null); }}
                       className={cn(
                         "flex-1 py-3 font-mono text-xs uppercase tracking-wider transition-all",
                         platform === id
@@ -378,41 +746,153 @@ export default function PCPFunPage() {
                   ))}
                 </div>
 
-                {/* Username Input */}
-                <div className="relative mb-6 group">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--neon-magenta)] font-mono text-lg">
-                    @
-                  </span>
-                  <input
-                    ref={inputRef}
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleExtract()}
-                    placeholder="username"
-                    className="fun-input pl-10 text-lg group-hover:border-[var(--neon-magenta)]/50 transition-colors"
-                    aria-label="Enter username"
-                  />
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                    <MousePointer className="w-4 h-4 text-[var(--text-ghost)] opacity-0 group-focus-within:opacity-100 transition-opacity" />
+                {/* Username Input (for github/twitter) or Character Selector */}
+                {platform !== 'character' ? (
+                  <div className="relative mb-6 group">
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--neon-magenta)] font-mono text-lg">
+                      @
+                    </span>
+                    <input
+                      ref={inputRef}
+                      type="text"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && handleExtract()}
+                      placeholder="username"
+                      className="fun-input pl-10 text-lg group-hover:border-[var(--neon-magenta)]/50 transition-colors"
+                      aria-label="Enter username"
+                    />
+                    <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                      <MousePointer className="w-4 h-4 text-[var(--text-ghost)] opacity-0 group-focus-within:opacity-100 transition-opacity" />
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="mb-6">
+                    {/* Guidance */}
+                    <div className="mb-5 p-4 bg-[var(--void-surface)] border-l-2 border-[var(--neon-cyan)]">
+                      <p className="text-xs text-[var(--text-muted)] font-mono leading-relaxed">
+                        <span className="text-[var(--neon-cyan)]">→</span> Pick someone interesting.
+                        We'll extract their personality style so you can use it in AI tools.
+                        <span className="text-[var(--text-ghost)]"> What would Einstein's coding style be?</span>
+                      </p>
+                    </div>
+
+                    {/* Category selector */}
+                    {characterCategories.map((category) => (
+                      <div key={category.id} className="mb-6">
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="text-sm font-mono font-bold text-[var(--text-normal)]">{category.name}</span>
+                          <span className="text-[10px] text-[var(--text-ghost)] font-mono">— {category.description}</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          {category.characters.map((char) => (
+                            <button
+                              key={char.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedCharacter(char.id)
+                                setUsername(char.name)
+                              }}
+                              className={cn(
+                                "relative p-4 text-left transition-all group overflow-hidden",
+                                selectedCharacter === char.id
+                                  ? "ring-2 bg-[var(--void-surface)]"
+                                  : "bg-[var(--void-surface)] border border-white/5 hover:border-white/20"
+                              )}
+                              style={{
+                                ringColor: selectedCharacter === char.id ? char.color : undefined,
+                                minHeight: '150px'
+                              }}
+                            >
+                              {/* Background glow when selected */}
+                              {selectedCharacter === char.id && (
+                                <div
+                                  className="absolute inset-0 opacity-[0.15]"
+                                  style={{
+                                    background: `radial-gradient(ellipse at 50% 0%, ${char.color} 0%, transparent 80%)`
+                                  }}
+                                />
+                              )}
+
+                              {/* Portrait image */}
+                              <div className="flex items-start gap-3 mb-2 relative z-10">
+                                <div
+                                  className="w-12 h-12 flex-shrink-0 rounded-full overflow-hidden border-2 transition-all"
+                                  style={{
+                                    borderColor: selectedCharacter === char.id ? char.color : 'rgba(255,255,255,0.1)',
+                                    boxShadow: selectedCharacter === char.id ? `0 0 15px ${char.color}40` : 'none'
+                                  }}
+                                >
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={char.image}
+                                    alt={char.name}
+                                    className="w-full h-full object-cover"
+                                    onError={(e) => {
+                                      // Fallback to initials if image fails
+                                      (e.target as HTMLImageElement).style.display = 'none'
+                                    }}
+                                  />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="font-mono text-sm font-bold truncate" style={{ color: selectedCharacter === char.id ? char.color : 'var(--text-normal)' }}>
+                                    {char.shortName}
+                                  </div>
+                                  <div className="text-[9px] text-[var(--text-muted)] font-mono">
+                                    {char.title}
+                                  </div>
+                                  <div className="text-[8px] text-[var(--text-ghost)] font-mono mt-0.5">
+                                    {char.era}
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Why try */}
+                              <div className="text-[9px] text-[var(--text-ghost)] relative z-10 italic leading-relaxed">
+                                {char.whyTry}
+                              </div>
+
+                              {/* Selected indicator */}
+                              {selectedCharacter === char.id && (
+                                <div
+                                  className="absolute top-2 right-2 w-5 h-5 flex items-center justify-center"
+                                  style={{ backgroundColor: char.color }}
+                                >
+                                  <Check className="w-3 h-3 text-[var(--void-black)]" />
+                                </div>
+                              )}
+
+                              {/* Bottom accent line */}
+                              <div
+                                className="absolute bottom-0 left-0 right-0 h-[2px] transition-all"
+                                style={{
+                                  backgroundColor: selectedCharacter === char.id ? char.color : 'transparent',
+                                  opacity: selectedCharacter === char.id ? 1 : 0.15
+                                }}
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {/* Extract Button */}
                 <button
                   type="button"
                   onClick={handleExtract}
-                  disabled={!username.trim()}
+                  disabled={platform !== 'character' ? !username.trim() : !selectedCharacter}
                   className="fun-btn fun-btn--primary w-full text-base py-4 group relative overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                  {username.trim() ? (
+                  {(platform !== 'character' ? username.trim() : selectedCharacter) ? (
                     <>
                       <Zap className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                      Extract Personality
+                      {platform === 'character' ? 'Extract Legend' : 'Extract Personality'}
                     </>
                   ) : (
-                    'Enter a username'
+                    platform === 'character' ? 'Select a legend' : 'Enter a username'
                   )}
                 </button>
 
@@ -619,12 +1099,14 @@ export default function PCPFunPage() {
                     <div className="flex items-center gap-2 mb-1">
                       <Trophy className="w-4 h-4 text-[var(--gold)]" />
                       <p className="font-mono text-[10px] text-[var(--gold)] uppercase tracking-widest">
-                        Minted Profile
+                        {result.platform === 'character' ? 'Extracted Legend' : 'Minted Profile'}
                       </p>
                     </div>
-                    <h2 className="fun-title text-3xl">@{result.username}</h2>
+                    <h2 className="fun-title text-3xl">
+                      {result.platform === 'character' ? result.username : `@${result.username}`}
+                    </h2>
                     <p className="text-xs text-[var(--text-ghost)] font-mono mt-1">
-                      {result.platform} • {new Date(result.generated_at).toLocaleDateString()}
+                      {result.platform === 'character' ? 'Public Domain' : result.platform} • {new Date(result.generated_at).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
@@ -860,23 +1342,206 @@ export default function PCPFunPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex justify-center gap-4 pt-4">
+                <div className="space-y-4 pt-4">
+                  {/* Save to Cloud - PRIMARY CTA */}
+                  <div className="fun-card p-6 border-[var(--gold)]/30 bg-gradient-to-r from-[var(--gold)]/5 to-transparent">
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="p-3 bg-[var(--gold)]/10 border border-[var(--gold)]/30">
+                        <CloudIcon className="w-6 h-6 text-[var(--gold)]" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-mono text-sm font-bold text-[var(--gold)]">Save to PCP Cloud</h4>
+                        <p className="text-xs text-[var(--text-ghost)]">Sync everywhere. One-click setup.</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowCloudModal(true)}
+                      className="w-full fun-btn bg-[var(--gold)] text-[var(--void-black)] border-none hover:bg-[var(--gold)]/90 font-bold"
+                    >
+                      <Zap className="w-4 h-4" />
+                      Save to Cloud →
+                    </button>
+                  </div>
+
+                  {/* Share Card */}
                   <button
                     type="button"
-                    onClick={() => handleExport('pcp')}
-                    className="fun-btn fun-btn--primary group"
+                    onClick={() => setShowShareCard(true)}
+                    className="w-full fun-btn group"
                   >
-                    <Download className="w-4 h-4 group-hover:animate-bounce" />
-                    Download .pcp.json
+                    <Share2 className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                    Generate Share Card
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => { setPhase('input'); setResult(null); setUsername(''); }}
-                    className="fun-btn group"
-                  >
-                    <Sparkles className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-                    Mint Another
-                  </button>
+
+                  {/* Download & Mint Another */}
+                  <div className="flex gap-4">
+                    <button
+                      type="button"
+                      onClick={() => handleExport('pcp')}
+                      className="flex-1 fun-btn fun-btn--primary group"
+                    >
+                      <Download className="w-4 h-4 group-hover:animate-bounce" />
+                      Download
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setPhase('input'); setResult(null); setUsername(''); }}
+                      className="flex-1 fun-btn group"
+                    >
+                      <Sparkles className="w-4 h-4 group-hover:rotate-12 transition-transform" />
+                      Mint Another
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Share Card Modal */}
+            {showShareCard && result && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={() => setShowShareCard(false)}>
+                <div className="fun-card p-6 max-w-md w-full" onClick={e => e.stopPropagation()}>
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-mono text-sm uppercase tracking-wider">Share Card</h3>
+                    <button type="button" onClick={() => setShowShareCard(false)} className="text-[var(--text-ghost)] hover:text-white">
+                      ✕
+                    </button>
+                  </div>
+
+                  {/* The Share Card */}
+                  <div className="bg-[var(--void)] p-6 border-2 border-[var(--neon-magenta)] mb-4" id="share-card">
+                    <div className="text-center">
+                      <div className="text-4xl mb-2">🔮</div>
+                      <h4 className="fun-title text-2xl text-[var(--neon-cyan)] mb-1">@{result.username}</h4>
+                      <p className="text-xs text-[var(--text-ghost)] font-mono mb-4">PCP-Fun Personality Profile</p>
+
+                      {/* Spiciness */}
+                      <div className="flex items-center justify-center gap-2 mb-4">
+                        <span className="text-xs font-mono">SPICINESS</span>
+                        <div className="flex gap-1">
+                          {[1,2,3,4].map(bar => (
+                            <div
+                              key={bar}
+                              className="w-2 h-4"
+                              style={{
+                                backgroundColor: bar <= getSpiciness(result.fun.spiciness).bars
+                                  ? getSpiciness(result.fun.spiciness).color
+                                  : 'var(--void-surface)'
+                              }}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs font-mono" style={{ color: getSpiciness(result.fun.spiciness).color }}>
+                          {result.fun.spiciness}%
+                        </span>
+                      </div>
+
+                      {/* Roast excerpt */}
+                      <p className="text-sm italic text-[var(--text-muted)] mb-4">
+                        &ldquo;{result.fun.roast.slice(0, 60)}...&rdquo;
+                      </p>
+
+                      {/* Tags */}
+                      <div className="flex flex-wrap justify-center gap-1 mb-4">
+                        {result.personality.expertise.slice(0, 4).map((skill, i) => (
+                          <span key={i} className="text-[10px] px-2 py-1 bg-[var(--void-surface)] text-[var(--neon-cyan)] font-mono">
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Footer */}
+                      <div className="pt-4 border-t border-white/10">
+                        <p className="text-[10px] text-[var(--text-ghost)] font-mono">
+                          pcp.fun → Extract your personality
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleShare()
+                        setShowShareCard(false)
+                      }}
+                      className="flex-1 fun-btn fun-btn--primary"
+                    >
+                      <Share2 className="w-4 h-4" />
+                      Share
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(
+                          `🔮 ${result.username}'s personality: ${result.personality.voice.tone.primary}\n\n` +
+                          `"${result.fun.roast}"\n\n` +
+                          `Spiciness: ${result.fun.spiciness}/100 🌶️\n\n` +
+                          `→ pcp.fun`
+                        )
+                      }}
+                      className="flex-1 fun-btn"
+                    >
+                      <Copy className="w-4 h-4" />
+                      Copy Text
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Cloud Modal */}
+            {showCloudModal && result && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={() => setShowCloudModal(false)}>
+                <div className="fun-card p-8 max-w-md w-full" onClick={e => e.stopPropagation()}>
+                  <div className="text-center mb-6">
+                    <div className="w-16 h-16 mx-auto mb-4 bg-[var(--gold)]/10 border-2 border-[var(--gold)] flex items-center justify-center">
+                      <CloudIcon className="w-8 h-8 text-[var(--gold)]" />
+                    </div>
+                    <h3 className="fun-title text-2xl mb-2">Save to PCP Cloud</h3>
+                    <p className="text-sm text-[var(--text-muted)]">
+                      Your personality profile will be stored securely and synced to all your AI tools.
+                    </p>
+                  </div>
+
+                  {/* Benefits */}
+                  <div className="space-y-3 mb-6">
+                    {[
+                      { icon: '🔄', text: 'Auto-sync to Cursor, VS Code, ChatGPT' },
+                      { icon: '🔐', text: 'Self-sovereign identity - you own your data' },
+                      { icon: '📱', text: 'Access from any device' },
+                      { icon: '💰', text: 'Free tier available' },
+                    ].map(({ icon, text }) => (
+                      <div key={text} className="flex items-center gap-3 text-sm">
+                        <span className="text-lg">{icon}</span>
+                        <span className="text-[var(--text-muted)]">{text}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* CTA */}
+                  <div className="space-y-3">
+                    <Link
+                      href="/cloud?from=fun&username={result.username}"
+                      className="block w-full fun-btn bg-[var(--gold)] text-[var(--void-black)] border-none hover:bg-[var(--gold)]/90 font-bold text-center"
+                    >
+                      <Zap className="w-4 h-4 inline mr-2" />
+                      Create Free Account
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setShowCloudModal(false)}
+                      className="w-full text-xs text-[var(--text-ghost)] hover:text-white transition-colors"
+                    >
+                      Maybe later
+                    </button>
+                  </div>
+
+                  <p className="text-[10px] text-[var(--text-ghost)] text-center mt-4 font-mono">
+                    No email required. Connect GitHub/Twitter to sign up.
+                  </p>
                 </div>
               </div>
             )}
@@ -891,8 +1556,8 @@ export default function PCPFunPage() {
                 What is PCP-Fun?
               </h3>
               <p className="text-[var(--text-ghost)] leading-relaxed">
-                A personality minting tool. Extract from public data, export to your favorite AI tools.
-                No accounts, just vibes.
+                A personality minting tool. Extract from GitHub, Twitter, or public domain legends.
+                Export to AI tools. No accounts, just vibes.
               </p>
             </div>
             <div>
@@ -978,6 +1643,69 @@ export default function PCPFunPage() {
 
         .animate-fade-in {
           animation: fade-in 0.3s ease-out forwards;
+        }
+
+        @keyframes float-name {
+          0%, 100% {
+            transform: translateY(0) translateX(0) rotate(-1deg);
+            opacity: 0.03;
+          }
+          25% {
+            transform: translateY(-20px) translateX(10px) rotate(1deg);
+            opacity: 0.05;
+          }
+          50% {
+            transform: translateY(-10px) translateX(-5px) rotate(-2deg);
+            opacity: 0.04;
+          }
+          75% {
+            transform: translateY(-30px) translateX(15px) rotate(2deg);
+            opacity: 0.06;
+          }
+        }
+
+        @keyframes chatter {
+          0%, 100% {
+            transform: rotate(0deg) scale(1);
+          }
+          10% {
+            transform: rotate(-3deg) scale(1.05);
+          }
+          20% {
+            transform: rotate(3deg) scale(0.98);
+          }
+          30% {
+            transform: rotate(-2deg) scale(1.02);
+          }
+          40% {
+            transform: rotate(2deg) scale(0.97);
+          }
+          50% {
+            transform: rotate(0deg) scale(1);
+          }
+        }
+
+        .animate-float-name {
+          animation: float-name 20s ease-in-out infinite;
+        }
+
+        .animate-chatter {
+          animation: chatter 0.3s ease-in-out infinite;
+        }
+
+        @keyframes float-ha {
+          0%, 100% {
+            transform: translateY(0) rotate(-10deg) scale(1);
+            opacity: 0.06;
+          }
+          50% {
+            transform: translateY(-30px) rotate(10deg) scale(1.1);
+            opacity: 0.1;
+          }
+        }
+
+        .animate-float-ha {
+          animation: float-ha 4s ease-in-out infinite;
         }
       `}</style>
     </div>

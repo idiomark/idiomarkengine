@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useState, useEffect } from 'react'
-import { Menu, X, FlaskConical, Home, Cloud } from 'lucide-react'
+import { Menu, X, Home, Cloud, BookOpen } from 'lucide-react'
 
 interface NavigationProps {
   className?: string
@@ -54,16 +54,16 @@ export function Navigation({ className }: NavigationProps) {
             <div className="flex items-center gap-6">
               {/* Desktop nav links */}
               <Link
-                href="/labs"
+                href="/research"
                 className={cn(
                   'hidden md:flex items-center gap-2 font-mono text-sm uppercase tracking-wider transition-all',
-                  pathname === '/labs'
+                  pathname === '/research'
                     ? 'text-primary'
                     : 'text-muted-foreground hover:text-primary/80'
                 )}
               >
-                <FlaskConical className="w-4 h-4" strokeWidth={1.5} />
-                <span>Labs</span>
+                <BookOpen className="w-4 h-4" strokeWidth={1.5} />
+                <span>Research</span>
               </Link>
 
               {/* Cloud - Primary CTA */}
@@ -128,12 +128,12 @@ export function Navigation({ className }: NavigationProps) {
                   <span>Home</span>
                 </Link>
                 <Link
-                  href="/labs"
+                  href="/research"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 py-3 px-4 font-mono text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
                 >
-                  <FlaskConical className="w-4 h-4" strokeWidth={1.5} />
-                  <span>Labs</span>
+                  <BookOpen className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Research</span>
                 </Link>
                 <Link
                   href="/cloud"
@@ -149,14 +149,6 @@ export function Navigation({ className }: NavigationProps) {
                 <span className="font-mono text-[10px] text-primary/60 tracking-[0.2em] uppercase">Explore</span>
               </div>
               <div className="space-y-1 mt-3">
-                <Link
-                  href="/labs"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 py-2.5 px-4 font-mono text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
-                >
-                  <span>Labs</span>
-                  <span className="text-[10px] text-primary">All Experiments →</span>
-                </Link>
                 <Link
                   href="/elements"
                   onClick={() => setMenuOpen(false)}
