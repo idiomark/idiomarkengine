@@ -1,6 +1,7 @@
 'use client'
 
-import { Eye, FileJson, Download } from 'lucide-react'
+import { useState } from 'react'
+import { Eye, FileJson, Download, Quote, Sparkles, ChevronDown, ChevronUp, Mic } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { PersonalityProfile } from '@/lib/personalities/schema'
 
@@ -19,6 +20,8 @@ export function ExtractZone({
   onStage,
   onExport,
 }: ExtractZoneProps) {
+  const [showJson, setShowJson] = useState(false)
+
   return (
     <section className="bg-[#0F0F12]/30">
       <div className="h-full flex flex-col">
@@ -68,17 +71,39 @@ export function ExtractZone({
 
               {/* Quote */}
               {extractProfile.quote && (
-                <div className="relative pl-3 border-l border-[#C9A86C]/20">
-                  <p className="text-sm italic text-[#D4D0C8] leading-relaxed">
-                    {extractProfile.quote}
+                <div className="relative p-3 border border-[#C9A86C]/10 bg-[#0A0A0C]">
+                  <Quote className="absolute top-2 right-2 w-4 h-4 text-[#C9A86C]/20" />
+                  <p className="text-sm italic text-[#D4D0C8] leading-relaxed pr-6">
+                    "{extractProfile.quote}"
                   </p>
                 </div>
               )}
 
-              {/* Roast */}
+              {/* The Vibe */}
               <div className="p-3 border border-[#C9A86C]/10 bg-[#0A0A0C]">
-                <p className="text-[10px] text-[#C9A86C] uppercase tracking-wider mb-1">The Vibe</p>
+                <div className="flex items-center gap-1.5 mb-1">
+                  <Sparkles className="w-3 h-3 text-[#C9A86C]" />
+                  <p className="text-[10px] text-[#C9A86C] uppercase tracking-wider">The Vibe</p>
+                </div>
                 <p className="text-sm text-[#E8E4DC]">{extractProfile.fun.roast}</p>
+              </div>
+
+              {/* Voice Patterns */}
+              <div>
+                <div className="flex items-center gap-1.5 mb-2">
+                  <Mic className="w-3 h-3 text-[#8B8578]" />
+                  <p className="text-[10px] text-[#8B8578] uppercase tracking-wider">Voice Patterns</p>
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {extractProfile.profile.voice.patterns.map((pattern, i) => (
+                    <span
+                      key={i}
+                      className="px-2 py-0.5 text-[10px] border border-[#C9A86C]/30 text-[#C9A86C] bg-[#C9A86C]/5"
+                    >
+                      {pattern}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               {/* Expertise */}
@@ -95,6 +120,32 @@ export function ExtractZone({
                   ))}
                 </div>
               </div>
+
+              {/* JSON Preview Toggle */}
+              <button
+                type="button"
+                onClick={() => setShowJson(!showJson)}
+                className="w-full flex items-center justify-between px-3 py-2 border border-[#C9A86C]/10 text-[#8B8578] text-xs hover:border-[#C9A86C]/30 transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <FileJson className="w-3.5 h-3.5" />
+                  JSON Preview
+                </span>
+                {showJson ? (
+                  <ChevronUp className="w-3.5 h-3.5" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5" />
+                )}
+              </button>
+
+              {/* JSON Content */}
+              {showJson && (
+                <div className="p-3 border border-[#C9A86C]/10 bg-[#0A0A0C] max-h-64 overflow-auto">
+                  <pre className="text-[10px] font-mono text-[#8B8578] whitespace-pre-wrap break-all">
+                    {JSON.stringify(extractProfile, null, 2)}
+                  </pre>
+                </div>
+              )}
 
               {/* Export buttons */}
               <div className="space-y-2 mt-4">
