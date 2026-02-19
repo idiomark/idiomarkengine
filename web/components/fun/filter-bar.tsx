@@ -22,6 +22,7 @@ export function FilterBar({
   filteredCount,
   onSearchChange,
   onCategoryToggle,
+  onSpicinessChange,
   onClearFilters,
 }: FilterBarProps) {
   const hasActiveFilters =
@@ -71,6 +72,33 @@ export function FilterBar({
             {cat}
           </button>
         ))}
+      </div>
+
+      {/* Spiciness slider */}
+      <div className="space-y-1.5">
+        <p className="text-[10px] text-[#8B8578]">
+          Spiciness: {filters.spicinessRange[0]} - {filters.spicinessRange[1]}
+        </p>
+        <div className="flex gap-2">
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={filters.spicinessRange[0]}
+            onChange={(e) => onSpicinessChange([parseInt(e.target.value), filters.spicinessRange[1]])}
+            aria-label="Minimum spiciness"
+            className="flex-1 h-1 bg-[#C9A86C]/20 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:bg-[#C9A86C] [&::-webkit-slider-thumb]:rounded-full"
+          />
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={filters.spicinessRange[1]}
+            onChange={(e) => onSpicinessChange([filters.spicinessRange[0], parseInt(e.target.value)])}
+            aria-label="Maximum spiciness"
+            className="flex-1 h-1 bg-[#C9A86C]/20 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:bg-[#C9A86C] [&::-webkit-slider-thumb]:rounded-full"
+          />
+        </div>
       </div>
 
       {/* Count */}
