@@ -308,6 +308,19 @@ We welcome contributions! See:
 
 ---
 
+## Documentation
+
+### Public Documentation
+- **Main Docs:** [docs-site/](docs-site/) → https://pcp.sh/docs
+- **PEPs:** [peps-site/](peps-site/) → https://pcp.sh/peps
+
+### Internal Documentation
+- **Location:** [docs-internal/](docs-internal/)
+- **Contents:** Plans, research, decisions, marketing materials
+- **Warning:** ⚠️ Never publish to public sites
+
+---
+
 ## Community
 
 **We're an async-first team.** All technical discussion happens on GitHub where it's searchable, referenceable, and permanent.

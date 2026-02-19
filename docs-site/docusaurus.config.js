@@ -63,8 +63,22 @@ const config = {
           editCurrentVersion: true,
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
+          // Exclude internal content from build
+          exclude: [
+            '**/plans/**',
+            '**/research/**',
+            '**/publications/**',
+            '**/proposals/**',
+            '**/*.internal.*',
+          ],
         },
-        blog: false,
+        blog: {
+          path: './blog',
+          routeBasePath: 'blog',
+          blogTitle: 'PCP Blog',
+          blogDescription: 'Updates and announcements from the PCP Protocol team',
+          showReadingTime: true,
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -125,6 +139,11 @@ const config = {
             type: 'doc',
             docId: 'quickstart',
             label: 'Quick Start',
+            position: 'left',
+          },
+          {
+            to: '/blog',
+            label: 'Blog',
             position: 'left',
           },
           {
