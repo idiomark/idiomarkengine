@@ -37,8 +37,8 @@ export function useCollectionStorage() {
         const parsed = JSON.parse(saved)
         setStorage({ ...defaultStorage, ...parsed })
       }
-    } catch (e) {
-      console.warn('Failed to load collection storage:', e)
+    } catch {
+      // Silently fail - use defaults if localStorage unavailable
     }
     setIsLoaded(true)
   }, [])
@@ -48,8 +48,8 @@ export function useCollectionStorage() {
     if (!isLoaded) return
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(storage))
-    } catch (e) {
-      console.warn('Failed to save collection storage:', e)
+    } catch {
+      // Silently fail - localStorage quota exceeded or unavailable
     }
   }, [storage, isLoaded])
 

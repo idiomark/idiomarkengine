@@ -149,7 +149,7 @@ export default function HomePageV2() {
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
-              Your AI personality, portable.
+              Your personality, portable.
             </h1>
 
             {/* Subheadline */}
@@ -159,7 +159,7 @@ export default function HomePageV2() {
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
-              Be yourself everywhere AI goes.
+              You persist. Systems change.
             </p>
 
             {/* Tagline */}
@@ -169,7 +169,7 @@ export default function HomePageV2() {
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
-              One file. Any AI.
+              One file. Any platform. Any future.
             </p>
 
             {/* CTA - npm install */}
@@ -186,20 +186,12 @@ export default function HomePageV2() {
                 <CopyButton text="npm install @pcp/cli" />
               </div>
 
-              <div className="flex items-center gap-4">
-                <Link
-                  href="/gold-paper"
-                  className="font-mono text-xs text-primary/80 hover:text-primary transition-colors"
-                >
-                  gold paper →
-                </Link>
-                <Link
-                  href="/extract"
-                  className="font-mono text-xs text-muted-foreground/50 hover:text-primary transition-colors"
-                >
-                  What is this?
-                </Link>
-              </div>
+              <Link
+                href="/gold-paper"
+                className="font-mono text-xs text-primary/80 hover:text-primary transition-colors"
+              >
+                gold paper →
+              </Link>
             </div>
           </div>
         </section>
@@ -217,19 +209,14 @@ export default function HomePageV2() {
             <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
               {/* Left: Description - 2 cols */}
               <div className="lg:col-span-2 lg:pt-8">
-                <p className="text-foreground font-medium mb-2">
+                <p className="text-foreground font-medium mb-4">
                   This is what portable looks like.
-                </p>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  Your <code className="font-mono text-primary/80 bg-primary/5 px-1.5 py-0.5 text-sm">profile.pcp.json</code> captures
-                  voice patterns, domain expertise, and communication preferences.
-                  Import it into ChatGPT, Claude, or any future AI.
                 </p>
                 <ul className="space-y-3 text-sm text-muted-foreground/70 mb-6">
                   {[
-                    'Schema-validated',
-                    'Cryptographically signed',
-                    'Human-readable'
+                    'Own your identity',
+                    'Tamper-proof',
+                    'Works everywhere'
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <span className="w-1 h-1 bg-primary/50 rounded-full mt-2 flex-shrink-0" />
