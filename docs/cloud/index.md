@@ -10,6 +10,7 @@ Documentation for PCP Cloud - self-sovereign identity infrastructure.
 | [API.md](./API.md) | API integration guide | Developers |
 | [DEVELOPER.md](./DEVELOPER.md) | Technical implementation guide | Contributors |
 | [SECURITY.md](./SECURITY.md) | Security measures and practices | Security team, users |
+| [IMPLEMENTATION.md](./IMPLEMENTATION.md) | Implementation summary | Everyone |
 
 ## Quick Links
 

@@ -13,6 +13,7 @@ export default defineConfig({
         'content-scripts/chatgpt': resolve(__dirname, 'src/content-scripts/chatgpt.ts'),
         'content-scripts/claude': resolve(__dirname, 'src/content-scripts/claude.ts'),
         'content-scripts/perplexity': resolve(__dirname, 'src/content-scripts/perplexity.ts'),
+        'content-scripts/pcp-web': resolve(__dirname, 'src/content-scripts/pcp-web.ts'),
       },
       output: {
         entryFileNames: (chunkInfo) => {
@@ -24,6 +25,7 @@ export default defineConfig({
             'content-scripts/chatgpt': 'content-scripts/chatgpt.js',
             'content-scripts/claude': 'content-scripts/claude.js',
             'content-scripts/perplexity': 'content-scripts/perplexity.js',
+            'content-scripts/pcp-web': 'content-scripts/pcp-web.js',
           }
           return nameMap[chunkInfo.name] || '[name].js'
         },

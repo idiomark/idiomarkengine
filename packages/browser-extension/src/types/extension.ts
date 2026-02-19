@@ -62,6 +62,17 @@ export interface Message {
     | 'GET_CLOUD_STATUS'
     | 'START_OAUTH'
     | 'LOGOUT'
+    | 'ADAPTER_SIGNUP'
+    | 'ADAPTER_CALLBACK'
+    | 'GET_IDENTITY'
+    | 'HAS_IDENTITY'
+    | 'CLEAR_IDENTITY'
+    | 'REAUTH_IDENTITY'
+    | 'WEB_APP_MESSAGE'
+    | 'PCP_IDENTITY_TRANSFER'
+    | 'PCP_CHECK_EXTENSION'
+    | 'PCP_GET_STATUS'
+    | 'PCP_REQUEST_SYNC'
   data?: any
 }
 

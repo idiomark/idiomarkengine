@@ -3,9 +3,14 @@
 /**
  * PCP Cloud Dashboard Page
  * Matches main site's "Digital Archaeology" aesthetic
+ *
+ * Integrates with browser extension for:
+ * - Identity transfer via postMessage
+ * - Profile sync with Cabinet API
+ * - Cross-device authentication
  */
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { cn } from '@/lib/utils'
 import {
   Github,
@@ -15,8 +20,26 @@ import {
   Linkedin,
   Loader2,
   ArrowRight,
-  Shield
+  Shield,
+  CheckCircle2,
+  AlertCircle,
+  Download
 } from 'lucide-react'
+
+// API base URL from environment
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002'
+
+// Extension status interface
+interface ExtensionStatus {
+  installed: boolean
+  authenticated: boolean
+  hasIdentity: boolean
+  identity?: {
+    publicKey: string
+    userId?: string
+    provider?: string
+  } | null
+}
 
 // Adapter configuration
 const adapters = [
@@ -80,21 +103,133 @@ function getAdapterIcon(adapterId: AdapterId, className?: string) {
 export default function CloudPage() {
   const [mounted, setMounted] = useState(false)
   const [loadingAdapter, setLoadingAdapter] = useState<AdapterId | null>(null)
+  const [extensionStatus, setExtensionStatus] = useState<ExtensionStatus>({
+    installed: false,
+    authenticated: false,
+    hasIdentity: false
+  })
 
+  // Check for extension on mount and listen for extension messages
   useEffect(() => {
     const timer = requestAnimationFrame(() => setMounted(true))
-    return () => cancelAnimationFrame(timer)
+
+    // Listen for extension messages
+    const handleExtensionMessage = (event: MessageEvent) => {
+      // Only accept messages from our extension
+      if (!event.data || typeof event.data.type !== 'string') return
+      if (!event.data.type.startsWith('PCP_')) return
+
+      console.log('[PCP Cloud] Received extension message:', event.data.type)
+
+      switch (event.data.type) {
+        case 'PCP_EXTENSION_READY':
+        case 'PCP_EXTENSION_STATUS':
+          setExtensionStatus({
+            installed: true,
+            authenticated: event.data.authenticated || false,
+            hasIdentity: event.data.hasIdentity || false,
+            identity: event.data.identity || null
+          })
+          break
+
+        case 'PCP_IDENTITY_TRANSFER_RESULT':
+          if (event.data.success) {
+            console.log('[PCP Cloud] Identity transfer successful')
+            setExtensionStatus(prev => ({
+              ...prev,
+              authenticated: true,
+              hasIdentity: true
+            }))
+          } else {
+            console.error('[PCP Cloud] Identity transfer failed:', event.data.error)
+          }
+          setLoadingAdapter(null)
+          break
+
+        case 'PCP_SYNC_RESULT':
+          console.log('[PCP Cloud] Sync result:', event.data)
+          break
+
+        case 'PCP_AUTH_SUCCESS':
+          setExtensionStatus(prev => ({
+            ...prev,
+            authenticated: true,
+            hasIdentity: true,
+            identity: event.data?.identity
+          }))
+          break
+      }
+    }
+
+    window.addEventListener('message', handleExtensionMessage)
+
+    // Check if extension is installed
+    const checkExtension = () => {
+      window.postMessage({ type: 'PCP_CHECK_EXTENSION' }, '*')
+    }
+
+    // Check immediately and then periodically
+    checkExtension()
+    const interval = setInterval(checkExtension, 2000)
+
+    return () => {
+      cancelAnimationFrame(timer)
+      window.removeEventListener('message', handleExtensionMessage)
+      clearInterval(interval)
+    }
   }, [])
 
   const handleAdapterClick = (adapterId: AdapterId) => {
     setLoadingAdapter(adapterId)
     console.log(`[PCP Cloud] Initiating ${adapterId} OAuth flow...`)
 
+    // If extension is installed and has identity, just trigger sync
+    if (extensionStatus.installed && extensionStatus.hasIdentity && extensionStatus.authenticated) {
+      window.postMessage({ type: 'PCP_REQUEST_SYNC' }, '*')
+      setLoadingAdapter(null)
+      return
+    }
+
+    // GitHub OAuth - real implementation
+    if (adapterId === 'github') {
+      // Redirect to Fastify OAuth initiation endpoint
+      // This will redirect user to GitHub, then back to callback
+      const redirectPath = '/cloud/dashboard'
+      window.location.href = `${API_URL}/api/v1/auth/oauth/github?redirect=${encodeURIComponent(redirectPath)}`
+      return
+    }
+
+    // Other adapters - placeholder for now
     setTimeout(() => {
-      console.log(`[PCP Cloud] Would redirect to ${adapterId} OAuth endpoint`)
+      console.log(`[PCP Cloud] ${adapterId} OAuth not yet implemented`)
       setLoadingAdapter(null)
     }, 1500)
   }
+
+  /**
+   * Send identity to browser extension after OAuth callback
+   * Called from dashboard page when returning from OAuth
+   */
+  const sendIdentityToExtension = useCallback((identityData: {
+    privateKey: string
+    publicKey: string
+    userId: string
+    provider: string
+  }) => {
+    if (!extensionStatus.installed) {
+      console.warn('[PCP Cloud] Extension not installed, skipping identity transfer')
+      return
+    }
+
+    window.postMessage({
+      type: 'PCP_IDENTITY_TRANSFER',
+      privateKey: identityData.privateKey,
+      publicKey: identityData.publicKey,
+      userId: identityData.userId,
+      provider: identityData.provider,
+      timestamp: Date.now()
+    }, '*')
+  }, [extensionStatus.installed])
 
   return (
     <>
@@ -173,6 +308,42 @@ export default function CloudPage() {
               "mt-12 pt-8 border-t border-border/50 transition-all duration-700 delay-200",
               mounted ? "opacity-100" : "opacity-0"
             )}>
+              {/* Extension Status */}
+              <div className="flex items-center gap-4 mb-4">
+                {extensionStatus.installed ? (
+                  <div className="flex items-center gap-2 text-sm">
+                    {extensionStatus.authenticated ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                        <span className="text-muted-foreground">Extension connected</span>
+                        {extensionStatus.identity?.provider && (
+                          <span className="text-primary/80">via {extensionStatus.identity.provider}</span>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <AlertCircle className="w-4 h-4 text-yellow-500" />
+                        <span className="text-muted-foreground">Extension installed - connect an adapter to sync</span>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Download className="w-4 h-4" />
+                    <span>
+                      Install the{' '}
+                      <a
+                        href="/download"
+                        className="text-primary hover:text-primary/80 underline underline-offset-2"
+                      >
+                        PCP Browser Extension
+                      </a>
+                      {' '}for cross-device sync
+                    </span>
+                  </div>
+                )}
+              </div>
+
               <p className="font-mono text-xs text-muted-foreground/60">
                 No password required. Your connected account <span className="text-primary/80">IS</span> your identity.
               </p>

@@ -16,12 +16,14 @@ import type { PCPProfile } from '../types/extension.js'
  * Cloud API configuration
  */
 const CLOUD_API_CONFIG = {
-  // Default to production, can be overridden for development
-  baseUrl: typeof chrome !== 'undefined'
-    ? 'https://api.pcp.cloud'
+  // Cabinet API - the production cloud backend
+  baseUrl: typeof chrome !== 'undefined' && chrome.runtime
+    ? 'https://api.cabinet.pcpprotocol.com'
     : 'http://localhost:3001',
   apiVersion: 'v1',
-  timeout: 10000
+  timeout: 30000, // Increased for extraction operations
+  // Web app origin for postMessage communication
+  webAppOrigin: 'https://pcpprotocol.com'
 }
 
 /**
@@ -71,6 +73,30 @@ interface AdapterSignupResponse {
   userId: string
   publicKey: string
   message: string
+}
+
+/**
+ * Identity received from web app via postMessage
+ */
+interface WebAppIdentity {
+  type: 'PCP_IDENTITY_TRANSFER'
+  privateKey: string // Base64 encoded private key (raw Ed25519)
+  publicKey: string  // Base64 encoded public key
+  userId: string
+  provider: string
+  timestamp: number
+}
+
+/**
+ * Profile sync response from Cabinet API
+ */
+interface CabinetProfileResponse {
+  id: string
+  name: string
+  specimen: any // The full PCP profile
+  createdAt: string
+  updatedAt: string
+  version: number
 }
 
 /**
@@ -474,6 +500,85 @@ export class CloudAPIClient {
     this.identity = null
     await chrome.storage.local.remove('pcp_identity')
     console.log('[PCP Cloud] Identity cleared')
+  }
+
+  /**
+   * Receive identity from web app via postMessage
+   * This is called when the user clicks an adapter button on /cloud
+   */
+  async receiveIdentityFromWebApp(identityData: WebAppIdentity): Promise<void> {
+    console.log('[PCP Cloud] Receiving identity from web app:', identityData.provider)
+
+    // Validate the identity data
+    if (!identityData.privateKey || !identityData.publicKey || !identityData.userId) {
+      throw new Error('Invalid identity data received')
+    }
+
+    // Check timestamp is recent (within 5 minutes)
+    const age = Date.now() - identityData.timestamp
+    if (age > 5 * 60 * 1000) {
+      throw new Error('Identity transfer expired')
+    }
+
+    // Import the private key from base64 raw format
+    const privateKeyRaw = Uint8Array.from(atob(identityData.privateKey), c => c.charCodeAt(0))
+    const privateKey = await crypto.subtle.importKey(
+      'raw',
+      privateKeyRaw,
+      {
+        name: 'Ed25519',
+        namedCurve: 'Ed25519'
+      } as EcKeyImportParams,
+      true,
+      ['sign']
+    )
+
+    // Store the identity
+    this.identity = {
+      publicKey: identityData.publicKey,
+      privateKey,
+      userId: identityData.userId,
+      provider: identityData.provider,
+      createdAt: Date.now()
+    }
+
+    await this.saveIdentity()
+    console.log('[PCP Cloud] Identity stored successfully for user:', identityData.userId)
+  }
+
+  /**
+   * Import identity from base64-encoded private key string
+   * Used when receiving identity from web app
+   */
+  async importIdentityFromBase64(
+    privateKeyBase64: string,
+    publicKeyBase64: string,
+    userId: string,
+    provider: string
+  ): Promise<void> {
+    const privateKeyRaw = Uint8Array.from(atob(privateKeyBase64), c => c.charCodeAt(0))
+
+    const privateKey = await crypto.subtle.importKey(
+      'raw',
+      privateKeyRaw,
+      {
+        name: 'Ed25519',
+        namedCurve: 'Ed25519'
+      } as EcKeyImportParams,
+      true,
+      ['sign']
+    )
+
+    this.identity = {
+      publicKey: publicKeyBase64,
+      privateKey,
+      userId,
+      provider,
+      createdAt: Date.now()
+    }
+
+    await this.saveIdentity()
+    console.log('[PCP Cloud] Identity imported for user:', userId)
   }
 
   /**

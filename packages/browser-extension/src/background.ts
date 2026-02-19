@@ -15,6 +15,14 @@ import { cloudAPI, type CloudProfile } from './services/cloud-api.js'
 
 console.log('[PCP] Background service worker loaded')
 
+// Web app origins allowed to communicate with extension
+const ALLOWED_WEB_ORIGINS = [
+  'https://pcpprotocol.com',
+  'https://www.pcpprotocol.com',
+  'http://localhost:3000', // Development
+  'http://localhost:3001'  // Development
+]
+
 // Default state
 const defaultState: ExtensionState = {
   enabled: true,
@@ -426,6 +434,63 @@ async function handleReauthIdentity() {
  * ===== MESSAGE HANDLER =====
  */
 
+/**
+ * Handle messages from web app (via content script or external)
+ * These are identity transfer messages from /cloud page
+ */
+async function handleWebAppMessage(message: any, sender: chrome.runtime.MessageSender): Promise<{ success: boolean; error?: string }> {
+  // Validate origin
+  const origin = sender.url ? new URL(sender.url).origin : ''
+  if (!ALLOWED_WEB_ORIGINS.includes(origin)) {
+    console.warn('[PCP] Rejected message from unauthorized origin:', origin)
+    return { success: false, error: 'Unauthorized origin' }
+  }
+
+  console.log('[PCP] Received web app message:', message.type, 'from', origin)
+
+  switch (message.type) {
+    case 'PCP_IDENTITY_TRANSFER':
+      try {
+        await cloudAPI.receiveIdentityFromWebApp(message)
+        // After receiving identity, immediately authenticate
+        await cloudAPI.authenticateWithIdentity()
+        // Perform initial sync
+        await performSync()
+        return { success: true }
+      } catch (error) {
+        console.error('[PCP] Failed to receive identity:', error)
+        return { success: false, error: (error as Error).message }
+      }
+
+    case 'PCP_CHECK_EXTENSION':
+      // Web app checking if extension is installed
+      return { success: true }
+
+    case 'PCP_GET_STATUS':
+      // Return current auth and identity status
+      return {
+        success: true,
+        data: {
+          authenticated: cloudAPI.isAuthenticated(),
+          hasIdentity: cloudAPI.hasIdentity(),
+          identity: cloudAPI.getIdentityInfo(),
+          clientInfo: cloudAPI.getClientInfo()
+        }
+      }
+
+    case 'PCP_REQUEST_SYNC':
+      // Manual sync trigger from web app
+      if (!cloudAPI.isAuthenticated()) {
+        return { success: false, error: 'Not authenticated' }
+      }
+      await performSync()
+      return { success: true }
+
+    default:
+      return { success: false, error: 'Unknown message type' }
+  }
+}
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   console.log('[PCP] Background received:', message.type)
 
@@ -546,6 +611,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     case 'REAUTH_IDENTITY':
       handleReauthIdentity().then(result => sendResponse(result))
+      return true
+
+    // Web app communication (via content script)
+    case 'WEB_APP_MESSAGE':
+      handleWebAppMessage(message.data, sender).then(result => sendResponse(result))
+      return true
+
+    // External messages from web app
+    case 'PCP_IDENTITY_TRANSFER':
+    case 'PCP_CHECK_EXTENSION':
+    case 'PCP_GET_STATUS':
+    case 'PCP_REQUEST_SYNC':
+      handleWebAppMessage(message, sender).then(result => sendResponse(result))
       return true
   }
 

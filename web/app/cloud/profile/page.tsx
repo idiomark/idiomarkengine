@@ -7,7 +7,8 @@
 
 import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
-import { FileJson, Download, Upload, Share2 } from 'lucide-react'
+import { FileJson, Download, Upload, Share2, Sparkles } from 'lucide-react'
+import Link from 'next/link'
 
 interface Profile {
   id: string
@@ -86,10 +87,19 @@ export default function ProfilePage() {
             <p className="text-muted-foreground leading-relaxed mb-8">
               Create a profile by running the extract tool or uploading an existing profile.
             </p>
-            <button className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-mono text-sm uppercase tracking-wider px-6 py-3 hover:bg-primary/90 transition-colors">
-              <Upload className="w-4 h-4" />
-              Upload Profile
-            </button>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/extract"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-mono text-sm uppercase tracking-wider px-6 py-3 hover:bg-primary/90 transition-colors"
+              >
+                <Sparkles className="w-4 h-4" />
+                Create Profile
+              </Link>
+              <button type="button" className="inline-flex items-center gap-2 border border-border bg-card/50 font-mono text-sm uppercase tracking-wider px-6 py-3 hover:bg-card transition-colors">
+                <Upload className="w-4 h-4" />
+                Upload Profile
+              </button>
+            </div>
           </div>
         </div>
       </div>

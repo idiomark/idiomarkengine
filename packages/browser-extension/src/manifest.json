@@ -12,16 +12,39 @@
     "default_popup": "popup.html",
     "default_title": "PCP Personality Injector"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "identity"],
   "host_permissions": [
     "https://chat.openai.com/*",
     "https://claude.ai/*",
     "https://chatgpt.com/*",
     "https://perplexity.ai/*",
     "https://www.perplexity.ai/*",
-    "https://api.pcp.cloud/*"
+    "https://api.cabinet.pcpprotocol.com/*",
+    "https://pcpprotocol.com/*",
+    "https://www.pcpprotocol.com/*",
+    "http://localhost:3000/*",
+    "http://localhost:3001/*"
   ],
   "background": {
     "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pcpprotocol.com/*",
+        "https://www.pcpprotocol.com/*",
+        "http://localhost:3000/*"
+      ],
+      "js": ["content-scripts/pcp-web.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://pcpprotocol.com/*",
+      "https://www.pcpprotocol.com/*",
+      "http://localhost:3000/*",
+      "http://localhost:3001/*"
+    ]
   }
 }
