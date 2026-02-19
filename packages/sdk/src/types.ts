@@ -425,3 +425,33 @@ export type ErrorCallback = (error: Error) => void
  * State change callback
  */
 export type StateChangeCallback = (state: SDKState) => void
+
+// ============================================================================
+// Quick Extract Types
+// ============================================================================
+
+/**
+ * Options for quick personality extraction
+ */
+export interface QuickExtractOptions {
+  /** Text samples to analyze */
+  texts: string[]
+  /** Source name (default: 'text') */
+  source?: string
+  /** Timestamps for each text (optional) */
+  timestamps?: string[]
+  /** Enable verbose logging */
+  verbose?: boolean
+}
+
+/**
+ * Result of PCP file validation
+ */
+export interface ValidationResult {
+  /** Whether the file is valid */
+  valid: boolean
+  /** Validation errors */
+  errors: string[]
+  /** Validation warnings */
+  warnings: string[]
+}

@@ -79,6 +79,11 @@ export type { PCPFile } from '@pcp/core'
 // Export Personality from our types module
 export type { Personality } from './types'
 
+// Quick extraction helpers
+export { extractPersonality, extractFromText, extractFromTexts } from './extract'
+export { validatePCPFile, isPCPFile } from './validate'
+export type { QuickExtractOptions, ValidationResult } from './types'
+
 // Legacy exports (for backward compatibility)
 // @deprecated Use PCPSDK instead
 export { PCPClient } from './client'

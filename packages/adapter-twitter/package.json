@@ -1,0 +1,28 @@
+{
+  "name": "@pcp/adapter-twitter",
+  "version": "0.1.0",
+  "description": "Twitter/X platform adapter for PCP Protocol",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@pcp/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0",
+    "tsup": "^8.0.0"
+  },
+  "peerDependencies": {
+    "twitter-api-v2": "^1.15.0"
+  },
+  "peerDependenciesMeta": {
+    "twitter-api-v2": {
+      "optional": true
+    }
+  }
+}
