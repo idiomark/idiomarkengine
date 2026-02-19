@@ -36,6 +36,7 @@ export default function CollectionRoomPage() {
     isLoaded,
     setSearchQuery,
     toggleCategory,
+    setSpicinessRange,
     clearFilters,
     stageProfile,
     unstageProfile,
@@ -287,7 +288,7 @@ export default function CollectionRoomPage() {
                 filteredCount={filteredProfiles.length}
                 onSearchChange={handleSearchChange}
                 onCategoryToggle={handleCategoryToggle}
-                onSpicinessChange={() => { /* TODO: implement spiciness slider */ }}
+                onSpicinessChange={setSpicinessRange}
                 onClearFilters={clearFilters}
               />
 
