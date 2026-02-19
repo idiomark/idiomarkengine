@@ -125,10 +125,110 @@ export default function GoldPaperPage() {
           </div>
         </header>
 
-        {/* Executive Summary */}
+        {/* The Problem */}
         <section className="gold-section">
           <div className="gold-section-header">
             <div className="gold-section-number" data-number="01">01</div>
+            <h2 className="gold-section-title">The Problem</h2>
+          </div>
+          <div className="gold-body">
+            <p className="gold-drop-cap">
+              Every platform has <span className="gold-highlight">a version of you</span>.
+              Twitter knows your voice. GitHub knows your code. LinkedIn knows your career.
+              They own it. You don't.
+            </p>
+            <p>
+              Your digital identity is <strong>fragmented</strong> across walled gardens,
+              <strong> owned</strong> by platforms you don't control, and
+              <strong> locked</strong> behind APIs that can change or disappear.
+            </p>
+            <p>
+              When you apply for a job, you fill out the same forms. When you use AI, it doesn't
+              know how you communicate. When platforms shut down, your data dies with them.
+            </p>
+          </div>
+        </section>
+
+        {/* Why PCP */}
+        <section className="gold-section">
+          <div className="gold-section-header">
+            <div className="gold-section-number" data-number="02">02</div>
+            <h2 className="gold-section-title">Why PCP</h2>
+          </div>
+          <div className="gold-body">
+            <p>
+              <span className="gold-highlight">PCP doesn't create a new identity. It captures the one that already exists.</span>
+            </p>
+            <p>
+              The Personality Characterization Protocol extracts your communication patterns
+              from the platforms you already use, unifies them into a single portable file,
+              and gives you <strong>ownership</strong> over your digital personality.
+            </p>
+            <blockquote className="gold-quote">
+              PCP is the <strong>gold standard</strong> for digital personality —
+              the definitive format for capturing, representing, and porting human communication
+              across platforms and AI systems.
+            </blockquote>
+            <p>
+              This is the middle ground between <strong>Web2 convenience</strong> (no crypto wallet required)
+              and <strong>Web3 sovereignty</strong> (you own your data). The bridge for normal people
+              to enter the decentralized future.
+            </p>
+          </div>
+        </section>
+
+        {/* Universal Forms */}
+        <section className="gold-section">
+          <div className="gold-section-header">
+            <div className="gold-section-number" data-number="03">03</div>
+            <h2 className="gold-section-title">The Killer Use Case: Universal Forms</h2>
+          </div>
+          <div className="gold-body">
+            <p>
+              <strong>Everyone hates forms.</strong> Job applications. Loan applications.
+              Government services. Healthcare intake. The same information, over and over.
+            </p>
+          </div>
+
+          <table className="gold-table">
+            <thead>
+              <tr>
+                <th>Today</th>
+                <th>With PCP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fill out name, email, address... again</td>
+                <td>Connect your .pcp file</td>
+              </tr>
+              <tr>
+                <td>Re-enter work history... again</td>
+                <td>Your verified identity auto-fills</td>
+              </tr>
+              <tr>
+                <td>Re-write cover letter... again</td>
+                <td>Personality-aware AI assists you</td>
+              </tr>
+              <tr>
+                <td>Each company has a fragment of "you"</td>
+                <td>You own your data, revoke anytime</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div className="gold-body">
+            <p style={{ marginTop: 'var(--space-lg)' }}>
+              This is the practical entry point. No crypto, no complexity.
+              Just <span className="gold-highlight">your digital self, finally owned by you</span>.
+            </p>
+          </div>
+        </section>
+
+        {/* Executive Summary */}
+        <section className="gold-section">
+          <div className="gold-section-header">
+            <div className="gold-section-number" data-number="04">04</div>
             <h2 className="gold-section-title">Executive Summary</h2>
           </div>
           <div className="gold-body">
@@ -148,7 +248,7 @@ export default function GoldPaperPage() {
         {/* Three Pillars */}
         <section className="gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="02">02</div>
+            <div className="gold-section-number" data-number="05">05</div>
             <h2 className="gold-section-title">The Three Pillars</h2>
           </div>
           <div className="gold-body">
@@ -209,7 +309,7 @@ export default function GoldPaperPage() {
         {/* Void Section - Architecture */}
         <section className="gold-void-section gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="03" style={{ color: 'rgba(201, 168, 108, 0.15)', WebkitTextStroke: '1px rgba(201, 168, 108, 0.25)' }}>03</div>
+            <div className="gold-section-number" data-number="06" style={{ color: 'rgba(201, 168, 108, 0.15)', WebkitTextStroke: '1px rgba(201, 168, 108, 0.25)' }}>06</div>
             <h2 className="gold-section-title">Package Architecture</h2>
           </div>
           <div className="gold-body">
@@ -250,7 +350,7 @@ export default function GoldPaperPage() {
         {/* The Bridge */}
         <section className="gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="04">04</div>
+            <div className="gold-section-number" data-number="07">07</div>
             <h2 className="gold-section-title">The Fun-Cloud Bridge</h2>
           </div>
           <div className="gold-body">
@@ -276,7 +376,7 @@ export default function GoldPaperPage() {
         {/* Governance */}
         <section className="gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="05">05</div>
+            <div className="gold-section-number" data-number="08">08</div>
             <h2 className="gold-section-title">Governance Model</h2>
           </div>
           <div className="gold-body">
@@ -325,7 +425,7 @@ export default function GoldPaperPage() {
         {/* Revenue Model */}
         <section className="gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="06">06</div>
+            <div className="gold-section-number" data-number="09">09</div>
             <h2 className="gold-section-title">Revenue Model</h2>
           </div>
 
@@ -374,7 +474,7 @@ export default function GoldPaperPage() {
         {/* Decision Log */}
         <section className="gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="07">07</div>
+            <div className="gold-section-number" data-number="10">10</div>
             <h2 className="gold-section-title">Decision Log</h2>
           </div>
 
@@ -421,7 +521,7 @@ export default function GoldPaperPage() {
         {/* Rationale */}
         <section className="gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="08">08</div>
+            <div className="gold-section-number" data-number="11">11</div>
             <h2 className="gold-section-title">Rationale for Full MIT</h2>
           </div>
           <div className="gold-body">
@@ -447,7 +547,7 @@ export default function GoldPaperPage() {
         {/* Technical Specifications */}
         <section className="gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="09">09</div>
+            <div className="gold-section-number" data-number="12">12</div>
             <h2 className="gold-section-title">Technical Specifications</h2>
           </div>
           <div className="gold-body">
