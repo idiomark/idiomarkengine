@@ -1,4 +1,4 @@
-import type { Patterns } from './types'
+import type { Patterns, Voice } from './types'
 
 /**
  * Analyze text patterns for personality extraction
@@ -92,4 +92,111 @@ function analyzeCapitalization(text: string): Patterns['capitalization'] {
     all_caps_frequency: words.length > 0 ? allCapsWords.length / words.length : 0,
     random_caps: false // Would need more sophisticated analysis
   }
+}
+
+// ============================================================================
+// VOICE TRAIT ANALYSIS
+// ============================================================================
+
+// Common informal words/phrases
+const INFORMAL_WORDS = ['hey', 'wassup', 'gonna', 'wanna', 'lol', 'omg', 'btw', 'tbh', 'idk', 'kinda', 'sorta', 'yeah', 'nope', 'yep']
+const FORMAL_WORDS = ['would', 'could', 'shall', 'therefore', 'furthermore', 'moreover', 'consequently', 'accordingly', 'thus', 'hence']
+const HUMOR_INDICATORS = ['lol', 'lmao', 'haha', 'hehe', 'hilarious', 'funny', 'joke', 'jk', 'rofl']
+
+/**
+ * Analyze voice traits from text
+ */
+export function analyzeVoiceTraits(text: string): Partial<Voice> {
+  const lowerText = text.toLowerCase()
+  const words = extractWords(lowerText)
+
+  return {
+    formality: calculateFormality(words, lowerText),
+    humor: calculateHumor(words, lowerText),
+    sarcasm: calculateSarcasm(text, lowerText),
+    enthusiasm: calculateEnthusiasm(text),
+    directness: calculateDirectness(text)
+  }
+}
+
+function calculateFormality(words: string[], text: string): number {
+  let score = 0.5 // Start neutral
+
+  // Check for informal words
+  const informalCount = words.filter(w => INFORMAL_WORDS.includes(w)).length
+  score -= informalCount * 0.05
+
+  // Check for formal words
+  const formalCount = FORMAL_WORDS.filter(f => text.includes(f)).length
+  score += formalCount * 0.05
+
+  // Check for contractions (informal)
+  const contractions = (text.match(/\w+\'\w+/g) || []).length
+  score -= contractions * 0.02
+
+  // Check for sentence complexity
+  const sentences = extractSentences(text)
+  const avgLength = sentences.reduce((sum, s) => sum + s.split(/\s+/).length, 0) / (sentences.length || 1)
+  if (avgLength > 20) score += 0.1
+  if (avgLength < 10) score -= 0.1
+
+  return Math.max(0, Math.min(1, score))
+}
+
+function calculateHumor(words: string[], text: string): number {
+  const humorCount = words.filter(w => HUMOR_INDICATORS.includes(w)).length
+  const humorRatio = humorCount / (words.length || 1)
+  return Math.min(1, humorRatio * 10 + 0.2)
+}
+
+function calculateSarcasm(originalText: string, lowerText: string): number {
+  let score = 0.2 // Base low
+
+  // Quotes often indicate sarcasm
+  const quotedPhrases = (originalText.match(/"[^"]+"/g) || []).length
+  score += quotedPhrases * 0.1
+
+  // "Sure..." or "Right..." patterns
+  if (/^(sure|right|yeah|ok)\.\.\./i.test(lowerText)) score += 0.3
+
+  // Mixed caps can indicate sarcasm
+  const mixedCaps = /[a-z][A-Z]|[A-Z]{2,}[a-z]/.test(originalText)
+  if (mixedCaps) score += 0.2
+
+  return Math.min(1, score)
+}
+
+function calculateEnthusiasm(text: string): number {
+  let score = 0.5
+
+  // Multiple exclamations
+  const multiExclamations = (text.match(/!{2,}/g) || []).length
+  score += multiExclamations * 0.15
+
+  // All caps words
+  const allCaps = (text.match(/\b[A-Z]{2,}\b/g) || []).length
+  score += allCaps * 0.05
+
+  // Positive words
+  const positiveWords = ['amazing', 'awesome', 'incredible', 'fantastic', 'wonderful', 'love', 'best', 'great']
+  const positiveCount = positiveWords.filter(w => text.toLowerCase().includes(w)).length
+  score += positiveCount * 0.05
+
+  return Math.min(1, Math.max(0, score))
+}
+
+function calculateDirectness(text: string): number {
+  const sentences = extractSentences(text)
+  let score = 0.5
+
+  // Short sentences tend to be more direct
+  const avgLength = sentences.reduce((sum, s) => sum + s.split(/\s+/).length, 0) / (sentences.length || 1)
+  if (avgLength < 8) score += 0.2
+  if (avgLength > 20) score -= 0.2
+
+  // Imperative verbs (commands)
+  const imperatives = /^(go|do|make|get|take|give|let|put|try|use|check)/im
+  if (imperatives.test(text)) score += 0.1
+
+  return Math.max(0, Math.min(1, score))
 }
