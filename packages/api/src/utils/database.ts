@@ -328,6 +328,98 @@ export const initDatabase = async (pg: any) => {
     await client.query(`CREATE INDEX IF NOT EXISTS idx_service_tokens_token_hash ON service_tokens(token_hash)`);
     await client.query(`CREATE INDEX IF NOT EXISTS idx_service_tokens_expires_at ON service_tokens(expires_at)`);
 
+    // ============================================
+    // Crystal Protocol Tables
+    // ============================================
+
+    // Crystal wallet balances
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS crystal_wallets (
+        user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        sparkle_balance BIGINT DEFAULT 0,
+        crystal_balance BIGINT DEFAULT 0,
+        prism_balance BIGINT DEFAULT 0,
+        orb_balance BIGINT DEFAULT 0,
+        star_balance BIGINT DEFAULT 0,
+        total_earned BIGINT DEFAULT 0,
+        total_spent BIGINT DEFAULT 0,
+        total_sent BIGINT DEFAULT 0,
+        total_received BIGINT DEFAULT 0,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `);
+
+    // Crystal ledger blocks
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS crystal_blocks (
+        block_number BIGSERIAL PRIMARY KEY,
+        previous_hash VARCHAR(64) NOT NULL,
+        merkle_root VARCHAR(64) NOT NULL,
+        block_hash VARCHAR(64) NOT NULL UNIQUE,
+        timestamp TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        metadata JSONB DEFAULT '{}'
+      )
+    `);
+
+    // Crystal transactions
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS crystal_transactions (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        block_number BIGINT REFERENCES crystal_blocks(block_number),
+        tx_type VARCHAR(20) NOT NULL,
+        from_user_id UUID REFERENCES users(id),
+        to_user_id UUID REFERENCES users(id) NOT NULL,
+        crystal_type VARCHAR(20) NOT NULL,
+        amount BIGINT NOT NULL,
+        reference_type VARCHAR(50),
+        reference_id VARCHAR(255),
+        note TEXT,
+        is_public BOOLEAN DEFAULT true,
+        signature TEXT,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `);
+
+    // Crystal streaks (daily check-in)
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS crystal_streaks (
+        user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        current_streak INTEGER DEFAULT 0,
+        longest_streak INTEGER DEFAULT 0,
+        last_checkin_at TIMESTAMP WITH TIME ZONE,
+        streak_freeze_available BOOLEAN DEFAULT true,
+        total_checkins INTEGER DEFAULT 0,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `);
+
+    // Crystal rules (admin configurable)
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS crystal_rules (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        event_type VARCHAR(100) NOT NULL,
+        crystal_type VARCHAR(20) NOT NULL,
+        amount INTEGER NOT NULL,
+        multiplier DECIMAL(3,2) DEFAULT 1.0,
+        is_active BOOLEAN DEFAULT true,
+        campaign_name VARCHAR(100),
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `);
+
+    // Create indexes for crystal tables
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_crystal_transactions_block ON crystal_transactions(block_number)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_crystal_transactions_to ON crystal_transactions(to_user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_crystal_transactions_from ON crystal_transactions(from_user_id)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_crystal_blocks_hash ON crystal_blocks(block_hash)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_crystal_rules_event ON crystal_rules(event_type)`);
+    await client.query(`CREATE INDEX IF NOT EXISTS idx_crystal_rules_active ON crystal_rules(is_active)`);
+
+    console.log('Crystal Protocol tables initialized successfully');
+
     console.log('Database tables initialized successfully');
   } catch (error) {
     console.error('Error initializing database:', error);
