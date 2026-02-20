@@ -6,6 +6,7 @@ export default defineConfig({
     types: 'src/types.ts',
   },
   format: ['esm'],
+  target: 'es2022',
   dts: false,
   clean: true,
   sourcemap: true,
