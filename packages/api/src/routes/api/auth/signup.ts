@@ -9,18 +9,7 @@ import { FastifyInstance } from 'fastify'
 import { createUser, getUserByEmail, initUserStore, saveMigratedData } from '../../../lib/user-store'
 import { hashPassword } from '../../../lib/crypto'
 import { getGuestSession, expireGuestSession } from '../../../lib/session-store'
-import { awardCrystals } from '../../../../crystals/dist/events/emitter.js'
-
-// Lazy import crystal engine to avoid circular dependency
-let crystalEngine: any = null
-function getCrystalEngine() {
-  if (!crystalEngine) {
-    // Import dynamically to avoid initialization order issues
-    const crystalsModule = require('../../crystals/checkin.routes')
-    crystalEngine = crystalsModule.crystalEngine
-  }
-  return crystalEngine
-}
+import { emitCrystalEvent } from '@pcp/crystals/events/emitter'
 
 // Initialize user store (will be called from main server)
 export function initSignupRoute(db: any): void {
@@ -105,13 +94,16 @@ export async function signupRoutes(fastify: FastifyInstance): Promise<void> {
 
       const user = await createUser(body.email, passwordHash, consents)
 
-      // Award signup crystals
+      // Emit signup crystal event
+      // The rules engine will automatically process this and award crystals
       try {
-        const engine = getCrystalEngine()
-        await awardCrystals(engine, 'user.signup', user.id, { timestamp: new Date() })
+        emitCrystalEvent('user.signup', user.id, {
+          email: user.email,
+          timestamp: new Date()
+        })
       } catch (error) {
-        // Log but don't fail signup if crystal awarding fails
-        console.error('Failed to award signup crystals:', error)
+        // Log but don't fail signup if crystal emission fails
+        console.error('Failed to emit signup crystal event:', error)
       }
 
       // Check for guest session handoff

@@ -1,9 +1,9 @@
 import { FastifyInstance } from 'fastify'
-import { CrystalWallet, InMemoryWalletStorage } from '../../../../crystals/dist/wallet/index.js'
-import { CrystalLedger, InMemoryLedgerStorage } from '../../../../crystals/dist/ledger/index.js'
-import { CheckinService, DailyCheckin, InMemoryStreakStorage } from '../../../../crystals/dist/streaks/index.js'
-import { CrystalRulesEngine } from '../../../../crystals/dist/rules/index.js'
-import { InMemoryRuleStorage } from '../../../../crystals/dist/rules/index.js'
+import { CrystalWallet, InMemoryWalletStorage } from '@pcp/crystals/wallet'
+import { CrystalLedger, InMemoryLedgerStorage } from '@pcp/crystals/ledger'
+import { CheckinService, DailyCheckin, InMemoryStreakStorage } from '@pcp/crystals/streaks'
+import { CrystalRulesEngine, InMemoryRuleStorage } from '@pcp/crystals/rules'
+import { emitCrystalEvent } from '@pcp/crystals/events/emitter'
 
 // In-memory stores (TODO: replace with real database storage)
 const walletStorage = new InMemoryWalletStorage()
@@ -91,6 +91,15 @@ export async function crystalRoutes(fastify: FastifyInstance) {
 
     try {
       const result = await checkinService.performCheckin(userId)
+
+      // Emit crystal event for daily check-in
+      // This will be automatically processed by the rules engine
+      emitCrystalEvent('user.daily_checkin', userId, {
+        timestamp: new Date(),
+        streak: result.currentStreak,
+        isMilestone: result.isMilestone
+      })
+
       return reply.send(result)
     } catch (error) {
       return reply.status(500).send({

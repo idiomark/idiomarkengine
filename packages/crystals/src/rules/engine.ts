@@ -3,6 +3,7 @@ import { CrystalLedger } from '../ledger/ledger'
 import { createTransaction } from '../ledger/types'
 import { RuleStorage, CrystalRule, InMemoryRuleStorage } from './types'
 import { CrystalTypeName } from '../types'
+import { onCrystalEvent, CrystalEvent } from '../events/emitter'
 
 export interface EmitResult {
   success: boolean
@@ -18,6 +19,7 @@ export class CrystalRulesEngine {
   private wallet: CrystalWallet
   private ledger: CrystalLedger
   private initialized = false
+  private eventUnsubscriber: (() => void) | null = null
 
   constructor(ruleStorage: RuleStorage, wallet: CrystalWallet, ledger: CrystalLedger) {
     this.ruleStorage = ruleStorage
@@ -27,6 +29,39 @@ export class CrystalRulesEngine {
 
   initialize(): void {
     this.initialized = true
+
+    // Subscribe to crystal events
+    this.eventUnsubscriber = onCrystalEvent((event: CrystalEvent) => {
+      this.handleCrystalEvent(event)
+    })
+  }
+
+  /**
+   * Handle crystal events from the emitter
+   * Automatically processes events and awards crystals
+   */
+  private async handleCrystalEvent(event: CrystalEvent): Promise<void> {
+    if (!this.initialized) {
+      console.warn('[CrystalRulesEngine] Not initialized, ignoring event:', event.type)
+      return
+    }
+
+    try {
+      await this.emit(event.type, event.userId, event.metadata)
+    } catch (error) {
+      console.error(`[CrystalRulesEngine] Failed to process event ${event.type} for user ${event.userId}:`, error)
+    }
+  }
+
+  /**
+   * Shutdown the engine and clean up event listeners
+   */
+  shutdown(): void {
+    if (this.eventUnsubscriber) {
+      this.eventUnsubscriber()
+      this.eventUnsubscriber = null
+    }
+    this.initialized = false
   }
 
   async emit(eventType: string, userId: string, metadata: Record<string, any> = {}): Promise<EmitResult> {
