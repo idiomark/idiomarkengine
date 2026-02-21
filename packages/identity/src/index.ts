@@ -144,6 +144,27 @@ export {
 } from './api/routes.js'
 
 // ============================================================================
+// HSM Integration
+// ============================================================================
+
+export {
+  // HSM Provider
+  HSMIdentityProvider,
+  getHSMProvider,
+  resetHSMProvider,
+
+  // Convenience functions
+  generateHSMKey,
+  signWithHSM,
+  verifyWithHSM,
+
+  // Types
+  type HSMKeyPair,
+  type HSMSigningResult,
+  type HSMConfig
+} from './crypto/hsm-keys.js'
+
+// ============================================================================
 // Package Metadata
 // ============================================================================
 

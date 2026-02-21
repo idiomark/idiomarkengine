@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import {
   TrendingUp, BarChart3, Users, Zap, ArrowRight, ExternalLink,
   Play, Pause, Activity, Target, Layers, Globe, Shield,
-  ChevronRight, Sparkles, LineChart, Wallet, Settings
+  ChevronRight, Sparkles, Wallet, Settings
 } from 'lucide-react'
 
 // Ticker animation component
@@ -193,15 +193,8 @@ function LiveDemo() {
 }
 
 export default function AMCPage() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    const timer = requestAnimationFrame(() => setMounted(true))
-    return () => cancelAnimationFrame(timer)
-  }, [])
-
   return (
-    <div className="min-h-screen bg-[#0A0A0C] text-[#E8E4DC] font-['Cormorant_Garamond',serif]">
+    <div className="min-h-screen bg-[#0A0A0C] text-[#E8E4DC] font-serif">
       {/* Grain overlay */}
       <div className="fixed inset-0 pointer-events-none z-50 opacity-[0.015]"
         style={{
@@ -259,10 +252,7 @@ export default function AMCPage() {
         </div>
       </header>
 
-      <main className={cn(
-        "relative z-10 transition-opacity duration-700",
-        mounted ? "opacity-100" : "opacity-0"
-      )}>
+      <main className="relative z-10">
         <Ticker />
 
         {/* Hero */}

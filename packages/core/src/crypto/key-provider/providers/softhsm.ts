@@ -75,58 +75,12 @@ const OID_SECP256K1 = '1.3.132.0.10'
 const OID_SECP256R1 = '1.2.840.10045.3.1.7'
 
 // ============================================================================
-// Types
+// Types (use any for pkcs11js compatibility)
 // ============================================================================
 
-interface PKCS11Session {
-  slot: number
-  handle: Buffer
-  info: {
-    flags: number
-    tokenInfo: {
-      label: string
-      serialNumber: string
-    }
-  }
-}
-
-interface PKCS11Module {
-  C_Initialize: (args: any) => void
-  C_Finalize: () => void
-  C_GetSlotList: (tokenPresent: boolean) => number[]
-  C_OpenSession: (slot: number, flags: number) => PKCS11Session
-  C_CloseSession: (session: PKCS11Session) => void
-  C_Login: (session: PKCS11Session, userType: number, pin: string) => void
-  C_Logout: (session: PKCS11Session) => void
-  C_GenerateKeyPair: (
-    session: PKCS11Session,
-    mechanism: { mechanism: number; parameter?: Buffer },
-    publicKeyTemplate: any[],
-    privateKeyTemplate: any[]
-  ) => { publicKey: Buffer; privateKey: Buffer }
-  C_GenerateKey: (
-    session: PKCS11Session,
-    mechanism: { mechanism: number },
-    template: any[]
-  ) => Buffer
-  C_SignInit: (session: PKCS11Session, mechanism: any, key: Buffer) => void
-  C_Sign: (session: PKCS11Session, data: Buffer) => Buffer
-  C_VerifyInit: (session: PKCS11Session, mechanism: any, key: Buffer) => void
-  C_Verify: (session: PKCS11Session, data: Buffer, signature: Buffer) => boolean
-  C_EncryptInit: (session: PKCS11Session, mechanism: any, key: Buffer) => void
-  C_Encrypt: (session: PKCS11Session, data: Buffer) => Buffer
-  C_DecryptInit: (session: PKCS11Session, mechanism: any, key: Buffer) => void
-  C_Decrypt: (session: PKCS11Session, data: Buffer) => Buffer
-  C_DestroyObject: (session: PKCS11Session, object: Buffer) => void
-  C_GetAttributeValue: (
-    session: PKCS11Session,
-    object: Buffer,
-    template: any[]
-  ) => any[]
-  C_FindObjectsInit: (session: PKCS11Session, template: any[]) => void
-  C_FindObjects: (session: PKCS11Session, count: number) => Buffer[]
-  C_FindObjectsFinal: (session: PKCS11Session) => void
-}
+// pkcs11js has complex types - use any for flexibility
+type PKCS11Session = any
+type PKCS11Module = any
 
 // ============================================================================
 // SoftHSM Provider Implementation
@@ -182,18 +136,18 @@ export class SoftHSMProvider implements KeyProvider {
       // Dynamic import of pkcs11js
       const pkcs11js = await import('pkcs11js')
 
-      this.pkcs11 = new pkcs11js.PKCS11()
-      this.pkcs11.C_Initialize({})
+      const p11 = new pkcs11js.PKCS11()
+      p11.C_Initialize({})
 
       // Find slot with our token
-      const slots = this.pkcs11.C_GetSlotList(true)
-      let targetSlot = this.config.slot
+      const slots = p11.C_GetSlotList(true)
+      let targetSlot: any = this.config.slot
 
       // Find slot by token label if specified
       for (const slot of slots) {
         try {
-          const tokenInfo = this.pkcs11.C_GetTokenInfo(slot)
-          if (tokenInfo.label.trim() === this.config.tokenLabel) {
+          const tokenInfo = (p11 as any).C_GetTokenInfo(slot)
+          if (tokenInfo && tokenInfo.label && tokenInfo.label.trim() === this.config.tokenLabel) {
             targetSlot = slot
             break
           }
@@ -206,14 +160,17 @@ export class SoftHSMProvider implements KeyProvider {
       const CKF_SERIAL_SESSION = 0x04
       const CKF_RW_SESSION = 0x02
 
-      this.session = this.pkcs11.C_OpenSession(
+      this.session = p11.C_OpenSession(
         targetSlot,
         CKF_SERIAL_SESSION | CKF_RW_SESSION
       )
 
       // Login
       const CKU_USER = 1
-      this.pkcs11.C_Login(this.session, CKU_USER, this.config.pin)
+      p11.C_Login(this.session, CKU_USER, this.config.pin)
+
+      // Store the initialized module
+      this.pkcs11 = p11 as any
     } catch (error) {
       throw new Error(
         `Failed to initialize SoftHSM: ${error instanceof Error ? error.message : String(error)}`
@@ -227,9 +184,9 @@ export class SoftHSMProvider implements KeyProvider {
   async close(): Promise<void> {
     if (this.pkcs11 && this.session) {
       try {
-        this.pkcs11.C_Logout(this.session)
-        this.pkcs11.C_CloseSession(this.session)
-        this.pkcs11.C_Finalize()
+        (this.pkcs11 as any).C_Logout(this.session)
+        ;(this.pkcs11 as any).C_CloseSession(this.session)
+        ;(this.pkcs11 as any).C_Finalize()
       } catch {
         // Ignore errors during cleanup
       }

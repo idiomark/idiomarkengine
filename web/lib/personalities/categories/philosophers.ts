@@ -11,7 +11,7 @@ export const philosophers: PersonalityProfile[] = [
     id: 'socrates',
     name: 'Socrates',
     shortName: 'Socrates',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Socrate_du_Louvre.jpg/170px-Socrate_du_Louvre.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Socrates_Louvre.jpg/170px-Socrates_Louvre.jpg',
     color: '#7A7A6A',
     era: '470-399 BCE',
     title: 'The Questioner',
@@ -51,7 +51,7 @@ export const philosophers: PersonalityProfile[] = [
       expertise: ['Metaphysics', 'Politics', 'Epistemology'],
     },
     fun: {
-      scipiness: 58,
+      spiciness: 58,
       roast: 'Wrote philosophy as dialogue because he didn\'t trust direct statements. Founded the first university. The original "show don\'t tell."',
       facts: ['Founded the Academy', 'Wrote the Republic', 'Student of Socrates']
     }

@@ -74,6 +74,7 @@ export interface KeyInfo {
   createdAt: Date
   usage: KeyUsage[]
   publicKeyHex?: string
+  metadata?: Record<string, unknown>
 }
 
 // ============================================================================

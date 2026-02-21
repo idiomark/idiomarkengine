@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Footer } from '@/components/footer'
 import { Navigation } from "@/components/navigation"
@@ -129,28 +129,41 @@ function ChecklistItem({ children }: { children: React.ReactNode }) {
 }
 
 export default function ContributePage() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    const timer = requestAnimationFrame(() => setMounted(true))
-    return () => cancelAnimationFrame(timer)
-  }, [])
-
   return (
     <div className="min-h-screen flex flex-col bg-background relative">
       {/* Grain texture overlay */}
       <div className="grain-overlay" />
 
+      {/* Grid only at bottom - fades in from under the P - scrolls with content */}
+      <div
+        className="absolute inset-0 archive-grid opacity-15 pointer-events-none"
+        style={{
+          maskImage: `
+            linear-gradient(to bottom,
+              transparent 0%,
+              transparent 85%,
+              black 95%,
+              black 100%
+            )
+          `,
+          WebkitMaskImage: `
+            linear-gradient(to bottom,
+              transparent 0%,
+              transparent 85%,
+              black 95%,
+              black 100%
+            )
+          `
+        }}
+      />
+
       <Navigation />
 
-      <main className="flex-1 pt-20 md:pt-24">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden">
-          {/* Subtle grid background */}
-          <div className="absolute inset-0 archive-grid opacity-20" />
+      <main className="flex-1 pt-16 md:pt-20 relative z-10">
+        <div className="h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-          {/* Accent line */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        {/* Hero Section */}
+        <section className="relative">
 
           <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
             {/* Badge */}

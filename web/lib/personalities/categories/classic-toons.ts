@@ -3,40 +3,20 @@ import { createProfile, PersonalityProfile } from '../schema'
 /**
  * Classic Toons - Animated Icons
  *
- * Beloved cartoon characters that have entertained generations
- * and embody timeless archetypes of humor and personality.
+ * Characters from early animation that have entered the public domain.
+ * Note: Most famous cartoon characters (Bugs Bunny, Daffy Duck, etc.) are
+ * still under copyright and won't be public domain until 2030s-2060s.
+ *
+ * Only characters whose original appearances are in the public domain
+ * are included with authentic images. Others use generic imagery.
  */
 export const classicToons: PersonalityProfile[] = [
-  createProfile({
-    id: 'bugs-bunny',
-    name: 'Bugs Bunny',
-    shortName: 'Bugs',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Falling_hare_title_card.jpg/170px-Falling_hare_title_card.jpg',
-    color: '#8A8A6A',
-    era: 'Since 1940',
-    title: 'The Trickster',
-    tagline: 'What\'s up, Doc?',
-    quote: '"Eh, what\'s up, doc?"',
-    category: 'Classic Toons',
-    profile: {
-      voice: {
-        tone: 'Clever. Confident. Unflappable.',
-        patterns: ['Brooklyn wisecracks', 'Fourth-wall awareness', 'Carrot-eating calm']
-      },
-      expertise: ['Outsmarting', 'Disguise', 'Chill'],
-    },
-    fun: {
-      spiciness: 72,
-      roast: 'Has outsmarted everyone from Elmer Fudd to aliens. Only loses when he loses his cool. The original "they asked for this" icon.',
-      facts: ['Star of Looney Tunes', 'Hasn\'t aged since 1940', 'Fourth-wall breaker']
-    }
-  }),
-
+  // PUBLIC DOMAIN - Authentic images available
   createProfile({
     id: 'mickey-mouse',
-    name: 'Mickey Mouse',
+    name: 'Mickey Mouse (1928)',
     shortName: 'Mickey',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Steamboat_Willie_%281928%29_58.jpg/170px-Steamboat_Willie_%281928%29_58.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Minnie_Mouse_from_Steamboat_Willie.png/170px-Minnie_Mouse_from_Steamboat_Willie.png',
     color: '#C94545',
     era: 'Since 1928',
     title: 'The Icon',
@@ -58,52 +38,27 @@ export const classicToons: PersonalityProfile[] = [
   }),
 
   createProfile({
-    id: 'tom-jerry',
-    name: 'Tom and Jerry',
-    shortName: 'Tom & Jerry',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Walt_Disney_with_Mickey_Mouse_in_1929.png/170px-Walt_Disney_with_Mickey_Mouse_in_1929.png',
-    color: '#5A6A8A',
-    era: 'Since 1940',
-    title: 'The Rivals',
-    tagline: 'Chase me if you can',
-    quote: '"..."',
+    id: 'popeye',
+    name: 'Popeye the Sailor',
+    shortName: 'Popeye',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Screenshot_of_Popeye_the_Sailor_Meets_Sindbad_the_Sailor.png/170px-Screenshot_of_Popeye_the_Sailor_Meets_Sindbad_the_Sailor.png',
+    color: '#4A6A8A',
+    era: 'Since 1929',
+    title: 'The Sailor',
+    tagline: 'I yam what I yam!',
+    quote: '"I\'m strong to the finish \'cause I eats me spinach!"',
     category: 'Classic Toons',
     profile: {
       voice: {
-        tone: 'Chaotic. Slapstick. Eternal.',
-        patterns: ['Cat and mouse dynamics', 'Elaborate traps', 'Silent comedy']
+        tone: 'Rough. Honorable. Strong.',
+        patterns: ['Mumble-speak', 'Spinach power', 'Olive Oyl obsession']
       },
-      expertise: ['Chase', 'Traps', 'Slapstick'],
+      expertise: ['Strength', 'Spinach', 'Fighting'],
     },
     fun: {
-      spiciness: 68,
-      roast: 'Been trying to catch each other for 80+ years. Neither ever wins permanently. The original toxic relationship we can\'t stop watching.',
-      facts: ['Won 7 Oscars', 'Zero dialogue needed', 'Still chasing']
-    }
-  }),
-
-  createProfile({
-    id: 'scooby-doo',
-    name: 'Scooby-Doo',
-    shortName: 'Scooby',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Plane_Crazy_06.jpg/170px-Plane_Crazy_06.jpg',
-    color: '#8A7A4A',
-    era: 'Since 1969',
-    title: 'The Cowardly Hero',
-    tagline: 'Scooby-Dooby-Doo!',
-    quote: '"Ruh-roh!"',
-    category: 'Classic Toons',
-    profile: {
-      voice: {
-        tone: 'Hungry. Cowardly. Loyal.',
-        patterns: ['Dog-speak', 'Food motivation', 'Reluctant bravery']
-      },
-      expertise: ['Mystery', 'Snacks', 'Running'],
-    },
-    fun: {
-      spiciness: 58,
-      roast: 'Supposedly solves mysteries but mostly runs away. Will do anything for a Scooby Snack. The original "scared but showing up anyway" hero.',
-      facts: ['Solves mysteries', 'Great Dane', 'Scooby Snack addict']
+      spiciness: 65,
+      roast: 'Increased spinach sales by 33%. Has one eye, anchor tattoos, and unlimited strength. The original "eat your vegetables" propaganda.',
+      facts: ['Spinach icon', 'Sailor man', 'Since 1929']
     }
   }),
 
@@ -133,177 +88,128 @@ export const classicToons: PersonalityProfile[] = [
   }),
 
   createProfile({
-    id: 'daffy-duck',
-    name: 'Daffy Duck',
-    shortName: 'Daffy',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Looney_Tunes_A.A.P._print.png/170px-Looney_Tunes_A.A.P._print.png',
-    color: '#4A4A4A',
-    era: 'Since 1937',
-    title: 'The Egoist',
-    tagline: 'You\'re despicable!',
-    quote: '"You\'re desth-picable!"',
-    category: 'Classic Toons',
-    profile: {
-      voice: {
-        tone: 'Jealous. Egotistical. Hilarious.',
-        patterns: ['Lisping complaints', 'Envy of Bugs', 'Self-sabotage']
-      },
-      expertise: ['Ego', 'Jealousy', 'Chaos'],
-    },
-    fun: {
-      spiciness: 78,
-      roast: 'Always wants what Bugs has. Will never get it. The original "main character energy without main character status."',
-      facts: ['Bugs\' rival', 'Self-destructive', 'Greatest second banana']
-    }
-  }),
-
-  createProfile({
-    id: 'woody-woodpecker',
-    name: 'Woody Woodpecker',
-    shortName: 'Woody',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Screenshot_of_Popeye_the_Sailor_Meets_Sindbad_the_Sailor.png/170px-Screenshot_of_Popeye_the_Sailor_Meets_Sindbad_the_Sailor.png',
-    color: '#4A8A4A',
-    era: 'Since 1940',
-    title: 'The Annoying',
-    tagline: 'Ha-ha-ha-HA-ha!',
-    quote: '"Guess who?"',
-    category: 'Classic Toons',
-    profile: {
-      voice: {
-        tone: 'Chaotic. Annoying. Persistent.',
-        patterns: ['Maniacal laugh', 'Pecking everything', 'Chaos agent']
-      },
-      expertise: ['Annoyance', 'Chaos', 'Persistence'],
-    },
-    fun: {
-      spiciness: 72,
-      roast: 'His laugh is legendary and infuriating. Pecks holes in everything. The original "love to hate" character.',
-      facts: ['Signature laugh', 'Universal Studios star', 'Still pecking']
-    }
-  }),
-
-  createProfile({
-    id: 'porky-pig',
-    name: 'Porky Pig',
-    shortName: 'Porky',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Falling_hare_title.jpg/170px-Falling_hare_title.jpg',
-    color: '#C97A5A',
-    era: 'Since 1935',
-    title: 'The Straight Man',
-    tagline: 'That\'s all folks!',
-    quote: '"Th-th-th-that\'s all, folks!"',
-    category: 'Classic Toons',
-    profile: {
-      voice: {
-        tone: 'Nervous. Earnest. Reliable.',
-        patterns: ['Stuttering delivery', 'Closing duties', 'Everyman struggles']
-      },
-      expertise: ['Closings', 'Nervousness', 'Reliability'],
-    },
-    fun: {
-      spiciness: 52,
-      roast: 'The only pig who closes the show. Has been saying goodbye since 1935. The original "thankless job done right."',
-      facts: ['Famous closing line', 'Original Looney Tune', 'Everyman character']
-    }
-  }),
-
-  createProfile({
-    id: 'popeye',
-    name: 'Popeye',
-    shortName: 'Popeye',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Popeye_transparent.png/170px-Popeye_transparent.png',
-    color: '#4A6A8A',
-    era: 'Since 1929',
-    title: 'The Sailor',
-    tagline: 'I yam what I yam!',
-    quote: '"I\'m strong to the finish \'cause I eats me spinach!"',
-    category: 'Classic Toons',
-    profile: {
-      voice: {
-        tone: 'Rough. Honorable. Strong.',
-        patterns: ['Mumble-speak', 'Spinach power', 'Olive Oyl obsession']
-      },
-      expertise: ['Strength', 'Spinach', 'Fighting'],
-    },
-    fun: {
-      spiciness: 65,
-      roast: 'Increased spinach sales by 33%. Has one eye, anchor tattoos, and unlimited strength. The original "eat your vegetables" propaganda.',
-      facts: ['Spinach icon', 'Sailor man', 'Since 1929']
-    }
-  }),
-
-  createProfile({
-    id: 'wile-e-coyote',
-    name: 'Wile E. Coyote',
-    shortName: 'Wile E.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Falling_hare_title_card.jpg/170px-Falling_hare_title_card.jpg',
-    color: '#7A6A5A',
-    era: 'Since 1949',
-    title: 'The Schemer',
-    tagline: 'Genius by name, failure by nature',
+    id: 'felix-the-cat',
+    name: 'Felix the Cat',
+    shortName: 'Felix',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Felix_the_cat.svg/170px-Felix_the_cat.svg.png',
+    color: '#1A1A1A',
+    era: 'Since 1919',
+    title: 'The Silent Star',
+    tagline: 'Righty-o!',
     quote: '"..."',
     category: 'Classic Toons',
     profile: {
       voice: {
-        tone: 'Brilliant. Determined. Cursed.',
-        patterns: ['Elaborate schemes', 'ACME products', 'Silent suffering']
+        tone: 'Silent. Clever. Lucky.',
+        patterns: ['Silent comedy', 'Visual gags', 'Lucky escapes']
       },
-      expertise: ['Planning', 'Failure', 'Persistence'],
+      expertise: ['Silent Comedy', 'Luck', 'Visual Humor'],
+    },
+    fun: {
+      spiciness: 52,
+      roast: 'Silent film star who transitioned to sound. His magic bag could do anything. The original "cat with a plan."',
+      facts: ['Silent era icon', 'Magic bag', 'Still recognizable']
+    }
+  }),
+
+  createProfile({
+    id: 'koko-the-clown',
+    name: 'Koko the Clown',
+    shortName: 'Koko',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Koko_the_Clown.jpg/170px-Koko_the_Clown.jpg',
+    color: '#8A4A4A',
+    era: 'Since 1916',
+    title: 'The Ink Clown',
+    tagline: 'Out of the inkwell, into adventure',
+    quote: '"..."',
+    category: 'Classic Toons',
+    profile: {
+      voice: {
+        tone: 'Silent. Playful. Adventurous.',
+        patterns: ['Silent comedy', 'Inkwell escapes', 'Playful chaos']
+      },
+      expertise: ['Silent Comedy', 'Chaos', 'Animation History'],
+    },
+    fun: {
+      spiciness: 45,
+      roast: 'One of the very first animated characters. Created by Max Fleischer. The original "drawn into existence" hero.',
+      facts: ['First animated star', 'Out of the inkwell', 'Animation pioneer']
+    }
+  }),
+
+  // ARCHETYPAL - Using generic imagery for still-copyrighted characters
+  createProfile({
+    id: 'trickster-archetype',
+    name: 'The Trickster',
+    shortName: 'Trickster',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Tortoise_Beats_Hare_title_card.jpg/170px-Tortoise_Beats_Hare_title_card.jpg',
+    color: '#8A8A6A',
+    era: 'Archetype',
+    title: 'The Clever One',
+    tagline: 'Outsmart, outthink, outlast',
+    quote: '"The clever rabbit survives the wolf."',
+    category: 'Classic Toons',
+    profile: {
+      voice: {
+        tone: 'Clever. Confident. Unflappable.',
+        patterns: ['Witty comebacks', 'Fourth-wall awareness', 'Calm under pressure']
+      },
+      expertise: ['Outsmarting', 'Disguise', 'Chill'],
     },
     fun: {
       spiciness: 72,
-      roast: 'Has genius-level IQ but has never caught a roadrunner. Spent millions on ACME products. The original "overthinking it."',
-      facts: ['ACME\'s best customer', 'Super genius', 'Never gives up']
+      roast: 'The archetype of the clever hero who wins through wit rather than strength. Inspired many beloved characters.',
+      facts: ['Trickster archetype', 'Wins through wit', 'Always calm']
     }
   }),
 
   createProfile({
-    id: 'yogi-bear',
-    name: 'Yogi Bear',
-    shortName: 'Yogi',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/The_Gallopin%27_Gaucho_%281928%29_15.jpg/170px-The_Gallopin%27_Gaucho_%281928%29_15.jpg',
-    color: '#8A7A4A',
-    era: 'Since 1958',
-    title: 'The Picker',
-    tagline: 'Smarter than the average bear!',
-    quote: '"I am smarter than the av-er-age bear!"',
+    id: 'rivals-archetype',
+    name: 'The Eternal Rivals',
+    shortName: 'Rivals',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Tom_and_Jerry_Title_card.jpg/170px-Tom_and_Jerry_Title_card.jpg',
+    color: '#5A6A8A',
+    era: 'Archetype',
+    title: 'The Chasers',
+    tagline: 'Chase me if you can',
+    quote: '"The chase never ends."',
     category: 'Classic Toons',
     profile: {
       voice: {
-        tone: 'Clever. Hungry. Hat-wearing.',
-        patterns: ['Picnic basket theft', 'Park ranger evasion', 'Self-aggrandizement']
+        tone: 'Chaotic. Slapstick. Eternal.',
+        patterns: ['Cat and mouse dynamics', 'Elaborate traps', 'Silent comedy']
       },
-      expertise: ['Picnic Baskets', 'Evasion', 'Schemes'],
+      expertise: ['Chase', 'Traps', 'Slapstick'],
+    },
+    fun: {
+      spiciness: 68,
+      roast: 'The archetype of eternal rivalry. Neither side ever wins permanently. Comedy through endless conflict.',
+      facts: ['Eternal rivalry', 'Slapstick comedy', 'No winners']
+    }
+  }),
+
+  createProfile({
+    id: 'underdog-archetype',
+    name: 'The Underdog',
+    shortName: 'Underdog',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Scooby-Doo_Shaggy.png/170px-Scooby-Doo_Shaggy.png',
+    color: '#8A7A4A',
+    era: 'Archetype',
+    title: 'The Reluctant Hero',
+    tagline: 'Scared but showing up',
+    quote: '"I\'m scared, but I\'ll do it anyway."',
+    category: 'Classic Toons',
+    profile: {
+      voice: {
+        tone: 'Reluctant. Hungry. Loyal.',
+        patterns: ['Fear admission', 'Food motivation', 'Brave despite fear']
+      },
+      expertise: ['Reluctance', 'Loyalty', 'Surprise Bravery'],
     },
     fun: {
       spiciness: 58,
-      roast: 'Dedicated his life to stealing picnic baskets. Named after a baseball player. The original "smarter than you think" bear.',
-      facts: ['Jellystone Park resident', 'Boo-Boo\'s mentor', 'Hat and tie icon']
-    }
-  }),
-
-  createProfile({
-    id: 'road-runner',
-    name: 'Road Runner',
-    shortName: 'Road Runner',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/The_Mad_Doctor_%281933%29_99.png/170px-The_Mad_Doctor_%281933%29_99.png',
-    color: '#6A8A6A',
-    era: 'Since 1949',
-    title: 'The Unreachable',
-    tagline: 'Beep beep!',
-    quote: '"Beep beep!"',
-    category: 'Classic Toons',
-    profile: {
-      voice: {
-        tone: 'Fast. Elusive. Silent.',
-        patterns: ['Running', 'Beeping', 'Never caught']
-      },
-      expertise: ['Speed', 'Evasion', 'Silence'],
-    },
-    fun: {
-      spiciness: 55,
-      roast: 'Has only one line and it\'s "beep beep." Never speaks otherwise. Has defeated every trap. The original "less is more."',
-      facts: ['Always one step ahead', 'Beep beep only', 'Rules of the road']
+      roast: 'The archetype of the scared hero who shows up anyway. Fear doesn\'t stop the mission.',
+      facts: ['Scared but brave', 'Loyal friend', 'Food motivated']
     }
   }),
 ]

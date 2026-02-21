@@ -66,3 +66,6 @@ export {
   type ChainKey,
   type MessageKey
 } from './ratchet'
+
+// Key Provider (HSM Abstraction Layer)
+export * from './key-provider'

@@ -116,7 +116,10 @@ export class AWSKMSProvider implements KeyProvider {
       // Dynamic import to avoid bundling if not used
       const { KMSClient: KMS } = await import('@aws-sdk/client-kms')
 
-      const clientConfig: Record<string, string> = {
+      const clientConfig: {
+        region: string
+        credentials?: { accessKeyId: string; secretAccessKey: string }
+      } = {
         region: this.config.region
       }
 
@@ -127,7 +130,7 @@ export class AWSKMSProvider implements KeyProvider {
         }
       }
 
-      this.kmsClient = new KMS(clientConfig)
+      this.kmsClient = new KMS(clientConfig as any)
       return this.kmsClient
     } catch (error) {
       throw new Error(
@@ -161,7 +164,7 @@ export class AWSKMSProvider implements KeyProvider {
           { TagKey: 'PCP-Protocol', TagValue: 'true' },
           { TagKey: 'Algorithm', TagValue: algorithm }
         ]
-      })) as { KeyMetadata: { KeyId: string; Arn: string } }
+      } as any)) as { KeyMetadata: { KeyId: string; Arn: string } }
 
       const keyId = response.KeyMetadata.KeyId
       const keyArn = response.KeyMetadata.Arn
@@ -255,7 +258,7 @@ export class AWSKMSProvider implements KeyProvider {
         Message: Buffer.from(data),
         MessageType: 'RAW',
         SigningAlgorithm: signingAlgorithm
-      })) as { Signature: Uint8Array; KeyId: string }
+      } as any)) as { Signature: Uint8Array; KeyId: string }
 
       return {
         signature: new Uint8Array(response.Signature),
@@ -287,7 +290,7 @@ export class AWSKMSProvider implements KeyProvider {
         MessageType: 'RAW',
         Signature: Buffer.from(signature),
         SigningAlgorithm: signingAlgorithm
-      })) as { SignatureValid: boolean }
+      } as any)) as { SignatureValid: boolean }
 
       return response.SignatureValid
     } catch {

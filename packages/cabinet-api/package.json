@@ -1,0 +1,35 @@
+{
+  "name": "@pcp/cabinet-api",
+  "version": "0.1.0",
+  "description": "PCP Cabinet API - Personality-as-a-Service",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "pcp",
+    "personality",
+    "api",
+    "cabinet"
+  ],
+  "author": "PCP Protocol",
+  "license": "MIT",
+  "dependencies": {
+    "@pcp/core": "workspace:*",
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  }
+}

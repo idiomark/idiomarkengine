@@ -16,7 +16,8 @@ import { sha256 } from '@noble/hashes/sha256'
 import { ed25519 } from '@noble/curves/ed25519'
 import { secp256k1 } from '@noble/curves/secp256k1'
 import { x25519 } from '@noble/curves/ed25519'
-import { xchacha20poly1305 } from '@noble/ciphers/chacha'
+// @ts-ignore - noble/ciphers uses .js extension
+import { xchacha20poly1305 } from '@noble/ciphers/chacha.js'
 import type {
   KeyProvider,
   KeyReference,

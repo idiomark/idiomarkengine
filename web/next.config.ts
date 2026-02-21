@@ -12,9 +12,8 @@ const nextConfig: NextConfig = {
   // Enable compression
   compress: true,
 
-  // Optimize CSS
+  // Optimize package imports (critters/optimizeCss disabled - package deprecated)
   experimental: {
-    optimizeCss: true,
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
 

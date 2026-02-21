@@ -1,91 +1,77 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { cn } from '@/lib/utils'
-import { Footer } from '@/components/footer'
+import { useState } from 'react'
 import { Navigation } from "@/components/navigation"
-import { FileJson, Copy, Check } from 'lucide-react'
+import { Footer } from "@/components/footer"
+import { FileJson, ArrowRight, Shield, Lock, Globe, Copy, Check } from 'lucide-react'
 import Link from 'next/link'
 
-// Syntax-highlighted JSON component
-function HighlightedJSON() {
-  return (
-    <pre className="font-mono text-[13px] p-5 overflow-x-auto leading-relaxed">
-      <span className="text-muted-foreground/50">{"{"}</span>
-      {'\n  '}
-      <span className="text-accent">"pcp"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-primary">"1.0.0"</span>
-      <span className="text-muted-foreground/70">,</span>
-      {'\n  '}
-      <span className="text-accent">"id"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-primary">"pcp_entity_001"</span>
-      <span className="text-muted-foreground/70">,</span>
-      {'\n  '}
-      <span className="text-accent">"signature"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-primary">"0x1a2b3c..."</span>
-      <span className="text-muted-foreground/70">,</span>
-      {'\n  '}
-      <span className="text-accent">"personality"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-muted-foreground/50">{"{"}</span>
-      {'\n    '}
-      <span className="text-accent">"voice"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-muted-foreground/50">{"{"}</span>
-      {'\n      '}
-      <span className="text-accent">"tone"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-primary">"casual-technical"</span>
-      <span className="text-muted-foreground/70">,</span>
-      {'\n      '}
-      <span className="text-accent">"formality"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-chart-1">0.35</span>
-      <span className="text-muted-foreground/70">,</span>
-      {'\n      '}
-      <span className="text-accent">"humor"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-chart-1">0.6</span>
-      {'\n    '}
-      <span className="text-muted-foreground/50">{"}"}</span>
-      <span className="text-muted-foreground/70">,</span>
-      {'\n    '}
-      <span className="text-accent">"domains"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-muted-foreground/50">[</span>
-      {'\n      '}
-      <span className="text-muted-foreground/50">{"{ "}</span>
-      <span className="text-accent">"name"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-primary">"TypeScript"</span>
-      <span className="text-muted-foreground/70">, </span>
-      <span className="text-accent">"confidence"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-chart-1">0.92</span>
-      <span className="text-muted-foreground/50">{" }"}</span>
-      <span className="text-muted-foreground/70">,</span>
-      {'\n      '}
-      <span className="text-muted-foreground/50">{"{ "}</span>
-      <span className="text-accent">"name"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-primary">"System Design"</span>
-      <span className="text-muted-foreground/70">, </span>
-      <span className="text-accent">"confidence"</span>
-      <span className="text-muted-foreground/70">: </span>
-      <span className="text-chart-1">0.87</span>
-      <span className="text-muted-foreground/50">{" }"}</span>
-      {'\n    '}
-      <span className="text-muted-foreground/50">]</span>
-      {'\n  '}
-      <span className="text-muted-foreground/50">{"}"}</span>
-      {'\n'}
-      <span className="text-muted-foreground/50">{"}"}</span>
-    </pre>
-  )
-}
+// Code example tabs
+const codeExamples = [
+  {
+    label: 'Create Profile',
+    language: 'JSON',
+    code: `{
+  "pcp": "1.0.0",
+  "id": "user_001",
+  "signature": "0x1a2b...",
+  "personality": {
+    "voice": {
+      "tone": "casual-technical",
+      "formality": 0.35,
+      "humor": 0.6
+    },
+    "domains": ["typescript", "system-design"]
+  }
+}`
+  },
+  {
+    label: 'Validate',
+    language: 'CLI',
+    code: `$ pcp validate profile.pcp.json
+
+✓ Schema valid
+✓ Signature verified
+✓ 12 domains recognized
+✓ Ready to sync`
+  },
+  {
+    label: 'Use in Claude',
+    language: 'MCP',
+    code: `{
+  "mcpServers": {
+    "pcp": {
+      "command": "npx",
+      "args": [
+        "-y", "@pcp/mcp-server",
+        "--profile", "~/.pcp/profile.json"
+      ]
+    }
+  }
+}`
+  },
+  {
+    label: 'Sign Profile',
+    language: 'CLI',
+    code: `$ pcp sign profile.pcp.json --key ~/.pcp/key.pem
+
+✓ Profile signed
+✓ Signature: 0x7f3a...
+✓ Verified identity`
+  },
+  {
+    label: 'Browser Extension',
+    language: 'Config',
+    code: `// Injects your personality into
+// ChatGPT, Claude, Perplexity
+
+const config = {
+  profile: "~/.pcp/profile.json",
+  platforms: ["chatgpt.com", "claude.ai"],
+  autoSync: true
+}`
+  }
+]
 
 // Copy button component
 function CopyButton({ text }: { text: string }) {
@@ -100,30 +86,34 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="group flex items-center gap-2 px-5 py-3 bg-primary/10 hover:bg-primary/20 border border-primary/30 transition-all duration-300"
+      className="flex items-center gap-1.5 px-2 py-1 text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
     >
       {copied ? (
         <>
-          <Check className="w-4 h-4 text-primary" strokeWidth={1.5} />
-          <span className="font-mono text-sm text-primary">Copied</span>
+          <Check className="w-3 h-3" strokeWidth={1.5} />
+          Copied
         </>
       ) : (
         <>
-          <Copy className="w-4 h-4 text-primary/60 group-hover:text-primary transition-colors" strokeWidth={1.5} />
-          <span className="font-mono text-sm text-primary/60 group-hover:text-primary transition-colors">Copy</span>
+          <Copy className="w-3 h-3" strokeWidth={1.5} />
+          Copy
         </>
       )}
     </button>
   )
 }
 
-export default function HomePage() {
-  const [mounted, setMounted] = useState(false)
+// Syntax highlighted code
+function CodeBlock({ code, language }: { code: string; language: string }) {
+  return (
+    <pre className="font-mono text-[13px] leading-relaxed text-muted-foreground whitespace-pre overflow-x-auto">
+      {code}
+    </pre>
+  )
+}
 
-  useEffect(() => {
-    const timer = requestAnimationFrame(() => setMounted(true))
-    return () => cancelAnimationFrame(timer)
-  }, [])
+export default function HomePage() {
+  const [activeTab, setActiveTab] = useState(0)
 
   return (
     <div className="min-h-screen flex flex-col bg-background relative">
@@ -132,117 +122,114 @@ export default function HomePage() {
 
       <Navigation />
 
-      <main className="flex-1 pt-20 md:pt-24">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden">
-          {/* Subtle grid background */}
-          <div className="absolute inset-0 archive-grid opacity-20" />
+      <main className="flex-1 pt-16 md:pt-20 relative z-10">
+        {/* Accent line */}
+        <div className="h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-          {/* Accent line */}
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-          <div className="relative max-w-4xl mx-auto px-6 py-20 md:py-32">
-            {/* Headline */}
-            <h1
-              className={cn(
-                "text-5xl md:text-6xl lg:text-7xl font-display font-light text-foreground mb-8 leading-[1.05] tracking-tight text-center transition-all duration-700",
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-            >
-              One file.
-              <br />
-              <span className="text-primary">Any AI.</span>
+        <div className="relative max-w-5xl mx-auto px-6 py-10 flex flex-col">
+          {/* Hero */}
+          <div className="text-center mb-10">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.1] tracking-tight">
+              Your personality, portable.
             </h1>
-
-            {/* Subheadline */}
-            <p
-              className={cn(
-                "text-lg md:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed text-center mb-16 font-light transition-all duration-700 delay-100",
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-            >
-              Your AI personality in a single JSON file.
-              Sovereign. Universal. Durable.
+            <p className="text-lg md:text-xl text-primary max-w-2xl mx-auto leading-relaxed">
+              One file. Any platform. Any future. Any AI.
             </p>
-
-            {/* CTA - npm install as hero */}
-            <div
-              className={cn(
-                "flex flex-col items-center gap-4 transition-all duration-700 delay-200",
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-            >
-              <div className="flex items-stretch">
-                <code className="font-mono text-base md:text-lg text-foreground bg-muted/30 px-6 py-3 border border-border/50 border-r-0">
-                  npm install @pcp/cli
-                </code>
-                <CopyButton text="npm install @pcp/cli" />
-              </div>
-
-              <Link
-                href="/extract"
-                className="font-mono text-xs text-muted-foreground/50 hover:text-primary transition-colors"
-              >
-                What is this?
-              </Link>
-            </div>
           </div>
-        </section>
 
-        {/* Code Preview - Offset, asymmetric */}
-        <section className="relative">
-          <div className="absolute -top-px left-1/2 -translate-x-1/2 w-32 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-
-          <div
-            className={cn(
-              "max-w-5xl mx-auto px-6 py-16 md:py-24 transition-all duration-700 delay-300",
-              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            )}
-          >
-            <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
-              {/* Left: Description - 2 cols */}
-              <div className="lg:col-span-2 lg:pt-8">
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  Your <code className="font-mono text-primary/80 bg-primary/5 px-1.5 py-0.5 text-sm">profile.pcp.json</code> captures
-                  voice patterns, domain expertise, and communication preferences.
-                  Import it into ChatGPT, Claude, or any future AI.
-                </p>
-                <ul className="space-y-3 text-sm text-muted-foreground/70">
-                  {[
-                    'Schema-validated',
-                    'Cryptographically signed',
-                    'Human-readable'
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="w-1 h-1 bg-primary/50 rounded-full mt-2 flex-shrink-0" />
-                      {item}
-                    </li>
+          {/* Code block - Node.js style */}
+          <div className="mb-10">
+            <div className="border border-border/50 bg-card/50 overflow-hidden">
+              {/* Tab bar */}
+              <div className="flex items-center justify-between border-b border-border/30 bg-muted/20 px-4">
+                <div className="flex items-center gap-1">
+                  {codeExamples.map((example, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setActiveTab(i)}
+                      className={`px-4 py-3 text-xs font-mono transition-colors ${
+                        activeTab === i
+                          ? 'text-primary border-b-2 border-primary'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {example.label}
+                    </button>
                   ))}
-                </ul>
+                </div>
+                <span className="text-xs font-mono text-muted-foreground/50">
+                  {codeExamples[activeTab].language}
+                </span>
               </div>
 
-              {/* Right: Code Preview - 3 cols, offset down */}
-              <div className="lg:col-span-3 relative group lg:ml-4">
-                <div className="absolute -inset-4 bg-gradient-to-br from-primary/5 via-transparent to-primary/5 blur-2xl group-hover:blur-3xl transition-all duration-500" />
-                <div className="relative border border-primary/30 bg-card/80 backdrop-blur-sm overflow-hidden group-hover:border-primary/50 transition-colors duration-300">
-                  {/* File header */}
-                  <div className="flex items-center justify-between px-5 py-3 border-b border-border/50 bg-muted/30">
-                    <div className="flex items-center gap-3">
-                      <FileJson className="w-4 h-4 text-primary" strokeWidth={1.5} />
-                      <span className="font-mono text-xs text-muted-foreground">profile.pcp.json</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-green-500/60 animate-pulse" />
-                      <span className="font-mono text-[10px] text-primary/60 uppercase tracking-wider">Valid</span>
-                    </div>
-                  </div>
-                  {/* Code content */}
-                  <HighlightedJSON />
+              {/* Code content */}
+              <div className="flex items-start justify-between p-5">
+                <div className="flex-1 overflow-x-auto">
+                  <CodeBlock
+                    code={codeExamples[activeTab].code}
+                    language={codeExamples[activeTab].language}
+                  />
+                </div>
+                <div className="ml-4 flex-shrink-0">
+                  <CopyButton text={codeExamples[activeTab].code} />
                 </div>
               </div>
             </div>
           </div>
-        </section>
+
+          {/* CTA */}
+          <div className="flex items-center justify-center mb-10">
+            <Link
+              href="/download"
+              className="group flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-black font-mono text-sm font-medium tracking-wide hover:shadow-[0_0_20px_rgba(201,168,108,0.4)] hover:scale-[1.02] transition-all duration-300"
+            >
+              <span>Get PCP</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" strokeWidth={2} />
+            </Link>
+          </div>
+
+          {/* Features */}
+          <div className="grid md:grid-cols-3 gap-8 md:gap-10 mb-8">
+            {/* Self-sovereign */}
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center border border-primary/20 bg-primary/5">
+                <Shield className="w-5 h-5 text-primary/60" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-mono text-xs uppercase tracking-wider text-foreground mb-2">
+                Self-sovereign
+              </h3>
+              <p className="text-sm text-muted-foreground/60 leading-relaxed">
+                Your identity lives in your files, not on someone else&apos;s servers.
+              </p>
+            </div>
+
+            {/* Tamper-proof */}
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center border border-primary/20 bg-primary/5">
+                <Lock className="w-5 h-5 text-primary/60" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-mono text-xs uppercase tracking-wider text-foreground mb-2">
+                Tamper-proof
+              </h3>
+              <p className="text-sm text-muted-foreground/60 leading-relaxed">
+                Cryptographically signed. Every profile is verifiable.
+              </p>
+            </div>
+
+            {/* Platform-agnostic */}
+            <div className="text-center">
+              <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center border border-primary/20 bg-primary/5">
+                <Globe className="w-5 h-5 text-primary/60" strokeWidth={1.5} />
+              </div>
+              <h3 className="font-mono text-xs uppercase tracking-wider text-foreground mb-2">
+                Platform-agnostic
+              </h3>
+              <p className="text-sm text-muted-foreground/60 leading-relaxed">
+                One file works across any system, present or future.
+              </p>
+            </div>
+          </div>
+        </div>
       </main>
 
       <Footer />

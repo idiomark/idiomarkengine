@@ -1,16 +1,17 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import {
-  Zap, ArrowRight, Star, Eye, Quote, ChevronLeft, ChevronRight,
-  Download, MessageSquare, ExternalLink, Sparkles, Wand2
+  Zap, ArrowRight, Star, Eye, Quote,
+  Download, MessageSquare, Wand2
 } from 'lucide-react'
 
 // Import all personalities from the database
-import { allPersonalities, getActiveCategories, getStats } from '@/lib/personalities'
+import { allPersonalities, getActiveCategories, getStats, getById } from '@/lib/personalities'
+import type { PersonalityProfile } from '@/lib/personalities/schema'
 
 // Categories that get classical frames (dignified figures)
 const classicalCategories = [
@@ -39,6 +40,10 @@ const comicCategories = [
   'Fairy Tale Characters',
   'Japanese Yokai',
   'Emojis',
+  'Literary Characters',
+  'Pirates',
+  'Folk Heroes',
+  'Arthurian Legends',
 ]
 
 // Frame style based on category
@@ -48,57 +53,105 @@ function getFrameStyle(category: string): 'classical' | 'comic' | 'zodiac' {
   return 'zodiac' // For zodiac signs, tarot, etc.
 }
 
-// Fisher-Yates shuffle for true randomness
-function shuffleArray<T>(array: T[]): T[] {
-  const shuffled = [...array]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
-  }
-  return shuffled
+// ============================================================================
+// STATIC FEATURED PROFILES - These characters have LOCAL images we know work
+// ============================================================================
+
+// Characters with verified local images
+const STATIC_FEATURED_IDS = [
+  'socrates',      // has socrates.jpg
+  'plato',         // has plato.jpg
+  'aristotle',     // has aristotle.jpg
+  'nietzsche',     // has nietzsche.jpg
+  'spinoza',       // has Spinoza.jpg
+  'confucius',     // has Confucius_Tang_Dynasty.jpg
+]
+
+const STATIC_COMIC_IDS = [
+  'fool', 'magician', 'high-priestess', 'empress', 'emperor',
+  'hierophant', 'lovers', 'chariot', 'strength', 'hermit',
+  'wheel-of-fortune', 'justice', 'hanged-man', 'death', 'temperance',
+  'devil', 'tower', 'star', 'moon', 'sun', 'judgement', 'world',
+]
+
+const STATIC_ZODIAC_IDS = [
+  'aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo',
+  'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces',
+]
+
+const STATIC_SCIENTIST_IDS = [
+  'einstein', 'newton', 'curie', 'tesla', 'galileo', 'lovelace', 'bohr',
+]
+
+const STATIC_HISTORICAL_IDS = [
+  'lincoln', 'washington', 'mansa-musa',
+]
+
+// Get profiles for static display, with fallback
+function getStaticProfiles(ids: string[]): PersonalityProfile[] {
+  return ids
+    .map(id => getById(allPersonalities, id))
+    .filter((p): p is PersonalityProfile => p !== undefined)
 }
 
-// Create a shuffled mix for variety - different each page load
-const shuffledProfiles = shuffleArray(allPersonalities)
-// Random showcase for SillyTavern card - different each load, prefer classical figures
-const tavernShowcasePool = allPersonalities.filter(p => getFrameStyle(p.category) === 'classical')
-const TAVERN_SHOWCASE = tavernShowcasePool[Math.floor(Math.random() * tavernShowcasePool.length)]
+// Map profile IDs to local image paths (when we have them downloaded)
+const LOCAL_IMAGE_MAP: Record<string, string> = {
+  // Philosophers
+  'socrates': '/images/personalities/philosophers/socrates.jpg',
+  'plato': '/images/personalities/philosophers/plato.jpg',
+  'aristotle': '/images/personalities/philosophers/aristotle.jpg',
+  'nietzsche': '/images/personalities/philosophers/nietzsche.jpg',
+  'spinoza': '/images/personalities/philosophers/Spinoza.jpg',
+  'confucius': '/images/personalities/philosophers/Confucius_Tang_Dynasty.jpg',
+  // Scientists
+  'einstein': '/images/personalities/scientists/Albert_Einstein_1947.jpg',
+  'newton': '/images/personalities/scientists/GodfreyKneller-IsaacNewton-1689.jpg',
+  'curie': '/images/personalities/scientists/Marie_Curie_c._1920s.jpg',
+  'tesla': '/images/personalities/scientists/Tesla_circa_1890.jpeg',
+  'galileo': '/images/personalities/scientists/Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg',
+  'lovelace': '/images/personalities/scientists/Ada_Lovelace_portrait.jpg',
+  'bohr': '/images/personalities/scientists/Niels_Bohr.jpg',
+  // Historical
+  'lincoln': '/images/personalities/historical-icons/Abraham_Lincoln_O-77_matte_collodion_print.jpg',
+  'washington': '/images/personalities/historical-icons/Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg',
+  'mansa-musa': '/images/personalities/historical-icons/Mansa_Musa.jpg',
+}
+
+// Get the best available image URL for a profile
+function getBestImage(profile: PersonalityProfile): string {
+  // Check if we have a local image
+  const localPath = LOCAL_IMAGE_MAP[profile.id]
+  if (localPath) {
+    return localPath
+  }
+  // Fall back to the remote URL
+  return profile.image
+}
+
+// Static profiles - no randomness
+const staticFeatured = getStaticProfiles(STATIC_FEATURED_IDS)
+const staticComic = getStaticProfiles(STATIC_COMIC_IDS)
+const staticZodiac = getStaticProfiles(STATIC_ZODIAC_IDS)
+const staticScientists = getStaticProfiles(STATIC_SCIENTIST_IDS)
+const staticHistorical = getStaticProfiles(STATIC_HISTORICAL_IDS)
+
+// For legacy compatibility
+const shuffledProfiles = staticFeatured.length > 0 ? staticFeatured : allPersonalities
+const TAVERN_SHOWCASE = staticScientists[0] || allPersonalities[0]
 
 export default function FunLandingPage() {
   const [mounted, setMounted] = useState(false)
   const [activeProfile, setActiveProfile] = useState(() => Math.floor(Math.random() * shuffledProfiles.length))
-  const [carouselOffset, setCarouselOffset] = useState(0)
-  const [hoveredProfile, setHoveredProfile] = useState<number | null>(null)
-  const carouselRef = useRef<HTMLDivElement>(null)
 
   const stats = getStats(allPersonalities)
   const categories = getActiveCategories(allPersonalities)
   const current = shuffledProfiles[activeProfile]
   const frameStyle = getFrameStyle(current?.category || '')
 
-  // Group profiles by frame style for sections - use shuffledProfiles (stable, shuffled once)
-  const classicalProfiles = shuffledProfiles.filter(p => getFrameStyle(p.category) === 'classical')
-  const comicProfiles = shuffledProfiles.filter(p => getFrameStyle(p.category) === 'comic')
-  const zodiacProfiles = shuffledProfiles.filter(p => getFrameStyle(p.category) === 'zodiac')
-
-  // Helper to find index in shuffled array
-  const findShuffledIndex = (profileId: string) => shuffledProfiles.findIndex(p => p.id === profileId)
-
   useEffect(() => {
     const timer = requestAnimationFrame(() => setMounted(true))
     return () => cancelAnimationFrame(timer)
   }, [])
-
-  const scrollCarousel = (direction: 'left' | 'right') => {
-    if (carouselRef.current) {
-      const scrollAmount = 400
-      const newOffset = direction === 'left'
-        ? carouselOffset + scrollAmount
-        : carouselOffset - scrollAmount
-      carouselRef.current.scrollTo({ left: -newOffset, behavior: 'smooth' })
-      setCarouselOffset(newOffset)
-    }
-  }
 
   return (
     <div className="min-h-screen bg-[#0A0A0C] text-[#E8E4DC] font-serif relative overflow-hidden">
@@ -277,73 +330,22 @@ export default function FunLandingPage() {
           </div>
         </section>
 
-        {/* Carousel Section - Classical Gallery */}
-        <section className="relative py-20 border-t border-[#C9A86C]/10">
-          <div className="max-w-7xl mx-auto px-8 mb-8">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-2">The Classical Gallery</p>
-                <h3 className="text-2xl font-serif">Dignified Minds Through History</h3>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => scrollCarousel('left')}
-                  className="p-3 border border-[#C9A86C]/30 text-[#C9A86C] hover:border-[#C9A86C]/60 transition-colors"
-                  aria-label="Scroll left"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={() => scrollCarousel('right')}
-                  className="p-3 border border-[#C9A86C]/30 text-[#C9A86C] hover:border-[#C9A86C]/60 transition-colors"
-                  aria-label="Scroll right"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Horizontal carousel */}
-          <div
-            ref={carouselRef}
-            className="flex gap-6 overflow-x-auto px-8 pb-4 scrollbar-hide"
-            style={{ scrollSnapType: 'x mandatory' }}
-          >
-            {classicalProfiles.slice(0, 20).map((profile, index) => (
-              <div
-                key={profile.id}
-                className="flex-shrink-0 group"
-                style={{ scrollSnapAlign: 'start' }}
-                onMouseEnter={() => setHoveredProfile(index)}
-                onMouseLeave={() => setHoveredProfile(null)}
-              >
-                <MiniClassicalFrame
-                  profile={profile}
-                  isActive={hoveredProfile === index}
-                  onClick={() => setActiveProfile(findShuffledIndex(profile.id))}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Comic Gallery Section */}
+        {/* Comic Gallery Section - Using Tarot as they all have images */}
         <section className="relative py-20 border-t border-[#C9A86C]/10 bg-[#0C0C10]">
           <div className="max-w-7xl mx-auto px-8 mb-8">
             <div>
-              <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-2">The Pop Archive</p>
-              <h3 className="text-2xl font-serif">Characters That Shaped Culture</h3>
+              <p className="text-xs text-[#8B8578] tracking-[0.3em] uppercase mb-2">The Tarot Gallery</p>
+              <h3 className="text-2xl font-serif">Major Arcana</h3>
             </div>
           </div>
 
-          {/* Grid layout for comic characters */}
-          <div className="max-w-7xl mx-auto px-8 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {comicProfiles.slice(0, 12).map((profile) => (
+          {/* Grid layout for tarot characters */}
+          <div className="max-w-7xl mx-auto px-8 grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+            {staticComic.slice(0, 22).map((profile) => (
               <MiniComicFrame
                 key={profile.id}
                 profile={profile}
-                onClick={() => setActiveProfile(findShuffledIndex(profile.id))}
+                onClick={() => setActiveProfile(0)}
               />
             ))}
           </div>
@@ -404,27 +406,30 @@ export default function FunLandingPage() {
             <h3 className="text-2xl font-serif">The Zodiac Collection</h3>
           </div>
 
-          <div className="max-w-7xl mx-auto px-8 grid grid-cols-3 md:grid-cols-6 lg:grid-cols-12 gap-3">
-            {zodiacProfiles.filter(p => p.category.includes('Zodiac')).slice(0, 24).map((profile) => (
-              <div
+          <div className="max-w-7xl mx-auto px-8 grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-3">
+            {staticZodiac.map((profile) => (
+              <button
                 key={profile.id}
-                onClick={() => setActiveProfile(findShuffledIndex(profile.id))}
+                onClick={() => setActiveProfile(0)}
                 className="group cursor-pointer text-center"
               >
                 <div
-                  className="aspect-square border border-[#C9A86C]/20 flex items-center justify-center mb-2 group-hover:border-[#C9A86C]/50 transition-all group-hover:scale-105"
+                  className="aspect-square border border-[#C9A86C]/20 overflow-hidden mb-2 group-hover:border-[#C9A86C]/50 transition-all group-hover:scale-105"
                   style={{
-                    background: `radial-gradient(circle at 50% 50%, ${profile.color}10 0%, transparent 70%)`
+                    background: `radial-gradient(circle at 50% 50%, ${profile.color}15 0%, transparent 70%)`
                   }}
                 >
-                  <span className="text-2xl font-serif" style={{ color: profile.color }}>
-                    {profile.shortName.charAt(0)}
-                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={getBestImage(profile)}
+                    alt={profile.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="text-[10px] text-[#8B8578] group-hover:text-[#C9A86C] transition-colors">
                   {profile.shortName}
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </section>
@@ -507,7 +512,7 @@ function ClassicalFrame({ profile, mounted }: { profile: any; mounted: boolean }
         {/* Image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={profile?.image}
+          src={getBestImage(profile)}
           alt={profile?.name}
           className="w-full h-full object-cover"
           style={{
@@ -568,7 +573,7 @@ function ComicFrame({ profile, mounted }: { profile: any; mounted: boolean }) {
         {/* Image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={profile?.image}
+          src={getBestImage(profile)}
           alt={profile?.name}
           className="w-full h-full object-cover"
           style={{
@@ -658,60 +663,6 @@ function ZodiacFrame({ profile, mounted }: { profile: any; mounted: boolean }) {
   )
 }
 
-// Mini classical frame for carousel
-function MiniClassicalFrame({
-  profile,
-  isActive,
-  onClick
-}: {
-  profile: any
-  isActive: boolean
-  onClick: () => void
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={cn(
-        "relative group text-left transition-all duration-300",
-        isActive && "scale-105"
-      )}
-    >
-      {/* Mini frame */}
-      <div className="relative w-32 h-40 overflow-hidden">
-        {/* Frame borders */}
-        <div className="absolute inset-0 border-2 border-[#C9A86C]/30 z-10 transition-colors group-hover:border-[#C9A86C]/60" />
-        <div className="absolute inset-1 border border-[#C9A86C]/10 z-10" />
-
-        {/* Corner accents */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#C9A86C]/50 z-20" />
-        <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-[#C9A86C]/50 z-20" />
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-[#C9A86C]/50 z-20" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#C9A86C]/50 z-20" />
-
-        {/* Image */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={profile.image}
-          alt={profile.name}
-          className="w-full h-full object-cover transition-transform group-hover:scale-110"
-          style={{ filter: 'sepia(10%)' }}
-        />
-
-        {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/80 to-transparent z-20" />
-      </div>
-
-      {/* Info below */}
-      <div className="mt-2 px-1">
-        <div className="text-xs font-serif truncate" style={{ color: profile.color }}>
-          {profile.shortName}
-        </div>
-        <div className="text-[10px] text-[#8B8578] truncate">{profile.era}</div>
-      </div>
-    </button>
-  )
-}
-
 // Mini comic frame
 function MiniComicFrame({ profile, onClick }: { profile: any; onClick: () => void }) {
   return (
@@ -730,7 +681,7 @@ function MiniComicFrame({ profile, onClick }: { profile: any; onClick: () => voi
         {/* Image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={profile.image}
+          src={getBestImage(profile)}
           alt={profile.name}
           className="w-full h-full object-cover transition-all group-hover:scale-110 group-hover:saturate-125"
           style={{ filter: 'contrast(1.1)' }}
@@ -781,7 +732,7 @@ function TavernCardPreview({ profile }: { profile: any }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={profile.image}
+                  src={getBestImage(profile)}
                   alt={profile.name}
                   className="w-full h-full object-cover"
                 />

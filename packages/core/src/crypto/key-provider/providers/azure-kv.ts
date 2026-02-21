@@ -121,8 +121,8 @@ export class AzureKVProvider implements KeyProvider {
           )
         : new DefaultAzureCredential()
 
-      this.keyClient = new KeyClient(this.config.vaultUrl, credential)
-      return this.keyClient
+      this.keyClient = new KeyClient(this.config.vaultUrl, credential) as any
+      return this.keyClient!
     } catch (error) {
       throw new Error(
         `Failed to load Azure Key Vault client. ` +
@@ -140,8 +140,8 @@ export class AzureKVProvider implements KeyProvider {
     const keyClient = await this.getKeyClient()
 
     try {
-      const { getCryptographyClient } = await import('@azure/keyvault-keys')
-      const cryptoClient = await keyClient.getCryptographyClient(keyName)
+      // getCryptographyClient is on KeyClient instance
+      const cryptoClient = await (keyClient as any).getCryptographyClient(keyName)
       this.cryptoClients.set(keyName, cryptoClient)
       return cryptoClient
     } catch (error) {
@@ -335,7 +335,7 @@ export class AzureKVProvider implements KeyProvider {
         hsmBacked: true,
         extractable: false,
         createdAt: new Date(),
-        usage: key.keyOperations as KeyUsage[] || ['sign', 'verify'],
+        usage: (key as any).keyOperations || ['sign', 'verify'],
         metadata: {
           keyId: key.key.kid
         }
