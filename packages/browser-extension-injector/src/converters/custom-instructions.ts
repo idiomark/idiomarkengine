@@ -19,7 +19,6 @@ export function pcpToCustomInstructions(
 ): string | string[] {
   const personality = profile.personality
   const config = PLATFORM_CONFIGS[platform]
-  const maxLength = config.maxPromptLength
 
   // Build "About You" section from domains and knowledge.topics
   const aboutYou = buildAboutYouSection(personality)
@@ -28,12 +27,17 @@ export function pcpToCustomInstructions(
   const howToRespond = buildHowToRespondSection(personality)
 
   // For ChatGPT with split fields, return array
+  // Each field has a 1500 character limit
   if (platform === 'chatgpt' && splitFields) {
     return [
       truncateToFit(aboutYou, 1500),
       truncateToFit(howToRespond, 1500)
     ]
   }
+
+  // For ChatGPT combined format, use 3000 character limit (sum of both field limits)
+  // For other platforms, use their configured max prompt length
+  const maxLength = platform === 'chatgpt' ? 3000 : config.maxPromptLength
 
   // For all other platforms, combine into single string
   const combined = `${aboutYou}\n\n${howToRespond}`
