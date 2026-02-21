@@ -16,6 +16,22 @@ console.log('[PCP Injector] Background service worker loaded')
 const storage = new StorageManager()
 
 /**
+ * Message type constant for content script injection
+ */
+export const INJECT_MESSAGE_TYPE = 'PCP_INJECT' as const
+
+/**
+ * Extract a unique profile ID from a PCP profile
+ * Uses identity.id if available, otherwise falls back to metadata.created_at
+ *
+ * @param profile - The profile to extract ID from
+ * @returns The profile's unique identifier
+ */
+function getProfileId(profile: PCPProfile): string {
+  return profile.identity?.id || profile.metadata.created_at
+}
+
+/**
  * Message types supported by the background service worker
  */
 export type MessageType =
@@ -147,7 +163,7 @@ export interface InjectIntoTabResponse {
  * Message sent to content script for injection
  */
 export interface PCPInjectMessage {
-  type: 'PCP_INJECT'
+  type: typeof INJECT_MESSAGE_TYPE
   profile: PCPProfile
 }
 
@@ -188,7 +204,7 @@ chrome.runtime.onMessage.addListener(
 
           case 'ADD_PROFILE': {
             await storage.addProfile(message.profile)
-            const profileId = message.profile.identity?.id || message.profile.metadata.created_at
+            const profileId = getProfileId(message.profile)
             response = {
               success: true,
               data: { profileId } satisfies AddProfileResponse
@@ -199,7 +215,7 @@ chrome.runtime.onMessage.addListener(
           case 'DELETE_PROFILE': {
             const deleted = await storage.deleteProfile(message.profileId)
             response = {
-              success: true,
+              success: deleted,
               data: { deleted } satisfies DeleteProfileResponse
             }
             break
@@ -272,7 +288,7 @@ async function injectIntoTab(tabId: number, profileId?: string): Promise<InjectI
     // Get specific profile
     const profiles = await storage.getProfiles()
     profile = profiles.find(
-      (p) => (p.identity?.id || p.metadata.created_at) === profileId
+      (p) => getProfileId(p) === profileId
     ) || null
 
     if (!profile) {
@@ -298,13 +314,13 @@ async function injectIntoTab(tabId: number, profileId?: string): Promise<InjectI
   const platform = detectPlatform(tab.url || '')
 
   // Record the injection
-  const finalProfileId = profile.identity?.id || profile.metadata.created_at
+  const finalProfileId = getProfileId(profile)
   await storage.recordInjection(platform, finalProfileId)
 
   // Send injection message to content script
   try {
     await chrome.tabs.sendMessage(tabId, {
-      type: 'PCP_INJECT',
+      type: INJECT_MESSAGE_TYPE,
       profile
     } satisfies PCPInjectMessage)
 
