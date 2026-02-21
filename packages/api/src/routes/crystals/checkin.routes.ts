@@ -34,7 +34,7 @@ async function initializeDefaultRules() {
 
   // Forum post reward
   await ruleStorage.createRule({
-    eventType: 'forum.post',
+    eventType: 'forum.post_created',
     crystalType: 'sparkle',
     amount: 25,
     multiplier: 1.0,
@@ -43,9 +43,54 @@ async function initializeDefaultRules() {
 
   // Daily check-in reward (handled by checkin service, but add here for event tracking)
   await ruleStorage.createRule({
-    eventType: 'daily.checkin',
+    eventType: 'user.daily_checkin',
     crystalType: 'sparkle',
     amount: 10,
+    multiplier: 1.0,
+    isActive: true
+  })
+
+  // PCP creation reward
+  await ruleStorage.createRule({
+    eventType: 'pcp.created',
+    crystalType: 'crystal',
+    amount: 50,
+    multiplier: 1.0,
+    isActive: true
+  })
+
+  // Activity contribution reward
+  await ruleStorage.createRule({
+    eventType: 'activity.contribution',
+    crystalType: 'sparkle',
+    amount: 15,
+    multiplier: 1.0,
+    isActive: true
+  })
+
+  // Activity achievement reward
+  await ruleStorage.createRule({
+    eventType: 'activity.achievement',
+    crystalType: 'crystal',
+    amount: 10,
+    multiplier: 1.0,
+    isActive: true
+  })
+
+  // Activity milestone reward
+  await ruleStorage.createRule({
+    eventType: 'activity.milestone',
+    crystalType: 'prism',
+    amount: 1,
+    multiplier: 1.0,
+    isActive: true
+  })
+
+  // Cloud adapter connected reward
+  await ruleStorage.createRule({
+    eventType: 'cloud.adapter_connected',
+    crystalType: 'sparkle',
+    amount: 25,
     multiplier: 1.0,
     isActive: true
   })

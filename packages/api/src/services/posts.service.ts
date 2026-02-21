@@ -5,18 +5,7 @@
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify';
-import { awardCrystals } from '../../crystals/dist/events/emitter.js';
-
-// Lazy import crystal engine to avoid circular dependency
-let crystalEngine: any = null;
-function getCrystalEngine() {
-  if (!crystalEngine) {
-    // Import dynamically to avoid initialization order issues
-    const crystalsModule = require('../routes/crystals/checkin.routes');
-    crystalEngine = crystalsModule.crystalEngine;
-  }
-  return crystalEngine;
-}
+import { emitCrystalEvent } from '@pcp/crystals/events/emitter';
 
 export interface Post {
   id: string;
@@ -166,8 +155,7 @@ export class PostsService {
 
       // Award crystals for new forum post
       try {
-        const engine = getCrystalEngine();
-        await awardCrystals(engine, 'forum.post', userId, {
+        emitCrystalEvent('forum.post_created', userId, {
           platform: body.platform,
           postId: newPost.id,
           timestamp: new Date()
@@ -514,8 +502,7 @@ export class PostsService {
 
             // Award crystals for new forum post in bulk
             try {
-              const engine = getCrystalEngine();
-              await awardCrystals(engine, 'forum.post', userId, {
+              emitCrystalEvent('forum.post_created', userId, {
                 platform: post.platform,
                 timestamp: new Date()
               });

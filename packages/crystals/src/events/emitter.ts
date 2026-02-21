@@ -15,6 +15,9 @@ export type CrystalEventType =
   | 'contributor.pr_merged'
   | 'pcp.created'
   | 'cloud.adapter_connected'
+  | 'activity.contribution'
+  | 'activity.achievement'
+  | 'activity.milestone'
 
 /**
  * Crystal event structure

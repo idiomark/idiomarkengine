@@ -6,6 +6,7 @@
  */
 
 import { FastifyRequest } from 'fastify';
+import { emitCrystalEvent } from '@pcp/crystals/events/emitter';
 
 // ============================================================================
 // Types
@@ -74,7 +75,32 @@ export class ActivityService {
       ]
     );
 
-    return result.rows[0];
+    const recordedEvent = result.rows[0];
+
+    // Award crystals for certain activity types
+    // Skip for 'social' type to avoid double-counting with forum posts
+    if (event.eventType !== 'social') {
+      try {
+        // Map activity event types to crystal event types
+        const crystalEventType = event.eventType === 'contribution'
+          ? 'activity.contribution'
+          : event.eventType === 'achievement'
+          ? 'activity.achievement'
+          : 'activity.milestone';
+
+        emitCrystalEvent(crystalEventType as any, event.userId, {
+          activityId: recordedEvent.id,
+          eventType: event.eventType,
+          points: event.points,
+          timestamp: new Date()
+        });
+      } catch (error) {
+        // Log but don't fail the activity recording
+        console.error('Failed to award activity crystals:', error);
+      }
+    }
+
+    return recordedEvent;
   }
 
   /**
