@@ -3,6 +3,7 @@
 import { Command } from 'commander'
 import chalk from 'chalk'
 import { extract } from './commands/extract'
+import { clone } from './commands/clone'
 import { extractDeveloper } from './commands/extract-developer'
 import { validate } from './commands/validate'
 import { serve } from './commands/serve'
@@ -163,6 +164,17 @@ registerAdapterCommands(program)
 
 // Register projection adapter commands
 registerProjectionAdapterCommands(program)
+
+// Clone command
+program
+  .command('clone <source>')
+  .description('Clone personality from various sources (@user, github:user, URL)')
+  .option('-g, --github', 'Include GitHub data')
+  .option('-t, --twitter', 'Include Twitter data')
+  .option('-o, --output <file>', 'Output file path')
+  .option('-s, --sample-size <number>', 'Number of posts to analyze', '1000')
+  .option('-v, --verbose', 'Verbose output')
+  .action(clone)
 
 // Parse arguments
 program.parse()
