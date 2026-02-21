@@ -148,7 +148,7 @@ async function buildServer() {
   try {
     await initDatabase(server.pg);
   } catch (error) {
-    server.log.error('Failed to initialize database tables:', error);
+    server.log.error({ error }, 'Failed to initialize database tables');
     // Continue anyway - tables might already exist
   }
 
@@ -158,7 +158,7 @@ async function buildServer() {
       initGuestSessionStore(server.redis);
       server.log.info('Guest session store initialized with Redis');
     } catch (error) {
-      server.log.warn('Failed to initialize Redis guest session store:', error);
+      server.log.warn({ error }, 'Failed to initialize Redis guest session store');
     }
   } else {
     server.log.info('Guest session store using in-memory fallback');
@@ -170,7 +170,7 @@ async function buildServer() {
       initGuestRateLimitStore(server.redis);
       server.log.info('Guest rate limit store initialized with Redis');
     } catch (error) {
-      server.log.warn('Failed to initialize Redis rate limit store:', error);
+      server.log.warn({ error }, 'Failed to initialize Redis rate limit store');
     }
   } else {
     server.log.info('Guest rate limit store using in-memory fallback');

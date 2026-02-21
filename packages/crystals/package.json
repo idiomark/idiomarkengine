@@ -9,27 +9,48 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./types": {
       "types": "./dist/types.d.ts",
-      "import": "./dist/types.js"
+      "import": "./dist/types.js",
+      "default": "./dist/types.js"
     },
     "./wallet": {
       "types": "./dist/wallet/index.d.ts",
-      "import": "./dist/wallet/index.js"
+      "import": "./dist/wallet/index.js",
+      "default": "./dist/wallet/index.js"
     },
     "./ledger": {
       "types": "./dist/ledger/index.d.ts",
-      "import": "./dist/ledger/index.js"
+      "import": "./dist/ledger/index.js",
+      "default": "./dist/ledger/index.js"
     },
     "./streaks": {
       "types": "./dist/streaks/index.d.ts",
-      "import": "./dist/streaks/index.js"
+      "import": "./dist/streaks/index.js",
+      "default": "./dist/streaks/index.js"
+    },
+    "./events/emitter": {
+      "types": "./dist/events/emitter.d.ts",
+      "import": "./dist/events/emitter.js",
+      "default": "./dist/events/emitter.js"
+    },
+    "./transfer": {
+      "types": "./dist/transfer/index.d.ts",
+      "import": "./dist/transfer/index.js",
+      "default": "./dist/transfer/index.js"
+    },
+    "./rules": {
+      "types": "./dist/rules/index.d.ts",
+      "import": "./dist/rules/index.js",
+      "default": "./dist/rules/index.js"
     },
     "./dist/*": {
       "types": "./dist/*.d.ts",
-      "import": "./dist/*.js"
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
     }
   },
   "scripts": {

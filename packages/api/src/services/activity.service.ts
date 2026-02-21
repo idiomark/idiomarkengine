@@ -6,7 +6,7 @@
  */
 
 import { FastifyRequest } from 'fastify';
-import { emitCrystalEvent } from '@pcp/crystals/events/emitter';
+import { emitCrystalEvent } from '@pcp/crystals';
 
 // ============================================================================
 // Types

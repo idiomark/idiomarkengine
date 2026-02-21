@@ -5,7 +5,7 @@
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify';
-import { emitCrystalEvent } from '@pcp/crystals/events/emitter';
+import { emitCrystalEvent } from '@pcp/crystals';
 
 export interface Post {
   id: string;

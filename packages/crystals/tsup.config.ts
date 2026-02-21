@@ -9,6 +9,7 @@ export default defineConfig({
     'streaks/index': 'src/streaks/index.ts',
     'events/emitter': 'src/events/emitter.ts',
     'transfer/index': 'src/transfer/index.ts',
+    'rules/index': 'src/rules/index.ts',
   },
   format: ['esm'],
   target: 'es2022',

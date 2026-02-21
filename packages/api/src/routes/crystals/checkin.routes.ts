@@ -3,7 +3,7 @@ import { CrystalWallet, InMemoryWalletStorage } from '@pcp/crystals/wallet'
 import { CrystalLedger, InMemoryLedgerStorage } from '@pcp/crystals/ledger'
 import { CheckinService, DailyCheckin, InMemoryStreakStorage } from '@pcp/crystals/streaks'
 import { CrystalRulesEngine, InMemoryRuleStorage } from '@pcp/crystals/rules'
-import { emitCrystalEvent } from '@pcp/crystals/events/emitter'
+import { emitCrystalEvent } from '@pcp/crystals'
 
 // In-memory stores (TODO: replace with real database storage)
 const walletStorage = new InMemoryWalletStorage()
