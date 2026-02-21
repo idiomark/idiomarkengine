@@ -18,6 +18,8 @@ import { registerProjectionAdapterCommands } from './commands/projection-adapter
 import { verifyCommand } from './commands/verify'
 import { whoami } from './commands/whoami'
 import { doctor } from './commands/doctor'
+import { diff } from './commands/diff'
+import { merge } from './commands/merge'
 
 const program = new Command()
 
@@ -201,6 +203,20 @@ program
   .option('-s, --sample-size <number>', 'Number of posts to analyze', '1000')
   .option('-v, --verbose', 'Verbose output')
   .action(clone)
+
+// Diff command
+program
+  .command('diff <file1> <file2>')
+  .description('Compare two PCP personalities side-by-side')
+  .action(diff)
+
+// Merge command
+program
+  .command('merge <files...>')
+  .description('Merge multiple PCP personalities into one')
+  .option('-w, --weights <numbers...>', 'Weights for each personality (equal if not specified)')
+  .option('-o, --output <file>', 'Output file path', 'merged.pcp')
+  .action((files, options) => merge(files, options))
 
 // Parse arguments
 program.parse()
