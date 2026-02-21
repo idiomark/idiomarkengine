@@ -8,6 +8,7 @@ export default defineConfig({
     'ledger/index': 'src/ledger/index.ts',
     'streaks/index': 'src/streaks/index.ts',
     'events/emitter': 'src/events/emitter.ts',
+    'transfer/index': 'src/transfer/index.ts',
   },
   format: ['esm'],
   target: 'es2022',
