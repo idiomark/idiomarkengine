@@ -58,15 +58,15 @@ export class StorageManager {
    * @returns Promise resolving to the active PCPProfile or null if none is set
    */
   async getActiveProfile(): Promise<PCPProfile | null> {
-    const data = await this.storage.get('activeProfileId')
+    // Fetch both values in a single call to avoid race condition
+    const data = await this.storage.get(['activeProfileId', 'profiles'])
     const activeProfileId = (data.activeProfileId as string | null) || null
+    const profiles = (data.profiles as PCPProfile[]) || []
 
     if (!activeProfileId) {
       return null
     }
 
-    const profilesData = await this.storage.get('profiles')
-    const profiles = (profilesData.profiles as PCPProfile[]) || []
     return findProfileById(profiles, activeProfileId) || null
   }
 
@@ -129,12 +129,20 @@ export class StorageManager {
   /**
    * Delete a profile by ID
    * @param profileId - The ID of the profile to delete (identity.id or metadata.created_at)
+   * @returns Promise resolving to true if profile was deleted, false if not found
    */
-  async deleteProfile(profileId: string): Promise<void> {
+  async deleteProfile(profileId: string): Promise<boolean> {
     const profiles = await this.getProfiles()
+    const initialLength = profiles.length
     const filteredProfiles = profiles.filter((profile) => getProfileId(profile) !== profileId)
 
+    if (filteredProfiles.length === initialLength) {
+      // Profile not found
+      return false
+    }
+
     await this.storage.set({ profiles: filteredProfiles })
+    return true
   }
 
   /**
@@ -149,8 +157,18 @@ export class StorageManager {
   /**
    * Set the active profile ID
    * @param profileId - The profile ID to set as active, or null to clear
+   * @throws Error if profileId is not null and profile doesn't exist
    */
   async setActiveProfileId(profileId: string | null): Promise<void> {
+    // Validate that profile exists when setting a non-null ID
+    if (profileId !== null) {
+      const profiles = await this.getProfiles()
+      const profileExists = findProfileById(profiles, profileId)
+      if (!profileExists) {
+        throw new Error(`Profile with ID ${profileId} does not exist`)
+      }
+    }
+
     await this.storage.set({ activeProfileId: profileId })
   }
 
@@ -180,7 +198,8 @@ export class StorageManager {
     const history = (data.injectionHistory as InjectionRecord[]) || []
 
     // Sort by timestamp to ensure chronological order
-    return history.sort((a, b) => a.timestamp - b.timestamp)
+    // Use spread to avoid mutating the original array
+    return [...history].sort((a, b) => a.timestamp - b.timestamp)
   }
 
   /**

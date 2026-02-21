@@ -6,7 +6,7 @@ import type { Platform } from '../types/platform'
 import { DEFAULT_STORAGE } from '../types/storage'
 
 // Mock profile for testing
-export const mockProfile: PCPProfile = {
+const mockProfile: PCPProfile = {
   format: 'PCPv1',
   protocol_version: '1.0.0',
   metadata: {
@@ -42,7 +42,7 @@ export const mockProfile: PCPProfile = {
 }
 
 // Mock profile without identity.id
-export const mockProfileNoId: PCPProfile = {
+const mockProfileNoId: PCPProfile = {
   format: 'PCPv1',
   protocol_version: '1.0.0',
   metadata: {
@@ -216,6 +216,17 @@ describe('StorageManager', () => {
       const profile = await manager.getActiveProfile()
       expect(profile).toEqual(mockProfileNoId)
     })
+
+    it('should fetch both values in a single call to avoid race condition', async () => {
+      mockStorage.set('profiles', [mockProfile])
+      mockStorage.set('activeProfileId', 'test-123')
+      const manager = new StorageManager()
+      await manager.getActiveProfile()
+
+      // Should only call storage.get once with both keys
+      expect(mockChrome.storage.local.get).toHaveBeenCalledTimes(1)
+      expect(mockChrome.storage.local.get).toHaveBeenCalledWith(['activeProfileId', 'profiles'])
+    })
   })
 
   describe('getProfiles', () => {
@@ -279,36 +290,40 @@ describe('StorageManager', () => {
   })
 
   describe('deleteProfile', () => {
-    it('should remove profile by ID', async () => {
+    it('should remove profile by ID and return true', async () => {
       mockStorage.set('profiles', [mockProfile, mockProfileNoId])
       const manager = new StorageManager()
-      await manager.deleteProfile('test-123')
+      const result = await manager.deleteProfile('test-123')
       const profiles = await manager.getProfiles()
+      expect(result).toBe(true)
       expect(profiles).toHaveLength(1)
       expect(profiles[0]).toEqual(mockProfileNoId)
     })
 
-    it('should handle deleting non-existent profile gracefully', async () => {
+    it('should return false when deleting non-existent profile', async () => {
       mockStorage.set('profiles', [mockProfile])
       const manager = new StorageManager()
-      await manager.deleteProfile('non-existent')
+      const result = await manager.deleteProfile('non-existent')
       const profiles = await manager.getProfiles()
+      expect(result).toBe(false)
       expect(profiles).toEqual([mockProfile])
     })
 
     it('should use identity.id to delete profile', async () => {
       mockStorage.set('profiles', [mockProfile])
       const manager = new StorageManager()
-      await manager.deleteProfile('test-123')
+      const result = await manager.deleteProfile('test-123')
       const profiles = await manager.getProfiles()
+      expect(result).toBe(true)
       expect(profiles).toHaveLength(0)
     })
 
     it('should use metadata.created_at to delete profile when identity.id is missing', async () => {
       mockStorage.set('profiles', [mockProfileNoId])
       const manager = new StorageManager()
-      await manager.deleteProfile('2026-02-21T00:00:00Z')
+      const result = await manager.deleteProfile('2026-02-21T00:00:00Z')
       const profiles = await manager.getProfiles()
+      expect(result).toBe(true)
       expect(profiles).toHaveLength(0)
     })
   })
@@ -330,6 +345,7 @@ describe('StorageManager', () => {
 
   describe('setActiveProfileId', () => {
     it('should set the active profile ID', async () => {
+      mockStorage.set('profiles', [mockProfile])
       const manager = new StorageManager()
       await manager.setActiveProfileId('test-123')
       const activeId = await manager.getActiveProfileId()
@@ -343,6 +359,20 @@ describe('StorageManager', () => {
       await manager.setActiveProfileId(null)
       const activeId = await manager.getActiveProfileId()
       expect(activeId).toBeNull()
+    })
+
+    it('should throw error when setting non-existent profile ID', async () => {
+      mockStorage.set('profiles', [mockProfile])
+      const manager = new StorageManager()
+      await expect(manager.setActiveProfileId('non-existent')).rejects.toThrow('Profile with ID non-existent does not exist')
+    })
+
+    it('should validate profile exists before setting active profile', async () => {
+      mockStorage.set('profiles', [mockProfile])
+      const manager = new StorageManager()
+      await manager.setActiveProfileId('test-123')
+      const activeId = await manager.getActiveProfileId()
+      expect(activeId).toBe('test-123')
     })
   })
 
@@ -401,6 +431,90 @@ describe('StorageManager', () => {
       expect(history[0].timestamp).toBe(timestamp)
       expect(history[1].timestamp).toBe(timestamp + 1000)
       expect(history[2].timestamp).toBe(timestamp + 2000)
+    })
+
+    it('should not mutate the original array', async () => {
+      const timestamp = Date.now()
+      const originalHistory = [
+        { platform: 'chatgpt', profileId: 'test-456', timestamp: timestamp + 2000 },
+        { platform: 'claude', profileId: 'test-123', timestamp: timestamp + 1000 }
+      ]
+      mockStorage.set('injectionHistory', originalHistory)
+
+      const manager = new StorageManager()
+      const history = await manager.getInjectionHistory()
+
+      // Original should remain unsorted
+      expect(originalHistory[0].platform).toBe('chatgpt')
+      expect(originalHistory[1].platform).toBe('claude')
+
+      // Returned history should be sorted
+      expect(history[0].platform).toBe('claude')
+      expect(history[1].platform).toBe('chatgpt')
+    })
+  })
+
+  describe('getSettings', () => {
+    it('should return default settings when none are stored', async () => {
+      const manager = new StorageManager()
+      const settings = await manager.getSettings()
+      expect(settings).toEqual(DEFAULT_STORAGE.settings)
+    })
+
+    it('should return stored settings', async () => {
+      const customSettings = { ...DEFAULT_STORAGE.settings, autoInject: true }
+      mockStorage.set('settings', customSettings)
+      const manager = new StorageManager()
+      const settings = await manager.getSettings()
+      expect(settings).toEqual(customSettings)
+    })
+  })
+
+  describe('updateSettings', () => {
+    it('should update existing settings', async () => {
+      mockStorage.set('settings', DEFAULT_STORAGE.settings)
+      const manager = new StorageManager()
+      await manager.updateSettings({ autoInject: true })
+      const settings = await manager.getSettings()
+      expect(settings.autoInject).toBe(true)
+      expect(settings.showNotifications).toBe(DEFAULT_STORAGE.settings.showNotifications)
+    })
+
+    it('should merge partial settings with existing settings', async () => {
+      mockStorage.set('settings', { autoInject: false, showNotifications: true })
+      const manager = new StorageManager()
+      await manager.updateSettings({ autoInject: true })
+      const settings = await manager.getSettings()
+      expect(settings.autoInject).toBe(true)
+      expect(settings.showNotifications).toBe(true)
+    })
+  })
+
+  describe('clear', () => {
+    it('should clear all stored data', async () => {
+      mockStorage.set('profiles', [mockProfile])
+      mockStorage.set('activeProfileId', 'test-123')
+      mockStorage.set('injectionHistory', [{ platform: 'claude', profileId: 'test-123', timestamp: Date.now() }])
+      const manager = new StorageManager()
+      await manager.clear()
+      const profiles = await manager.getProfiles()
+      const activeId = await manager.getActiveProfileId()
+      const history = await manager.getInjectionHistory()
+      expect(profiles).toEqual([])
+      expect(activeId).toBeNull()
+      expect(history).toEqual([])
+    })
+  })
+
+  describe('reset', () => {
+    it('should reset storage to defaults', async () => {
+      mockStorage.set('profiles', [mockProfile])
+      mockStorage.set('activeProfileId', 'test-123')
+      mockStorage.set('injectionHistory', [{ platform: 'claude', profileId: 'test-123', timestamp: Date.now() }])
+      const manager = new StorageManager()
+      await manager.reset()
+      const storage = await manager.getStorage()
+      expect(storage).toEqual(DEFAULT_STORAGE)
     })
   })
 
