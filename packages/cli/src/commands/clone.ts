@@ -1,20 +1,13 @@
 import chalk from 'chalk'
 import ora from 'ora'
 import { extract } from './extract'
+import type { ExtractOptions } from '../types'
 
-interface CloneOptions {
-  github?: boolean
-  twitter?: boolean
-  output?: string
-  sampleSize?: string
-  verbose?: boolean
-}
-
-export async function clone(source: string, options: CloneOptions = {}): Promise<void> {
+export async function clone(source: string, options: ExtractOptions = {}): Promise<void> {
   const spinner = ora('Cloning personality...').start()
 
   try {
-    let extractOptions: CloneOptions = { ...options }
+    let extractOptions: ExtractOptions = { ...options }
 
     // Detect source type from argument
     if (source.startsWith('@')) {
@@ -59,6 +52,6 @@ export async function clone(source: string, options: CloneOptions = {}): Promise
 
   } catch (error) {
     spinner.fail('Clone failed')
-    console.error(chalk.red('Error:'), (error as Error).message)
+    console.error(chalk.red('Error:'), error instanceof Error ? error.message : String(error))
   }
 }
