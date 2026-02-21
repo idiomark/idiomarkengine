@@ -51,7 +51,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 async function handleInject(profile: PCPProfile): Promise<string> {
   try {
-    const { pcpToCustomInstructions } = await import('../converters/custom-instructions.js')
+    const { pcpToCustomInstructions } = await import('../converters/custom-instructions')
 
     // Generate Claude-specific format (single field, not split)
     const instructions = pcpToCustomInstructions(profile, 'claude', false)

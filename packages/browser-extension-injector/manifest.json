@@ -3,6 +3,21 @@
   "name": "PCP Injector",
   "version": "0.1.0",
   "description": "Inject your personality into every AI platform",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
   "permissions": [
     "storage",
     "activeTab",
@@ -15,24 +30,21 @@
     "https://gemini.google.com/*",
     "https://aistudio.google.com/*"
   ],
-  "action": {
-    "default_popup": "popup.html"
-  },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/background/background.ts"
   },
   "content_scripts": [
     {
       "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
-      "js": ["content-chatgpt.js"]
+      "js": ["src/content-scripts/chatgpt.ts"]
     },
     {
       "matches": ["https://claude.ai/*"],
-      "js": ["content-claude.js"]
+      "js": ["src/content-scripts/claude.ts"]
     },
     {
       "matches": ["https://gemini.google.com/*", "https://aistudio.google.com/*"],
-      "js": ["content-gemini.js"]
+      "js": ["src/content-scripts/gemini.ts"]
     }
   ]
 }

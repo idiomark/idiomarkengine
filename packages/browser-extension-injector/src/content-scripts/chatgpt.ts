@@ -52,7 +52,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 async function handleInject(profile: PCPProfile): Promise<string> {
   try {
-    const { pcpToCustomInstructions } = await import('../converters/custom-instructions.js')
+    const { pcpToCustomInstructions } = await import('../converters/custom-instructions')
 
     // Generate ChatGPT-specific format (split into two fields)
     const instructions = pcpToCustomInstructions(profile, 'chatgpt', true)
