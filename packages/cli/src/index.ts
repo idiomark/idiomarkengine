@@ -9,6 +9,7 @@ import { validate } from './commands/validate'
 import { serve } from './commands/serve'
 import { info } from './commands/info'
 import { chat, respond } from './commands/chat'
+import { become } from './commands/become'
 import { apply } from './commands/apply'
 import { init } from './commands/init'
 import { config } from './commands/config'
@@ -120,6 +121,17 @@ program
   .option('-m, --model <model>', 'AI model to use')
   .option('-v, --verbose', 'Verbose output')
   .action((file, message, options) => respond({ file, message, ...options }))
+
+// Become command (semantic alias for chat)
+program
+  .command('become <file>')
+  .description('Become a PCP personality (alias for chat)')
+  .option('-p, --provider <provider>', 'LLM provider (anthropic, openai)', 'anthropic')
+  .option('-m, --model <model>', 'AI model to use')
+  .option('-v, --verbose', 'Verbose output')
+  .option('--no-stream', 'Disable streaming')
+  .option('--message <msg>', 'Send single message instead of interactive mode')
+  .action(become)
 
 // Apply command
 program
