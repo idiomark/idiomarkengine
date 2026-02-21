@@ -16,6 +16,7 @@ import { config } from './commands/config'
 import { registerAdapterCommands } from './commands/adapter'
 import { registerProjectionAdapterCommands } from './commands/projection-adapter'
 import { verifyCommand } from './commands/verify'
+import { whoami } from './commands/whoami'
 
 const program = new Command()
 
@@ -176,6 +177,12 @@ registerAdapterCommands(program)
 
 // Register projection adapter commands
 registerProjectionAdapterCommands(program)
+
+// Whoami command
+program
+  .command('whoami <file>')
+  .description('Quick identity dump of a PCP personality')
+  .action(whoami)
 
 // Clone command
 program
