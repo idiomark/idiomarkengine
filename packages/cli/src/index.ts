@@ -17,6 +17,7 @@ import { registerAdapterCommands } from './commands/adapter'
 import { registerProjectionAdapterCommands } from './commands/projection-adapter'
 import { verifyCommand } from './commands/verify'
 import { whoami } from './commands/whoami'
+import { doctor } from './commands/doctor'
 
 const program = new Command()
 
@@ -183,6 +184,12 @@ program
   .command('whoami <file>')
   .description('Quick identity dump of a PCP personality')
   .action(whoami)
+
+// Doctor command
+program
+  .command('doctor <file>')
+  .description('Run health checks on a PCP file')
+  .action(doctor)
 
 // Clone command
 program
