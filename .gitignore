@@ -42,3 +42,4 @@ coverage/
 # Build output files
 build_output*.txt
 nul
+.worktrees/
