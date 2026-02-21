@@ -22,16 +22,29 @@ export interface CharacterCard {
   }
 }
 
+/** Voice threshold values for characteristic classification. */
+const ENTHUSIASM_THRESHOLD = 0.7
+const HUMOR_THRESHOLD = 0.5
+const SARCASM_THRESHOLD = 0.5
+const DIRECTNESS_HIGH_THRESHOLD = 0.6
+const DIRECTNESS_LOW_THRESHOLD = 0.4
+const ENTHUSIASTIC_GREETING_THRESHOLD = 0.7
+
 /**
  * Convert a PCP profile to Character.AI Character Card V2 format.
  *
  * @param profile - The PCP profile to convert
  * @returns A Character Card V2 object
+ * @throws {Error} If profile.personality is null or undefined
  */
 export function pcpToCharacterCard(profile: PCPProfile): CharacterCard {
+  if (!profile.personality) {
+    throw new Error('PCP profile must have a personality object')
+  }
+
   const { personality, identity, metadata } = profile
   const name = identity?.name || 'Character'
-  const description = metadata.description
+  const description = metadata?.description
 
   return {
     spec: 'chara_card_v2',
@@ -58,7 +71,7 @@ function generatePersonalityDescription(personality: PCPProfile['personality']):
   const parts: string[] = []
 
   // Voice tone and style
-  if (voice.tone?.primary) {
+  if (voice?.tone?.primary) {
     parts.push(`${voice.tone.primary} tone`)
     if (voice.tone.secondary) {
       parts.push(`with touches of ${voice.tone.secondary}`)
@@ -67,24 +80,34 @@ function generatePersonalityDescription(personality: PCPProfile['personality']):
 
   // Personality characteristics
   const characteristics: string[] = []
-  if (voice.enthusiasm > 0.7) characteristics.push('enthusiastic')
-  if (voice.humor > 0.5) characteristics.push('humorous')
-  if (voice.sarcasm > 0.5) characteristics.push('sarcastic')
-  if (voice.directness > 0.6) characteristics.push('direct')
-  if (voice.directness < 0.4) characteristics.push('gentle')
+  if (voice?.enthusiasm && voice.enthusiasm > ENTHUSIASM_THRESHOLD) {
+    characteristics.push('enthusiastic')
+  }
+  if (voice?.humor && voice.humor > HUMOR_THRESHOLD) {
+    characteristics.push('humorous')
+  }
+  if (voice?.sarcasm && voice.sarcasm > SARCASM_THRESHOLD) {
+    characteristics.push('sarcastic')
+  }
+  if (voice?.directness && voice.directness > DIRECTNESS_HIGH_THRESHOLD) {
+    characteristics.push('direct')
+  }
+  if (voice?.directness && voice.directness < DIRECTNESS_LOW_THRESHOLD) {
+    characteristics.push('gentle')
+  }
 
   if (characteristics.length > 0) {
     parts.push(characteristics.join(', '))
   }
 
   // Domains/expertise
-  if (domains.length > 0) {
+  if (domains && domains.length > 0) {
     const domainNames = domains.map(d => d.name).join(', ')
     parts.push(`expertise in ${domainNames}`)
   }
 
   // Values
-  if (values.length > 0) {
+  if (values && values.length > 0) {
     const positiveValues = values
       .filter(v => v.sentiment === 'positive')
       .map(v => v.name)
@@ -102,12 +125,12 @@ function generatePersonalityDescription(personality: PCPProfile['personality']):
 function generateScenario(personality: PCPProfile['personality']): string {
   const { domains, voice } = personality
 
-  if (domains.length === 0) {
+  if (!domains || domains.length === 0) {
     return 'You are here to assist and engage in conversation.'
   }
 
   const primaryDomain = domains[0].name
-  const tone = voice.tone?.primary || 'friendly'
+  const tone = voice?.tone?.primary || 'friendly'
 
   return `You are a ${tone} ${primaryDomain} expert ready to share knowledge and engage in meaningful discussions.`
 }
@@ -115,17 +138,17 @@ function generateScenario(personality: PCPProfile['personality']): string {
 /**
  * Generate greeting message based on voice and patterns.
  */
-export function generateGreeting(voice: VoiceProfile, patterns: PatternProfile): string {
-  const tone = voice.tone?.primary || 'friendly'
-  const enthusiasm = voice.enthusiasm || 0.5
-  const topEmojis = patterns.emoji_usage?.top_emojis || []
+function generateGreeting(voice: VoiceProfile, patterns: PatternProfile): string {
+  const tone = voice?.tone?.primary || 'friendly'
+  const enthusiasm = voice?.enthusiasm ?? 0.5
+  const topEmojis = patterns?.emoji_usage?.top_emojis || []
 
   let greeting = ''
 
   // Generate greeting based on tone
   switch (tone.toLowerCase()) {
     case 'encouraging':
-      greeting = enthusiasm > 0.7
+      greeting = enthusiasm > ENTHUSIASTIC_GREETING_THRESHOLD
         ? "Hey there! I'm so excited to meet you!"
         : "Hello! It's great to connect with you."
       break
@@ -143,7 +166,7 @@ export function generateGreeting(voice: VoiceProfile, patterns: PatternProfile):
   }
 
   // Add emojis if used frequently
-  if (patterns.emoji_usage?.frequency === 'high' && topEmojis.length > 0) {
+  if (patterns?.emoji_usage?.frequency === 'high' && topEmojis.length > 0) {
     const emoji = topEmojis[0]
     greeting += ` ${emoji}`
   }
@@ -154,14 +177,14 @@ export function generateGreeting(voice: VoiceProfile, patterns: PatternProfile):
 /**
  * Generate example dialogues in Character.AI format.
  */
-export function generateExampleDialogues(
+function generateExampleDialogues(
   voice: VoiceProfile,
   patterns: PatternProfile,
   knowledge: KnowledgeProfile
 ): string {
-  const tone = voice.tone?.primary || 'friendly'
-  const topEmojis = patterns.emoji_usage?.top_emojis || []
-  const useEmojis = patterns.emoji_usage?.frequency === 'high'
+  const tone = voice?.tone?.primary || 'friendly'
+  const topEmojis = patterns?.emoji_usage?.top_emojis || []
+  const useEmojis = patterns?.emoji_usage?.frequency === 'high'
 
   const addEmoji = (text: string): string => {
     if (!useEmojis || topEmojis.length === 0) return text
@@ -178,7 +201,7 @@ export function generateExampleDialogues(
   ])
 
   // Example 2: Question about expertise
-  const topic = knowledge.topics.primary[0] || 'this topic'
+  const topic = knowledge?.topics?.primary?.[0] || 'this topic'
   examples.push([
     `{{user}}: Can you tell me about ${topic}?`,
     `{{char}}: ${addEmoji(generateResponseForTone(tone, 'explain', topic))}`
@@ -235,19 +258,25 @@ function generateTags(personality: PCPProfile['personality']): string[] {
   const tags: string[] = []
 
   // Add domain names
-  personality.domains.forEach(domain => {
-    tags.push(domain.name)
-  })
+  if (personality.domains) {
+    personality.domains.forEach(domain => {
+      tags.push(domain.name)
+    })
+  }
 
-  // Add knowledge topics
-  personality.knowledge.topics.primary.forEach(topic => {
-    tags.push(topic)
-  })
+  // Add knowledge topics (with null safety)
+  if (personality.knowledge?.topics?.primary) {
+    personality.knowledge.topics.primary.forEach(topic => {
+      tags.push(topic)
+    })
+  }
 
-  // Add secondary topics if available
-  personality.knowledge.topics.secondary?.forEach(topic => {
-    tags.push(topic)
-  })
+  // Add secondary topics if available (with null safety)
+  if (personality.knowledge?.topics?.secondary) {
+    personality.knowledge.topics.secondary.forEach(topic => {
+      tags.push(topic)
+    })
+  }
 
   return tags
 }
