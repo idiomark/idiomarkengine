@@ -30,6 +30,8 @@ ${chalk.cyan('║')}  ${chalk.bold.white('PCP')} - ${chalk.bold.white('Personali
 ${chalk.cyan('║')}  ${chalk.gray('The missing standard for AI personality')}        ${chalk.cyan('║')}
 ${chalk.cyan('║')}  ${chalk.gray('(No, not that one.)')}                               ${chalk.cyan('║')}
 ${chalk.cyan('╚═══════════════════════════════════════════════════════╝')}
+
+${chalk.gray('Try: pcp clone @user | pcp become file.pcp | pcp diff a.pcp b.pcp')}
 `
 
 program
