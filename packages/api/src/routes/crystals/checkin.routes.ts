@@ -2,12 +2,60 @@ import { FastifyInstance } from 'fastify'
 import { CrystalWallet, InMemoryWalletStorage } from '../../../../crystals/dist/wallet/index.js'
 import { CrystalLedger, InMemoryLedgerStorage } from '../../../../crystals/dist/ledger/index.js'
 import { CheckinService, DailyCheckin, InMemoryStreakStorage } from '../../../../crystals/dist/streaks/index.js'
+import { CrystalRulesEngine } from '../../../../crystals/dist/rules/index.js'
+import { InMemoryRuleStorage } from '../../../../crystals/dist/rules/index.js'
 
 // In-memory stores (TODO: replace with real database storage)
 const walletStorage = new InMemoryWalletStorage()
 const ledgerStorage = new InMemoryLedgerStorage()
 const wallet = new CrystalWallet(walletStorage)
 const ledger = new CrystalLedger(ledgerStorage)
+
+// Create global crystal rules engine
+const ruleStorage = new InMemoryRuleStorage()
+const crystalEngine = new CrystalRulesEngine(ruleStorage, wallet, ledger)
+
+// Initialize
+crystalEngine.initialize()
+
+// Add default earning rules
+async function initializeDefaultRules() {
+  const existing = await ruleStorage.getAllRules()
+  if (existing.length > 0) return // Already initialized
+
+  // Signup reward
+  await ruleStorage.createRule({
+    eventType: 'user.signup',
+    crystalType: 'sparkle',
+    amount: 100,
+    multiplier: 1.0,
+    isActive: true
+  })
+
+  // Forum post reward
+  await ruleStorage.createRule({
+    eventType: 'forum.post',
+    crystalType: 'sparkle',
+    amount: 25,
+    multiplier: 1.0,
+    isActive: true
+  })
+
+  // Daily check-in reward (handled by checkin service, but add here for event tracking)
+  await ruleStorage.createRule({
+    eventType: 'daily.checkin',
+    crystalType: 'sparkle',
+    amount: 10,
+    multiplier: 1.0,
+    isActive: true
+  })
+}
+
+// Initialize default rules
+initializeDefaultRules().catch(console.error)
+
+// Export for use in other routes
+export { crystalEngine, ruleStorage, wallet, ledger }
 
 // Create daily checkin instance
 const streakStorage = new InMemoryStreakStorage()

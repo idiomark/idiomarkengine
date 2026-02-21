@@ -5,6 +5,18 @@
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify';
+import { awardCrystals } from '../../crystals/dist/events/emitter.js';
+
+// Lazy import crystal engine to avoid circular dependency
+let crystalEngine: any = null;
+function getCrystalEngine() {
+  if (!crystalEngine) {
+    // Import dynamically to avoid initialization order issues
+    const crystalsModule = require('../routes/crystals/checkin.routes');
+    crystalEngine = crystalsModule.crystalEngine;
+  }
+  return crystalEngine;
+}
 
 export interface Post {
   id: string;
@@ -151,6 +163,19 @@ export class PostsService {
           JSON.stringify(body.raw || {}),
         ]
       );
+
+      // Award crystals for new forum post
+      try {
+        const engine = getCrystalEngine();
+        await awardCrystals(engine, 'forum.post', userId, {
+          platform: body.platform,
+          postId: newPost.id,
+          timestamp: new Date()
+        });
+      } catch (error) {
+        // Log but don't fail post creation if crystal awarding fails
+        console.error('Failed to award post crystals:', error);
+      }
 
       reply.status(201).send(newPost);
     } catch (error: any) {
@@ -486,6 +511,18 @@ export class PostsService {
               ]
             );
             results.created++;
+
+            // Award crystals for new forum post in bulk
+            try {
+              const engine = getCrystalEngine();
+              await awardCrystals(engine, 'forum.post', userId, {
+                platform: post.platform,
+                timestamp: new Date()
+              });
+            } catch (error) {
+              // Log but don't fail bulk operation if crystal awarding fails
+              console.error('Failed to award post crystals:', error);
+            }
           }
         } catch (error: any) {
           results.failed++;

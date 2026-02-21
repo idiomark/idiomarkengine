@@ -7,6 +7,7 @@ export default defineConfig({
     'wallet/index': 'src/wallet/index.ts',
     'ledger/index': 'src/ledger/index.ts',
     'streaks/index': 'src/streaks/index.ts',
+    'events/emitter': 'src/events/emitter.ts',
   },
   format: ['esm'],
   target: 'es2022',
