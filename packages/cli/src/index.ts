@@ -35,6 +35,7 @@ program
 // Extract command
 program
   .command('extract')
+  .alias('x')
   .description('Extract personality from connected platforms')
   .option('-t, --twitter', 'Include Twitter data')
   .option('-g, --github', 'Include GitHub data')
@@ -47,6 +48,7 @@ program
 // Init command
 program
   .command('init')
+  .alias('n')
   .description('Create a new PCP file interactively')
   .option('-n, --name <name>', 'Entity name')
   .option('-t, --type <type>', 'Entity type (human, ai, fictional)')
@@ -71,6 +73,7 @@ program
 // Validate command
 program
   .command('validate')
+  .alias('v')
   .description('Validate a PCP file')
   .argument('<file>', 'PCP file to validate')
   .option('-s, --strict', 'Strict validation mode')
@@ -79,6 +82,7 @@ program
 // Serve command
 program
   .command('serve')
+  .alias('s')
   .description('Start a local inference server with a personality')
   .argument('<file>', 'PCP file to serve')
   .option('-p, --port <number>', 'Port to listen on', '3000')
@@ -88,6 +92,7 @@ program
 // Info command
 program
   .command('info')
+  .alias('i')
   .description('Display information about a PCP file')
   .argument('<file>', 'PCP file to inspect')
   .action(info)
@@ -95,6 +100,7 @@ program
 // Chat command (interactive)
 program
   .command('chat')
+  .alias('c')
   .description('Interactive chat with a PCP personality')
   .argument('<file>', 'PCP file to load')
   .option('-p, --provider <provider>', 'LLM provider (anthropic, openai)', 'anthropic')
