@@ -20,7 +20,7 @@ import { postsRoutes } from './routes/posts.routes';
 import { auditRoutes } from './routes/mcl/audit.routes';
 import { robotRoutes } from './routes/robot';
 import { activityRoutes } from './routes/api/activity';
-import { crystalRoutes } from './routes/crystals';
+import { crystalRoutes, crystalAdminRoutes } from './routes/crystals';
 import { initDatabase } from './utils/database';
 import { initEncryption } from './utils/encryption';
 import { initGuestSessionStore } from './lib/session-store';
@@ -187,6 +187,7 @@ async function buildServer() {
   await server.register(robotRoutes, { prefix: '/api/v1/robots' });
   await server.register(activityRoutes, { prefix: '/api/v1/activity' });
   await server.register(crystalRoutes, { prefix: '/api/v1' });
+  await server.register(crystalAdminRoutes, { prefix: '/api/v1' });
 
   // Root endpoint
   server.get('/', async (request, reply) => {
