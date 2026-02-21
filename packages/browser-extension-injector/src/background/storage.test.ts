@@ -131,59 +131,149 @@ describe('StorageManager', () => {
     // Clear module cache to ensure fresh import
     vi.resetModules()
 
+    // Re-set chrome global after module reset
+    global.chrome = mockChrome as any
+
     // Import StorageManager dynamically to reset it for each test
     const module = await import('./storage')
     StorageManager = module.StorageManager
   })
 
+  describe('constructor', () => {
+    it('should create instance with chrome.storage.local', () => {
+      const manager = new StorageManager()
+      expect(manager).toBeInstanceOf(StorageManager)
+    })
+
+    it('should throw error if chrome.storage.local is unavailable', async () => {
+      const originalStorage = global.chrome.storage
+      delete (global.chrome as any).storage
+
+      // Clear module cache and re-import
+      vi.resetModules()
+      const module = await import('./storage')
+      const FreshStorageManager = module.StorageManager
+
+      expect(() => new FreshStorageManager()).toThrow('Chrome storage API not available')
+
+      // Restore chrome.storage.local
+      global.chrome.storage = originalStorage
+    })
+  })
+
+  describe('getStorage', () => {
+    it('should return complete storage state', async () => {
+      mockStorage.set('profiles', [mockProfile])
+      mockStorage.set('activeProfileId', 'test-123')
+      mockStorage.set('injectionHistory', [])
+
+      const manager = new StorageManager()
+      const storage = await manager.getStorage()
+
+      expect(storage.profiles).toEqual([mockProfile])
+      expect(storage.activeProfileId).toBe('test-123')
+      expect(storage.injectionHistory).toEqual([])
+      expect(storage.settings).toEqual(DEFAULT_STORAGE.settings)
+    })
+
+    it('should return defaults when storage is empty', async () => {
+      const manager = new StorageManager()
+      const storage = await manager.getStorage()
+
+      expect(storage.profiles).toEqual([])
+      expect(storage.activeProfileId).toBeNull()
+      expect(storage.injectionHistory).toEqual([])
+      expect(storage.settings).toEqual(DEFAULT_STORAGE.settings)
+    })
+  })
+
+  describe('getActiveProfile', () => {
+    it('should return null when no active profile is set', async () => {
+      const manager = new StorageManager()
+      const profile = await manager.getActiveProfile()
+      expect(profile).toBeNull()
+    })
+
+    it('should return null when active profile ID is set but profile not found', async () => {
+      mockStorage.set('activeProfileId', 'non-existent')
+      const manager = new StorageManager()
+      const profile = await manager.getActiveProfile()
+      expect(profile).toBeNull()
+    })
+
+    it('should return the active profile', async () => {
+      mockStorage.set('profiles', [mockProfile])
+      mockStorage.set('activeProfileId', 'test-123')
+      const manager = new StorageManager()
+      const profile = await manager.getActiveProfile()
+      expect(profile).toEqual(mockProfile)
+    })
+
+    it('should return profile using created_at when identity.id is missing', async () => {
+      mockStorage.set('profiles', [mockProfileNoId])
+      mockStorage.set('activeProfileId', '2026-02-21T00:00:00Z')
+      const manager = new StorageManager()
+      const profile = await manager.getActiveProfile()
+      expect(profile).toEqual(mockProfileNoId)
+    })
+  })
+
   describe('getProfiles', () => {
     it('should return empty array when no profiles exist', async () => {
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      const profiles = await manager.getProfiles()
       expect(profiles).toEqual([])
     })
 
     it('should return all stored profiles', async () => {
       // Set up mock storage with profiles
       mockStorage.set('profiles', [mockProfile])
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      const profiles = await manager.getProfiles()
       expect(profiles).toEqual([mockProfile])
       expect(profiles).toHaveLength(1)
     })
 
     it('should return multiple profiles', async () => {
       mockStorage.set('profiles', [mockProfile, mockProfileNoId])
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      const profiles = await manager.getProfiles()
       expect(profiles).toHaveLength(2)
     })
   })
 
   describe('addProfile', () => {
     it('should add a new profile to storage', async () => {
-      await StorageManager.addProfile(mockProfile)
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      await manager.addProfile(mockProfile)
+      const profiles = await manager.getProfiles()
       expect(profiles).toEqual([mockProfile])
       expect(mockChrome.storage.local.set).toHaveBeenCalled()
     })
 
     it('should throw error if profile with same ID already exists', async () => {
       mockStorage.set('profiles', [mockProfile])
-      await expect(StorageManager.addProfile(mockProfile)).rejects.toThrow('Profile with ID test-123 already exists')
+      const manager = new StorageManager()
+      await expect(manager.addProfile(mockProfile)).rejects.toThrow('Profile with ID test-123 already exists')
     })
 
     it('should throw error if profile without identity.id but same created_at exists', async () => {
       mockStorage.set('profiles', [mockProfileNoId])
-      await expect(StorageManager.addProfile(mockProfileNoId)).rejects.toThrow('Profile with ID 2026-02-21T00:00:00Z already exists')
+      const manager = new StorageManager()
+      await expect(manager.addProfile(mockProfileNoId)).rejects.toThrow('Profile with ID 2026-02-21T00:00:00Z already exists')
     })
 
     it('should use identity.id as profile ID', async () => {
-      await StorageManager.addProfile(mockProfile)
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      await manager.addProfile(mockProfile)
+      const profiles = await manager.getProfiles()
       expect(profiles[0].identity?.id).toBe('test-123')
     })
 
     it('should use metadata.created_at as profile ID when identity.id is missing', async () => {
-      await StorageManager.addProfile(mockProfileNoId)
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      await manager.addProfile(mockProfileNoId)
+      const profiles = await manager.getProfiles()
       expect(profiles[0].metadata.created_at).toBe('2026-02-21T00:00:00Z')
     })
   })
@@ -191,59 +281,67 @@ describe('StorageManager', () => {
   describe('deleteProfile', () => {
     it('should remove profile by ID', async () => {
       mockStorage.set('profiles', [mockProfile, mockProfileNoId])
-      await StorageManager.deleteProfile('test-123')
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      await manager.deleteProfile('test-123')
+      const profiles = await manager.getProfiles()
       expect(profiles).toHaveLength(1)
       expect(profiles[0]).toEqual(mockProfileNoId)
     })
 
     it('should handle deleting non-existent profile gracefully', async () => {
       mockStorage.set('profiles', [mockProfile])
-      await StorageManager.deleteProfile('non-existent')
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      await manager.deleteProfile('non-existent')
+      const profiles = await manager.getProfiles()
       expect(profiles).toEqual([mockProfile])
     })
 
     it('should use identity.id to delete profile', async () => {
       mockStorage.set('profiles', [mockProfile])
-      await StorageManager.deleteProfile('test-123')
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      await manager.deleteProfile('test-123')
+      const profiles = await manager.getProfiles()
       expect(profiles).toHaveLength(0)
     })
 
     it('should use metadata.created_at to delete profile when identity.id is missing', async () => {
       mockStorage.set('profiles', [mockProfileNoId])
-      await StorageManager.deleteProfile('2026-02-21T00:00:00Z')
-      const profiles = await StorageManager.getProfiles()
+      const manager = new StorageManager()
+      await manager.deleteProfile('2026-02-21T00:00:00Z')
+      const profiles = await manager.getProfiles()
       expect(profiles).toHaveLength(0)
     })
   })
 
   describe('getActiveProfileId', () => {
     it('should return null when no active profile is set', async () => {
-      const activeId = await StorageManager.getActiveProfileId()
+      const manager = new StorageManager()
+      const activeId = await manager.getActiveProfileId()
       expect(activeId).toBeNull()
     })
 
     it('should return the active profile ID', async () => {
       mockStorage.set('activeProfileId', 'test-123')
-      const activeId = await StorageManager.getActiveProfileId()
+      const manager = new StorageManager()
+      const activeId = await manager.getActiveProfileId()
       expect(activeId).toBe('test-123')
     })
   })
 
   describe('setActiveProfileId', () => {
     it('should set the active profile ID', async () => {
-      await StorageManager.setActiveProfileId('test-123')
-      const activeId = await StorageManager.getActiveProfileId()
+      const manager = new StorageManager()
+      await manager.setActiveProfileId('test-123')
+      const activeId = await manager.getActiveProfileId()
       expect(activeId).toBe('test-123')
       expect(mockChrome.storage.local.set).toHaveBeenCalledWith({ activeProfileId: 'test-123' })
     })
 
     it('should allow setting null to clear active profile', async () => {
       mockStorage.set('activeProfileId', 'test-123')
-      await StorageManager.setActiveProfileId(null)
-      const activeId = await StorageManager.getActiveProfileId()
+      const manager = new StorageManager()
+      await manager.setActiveProfileId(null)
+      const activeId = await manager.getActiveProfileId()
       expect(activeId).toBeNull()
     })
   })
@@ -251,8 +349,9 @@ describe('StorageManager', () => {
   describe('recordInjection', () => {
     it('should record injection to platform', async () => {
       const platform: Platform = 'claude'
-      await StorageManager.recordInjection(platform, 'test-123')
-      const history = await StorageManager.getInjectionHistory()
+      const manager = new StorageManager()
+      await manager.recordInjection(platform, 'test-123')
+      const history = await manager.getInjectionHistory()
       expect(history).toHaveLength(1)
       expect(history[0].platform).toBe('claude')
       expect(history[0].profileId).toBe('test-123')
@@ -263,15 +362,17 @@ describe('StorageManager', () => {
       mockStorage.set('injectionHistory', [
         { platform: 'chatgpt', profileId: 'test-123', timestamp: Date.now() - 1000 }
       ])
-      await StorageManager.recordInjection('claude', 'test-456')
-      const history = await StorageManager.getInjectionHistory()
+      const manager = new StorageManager()
+      await manager.recordInjection('claude', 'test-456')
+      const history = await manager.getInjectionHistory()
       expect(history).toHaveLength(2)
     })
   })
 
   describe('getInjectionHistory', () => {
     it('should return empty array when no injections recorded', async () => {
-      const history = await StorageManager.getInjectionHistory()
+      const manager = new StorageManager()
+      const history = await manager.getInjectionHistory()
       expect(history).toEqual([])
     })
 
@@ -281,7 +382,8 @@ describe('StorageManager', () => {
         { platform: 'claude', profileId: 'test-123', timestamp },
         { platform: 'chatgpt', profileId: 'test-456', timestamp: timestamp + 1000 }
       ])
-      const history = await StorageManager.getInjectionHistory()
+      const manager = new StorageManager()
+      const history = await manager.getInjectionHistory()
       expect(history).toHaveLength(2)
       expect(history[0].platform).toBe('claude')
       expect(history[1].platform).toBe('chatgpt')
@@ -294,35 +396,20 @@ describe('StorageManager', () => {
         { platform: 'claude', profileId: 'test-123', timestamp: timestamp + 1000 },
         { platform: 'gemini', profileId: 'test-789', timestamp }
       ])
-      const history = await StorageManager.getInjectionHistory()
+      const manager = new StorageManager()
+      const history = await manager.getInjectionHistory()
       expect(history[0].timestamp).toBe(timestamp)
       expect(history[1].timestamp).toBe(timestamp + 1000)
       expect(history[2].timestamp).toBe(timestamp + 2000)
     })
   })
 
-  describe('chrome.storage.local availability', () => {
-    it('should throw error if chrome.storage.local is unavailable', async () => {
-      // Temporarily remove chrome.storage.local
-      const originalStorage = global.chrome.storage
-      delete (global.chrome as any).storage
-
-      // Re-import to trigger the error
-      const module = await import('./storage')
-      StorageManager = module.StorageManager
-
-      await expect(StorageManager.getProfiles()).rejects.toThrow('chrome.storage.local is not available')
-
-      // Restore chrome.storage.local
-      global.chrome.storage = originalStorage
-    })
-  })
-
   describe('initialize', () => {
     it('should initialize storage with defaults if empty', async () => {
-      await StorageManager.initialize()
-      const profiles = await StorageManager.getProfiles()
-      const activeId = await StorageManager.getActiveProfileId()
+      const manager = new StorageManager()
+      await manager.initialize()
+      const profiles = await manager.getProfiles()
+      const activeId = await manager.getActiveProfileId()
       expect(profiles).toEqual([])
       expect(activeId).toBeNull()
     })
@@ -330,9 +417,10 @@ describe('StorageManager', () => {
     it('should preserve existing storage data', async () => {
       mockStorage.set('profiles', [mockProfile])
       mockStorage.set('activeProfileId', 'test-123')
-      await StorageManager.initialize()
-      const profiles = await StorageManager.getProfiles()
-      const activeId = await StorageManager.getActiveProfileId()
+      const manager = new StorageManager()
+      await manager.initialize()
+      const profiles = await manager.getProfiles()
+      const activeId = await manager.getActiveProfileId()
       expect(profiles).toEqual([mockProfile])
       expect(activeId).toBe('test-123')
     })
