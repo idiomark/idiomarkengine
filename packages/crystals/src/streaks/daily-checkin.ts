@@ -1,4 +1,5 @@
 import { CrystalTypeName } from '../types'
+import { CrystalWallet, WalletStorage } from '../wallet/wallet'
 
 // Streak data structure
 export interface StreakData {
@@ -20,6 +21,14 @@ export interface CheckinResult {
   amount: bigint
   isMilestone: boolean
   alreadyCheckedIn?: boolean
+}
+
+// Streak freeze result
+export interface StreakFreezeResult {
+  success: boolean
+  streakPreserved?: number
+  streakFreezeAvailable?: boolean
+  error?: string
 }
 
 // Storage interface
@@ -70,9 +79,13 @@ function isSameDay(date1: Date, date2: Date): boolean {
 // Daily check-in service
 export class DailyCheckin {
   private storage: StreakStorage
+  private wallet: CrystalWallet
+  private readonly FREEZE_COST = 50n
+  private readonly FREEZE_CRYSTAL: CrystalTypeName = 'sparkle'
 
-  constructor(storage: StreakStorage) {
+  constructor(storage: StreakStorage, wallet: CrystalWallet) {
     this.storage = storage
+    this.wallet = wallet
   }
 
   async performCheckin(userId: string): Promise<CheckinResult> {
@@ -160,5 +173,51 @@ export class DailyCheckin {
     if (!streak.lastCheckinAt) return true
 
     return !isSameDay(streak.lastCheckinAt, new Date())
+  }
+
+  async useStreakFreeze(userId: string): Promise<StreakFreezeResult> {
+    const streak = await this.storage.getStreak(userId)
+
+    if (!streak) {
+      return { success: false, error: 'No streak found' }
+    }
+
+    if (!streak.streakFreezeAvailable) {
+      return { success: false, error: 'No streak freeze available' }
+    }
+
+    // Check if user has enough crystals
+    const hasBalance = await this.wallet.hasBalance(userId, this.FREEZE_CRYSTAL, this.FREEZE_COST)
+    if (!hasBalance) {
+      return { success: false, error: 'Insufficient crystals' }
+    }
+
+    // Deduct crystals
+    await this.wallet.debit(userId, this.FREEZE_CRYSTAL, this.FREEZE_COST)
+
+    // Reset streak freeze availability
+    streak.streakFreezeAvailable = false
+    streak.updatedAt = new Date()
+    await this.storage.saveStreak(streak)
+
+    return {
+      success: true,
+      streakPreserved: streak.currentStreak,
+      streakFreezeAvailable: false,
+    }
+  }
+
+  async hasStreakFreeze(userId: string): Promise<boolean> {
+    const streak = await this.storage.getStreak(userId)
+    return streak?.streakFreezeAvailable ?? false
+  }
+
+  async resetFreezeAvailability(userId: string): Promise<void> {
+    const streak = await this.storage.getStreak(userId)
+    if (streak && !streak.streakFreezeAvailable) {
+      streak.streakFreezeAvailable = true
+      streak.updatedAt = new Date()
+      await this.storage.saveStreak(streak)
+    }
   }
 }
