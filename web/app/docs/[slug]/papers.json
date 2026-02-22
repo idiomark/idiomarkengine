@@ -1,0 +1,27 @@
+{
+  "zero-knowledge-personnel-verification-defense": {
+    "title": "Zero-Knowledge Personnel Verification for Defense",
+    "file": "Zero-Knowledge-Personnel-Verification-Defense.md",
+    "description": "Technical white paper with 33 citations"
+  },
+  "diu-cso-ephemeral-personnel-verification": {
+    "title": "DIU CSO: Ephemeral Personnel Verification",
+    "file": "DIU-CSO-Ephemeral-Personnel-Verification.md",
+    "description": "5-page prototype funding submission"
+  },
+  "15-slide-deck": {
+    "title": "Ephemeral Personnel Verification: 15-Slide Deck",
+    "file": "15-Slide-Deck-Ephemeral-Personnel-Verification.md",
+    "description": "Complete presentation with speaker notes"
+  },
+  "contractor-one-pager": {
+    "title": "Verify Without Holding: Contractor One-Pager",
+    "file": "Contractor-One-Pager-Verify-Without-Holding.md",
+    "description": "Single-page sales document"
+  },
+  "pcp-fun": {
+    "title": "PCP Fun White Paper",
+    "file": "PCP-Fun-V0-WhitePaper.md",
+    "description": "PCP Fun product overview"
+  }
+}
