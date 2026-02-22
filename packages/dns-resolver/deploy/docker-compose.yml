@@ -1,0 +1,181 @@
+# PCP DNS Resolver — Test Environment
+# Run: docker compose up -d
+
+version: '3.9'
+
+services:
+  # ============================================================================
+  # PowerDNS — DNS Server for pcp.cloud zone
+  # ============================================================================
+  pdns:
+    image: powerdns/pdns-auth-48:latest
+    container_name: pcp-dns
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8081:8081"  # PowerDNS API
+    environment:
+      - PDNS_AUTH_API=yes
+      - PDNS_AUTH_API_KEY=${PDNS_API_KEY:-changeme}
+      - PDNS_MASTER=yes
+      - PDNS_SLAVE=no
+      - PDNS_LAUNCH=gsqlite3
+      - PDNS_GSQLITE3_DATABASE=/var/lib/powerdns/pdns.sqlite
+      - PDNS_WEBSERVER=yes
+      - PDNS_WEBSERVER_PORT=8081
+    volumes:
+      - pdns-data:/var/lib/powerdns
+      - ./config/pdns:/etc/powerdns
+    networks:
+      - pcp-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/api/v1/servers/localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ============================================================================
+  # PowerDNS Admin — Web UI for DNS management
+  # ============================================================================
+  pdns-admin:
+    image: ngoduykhanh/powerdns-admin:latest
+    container_name: pcp-dns-admin
+    ports:
+      - "9191:80"
+    environment:
+      - POWERDNS_API_URL=http://pdns:8081
+      - POWERDNS_API_KEY=${PDNS_API_KEY:-changeme}
+      - SQLALCHEMY_DATABASE_URI=sqlite:///powerdns-admin.db
+    volumes:
+      - pdns-admin-data:/app
+    networks:
+      - pcp-network
+    depends_on:
+      - pdns
+    restart: unless-stopped
+
+  # ============================================================================
+  # PCP Orchestrator — API server for claims and consent
+  # ============================================================================
+  orchestrator:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile.orchestrator
+    container_name: pcp-orchestrator
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - LOG_LEVEL=debug
+      - STORAGE_TYPE=s3
+      - S3_ENDPOINT=http://minio:9000
+      - S3_ACCESS_KEY=${MINIO_ROOT_USER:-minioadmin}
+      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD:-minioadmin}
+      - S3_BUCKET=${MINIO_BUCKET:-pcp-cloud}
+      - DNS_SERVER=pdns:53
+    volumes:
+      - ../../src:/app/src:ro
+    networks:
+      - pcp-network
+    depends_on:
+      - minio
+      - pdns
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ============================================================================
+  # MinIO — S3-compatible storage
+  # ============================================================================
+  minio:
+    image: minio/minio:latest
+    container_name: pcp-storage
+    ports:
+      - "9000:9000"
+      - "9001:9001"  # MinIO Console
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minioadmin}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-minioadmin}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - pcp-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ============================================================================
+  # Cloudflared — Edge proxy (simulates Cloudflare Workers)
+  # ============================================================================
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: pcp-edge
+    ports:
+      - "443:443"
+    command: tunnel --url http://orchestrator:3001
+    networks:
+      - pcp-network
+    depends_on:
+      - orchestrator
+    restart: unless-stopped
+
+  # ============================================================================
+  # Prometheus — Metrics collection
+  # ============================================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: pcp-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    networks:
+      - pcp-network
+    restart: unless-stopped
+
+  # ============================================================================
+  # Grafana — Monitoring dashboard
+  # ============================================================================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: pcp-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - pcp-network
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+networks:
+  pcp-network:
+    driver: bridge
+
+volumes:
+  pdns-data:
+  pdns-admin-data:
+  minio-data:
+  prometheus-data:
+  grafana-data:

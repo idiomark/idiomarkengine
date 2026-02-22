@@ -1,0 +1,54 @@
+# PCP DNS Resolver — Development Environment
+# For local development without Docker
+
+version: '3.9'
+
+services:
+  # ============================================================================
+  # PowerDNS — DNS Server (only)
+  # ============================================================================
+  pdns:
+    image: powerdns/pdns-auth-48:latest
+    container_name: pcp-dns-dev
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8081:8081"
+    environment:
+      - PDNS_AUTH_API=yes
+      - PDNS_AUTH_API_KEY=dev-api-key
+      - PDNS_MASTER=yes
+      - PDNS_LAUNCH=gsqlite3
+      - PDNS_GSQLITE3_DATABASE=/var/lib/powerdns/pdns.sqlite
+      - PDNS_WEBSERVER=yes
+    volumes:
+      - pdns-dev-data:/var/lib/powerdns
+      - ./config/pdns:/etc/powerdns
+    networks:
+      - pcp-dev-network
+
+  # ============================================================================
+  # MinIO — Storage only
+  # ============================================================================
+  minio:
+    image: minio/minio:latest
+    container_name: pcp-storage-dev
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-dev-data:/data
+    networks:
+      - pcp-dev-network
+
+networks:
+  pcp-dev-network:
+    driver: bridge
+
+volumes:
+  pdns-dev-data:
+  minio-dev-data:

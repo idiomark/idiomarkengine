@@ -1,0 +1,56 @@
+{
+  "name": "@pcp/dns-resolver",
+  "version": "0.0.1",
+  "description": "PCP DNS Resolver — Network-layer identity resolution via DNS infrastructure",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./edge": {
+      "import": "./dist/edge-worker.js"
+    }
+  },
+  "files": [
+    "dist",
+    "spec"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx watch src/index.ts",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "typecheck": "tsc --noEmit",
+    "deploy:edge": "wrangler publish",
+    "lint": "eslint src"
+  },
+  "keywords": [
+    "pcp",
+    "dns",
+    "identity",
+    "resolver",
+    "edge",
+    "cloudflare"
+  ],
+  "author": "PCP Protocol",
+  "license": "MIT",
+  "dependencies": {
+    "@pcp/core": "workspace:*",
+    "@pcp/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.11",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "wrangler": "^3.94.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

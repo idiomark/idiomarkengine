@@ -1,0 +1,30 @@
+# Cloudflare Worker Configuration
+name = "pcp-edge-consent"
+main = "dist/edge-worker.js"
+compatibility_date = "2024-01-01"
+
+# KV Namespaces (create with: wrangler kv:namespace create)
+[[kv_namespaces]]
+binding = "PCP_CONSENT"
+id = "your-kv-namespace-id-here"
+
+[[kv_namespaces]]
+binding = "PCP_CLAIMS"
+id = "your-kv-namespace-id-here"
+
+# Environment variables
+[vars]
+PCP_ORIGIN = "https://orchestrate.pcp.cloud"
+
+# Deployment configuration
+[env.production]
+name = "pcp-edge-consent-prod"
+routes = [
+  { pattern = "https://edge.pcp.cloud/*", zone_name = "pcp.cloud" }
+]
+
+[env.staging]
+name = "pcp-edge-consent-staging"
+routes = [
+  { pattern = "https://edge-staging.pcp.cloud/*", zone_name = "pcp.cloud" ]
+]

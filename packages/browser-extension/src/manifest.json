@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "PCP - Personality Injection",
+  "name": "PCP - Personality Injector",
   "version": "0.1.0",
-  "description": "PCP Browser Extension - Inject personality profiles into ChatGPT, Claude, and other AI assistants",
+  "description": "Inject your PCP personality profile into ChatGPT, Claude, Perplexity, and other AI assistants.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -12,16 +12,31 @@
     "default_popup": "popup.html",
     "default_title": "PCP Personality Injector"
   },
-  "permissions": ["storage", "identity"],
+  "permissions": [
+    "storage",
+    "identity",
+    "activeTab",
+    "clipboardWrite"
+  ],
   "host_permissions": [
     "https://chat.openai.com/*",
-    "https://claude.ai/*",
     "https://chatgpt.com/*",
+    "https://claude.ai/*",
     "https://perplexity.ai/*",
     "https://www.perplexity.ai/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://gemini.google.com/*",
+    "https://aistudio.google.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://chat.deepseek.com/*",
+    "https://character.ai/*",
+    "https://c.ai/*",
+    "https://chat.mistral.ai/*",
     "https://api.cabinet.pcpprotocol.com/*",
     "https://pcpprotocol.com/*",
     "https://www.pcpprotocol.com/*",
+    "https://cloud.pcp.cloud/*",
     "http://localhost:3000/*",
     "http://localhost:3001/*"
   ],
@@ -31,18 +46,61 @@
   "content_scripts": [
     {
       "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["content-scripts/chatgpt.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": ["content-scripts/claude.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "js": ["content-scripts/perplexity.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
         "https://pcpprotocol.com/*",
         "https://www.pcpprotocol.com/*",
-        "http://localhost:3000/*"
+        "https://cloud.pcp.cloud/*",
+        "http://localhost:3000/*",
+        "http://localhost:3001/*"
       ],
       "js": ["content-scripts/pcp-web.js"],
       "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://x.com/*",
+        "https://gemini.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://character.ai/*",
+        "https://chat.mistral.ai/*"
+      ]
     }
   ],
   "externally_connectable": {
     "matches": [
       "https://pcpprotocol.com/*",
       "https://www.pcpprotocol.com/*",
+      "https://cloud.pcp.cloud/*",
       "http://localhost:3000/*",
       "http://localhost:3001/*"
     ]
