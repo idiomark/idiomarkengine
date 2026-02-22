@@ -1,0 +1,40 @@
+{
+  "buildCommand": "cd .. && pnpm build",
+  "outputDirectory": "web/.next",
+  "framework": "nextjs",
+  "installCommand": "cd .. && pnpm install",
+  "rewrites": [
+    {
+      "source": "/api/badges/:id",
+      "destination": "/api/badges/:id"
+    },
+    {
+      "source": "/api/certification/verify/:id",
+      "destination": "/api/certification/verify/:id"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/badges/:id",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, s-maxage=3600"
+        },
+        {
+          "key": "Content-Type",
+          "value": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "source": "/badges/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, immutable"
+        }
+      ]
+    }
+  ]
+}

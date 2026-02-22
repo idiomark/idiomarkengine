@@ -1,0 +1,99 @@
+{
+  "pcp": "1.0.0",
+  "id": "pcp_fft7vjjx8wt",
+  "created": "2026-02-21T10:37:57.481Z",
+  "updated": "2026-02-21T10:37:57.483Z",
+  "metadata": {
+    "entity": {
+      "type": "human",
+      "sources": [
+        "github"
+      ]
+    },
+    "extraction": {
+      "date": "2026-02-21T10:37:57.483Z",
+      "sample_size": 1000,
+      "timeframe": {
+        "from": "2025-11-23T10:37:57.483Z",
+        "to": "2026-02-21T10:37:57.483Z"
+      }
+    }
+  },
+  "personality": {
+    "voice": {
+      "tone": {
+        "primary": "casual",
+        "confidence": 0.75
+      },
+      "formality": 0.3,
+      "humor": 0.6,
+      "sarcasm": 0.4,
+      "enthusiasm": 0.7,
+      "directness": 0.5
+    },
+    "patterns": {
+      "sentence_length": {
+        "mean": 12.5,
+        "stddev": 4.2
+      },
+      "emoji_usage": {
+        "frequency": "medium",
+        "top_emojis": [
+          "🚀",
+          "💻",
+          "🔥"
+        ]
+      },
+      "punctuation": {
+        "exclamation_frequency": 0.15,
+        "question_frequency": 0.08,
+        "ellipsis_usage": "low"
+      }
+    },
+    "domains": [
+      {
+        "name": "technology",
+        "confidence": 0.85
+      },
+      {
+        "name": "programming",
+        "confidence": 0.78
+      }
+    ],
+    "values": [
+      {
+        "name": "open_source",
+        "sentiment": "positive",
+        "confidence": 0.9
+      },
+      {
+        "name": "privacy",
+        "sentiment": "positive",
+        "confidence": 0.82
+      }
+    ],
+    "knowledge": {
+      "frequent_terms": [
+        "react",
+        "typescript",
+        "ai"
+      ],
+      "mentions": {
+        "people": [],
+        "projects": [
+          "pcp-protocol"
+        ],
+        "organizations": []
+      },
+      "topics": {
+        "primary": [
+          "software_development"
+        ],
+        "secondary": [
+          "ai",
+          "crypto"
+        ]
+      }
+    }
+  }
+}
