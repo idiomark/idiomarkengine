@@ -202,6 +202,7 @@ const sidebars = {
         'whitepaper/peps/pep-0001',
         'whitepaper/peps/pep-0002',
         'whitepaper/peps/pep-0003',
+        'whitepaper/peps/pep-0004',
       ],
     },
     {

@@ -43,3 +43,6 @@ coverage/
 build_output*.txt
 nul
 .worktrees/
+
+# Claude session files
+.claude/session-*.md
