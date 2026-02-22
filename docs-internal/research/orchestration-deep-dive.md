@@ -1,8 +1,46 @@
 # PCP Orchestration Layer — Technical Deep Dive
 
-> Level 4 of the PCP stack.  
-> The "Human DNS" — the missing infrastructure that makes the human-IP address usable at internet scale.  
+> Level 4 of the PCP stack.
+> The "Human DNS" — the missing infrastructure that makes the human-IP address usable at internet scale.
 > This is the architectural vision for the component that doesn't exist yet, anywhere.
+
+---
+
+## 🔴 The Viewpoint Shift
+
+> **FROM:** Building a personality data pipeline
+> **TO:** Building **infrastructure** — the orchestration layer that makes human identity addressable at internet scale
+
+This document assumes the paradigm shift from "PCP as protocol" to "PCP as infrastructure":
+
+| Before | After |
+|--------|-------|
+| Adapters extract data → `.pcp` file | `pcp://` address → Resolver → Storage → Consent-filtered claims |
+| User manually shares `.pcp` file | AI systems query `pcp://entity/<id>` like an API endpoint |
+| Single storage backend | Federated storage (S3 + IPFS + corporate nodes) |
+| Static personality profile | Fresh, auto-refreshing claims with staleness monitoring |
+| Manual consent decisions | Per-claim, per-requester, policy-driven consent enforcement |
+| No audit trail | Immutable, user-accessible audit log of every access |
+
+### Why This Shift Changes Everything
+
+1. **Addressability:** Every human has a DNS-like endpoint. AI systems don't "receive a profile" — they "query an address."
+
+2. **Scalability:** The orchestrator must handle **internet-scale request volumes**:
+   - Millions of users
+   - Billions of claim requests per day
+   - Sub-100ms response times
+   - Global distribution via CDN
+
+3. **Federation:** Identity is not centralized. Personal claims live on personal nodes. Corporate claims live on corporate nodes. Healthcare claims live with providers. The orchestrator **federates** all views into a coherent whole.
+
+4. **Policy Enforcement:** Consent is not a checkbox. It's a runtime policy engine that evaluates every request against per-claim, per-requester rules.
+
+5. **Provenance:** Every claim has a cryptographic signature, version history, and audit trail. This is **verifiable identity**, not just portable data.
+
+**This is distributed systems infrastructure.** The engineering mindset must shift from app development to infrastructure design.
+
+---
 
 ---
 

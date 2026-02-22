@@ -6,6 +6,48 @@ The **PCP Protocol** is fundamentally a **human‑address** – a globally uniqu
 
 ---
 
+## 🔴 The Viewpoint Shift
+
+> **FROM:** PCP as a personality data format and protocol
+> **TO:** PCP as **infrastructure** — the human-IP address system with orchestration layer
+
+This document represents a **fundamental reframe** of what PCP is and why it matters:
+
+| Old Viewpoint | New Viewpoint |
+|---------------|---------------|
+| `.pcp` is a file format for personality data | `.pcp` is a portable identity container with a resolvable address |
+| PCP is a protocol for sharing personality with AI | PCP is **infrastructure** — the "Kubernetes of identity" |
+| Focus: PEP-P (Personality) | Focus: `pcp://` orchestration (Resolver, Consent, Federation) |
+| User-facing product feature | Internet-grade protocol layer |
+| Single application (PCP Fun) | Platform for unlimited applications |
+| Data portability solution | **Human DNS** — addressable, federated, policy-governed identity |
+
+### Why This Shift Matters
+
+1. **Market Position:** PCP is not competing with personality prompts. It's competing with **identity orchestration platforms** (ForgeRock, Okta, Microsoft Entra) — but from a user-owned, decentralized-first position.
+
+2. **Technical Scope:** The orchestrator (Level 4) is **infrastructure-grade engineering**:
+   - Resolver: DID → Storage mapping at scale (DNS analogue)
+   - Consent Engine: Per-claim policy evaluation (NetworkPolicy analogue)
+   - Freshness: Event-driven re-extraction (Event Watcher analogue)
+   - Federation: Cross-node claim merging (Scheduler analogue)
+   - Conflict Resolution: Arbitration strategies (PodDisruptionBudget analogue)
+   - Audit: Immutable access logging (Audit Log analogue)
+
+3. **Architectural Complexity:** This is distributed systems engineering — not app development. Requires:
+   - System design thinking (CAP theorem, consistency models, partitioning)
+   - Scalability patterns (caching, CDN, rate limiting, backpressure)
+   - Security engineering (cryptography, mTLS, zero-trust)
+   - Operational excellence (observability, SLOs, disaster recovery)
+
+4. **Skill Gap:** The current skill set emphasizes **implementation technologies** (React, Next.js, individual databases). We need **system-architecture expertise** — the ByteByteGo style thinking that designs for scale before writing code.
+
+**This document is the foundation for that architectural evolution.**
+
+---
+
+---
+
 ## 1️⃣ Thesis Statement
 
 > **PCP provides a portable, signed, versioned identity container that functions as a human‑IP address. An orchestration layer (the “human DNS”) is required to make that address usable at Internet scale.**

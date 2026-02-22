@@ -4,6 +4,41 @@
 
 ---
 
+## 🔴 The Viewpoint Shift
+
+> **FROM:** PCP as a protocol for personality data portability
+> **TO:** PCP as **infrastructure** — the human-IP address system with orchestration
+
+The diagrams below represent a paradigm shift in how we think about PCP:
+
+| Dimension | Old Viewpoint | New Viewpoint |
+|-----------|---------------|---------------|
+| **Position** | Application-layer feature | Protocol-layer infrastructure |
+| **Analogy** | "Like a resume file format" | "Like DNS for people" |
+| **Competition** | Personality prompt tools | Identity orchestration platforms (Okta, ForgeRock, Entra) |
+| **Users** | End users sharing personality | AI systems, apps, services querying `pcp://` addresses |
+| **Scale** | Thousands of users | Millions of users, billions of requests |
+| **Architecture** | Client-server, point-to-point | Federated, distributed, CDN-backed |
+| **Consent** | Manual share/don't share | Per-claim, per-requester policy engine |
+| **Freshness** | Static, manual refresh | Event-driven, auto-refresh on staleness |
+| **Business Model** | Consumer app product | Infrastructure + proprietary services |
+
+### The Infrastructure Mindset
+
+When you look at the diagrams below, see them not as data pipelines but as **internet-grade infrastructure**:
+
+- **Adapters** → Like internet peering points (where data enters the system)
+- **Kernel** → Like a core router (processing, validation, transformation)
+- **Orchestrator** → Like DNS + CDN (resolution, caching, policy enforcement)
+- **Storage** → Like distributed storage (S3, IPFS, edge nodes)
+- **DID/Blockchain** → Like the routing table + anchor chain (provenance, immutability)
+
+This is the architecture of a **protocol**, not a product.
+
+---
+
+---
+
 ## 1️⃣ Full System Architecture
 
 ```mermaid
