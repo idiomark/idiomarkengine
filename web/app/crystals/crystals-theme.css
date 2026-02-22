@@ -1,0 +1,535 @@
+/**
+ * PCP Crystals Theme
+ * "Ethereal Premium" Aesthetic
+ *
+ * Extends the Gold Premium aesthetic with prismatic light effects.
+ * Light, translucent, weightless but sophisticated.
+ *
+ * Stemming from: web/app/fun/fun-theme.css
+ */
+
+/* === Custom Fonts === */
+@import url('https://fonts.bunny.net/css?family=syne:400,500,600,700,800|jetbrains-mono:300,400,500,600&display=swap');
+
+/* === CSS Variables - Ethereal Premium Palette === */
+:root {
+  /* Crystal Gold - extends existing gold primary */
+  --crystal-gold: #C9A86C;
+  --crystal-gold-light: #E8D5B7;
+  --crystal-gold-dark: #A68B4B;
+
+  /* Refractions - prism effect on hover */
+  --crystal-refraction-1: rgba(201, 168, 108, 0.3);
+  --crystal-refraction-2: rgba(201, 168, 108, 0.1);
+  --crystal-refraction-3: rgba(255, 255, 255, 0.15);
+
+  /* Caustic light patterns (sunlight through crystal) */
+  --crystal-caustic: radial-gradient(
+    ellipse at 30% 20%,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(201, 168, 108, 0.08) 25%,
+    transparent 50%
+  );
+
+  /* Rarity glow colors */
+  --crystal-common: rgba(201, 168, 108, 0.4);
+  --crystal-rare: rgba(147, 197, 253, 0.5);      /* blue sheen */
+  --crystal-epic: rgba(192, 132, 252, 0.5);       /* purple sheen */
+  --crystal-legendary: rgba(251, 191, 36, 0.6);   /* gold + white */
+
+  /* Glass morphism */
+  --crystal-glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(0, 0, 0, 0.02) 100%
+  );
+  --crystal-glass-border: rgba(201, 168, 108, 0.2);
+
+  /* Text colors for dark mode */
+  --crystal-text-bright: #FFFFFF;
+  --crystal-text-normal: #E0E0E8;
+  --crystal-text-muted: #8888AA;
+  --crystal-text-ghost: #555566;
+
+  /* Background */
+  --crystal-bg-void: #08080C;
+  --crystal-bg-void-light: #0F0F15;
+  --crystal-bg-surface: #161620;
+
+  /* Fonts */
+  --crystal-font-display: 'Syne', sans-serif;
+  --crystal-font-mono: 'JetBrains Mono', monospace;
+
+  /* Animations */
+  --crystal-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --crystal-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* === Base Page === */
+.crystals-page {
+  min-height: 100vh;
+  background: var(--crystal-bg-void);
+  color: var(--crystal-text-normal);
+  font-family: var(--crystal-font-mono);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* === Ethereal Background === */
+.crystals-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Prismatic ambient light */
+.crystals-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201, 168, 108, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(147, 197, 253, 0.04) 0%, transparent 35%),
+    radial-gradient(circle at 40% 80%, rgba(192, 132, 252, 0.03) 0%, transparent 30%),
+    radial-gradient(circle at 90% 90%, rgba(251, 191, 36, 0.04) 0%, transparent 25%);
+  animation: etherealFloat 25s ease-in-out infinite;
+}
+
+@keyframes etherealFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+  25% { transform: translate(2%, 3%) scale(1.02); opacity: 0.9; }
+  50% { transform: translate(-1%, 2%) scale(0.98); opacity: 0.95; }
+  75% { transform: translate(1%, -2%) scale(1.01); opacity: 0.92; }
+}
+
+/* === Crystal Card === */
+.crystal-card {
+  background: var(--crystal-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--crystal-glass-border);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s var(--crystal-ease-smooth);
+  cursor: pointer;
+}
+
+.crystal-card:hover {
+  border-color: var(--crystal-refraction-1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--crystal-common);
+}
+
+/* Caustic light overlay */
+.crystal-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--crystal-caustic);
+  opacity: 0;
+  transition: opacity 0.5s var(--crystal-ease-smooth);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.crystal-card:hover::before {
+  opacity: 1;
+}
+
+/* Refraction sheen on hover */
+.crystal-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 40%,
+    var(--crystal-refraction-3) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.8s var(--crystal-ease-smooth);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crystal-card:hover::after {
+  transform: translateX(100%);
+}
+
+/* Rarity-specific glow effects */
+.crystal-card[data-rarity="common"]:hover {
+  box-shadow: 0 8px 32px var(--crystal-common);
+}
+
+.crystal-card[data-rarity="rare"]:hover {
+  box-shadow: 0 8px 32px var(--crystal-rare);
+}
+
+.crystal-card[data-rarity="epic"]:hover {
+  box-shadow: 0 8px 32px var(--crystal-epic);
+}
+
+.crystal-card[data-rarity="legendary"]:hover {
+  box-shadow: 0 8px 32px var(--crystal-legendary), 0 0 60px rgba(251, 191, 36, 0.3);
+}
+
+/* === Crystal Balance Display === */
+.crystal-balance {
+  font-family: var(--crystal-font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--crystal-gold) 0%, var(--crystal-gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.crystal-balance--small {
+  font-size: 1.5rem;
+}
+
+.crystal-balance--large {
+  font-size: 2.5rem;
+}
+
+/* === Rarity Badge === */
+.crystal-rarity {
+  font-family: var(--crystal-font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.crystal-rarity--common {
+  color: var(--crystal-gold);
+  border: 1px solid var(--crystal-common);
+  background: rgba(201, 168, 108, 0.1);
+}
+
+.crystal-rarity--rare {
+  color: #93C5FD;
+  border: 1px solid var(--crystal-rare);
+  background: rgba(147, 197, 253, 0.1);
+}
+
+.crystal-rarity--epic {
+  color: #C084FC;
+  border: 1px solid var(--crystal-epic);
+  background: rgba(192, 132, 252, 0.1);
+}
+
+.crystal-rarity--legendary {
+  color: #FBBF24;
+  border: 1px solid var(--crystal-legendary);
+  background: rgba(251, 191, 36, 0.15);
+}
+
+/* === Crystal Icon Container === */
+.crystal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(201, 168, 108, 0.1);
+  border: 1px solid var(--crystal-glass-border);
+  position: relative;
+  z-index: 3;
+}
+
+.crystal-icon--rare {
+  background: rgba(147, 197, 253, 0.1);
+  border-color: var(--crystal-rare);
+}
+
+.crystal-icon--epic {
+  background: rgba(192, 132, 252, 0.1);
+  border-color: var(--crystal-epic);
+}
+
+.crystal-icon--legendary {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: var(--crystal-legendary);
+}
+
+/* === Streak Fire Animation === */
+.crystal-streak-fire {
+  display: inline-block;
+  animation: firePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes firePulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.1); filter: brightness(1.2); }
+}
+
+/* === Typography === */
+.crystal-title {
+  font-family: var(--crystal-font-display);
+  font-weight: 700;
+  color: var(--crystal-text-bright);
+  letter-spacing: 0.02em;
+}
+
+.crystal-subtitle {
+  font-family: var(--crystal-font-mono);
+  font-size: 0.75rem;
+  color: var(--crystal-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.crystal-label {
+  font-family: var(--crystal-font-mono);
+  font-size: 0.875rem;
+  color: var(--crystal-text-muted);
+}
+
+/* === Status Banner === */
+.crystal-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--crystal-glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--crystal-glass-border);
+  border-radius: 12px;
+  margin: 1rem 0;
+}
+
+.crystal-status-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--crystal-font-mono);
+  font-size: 0.875rem;
+}
+
+.crystal-status-value {
+  color: var(--crystal-gold);
+  font-weight: 600;
+}
+
+/* === Button Styles === */
+.crystal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  font-family: var(--crystal-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: transparent;
+  border: 1px solid var(--crystal-gold);
+  color: var(--crystal-gold);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s var(--crystal-ease-smooth);
+  border-radius: 8px;
+}
+
+.crystal-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--crystal-gold);
+  opacity: 0;
+  transition: opacity 0.3s var(--crystal-ease-smooth);
+}
+
+.crystal-btn:hover::before {
+  opacity: 0.1;
+}
+
+.crystal-btn:hover {
+  box-shadow: 0 0 20px var(--crystal-common);
+}
+
+.crystal-btn--primary {
+  background: linear-gradient(135deg, var(--crystal-gold) 0%, var(--crystal-gold-light) 100%);
+  border: none;
+  color: var(--crystal-bg-void);
+  font-weight: 600;
+}
+
+.crystal-btn--primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(201, 168, 108, 0.4);
+}
+
+.crystal-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* === Feed Item === */
+.crystal-feed-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(201, 168, 108, 0.1);
+  border-radius: 8px;
+  transition: all 0.2s var(--crystal-ease-smooth);
+}
+
+.crystal-feed-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(201, 168, 108, 0.2);
+}
+
+.crystal-feed-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(201, 168, 108, 0.1);
+}
+
+.crystal-feed-content {
+  flex: 1;
+}
+
+.crystal-feed-label {
+  font-family: var(--crystal-font-mono);
+  font-size: 0.75rem;
+  color: var(--crystal-text-muted);
+}
+
+.crystal-feed-amount {
+  font-family: var(--crystal-font-display);
+  font-weight: 600;
+  color: var(--crystal-gold);
+}
+
+.crystal-feed-time {
+  font-family: var(--crystal-font-mono);
+  font-size: 0.625rem;
+  color: var(--crystal-text-ghost);
+  text-transform: uppercase;
+}
+
+/* === Animations === */
+@keyframes crystalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px var(--crystal-common); }
+  50% { box-shadow: 0 0 40px var(--crystal-common), 0 0 60px rgba(201, 168, 108, 0.3); }
+}
+
+.crystal-animate-reveal {
+  animation: crystalReveal 0.6s var(--crystal-ease-bounce) forwards;
+}
+
+.crystal-animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.crystal-animate-glow {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .crystal-status-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .crystal-balance {
+    font-size: 1.5rem;
+  }
+
+  .crystal-card {
+    border-radius: 12px;
+  }
+}
+
+/* === Accessibility === */
+@media (prefers-reduced-motion: reduce) {
+  .crystal-card,
+  .crystal-card::before,
+  .crystal-card::after,
+  .crystal-streak-fire,
+  .crystal-animate-reveal,
+  .crystal-animate-shimmer,
+  .crystal-animate-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* === Utility Classes === */
+.crystal-text-gradient {
+  background: linear-gradient(135deg, var(--crystal-gold) 0%, var(--crystal-gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.crystal-glass {
+  background: var(--crystal-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--crystal-glass-border);
+}
+
+.crystal-glow--common {
+  box-shadow: 0 0 20px var(--crystal-common);
+}
+
+.crystal-glow--rare {
+  box-shadow: 0 0 20px var(--crystal-rare);
+}
+
+.crystal-glow--epic {
+  box-shadow: 0 0 20px var(--crystal-epic);
+}
+
+.crystal-glow--legendary {
+  box-shadow: 0 0 20px var(--crystal-legendary), 0 0 40px rgba(251, 191, 36, 0.3);
+}
