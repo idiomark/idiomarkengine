@@ -177,50 +177,54 @@ export default function GoldPaperPage() {
           </div>
         </section>
 
-        {/* Universal Forms */}
+        {/* The Bigger Vision: Authenticity in the Synthetic Era */}
         <section className="gold-section">
           <div className="gold-section-header">
             <div className="gold-section-number" data-number="03">03</div>
-            <h2 className="gold-section-title">The Killer Use Case: Universal Forms</h2>
+            <h2 className="gold-section-title">The Bigger Vision: Authenticity in the Synthetic Era</h2>
           </div>
           <div className="gold-body">
-            <p>
-              <strong>Everyone hates forms.</strong> Job applications. Loan applications.
-              Government services. Healthcare intake. The same information, over and over.
+            <p className="gold-drop-cap">
+              We're entering an age where AI can generate <span className="gold-highlight">anything</span>:
+              text, images, video, audio, even entire personalities.
             </p>
+            <p>
+              But with this power comes a new problem: <strong>How do you prove something is genuinely <em>you</em>?</strong>
+            </p>
+            <p>
+              Today, authenticity is broken:
+            </p>
+            <ul>
+              <li>Anyone can clone your voice</li>
+              <li>Anyone can fake your writing style</li>
+              <li>Anyone can generate content in your name</li>
+              <li>Platforms own your identity, not you</li>
+            </ul>
           </div>
-
-          <table className="gold-table">
-            <thead>
-              <tr>
-                <th>Today</th>
-                <th>With PCP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Fill out name, email, address... again</td>
-                <td>Connect your .pcp file</td>
-              </tr>
-              <tr>
-                <td>Re-enter work history... again</td>
-                <td>Your verified identity auto-fills</td>
-              </tr>
-              <tr>
-                <td>Re-write cover letter... again</td>
-                <td>Personality-aware AI assists you</td>
-              </tr>
-              <tr>
-                <td>Each company has a fragment of "you"</td>
-                <td>You own your data, revoke anytime</td>
-              </tr>
-            </tbody>
-          </table>
 
           <div className="gold-body">
             <p style={{ marginTop: 'var(--space-lg)' }}>
-              This is the practical entry point. No crypto, no complexity.
-              Just <span className="gold-highlight">your digital self, finally owned by you</span>.
+              PCP introduces <span className="gold-highlight">cryptographic personality signatures</span> —
+              a way to attest that content came from your unique personality profile.
+            </p>
+            <p>
+              This is the foundation for:
+            </p>
+            <ul>
+              <li>Proving human vs. AI-generated content</li>
+              <li>Verifiable authenticity in a synthetic world</li>
+              <li>User-owned identity that can't be faked</li>
+            </ul>
+          </div>
+
+          <div className="gold-body">
+            <blockquote className="gold-quote" style={{ marginTop: 'var(--space-lg)' }}>
+              The practical entry point? Universal forms — job applications, loan applications,
+              anywhere you need to prove who you are. But the <strong>vision</strong> is infrastructure
+              for the synthetic era.
+            </blockquote>
+            <p style={{ marginTop: 'var(--space-lg)' }}>
+              PCP is the <strong>authenticity layer</strong> for the age of AI.
             </p>
           </div>
         </section>

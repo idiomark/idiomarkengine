@@ -85,6 +85,7 @@ function CopyButton({ text }: { text: string }) {
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
       className="flex items-center gap-1.5 px-2 py-1 text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
     >
@@ -130,22 +131,25 @@ export default function HomePage() {
           {/* Hero */}
           <div className="text-center mb-10">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.1] tracking-tight">
-              Your personality, portable.
+              The open <span className="text-primary font-bold">GOLD</span> standard<br />
+              <span className="text-foreground/90">for digital identity.</span>
             </h1>
-            <p className="text-lg md:text-xl text-primary max-w-2xl mx-auto leading-relaxed">
-              One file. Any platform. Any future. Any AI.
+            <p className="text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto leading-relaxed">
+              One file. Any platform. Any future.
             </p>
           </div>
 
-          {/* Code block - Node.js style */}
-          <div className="mb-10">
-            <div className="border border-border/50 bg-card/50 overflow-hidden">
+          {/* Code block */}
+          <div className="mb-10 max-w-3xl mx-auto relative">
+            <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/50 blur-3xl rounded-full z-0" />
+            <div className="relative border border-primary/30 bg-card/70 overflow-hidden backdrop-blur-sm z-10">
               {/* Tab bar */}
               <div className="flex items-center justify-between border-b border-border/30 bg-muted/20 px-4">
                 <div className="flex items-center gap-1">
                   {codeExamples.map((example, i) => (
                     <button
                       key={i}
+                      type="button"
                       onClick={() => setActiveTab(i)}
                       className={`px-4 py-3 text-xs font-mono transition-colors ${
                         activeTab === i

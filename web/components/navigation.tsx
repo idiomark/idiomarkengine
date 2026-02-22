@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useState, useEffect } from 'react'
-import { Menu, X, Home, FileText, Download, Search, Sun, Moon, Heart, Github, Puzzle, Server } from 'lucide-react'
+import { Menu, X, Home, FileText, Download, Search, Sun, Moon, Heart, Github, Puzzle, Server, Shield, BookOpen } from 'lucide-react'
 
 // GitHub icon
 function GitHubIcon({ className }: { className?: string }) {
@@ -119,6 +119,39 @@ export function Navigation({ className }: NavigationProps) {
               >
                 MCP
               </Link>
+              <Link
+                href="/certification"
+                className={cn(
+                  'font-mono text-xs uppercase tracking-wider transition-colors',
+                  pathname === '/certification'
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:text-primary/80'
+                )}
+              >
+                Certification
+              </Link>
+              <Link
+                href="/research/personality-unlearning"
+                className={cn(
+                  'font-mono text-xs uppercase tracking-wider transition-colors',
+                  pathname?.startsWith('/research')
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:text-primary/80'
+                )}
+              >
+                Research
+              </Link>
+              <Link
+                href="/papers"
+                className={cn(
+                  'font-mono text-xs uppercase tracking-wider transition-colors',
+                  pathname?.startsWith('/papers')
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:text-primary/80'
+                )}
+              >
+                Papers
+              </Link>
 
               {/* Theme Toggle */}
               <button
@@ -217,12 +250,36 @@ export function Navigation({ className }: NavigationProps) {
                   <span>MCP</span>
                 </Link>
                 <Link
+                  href="/certification"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-3 px-4 font-mono text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <Shield className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Certification</span>
+                </Link>
+                <Link
                   href="/contribute"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-3 py-3 px-4 font-mono text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
                 >
                   <Heart className="w-4 h-4" strokeWidth={1.5} />
                   <span>Contribute</span>
+                </Link>
+                <Link
+                  href="/research/personality-unlearning"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-3 px-4 font-mono text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <BookOpen className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Research</span>
+                </Link>
+                <Link
+                  href="/papers"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 py-3 px-4 font-mono text-sm uppercase tracking-wider text-current opacity-70 hover:opacity-100 hover:bg-primary/5 transition-all"
+                >
+                  <FileText className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Papers</span>
                 </Link>
               </div>
 

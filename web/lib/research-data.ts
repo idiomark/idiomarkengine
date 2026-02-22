@@ -15,6 +15,26 @@ export interface ResearchPaper {
 }
 
 export const researchPapers: ResearchPaper[] = [
+  // === PCP OVER TOR (Featured) ===
+  {
+    id: 'pcp-over-tor',
+    title: 'PCP over Tor: Composable Privacy for Identity Verification',
+    authors: ['PCP Protocol Research Team'],
+    abstract: 'We present PCP over Tor, a privacy-preserving identity verification system that combines four independent privacy layers into a unified protocol. By composing Tor hidden services, VOPRF-based anonymous credentials, Path ORAM for access pattern privacy, and a consent engine for content privacy, we achieve complete identity verification privacy with competitive performance (154ms latency, 50K QPS throughput). Our formal analysis shows a de-anonymization probability of approximately 2^(-342), making PCP over Tor the first system to provide composable privacy across all layers of identity verification.',
+    published: 'February 2026',
+    category: 'research',
+    tags: ['Tor', 'VOPRF', 'ORAM', 'Identity Verification', 'Privacy', 'USENIX Security'],
+    url: 'https://github.com/pcp-protocol/pcp-protocol/tree/main/docs/research',
+    pages: 26,
+    status: 'final',
+    citations: [
+      'RFC 9497: Oblivious Pseudorandom Functions (OPRFs)',
+      'Syverson et al. (2014). Tor: The Second-Generation Onion Router',
+      'Stefanov & Shi (2013). Path ORAM: An Extremely Simple Oblivious RAM Protocol',
+      'Davidson et al. (2018). Privacy Pass: Bypassing Internet Challenges Anonymously'
+    ]
+  },
+
   // === GOLD PAPERS ===
   {
     id: 'gold-paper-v1',

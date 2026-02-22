@@ -66,7 +66,6 @@ const config = {
           // Exclude internal content from build
           exclude: [
             '**/plans/**',
-            '**/research/**',
             '**/publications/**',
             '**/proposals/**',
             '**/*.internal.*',
