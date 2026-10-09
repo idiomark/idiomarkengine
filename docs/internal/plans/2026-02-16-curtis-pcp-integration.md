@@ -1,7 +1,7 @@
 # Curtis + PCP Integration Strategy
 
 **Date**: 2026-02-16
-**Status**: Draft
+**Status**: In Progress — Phases 1–4 implemented 2026-10-09 (see Progress Log below)
 **Priority**: HIGH - Strategic convergence opportunity
 
 ---
@@ -425,3 +425,58 @@ Future: Full Adapter Integration
 - [MCP Integration Strategy](./2026-02-15-mcp-integration-strategy.md)
 - [Intelligent Interoperability Category](./2026-02-15-intelligent-interoperability-category.md)
 - [Curtis Architecture Docs](../../curtis/docs/) (external)
+
+---
+
+## Progress Log
+
+### 2026-10-09 — Phases 1–4 implemented (curtis repo)
+
+All work landed in `E:\dev\projects\curtis` (commits `fb66097`..`3426a77`):
+
+**Phase 1 — Schema alignment** ✅
+- `packages/contracts/schemas/personality.v1.json`: PCP personality data
+  contract; tolerant (all fields optional, accepts `PCPv1` and semver headers)
+- `plan.request.v1.json`: optional `payload.personality {enabled, user_id,
+  profile_ref}` — backward compatible
+- `plan.result.v1.json`: optional `pcp_profile_id` echo
+- `contracts/schemas/voice.json` (runtime Ajv copy): optional
+  `context.pcp_profile` on `VoicePlanRequest`
+- Codegen fixed for Windows (MSYS arg mangling, `$ref` resolution via new
+  `scripts/codegen-ts.mjs`) and generated types are now committed — the
+  types dir was empty before, so `contracts_brain.py` could not start at all
+
+**Phase 2 — `curtis-personality` package** ✅ (`packages/personality-python/`)
+- Tolerant Pydantic models, graceful loader (missing/corrupt → neutral
+  default), `FileProfileProvider` (`<base>/<tenant>/<user>/profile.pcp`,
+  in-memory TTL cache, optional Redis via `PCP_REDIS_URL`, traversal-safe),
+  voice mapping tables, `to_prompt_context()`/`plan_style()`
+- 48 pytest tests green; seed profiles `t1/user-1` (casual) + `t1/user-2`
+  (formal)
+
+**Phase 3 — Brain integration** ✅ (`contracts_brain.py`)
+- `_load_personality` resolves `payload.personality.user_id` (fallback
+  `CURTIS_USER_ID`), degrades to default profile; tone table shapes plan
+  step wording; `pcp_profile_id` echoed in results; `data.read` audit events
+  on profile loads; personality metrics
+- Also fixed pre-existing breakage: bad `sys.path`, `correlationId` access,
+  `model_dump()` datetime serialization — the brain runs now
+
+**Phase 4 — Voice integration** ✅ (`services/voice-gateway/`)
+- `src/services/personality.js` (JS mirror of the mapping tables) applied at
+  session create: `voice_id`/`response_style` via `updateConfig`,
+  personality `speed`/`pitch` merged into `voice_config` on
+  `requestVoiceResponse`; pitch documented as reserved for google/azure
+  (OpenAI tts-1 has no pitch param)
+
+**Verification**
+- `pytest` 48/48; `tsc --noEmit` clean; Ajv round-trips on extended
+  `voice.json` (legacy + pcp_profile messages)
+- E2E smoke (`scripts/smoke-personality-e2e.py`): NATS + brain, three plan
+  requests (casual / formal / legacy) → distinct tone-shaped plans, correct
+  profile echoes, audit events — **SMOKE PASSED (8/8 checks)**
+
+**Deferred** (unchanged): Phase 5 skills personality-awareness, adapter
+bridge, npm publishing of `@pcp/*`, `packages/api` profile-serving endpoint.
+`ProfileProvider` is interface-shaped so an HTTP backend drops in later
+without touching consumers.
