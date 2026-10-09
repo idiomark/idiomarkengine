@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
+  // Pin Turbopack workspace root to the monorepo root (stray package-lock.json
+  // in E:/dev/projects makes Next infer the wrong root and scan the whole tree)
+  turbopack: {
+    root: path.resolve(__dirname, ".."),
+  },
+
   // Optimize images
   images: {
     formats: ["image/avif", "image/webp"],

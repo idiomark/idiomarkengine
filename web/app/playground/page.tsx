@@ -53,14 +53,17 @@ export default function PlaygroundPage() {
 
   useEffect(() => {
     // Initialize guest session on mount
-    setMounted(true)
-    const session = getGuestSession()
-    if (!session) {
-      await createGuestSession()
-    } else if (session.pcpData) {
-      // Restore session data
-      setPcpData(session.pcpData)
+    const init = async () => {
+      setMounted(true)
+      const session = getGuestSession()
+      if (!session) {
+        await createGuestSession()
+      } else if (session.pcpData) {
+        // Restore session data
+        setPcpData(session.pcpData)
+      }
     }
+    init()
   }, [])
 
   const handleFileLoaded = (data: any, fileName: string) => {

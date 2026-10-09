@@ -134,7 +134,7 @@ PCP follows **Meta-style parallel development** - stable core and experimental f
 }
 ```
 
-See [V2_USAGE.md](docs/V2_USAGE.md) for complete experimental features documentation.
+See [V2 Usage](docs-site/docs/v2-usage.md) for complete experimental features documentation.
 
 ---
 
@@ -200,19 +200,19 @@ PEPs are **optional extensions** that live in the `extensions` field:
 
 ## Documentation
 
-**📚 [Documentation Index](DOCUMENTATION_INDEX.md)** - Complete guide to all PCP documentation
+**📚 [Documentation Index](docs/CONTENT-INDEX.md)** - Complete guide to all PCP documentation
 
-| Document                                                 | Description                              |
-| -------------------------------------------------------- | ---------------------------------------- |
-| [Documentation Index](DOCUMENTATION_INDEX.md)            | **Complete guide to all documentation**  |
-| [Browser Extension](docs-site/docs/browser-extension.md) | Inject personalities into ChatGPT/Claude |
-| [SPEC.md](docs/SPEC.md)                                  | Full PCP file format specification       |
-| [QUICKSTART.md](docs/QUICKSTART.md)                      | Getting started guide                    |
-| [CLI.md](docs/CLI.md)                                    | CLI command reference                    |
-| [SDK.md](docs/SDK.md)                                    | Programmatic usage                       |
-| [ADAPTERS.md](docs/ADAPTERS.md)                          | Building adapters                        |
-| [V2_USAGE.md](docs/V2_USAGE.md)                          | V2 experimental features guide           |
-| [STANDARDS.md](docs/engineering/STANDARDS.md)            | Code quality standards                   |
+| Document                                                        | Description                              |
+| --------------------------------------------------------------- | ---------------------------------------- |
+| [Documentation Index](docs/CONTENT-INDEX.md)                     | **Complete guide to all documentation**  |
+| [Browser Extension](docs-site/docs/browser-extension.md)         | Inject personalities into ChatGPT/Claude |
+| [Spec](docs-site/docs/spec.md)                                  | Full PCP file format specification       |
+| [Quickstart](docs-site/docs/quickstart.md)                      | Getting started guide                    |
+| [CLI Reference](docs/cli-reference.md)                           | CLI command reference                    |
+| [SDK](docs-site/docs/sdk.md)                                    | Programmatic usage                       |
+| [Adapters Guide](docs-site/docs/adapters-guide.md)              | Building adapters                        |
+| [V2 Usage](docs-site/docs/v2-usage.md)                          | V2 experimental features guide           |
+| [Standards](docs-site/docs/engineering/STANDARDS.md)            | Code quality standards                   |
 
 See [docs/](docs/) or [docs-site/](docs-site/docs/) for complete documentation.
 
@@ -291,8 +291,9 @@ pnpm test:adapters
 # Test a specific adapter with real credentials
 GITHUB_TOKEN=ghp_xxx pnpm test:adapter github
 
-# Run CLI locally
-pnpm --filter @pcp/cli dev -- chat profile.pcp.json
+# Run the CLI locally (build first, then use the root script)
+pnpm build
+pnpm cli -- chat profile.pcp.json
 ```
 
 **Adapter Testing:** See [scripts/test-adapters/README.md](scripts/test-adapters/README.md) for detailed testing guide.
@@ -304,15 +305,15 @@ pnpm --filter @pcp/cli dev -- chat profile.pcp.json
 We welcome contributions! See:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) - General contribution guidelines
-- [docs/engineering/STANDARDS.md](docs/engineering/STANDARDS.md) - Code standards
+- [Standards](docs-site/docs/engineering/STANDARDS.md) - Code standards
 
 ---
 
-## Documentation
+## Documentation locations
 
 ### Public Documentation
-- **Main Docs:** [docs-site/](docs-site/) → https://pcp.sh/docs
-- **PEPs:** [peps-site/](peps-site/) → https://pcp.sh/peps
+- **Main Docs:** [docs-site/](docs-site/) — Docusaurus site for the published documentation
+- **PEPs:** [docs-site/docs/whitepaper/peps/](docs-site/docs/whitepaper/peps/) - PCP Enhancement Proposals
 
 ### Internal Documentation
 - **Location:** [docs-internal/](docs-internal/)
@@ -327,8 +328,8 @@ We welcome contributions! See:
 
 | Channel                                                                           | Purpose                                         |
 | --------------------------------------------------------------------------------- | ----------------------------------------------- |
-| 🐛 **[GitHub Issues](https://github.com/your-org/pcp-protocol/issues)**           | Bug reports, feature requests, breaking changes |
-| 💬 **[GitHub Discussions](https://github.com/your-org/pcp-protocol/discussions)** | Architecture questions, show-and-tell, ideas    |
+| 🐛 **[GitHub Issues](https://github.com/pcp-protocol/pcp-protocol/issues)**           | Bug reports, feature requests, breaking changes |
+| 💬 **[GitHub Discussions](https://github.com/pcp-protocol/pcp-protocol/discussions)** | Architecture questions, show-and-tell, ideas    |
 | 📺 **[YouTube](https://youtube.com/@pcpprotocol)**                                | Tutorials, deep dives, build-in-public dev logs |
 | 🐦 **[X/Twitter](https://twitter.com/pcpprotocol)**                               | Announcements, quick conversations              |
 
@@ -345,7 +346,7 @@ MIT © 2025 PCP Protocol Contributors
 ## Links
 
 - **npm**: [@pcp/cli](https://www.npmjs.com/package/@pcp/cli)
-- **GitHub**: [pcp-protocol](https://github.com/your-org/pcp-protocol)
+- **GitHub**: [pcp-protocol](https://github.com/pcp-protocol/pcp-protocol)
 - **YouTube**: [@pcpprotocol](https://youtube.com/@pcpprotocol)
 - **Twitter**: [@pcpprotocol](https://twitter.com/pcpprotocol)
 
