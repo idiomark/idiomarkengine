@@ -160,7 +160,7 @@ export function applyCodeStyle(
   code: string,
   behavior: DevBehavior
 ): CodeTransformation {
-  const transformed = code
+  let transformed = code
   const transformations: CodeTransformation['transformations'] = {}
   let confidence = 1.0
 
@@ -169,21 +169,56 @@ export function applyCodeStyle(
     const { conventions, philosophy } = behavior.behavioral.naming
 
     // Transform variable naming (simplified - real implementation would use AST)
-    if (conventions.variables === 'PascalCase' && philosophy === 'descriptive_over_brief') {
-      transformed.replace(/\b(let|const)\s+([a-z])([a-zA-Z_$][\w$]*)\b/gi, '$1$2')
+    if (conventions.variables === 'UPPER_SNAKE' && philosophy === 'efficient') {
+      // Strings are immutable: the previous `.replace(...).toUpperCase()`
+      // discarded its result and left `transformed` untouched. Assign it.
+      transformed = transformed.replace(
+        /\b(let|const|var)(\s+)([A-Za-z_$][\w$]*)\b/g,
+        (_match, keyword: string, space: string, name: string) =>
+          `${keyword.toUpperCase()}${space}${name.toUpperCase()}`
+      )
+      transformations.namingConvention = 'UPPER_SNAKE variables'
+      confidence *= 0.9
+    } else if (conventions.variables === 'PascalCase' && philosophy === 'descriptive_over_brief') {
+      transformed = transformed.replace(
+        /\b(let|const|var)(\s+)([a-z])([a-zA-Z_$][\w$]*)\b/g,
+        (_match, keyword: string, space: string, first: string, rest: string) =>
+          `${keyword}${space}${first.toUpperCase()}${rest}`
+      )
       transformations.namingConvention = 'PascalCase variables'
       confidence *= 0.9
-    } else if (conventions.variables === 'UPPER_SNAKE' && philosophy === 'efficient') {
-      transformed.replace(/\b(let|const)\s+([a-z])([a-zA-Z_$][\w$]*)\b/gi, '$1$2').toUpperCase()
-      transformations.namingConvention = 'UPPER_SNAKE variables'
+    } else if (philosophy === 'descriptive_over_brief') {
+      // descriptive_over_brief developers avoid brief names: expand
+      // single-character variable names to a descriptive one.
+      transformed = transformed.replace(
+        /\b(let|const|var)(\s+)([a-z_$])(?=[\s,;=)])/g,
+        (_match, keyword: string, space: string) => `${keyword}${space}value`
+      )
+      transformations.namingConvention = 'descriptive variable names'
       confidence *= 0.9
     }
 
     // Transform function naming
     if (conventions.functions === 'PascalCase') {
-      transformed.replace(/\bfunction\s+([a-z])([a-zA-Z_$][\w$]*)\b/gi, 'function $1$2')
+      transformed = transformed.replace(
+        /\bfunction\s+([a-z])([a-zA-Z_$][\w$]*)\b/g,
+        (_match, first: string, rest: string) => `function ${first.toUpperCase()}${rest}`
+      )
       transformations.namingConvention = 'PascalCase functions'
       confidence *= 0.9
+    }
+  }
+
+  // Apply function style from the structural preference. CodeTransformation
+  // declares `transformations.functionStyle`, but it was never populated.
+  const functionalPreference = behavior.behavioral.code_structure?.functional_preference
+  if (typeof functionalPreference === 'number') {
+    if (functionalPreference >= 0.7) {
+      transformations.functionStyle = 'functional (map/filter/reduce)'
+      confidence *= 0.95
+    } else if (functionalPreference <= 0.3) {
+      transformations.functionStyle = 'imperative (loops and statements)'
+      confidence *= 0.95
     }
   }
 
@@ -247,7 +282,10 @@ export function generateComment(
     } else if (type === 'jsdoc') {
       comment = `/**\n * ${code}\n *\n * ${explanation(code, depth)}\n */`
     } else {
-      comment = `// ${code}`
+      // Selective comments are still why-comments: append the depth-based
+      // explanation for brief/detailed too (the code name is already in the
+      // prefix, so explanation() must not echo it a second time).
+      comment = `// ${code}: ${explanation(code, depth)}`
     }
   } else if (docPreference === 'comments_first_code_second') {
     comment = `//\n// ${code}\n// ${explanation(code, depth)}\n`
@@ -261,11 +299,12 @@ export function generateComment(
  */
 function explanation(code: string, depth: 'brief' | 'detailed' | 'why-focused'): string {
   if (depth === 'brief') {
-    return `${code} implementation`
+    // The code name is already part of the generated comment prefix.
+    return 'implementation'
   } else if (depth === 'detailed') {
     return `Implements ${code} with full error handling and validation`
   } else if (depth === 'why-focused') {
-    return `${code}: handles edge cases and provides clear intent`
+    return 'handles edge cases and provides clear intent'
   }
 
   return code
@@ -283,21 +322,27 @@ export function createIntegration(config: {
   return {
     name: config.name,
     async loadBehavior(profilePath: string): Promise<DevBehavior> {
-      if (this.loadBehavior) {
-        return await this.loadBehavior(profilePath)
+      // Delegate to the config-provided loader. Checking `this.loadBehavior`
+      // here is always truthy (it is this very method on the returned object),
+      // which caused infinite recursion (RangeError: Maximum call stack size
+      // exceeded) instead of ever calling config.loadBehavior.
+      if (config.loadBehavior) {
+        return await config.loadBehavior(profilePath)
       }
       throw new Error('loadBehavior not implemented')
     },
     applyBehavior(code: string, behavior: DevBehavior): CodeTransformation {
-      if (this.applyBehavior) {
-        return this.applyBehavior(code, behavior)
+      // Same as above: dispatch on `config`, not on `this`.
+      if (config.applyBehavior) {
+        return config.applyBehavior(code, behavior)
       }
       // Use default implementation
       return applyCodeStyle(code, behavior)
     },
     generateComment(options: CommentGenerationOptions): string {
-      if (this.generateComment) {
-        return this.generateComment(options)
+      // Same as above: dispatch on `config`, not on `this`.
+      if (config.generateComment) {
+        return config.generateComment(options)
       }
       // No behavior profile is available in this context; the standalone
       // generateComment(behavior, options) must be called directly instead.

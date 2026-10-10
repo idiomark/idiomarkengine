@@ -96,14 +96,25 @@ describe('PCPD: Integration Layer', () => {
         }
       })
 
+      // Canonical nesting: documentation_preference lives inside
+      // behavioral.cognitive_style (schemas-dev.ts DeveloperBehaviorSchema;
+      // analyzer-dev.ts analyzeCognitiveStyle; docs/pcpd/API_REFERENCE.md).
       const behavior: DevBehavior = {
         metadata: { identity: { name: 'Test' } },
         behavioral: {
-          documentation_preference: 'code_first_comments_selective'
+          cognitive_style: {
+            documentation_preference: 'code_first_comments_selective'
+          }
         }
       } as DevBehavior
 
-      const result = integration.generateComment({ code: 'fetchData', behavior })
+      // The custom generator below only returns "handles edge cases" for
+      // depth: 'why-focused'; the call must actually request that depth.
+      const result = integration.generateComment({
+        code: 'fetchData',
+        depth: 'why-focused',
+        behavior
+      })
 
       expect(result).toContain('handles edge cases')
     })
@@ -158,7 +169,9 @@ describe('PCPD: Integration Layer', () => {
     it('should apply comment style', () => {
       const behavior: DevBehavior = {
         behavioral: {
-          documentation_preference: 'comments_first_code_second'
+          cognitive_style: {
+            documentation_preference: 'comments_first_code_second'
+          }
         }
       } as DevBehavior
 
@@ -172,8 +185,12 @@ describe('PCPD: Integration Layer', () => {
   describe('Comment Generation', () => {
     it('should generate brief comment', () => {
       const behavior: DevBehavior = {
+        // Canonical nesting: behavioral.cognitive_style.documentation_preference
+        // (schemas-dev.ts DeveloperBehaviorSchema; analyzer-dev.ts analyzeCognitiveStyle).
         behavioral: {
-          documentation_preference: 'code_first_comments_selective'
+          cognitive_style: {
+            documentation_preference: 'code_first_comments_selective'
+          }
         }
       } as DevBehavior
 
@@ -184,8 +201,12 @@ describe('PCPD: Integration Layer', () => {
 
     it('should generate detailed comment', () => {
       const behavior: DevBehavior = {
+        // Canonical nesting: behavioral.cognitive_style.documentation_preference
+        // (schemas-dev.ts DeveloperBehaviorSchema; analyzer-dev.ts analyzeCognitiveStyle).
         behavioral: {
-          documentation_preference: 'code_first_comments_selective'
+          cognitive_style: {
+            documentation_preference: 'code_first_comments_selective'
+          }
         }
       } as DevBehavior
 
@@ -197,8 +218,12 @@ describe('PCPD: Integration Layer', () => {
 
     it('should generate why-focused comment', () => {
       const behavior: DevBehavior = {
+        // Canonical nesting: behavioral.cognitive_style.documentation_preference
+        // (schemas-dev.ts DeveloperBehaviorSchema; analyzer-dev.ts analyzeCognitiveStyle).
         behavioral: {
-          documentation_preference: 'code_first_comments_selective'
+          cognitive_style: {
+            documentation_preference: 'code_first_comments_selective'
+          }
         }
       } as DevBehavior
 
@@ -210,8 +235,12 @@ describe('PCPD: Integration Layer', () => {
 
     it('should generate jsdoc comment', () => {
       const behavior: DevBehavior = {
+        // Canonical nesting: behavioral.cognitive_style.documentation_preference
+        // (schemas-dev.ts DeveloperBehaviorSchema; analyzer-dev.ts analyzeCognitiveStyle).
         behavioral: {
-          documentation_preference: 'code_first_comments_selective'
+          cognitive_style: {
+            documentation_preference: 'code_first_comments_selective'
+          }
         }
       } as DevBehavior
 

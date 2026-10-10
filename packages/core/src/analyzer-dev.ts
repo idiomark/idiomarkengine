@@ -21,6 +21,17 @@ import type {
 // compatibility with `import { CodeSample } from './analyzer-dev'` consumers.
 export type { CodeSample }
 
+/**
+ * Well-known developer abbreviations recognized inside identifiers.
+ * Naming.abbreviations is documented as "Common dev abbreviations"
+ * (types-dev.ts); prompts-dev.ts uses ctx/err/req/res/config as examples.
+ */
+const KNOWN_DEV_ABBREVIATIONS = new Set([
+  'api', 'http', 'https', 'url', 'uri', 'db', 'sql', 'json', 'xml', 'yaml',
+  'html', 'css', 'ui', 'ux', 'id', 'io', 'ai', 'cli', 'sdk', 'auth',
+  'config', 'ctx', 'err', 'req', 'res', 'env', 'fs'
+])
+
 export interface BehavioralAnalysisResult {
   behavioral: DeveloperBehavior
   confidence: {
@@ -190,9 +201,9 @@ export class DeveloperBehaviorAnalyzer {
 
     // Calculate confidence based on consensus
     const confidence = this.calculateConsensusConfidence([
-      iterativeCount / totalSamples,
-      experimentationCount / totalSamples,
-      codeFirstCount / totalSamples
+      this.evidenceAdjustedRatio(iterativeCount, totalSamples),
+      this.evidenceAdjustedRatio(experimentationCount, totalSamples),
+      this.evidenceAdjustedRatio(codeFirstCount, totalSamples)
     ])
 
     return {
@@ -294,8 +305,8 @@ export class DeveloperBehaviorAnalyzer {
 
     const confidence = this.calculateConsensusConfidence([
       avgFunctionalPreference > 0.5 ? 1 : avgFunctionalPreference,
-      Math.max(minimalCount, moderateCount, highCount) / totalSamples,
-      Math.max(colocatedCount, domainDrivenCount, layeredCount) / totalSamples
+      this.evidenceAdjustedRatio(Math.max(minimalCount, moderateCount, highCount), totalSamples),
+      this.evidenceAdjustedRatio(Math.max(colocatedCount, domainDrivenCount, layeredCount), totalSamples)
     ])
 
     return {
@@ -364,6 +375,21 @@ export class DeveloperBehaviorAnalyzer {
           }
         }
       }
+
+      // Detect well-known abbreviations anywhere in identifiers, including
+      // camelCase segments (e.g. `httpClient` -> "http") and snake_case
+      // groups (e.g. `API_BASE_URL` -> "api"), not just let/const/var names.
+      for (const token of sample.content.matchAll(/[\w$]+/g)) {
+        const segments = token[0]
+          .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+          .split(/[\s_]+/)
+        for (const segment of segments) {
+          const lower = segment.toLowerCase()
+          if (lower.length >= 2 && KNOWN_DEV_ABBREVIATIONS.has(lower)) {
+            allAbbreviations.add(lower)
+          }
+        }
+      }
     }
 
     const philosophy = descriptiveCount >= efficientCount
@@ -378,10 +404,21 @@ export class DeveloperBehaviorAnalyzer {
     const constantsConvention = 'UPPER_SNAKE' as const
     const filesConvention = 'kebab-case' as const
 
+    // No declarations -> no naming evidence at all. Computing max/count here
+    // would be 0/0 = NaN and poison confidence.overall (NaN is not a valid
+    // 0-1 confidence), so guard the denominators.
+    const namingEvidence = descriptiveCount + efficientCount
+    const conventionEvidence = camelCaseCount + pascalCaseCount + kebabCaseCount
+
     const confidence = this.calculateConsensusConfidence([
-      Math.max(descriptiveCount, efficientCount) / (descriptiveCount + efficientCount),
-      Math.max(camelCaseCount, pascalCaseCount, kebabCaseCount) /
-        (camelCaseCount + pascalCaseCount + kebabCaseCount)
+      namingEvidence > 0
+        ? (Math.max(descriptiveCount, efficientCount) / namingEvidence) *
+          this.evidenceWeight(namingEvidence)
+        : 0,
+      conventionEvidence > 0
+        ? (Math.max(camelCaseCount, pascalCaseCount, kebabCaseCount) / conventionEvidence) *
+          this.evidenceWeight(conventionEvidence)
+        : 0
     ])
 
     return {
@@ -486,8 +523,8 @@ export class DeveloperBehaviorAnalyzer {
     ]) as ErrorHandling['logging_level']
 
     const confidence = this.calculateConsensusConfidence([
-      Math.max(gracefulCount, failFastCount, defensiveCount) / totalSamples,
-      Math.max(alwaysTraceCount, onErrorOnlyCount) / totalSamples
+      this.evidenceAdjustedRatio(Math.max(gracefulCount, failFastCount, defensiveCount), totalSamples),
+      this.evidenceAdjustedRatio(Math.max(alwaysTraceCount, onErrorOnlyCount), totalSamples)
     ])
 
     return {
@@ -691,9 +728,12 @@ export class DeveloperBehaviorAnalyzer {
       { value: 'mentoring', count: mentoringCount }
     ]) as CodeReview['style']
 
+    const reviewEvidence = collaborativeCount + directCount + mentoringCount
     const confidence = this.calculateConsensusConfidence([
-      Math.max(collaborativeCount, directCount, mentoringCount) /
-        (collaborativeCount + directCount + mentoringCount)
+      reviewEvidence > 0
+        ? (Math.max(collaborativeCount, directCount, mentoringCount) / reviewEvidence) *
+          this.evidenceWeight(reviewEvidence)
+        : 0
     ])
 
     return {
@@ -745,6 +785,24 @@ export class DeveloperBehaviorAnalyzer {
     if (ratios.length === 0) return 0
     const avgRatio = ratios.reduce((a, b) => a + b, 0) / ratios.length
     return this.clampValue(avgRatio, 0, 1)
+  }
+
+  /**
+   * Helper: Shrink a confidence ratio by the volume of evidence behind it.
+   * A consensus drawn from N observations is only trustworthy up to
+   * N / (N + 1): one sample that agrees with itself still tells us little,
+   * so a single trivial sample must not yield confidence 1.0.
+   */
+  private evidenceWeight(count: number): number {
+    return count / (count + 1)
+  }
+
+  /**
+   * Helper: count/total adjusted for evidence volume (0 when there is no data).
+   */
+  private evidenceAdjustedRatio(count: number, total: number): number {
+    if (total <= 0) return 0
+    return (count / total) * this.evidenceWeight(count)
   }
 
   /**
