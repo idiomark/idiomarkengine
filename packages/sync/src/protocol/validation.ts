@@ -6,15 +6,21 @@
 
 import { z } from 'zod'
 
-import type {
-  SyncMessage,
-  ClientSyncMessage,
-  ServerSyncMessage
-} from './types.js'
-
 // ============================================================================
 // Validation Schemas
 // ============================================================================
+
+/**
+ * Result of event-level validation
+ */
+export interface EventValidationResult {
+  valid: boolean
+
+  /**
+   * Human-readable validation errors (empty when valid)
+   */
+  errors: string[]
+}
 
 /**
  * Sync message schema
@@ -69,6 +75,96 @@ export const FileChangeSchema = z.object({
 }).strict()
 
 // ============================================================================
+// Event Schemas
+// ============================================================================
+
+/**
+ * Client event: subscribe to channels
+ */
+export const SubscribeEventSchema = z.object({
+  type: z.literal('subscribe'),
+  channels: z.array(z.string().min(1)).min(1).max(100),
+  timestamp: z.number().optional()
+})
+
+/**
+ * Client event: pull changes since a timestamp
+ */
+export const PullRequestEventSchema = z.object({
+  type: z.literal('pull_request'),
+  since: z.number(),
+  timestamp: z.number().optional()
+})
+
+/**
+ * Client event: push a file to the server
+ */
+export const PushEventSchema = z.object({
+  type: z.literal('push'),
+  file: z.object({
+    id: z.string().min(1).max(256),
+    version: z.number().int().min(1),
+    content: z.any()
+  }),
+  timestamp: z.number().optional()
+})
+
+/**
+ * All valid client event shapes
+ */
+export const ClientEventSchema = z.discriminatedUnion('type', [
+  SubscribeEventSchema,
+  PullRequestEventSchema,
+  PushEventSchema
+])
+
+/**
+ * Server event: a file was created/updated/deleted
+ */
+const FileServerEventSchema = (type: 'file:created' | 'file:updated' | 'file:deleted') =>
+  z.object({
+    type: z.literal(type),
+    fileId: z.string().min(1).max(256),
+    version: z.number().int().min(1),
+    timestamp: z.number().optional()
+  })
+
+/**
+ * Server event: presence change
+ */
+const PresenceServerEventSchema = (type: 'presence:online' | 'presence:offline' | 'presence:typing') =>
+  z.object({
+    type: z.literal(type),
+    userId: z.string().min(1),
+    timestamp: z.number().optional()
+  })
+
+/**
+ * All valid server event shapes
+ */
+export const ServerEventSchema = z.discriminatedUnion('type', [
+  FileServerEventSchema('file:created'),
+  FileServerEventSchema('file:updated'),
+  FileServerEventSchema('file:deleted'),
+  PresenceServerEventSchema('presence:online'),
+  PresenceServerEventSchema('presence:offline'),
+  PresenceServerEventSchema('presence:typing')
+])
+
+/**
+ * Sync message envelope
+ *
+ * Messages must carry a non-empty id and type; payload and timestamp are
+ * optional and validated by the event-level validators above.
+ */
+export const MessageEnvelopeSchema = z.object({
+  id: z.string().min(1),
+  type: z.string().min(1),
+  payload: z.any().optional(),
+  timestamp: z.union([z.number(), z.string()]).optional()
+})
+
+// ============================================================================
 // Validator Class
 // ============================================================================
 
@@ -77,11 +173,62 @@ export const FileChangeSchema = z.object({
  */
 export class SyncProtocolValidator {
   /**
-   * Validate sync message
+   * Validate a client event (subscribe / pull_request / push)
    */
-  validateMessage(message: unknown): { valid: boolean; error?: string } {
+  validateClientEvent(event: unknown): EventValidationResult {
+    return this.validateWithSchema(ClientEventSchema, event, 'client event')
+  }
+
+  /**
+   * Validate a server event (file events and presence events)
+   */
+  validateServerEvent(event: unknown): EventValidationResult {
+    return this.validateWithSchema(ServerEventSchema, event, 'server event')
+  }
+
+  /**
+   * Validate sync message envelope
+   *
+   * A message must carry a non-empty id and type; payload and timestamp are
+   * optional. Stricter payload rules are covered by the event validators.
+   */
+  validateMessage(message: unknown): EventValidationResult {
+    return this.validateWithSchema(MessageEnvelopeSchema, message, 'sync message')
+  }
+
+  /**
+   * Run a schema and normalize the result
+   */
+  private validateWithSchema(
+    schema: z.ZodTypeAny,
+    input: unknown,
+    label: string
+  ): EventValidationResult {
+    const result = schema.safeParse(input)
+
+    if (result.success) {
+      return { valid: true, errors: [] }
+    }
+
+    return {
+      valid: false,
+      errors: result.error.issues.map(issue => {
+        const path = issue.path.length > 0 ? `${issue.path.join('.')}: ` : ''
+        return `Invalid ${label} - ${path}${issue.message}`
+      })
+    }
+  }
+
+  /**
+   * Validate sync message (legacy strict wire format)
+   *
+   * Kept for SyncMessage wire-format validation (see types.ts): requires a
+   * semver `version`, a known event type, a UUID id and an ISO timestamp.
+   * For envelope-level checks use `validateMessage`.
+   */
+  validateWireMessage(message: unknown): { valid: boolean; error?: string } {
     try {
-      const valid = SyncMessageSchema.parse(message)
+      SyncMessageSchema.parse(message)
 
       return { valid: true }
     } catch (error) {

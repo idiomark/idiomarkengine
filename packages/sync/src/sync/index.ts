@@ -1,20 +1,124 @@
 /**
  * PCP Sync - Orchestration
  *
- * Main sync orchestration for PCP file synchronization
+ * Pure sync orchestration for PCP file synchronization.
+ *
+ * The orchestrator compares local and remote state maps and moves files with
+ * injected fetch/push functions, so it carries no storage or network
+ * dependencies of its own — callers decide how state is read and written.
  */
 
-import { v4 as uuidv4 } from 'uuid'
+// ============================================================================
+// Types
+// ============================================================================
 
-import type {
-  SyncPullOptions,
-  SyncPushResult,
-  SyncState,
-  FileSyncResult,
-  SyncOptions
-} from './types.js'
-import { createDiffGenerator } from '@pcp/storage'
-import type { PCPFile } from '@pcp/core'
+/**
+ * Sync state of a single file
+ */
+export interface SyncStateEntry {
+  version: number
+  timestamp: number
+  hash: string
+}
+
+/**
+ * Sync state map (file ID -> state entry)
+ */
+export type SyncStateMap = Record<string, SyncStateEntry>
+
+/**
+ * Diff between local and remote state
+ */
+export interface StateDiff {
+  /**
+   * Files that exist only locally
+   */
+  localOnly: string[]
+
+  /**
+   * Files that exist only remotely
+   */
+  remoteOnly: string[]
+
+  /**
+   * Files that exist on both sides but differ
+   */
+  modified: string[]
+
+  /**
+   * Files that exist on both sides and are identical
+   */
+  unchanged: string[]
+}
+
+/**
+ * A detected sync conflict
+ */
+export interface SyncConflictInfo {
+  fileId: string
+  localVersion: number
+  remoteVersion: number
+  localHash: string
+  remoteHash: string
+  localTimestamp: number
+  remoteTimestamp: number
+}
+
+/**
+ * Result of a pull operation
+ */
+export interface PullResult {
+  filesPulled: number
+  errors: string[]
+}
+
+/**
+ * Result of a push operation
+ */
+export interface PushResult {
+  filesPushed: number
+  errors: string[]
+}
+
+/**
+ * Result of a bidirectional sync
+ */
+export interface SyncResult {
+  filesPulled: number
+  filesPushed: number
+  errors: string[]
+}
+
+/**
+ * Orchestrator options
+ */
+export interface SyncOptions {
+  /**
+   * Maximum attempts per pushed file (default 3)
+   */
+  maxRetries?: number
+
+  /**
+   * Delay between push retries in milliseconds (default 100)
+   */
+  retryDelay?: number
+
+  /**
+   * Per-operation timeout in milliseconds (unused placeholder for transport
+   * implementations; the orchestrator itself delegates to injected functions)
+   */
+  timeout?: number
+}
+
+/**
+ * Fetches the current content of a remote file
+ */
+export type RemoteFileFetcher = (fileId: string) => Promise<unknown>
+
+/**
+ * Pushes a local file change to the remote
+ */
+export type RemoteFilePusher = (fileId: string, entry: SyncStateEntry) => Promise<unknown>
 
 // ============================================================================
 // Sync Orchestrator
@@ -24,367 +128,189 @@ import type { PCPFile } from '@pcp/core'
  * Main sync orchestrator
  */
 export class SyncOrchestrator {
-  private readonly storage: any
-  private readonly options: SyncOptions
+  private readonly options: Required<Pick<SyncOptions, 'maxRetries' | 'retryDelay'>> & SyncOptions
 
-  constructor(storage: any, options: SyncOptions = {}) {
-    this.storage = storage
-    this.options = options
-  }
-
-  /**
-   * Perform pull sync (fetch changes from server)
-   */
-  async pull(fileId: string, options: SyncPullOptions = {}): Promise<SyncPullResult> {
-    const start = Date.now()
-
-    try {
-      const since = options.since || new Date(0)
-      const limit = options.limit || 100
-
-      // Fetch changes from server
-      const changes = await this.fetchChanges(fileId, { since, limit })
-
-      // Apply each change
-      const results: FileSyncResult[] = []
-
-      for (const change of changes) {
-        const result = await this.applyChange(fileId, change)
-
-        results.push(result)
-      }
-
-      const successful = results.filter(r => r.success).length
-      const failed = results.filter(r => !r.success).length
-
-      return {
-        success: true,
-        fileId,
-        pulled: successful,
-        failed,
-        duration: Date.now() - start,
-        serverChanges: changes.length
-      }
-    } catch (error) {
-      return {
-        success: false,
-        fileId,
-        error: (error as Error).message,
-        pulled: 0,
-        failed: 0,
-        duration: Date.now() - start
-      }
+  constructor(options: SyncOptions = {}) {
+    this.options = {
+      maxRetries: options.maxRetries ?? 3,
+      retryDelay: options.retryDelay ?? 100,
+      timeout: options.timeout
     }
   }
 
   /**
-   * Perform push sync (send local changes to server)
+   * Compare local and remote state maps
    */
-  async push(fileId: string): Promise<SyncPushResult> {
-    const start = Date.now()
+  async compareStates(local: SyncStateMap, remote: SyncStateMap): Promise<StateDiff> {
+    const diff: StateDiff = {
+      localOnly: [],
+      remoteOnly: [],
+      modified: [],
+      unchanged: []
+    }
 
-    try {
-      // Get local changes not yet synced
-      const changes = await this.getLocalChanges(fileId)
+    for (const [fileId, localEntry] of Object.entries(local)) {
+      const remoteEntry = remote[fileId]
 
-      if (changes.length === 0) {
-        return {
-          success: true,
+      if (!remoteEntry) {
+        diff.localOnly.push(fileId)
+      } else if (remoteEntry.hash !== localEntry.hash) {
+        diff.modified.push(fileId)
+      } else {
+        diff.unchanged.push(fileId)
+      }
+    }
+
+    for (const fileId of Object.keys(remote)) {
+      if (!local[fileId]) {
+        diff.remoteOnly.push(fileId)
+      }
+    }
+
+    return diff
+  }
+
+  /**
+   * Detect conflicting files
+   *
+   * A conflict occurs when both sides have the same version but different
+   * content hashes — neither side can win by version comparison. When the
+   * versions differ, the higher version is authoritative and no conflict is
+   * reported.
+   */
+  async detectConflicts(local: SyncStateMap, remote: SyncStateMap): Promise<SyncConflictInfo[]> {
+    const conflicts: SyncConflictInfo[] = []
+
+    for (const [fileId, localEntry] of Object.entries(local)) {
+      const remoteEntry = remote[fileId]
+
+      if (!remoteEntry) {
+        continue
+      }
+
+      if (localEntry.version === remoteEntry.version && localEntry.hash !== remoteEntry.hash) {
+        conflicts.push({
           fileId,
-          pushed: 0,
-          errors: []
-        }
-      }
-
-      // Send changes to server
-      const results: FileSyncResult[] = []
-      const errors: string[] = []
-
-      for (const change of changes) {
-        try {
-          const result = await this.sendChangeToServer(change)
-          results.push(result)
-
-          if (!result.success) {
-            errors.push(result.error || 'Unknown error')
-          }
-        } catch (error) {
-          errors.push((error as Error).message)
-        }
-      }
-
-      const successful = results.filter(r => r.success).length
-
-      return {
-        success: errors.length === 0,
-        fileId,
-        pushed: successful,
-        errors,
-        duration: Date.now() - start
-      }
-    } catch (error) {
-      return {
-        success: false,
-        fileId,
-        pushed: 0,
-        errors: [(error as Error).message],
-        duration: Date.now() - start
+          localVersion: localEntry.version,
+          remoteVersion: remoteEntry.version,
+          localHash: localEntry.hash,
+          remoteHash: remoteEntry.hash,
+          localTimestamp: localEntry.timestamp,
+          remoteTimestamp: remoteEntry.timestamp
+        })
       }
     }
+
+    return conflicts
   }
 
   /**
-   * Get current sync state
+   * Perform pull sync (fetch remote-only files from the server)
    */
-  async getState(fileId: string): Promise<SyncState> {
-    try {
-      // Get local file
-      const localFile = await this.storage.read(fileId)
+  async pull(
+    local: SyncStateMap,
+    remote: SyncStateMap,
+    fetchFn: RemoteFileFetcher
+  ): Promise<PullResult> {
+    const diff = await this.compareStates(local, remote)
 
-      if (!localFile) {
-        return {
-          fileId,
-          status: 'unknown',
-          localHash: null,
-          serverHash: null,
-          lastSync: null
-        }
-      }
+    const filesPulled: string[] = []
+    const errors: string[] = []
 
-      // Get server state
-      const serverState = await this.fetchServerState(fileId)
-
-      const localHash = this.hashFile(localFile)
-      const lastSync = localFile.updated ? new Date(localFile.updated) : null
-
-      return {
-        fileId,
-        status: this.compareStates(localHash, serverState.hash),
-        localHash,
-        serverHash: serverState.hash,
-        lastSync,
-        pendingChanges: serverState.pendingChanges || 0
-      }
-    } catch (error) {
-      throw new Error(`Failed to get sync state: ${(error as Error).message}`)
-    }
-  }
-
-  /**
-   * Sync multiple files
-   */
-  async syncFiles(fileIds: string[]): Promise<{ success: number; failed: number }> {
-    let success = 0
-    let failed = 0
-
-    for (const fileId of fileIds) {
+    for (const fileId of diff.remoteOnly) {
       try {
-        const result = await this.pull(fileId)
-
-        if (result.success) {
-          success++
-        } else {
-          failed++
-        }
-      } catch {
-        failed++
+        await fetchFn(fileId)
+        filesPulled.push(fileId)
+      } catch (error) {
+        errors.push((error as Error).message)
       }
     }
 
-    return { success, failed }
-  }
-
-  // ========================================================================
-  // Private Methods
-  // ========================================================================
-
-  /**
-   * Fetch changes from server
-   */
-  private async fetchChanges(fileId: string, options: { since: Date; limit: number }): Promise<any[]> {
-    // This would call the sync API
-    // For now, return mock data
-    return []
+    return { filesPulled: filesPulled.length, errors }
   }
 
   /**
-   * Apply a single change
+   * Perform push sync (send local changes to the server)
+   *
+   * Files already present on the remote with an identical hash are skipped.
+   * Failed pushes are retried up to `maxRetries` attempts with `retryDelay`
+   * between attempts.
    */
-  private async applyChange(fileId: string, change: any): Promise<FileSyncResult> {
-    try {
-      switch (change.type) {
-        case 'created':
-          return await this.handleCreated(fileId, change)
-        case 'updated':
-          return await this.handleUpdated(fileId, change)
-        case 'deleted':
-          return await this.handleDeleted(fileId, change)
-        default:
-          return {
-            success: false,
-            error: `Unknown change type: ${change.type}`
+  async push(
+    localChanges: SyncStateMap,
+    remote: SyncStateMap,
+    pushFn: RemoteFilePusher
+  ): Promise<PushResult> {
+    const filesPushed: string[] = []
+    const errors: string[] = []
+
+    for (const [fileId, entry] of Object.entries(localChanges)) {
+      const remoteEntry = remote[fileId]
+
+      // Already synced — nothing to push
+      if (remoteEntry && remoteEntry.hash === entry.hash) {
+        continue
+      }
+
+      let pushed = false
+
+      for (let attempt = 1; attempt <= this.options.maxRetries; attempt++) {
+        try {
+          await pushFn(fileId, entry)
+          pushed = true
+          break
+        } catch (error) {
+          if (attempt === this.options.maxRetries) {
+            errors.push((error as Error).message)
+          } else {
+            await new Promise(resolve => setTimeout(resolve, this.options.retryDelay))
           }
+        }
       }
-    } catch (error) {
-      return {
-        success: false,
-        error: (error as Error).message
-      }
-    }
-  }
 
-  /**
-   * Handle file creation
-   */
-  private async handleCreated(fileId: string, change: any): Promise<FileSyncResult> {
-    // File doesn't exist locally, just download it
-    const file = await this.storage.read(fileId)
-
-    if (file) {
-      return {
-        success: false,
-        error: 'File already exists locally'
+      if (pushed) {
+        filesPushed.push(fileId)
       }
     }
 
-    await this.storage.write(change.data, { fileId })
-
-    return {
-      success: true,
-      action: 'created'
-    }
+    return { filesPushed: filesPushed.length, errors }
   }
 
   /**
-   * Handle file update
+   * Perform bidirectional sync
+   *
+   * Pulls remote-only files and pushes local-only files plus modified files
+   * whose local version is not older than the remote version (a newer remote
+   * version wins and is left to `pull`/conflict resolution).
    */
-  private async handleUpdated(fileId: string, change: any): Promise<FileSyncResult> {
-    // Check if local version is older
-    const localFile = await this.storage.read(fileId)
+  async sync(
+    local: SyncStateMap,
+    remote: SyncStateMap,
+    fetchFn: RemoteFileFetcher,
+    pushFn: RemoteFilePusher
+  ): Promise<SyncResult> {
+    const pullResult = await this.pull(local, remote, fetchFn)
 
-    if (!localFile) {
-      // No local file, write the server version
-      await this.storage.write(change.data, { fileId })
+    const pushable: SyncStateMap = {}
 
-      return {
-        success: true,
-        action: 'created'
+    for (const fileId of Object.keys(local)) {
+      const localEntry = local[fileId]
+      const remoteEntry = remote[fileId]
+
+      if (!remoteEntry) {
+        pushable[fileId] = localEntry
+      } else if (remoteEntry.hash !== localEntry.hash && localEntry.version >= remoteEntry.version) {
+        pushable[fileId] = localEntry
       }
     }
 
-    // Generate diff to see if merge needed
-    const diffGen = createDiffGenerator()
-
-    const diff = await diffGen.generateDiff(localFile, change.data, {
-      format: 'json',
-      fromSha: localFile.id,
-      toSha: change.id
-    })
-
-    // If no conflicts, apply update
-    if (diff.summary.filesChanged === 0 || diff.changes.length === 1) {
-      await this.storage.write(change.data, { fileId })
-
-      return {
-        success: true,
-        action: 'updated'
-      }
-    }
-
-    // Conflicts detected
-    return {
-      success: false,
-      error: 'Conflict detected',
-      conflict: diff
-    }
-  }
-
-  /**
-   * Handle file deletion
-   */
-  private async handleDeleted(fileId: string, change: any): Promise<FileSyncResult> {
-    await this.storage.delete(fileId)
+    const pushResult = await this.push(pushable, remote, pushFn)
 
     return {
-      success: true,
-      action: 'deleted'
+      filesPulled: pullResult.filesPulled,
+      filesPushed: pushResult.filesPushed,
+      errors: [...pullResult.errors, ...pushResult.errors]
     }
-  }
-
-  /**
-   * Get local changes
-   */
-  private async getLocalChanges(fileId: string): Promise<any[]> {
-    // Get pending changes from storage
-    return []
-  }
-
-  /**
-   * Send change to server
-   */
-  private async sendChangeToServer(change: any): Promise<FileSyncResult> {
-    // This would call the sync API
-    return {
-      success: true,
-      action: 'synced'
-    }
-  }
-
-  /**
-   * Fetch server state
-   */
-  private async fetchServerState(fileId: string): Promise<{ hash: string; pendingChanges: number }> {
-    // This would call the sync API
-    return {
-      hash: await this.getServerHash(fileId),
-      pendingChanges: 0
-    }
-  }
-
-  /**
-   * Get hash from server
-   */
-  private async getServerHash(fileId: string): Promise<string> {
-    const file = await this.storage.read(fileId)
-
-    if (!file) {
-      return ''
-    }
-
-    return this.hashFile(file)
-  }
-
-  /**
-   * Hash a file
-   */
-  private hashFile(file: PCPFile): string {
-    const content = JSON.stringify(file, null, 2)
-
-    // Simple hash for now (in production, use crypto)
-    let hash = 0
-    for (let i = 0; i < content.length; i++) {
-      const char = content.charCodeAt(i)
-      hash = ((hash << 5) - hash) + char
-      hash = hash & hash
-    }
-
-    return hash.toString(16)
-  }
-
-  /**
-   * Compare sync states
-   */
-  private compareStates(local: string | null, server: string | null): 'synced' | 'behind' | 'ahead' | 'conflict' {
-    if (!local || !server) {
-      return 'unknown'
-    }
-
-    if (local === server) {
-      return 'synced'
-    }
-
-    // For simplicity, treat any difference as needing sync
-    return 'behind'
   }
 }
 
@@ -395,6 +321,6 @@ export class SyncOrchestrator {
 /**
  * Create sync orchestrator
  */
-export function createSyncOrchestrator(storage: any, options?: SyncOptions): SyncOrchestrator {
-  return new SyncOrchestrator(storage, options)
+export function createSyncOrchestrator(options?: SyncOptions): SyncOrchestrator {
+  return new SyncOrchestrator(options)
 }

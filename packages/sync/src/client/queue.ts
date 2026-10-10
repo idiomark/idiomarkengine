@@ -59,10 +59,23 @@ export interface QueueOperation {
    */
   lastError?: string
 
+    /**
+     * Operation completed
+     */
+    completed: boolean
+}
+
+/**
+ * Input for adding a new operation (id, bookkeeping fields are assigned)
+ */
+export type QueueOperationInput = Omit<
+  QueueOperation,
+  'id' | 'completed' | 'createdAt' | 'attempts' | 'maxAttempts'
+> & {
   /**
-   * Operation completed
+   * Max retry attempts (default 3)
    */
-  completed: boolean
+  maxAttempts?: number
 }
 
 /**
@@ -104,14 +117,27 @@ export interface QueueStats {
  */
 export class OfflineQueue {
   private readonly queue: Map<string, QueueOperation> = new Map()
-  private readonly storageKey = 'pcp-sync-queue'
+
+  /**
+   * Completed operations, kept for `get()` lookups but excluded from
+   * `getAll()` (which reports the pending workload only). Session-scoped:
+   * completed operations are not persisted.
+   */
+  private readonly completedOperations: Map<string, QueueOperation> = new Map()
+
+  private readonly storageKey: string
   private processing = false
-  private maxConcurrent = 5
+  private maxConcurrent: number
   private stats = {
     total: 0,
     pending: 0,
     failed: 0,
     completed: 0
+  }
+
+  constructor(config?: { storageKey?: string; maxConcurrent?: number }) {
+    this.storageKey = config?.storageKey ?? 'pcp-sync-queue'
+    this.maxConcurrent = config?.maxConcurrent ?? 5
   }
 
   /**
@@ -132,7 +158,7 @@ export class OfflineQueue {
   /**
    * Add operation to queue
    */
-  async add(operation: Omit<QueueOperation, 'id' | 'completed' | 'createdAt' | 'attempts'>): Promise<string> {
+  async add(operation: QueueOperationInput): Promise<string> {
     const id = uuidv4()
 
     const op: QueueOperation = {
@@ -141,7 +167,7 @@ export class OfflineQueue {
       fileId: operation.fileId,
       data: operation.data,
       attempts: 0,
-      maxAttempts: 3,
+      maxAttempts: operation.maxAttempts ?? 3,
       createdAt: new Date(),
       completed: false
     }
@@ -157,9 +183,12 @@ export class OfflineQueue {
 
   /**
    * Get operation by ID
+   *
+   * Completed operations remain lookupable here (with `completed: true`)
+   * even though they are excluded from `getAll()`.
    */
   get(id: string): QueueOperation | undefined {
-    return this.queue.get(id)
+    return this.queue.get(id) ?? this.completedOperations.get(id)
   }
 
   /**
@@ -185,6 +214,9 @@ export class OfflineQueue {
 
   /**
    * Mark operation as completed
+   *
+   * The operation moves out of the active queue (so `getAll()` no longer
+   * reports it) but stays lookupable via `get()` with `completed: true`.
    */
   async complete(id: string, result?: any): Promise<void> {
     const op = this.queue.get(id)
@@ -194,9 +226,13 @@ export class OfflineQueue {
     }
 
     op.completed = true
-    op.data = result
+
+    if (result !== undefined) {
+      op.data = result
+    }
 
     this.queue.delete(id)
+    this.completedOperations.set(id, op)
     this.stats.pending--
     this.stats.completed++
 
@@ -259,13 +295,6 @@ export class OfflineQueue {
 
     this.processing = false
 
-    // Clean up completed operations
-    for (const [id, op] of this.queue) {
-      if (op.completed && op.data !== undefined) {
-        this.queue.delete(id)
-      }
-    }
-
     await this.saveToStorage()
 
     return { processed, failed }
@@ -276,6 +305,7 @@ export class OfflineQueue {
    */
   async clear(): Promise<void> {
     this.queue.clear()
+    this.completedOperations.clear()
     this.stats = {
       total: 0,
       pending: 0,
@@ -329,9 +359,15 @@ export class OfflineQueue {
     } else if (typeof require !== 'undefined') {
       const fs = require('fs')
       const path = require('path')
+      const os = require('os')
 
-      const dataDir = path.join(process.env.HOME || require('os').homedir(), '.pcp')
+      const home = process.env.HOME || os.homedir()
+      const dataDir = path.join(home, '.pcp')
       const queueFile = path.join(dataDir, 'sync-queue.json')
+
+      // The data directory does not exist on fresh installs — create it
+      // before writing (ENOENT otherwise, notably on Windows).
+      fs.mkdirSync(dataDir, { recursive: true })
 
       fs.writeFileSync(queueFile, JSON.stringify(operations, null, 2))
     }
@@ -381,15 +417,5 @@ export function createOfflineQueue(): OfflineQueue {
  * Create offline queue with custom config
  */
 export function createOfflineQueueWithConfig(config: { storageKey?: string; maxConcurrent?: number }): OfflineQueue {
-  const queue = new OfflineQueue()
-
-  if (config.storageKey) {
-    (queue as any).storageKey = config.storageKey
-  }
-
-  if (config.maxConcurrent) {
-    (queue as any).maxConcurrent = config.maxConcurrent
-  }
-
-  return queue
+  return new OfflineQueue(config)
 }

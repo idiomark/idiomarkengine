@@ -16,7 +16,7 @@ export type BackpressureStrategy = 'drop' | 'buffer' | 'throttle'
 /**
  * Backpressure state
  */
-export type BackpressureState = 'normal' | 'backpressured'
+export type BackpressureState = 'normal' | 'backpressured' | 'paused'
 
 /**
  * Queue statistics
@@ -75,7 +75,8 @@ export class BackpressureHandler {
     this.config = config
     this.maxQueueSize = config.maxQueueSize || 10000
     this.maxConcurrent = config.maxConcurrent || 10
-    this.strategy = config.strategy || 'drop'
+    // NOTE: `strategy` is intentionally derived from config via the getter
+    // below — do not assign it here (the property is getter-only).
   }
 
   // ========================================================================
@@ -84,43 +85,51 @@ export class BackpressureHandler {
 
   /**
    * Add operation to queue
+   *
+   * Behavior when the queue is full depends on the configured strategy:
+   * - `drop`: the promise rejects with "Queue full - operation dropped"
+   * - `buffer`: the promise waits until the queue has room
+   * - `throttle`: every operation is delayed by `throttleDelay` ms
    */
   async add<T>(operation: () => Promise<T>): Promise<T> {
-    return new Promise((resolve, reject) => {
-      const checkBackpressure = () => {
-        if (this.state === 'backpressured') {
-          if (this.strategy === 'drop') {
-            this.dropped++
-            reject(new Error('Queue full - operation dropped'))
-            return false
-          } else if (this.strategy === 'buffer') {
-            // Wait for space
-            return true
-          } else if (this.strategy === 'throttle') {
-            // Wait for throttle delay
-            return new Promise(resolve => setTimeout(resolve, this.config.throttleDelay || 100))
-              .then(() => true)
-          }
-          return false
-        }
+    const strategy = this.strategy
 
-        if (this.queue.length < this.maxQueueSize) {
-          // Add to queue
-          this.queue.push(() => operation().then(resolve).catch(reject))
-          this.processQueue()
-          return
-        }
+    // Throttle strategy: rate-limit every operation by throttleDelay.
+    if (strategy === 'throttle') {
+      await new Promise(resolve => setTimeout(resolve, this.config.throttleDelay || 100))
+    }
 
-        // If backpressured, wait and retry
-        setTimeout(() => {
-          this.processQueue()
-        }, 50)
+    // Drop strategy: reject immediately when the queue is full.
+    if (strategy === 'drop' && this.queue.length >= this.maxQueueSize) {
+      this.dropped++
+      throw new Error('Queue full - operation dropped')
+    }
+
+    // Buffer strategy: wait until the queue has room.
+    if (strategy === 'buffer') {
+      while (this.queue.length >= this.maxQueueSize) {
+        await new Promise(resolve => setTimeout(resolve, 50))
       }
+    }
 
-      // NOTE: no `await` here — the promise executor is intentionally sync;
-      // the trailing `await` was a SyntaxError ("await" outside async fn) and
-      // was behaviorally inert (last statement, return value unused).
-      checkBackpressure()
+    return new Promise<T>((resolve, reject) => {
+      this.queue.push(() =>
+        Promise.resolve()
+          .then(operation)
+          .then(
+            result => {
+              // Release the slot before settling the caller's promise so
+              // getStats() is consistent as soon as `add()` resolves.
+              this.releaseSlot()
+              resolve(result)
+            },
+            error => {
+              this.releaseSlot()
+              reject(error)
+            }
+          )
+      )
+      this.processQueue()
     })
   }
 
@@ -128,29 +137,41 @@ export class BackpressureHandler {
    * Process queue items
    */
   private processQueue(): void {
-    // Check if we can process more
+    // Drain by concurrency capacity, not by the backpressure flag: the flag
+    // is a signal for `add()`-side decisions (drop/buffer) and is recomputed
+    // below; gating the drain on it would deadlock once the queue fills.
     while (
       this.queue.length > 0 &&
       this.processing < this.maxConcurrent &&
-      this.state !== 'backpressured'
+      this.state !== 'paused'
     ) {
       const operation = this.queue.shift()
 
       if (operation) {
         this.processing++
 
-        operation().finally(() => {
-          this.processing--
-        })
+        void operation()
       }
     }
 
-    // Update backpressure state
+    // Update backpressure state (leave paused state untouched)
+    if (this.state === 'paused') {
+      return
+    }
+
     if (this.queue.length >= this.maxQueueSize) {
       this.state = 'backpressured'
     } else if (this.queue.length < this.maxQueueSize * 0.8) {
       this.state = 'normal'
     }
+  }
+
+  /**
+   * Release a processing slot and start the next queued operation
+   */
+  private releaseSlot(): void {
+    this.processing--
+    this.processQueue()
   }
 
   /**

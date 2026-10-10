@@ -11,7 +11,22 @@ import { MerkleTreeBuilder } from '../sync/merkle'
 import { SyncProtocolValidator } from '../protocol/validation'
 import { BackpressureHandler } from '../utils/backpressure'
 import { OfflineQueue } from '../client/queue'
-import type { QueueOperation, SyncState } from '../types'
+import type { QueueOperation } from '../client/queue'
+
+// ============================================================================
+// Test Helpers
+// ============================================================================
+
+/**
+ * Manually resolved promise, used to block handler slots deterministically
+ */
+function deferred<T = unknown>() {
+  let resolve!: (value: T) => void
+  const promise = new Promise<T>(res => {
+    resolve = res
+  })
+  return { promise, resolve }
+}
 
 // ============================================================================
 // Test Data
@@ -94,9 +109,9 @@ describe('MerkleTreeBuilder', () => {
 
       const proof = await tree.getProof('file1')
 
-      expect(proof).toBeDefined()
-      expect(proof.leafId).toBe('file1')
-      expect(proof.siblings).toBeInstanceOf(Array)
+      expect(proof).not.toBeNull()
+      expect(proof!.leafId).toBe('file1')
+      expect(proof!.siblings).toBeInstanceOf(Array)
     })
 
     it('should return null for non-existent leaf', async () => {
@@ -116,7 +131,9 @@ describe('MerkleTreeBuilder', () => {
       const tree = await builder.build()
 
       const proof = await tree.getProof('file1')
-      const isValid = await tree.verifyProof(proof, tree.rootHash)
+
+      expect(proof).not.toBeNull()
+      const isValid = await tree.verifyProof(proof!, tree.rootHash)
 
       expect(isValid).toBe(true)
     })
@@ -473,46 +490,72 @@ describe('BackpressureHandler', () => {
   })
 
   describe('queue management', () => {
-    it('should accept items when under limit', async () => {
-      const item = { type: 'test', data: {} }
-      const accepted = await handler.enqueue(item)
+    it('should accept and run operations when under limit', async () => {
+      const result = await handler.add(async () => 'done')
 
-      expect(accepted).toBe(true)
-      expect(handler.getStatistics().pending).toBe(1)
+      expect(result).toBe('done')
+      expect(handler.getStats().dropped).toBe(0)
     })
 
-    it('should reject items when at limit (drop strategy)', async () => {
+    it('should derive strategy from config and default to drop', () => {
+      // Regression: the constructor used to assign the getter-only
+      // `strategy` property, which threw on every construction.
+      expect(new BackpressureHandler().strategy).toBe('drop')
+      expect(handler.strategy).toBe('buffer')
+    })
+
+    it('should reject operations when full (drop strategy)', async () => {
       const dropHandler = new BackpressureHandler({
-        maxQueueSize: 2,
+        maxQueueSize: 1,
+        maxConcurrent: 1,
         strategy: 'drop'
       })
 
-      await dropHandler.enqueue({ type: 'test1', data: {} })
-      await dropHandler.enqueue({ type: 'test2', data: {} })
-      const accepted = await dropHandler.enqueue({ type: 'test3', data: {} })
+      const gate = deferred()
+      const first = dropHandler.add(() => gate.promise) // occupies the slot
+      const second = dropHandler.add(async () => 'second') // fills the queue
 
-      expect(accepted).toBe(false)
-      expect(dropHandler.getStatistics().dropped).toBe(1)
+      await expect(dropHandler.add(async () => 'third')).rejects.toThrow(
+        'Queue full - operation dropped'
+      )
+      expect(dropHandler.getStats().dropped).toBe(1)
+
+      gate.resolve('first')
+      await expect(first).resolves.toBe('first')
+      await expect(second).resolves.toBe('second')
+      dropHandler.clear()
     })
 
-    it('should buffer items when at limit (buffer strategy)', async () => {
-      await handler.enqueue({ type: 'test1', data: {} })
-      await handler.enqueue({ type: 'test2', data: {} })
+    it('should buffer operations while a slot is busy (buffer strategy)', async () => {
+      const buffering = new BackpressureHandler({
+        maxQueueSize: 10,
+        maxConcurrent: 1,
+        strategy: 'buffer'
+      })
 
-      const stats = handler.getStatistics()
-      expect(stats.pending).toBe(2)
+      const gate = deferred()
+      const first = buffering.add(() => gate.promise)
+      const second = buffering.add(async () => 'second')
+
+      // Second operation is buffered while the first occupies the slot
+      expect(buffering.getStats().pending).toBe(1)
+
+      gate.resolve('first')
+      await expect(first).resolves.toBe('first')
+      await expect(second).resolves.toBe('second')
+      expect(buffering.getStats().pending).toBe(0)
+      buffering.clear()
     })
 
-    it('should throttle items (throttle strategy)', async () => {
+    it('should throttle operations (throttle strategy)', async () => {
       const throttleHandler = new BackpressureHandler({
         maxQueueSize: 5,
         strategy: 'throttle',
-        throttleRate: 100 // 100ms between items
+        throttleDelay: 100 // 100ms before each operation runs
       })
 
       const start = Date.now()
-      await throttleHandler.enqueue({ type: 'test1', data: {} })
-      await throttleHandler.enqueue({ type: 'test2', data: {} })
+      await throttleHandler.add(async () => 'ok')
       const elapsed = Date.now() - start
 
       expect(elapsed).toBeGreaterThanOrEqual(100)
@@ -520,59 +563,90 @@ describe('BackpressureHandler', () => {
   })
 
   describe('processing', () => {
-    it('should process queued items', async () => {
-      await handler.enqueue({ type: 'test1', data: 'data1' })
-      await handler.enqueue({ type: 'test2', data: 'data2' })
+    it('should process queued operations in order', async () => {
+      const processor = new BackpressureHandler({
+        maxQueueSize: 10,
+        maxConcurrent: 1,
+        strategy: 'buffer'
+      })
 
-      const processed: string[] = []
-      const processor = async (item: any) => {
-        processed.push(item.data)
-      }
+      const order: string[] = []
+      const first = processor.add(async () => {
+        await new Promise(resolve => setTimeout(resolve, 20))
+        order.push('one')
+        return 1
+      })
+      const second = processor.add(async () => {
+        order.push('two')
+        return 2
+      })
 
-      await handler.process(processor)
-
-      expect(processed).toEqual(['data1', 'data2'])
+      await expect(first).resolves.toBe(1)
+      await expect(second).resolves.toBe(2)
+      expect(order).toEqual(['one', 'two'])
+      processor.clear()
     })
 
     it('should update statistics after processing', async () => {
-      await handler.enqueue({ type: 'test', data: {} })
+      await handler.add(async () => 'done')
 
-      await handler.process(async () => {})
-
-      const stats = handler.getStatistics()
+      const stats = handler.getStats()
       expect(stats.pending).toBe(0)
-      expect(stats.processed).toBe(1)
+      expect(stats.processing).toBe(0)
     })
   })
 
   describe('statistics', () => {
     it('should track queue size', async () => {
-      await handler.enqueue({ type: 'test1', data: {} })
-      await handler.enqueue({ type: 'test2', data: {} })
+      const gated = new BackpressureHandler({
+        maxQueueSize: 10,
+        maxConcurrent: 1,
+        strategy: 'buffer'
+      })
 
-      const stats = handler.getStatistics()
-      expect(stats.pending).toBe(2)
+      const gate = deferred()
+      void gated.add(() => gate.promise)
+      void gated.add(async () => 1)
+      void gated.add(async () => 2)
+
+      expect(gated.queueSize).toBe(2)
+      expect(gated.getStats().pending).toBe(2)
+      expect(gated.getStats().processing).toBe(1)
+
+      gate.resolve('done')
+      gated.clear()
     })
 
     it('should track dropped items', async () => {
       const dropHandler = new BackpressureHandler({
         maxQueueSize: 1,
+        maxConcurrent: 1,
         strategy: 'drop'
       })
 
-      await dropHandler.enqueue({ type: 'test1', data: {} })
-      await dropHandler.enqueue({ type: 'test2', data: {} })
+      const gate = deferred()
+      const first = dropHandler.add(() => gate.promise)
+      void dropHandler.add(async () => 'second')
 
-      const stats = dropHandler.getStatistics()
+      await expect(dropHandler.add(async () => 'third')).rejects.toThrow(/Queue full/)
+
+      const stats = dropHandler.getStats()
       expect(stats.dropped).toBe(1)
+
+      gate.resolve('done')
+      await first
+      dropHandler.clear()
     })
 
-    it('should track processing rate', async () => {
-      await handler.enqueue({ type: 'test', data: {} })
-      await handler.process(async () => {}, { maxConcurrency: 1 })
+    it('should track in-flight processing', async () => {
+      const gate = deferred()
+      const inFlight = handler.add(() => gate.promise)
 
-      const stats = handler.getStatistics()
-      expect(stats.processingRate).toBeGreaterThan(0)
+      expect(handler.getStats().processing).toBe(1)
+
+      gate.resolve('done')
+      await inFlight
+      expect(handler.getStats().processing).toBe(0)
     })
   })
 })

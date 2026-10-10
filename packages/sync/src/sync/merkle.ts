@@ -1,7 +1,12 @@
 /**
  * PCP Sync - Merkle Tree
  *
- * Merkle tree implementation for efficient diff detection
+ * Merkle tree implementation for efficient diff detection.
+ *
+ * Leaves are keyed by leaf ID (e.g. a PCP file ID) so inclusion proofs can
+ * be requested per file. The tree is padded to the next power of two by
+ * duplicating the last leaf, which keeps every node paired and makes proofs
+ * uniform in length (depth = ceil(log2(leafCount))).
  */
 
 import { createHash } from 'crypto'
@@ -11,73 +16,220 @@ import { createHash } from 'crypto'
 // ============================================================================
 
 /**
- * Merkle tree node
+ * A single sibling step along a proof path
  */
-export interface MerkleNode {
+export interface MerkleProofStep {
   /**
-   * Node hash
+   * Sibling hash
    */
   hash: string
 
   /**
-   * Left child
+   * Position of the sibling relative to the current hash:
+   * - 'left':  parent = hash(sibling + current)
+   * - 'right': parent = hash(current + sibling)
    */
-  left?: MerkleNode
-
-  /**
-   * Right child
-   */
-  right?: MerkleNode
-
-  /**
-   * Node data (for leaf nodes)
-   */
-  data?: string
+  position: 'left' | 'right'
 }
 
 /**
- * Merkle tree
- */
-export interface MerkleTree {
-  /**
-   * Root node
-   */
-  root: MerkleNode
-
-  /**
-   * Tree depth
-   */
-  depth: number
-
-  /**
-   * Number of leaf nodes
-   */
-  leafCount: number
-
-  /**
-   * Total number of nodes
-   */
-  nodeCount: number
-}
-
-/**
- * Proof of inclusion
+ * Proof of inclusion for a leaf
  */
 export interface MerkleProof {
   /**
-   * Leaf hash being proved
+   * ID of the leaf being proved
+   */
+  leafId: string
+
+  /**
+   * Hash of the leaf itself
    */
   leafHash: string
 
   /**
-   * Sibling hashes along the path to root
+   * Sibling hashes along the path from the leaf to the root
    */
-  path: string[]
+  siblings: MerkleProofStep[]
 
   /**
-   * Root hash
+   * Root hash the proof resolves to
    */
   rootHash: string
+}
+
+/**
+ * Input accepted by proof verification.
+ *
+ * Verification is a trust boundary: it accepts arbitrary proof-shaped input
+ * (e.g. from the network) and validates it structurally at runtime instead
+ * of assuming a well-formed MerkleProof.
+ */
+export interface MerkleProofInput {
+  leafHash: string
+  siblings: unknown[]
+}
+
+/**
+ * Tree statistics
+ */
+export interface MerkleTreeStats {
+  /**
+   * Number of leaves added
+   */
+  leafCount: number
+
+  /**
+   * Tree depth (0 for a single leaf)
+   */
+  depth: number
+
+  /**
+   * Total number of nodes including leaves and internal nodes
+   */
+  nodeCount: number
+
+  /**
+   * leafCount / padded leaf capacity of the balanced tree (0..1]
+   */
+  efficiency: number
+}
+
+// ============================================================================
+// Hashing
+// ============================================================================
+
+/**
+ * Hash two child hashes into a parent hash
+ */
+function hashPair(left: string, right: string): string {
+  return createHash('sha256').update(left + right).digest('hex')
+}
+
+/**
+ * Compute a leaf hash (identity-bound: the leaf ID is mixed into the hash)
+ */
+function hashLeaf(leafId: string, content: string): string {
+  return createHash('sha256').update(`${leafId}:${content}`).digest('hex')
+}
+
+// ============================================================================
+// Merkle Tree
+// ============================================================================
+
+/**
+ * A built Merkle tree with proof generation and verification
+ */
+export class MerkleTree {
+  readonly rootHash: string
+  readonly leaves: ReadonlyArray<{ leafId: string; hash: string }>
+  readonly depth: number
+  readonly leafCount: number
+  readonly nodeCount: number
+
+  /**
+   * Hash levels; levels[0] holds the (padded) leaf hashes
+   */
+  private readonly levels: string[][]
+
+  constructor(
+    leaves: Array<{ leafId: string; hash: string }>,
+    levels: string[][],
+    depth: number
+  ) {
+    this.leaves = leaves
+    this.levels = levels
+    this.leafCount = leaves.length
+    this.depth = depth
+    this.rootHash = levels.length > 0 ? levels[levels.length - 1][0] : ''
+    this.nodeCount = levels.length > 0 ? 2 * levels[0].length - 1 : 0
+  }
+
+  /**
+   * Generate an inclusion proof for a leaf ID
+   *
+   * Returns null when no leaf with the given ID exists.
+   */
+  async getProof(leafId: string): Promise<MerkleProof | null> {
+    const index = this.leaves.findIndex(leaf => leaf.leafId === leafId)
+
+    if (index === -1) {
+      return null
+    }
+
+    const siblings: MerkleProofStep[] = []
+    let currentIndex = index
+
+    for (let level = 0; level < this.levels.length - 1; level++) {
+      const currentLevel = this.levels[level]
+      const siblingIndex = currentIndex % 2 === 0 ? currentIndex + 1 : currentIndex - 1
+
+      siblings.push({
+        hash: currentLevel[siblingIndex],
+        position: currentIndex % 2 === 0 ? 'right' : 'left'
+      })
+
+      currentIndex = Math.floor(currentIndex / 2)
+    }
+
+    return {
+      leafId,
+      leafHash: this.leaves[index].hash,
+      siblings,
+      rootHash: this.rootHash
+    }
+  }
+
+  /**
+   * Verify an inclusion proof against an expected root hash
+   *
+   * Malformed proofs (missing fields, non-string hashes, invalid positions)
+   * return false rather than throwing.
+   */
+  async verifyProof(proof: MerkleProofInput, expectedRootHash: string): Promise<boolean> {
+    if (!proof || typeof proof !== 'object') {
+      return false
+    }
+
+    if (typeof proof.leafHash !== 'string' || proof.leafHash.length === 0) {
+      return false
+    }
+
+    if (!Array.isArray(proof.siblings)) {
+      return false
+    }
+
+    let currentHash = proof.leafHash
+
+    for (const step of proof.siblings) {
+      if (!step || typeof step !== 'object') {
+        return false
+      }
+
+      const { hash, position } = step as Partial<MerkleProofStep>
+
+      if (typeof hash !== 'string' || (position !== 'left' && position !== 'right')) {
+        return false
+      }
+
+      currentHash = position === 'left'
+        ? hashPair(hash, currentHash)
+        : hashPair(currentHash, hash)
+    }
+
+    return currentHash === expectedRootHash
+  }
+
+  /**
+   * Get tree statistics
+   */
+  getStatistics(): MerkleTreeStats {
+    return {
+      leafCount: this.leafCount,
+      depth: this.depth,
+      nodeCount: this.nodeCount,
+      efficiency: this.levels.length > 0 ? this.leafCount / this.levels[0].length : 1
+    }
+  }
 }
 
 // ============================================================================
@@ -88,172 +240,65 @@ export interface MerkleProof {
  * Merkle tree builder for PCP files
  */
 export class MerkleTreeBuilder {
-  private readonly leaves: string[] = []
-  private readonly nodes: MerkleNode[] = []
+  private readonly leaves: Array<{ leafId: string; hash: string }> = []
 
   /**
    * Add a leaf to the tree
+   *
+   * @param leafId Identifier of the item (e.g. PCP file ID)
+   * @param content Content to hash into the leaf
    */
-  addLeaf(data: string): void {
-    const hash = this.hash(data)
+  addLeaf(leafId: string, content: string): void {
+    if (this.leaves.some(leaf => leaf.leafId === leafId)) {
+      throw new Error(`Leaf already exists: ${leafId}`)
+    }
 
-    this.leaves.push(hash)
-    this.nodes.push({ hash, data })
+    this.leaves.push({
+      leafId,
+      hash: hashLeaf(leafId, content)
+    })
   }
 
   /**
-   * Build the Merkle tree from leaves
+   * Build the Merkle tree from the added leaves
    */
   build(): MerkleTree {
     if (this.leaves.length === 0) {
-      return {
-        root: { hash: '' },
-        depth: 0,
-        leafCount: 0,
-        nodeCount: 0
-      }
+      return new MerkleTree([], [], 0)
     }
 
-    let level = this.nodes
+    const leafHashes = this.leaves.map(leaf => leaf.hash)
 
-    while (level.length > 1) {
-      const nextLevel: MerkleNode[] = []
+    // Pad to the next power of two by duplicating the last leaf so every
+    // node has a sibling and all proofs have uniform depth.
+    const paddedSize = Math.pow(2, Math.ceil(Math.log2(leafHashes.length)))
+    const padded = leafHashes.slice()
 
-      for (let i = 0; i < level.length; i += 2) {
-        if (i + 1 >= level.length) {
-          // Odd number of nodes, promote last one
-          nextLevel.push(level[i])
-          break
-        }
+    while (padded.length < paddedSize) {
+      padded.push(padded[padded.length - 1])
+    }
 
-        const left = level[i]
-        const right = level[i + 1]
+    const levels: string[][] = [padded]
 
-        // Hash concatenated children
-        const combined = (left.hash || left.data || '') + (right.hash || right.data || '')
-        const hash = this.hash(combined)
+    while (levels[levels.length - 1].length > 1) {
+      const current = levels[levels.length - 1]
+      const next: string[] = []
 
-        nextLevel.push({ hash, left, right })
+      for (let i = 0; i < current.length; i += 2) {
+        next.push(hashPair(current[i], current[i + 1]))
       }
 
-      level = nextLevel
+      levels.push(next)
     }
 
-    return {
-      root: level[0],
-      depth: Math.ceil(Math.log2(this.leaves.length)),
-      leafCount: this.leaves.length,
-      nodeCount: this.nodes.length
-    }
+    return new MerkleTree(this.leaves.slice(), levels, Math.log2(paddedSize))
   }
 
   /**
-   * Generate proof of inclusion
-   */
-  generateProof(leafIndex: number): MerkleProof | null {
-    if (leafIndex >= this.leaves.length) {
-      return null
-    }
-
-    const proof: MerkleProof = {
-      leafHash: this.leaves[leafIndex],
-      path: [],
-      rootHash: this.nodes.length > 0 ? (this.nodes[0]?.hash || '') : ''
-    }
-
-    // Traverse tree to find path
-    let currentIndex = leafIndex
-    let currentLevel = this.nodes
-
-    while (currentLevel.length > 1) {
-      const parentIndex = Math.floor(currentIndex / 2)
-
-      if (currentIndex % 2 === 0) {
-        // Left child
-        const sibling = currentLevel[parentIndex + 1]
-        proof.path.push(sibling?.hash || sibling?.data || '')
-      } else {
-        // Right child
-        const sibling = currentLevel[parentIndex - 1]
-        proof.path.push(sibling?.hash || sibling?.data || '')
-      }
-
-      // Get parent hash
-      const parent = currentLevel[Math.floor(currentIndex / 2)]
-      proof.path.push(parent?.hash || parent?.data || '')
-
-      currentIndex = parentIndex
-
-      // Move to next level
-      if (parentIndex === 0) {
-        // Reached root
-        break
-      }
-
-      // Simplified: assume balanced tree for level transitions
-      currentLevel = this.nodes
-    }
-
-    return proof
-  }
-
-  /**
-   * Verify proof of inclusion
-   */
-  verifyProof(proof: MerkleProof): boolean {
-    // Reconstruct root from proof path
-    let currentHash = proof.leafHash
-
-    for (let i = proof.path.length - 1; i >= 0; i--) {
-      const siblingHash = proof.path[i]
-
-      if (!currentHash) {
-        return false
-      }
-
-      // Combine with sibling (order doesn't matter for hash)
-      const combined = currentHash + siblingHash
-      currentHash = this.hash(combined)
-    }
-
-    return currentHash === proof.rootHash
-  }
-
-  /**
-   * Get tree statistics
-   */
-  getStats(): { size: number; depth: number; efficiency: number } {
-    const size = this.nodes.length
-    const depth = this.nodes.length > 0 ? Math.ceil(Math.log2(this.leaves.length)) : 0
-    const efficiency = this.leaves.length > 0 ? this.leaves.length / (Math.pow(2, depth) - 1) : 1
-
-    return { size, depth, efficiency }
-  }
-
-  /**
-   * Clear all data
+   * Clear all leaves
    */
   reset(): void {
     this.leaves.length = 0
-    this.nodes.length = 0
-  }
-
-  // ========================================================================
-  // Private Methods
-  // ========================================================================
-
-  /**
-   * Hash data
-   */
-  private hash(data: string): string {
-    return createHash('sha256').update(data).digest('hex')
-  }
-
-  /**
-   * Create hash from data
-   */
-  private createHash(data: string): string {
-    return this.hash(data)
   }
 }
 
@@ -274,17 +319,19 @@ export function createMerkleTreeBuilder(): MerkleTreeBuilder {
 export function buildMerkleTree(data: string[]): MerkleTree {
   const builder = createMerkleTreeBuilder()
 
-  for (const item of data) {
-    builder.addLeaf(item)
-  }
+  data.forEach((item, index) => {
+    builder.addLeaf(`leaf-${index}`, item)
+  })
 
   return builder.build()
 }
 
 /**
- * Verify data against Merkle proof
+ * Verify data against Merkle proof (against the root carried by the proof)
  */
-export function verifyMerkleProof(proof: MerkleProof): boolean {
-  const builder = createMerkleTreeBuilder()
-  return builder.verifyProof(proof)
+export function verifyMerkleProof(
+  proof: MerkleProofInput & { rootHash?: string }
+): Promise<boolean> {
+  const tree = new MerkleTree([], [], 0)
+  return tree.verifyProof(proof, proof.rootHash ?? '')
 }
