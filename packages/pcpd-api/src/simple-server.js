@@ -4,7 +4,7 @@
  */
 
 import http from 'node:http'
-import { analyzeDeveloperBehavior } from '@pcp/core/src/analyzer-dev.js'
+import { analyzeDeveloperBehavior } from '@pcp/core/analyzer-dev'
 
 const PORT = parseInt(process.env.PORT || '4000')
 const HOST = process.env.HOST || '0.0.0.0'

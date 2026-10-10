@@ -68,7 +68,7 @@ const app = http.createServer(async (req, res) => {
         }
 
         // Analyze
-        const { analyzeDeveloperBehavior } = await import('@pcp/core/src/analyzer-dev.js')
+        const { analyzeDeveloperBehavior } = await import('@pcp/core/analyzer-dev')
         const result = await analyzeDeveloperBehavior(code_samples)
 
         res.writeHead(200, { 'Content-Type': 'application/json' })

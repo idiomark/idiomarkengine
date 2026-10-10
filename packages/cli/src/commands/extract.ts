@@ -4,7 +4,10 @@ import { PCPExtractor } from '@pcp/core'
 import type { ExtractOptions } from '../types'
 
 export async function extract(options: ExtractOptions) {
-  const { twitter, github, reddit, output, sampleSize, verbose } = options
+  const { twitter, github, reddit, sampleSize, verbose } = options
+  // Commander supplies the '-o, --output' default ('entity.pcp'); fall back to
+  // the same value for programmatic calls where the flag default is not applied.
+  const output = options.output ?? 'entity.pcp'
 
   console.log(chalk.cyan('\n🎭 PCP Extractor\n'))
 
@@ -54,10 +57,10 @@ export async function extract(options: ExtractOptions) {
     // Display personality preview
     console.log(chalk.cyan('\n🎭 Personality Preview:'))
     console.log(chalk.gray('─'.repeat(40)))
-    console.log(`  ${chalk.white('Primary tone:')}   ${result.personality.voice.tone.primary}`)
-    console.log(`  ${chalk.white('Formality:')}      ${result.personality.voice.formality.toFixed(2)}`)
-    console.log(`  ${chalk.white('Humor:')}          ${result.personality.voice.humor.toFixed(2)}`)
-    console.log(`  ${chalk.white('Enthusiasm:')}     ${result.personality.voice.enthusiasm.toFixed(2)}`)
+    console.log(`  ${chalk.white('Primary tone:')}   ${result.file.personality.voice.tone.primary}`)
+    console.log(`  ${chalk.white('Formality:')}      ${result.file.personality.voice.formality.toFixed(2)}`)
+    console.log(`  ${chalk.white('Humor:')}          ${result.file.personality.voice.humor.toFixed(2)}`)
+    console.log(`  ${chalk.white('Enthusiasm:')}     ${result.file.personality.voice.enthusiasm.toFixed(2)}`)
     console.log(chalk.gray('─'.repeat(40)))
     console.log(chalk.gray(`\n💡 Run ${chalk.bold('pcp info ' + output)} for full details\n`))
 

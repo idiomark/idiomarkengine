@@ -25,6 +25,16 @@ export async function chat(options: ChatOptions) {
       throwOnNotFound: true
     })
 
+    if (!loadResult) {
+      // Defensive: the loader only returns null when throwOnNotFound is false,
+      // but its declared return type is LoadResult | null.
+      spinner.fail(chalk.red('Failed to load PCP file'))
+      console.error(chalk.red(`PCP file not found: ${file}`))
+      console.log(chalk.gray(`\n💡 PCP file not found at: ${chalk.bold(file)}`))
+      console.log(chalk.gray(`   Create one with: ${chalk.bold('pcp extract --twitter -o ' + file)}\n`))
+      return
+    }
+
     spinner.succeed(chalk.green(`Loaded personality: ${chalk.bold(loadResult.file.metadata.entity?.name || loadResult.file.id)}\n`))
 
     // Determine provider and model from config or options

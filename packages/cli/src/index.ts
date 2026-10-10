@@ -85,7 +85,9 @@ program
   .description('Validate a PCP file')
   .argument('<file>', 'PCP file to validate')
   .option('-s, --strict', 'Strict validation mode')
-  .action(validate)
+  .action(async (file, options) => {
+    await validate(file, options)
+  })
 
 // Serve command
 program
