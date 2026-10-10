@@ -4,10 +4,10 @@
   "type": "module",
   "description": "PCP Protocol CLI - Extract, validate, and serve personality blueprints",
   "bin": {
-    "pcp": "./dist/index.mjs"
+    "pcp": "./dist/index.js"
   },
-  "main": "./dist/index.mjs",
-  "types": "./dist/index.d.mts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "dev": "tsup --watch",
     "build": "tsup",

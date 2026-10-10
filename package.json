@@ -16,9 +16,9 @@
     "test:adapter": "tsx scripts/test-adapters/test-adapter.ts",
     "lint": "turbo run lint",
     "clean": "turbo run clean && rm -rf node_modules",
-    "cli": "node packages/cli/dist/index.mjs",
+    "cli": "node packages/cli/dist/index.js",
     "link": "pnpm --filter @pcp/cli link --global",
-    "pcp": "node packages/cli/dist/index.mjs"
+    "pcp": "node packages/cli/dist/index.js"
   },
   "keywords": [
     "pcp",

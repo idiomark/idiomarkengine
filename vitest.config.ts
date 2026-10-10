@@ -7,6 +7,10 @@
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  // Anchor the config to this file's directory so include/exclude patterns
+  // resolve the same way regardless of the process CWD (e.g. when invoked
+  // via `pnpm --filter @pcp/core exec vitest run` from a package directory).
+  root: __dirname,
   test: {
     globals: true,
     environment: 'node',
