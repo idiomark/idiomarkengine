@@ -29,6 +29,7 @@ export interface DevBehavior {
         types: string
         constants: string
         files: string
+        functions?: string
       }
       abbreviations: string[]
       anti_patterns: string[]
@@ -298,8 +299,9 @@ export function createIntegration(config: {
       if (this.generateComment) {
         return this.generateComment(options)
       }
-      // Use default implementation
-      return generateComment(behavior = options as any, options)
+      // No behavior profile is available in this context; the standalone
+      // generateComment(behavior, options) must be called directly instead.
+      throw new Error('generateComment not implemented')
     },
     async isAvailable(): Promise<boolean> {
       return true

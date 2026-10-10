@@ -5,38 +5,40 @@
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
   "exports": {
     ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.mjs",
       "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
       "default": "./dist/index.mjs"
     },
     "./crypto": {
-      "import": "./dist/crypto/index.mjs",
-      "require": "./dist/crypto/index.mjs",
       "types": "./dist/crypto/index.d.ts",
+      "import": "./dist/crypto/index.mjs",
       "default": "./dist/crypto/index.mjs"
     },
     "./loader": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.mjs",
-      "types": "./dist/index.d.ts"
+      "default": "./dist/index.mjs"
     },
     "./adapters": {
-      "import": "./dist/adapters/index.js",
-      "require": "./dist/adapters/index.js",
-      "types": "./dist/adapters/index.d.ts"
+      "types": "./dist/adapters/index.d.ts",
+      "import": "./dist/adapters/index.mjs",
+      "default": "./dist/adapters/index.mjs"
     },
     "./types-v2": {
-      "import": "./dist/types-v2.js",
-      "require": "./dist/types-v2.js",
-      "types": "./dist/types-v2.d.ts"
+      "types": "./dist/types-v2.d.ts",
+      "import": "./dist/types-v2.mjs",
+      "default": "./dist/types-v2.mjs"
     },
     "./personality-prompt": {
-      "import": "./dist/personality-prompt.js",
-      "require": "./dist/personality-prompt.js",
-      "types": "./dist/personality-prompt.d.ts"
+      "types": "./dist/personality-prompt.d.ts",
+      "import": "./dist/personality-prompt.mjs",
+      "default": "./dist/personality-prompt.mjs"
     },
     "./analyzer-dev": {
       "import": "./src/analyzer-dev.ts",
@@ -49,7 +51,7 @@
   },
   "scripts": {
     "dev": "tsup --watch",
-    "build": "tsup && tsc --emitDeclarationOnly",
+    "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "test": "vitest",
     "lint": "eslint src/",
     "clean": "rm -rf dist"

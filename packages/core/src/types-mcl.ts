@@ -296,18 +296,19 @@ const VALID_COGNITIVE_LOADS = ['minimal', 'moderate', 'immersive'] as const
 
 /**
  * Valid formality level values
+ * (element type widened to include undefined so `.includes()` accepts optional fields)
  */
-const VALID_FORMALITY_LEVELS = ['casual', 'neutral', 'formal'] as const
+const VALID_FORMALITY_LEVELS: readonly (string | undefined)[] = ['casual', 'neutral', 'formal']
 
 /**
  * Valid feedback collection values
  */
-const VALID_FEEDBACK_OPTIONS = ['minimal', 'standard', 'detailed'] as const
+const VALID_FEEDBACK_OPTIONS: readonly (string | undefined)[] = ['minimal', 'standard', 'detailed']
 
 /**
  * Valid humor tolerance values
  */
-const VALID_HUMOR_OPTIONS = ['none', 'light', 'any'] as const
+const VALID_HUMOR_OPTIONS: readonly (string | undefined)[] = ['none', 'light', 'any']
 
 /**
  * Validates MCL-Preferences section data

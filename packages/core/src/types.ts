@@ -2,6 +2,8 @@
  * PCP Protocol Types
  */
 
+import type { PersonalityV2 } from './types-v2'
+
 /**
  * Section numbers for PCP V2 binary format
  * Each section contains different types of personality/consumption data
@@ -254,6 +256,8 @@ export interface ValidationResult {
   id: string
   created: string
   sources: string[]
+  /** PCPD-specific: profile type ('developer' etc.). Only set by PCPD validation. */
+  profile_type?: string
   errors: ValidationError[]
 }
 

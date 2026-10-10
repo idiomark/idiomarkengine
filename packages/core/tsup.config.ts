@@ -4,7 +4,10 @@ export default defineConfig({
   entry: {
     'index': 'src/index.ts',
     'all-types': 'src/all-types.ts',
-    'crypto/index': 'src/crypto/index.ts'
+    'crypto/index': 'src/crypto/index.ts',
+    'adapters/index': 'src/adapters/index.ts',
+    'types-v2': 'src/types-v2.ts',
+    'personality-prompt': 'src/personality-prompt.ts'
   },
   format: ['esm'],
   dts: false,

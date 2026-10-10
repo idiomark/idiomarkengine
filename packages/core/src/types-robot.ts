@@ -403,6 +403,15 @@ export interface MatchOptions {
 
   /** Minimum confidence threshold */
   min_confidence?: number;
+
+  /** Only match robots whose constraints.task_types include this task type */
+  task_type?: string;
+
+  /** Minimum overall compatibility score (0-1) to include in results */
+  min_compatibility?: number;
+
+  /** Maximum number of matches to return */
+  limit?: number;
 }
 
 // ============================================================================

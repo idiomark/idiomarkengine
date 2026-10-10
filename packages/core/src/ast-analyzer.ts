@@ -12,6 +12,7 @@ export interface ASTAnalysisResult {
     average: number
     median: number
     max: number
+    count?: number
     distribution: { short: number; medium: number; long: number }
   }
   functionalStyle: {
@@ -26,6 +27,7 @@ export interface ASTAnalysisResult {
     functions: { camelCase: number; pascalCase: number; other: number }
     classes: { pascalCase: number; other: number }
     avgVariableLength: number
+    classCount?: number
   }
   errorPatterns: {
     tryCatchCount: number

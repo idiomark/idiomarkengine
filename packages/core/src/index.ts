@@ -106,20 +106,13 @@ export {
   buildResponsePromptFromPCPFile
 } from './personality-prompt'
 
-// PCPD Integration Layer
+// PCPD Integration Layer (DevBehavior, CodeTransformation, CommentGenerationOptions
+// are exported as part of the value export block above)
 export {
   EditorIntegration,
-  DevBehavior,
-  CodeTransformation,
-  CommentGenerationOptions,
   createIntegration,
   applyCodeStyle,
   generateComment
-} from './integration-dev'
-export type {
-  DevBehavior,
-  CodeTransformation,
-  CommentGenerationOptions
 } from './integration-dev'
 
 // Inference Server

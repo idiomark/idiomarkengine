@@ -42,7 +42,7 @@ export const DeveloperBehaviorSchema = z.object({
   naming: z.object({
     philosophy: z.enum(['descriptive_over_brief', 'efficient']),
     conventions: z.object({
-      variables: z.enum(['camelCase', 'PascalCase', 'UPPER_SNAKE']),
+      variables: z.enum(['camelCase', 'PascalCase', 'UPPER_SNAKE', 'kebab-case']),
       types: z.enum(['PascalCase', 'camelCase']),
       constants: z.enum(['UPPER_SNAKE', 'kebab-case']),
       files: z.enum(['kebab-case', 'camelCase', 'PascalCase'])
@@ -139,98 +139,17 @@ export const DeveloperEnvironmentSchema = z.object({
 });
 
 /**
- * PCPD File Structure
- *
- * Based on PCPFile, extended for developer profiles
+ * A code sample to analyze for developer behavioral patterns
  */
-export interface PCPDFile {
-  pcp: '1.1.0'                  // Version: follows PCP versioning
-  profile_type: 'developer'             // NEW: Distinguishes from personality profiles
-
-  metadata: {
-    identity: {
-      name?: string
-      role?: string
-      years_experience?: number
-      primary_languages?: string[]     // TypeScript, Python, Go, etc.
-      }
-    created: string
-    updated: string
-    sources: string[]               // github, manual, team, etc.
-    }
-
-  // The Core: Behavioral layer
-  behavioral: z.infer<typeof DeveloperBehaviorSchema>
-
-  // The Personality: How AI tools represent you
-  ai_personality: z.infer<typeof DeveloperAIPersonalitySchema>
-
-  // The Optional: Environmental portability
-  environmental?: z.infer<typeof DeveloperEnvironmentSchema>
-}
-
-/**
- * PCPD V2 Experimental Types
- *
- * Future-proofing: Marked as optional, only included if needed
- */
-export interface DeveloperBehaviorV2 {
-  // V1 stable dimensions that might be enhanced in V2
-  cognitive_dimensions?: {
-    openness?: number          // Big Five: Openness to experience
-    conscientiousness?: number  // Big Five: Achievement-oriented
-    extraversion?: number        // Big Five: Social orientation
-    agreeableness?: number      // Big Five: Collaboration preference
-    neuroticism?: number        // Big Five: Negative emotion/anxiety
+export interface CodeSample {
+  filePath: string
+  content: string
+  language: string
+  metadata?: {
+    commitHash?: string
+    timestamp?: string
+    author?: string
   }
-
-  // Additional behavioral dimensions not in V1
-  communication_style?: {
-    synchronous?: boolean      // Prefer real-time vs async comms
-    meeting_preference?: 'standup' | 'sit_down' | 'avoid_entirely'
-    code_velocity?: 'deliberate' | 'rapid' | 'spam_my_slack'
-  }
-
-  // Development philosophy
-  development_philosophy?: {
-    yagni?: boolean          // You Aren't Gonna Need It
-    testing_philosophy?: 'tdd' | 'bdd' | 'spike_first'
-    delivery_preference?: 'continuous' | 'batch' | 'big_bang'
-  }
-}
-
-/**
- * Result type for PCPD operations
- */
-export interface PCPDResult {
-  file: PCPDFile
-  metadata: {
-    sampleSize: number
-    sources: string[]
-    confidence: number
-  }
-
-  save(path: string): Promise<void>
-}
-
-/**
- * Options for extracting developer behavior
- */
-export interface DeveloperExtractionOptions {
-  sources: string[]          // github, manual, team, etc.
-
-  // Developer-specific extraction options
-  code_patterns?: {
-    include_tests?: boolean
-    include_readme?: boolean
-    include_contributing?: boolean
-    commit_range?: {
-      from: string
-      to: string
-      }
-    }
-
-  verbose?: boolean
 }
 
 /**
@@ -238,57 +157,70 @@ export interface DeveloperExtractionOptions {
  *
  * How a developer approaches problems, structures code, names things, etc.
  */
+export interface CognitiveStyle {
+  problem_solving: 'iterative_refinement' | 'divide_conquer' | 'mvp_first' | 'spike_first'
+  learning_style: 'experimentation' | 'research_driven' | 'copy_existing_similar'
+  documentation_preference: 'code_first_comments_selective' | 'comments_first_code_second' | 'docstring_driven'
+}
+
+export interface CodeStructure {
+  functional_preference: number           // 0-1: How much you prefer functional approaches
+  max_function_length: number             // Prevents impossible values
+  complexity_tolerance: 'minimal' | 'moderate' | 'high'
+  file_organization: 'co_located' | 'domain_driven' | 'layered'
+}
+
+export interface Naming {
+  philosophy: 'descriptive_over_brief' | 'efficient'
+  conventions: {
+    // 'kebab-case' included because the analyzer detects it in real-world code
+    variables: 'camelCase' | 'PascalCase' | 'UPPER_SNAKE' | 'kebab-case'
+    types: 'PascalCase' | 'camelCase'
+    constants: 'UPPER_SNAKE' | 'kebab-case'
+    files: 'kebab-case' | 'camelCase' | 'PascalCase'
+  }
+  abbreviations: string[]          // Common dev abbreviations
+  anti_patterns: string[]          // Avoid these patterns
+}
+
+export interface ErrorHandling {
+  philosophy: 'graceful_degradation' | 'fail_fast' | 'defensive'
+  fail_fast: boolean
+  error_context: 'always_include_trace' | 'on_error_only'
+  logging_level: 'silent' | 'fatal' | 'error' | 'warn' | 'info' | 'debug'
+}
+
+export interface Testing {
+  temperament: 'pragmatic_not_zealous' | 'tdd_zealot' | 'exploratory'
+  coverage_threshold: number          // 0-1: Minimum acceptable coverage
+  test_external_dependencies: boolean
+  mock_strategy: 'external_only' | 'mixed' | 'minimal'
+}
+
+export interface CodeReview {
+  style: 'collaborative_not_adversarial' | 'direct' | 'mentoring'
+  focus_areas: string[]          // Architecture, maintainability, security, etc.
+  nit_picks: string[]             // What bothers you in reviews
+}
+
 export interface DeveloperBehavior {
   // HOW you approach problems
-  cognitive_style: {
-    problem_solving: 'iterative_refinement' | 'divide_conquer' | 'mvp_first' | 'spike_first'
-    learning_style: 'experimentation' | 'research_driven' | 'copy_existing_similar'
-    documentation_preference: 'code_first_comments_selective' | 'comments_first_code_second' | 'docstring_driven'
-  }
+  cognitive_style: CognitiveStyle
 
   // HOW you structure code
-  code_structure: {
-    functional_preference: number           // 0-1: How much you prefer functional approaches
-    max_function_length: number          // Prevents impossible values
-    complexity_tolerance: 'minimal' | 'moderate' | 'high'
-    file_organization: 'co_located' | 'domain_driven' | 'layered'
-  }
+  code_structure: CodeStructure
 
   // HOW you name things
-  naming: {
-    philosophy: 'descriptive_over_brief' | 'efficient'
-    conventions: {
-      variables: 'camelCase' | 'PascalCase' | 'UPPER_SNAKE'
-      types: 'PascalCase' | 'camelCase'
-      constants: 'UPPER_SNAKE' | 'kebab-case'
-      files: 'kebab-case' | 'camelCase' | 'PascalCase'
-    }
-    abbreviations: string[]          // Common dev abbreviations
-    anti_patterns: string[]          // Avoid these patterns
-  }
+  naming: Naming
 
   // HOW you handle errors
-  error_handling: {
-    philosophy: 'graceful_degradation' | 'fail_fast' | 'defensive'
-    fail_fast: boolean
-    error_context: 'always_include_trace' | 'on_error_only'
-    logging_level: 'silent' | 'fatal' | 'error' | 'warn' | 'info' | 'debug'
-  }
+  error_handling: ErrorHandling
 
   // HOW you approach testing
-  testing: {
-    temperament: 'pragmatic_not_zealous' | 'tdd_zealot' | 'exploratory'
-    coverage_threshold: number          // 0-1: Minimum acceptable coverage
-    test_external_dependencies: boolean
-    mock_strategy: 'external_only' | 'mixed' | 'minimal'
-  }
+  testing: Testing
 
   // HOW you review code
-  code_review: {
-    style: 'collaborative_not_adversarial' | 'direct' | 'mentoring'
-    focus_areas: string[]          // Architecture, maintainability, security, etc.
-    nit_picks: string[]             // What bothers you in reviews
-  }
+  code_review: CodeReview
 }
 
 /**

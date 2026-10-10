@@ -239,6 +239,9 @@ function getDefaultCommunicationStyle() {
   return {
     question_frequency: 0.5,
     self_disclosure: 0.5,
+    task_vs_social: 0,
+    conflict_approach: 'collaborative' as const,
+    explanation_style: 'balanced' as const,
     task_social_orientation: 'balanced' as const,
     preferred_conversation_depth: 'moderate' as const,
     formality_preference: 'neutral' as const,

@@ -5,7 +5,7 @@
  * Supports dynamic loading from npm packages and local directories.
  */
 
-import type { PlatformAdapter } from '@pcp/core/types'
+import type { PlatformAdapter } from '../types'
 import { BaseAdapter } from './base'
 
 // ============================================================

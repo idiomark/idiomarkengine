@@ -17,16 +17,9 @@ import type {
   CodeReview
 } from './types-dev'
 
-export interface CodeSample {
-  filePath: string
-  content: string
-  language: string
-  metadata?: {
-    commitHash?: string
-    timestamp?: string
-    author?: string
-  }
-}
+// CodeSample is now defined in types-dev; re-exported here for backward
+// compatibility with `import { CodeSample } from './analyzer-dev'` consumers.
+export type { CodeSample }
 
 export interface BehavioralAnalysisResult {
   behavioral: DeveloperBehavior

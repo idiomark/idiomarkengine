@@ -136,6 +136,15 @@ export interface CommunicationStyle {
     average_delay_seconds?: number
     burst_frequency?: number         // tendency to send multiple messages quickly
   }
+
+  /** Preferred formality level (optional dimension used by robot matching) */
+  formality_preference?: 'neutral' | 'formal' | 'casual'
+
+  /** Preferred conversation depth (optional dimension used by robot matching) */
+  preferred_conversation_depth?: 'brief' | 'moderate' | 'detailed'
+
+  /** Task vs social orientation as a category (optional dimension used by robot matching) */
+  task_social_orientation?: 'task' | 'social' | 'balanced'
 }
 
 /**

@@ -408,8 +408,8 @@ export class PCPGenerator {
   private buildMessages(prompt: string): Array<{ role: 'user' | 'assistant'; content: string }> {
     const messages: Array<{ role: 'user' | 'assistant'; content: string }> = []
 
-    // Add history
-    for (const msg of this.options.history) {
+    // Add history (history is normalized to [] in the constructor)
+    for (const msg of this.options.history ?? []) {
       if (msg.role === 'user' || msg.role === 'assistant') {
         messages.push({ role: msg.role, content: msg.content })
       }
@@ -425,7 +425,7 @@ export class PCPGenerator {
    * Update conversation history
    */
   addHistory(message: { role: 'user' | 'assistant' | 'system'; content: string }): void {
-    this.options.history.push(message)
+    this.options.history?.push(message)
   }
 
   /**

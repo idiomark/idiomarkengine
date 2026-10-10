@@ -50,7 +50,7 @@ export const DeveloperBehaviorSchema = z.object({
   naming: z.object({
     philosophy: z.enum(['descriptive_over_brief', 'efficient']),
     conventions: z.object({
-      variables: z.enum(['camelCase', 'PascalCase', 'UPPER_SNAKE']),
+      variables: z.enum(['camelCase', 'PascalCase', 'UPPER_SNAKE', 'kebab-case']),
       types: z.enum(['PascalCase', 'camelCase']),
       constants: z.enum(['UPPER_SNAKE', 'kebab-case']),
       files: z.enum(['kebab-case', 'camelCase', 'PascalCase'])

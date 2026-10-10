@@ -33,8 +33,8 @@ export interface PCPFIdentity {
     verified?: boolean
   }
 
-  /** Phone numbers */
-  phone: {
+  /** Phone numbers (optional; many profiles have no phone on file) */
+  phone?: {
     primary: string
     alternatives?: string[]
     type?: 'mobile' | 'landline' | 'voip'

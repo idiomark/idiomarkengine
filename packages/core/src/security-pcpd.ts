@@ -143,9 +143,14 @@ export class PCPDSanitizer {
           continue
         }
 
-        const regex = new RegExp(pattern, 'gi')
+        // Each category holds a list of RegExp; build a fresh stateless regex
+        // per pattern (avoids /g lastIndex carry-over between samples).
+        const matched = (pattern as RegExp[]).some((re) => {
+          const flags = re.flags.includes('i') ? re.flags : re.flags + 'i'
+          return new RegExp(re.source, flags.replace('g', '')).test(content)
+        })
 
-        if (regex.test(content)) {
+        if (matched) {
           modified = true
           removedPatterns.push(patternName)
         }
@@ -180,7 +185,7 @@ export class PCPDSanitizer {
       original: { sampleCount: samples.length },
       sanitized: { sampleCount: sanitized.length },
       removed,
-      warnings
+      warnings: { count: warnings.length, messages: warnings }
     }
   }
 
@@ -189,7 +194,8 @@ export class PCPDSanitizer {
    */
   private shouldFilter(patternName: string): boolean {
     const filterKey = `remove${patternName.charAt(0).toUpperCase() + patternName.slice(1)}`
-    return this.options[filterKey] === true || this.options[filterKey] === undefined
+    const options = this.options as Record<string, boolean | undefined>
+    return options[filterKey] === true || options[filterKey] === undefined
   }
 
   /**

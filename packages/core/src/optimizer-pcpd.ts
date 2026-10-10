@@ -115,7 +115,7 @@ export class PCPDOptimizer {
   /**
    * Get cache stats
    */
-  getCacheStats(): { size: number; hits: number } {
+  getCacheStats(): { size: number; hits: number; misses: number } {
     let hits = 0
     let misses = 0
 
