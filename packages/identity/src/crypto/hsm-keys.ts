@@ -13,7 +13,7 @@ import {
   SoftwareKeyProvider,
   type KeyProvider,
   type KeyReference,
-  type ProviderConfig
+  type KeyProviderConfig
 } from '@pcp/core/crypto'
 import { sha256 } from '@noble/hashes/sha256'
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils'
@@ -49,7 +49,7 @@ export interface HSMSigningResult {
 
 export interface HSMConfig {
   /** Provider configuration */
-  provider?: ProviderConfig
+  provider?: KeyProviderConfig
   /** Use HSM if available, fall back to software */
   preferHSM?: boolean
 }
@@ -68,7 +68,7 @@ export interface HSMConfig {
  *
  * // Or explicit config
  * const hsm = new HSMIdentityProvider({
- *   provider: { type: 'aws-kms', region: 'us-east-1' }
+ *   provider: { type: 'aws-kms', aws: { region: 'us-east-1' } }
  * })
  *
  * // Generate key
@@ -159,13 +159,13 @@ export class HSMIdentityProvider {
       return null
     }
 
+    // The provider derives the public key from the private key material
     const privateKey = hexToBytes(privateKeyHex)
-    const publicKey = hexToBytes(publicKeyHex)
 
     const keyRef = await provider.importKey!(
+      privateKey,
       type,
-      ['sign', 'verify'],
-      { privateKey, publicKey }
+      ['sign', 'verify']
     )
 
     const did = this.generateDID(publicKeyHex)

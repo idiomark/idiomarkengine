@@ -36,7 +36,7 @@ export const DeveloperBehaviorSchema = z.object({
     functional_preference: z.number().min(0).max(1),
     max_function_length: z.number().positive(),
     complexity_tolerance: z.enum(['minimal', 'moderate', 'high']),
-    file_organization: z.enum(['co_located', 'domain_driven', 'layered'])
+    file_organization: z.enum(['co-located', 'domain_driven', 'layered'])
   }),
 
   naming: z.object({
@@ -167,7 +167,7 @@ export interface CodeStructure {
   functional_preference: number           // 0-1: How much you prefer functional approaches
   max_function_length: number             // Prevents impossible values
   complexity_tolerance: 'minimal' | 'moderate' | 'high'
-  file_organization: 'co_located' | 'domain_driven' | 'layered'
+  file_organization: 'co-located' | 'domain_driven' | 'layered'
 }
 
 export interface Naming {
