@@ -4,6 +4,7 @@
  * Shared test configuration for all packages
  */
 
+import { resolve } from 'node:path'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
@@ -11,6 +12,15 @@ export default defineConfig({
   // resolve the same way regardless of the process CWD (e.g. when invoked
   // via `pnpm --filter @pcp/core exec vitest run` from a package directory).
   root: __dirname,
+  resolve: {
+    alias: {
+      // Workspace packages ship "exports" pointing at dist/, which is not
+      // built during test runs. Resolve @pcp/storage to its source entry so
+      // dependent packages' tests can be collected (and always exercise the
+      // current source).
+      '@pcp/storage': resolve(__dirname, 'packages/storage/src/index.ts')
+    }
+  },
   test: {
     globals: true,
     environment: 'node',

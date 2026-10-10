@@ -3,14 +3,19 @@
  *
  * Tests Tor SOCKS proxy connectivity on Windows.
  *
- * Prerequisites:
- *   - Tor Browser running (port 9150) OR
- *   - Tor Expert Bundle running (port 9050)
+ * Prerequisites (any one):
+ *   - Tor Browser running (SOCKS port 9150) OR
+ *   - Tor Expert Bundle running (SOCKS port 9050)
  *
- * Run: npx tsx packages/sync/src/__tests__/tor.test.ts
+ * When no local Tor SOCKS proxy is found, the suite SKIPS cleanly (via
+ * vitest's dynamic `ctx.skip()`) instead of failing, so it never breaks
+ * CI on machines without Tor.
+ *
+ * Run: pnpm exec vitest run packages/sync
  */
 
-import { createConnection } from 'net'
+import { createConnection } from 'node:net'
+import { describe, it, expect } from 'vitest'
 
 // ============================================================================
 // Configuration
@@ -19,13 +24,18 @@ import { createConnection } from 'net'
 const TOR_PORTS = [
   { port: 9150, name: 'Tor Browser' },
   { port: 9050, name: 'Tor Expert Bundle' }
-]
+] as const
+
+export interface TorProxyInfo {
+  port: number
+  name: string
+}
 
 // ============================================================================
-// Tests
+// Helpers (exported so scripts/other tests can reuse the same checks)
 // ============================================================================
 
-async function checkPort(host: string, port: number, timeout = 2000): Promise<boolean> {
+export async function checkPort(host: string, port: number, timeout = 2000): Promise<boolean> {
   return new Promise((resolve) => {
     const socket = createConnection({ host, port, timeout }, () => {
       socket.destroy()
@@ -39,7 +49,7 @@ async function checkPort(host: string, port: number, timeout = 2000): Promise<bo
   })
 }
 
-async function findTorProxy(): Promise<{ port: number; name: string } | null> {
+export async function findTorProxy(): Promise<TorProxyInfo | null> {
   console.log('🔍 Scanning for Tor SOCKS proxy...\n')
 
   for (const { port, name } of TOR_PORTS) {
@@ -55,7 +65,7 @@ async function findTorProxy(): Promise<{ port: number; name: string } | null> {
   return null
 }
 
-async function testTorConnection(port: number): Promise<boolean> {
+export async function testTorConnection(port: number): Promise<boolean> {
   console.log(`\n🔌 Testing Tor connection on port ${port}...\n`)
 
   try {
@@ -108,7 +118,7 @@ async function testTorConnection(port: number): Promise<boolean> {
       req.end()
     })
   } catch (err: any) {
-    if (err.code === 'MODULE_NOT_FOUND') {
+    if (err.code === 'MODULE_NOT_FOUND' || err.code === 'ERR_MODULE_NOT_FOUND') {
       console.log('  ⚠️ socks-proxy-agent not installed. Run: pnpm add socks-proxy-agent')
     } else {
       console.log(`  ❌ Error: ${err.message}`)
@@ -117,7 +127,7 @@ async function testTorConnection(port: number): Promise<boolean> {
   }
 }
 
-async function testOnionConnection(port: number): Promise<boolean> {
+export async function testOnionConnection(port: number): Promise<boolean> {
   console.log(`\n🧅 Testing .onion connection on port ${port}...\n`)
 
   try {
@@ -168,58 +178,63 @@ async function testOnionConnection(port: number): Promise<boolean> {
   }
 }
 
-// ============================================================================
-// Main
-// ============================================================================
+/**
+ * Lazily memoized proxy probe: the port scan runs at most once per worker
+ * and only when a test actually needs it (no import-time side effects).
+ */
+let torProxyPromise: Promise<TorProxyInfo | null> | null = null
 
-async function main() {
-  console.log('═══════════════════════════════════════════════════════════')
-  console.log('  PCP Sync - Tor Integration Test (Windows)')
-  console.log('═══════════════════════════════════════════════════════════\n')
-
-  // Step 1: Find Tor proxy
-  const torProxy = await findTorProxy()
-
-  if (!torProxy) {
-    console.log('\n❌ No Tor proxy found!')
-    console.log('\n📋 To fix:')
-    console.log('   Option A: Install and run Tor Browser')
-    console.log('             https://www.torproject.org/download/')
-    console.log('   Option B: Install Tor Expert Bundle')
-    console.log('             https://www.torproject.org/download/tor/')
-    console.log('             Then run: tor.exe --SOCKSPort 9050')
-    process.exit(1)
-  }
-
-  console.log(`\n✅ Found ${torProxy.name} on port ${torProxy.port}`)
-
-  // Step 2: Test Tor connection
-  const torWorking = await testTorConnection(torProxy.port)
-
-  // Step 3: Test .onion connection (optional, can be slow)
-  if (torWorking) {
-    console.log('\n  Skipping .onion test (Tor verified working)')
-    // Uncomment to test .onion:
-    // await testOnionConnection(torProxy.port)
-  }
-
-  // Summary
-  console.log('\n═══════════════════════════════════════════════════════════')
-  console.log('  Summary')
-  console.log('═══════════════════════════════════════════════════════════\n')
-
-  if (torWorking) {
-    console.log('  ✅ Tor is running and working correctly')
-    console.log(`  📝 Use port ${torProxy.port} in your TorSyncClient config\n`)
-    console.log('  Example:')
-    console.log('  ─────────────────────────────────────────────────────────')
-    console.log(`  const client = new TorSyncClient({ proxyPort: ${torProxy.port} })`)
-    console.log('  await client.connect("your-onion-address.onion")')
-    console.log('  ─────────────────────────────────────────────────────────\n')
-  } else {
-    console.log('  ❌ Tor connection failed')
-    console.log('  Check that Tor is running and try again\n')
-  }
+function getTorProxy(): Promise<TorProxyInfo | null> {
+  torProxyPromise ??= findTorProxy()
+  return torProxyPromise
 }
 
-main().catch(console.error)
+// ============================================================================
+// Tests
+// ============================================================================
+
+describe('Tor SOCKS proxy integration', () => {
+  it('discovers a local Tor SOCKS proxy (9150 or 9050)', async (ctx) => {
+    const torProxy = await getTorProxy()
+
+    // Same guard the old standalone script had: without a local Tor proxy
+    // there is nothing to test — skip instead of failing.
+    if (!torProxy) {
+      console.log('\n📋 No Tor proxy found. Start Tor Browser (9150) or tor.exe --SOCKSPort 9050 (9050) to run these tests.')
+      ctx.skip()
+      return
+    }
+
+    console.log(`\n✅ Found ${torProxy.name} on port ${torProxy.port}`)
+    expect(TOR_PORTS.some((p) => p.port === torProxy.port)).toBe(true)
+  })
+
+  it(
+    'routes HTTP traffic through the Tor network (check.torproject.org)',
+    { timeout: 60_000 },
+    async (ctx) => {
+      const torProxy = await getTorProxy()
+
+      if (!torProxy) {
+        ctx.skip()
+        return
+      }
+
+      // The original script verified the Tor circuit by requesting
+      // check.torproject.org and asserting the "Congratulations" response;
+      // testTorConnection() encapsulates exactly that check.
+      const torWorking = await testTorConnection(torProxy.port)
+
+      expect(torWorking).toBe(true)
+    }
+  )
+
+  // NOTE: the .onion connectivity check (testOnionConnection) was already
+  // disabled in the original script ("Skipping .onion test"); the helper
+  // stays exported for manual/on-demand use. Enable with:
+  //   it('connects to a .onion service via Tor', { timeout: 90_000 }, async (ctx) => {
+  //     const torProxy = await getTorProxy()
+  //     if (!torProxy) { ctx.skip(); return }
+  //     expect(await testOnionConnection(torProxy.port)).toBe(true)
+  //   })
+})

@@ -89,7 +89,7 @@ export const S3ConfigSchema = z.object({
 export const R2ConfigSchema = z.object({
   credentials: z.object({
     accountId: z.string().min(1).max(64),
-    accessKeyId: z.string().hex().length(32).optional(),
+    accessKeyId: z.string().regex(/^[0-9a-fA-F]+$/).length(32).optional(),
     secretAccessKey: z.string().min(32).max(64)
   }),
   bucket: z.string().min(3).max(63).regex(/^[a-z0-9.-]+$/).optional(),

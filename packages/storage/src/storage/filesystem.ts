@@ -69,6 +69,7 @@ export class FilesystemAdapter implements StorageAdapter {
 
   constructor(config: FilesystemAdapterConfig = {}) {
     const rootDir = config.rootDir ?? join(process.env.HOME || process.env.USERPROFILE || '.', '.pcp')
+    this.rootDir = rootDir
 
     // Create root directory if it doesn't exist
     if (config.createDir && !existsSync(rootDir)) {
@@ -402,32 +403,5 @@ export class FilesystemAdapter implements StorageAdapter {
    */
   private incrementRateLimit(): void {
     this.emit('rateLimit:increment', { count: 1 })
-  }
-
-  // ========================================================================
-  // Constructor
-  // ========================================================================
-
-  constructor(config: FilesystemAdapterConfig = {}) {
-    super(config)
-
-    // Initialize event emitter maps
-    this.emitter.set('file:before-write', new Set())
-    this.emitter.set('file:written', new Set())
-    this.emitter.set('file:before-delete', new Set())
-    this.emitter.set('file:deleted', new Set())
-    this.emitter.set('file:notfound', new Set())
-    this.emitter.set('file:error', new Set())
-    this.emitter.set('file:list', new Set())
-    this.emitter.set('cache:hit', new Set())
-    this.emitter.set('cache:set', new Set())
-    this.emitter.set('cache:delete', new Set())
-    this.emitter.set('cache:clear', new Set())
-    this.emitter.set('rateLimit:increment', new Set())
-    this.emitter.set('rateLimit:exceeded', new Set())
-    this.emitter.set('retry:attempt', new Set())
-    this.emitter.set('retry:delay', new Set())
-    this.emitter.set('retry:success', new Set())
-    this.emitter.set('retry:failed', new Set())
   }
 }

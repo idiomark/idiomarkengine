@@ -117,7 +117,10 @@ export class BackpressureHandler {
         }, 50)
       }
 
-      await checkBackpressure()
+      // NOTE: no `await` here — the promise executor is intentionally sync;
+      // the trailing `await` was a SyntaxError ("await" outside async fn) and
+      // was behaviorally inert (last statement, return value unused).
+      checkBackpressure()
     })
   }
 

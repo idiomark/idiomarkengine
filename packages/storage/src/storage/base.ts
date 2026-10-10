@@ -133,7 +133,9 @@ export abstract class BaseAdapter implements StorageAdapter {
    * Create base adapter with configuration
    */
   constructor(config: BaseAdapterConfig = {}) {
-    super()
+    // NOTE: no `super()` here — BaseAdapter has no superclass ("implements"
+    // is type-level only). A SuperCall in a class without an `extends`
+    // clause is a SyntaxError (esbuild: `Unexpected "super"`).
     this.config = config
 
     // Initialize cache
