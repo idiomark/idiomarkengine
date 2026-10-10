@@ -93,11 +93,11 @@ export interface PCPFileState {
   /** File content (optional for large files) */
   content?: PCPFileContent
 
-  /** Content hash for verification */
-  contentHash: string
+  /** Content hash for verification (optional when state is a summary, e.g. history listings) */
+  contentHash?: string
 
-  /** File size in bytes */
-  size: number
+  /** File size in bytes (optional when state is a summary, e.g. history listings) */
+  size?: number
 
   /** Metadata change summary */
   metadataSummary?: MetadataChange
@@ -409,8 +409,8 @@ export const CommitSchema = z.object({
   file: z.object({
     id: z.string(),
     content: z.any().optional(),
-    contentHash: z.string(),
-    size: z.number().int().nonnegative(),
+    contentHash: z.string().optional(),
+    size: z.number().int().nonnegative().optional(),
     metadataSummary: z.object({
       added: z.array(z.string()).optional(),
       removed: z.array(z.string()).optional(),

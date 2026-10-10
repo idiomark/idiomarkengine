@@ -493,7 +493,7 @@ export class VRChatAdapter implements PlatformAdapter {
     for (const msg of messages) {
       const text = (msg as any).content || ''
       const found = text.match(emojiRegex)
-      found?.forEach(e => emojis.set(e, (emojis.get(e) || 0) + 1))
+      found?.forEach((e: string) => emojis.set(e, (emojis.get(e) || 0) + 1))
     }
 
     return Array.from(emojis.entries())
@@ -559,7 +559,7 @@ export class VRChatAdapter implements PlatformAdapter {
     for (const msg of messages) {
       const content = (msg as any).content || ''
       const matches = content.match(/@(\w+)/g)
-      matches?.forEach(m => mentioned.add(m.substring(1)))
+      matches?.forEach((m: string) => mentioned.add(m.substring(1)))
     }
 
     return Array.from(mentioned).slice(0, 20)

@@ -188,8 +188,8 @@ export class FortniteAdapter implements PlatformAdapter {
       }
 
       const data = await response.json() as FortniteStatsResponse
-      this.currentUser = data.data
-      return this.currentUser
+      const user = assertFortniteUser(data?.data, response.status)
+      return this.currentUser = user
     } catch (error) {
       if (error instanceof FortniteAdapterError) {
         throw error
@@ -630,4 +630,22 @@ export async function fetchFortniteStats(
 ): Promise<FortniteAdapterOutput> {
   const adapter = createFortniteAdapter(apiKey, accountName, options)
   return adapter.getStructuredOutput(options)
+}
+
+// ============================================
+// Helpers
+// ============================================
+
+/**
+ * Assert that a stats response contained user data
+ */
+function assertFortniteUser(user: FortniteUser | undefined, statusCode?: number): FortniteUser {
+  if (!user) {
+    throw new FortniteAdapterError(
+      'Fortnite API returned no user data',
+      'INVALID_RESPONSE',
+      statusCode
+    )
+  }
+  return user
 }

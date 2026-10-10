@@ -146,7 +146,7 @@ export async function handleQueryDomain(
   const { domain } = args
   const { personality } = personality
 
-  const domainData = personality.domains?.find(d =>
+  const domainData = personality.domains?.find((d: PCPFile['personality']['domains'][number]) =>
     d.name.toLowerCase() === domain.toLowerCase()
   )
 
@@ -180,7 +180,7 @@ export async function handleCheckValueConflict(
   const values = personality.values || []
   const textLower = text.toLowerCase()
 
-  const conflicts = values.filter(v => {
+  const conflicts = values.filter((v: PCPFile['personality']['values'][number]) => {
     if (v.sentiment === 'positive') {
       // Check if text contains negative sentiment indicators
       const negativeWords = ['hate', 'terrible', 'awful', 'worst', 'bad', 'suck']
@@ -200,7 +200,7 @@ export async function handleCheckValueConflict(
         type: 'text',
         text: JSON.stringify({
           hasConflict: conflicts.length > 0,
-          conflicts: conflicts.map(c => ({ name: c.name, sentiment: c.sentiment })),
+          conflicts: conflicts.map((c: PCPFile['personality']['values'][number]) => ({ name: c.name, sentiment: c.sentiment })),
           message: conflicts.length > 0
             ? `Found ${conflicts.length} potential value conflicts`
             : 'No value conflicts detected'

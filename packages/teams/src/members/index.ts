@@ -490,8 +490,8 @@ export class MemberManager {
       const sortBy = options.sortBy ?? 'joinedAt'
       const order = options.order ?? 'desc'
 
-      const aVal = a[sortBy]
-      const bVal = b[sortBy]
+      const aVal = sortBy === 'displayName' ? a.metadata.displayName : a[sortBy]
+      const bVal = sortBy === 'displayName' ? b.metadata.displayName : b[sortBy]
 
       if (aVal instanceof Date && bVal instanceof Date) {
         return order === 'asc'

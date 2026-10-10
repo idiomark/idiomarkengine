@@ -472,7 +472,7 @@ export class DiffGenerator {
   private compareMetadata(
     fromMetadata: Record<string, unknown>,
     toMetadata: Record<string, unknown>
-  ): FileChange['jsonPatch'] {
+  ): NonNullable<FileChange['jsonPatch']> {
     const patch: FileChange['jsonPatch'] = []
 
     for (const key of Object.keys(toMetadata)) {
@@ -508,7 +508,7 @@ export class DiffGenerator {
   private comparePersonality(
     fromPersonality: Record<string, unknown>,
     toPersonality: Record<string, unknown>
-  ): FileChange['jsonPatch'] {
+  ): NonNullable<FileChange['jsonPatch']> {
     const patch: FileChange['jsonPatch'] = []
 
     const compareSection = (section: string, from: any, to: any) => {

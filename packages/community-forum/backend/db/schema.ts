@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, uuid, integer, jsonb, decimal } from 'drizzle-orm/pg-core'
+import { pgTable, text, timestamp, uuid, integer, jsonb, decimal, type AnyPgColumn } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
 
 export const users = pgTable('users', {
@@ -25,7 +25,7 @@ export const categories = pgTable('categories', {
   audience: text('audience').notNull(),
   color: text('color'),
   icon: text('icon'),
-  parent_id: uuid('parent_id').references(() => categories.id),
+  parent_id: uuid('parent_id').references((): AnyPgColumn => categories.id),
   min_trust_score: decimal('min_trust_score', { precision: 3, scale: 2 }).default('0.0').notNull(),
 })
 
@@ -47,7 +47,7 @@ export const posts = pgTable('posts', {
   id: uuid('id').primaryKey().defaultRandom(),
   thread_id: uuid('thread_id').notNull().references(() => threads.id),
   author_id: uuid('author_id').notNull().references(() => users.id),
-  parent_id: uuid('parent_id').references(() => posts.id),
+  parent_id: uuid('parent_id').references((): AnyPgColumn => posts.id),
   content: text('content').notNull(),
   upvotes: integer('upvotes').default(0).notNull(),
   created_at: timestamp('created_at').defaultNow().notNull(),

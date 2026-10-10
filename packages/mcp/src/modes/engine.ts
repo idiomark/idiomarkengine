@@ -222,8 +222,8 @@ export async function handleSuggestActions(
   const { situation, options = [] } = args
 
   try {
-    const { personality } = personality
-    const values = personality.values || []
+    const { personality: profile } = personality
+    const values = profile.values || []
 
     const systemPrompt = `You are an action advisor. Suggest appropriate actions based on the provided personality's core values and the current situation.`
 
@@ -280,9 +280,9 @@ export async function handleEvaluateAlignment(
   const { text, aspect = 'overall' } = args
 
   try {
-    const { personality } = personality
-    const voice = personality.voice
-    const values = personality.values || []
+    const { personality: profile } = personality
+    const voice = profile.voice
+    const values = profile.values || []
 
     const systemPrompt = `You are a text analyst. Evaluate how well the given text aligns with a personality profile. Provide a score (0-100) and detailed explanation.`
 
@@ -347,6 +347,93 @@ async function callLLM(
 }
 
 /**
+ * LLM provider response wire shapes.
+ *
+ * Response bodies come from external HTTP APIs, so they are parsed as
+ * `unknown` and narrowed with the runtime guards below. Only the fields
+ * this module reads are modelled, and all of them are optional because
+ * providers may omit them (call sites fall back defensively).
+ */
+interface OllamaChatResponse {
+  model?: string
+  message?: { content?: string }
+}
+
+interface AnthropicMessagesResponse {
+  model?: string
+  content?: Array<{ text?: string }>
+  usage?: { input_tokens?: number; output_tokens?: number }
+}
+
+interface OpenAIChatCompletionResponse {
+  model?: string
+  choices?: Array<{ message?: { content?: string | null } }>
+  usage?: { prompt_tokens?: number; completion_tokens?: number }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+function isOptionalString(value: unknown): boolean {
+  return value === undefined || typeof value === 'string'
+}
+
+function isOptionalNumber(value: unknown): boolean {
+  return value === undefined || typeof value === 'number'
+}
+
+function isOllamaChatResponse(value: unknown): value is OllamaChatResponse {
+  if (!isRecord(value)) return false
+  if (!isOptionalString(value.model)) return false
+  if (value.message !== undefined) {
+    if (!isRecord(value.message)) return false
+    if (!isOptionalString(value.message.content)) return false
+  }
+  return true
+}
+
+function isAnthropicMessagesResponse(value: unknown): value is AnthropicMessagesResponse {
+  if (!isRecord(value)) return false
+  if (!isOptionalString(value.model)) return false
+  if (value.content !== undefined) {
+    if (!Array.isArray(value.content)) return false
+    for (const block of value.content) {
+      if (!isRecord(block) || !isOptionalString(block.text)) return false
+    }
+  }
+  if (value.usage !== undefined) {
+    if (!isRecord(value.usage)) return false
+    if (!isOptionalNumber(value.usage.input_tokens)) return false
+    if (!isOptionalNumber(value.usage.output_tokens)) return false
+  }
+  return true
+}
+
+function isOpenAIChatCompletionResponse(value: unknown): value is OpenAIChatCompletionResponse {
+  if (!isRecord(value)) return false
+  if (!isOptionalString(value.model)) return false
+  if (value.choices !== undefined) {
+    if (!Array.isArray(value.choices)) return false
+    for (const choice of value.choices) {
+      if (!isRecord(choice)) return false
+      if (choice.message !== undefined) {
+        if (!isRecord(choice.message)) return false
+        if (!isOptionalString(choice.message.content) && choice.message.content !== null) {
+          return false
+        }
+      }
+    }
+  }
+  if (value.usage !== undefined) {
+    if (!isRecord(value.usage)) return false
+    if (!isOptionalNumber(value.usage.prompt_tokens)) return false
+    if (!isOptionalNumber(value.usage.completion_tokens)) return false
+  }
+  return true
+}
+
+/**
  * Call Ollama (local LLM)
  */
 async function callOllama(
@@ -373,7 +460,8 @@ async function callOllama(
     throw new Error(`Ollama API error: ${response.statusText}`)
   }
 
-  const data = await response.json()
+  const json: unknown = await response.json()
+  const data: OllamaChatResponse = isOllamaChatResponse(json) ? json : {}
   return {
     content: data.message?.content || '',
     model: data.model || model
@@ -408,7 +496,8 @@ async function callAnthropic(
     throw new Error(`Anthropic API error: ${response.statusText}`)
   }
 
-  const data = await response.json()
+  const json: unknown = await response.json()
+  const data: AnthropicMessagesResponse = isAnthropicMessagesResponse(json) ? json : {}
   return {
     content: data.content?.[0]?.text || '',
     model: data.model || model,
@@ -446,7 +535,8 @@ async function callOpenAI(
     throw new Error(`OpenAI API error: ${response.statusText}`)
   }
 
-  const data = await response.json()
+  const json: unknown = await response.json()
+  const data: OpenAIChatCompletionResponse = isOpenAIChatCompletionResponse(json) ? json : {}
   return {
     content: data.choices?.[0]?.message?.content || '',
     model: data.model || model,

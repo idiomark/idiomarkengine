@@ -428,7 +428,7 @@ export class MinecraftAdapter implements PlatformAdapter {
     ) as unknown as RawContent[]
 
     const players = new Set(
-      messages.map(m => (m as unknown as MinecraftChatMessage).author?.username).filter(Boolean)
+      messages.map(m => (m as unknown as MinecraftChatMessage).author?.username).filter((name): name is string => Boolean(name))
     )
 
     const personalitySignals = this.extractPersonalitySignals(

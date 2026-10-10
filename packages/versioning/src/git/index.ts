@@ -217,10 +217,10 @@ export class GitRepository {
             author: { name, email },
             timestamp,
             parents: [], // Would need additional call
-            file: { id: fileId },
+            file: { id: fileId }, // contentHash/size omitted: unavailable without a `git show` per commit
             branches: [],
             tags: []
-          } as Commit
+          }
         })
     } catch (error) {
       return []
