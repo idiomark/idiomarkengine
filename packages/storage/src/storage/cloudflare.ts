@@ -67,7 +67,8 @@ export class R2Adapter extends BaseAdapter {
   readonly type = 'cloudflare' as StorageType
 
   private readonly client: S3Client
-  private readonly config: R2AdapterConfig
+  // Narrowed view of BaseAdapter's config (assigned once by the base constructor)
+  protected declare readonly config: R2AdapterConfig
   private readonly bucket: string
   private readonly prefix: string
 
@@ -117,7 +118,7 @@ export class R2Adapter extends BaseAdapter {
         return await this.client.send(command)
       }, `r2:read:${id}`)
 
-      const body = await response.Body?.transformToString()
+      const body = await response.result.Body?.transformToString()
 
       if (!body) {
         return null
@@ -177,11 +178,10 @@ export class R2Adapter extends BaseAdapter {
 
       return {
         id,
-        etag: eTag,
-        location: `${this.bucket}/${key}`,
-        version: (file as any).version,
-        created: new Date(),
-        storageType: this.type
+        version: 'v1',
+        etag: eTag ?? '',
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     } catch (error) {
       this.emit('file:write:error', { id: file.id, error })
@@ -243,7 +243,7 @@ export class R2Adapter extends BaseAdapter {
 
       const files: PCPFile[] = []
 
-      for (const object of result.Contents || []) {
+      for (const object of result.result.Contents || []) {
         try {
           // Get object content
           const getObject = new GetObjectCommand({
@@ -355,11 +355,10 @@ export class R2Adapter extends BaseAdapter {
       // R2 doesn't support versioning, return single "latest" version
       for (const object of result.Contents || []) {
         versions.push({
-          versionId: 'latest',
-          eTag: object.ETag || '',
-          size: object.Size || 0,
-          lastModified: object.LastModified || new Date(),
-          isLatest: true
+          version: 'latest',
+          etag: object.ETag || '',
+          createdAt: object.LastModified || new Date(),
+          size: object.Size || 0
         })
       }
 
@@ -388,18 +387,13 @@ export class R2Adapter extends BaseAdapter {
       const latency = Date.now() - start
 
       return {
-        status: 'healthy',
-        latency,
-        region: 'auto',
-        bucket: this.bucket,
-        endpoint: this.config.endpoint || 'https://r2.cloudflarestorage.com'
+        healthy: true,
+        latency
       }
     } catch (error) {
       return {
-        status: 'unhealthy',
-        error: (error as Error).message,
-        region: 'auto',
-        bucket: this.bucket
+        healthy: false,
+        error: (error as Error).message
       }
     }
   }

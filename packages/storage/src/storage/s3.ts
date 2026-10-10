@@ -4,8 +4,7 @@
  * AWS S3 storage adapter for PCP files
  */
 
-import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3'
-import { Upload } from '@aws-sdk/lib-storage'
+import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command, ListObjectVersionsCommand } from '@aws-sdk/client-s3'
 
 import type {
   StorageAdapter,
@@ -78,7 +77,8 @@ export class S3Adapter extends BaseAdapter {
   readonly type = 's3' as StorageType
 
   private readonly client: S3Client
-  private readonly config: S3AdapterConfig
+  // Narrowed view of BaseAdapter's config (assigned once by the base constructor)
+  protected declare readonly config: S3AdapterConfig
   private readonly bucket: string
   private readonly prefix: string
 
@@ -191,11 +191,10 @@ export class S3Adapter extends BaseAdapter {
 
       return {
         id,
-        etag: eTag,
-        location: result.result.$metadata?.['http-headers']?.['x-amz-location'] || `s3://${this.bucket}/${key}`,
-        version: (file as any).version,
-        created: new Date(),
-        storageType: this.type
+        version: 'v1',
+        etag: eTag ?? '',
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     } catch (error) {
       this.emit('file:write:error', { id: file.id, error })
@@ -257,7 +256,7 @@ export class S3Adapter extends BaseAdapter {
 
       const files: PCPFile[] = []
 
-      for (const object of result.Contents || []) {
+      for (const object of result.result.Contents || []) {
         try {
           // Get object content
           const getObject = new GetObjectCommand({
@@ -356,7 +355,7 @@ export class S3Adapter extends BaseAdapter {
       const key = this.getKey(id)
 
       // List object versions
-      const listCommand = new ListObjectsV2Command({
+      const listCommand = new ListObjectVersionsCommand({
         Bucket: this.bucket,
         Prefix: key,
         MaxKeys: 100
@@ -368,11 +367,10 @@ export class S3Adapter extends BaseAdapter {
 
       for (const object of result.Versions || []) {
         versions.push({
-          versionId: object.VersionId || 'latest',
-          eTag: object.ETag || '',
-          size: object.Size || 0,
-          lastModified: object.LastModified || new Date(),
-          isLatest: object.IsLatest || false
+          version: object.VersionId || 'latest',
+          etag: object.ETag || '',
+          createdAt: object.LastModified || new Date(),
+          size: object.Size || 0
         })
       }
 
@@ -401,18 +399,13 @@ export class S3Adapter extends BaseAdapter {
       const latency = Date.now() - start
 
       return {
-        status: 'healthy',
-        latency,
-        region: this.config.region || 'us-east-1',
-        bucket: this.bucket,
-        endpoint: this.config.endpoint || 'https://s3.amazonaws.com'
+        healthy: true,
+        latency
       }
     } catch (error) {
       return {
-        status: 'unhealthy',
-        error: (error as Error).message,
-        region: this.config.region || 'us-east-1',
-        bucket: this.bucket
+        healthy: false,
+        error: (error as Error).message
       }
     }
   }

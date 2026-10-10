@@ -1,7 +1,12 @@
 /**
  * PCP Storage - Encryption Utilities
  *
- * Client-side encryption for PCP files
+ * Client-side encryption for PCP files backed by the Web Crypto API.
+ *
+ * Key material is managed under caller-chosen key IDs and exchanged as
+ * JWK (JSON Web Key), so keys can be persisted and re-imported.
+ * Data is encrypted with authenticated ciphers; the GCM authentication
+ * tag is carried alongside the ciphertext and verified on decryption.
  */
 
 // ============================================================================
@@ -14,7 +19,7 @@
 export type EncryptionAlgorithm = 'aes-256-gcm' | 'aes-256-cbc' | 'chacha20-poly1305'
 
 /**
- * Encryption key format
+ * Key format
  */
 export type KeyFormat = 'raw' | 'jwk' | 'base64'
 
@@ -39,68 +44,89 @@ export interface EncryptionConfig {
 }
 
 /**
- * Encrypted data with metadata
+ * Encrypted payload for a string of data.
+ *
+ * For AES-GCM the authentication tag is stored separately from the
+ * ciphertext; both are required to decrypt.
  */
-export interface EncryptedData {
+export interface EncryptedPayload {
   /**
-   * Encrypted content
+   * Base64-encoded ciphertext (GCM tag excluded)
    */
-  data: ArrayBuffer
+  ciphertext: string
 
   /**
-   * Initialization vector
+   * Base64-encoded initialization vector
    */
-  iv: ArrayBuffer
+  iv: string
 
   /**
-   * Encryption key ID (for key management)
+   * Base64-encoded authentication tag (AES-GCM only)
    */
-  keyId?: string
-
-  /**
-   * Authentication tag (for GCM)
-   */
-  authTag?: ArrayBuffer
+  authTag?: string
 }
 
 /**
- * Encryption result
+ * Encrypted payload for a PCP file (JSON-serialized before encryption)
  */
-export interface EncryptionResult {
+export interface EncryptedFilePayload {
   /**
-   * Encrypted data
+   * Base64-encoded ciphertext (GCM tag excluded)
    */
-  encrypted: EncryptedData
+  encryptedData: string
 
   /**
-   * Base64-encoded encrypted data
+   * Base64-encoded initialization vector
    */
-  base64: string
+  iv: string
 
   /**
-   * Content hash for integrity verification
+   * Base64-encoded authentication tag (AES-GCM only)
    */
-  hash: string
+  authTag?: string
 }
 
 /**
- * Decryption result
+ * Result of decrypting a string payload.
+ *
+ * Decryption never throws: failures (missing key, tampered data) are
+ * reported through `success: false` with an `error` message.
  */
-export interface DecryptionResult {
+export interface DecryptResult {
   /**
-   * Decrypted content
+   * Whether decryption succeeded
    */
-  data: string
+  success: boolean
 
   /**
-   * Verification successful
+   * Decrypted plaintext (on success)
    */
-  verified: boolean
+  data?: string
 
   /**
-   * Key ID used
+   * Error message (on failure)
    */
-  keyId?: string
+  error?: string
+}
+
+/**
+ * Result of decrypting an encrypted PCP file
+ */
+export interface FileDecryptResult<T = Record<string, unknown>> {
+  /**
+   * Whether decryption and integrity verification succeeded
+   */
+  success: boolean
+
+  /**
+   * Decrypted PCP file (on success)
+   */
+  data?: T
+
+  /**
+   * Error message (on failure)
+   */
+  error?: string
 }
 
 // ============================================================================
@@ -119,60 +145,69 @@ export class EncryptionManager {
   }
 
   // ========================================================================
+  // Algorithm Resolution
+  // ========================================================================
+
+  /**
+   * Map the configured algorithm name to the Web Crypto algorithm name.
+   *
+   * Web Crypto algorithm identifiers are 'AES-GCM'/'AES-CBC' — the
+   * config-level names ('aes-256-gcm', ...) are not valid Web Crypto
+   * algorithm names and would throw NotSupportedError at runtime.
+   */
+  private resolveAlgorithm(): 'AES-GCM' | 'AES-CBC' {
+    switch (this.config.algorithm) {
+      case undefined:
+      case 'aes-256-gcm':
+        return 'AES-GCM'
+      case 'aes-256-cbc':
+        return 'AES-CBC'
+      default:
+        throw new Error(
+          `Algorithm "${this.config.algorithm}" is not supported by the Web Crypto API in this runtime`
+        )
+    }
+  }
+
+  // ========================================================================
   // Key Management
   // ========================================================================
 
   /**
-   * Generate a new encryption key
+   * Generate a new encryption key, returned in JWK format so it can be
+   * stored and re-imported with {@link importKey}.
    */
-  async generateKey(): Promise<{ keyId: string; key: CryptoKey }> {
-    const keyId = `key_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
-
-    const algorithm = this.config.algorithm || 'aes-256-gcm'
-
-    const extractable = algorithm === 'aes-256-gcm'
-      ? true
-      : algorithm === 'aes-256-cbc'
-      ? true
-      : false
+  async generateKey(): Promise<JsonWebKey> {
+    const algorithm = this.resolveAlgorithm()
 
     const key = await crypto.subtle.generateKey(
-      {
-        name: algorithm,
-        length: 256,
-        extractable,
-        usages: ['encrypt', 'decrypt']
-      },
+      { name: algorithm, length: 256 },
       true,
       ['encrypt', 'decrypt']
-    )
+    ) as CryptoKey // AES algorithms always produce a CryptoKey, never a key pair
 
-    this.keys.set(keyId, key)
-
-    return { keyId, key }
+    return await crypto.subtle.exportKey('jwk', key)
   }
 
   /**
-   * Import a key from JWK format
+   * Import a key from JWK format under a caller-chosen key ID
    */
-  async importKey(jwk: JsonWebKey): Promise<{ keyId: string; key: CryptoKey }> {
-    const keyId = `imported_${Date.now()}`
+  async importKey(keyId: string, jwk: JsonWebKey): Promise<void> {
+    const algorithm = this.resolveAlgorithm()
 
     const key = await crypto.subtle.importKey(
       'jwk',
-      JSON.stringify(jwk),
-      { name: this.config.algorithm || 'aes-256-gcm', usages: ['encrypt', 'decrypt'] },
+      jwk,
+      { name: algorithm },
       true,
       ['encrypt', 'decrypt']
     )
 
     this.keys.set(keyId, key)
-
-    return { keyId, key }
   }
 
   /**
-   * Export a key to JWK format
+   * Export the key stored under a key ID to JWK format
    */
   async exportKey(keyId: string): Promise<JsonWebKey> {
     const key = this.keys.get(keyId)
@@ -181,9 +216,14 @@ export class EncryptionManager {
       throw new Error(`Key ${keyId} not found`)
     }
 
-    const jwk = await crypto.subtle.exportKey('jwk', key)
+    return await crypto.subtle.exportKey('jwk', key)
+  }
 
-    return JSON.parse(JSON.stringify(jwk))
+  /**
+   * Check whether a key exists under the given key ID
+   */
+  hasKey(keyId: string): boolean {
+    return this.keys.has(keyId)
   }
 
   /**
@@ -193,161 +233,202 @@ export class EncryptionManager {
     this.keys.delete(keyId)
   }
 
+  /**
+   * Derive a key from a password (PBKDF2 -> SHA-256) and store it under
+   * a caller-chosen key ID
+   */
+  async deriveKey(
+    keyId: string,
+    password: string,
+    salt: Uint8Array | string,
+    iterations?: number
+  ): Promise<void> {
+    const algorithm = this.resolveAlgorithm()
+    const encoder = new TextEncoder()
+
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw',
+      new Uint8Array(encoder.encode(password)),
+      { name: 'PBKDF2' },
+      false,
+      ['deriveBits']
+    )
+
+    const saltBytes = typeof salt === 'string'
+      ? new Uint8Array(encoder.encode(salt))
+      : new Uint8Array(salt)
+
+    const derived = await crypto.subtle.deriveBits(
+      {
+        name: 'PBKDF2',
+        salt: saltBytes,
+        iterations: iterations ?? this.config.keyIterations ?? 100000,
+        hash: 'SHA-256'
+      },
+      keyMaterial,
+      256
+    )
+
+    const key = await crypto.subtle.importKey(
+      'raw',
+      derived,
+      { name: algorithm },
+      true,
+      ['encrypt', 'decrypt']
+    )
+
+    this.keys.set(keyId, key)
+  }
+
   // ========================================================================
   // Encryption Operations
   // ========================================================================
 
   /**
-   * Encrypt data
+   * Encrypt a string with the key stored under a key ID
    */
-  async encrypt(
-    data: string,
-    keyId: string
-  ): Promise<EncryptionResult> {
-    try {
-      const key = this.keys.get(keyId)
+  async encrypt(data: string, keyId: string): Promise<EncryptedPayload> {
+    const key = this.keys.get(keyId)
 
-      if (!key) {
-        throw new Error(`Key ${keyId} not found`)
-      }
+    if (!key) {
+      throw new Error(`Key ${keyId} not found`)
+    }
 
-      const encoder = new TextEncoder()
-      const dataBuffer = encoder.encode(data)
+    const algorithm = this.resolveAlgorithm()
+    const ivLength = algorithm === 'AES-GCM' ? 12 : 16
+    const iv = crypto.getRandomValues(new Uint8Array(ivLength))
+    const dataBytes = new Uint8Array(new TextEncoder().encode(data))
 
-      const algorithm = this.config.algorithm || 'aes-256-gcm'
+    const encrypted = await crypto.subtle.encrypt(
+      { name: algorithm, iv },
+      key,
+      dataBytes
+    )
 
-      // Generate IV
-      const iv = crypto.getRandomValues(new Uint8Array(12))
+    const combined = new Uint8Array(encrypted)
 
-      const encrypted = await crypto.subtle.encrypt(
-        {
-          name: algorithm,
-          iv,
-        },
-        key,
-        dataBuffer
-      )
-
-      const result: EncryptedData = {
-        data: encrypted,
-        iv: iv.buffer,
-        keyId
-      }
-
-      // Add auth tag for GCM
-      if (algorithm === 'aes-256-gcm') {
-        result.authTag = (encrypted as any).authenticationTag?.buffer
-      }
-
-      // Convert to base64
-      const base64 = this.arrayBufferToBase64(encrypted)
-
-      // Generate hash for integrity
-      const hash = await this.hash(dataBuffer)
+    if (algorithm === 'AES-GCM') {
+      // Web Crypto appends the 128-bit GCM authentication tag to the
+      // ciphertext — split it out so both parts round-trip explicitly.
+      const tagLength = 16
+      const ciphertextBytes = combined.slice(0, combined.length - tagLength)
+      const tagBytes = combined.slice(combined.length - tagLength)
 
       return {
-        encrypted: result,
-        base64,
-        hash
-      }
-    } catch (error) {
-      throw new Error(`Encryption failed: ${(error as Error).message}`)
-    }
-  }
-
-  /**
-   * Decrypt data
-   */
-  async decrypt(
-    encryptedData: EncryptedData,
-    keyId: string
-  ): Promise<DecryptionResult> {
-    try {
-      const key = this.keys.get(keyId)
-
-      if (!key) {
-        throw new Error(`Key ${keyId} not found`)
-      }
-
-      const algorithm = this.config.algorithm || 'aes-256-gcm'
-
-      const decrypted = await crypto.subtle.decrypt(
-        {
-          name: algorithm,
-          iv: encryptedData.iv,
-        },
-        key,
-        encryptedData.data
-      )
-
-      const decoder = new TextDecoder()
-      const data = decoder.decode(decrypted)
-
-      // Verify integrity
-      const hash = await this.hash(new Uint8Array(decrypted))
-      const verified = true // In production, compare with stored hash
-
-      return {
-        data,
-        verified,
-        keyId
-      }
-    } catch (error) {
-      throw new Error(`Decryption failed: ${(error as Error).message}`)
-    }
-  }
-
-  /**
-   * Encrypt a PCP file
-   */
-  async encryptFile(
-    fileContent: Record<string, unknown>,
-    keyId: string
-  ): Promise<{ encrypted: string; metadata: { encryption: { keyId: string; algorithm: string; iv: string; hash: string } }}> {
-    const jsonString = JSON.stringify(fileContent, null, 2)
-
-    const result = await this.encrypt(jsonString, keyId)
-
-    const metadata = {
-      encryption: {
-        keyId: result.encrypted.keyId || keyId,
-        algorithm: this.config.algorithm || 'aes-256-gcm',
-        iv: this.arrayBufferToBase64(result.encrypted.iv),
-        hash: result.hash
+        ciphertext: this.uint8ArrayToBase64(ciphertextBytes),
+        iv: this.uint8ArrayToBase64(iv),
+        authTag: this.uint8ArrayToBase64(tagBytes)
       }
     }
 
     return {
-      encrypted: result.base64,
-      metadata
+      ciphertext: this.uint8ArrayToBase64(combined),
+      iv: this.uint8ArrayToBase64(iv)
     }
   }
 
   /**
-   * Decrypt a PCP file
+   * Decrypt a payload produced by {@link encrypt}.
+   *
+   * Never throws: a missing key, tampered data, or an invalid payload is
+   * reported as `{ success: false, error }`.
+   */
+  async decrypt(payload: EncryptedPayload, keyId: string): Promise<DecryptResult> {
+    try {
+      const key = this.keys.get(keyId)
+
+      if (!key) {
+        return { success: false, error: `Key ${keyId} not found` }
+      }
+
+      const algorithm = this.resolveAlgorithm()
+      const iv = new Uint8Array(this.base64ToUint8Array(payload.iv))
+      let combined: Uint8Array<ArrayBuffer>
+
+      if (algorithm === 'AES-GCM') {
+        const ciphertextBytes = this.base64ToUint8Array(payload.ciphertext)
+        const tagBytes = payload.authTag
+          ? this.base64ToUint8Array(payload.authTag)
+          : new Uint8Array(0)
+
+        combined = new Uint8Array(ciphertextBytes.length + tagBytes.length)
+        combined.set(ciphertextBytes, 0)
+        combined.set(tagBytes, ciphertextBytes.length)
+      } else {
+        combined = new Uint8Array(this.base64ToUint8Array(payload.ciphertext))
+      }
+
+      const decrypted = await crypto.subtle.decrypt(
+        { name: algorithm, iv },
+        key,
+        combined
+      )
+
+      const data = new TextDecoder().decode(decrypted)
+
+      return { success: true, data }
+    } catch (error) {
+      return {
+        success: false,
+        error: `Decryption failed: ${(error as Error).message}`
+      }
+    }
+  }
+
+  /**
+   * Encrypt a PCP file (JSON-serialized, pretty-printed)
+   */
+  async encryptFile(
+    fileContent: unknown,
+    keyId: string
+  ): Promise<EncryptedFilePayload> {
+    const jsonString = JSON.stringify(fileContent, null, 2)
+
+    const payload = await this.encrypt(jsonString, keyId)
+
+    return {
+      encryptedData: payload.ciphertext,
+      iv: payload.iv,
+      authTag: payload.authTag
+    }
+  }
+
+  /**
+   * Decrypt a PCP file encrypted with {@link encryptFile}.
+   *
+   * GCM authentication verifies the ciphertext before it is parsed, so a
+   * tampered payload fails with an integrity error rather than yielding
+   * attacker-modified plaintext.
    */
   async decryptFile<T = Record<string, unknown>>(
-    encryptedData: string,
-    keyId: string,
-    metadata: { encryption: { keyId: string; iv: string } }
-  ): Promise<{ data: T; verified: boolean }> {
-    const encryptedBuffer = this.base64ToArrayBuffer(encryptedData)
-
-    const iv = this.base64ToArrayBuffer(metadata.encryption.iv)
-
-    const decrypted = await this.decrypt(
+    payload: EncryptedFilePayload,
+    keyId: string
+  ): Promise<FileDecryptResult<T>> {
+    const result = await this.decrypt(
       {
-        data: encryptedBuffer,
-        iv
+        ciphertext: payload.encryptedData,
+        iv: payload.iv,
+        authTag: payload.authTag
       },
       keyId
     )
 
-    const data = JSON.parse(decrypted.data) as T
+    if (!result.success || result.data === undefined) {
+      return {
+        success: false,
+        error: `Integrity check failed: ${result.error || 'unknown error'}`
+      }
+    }
 
-    return {
-      data,
-      verified: decrypted.verified
+    try {
+      const data = JSON.parse(result.data) as T
+
+      return { success: true, data }
+    } catch (error) {
+      return {
+        success: false,
+        error: `Integrity check failed: plaintext is not valid JSON (${(error as Error).message})`
+      }
     }
   }
 
@@ -356,90 +437,12 @@ export class EncryptionManager {
   // ========================================================================
 
   /**
-   * Generate SHA-256 hash
+   * Generate SHA-256 hash, base64-encoded
    */
   async hash(data: Uint8Array | ArrayBuffer): Promise<string> {
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data)
+    const hashBuffer = await crypto.subtle.digest('SHA-256', new Uint8Array(data))
 
-    return this.arrayBufferToBase64(new Uint8Array(hashBuffer))
-  }
-
-  // ========================================================================
-  // Utility Functions
-  // ========================================================================
-
-  /**
-   * Convert ArrayBuffer to base64
-   */
-  private arrayBufferToBase64(buffer: ArrayBuffer): string {
-    const bytes = new Uint8Array(buffer)
-    const binary = Array.from(bytes)
-      .map(byte => String.fromCharCode(byte))
-      .join('')
-
-    return btoa(binary)
-  }
-
-  /**
-   * Convert base64 to ArrayBuffer
-   */
-  private base64ToArrayBuffer(base64: string): ArrayBuffer {
-    const binary = atob(base64)
-    const bytes = new Uint8Array(binary.length)
-
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i)
-    }
-
-    return bytes.buffer
-  }
-
-  /**
-   * Generate random key
-   */
-  generateRandomKey(): string {
-    const array = new Uint8Array(32)
-    crypto.getRandomValues(array)
-
-    return this.arrayBufferToBase64(array.buffer)
-  }
-
-  /**
-   * Derive key from password
-   */
-  async deriveKey(
-    password: string,
-    salt: string,
-    iterations: number = 100000
-  ): Promise<CryptoKey> {
-    const encoder = new TextEncoder()
-
-    const keyMaterial = await crypto.subtle.importKey(
-      'raw',
-      encoder.encode(password),
-      { name: 'PBKDF2' },
-      false,
-      ['deriveBits']
-    )
-
-    const derived = await crypto.subtle.deriveBits(
-      {
-        name: 'PBKDF2',
-        salt: encoder.encode(salt),
-        iterations,
-        hash: 'SHA-256'
-      },
-      keyMaterial,
-      { name: 'aes-256-gcm', length: 256 }
-    )
-
-    return await crypto.subtle.importKey(
-      'raw',
-      derived,
-      { name: 'aes-256-gcm', usages: ['encrypt', 'decrypt'] },
-      true,
-      ['encrypt', 'decrypt']
-    )
+    return this.uint8ArrayToBase64(new Uint8Array(hashBuffer))
   }
 
   /**
@@ -447,6 +450,46 @@ export class EncryptionManager {
    */
   compareHashes(hash1: string, hash2: string): boolean {
     return hash1 === hash2
+  }
+
+  // ========================================================================
+  // Utility Functions
+  // ========================================================================
+
+  /**
+   * Generate a random base64-encoded 256-bit key
+   */
+  generateRandomKey(): string {
+    const array = crypto.getRandomValues(new Uint8Array(32))
+
+    return this.uint8ArrayToBase64(array)
+  }
+
+  /**
+   * Convert bytes to base64
+   */
+  private uint8ArrayToBase64(bytes: Uint8Array): string {
+    let binary = ''
+
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i])
+    }
+
+    return btoa(binary)
+  }
+
+  /**
+   * Convert base64 to bytes
+   */
+  private base64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
+    const binary = atob(base64)
+    const bytes = new Uint8Array(binary.length)
+
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i)
+    }
+
+    return bytes
   }
 }
 
@@ -475,17 +518,20 @@ export function createDefaultEncryption(): EncryptionManager {
  * Generate encryption metadata from file
  */
 export async function addEncryptionMetadata(
-  fileContent: Record<string, unknown>,
+  fileContent: unknown,
   manager: EncryptionManager,
   keyId: string
 ): Promise<{ content: string; metadata: Record<string, unknown> }> {
-  const result = await manager.encryptFile(fileContent, keyId)
+  const encrypted = await manager.encryptFile(fileContent, keyId)
 
   return {
-    content: result.encrypted,
+    content: encrypted.encryptedData,
     metadata: {
-      ...fileContent,
-      ...result.metadata
+      encryption: {
+        keyId,
+        iv: encrypted.iv,
+        authTag: encrypted.authTag
+      }
     }
   }
 }

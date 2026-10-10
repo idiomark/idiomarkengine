@@ -10,7 +10,8 @@ export { S3Adapter } from './storage/s3'
 export { R2Adapter } from './storage/cloudflare'
 export { MemoryAdapter } from './storage/memory'
 
-export type { AdapterConfig, StorageAdapter, PCPFile, StorageResult, StorageHealth } from './types'
+import type { StorageAdapter, PCPFile, StorageResult, StorageHealth } from './types'
+export type { StorageAdapter, PCPFile, StorageResult, StorageHealth } from './types'
 
 // ============================================================================
 // Utilities
@@ -72,6 +73,10 @@ export class StorageManager {
       ? this.getProvider(provider)
       : this.getDefaultProvider()
 
+    if (!storageProvider) {
+      throw new Error(provider ? `Provider "${provider}" is not registered` : 'No storage provider registered')
+    }
+
     return await storageProvider.read(id)
   }
 
@@ -82,6 +87,10 @@ export class StorageManager {
     const storageProvider = provider
       ? this.getProvider(provider)
       : this.getDefaultProvider()
+
+    if (!storageProvider) {
+      throw new Error(provider ? `Provider "${provider}" is not registered` : 'No storage provider registered')
+    }
 
     return await storageProvider.write(file)
   }
@@ -94,6 +103,10 @@ export class StorageManager {
       ? this.getProvider(provider)
       : this.getDefaultProvider()
 
+    if (!storageProvider) {
+      throw new Error(provider ? `Provider "${provider}" is not registered` : 'No storage provider registered')
+    }
+
     return await storageProvider.delete(id)
   }
 
@@ -104,6 +117,10 @@ export class StorageManager {
     const storageProvider = provider
       ? this.getProvider(provider)
       : this.getDefaultProvider()
+
+    if (!storageProvider) {
+      throw new Error(provider ? `Provider "${provider}" is not registered` : 'No storage provider registered')
+    }
 
     return await storageProvider.list(options)
   }
@@ -116,6 +133,10 @@ export class StorageManager {
       ? this.getProvider(provider)
       : this.getDefaultProvider()
 
+    if (!storageProvider) {
+      throw new Error(provider ? `Provider "${provider}" is not registered` : 'No storage provider registered')
+    }
+
     return await storageProvider.exists(id)
   }
 
@@ -126,6 +147,10 @@ export class StorageManager {
     const storageProvider = provider
       ? this.getProvider(provider)
       : this.getDefaultProvider()
+
+    if (!storageProvider) {
+      throw new Error(provider ? `Provider "${provider}" is not registered` : 'No storage provider registered')
+    }
 
     return await storageProvider.healthCheck()
   }

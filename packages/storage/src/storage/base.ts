@@ -5,7 +5,7 @@
  * Provides common functionality: retry logic, caching, rate limiting
  */
 
-import type { StorageAdapter, StorageOptions, StorageType, StorageResult, PCPFile } from './types.js'
+import type { StorageAdapter, StorageOptions, StorageType, StorageResult, PCPFile } from '../types.js'
 
 // ============================================================================
 // Base Adapter Configuration
@@ -106,6 +106,16 @@ export interface RetryableResult<T> {
  */
 export abstract class BaseAdapter implements StorageAdapter {
   /**
+   * Adapter name (e.g., 'filesystem', 's3', 'cloudflare', 'memory')
+   */
+  abstract readonly name: string
+
+  /**
+   * Storage type
+   */
+  abstract readonly type: StorageType
+
+  /**
    * Adapter configuration
    */
   protected readonly config: BaseAdapterConfig
@@ -138,11 +148,11 @@ export abstract class BaseAdapter implements StorageAdapter {
     // clause is a SyntaxError (esbuild: `Unexpected "super"`).
     this.config = config
 
-    // Initialize cache
-    const cacheConfig = config.cache
-    if (cacheConfig?.ttl) {
-      this.cache = new Map()
-    }
+    // The cache is always available. `config.cache` only tunes its behavior
+    // (entry TTL, max size) — an adapter constructed without a cache config
+    // must still be usable, so the map is created unconditionally.
+    // (getCached/setCached fall back to a 60s default TTL via setCached.)
+    this.cache = new Map()
   }
 
   // ========================================================================
@@ -236,7 +246,7 @@ export abstract class BaseAdapter implements StorageAdapter {
           retried: attempts > 1
         }
       } catch (error) {
-        lastError = error
+        lastError = error instanceof Error ? error : new Error(String(error))
 
         this.emit('retry:attempt', { context, attempts, error })
 
@@ -387,7 +397,7 @@ export abstract class BaseAdapter implements StorageAdapter {
    * List PCP files with optional filtering
    * @param options - List options (limit, offset, sort, filter)
    */
-  abstract list(options?: import('./types.js').ListOptions): Promise<PCPFile[]>
+  abstract list(options?: import('../types.js').ListOptions): Promise<PCPFile[]>
 
   /**
    * Check if a file exists
@@ -405,10 +415,10 @@ export abstract class BaseAdapter implements StorageAdapter {
    * Get version history for a file
    * @param id - File identifier
    */
-  abstract getVersions(id: string): Promise<import('./types.js').StorageVersion[]>
+  abstract getVersions(id: string): Promise<import('../types.js').StorageVersion[]>
 
   /**
    * Health check for storage adapter
    */
-  abstract healthCheck(): Promise<import('./types.js').StorageHealth>
+  abstract healthCheck(): Promise<import('../types.js').StorageHealth>
 }

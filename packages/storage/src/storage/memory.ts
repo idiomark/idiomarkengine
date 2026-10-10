@@ -57,7 +57,8 @@ export class MemoryAdapter extends BaseAdapter {
 
   private readonly files = new Map<string, { file: PCPFile; versions: StorageVersion[] }>()
   private readonly versions = new Map<string, StorageVersion[]>()
-  private readonly config: MemoryAdapterConfig
+  // Narrowed view of BaseAdapter's config (assigned once by the base constructor)
+  protected declare readonly config: MemoryAdapterConfig
 
   private totalSize = 0
   private fileCount = 0
@@ -133,11 +134,10 @@ export class MemoryAdapter extends BaseAdapter {
 
       // Create new version entry
       const version: StorageVersion = {
-        versionId: `v_${Date.now()}`,
-        eTag: this.hashContent(content),
-        size,
-        lastModified: new Date(),
-        isLatest: true
+        version: `v_${Date.now()}`,
+        etag: this.hashContent(content),
+        createdAt: new Date(),
+        size
       }
 
       // Store file and versions
@@ -158,11 +158,10 @@ export class MemoryAdapter extends BaseAdapter {
 
       return {
         id,
-        etag: version.eTag,
-        location: `memory://${id}`,
-        version: (file as any).version,
-        created: new Date(),
-        storageType: this.type
+        version: version.version,
+        etag: version.etag,
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
     } catch (error) {
       this.emit('file:write:error', { id: file.id, error })
@@ -282,7 +281,7 @@ export class MemoryAdapter extends BaseAdapter {
 
       const latest = stored.versions[stored.versions.length - 1]
 
-      return latest?.eTag || null
+      return latest?.etag || null
     } catch {
       return null
     }
@@ -310,13 +309,9 @@ export class MemoryAdapter extends BaseAdapter {
    * Health check for memory adapter
    */
   async healthCheck(): Promise<StorageHealth> {
-    const start = Date.now()
-
     return {
-      status: 'healthy',
-      latency: 0,
-      region: 'memory',
-      bucket: 'in-memory'
+      healthy: true,
+      latency: 0
     }
   }
 

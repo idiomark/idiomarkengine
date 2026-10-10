@@ -12,6 +12,9 @@
 
 import type { PCPFile } from '@pcp/core'
 
+// Re-export so consumers of this package can import PCPFile from here
+export type { PCPFile } from '@pcp/core'
+
 // ============================================================================
 // Storage Types
 // ============================================================================
@@ -589,7 +592,7 @@ export async function encryptData(
   )
 
   return {
-    encrypted: arrayBufferToBase64(encrypted.ciphertext),
+    encrypted: arrayBufferToBase64(encrypted),
     iv: arrayBufferToBase64(iv)
   }
 }
@@ -624,18 +627,18 @@ export async function decryptData(
     cipherText
   )
 
-  const decoded = new TextDecoder().decode(decrypted.plaintext)
+  const decoded = new TextDecoder().decode(decrypted)
   return decoded
 }
 
 // Helper functions
-function arrayBufferToBase64(buffer: ArrayBuffer): string {
+function arrayBufferToBase64(buffer: ArrayBuffer | Uint8Array): string {
   const bytes = new Uint8Array(buffer)
   const binary = Array.from(bytes)
   return btoa(binary.join(''))
 }
 
-function base64ToUint8Array(base64: string): Uint8Array {
+function base64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
   const binary = atob(base64)
   const bytes = new Uint8Array(binary.length)
   for (let i = 0; i < binary.length; i++) {

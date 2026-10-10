@@ -50,8 +50,8 @@ describe('MemoryAdapter', () => {
     it('should write a file successfully', async () => {
       const result = await adapter.write(mockPCPFile)
 
-      expect(result.success).toBe(true)
-      expect(result.fileId).toBe(mockPCPFile.id)
+      // StorageResult contract (types.ts): { id, version, etag, createdAt, updatedAt }
+      expect(result.id).toBe(mockPCPFile.id)
     })
 
     it('should read a file successfully', async () => {
@@ -111,15 +111,17 @@ describe('MemoryAdapter', () => {
   })
 
   describe('limits', () => {
+    // write() signals failure by rejecting (StorageResult has no success/error
+    // fields; the filesystem reference adapter throws on failure too).
     it('should enforce maxFiles limit', async () => {
       const smallAdapter = new MemoryAdapter({ maxFiles: 2 })
 
       await smallAdapter.write(mockPCPFile)
       await smallAdapter.write({ ...mockPCPFile, id: 'pcp_2' })
-      const result = await smallAdapter.write({ ...mockPCPFile, id: 'pcp_3' })
 
-      expect(result.success).toBe(false)
-      expect(result.error).toContain('Maximum file limit')
+      await expect(
+        smallAdapter.write({ ...mockPCPFile, id: 'pcp_3' })
+      ).rejects.toThrow('Maximum file limit reached')
     })
 
     it('should enforce maxSize limit', async () => {
@@ -132,10 +134,7 @@ describe('MemoryAdapter', () => {
         }
       }
 
-      const result = await tinyAdapter.write(largeFile)
-
-      expect(result.success).toBe(false)
-      expect(result.error).toContain('Maximum size limit')
+      await expect(tinyAdapter.write(largeFile)).rejects.toThrow('Maximum size limit reached')
     })
   })
 
@@ -143,8 +142,9 @@ describe('MemoryAdapter', () => {
     it('should return healthy status', async () => {
       const health = await adapter.healthCheck()
 
+      // StorageHealth contract (types.ts): { healthy, latency?, error?, capacity? }
       expect(health.healthy).toBe(true)
-      expect(health.type).toBe('memory')
+      expect(health.error).toBeUndefined()
     })
   })
 })
@@ -467,7 +467,7 @@ describe('R2Adapter (mocked)', () => {
 
     const adapter = new R2Adapter(config)
 
-    expect(adapter.name).toBe('cloudflare-r2')
+    expect(adapter.name).toBe('cloudflare')
     expect(adapter.type).toBe('cloudflare')
   })
 })
