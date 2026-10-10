@@ -5,19 +5,21 @@
  * Refactored from existing @pcp/core loader.ts
  */
 
-import { createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync, readFile, statSync, unlinkSync, renameSync } from 'node:fs'
-import { join } from 'node:path'
-import { randomUUID } from 'node:crypto'
+import { existsSync, mkdirSync } from 'node:fs'
+import { mkdir, readFile, readdir, rename, stat, statfs, unlink, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
+import { createHash, randomUUID } from 'node:crypto'
 
 import type {
-  StorageAdapter,
-  StorageOptions,
-  StorageResult,
   ListOptions,
-  PCPFile
+  PCPFile,
+  StorageHealth,
+  StorageResult,
+  StorageVersion
 } from '../types.js'
 
 import type { BaseAdapterConfig } from './base.js'
+import { BaseAdapter } from './base.js'
 
 // ============================================================================
 // Configuration
@@ -45,8 +47,12 @@ export interface FilesystemAdapterConfig extends BaseAdapterConfig {
 
 /**
  * Filesystem storage adapter implementation
+ *
+ * Each PCP file is stored as `<rootDir>/<id>.json`. Writes are atomic
+ * (temp file + rename). Reads, existence checks and written files share
+ * the BaseAdapter cache under namespaced keys (`file:<id>`, `exists:<id>`).
  */
-export class FilesystemAdapter implements StorageAdapter {
+export class FilesystemAdapter extends BaseAdapter {
   /**
    * Adapter name
    */
@@ -62,18 +68,14 @@ export class FilesystemAdapter implements StorageAdapter {
    */
   private readonly rootDir: string
 
-  /**
-   * Event emitter for lifecycle events
-   */
-  public readonly emitter = Map<string, Set<Function>>()
-
   constructor(config: FilesystemAdapterConfig = {}) {
-    const rootDir = config.rootDir ?? join(process.env.HOME || process.env.USERPROFILE || '.', '.pcp')
-    this.rootDir = rootDir
+    super(config)
+
+    this.rootDir = config.rootDir ?? join(process.env.HOME ?? process.env.USERPROFILE ?? '.', '.pcp')
 
     // Create root directory if it doesn't exist
-    if (config.createDir && !existsSync(rootDir)) {
-      mkdirSync(rootDir, { recursive: true, mode: 0o755 })
+    if (config.createDir && !existsSync(this.rootDir)) {
+      mkdirSync(this.rootDir, { recursive: true, mode: 0o755 })
     }
   }
 
@@ -82,19 +84,19 @@ export class FilesystemAdapter implements StorageAdapter {
   // ========================================================================
 
   async read(id: string): Promise<PCPFile | null> {
-    const filePath = join(this.rootDir, `${id}.json`)
-
-    // Check rate limit (1000 ops/min as reasonable limit)
+    // Check rate limit (configured via BaseAdapterConfig.rateLimit)
     if (!this.checkRateLimit()) {
       throw new Error('Rate limit exceeded')
     }
 
     // Check cache
-    const cached = this.getCached<PCPFile>(id)
+    const cached = this.getCached<PCPFile>(`file:${id}`)
     if (cached) {
       this.emit('cache:hit', { key: id })
       return cached
     }
+
+    const filePath = this.filePath(id)
 
     // Check if file exists
     if (!existsSync(filePath)) {
@@ -103,19 +105,21 @@ export class FilesystemAdapter implements StorageAdapter {
     }
 
     try {
-      const data = readFile(filePath, 'utf-8')
-      const file: PCPFile = JSON.parse(data)
+      const data = await readFile(filePath, 'utf-8')
+      const file = JSON.parse(data) as PCPFile
 
       // Validate structure
       if (!file.pcp || !file.personality) {
         throw new Error('Invalid PCP file structure')
       }
 
-      this.emit('file:read', { id, file, size: data.length })
+      this.setCached(`file:${id}`, file)
+
+      this.emit('file:read', { id, size: data.length })
 
       return file
     } catch (error) {
-      this.emit('file:error', { id, error: error.message })
+      this.emit('file:error', { id, error: (error as Error).message })
       throw error
     }
   }
@@ -131,50 +135,55 @@ export class FilesystemAdapter implements StorageAdapter {
       throw new Error('Rate limit exceeded')
     }
 
-    const id = file.id || randomUUID()
-    const filePath = join(this.rootDir, `${id}.json`)
+    const id = file.id
+    const filePath = this.filePath(id)
 
     this.emit('file:before-write', { id, path: filePath })
 
     try {
-      // Ensure directory exists
-      const dir = dirname(filePath)
-      if (!existsSync(dir)) {
-        mkdirSync(dir, { recursive: true, mode: 0o755 })
-      }
+      // Ensure directory exists (root may not have been created at construction)
+      await mkdir(dirname(filePath), { recursive: true, mode: 0o755 })
 
-      // Write file atomically
-      const tempPath = `${filePath}.tmp`
-      writeFileSync(tempPath, JSON.stringify(file, null, 2), 'utf-8')
-      renameSync(tempPath, filePath)
+      // Write file atomically: serialize to a uniquely-named temp sibling,
+      // then rename over the target. The temp name does not end in `.json`,
+      // so a crash mid-write never leaves a half-written file visible to
+      // read()/list().
+      const tempPath = `${filePath}.${randomUUID()}.tmp`
+      const content = JSON.stringify(file, null, 2)
+      await writeFile(tempPath, content, 'utf-8')
+      await rename(tempPath, filePath)
 
+      const now = new Date()
       const result: StorageResult = {
         id,
+        // The filesystem adapter keeps a single version per file — no
+        // version history is retained (getVersions returns this one entry).
         version: 'v1',
-        etag: this.generateETag(file),
-        createdAt: new Date(),
-        updatedAt: new Date()
+        etag: this.generateETag(content),
+        createdAt: now,
+        updatedAt: now
       }
 
-      this.emit('file:written', { id, result })
-      this.setCached(id, result)
-      this.emit('file:created', { file })
+      this.setCached(`file:${id}`, file)
+      this.deleteCached(`exists:${id}`)
       this.incrementRateLimit()
+
+      this.emit('file:written', { id, result })
 
       return result
     } catch (error) {
-      this.emit('file:error', { id, error: error.message })
+      this.emit('file:error', { id, error: (error as Error).message })
       throw error
     }
   }
 
   async delete(id: string): Promise<boolean> {
-    const filePath = join(this.rootDir, `${id}.json`)
-
     // Check rate limit
     if (!this.checkRateLimit()) {
       throw new Error('Rate limit exceeded')
     }
+
+    const filePath = this.filePath(id)
 
     this.emit('file:before-delete', { id, path: filePath })
 
@@ -185,13 +194,14 @@ export class FilesystemAdapter implements StorageAdapter {
     }
 
     try {
-      unlinkSync(filePath)
-      this.deleteCached(id)
-      this.emit('file:deleted', { id })
+      await unlink(filePath)
+      this.deleteCached(`file:${id}`)
+      this.deleteCached(`exists:${id}`)
       this.incrementRateLimit()
+      this.emit('file:deleted', { id })
       return true
     } catch (error) {
-      this.emit('file:error', { id, error: error.message })
+      this.emit('file:error', { id, error: (error as Error).message })
       throw error
     }
   }
@@ -205,55 +215,52 @@ export class FilesystemAdapter implements StorageAdapter {
     this.emit('file:list:start', { options })
 
     try {
-      const files = await this.readdir(options)
+      const files = await this.readAll()
 
       // Sort if requested
-      let sorted = files
       if (options.sortBy) {
-        sorted.sort(this.getSortFunction(options.sortBy, options.sortOrder))
+        files.sort(this.getSortFunction(options.sortBy, options.sortOrder))
       }
 
       // Apply offset
-      let result = sorted
-      if (options.offset) {
+      let result = files
+      if (options.offset !== undefined) {
         result = result.slice(options.offset)
       }
 
       // Apply limit
-      if (options.limit) {
+      if (options.limit !== undefined) {
         result = result.slice(0, options.limit)
       }
 
-      this.emit('file:list', { options, count: result.length, files: result })
+      this.emit('file:list', { options, count: result.length })
 
       return result
     } catch (error) {
-      this.emit('file:error', { error: error.message })
+      this.emit('file:error', { error: (error as Error).message })
       throw error
     }
   }
 
   async exists(id: string): Promise<boolean> {
-    const filePath = join(this.rootDir, `${id}.json`)
-
     // Check rate limit
     if (!this.checkRateLimit()) {
       throw new Error('Rate limit exceeded')
     }
 
     // Check cache
-    const cached = this.getCached<boolean>(id)
+    const cached = this.getCached<boolean>(`exists:${id}`)
     if (cached !== undefined) {
       return cached
     }
 
-    const exists = existsSync(filePath)
-    this.setCached(id, exists)
+    const exists = existsSync(this.filePath(id))
+    this.setCached(`exists:${id}`, exists)
     return exists
   }
 
   async getETag(id: string): Promise<string | null> {
-    const filePath = join(this.rootDir, `${id}.json`)
+    const filePath = this.filePath(id)
 
     if (!existsSync(filePath)) {
       return null
@@ -265,41 +272,71 @@ export class FilesystemAdapter implements StorageAdapter {
   }
 
   async getVersions(id: string): Promise<StorageVersion[]> {
-    // Filesystem doesn't support versioning
-    // Return single current version
+    // The filesystem adapter doesn't support versioning —
+    // return the single current version
     const file = await this.read(id)
 
     if (!file) {
       return []
     }
 
-    return [{
-      version: 'v1',
-      etag: await this.getETag(id),
-      createdAt: new Date(),
-      size: 0 // Would need to track actual file size
-    }]
+    const etag = await this.getETag(id)
+
+    try {
+      const stats = await stat(this.filePath(id))
+
+      return [{
+        version: 'v1',
+        etag: etag ?? this.generateETag(JSON.stringify(file)),
+        createdAt: stats.birthtime,
+        size: stats.size
+      }]
+    } catch {
+      return [{
+        version: 'v1',
+        etag: etag ?? this.generateETag(JSON.stringify(file)),
+        createdAt: new Date(),
+        size: 0
+      }]
+    }
   }
 
-  async healthCheck(): Promise<import('../types.js').StorageHealth> {
+  async healthCheck(): Promise<StorageHealth> {
+    const start = Date.now()
+
     try {
       const stats = await stat(this.rootDir)
 
-      // Calculate directory size
-      const { size } = await this.readdir({})
+      if (!stats.isDirectory()) {
+        return {
+          healthy: false,
+          latency: Date.now() - start,
+          error: `Storage root is not a directory: ${this.rootDir}`
+        }
+      }
+
+      const used = await this.usedBytes()
+
+      // statfs reports real disk capacity where the platform supports it;
+      // degrade to reporting used bytes only when it doesn't.
+      let total = used
+      try {
+        const fsStats = await statfs(this.rootDir)
+        total = fsStats.blocks * fsStats.bsize
+      } catch {
+        // statfs unavailable — keep total = used
+      }
 
       return {
         healthy: true,
-        latency: 0,
-        capacity: {
-          used: size,
-          total: stats.size
-        }
+        latency: Date.now() - start,
+        capacity: { used, total }
       }
     } catch (error) {
       return {
         healthy: false,
-        error: error.message
+        latency: Date.now() - start,
+        error: (error as Error).message
       }
     }
   }
@@ -309,35 +346,38 @@ export class FilesystemAdapter implements StorageAdapter {
   // ========================================================================
 
   /**
-   * List directory contents recursively
+   * Resolve the storage path for a file ID
    */
-  private async readdir(options: ListOptions = {}): Promise<PCPFile[]> {
-    const entries: string[] = readdirSync(this.rootDir, { withFileTypes: true })
+  private filePath(id: string): string {
+    return join(this.rootDir, `${id}.json`)
+  }
+
+  /**
+   * Read all PCP files in the root directory (non-recursive).
+   * Hidden files, temp files and non-JSON entries are skipped, as are
+   * files that fail to parse. A missing root directory lists as empty.
+   */
+  private async readAll(): Promise<PCPFile[]> {
+    if (!existsSync(this.rootDir)) {
+      return []
+    }
+
+    const entries = await readdir(this.rootDir, { withFileTypes: true })
 
     const files: PCPFile[] = []
 
     for (const entry of entries) {
-      const fullPath = join(this.rootDir, entry.name)
+      // Skip hidden files, subdirectories and non-.json entries (incl. temp files)
+      if (!entry.isFile() || entry.name.startsWith('.') || !entry.name.endsWith('.json')) continue
 
-      // Skip hidden files
-      if (entry.name.startsWith('.')) continue
+      const id = entry.name.replace(/\.json$/, '')
 
-      // Get file stats
       try {
-        const stats = await stat(fullPath)
-
-        if (stats.isDirectory()) {
-          // Recursively read subdirectories (for now, just return files)
-          continue
+        const file = await this.read(id)
+        if (file) {
+          files.push(file)
         }
-
-        if (stats.isFile() && entry.name.endsWith('.json')) {
-          const file = await this.read(entry.name.replace('.json', ''))
-          if (file) {
-            files.push(file)
-          }
-        }
-      } catch (error) {
+      } catch {
         // Skip files we can't read
         continue
       }
@@ -347,61 +387,56 @@ export class FilesystemAdapter implements StorageAdapter {
   }
 
   /**
-   * Get sort function based on sort field
+   * Sum the byte size of all stored .json files
    */
-  private getSortFunction(
-    sortBy: ListOptions['sortBy'] | undefined,
-    sortOrder: ListOptions['sortOrder'] | undefined
-  ): (a: PCPFile, b: PCPFile) => number {
-    const getField = (file: PCPFile) => {
-      switch (sortBy) {
-        case 'created':
-          return new Date(file.createdAt).getTime()
-        case 'updated':
-          return new Date(file.updatedAt).getTime()
-        case 'name':
-          return file.id
-        default:
-          return new Date(file.createdAt).getTime()
+  private async usedBytes(): Promise<number> {
+    if (!existsSync(this.rootDir)) {
+      return 0
+    }
+
+    const entries = await readdir(this.rootDir, { withFileTypes: true })
+
+    let total = 0
+
+    for (const entry of entries) {
+      if (!entry.isFile() || !entry.name.endsWith('.json')) continue
+
+      try {
+        total += (await stat(join(this.rootDir, entry.name))).size
+      } catch {
+        // Skip files we can't stat
+        continue
       }
     }
 
-    return (a: PCPFile, b: PCPFile) => {
-      const aVal = getField(a)
-      const bVal = getField(b)
+    return total
+  }
 
-      if (sortOrder === 'asc') {
-        return aVal - bVal
-      } else {
-        return bVal - aVal
-      }
+  /**
+   * Get sort function based on sort field
+   */
+  private getSortFunction(
+    sortBy: ListOptions['sortBy'],
+    sortOrder: ListOptions['sortOrder']
+  ): (a: PCPFile, b: PCPFile) => number {
+    // Default order is descending (most recent first)
+    const direction = sortOrder === 'asc' ? 1 : -1
+
+    switch (sortBy) {
+      case 'name':
+        return (a, b) => direction * a.id.localeCompare(b.id)
+      case 'updated':
+        return (a, b) => direction * (new Date(a.updated).getTime() - new Date(b.updated).getTime())
+      case 'created':
+      default:
+        return (a, b) => direction * (new Date(a.created).getTime() - new Date(b.created).getTime())
     }
   }
 
   /**
    * Generate ETag from file content
    */
-  private generateETag(file: PCPFile): string {
-    // Simple hash using JSON.stringify
-    return require('crypto')
-      .createHash('md5')
-      .update(JSON.stringify(file))
-      .digest('hex')
-  }
-
-  /**
-   * Check rate limit (1000 operations per minute)
-   */
-  private checkRateLimit(): boolean {
-    // Simple rate limiting could be implemented here
-    // For now, always return true
-    return true
-  }
-
-  /**
-   * Increment rate limit counter
-   */
-  private incrementRateLimit(): void {
-    this.emit('rateLimit:increment', { count: 1 })
+  private generateETag(content: string): string {
+    return createHash('md5').update(content).digest('hex')
   }
 }
