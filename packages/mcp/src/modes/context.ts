@@ -21,9 +21,7 @@ import type {
 /**
  * Get all tools available in Context mode
  */
-export function getContextTools(personality: PCPFile): MCPTool[] {
-  const { personality } = personality
-
+export function getContextTools(_personality: PCPFile): MCPTool[] {
   return [
     {
       name: 'query_domain',
@@ -88,8 +86,6 @@ export function getContextTools(personality: PCPFile): MCPTool[] {
  * Get all resources available in Context mode
  */
 export function getContextResources(personality: PCPFile): MCPResource[] {
-  const { metadata, personality } = personality
-
   return [
     {
       uri: 'pcp:///personality',
@@ -144,9 +140,9 @@ export async function handleQueryDomain(
   args: QueryDomainInput
 ): Promise<ToolResult> {
   const { domain } = args
-  const { personality } = personality
+  const { personality: profile } = personality
 
-  const domainData = personality.domains?.find((d: PCPFile['personality']['domains'][number]) =>
+  const domainData = profile.domains?.find((d: PCPFile['personality']['domains'][number]) =>
     d.name.toLowerCase() === domain.toLowerCase()
   )
 
@@ -174,10 +170,10 @@ export async function handleCheckValueConflict(
   args: CheckValueConflictInput
 ): Promise<ToolResult> {
   const { text } = args
-  const { personality } = personality
+  const { personality: profile } = personality
 
   // Simple value matching based on sentiment and keywords
-  const values = personality.values || []
+  const values = profile.values || []
   const textLower = text.toLowerCase()
 
   const conflicts = values.filter((v: PCPFile['personality']['values'][number]) => {
@@ -216,8 +212,8 @@ export async function handleCheckValueConflict(
 export async function handleGetVoice(
   personality: PCPFile
 ): Promise<ToolResult> {
-  const { personality } = personality
-  const voice = personality.voice
+  const { personality: profile } = personality
+  const voice = profile.voice
 
   return {
     content: [
@@ -244,11 +240,10 @@ export async function handleGetSystemPrompt(
   args: GetSystemPromptInput
 ): Promise<ToolResult> {
   const mode = args.mode || 'balanced'
-  const { personality } = personality
-  const voice = personality.voice
+  const { personality: profile } = personality
 
   // Build system prompt based on mode
-  const prompt = buildSystemPrompt(personality, mode, args.includeInstructions ?? true)
+  const prompt = buildSystemPrompt(profile, mode, args.includeInstructions ?? true)
 
   return {
     content: [

@@ -131,7 +131,7 @@ export async function handleGenerateResponse(
 
   try {
     // Build system prompt from personality
-    const systemPrompt = buildSystemPrompt(personality, mode)
+    const systemPrompt = buildSystemPrompt(personality.personality, mode)
 
     // Build messages array
     const messages = [
@@ -177,7 +177,7 @@ export async function handleApplyVoice(
   try {
     const systemPrompt = `You are a text transformation specialist. Rewrite the given text to match the provided personality voice while preserving the original meaning. Use strength level: ${Math.round(strength * 100)}%.`
 
-    const personalityPrompt = buildSystemPrompt(personality, 'balanced')
+    const personalityPrompt = buildSystemPrompt(personality.personality, 'balanced')
 
     const messages = [
       { role: 'system', content: systemPrompt },

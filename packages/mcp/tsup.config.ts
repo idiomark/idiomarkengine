@@ -9,7 +9,7 @@ export default defineConfig({
   clean: true,
   shims: true,
   target: 'node18',
-  esbuildOptions: {
-    logLevel: 'info'
+  esbuildOptions: (options) => {
+    options.logLevel = 'info'
   }
 })
