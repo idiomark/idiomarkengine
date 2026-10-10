@@ -5,6 +5,7 @@
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify';
+import { isUuid } from '../utils/database';
 // TODO: Fix monorepo linking for @pcp/adapters/threads
 // import { ThreadsAdapter } from '@pcp/adapters/threads';
 // import type { ThreadsAuth, ThreadsFetchOptions, ThreadsAdapterOutput } from '@pcp/adapters/threads';
@@ -262,13 +263,14 @@ export class ThreadsService {
         offset?: number;
       };
 
-      const threads = await pg.query<Thread>(
+      const threadsResult = await pg.query<Thread>(
         `SELECT * FROM threads
          WHERE user_id = $1
          ORDER BY timestamp DESC
          LIMIT $2 OFFSET $3`,
         [userId, limit, offset]
       );
+      const threads = threadsResult.rows;
 
       const countResult = await pg.queryOne<{ count: string }>(
         'SELECT COUNT(*) as count FROM threads WHERE user_id = $1',
@@ -301,6 +303,15 @@ export class ThreadsService {
       const { pg } = request.server as any;
       const userId = (request.user as any).userId;
       const { id } = request.params as { id: string };
+
+      // threads.id is a uuid column; a non-UUID id cannot exist, and querying
+      // with one would make Postgres throw invalid_input_syntax.
+      if (!isUuid(id)) {
+        return reply.status(404).send({
+          error: 'Not found',
+          message: 'Thread not found',
+        });
+      }
 
       const thread = await pg.queryOne<Thread>(
         'SELECT * FROM threads WHERE id = $1 AND user_id = $2',
@@ -335,6 +346,14 @@ export class ThreadsService {
       const { pg } = request.server as any;
       const userId = (request.user as any).userId;
       const { id } = request.params as { id: string };
+
+      // Non-UUID ids cannot match a row (threads.id is a uuid column).
+      if (!isUuid(id)) {
+        return reply.status(404).send({
+          error: 'Not found',
+          message: 'Thread not found',
+        });
+      }
 
       const result = await pg.query(
         'DELETE FROM threads WHERE id = $1 AND user_id = $2',

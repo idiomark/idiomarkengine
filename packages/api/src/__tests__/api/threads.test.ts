@@ -3,11 +3,18 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
-import { createTestServer, cleanupTestServer, testContext } from '../helpers'
+import { createTestServer, cleanupTestServer, testContext, signupTestUser } from '../helpers'
 
 describe('Threads API', () => {
+  let authToken: string
+
   beforeAll(async () => {
     await createTestServer()
+    // Threads routes authenticate with JWT Bearer tokens
+    // (src/middleware/auth.middleware.ts) and read/write rows scoped to the
+    // JWT's user, so sign in as a real user via the signup API.
+    const user = await signupTestUser('threads-api-test')
+    authToken = user.sessionToken
   })
 
   afterAll(async () => {
@@ -19,7 +26,7 @@ describe('Threads API', () => {
       const response = await testContext.fetch('/api/v1/threads/connect', {
         method: 'POST',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({}),
       })
@@ -50,7 +57,7 @@ describe('Threads API', () => {
     it('should return not connected when no Threads account linked', async () => {
       const response = await testContext.fetch('/api/v1/threads/status', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -79,7 +86,7 @@ describe('Threads API', () => {
     it('should return 404 when no Threads account connected', async () => {
       const response = await testContext.fetch('/api/v1/threads/fetch', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -98,7 +105,7 @@ describe('Threads API', () => {
     it('should return empty array when no threads stored', async () => {
       const response = await testContext.fetch('/api/v1/threads', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -118,7 +125,7 @@ describe('Threads API', () => {
     it('should return 404 for non-existent thread', async () => {
       const response = await testContext.fetch('/api/v1/threads/some-id', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -140,7 +147,7 @@ describe('Threads API', () => {
       const response = await testContext.fetch('/api/v1/threads/some-id', {
         method: 'DELETE',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 

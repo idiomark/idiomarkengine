@@ -14,6 +14,17 @@ import { buildServer } from '../../index'
 import { signChallenge } from '../../lib/identity'
 import { FastifyInstance } from 'fastify'
 
+/**
+ * The adapter-signup route derives a stable user id from the OAuth code and
+ * truncates it to 20 characters (mockOAuthExchange in adapter-signup.ts), so
+ * the unique part of a test code must fit within the first 20 characters.
+ * Codes are unique per run because the database persists between runs and
+ * users are looked up by provider + code-derived id.
+ */
+function uniqueCode(prefix: string): string {
+  return `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+}
+
 describe('Full Signup Flow Integration', () => {
   let server: FastifyInstance
 
@@ -27,7 +38,7 @@ describe('Full Signup Flow Integration', () => {
 
   it('should complete adapter signup and challenge auth flow', async () => {
     // Generate unique test code to ensure new user creation
-    const testCode = `test-code-${Date.now()}-${Math.random().toString(36).substring(7)}`
+    const testCode = uniqueCode('tc')
 
     // Step 1: Adapter signup - Create account with OAuth provider
     const signupResp = await server.inject({
@@ -117,8 +128,9 @@ describe('Full Signup Flow Integration', () => {
   })
 
   it('should allow returning user to authenticate via challenge', async () => {
-    // Use a consistent code to simulate returning user
-    const returningUserCode = 'returning-user-test-code'
+    // Use a code that is consistent within this test to simulate a returning
+    // user, but unique per run (the database persists between runs).
+    const returningUserCode = uniqueCode('ru')
 
     // First signup to create the user
     const firstSignupResp = await server.inject({
@@ -182,7 +194,7 @@ describe('Full Signup Flow Integration', () => {
     const providers = ['github', 'twitter', 'reddit', 'discord']
 
     for (const provider of providers) {
-      const testCode = `test-${provider}-${Date.now()}`
+      const testCode = uniqueCode(provider.slice(0, 2))
 
       // Signup with provider
       const signupResp = await server.inject({
@@ -230,7 +242,7 @@ describe('Full Signup Flow Integration', () => {
 
   it('should reject challenge auth with wrong signature', async () => {
     // Create a user
-    const testCode = `test-wrong-sig-${Date.now()}`
+    const testCode = uniqueCode('ws')
     const signupResp = await server.inject({
       method: 'POST',
       url: '/api/v1/auth/adapter-signup',
@@ -258,7 +270,7 @@ describe('Full Signup Flow Integration', () => {
       url: '/api/v1/auth/adapter-signup',
       payload: {
         provider: 'github',
-        code: `wrong-identity-${Date.now()}`,
+        code: uniqueCode('wi'),
       },
     })
 
@@ -284,7 +296,7 @@ describe('Full Signup Flow Integration', () => {
   })
 
   it('should complete flow and set session cookies', async () => {
-    const testCode = `test-cookies-${Date.now()}`
+    const testCode = uniqueCode('ck')
 
     // Signup
     const signupResp = await server.inject({

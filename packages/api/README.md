@@ -104,6 +104,35 @@ CREATE TABLE profiles (
 
 ## Testing
 
+### Database-backed tests (vitest)
+
+The API tests exercise real PostgreSQL-backed behavior. Start the local test
+database before running them (from `packages/api`):
+
+```bash
+# Start local postgres (postgres:16-alpine on localhost:5432, db `pcp_cloud`)
+docker compose up -d
+
+# Run the tests (from the repo root or packages/api)
+pnpm exec vitest run packages/api
+```
+
+Notes:
+
+- The compose file (`docker-compose.yml`) matches the default
+  `DATABASE_URL` the server and tests fall back to
+  (`postgres://postgres:postgres@localhost:5432/pcp_cloud`, same as
+  `.env.example`). Data persists in the named volume `pcp_api_pgdata`; the
+  container is safe to leave running between test sessions.
+- Tests pin `DATABASE_URL` to this local database via
+  `src/__tests__/setup.ts` and refuse to run against a cloud database host,
+  so a shell-exported or `.env` cloud URL can never leak into a test run.
+  The app's graceful in-memory fallback (used when postgres is unreachable)
+  still works for dev without docker, but the DB-backed tests require the
+  local postgres to be up.
+- The database persists between runs; tests generate run-unique emails and
+  identifiers, so they are safe to re-run without resetting it.
+
 ### Manual Testing with cURL
 
 ```bash

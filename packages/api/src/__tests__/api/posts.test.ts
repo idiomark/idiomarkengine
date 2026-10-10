@@ -3,11 +3,18 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
-import { createTestServer, cleanupTestServer, testContext } from '../helpers'
+import { createTestServer, cleanupTestServer, testContext, signupTestUser } from '../helpers'
 
 describe('Posts API', () => {
+  let authToken: string
+
   beforeAll(async () => {
     await createTestServer()
+    // Posts routes authenticate with JWT Bearer tokens
+    // (src/middleware/auth.middleware.ts) and write rows scoped to the JWT's
+    // user, so sign in as a real user via the signup API.
+    const user = await signupTestUser('posts-api-test')
+    authToken = user.sessionToken
   })
 
   afterAll(async () => {
@@ -36,7 +43,7 @@ describe('Posts API', () => {
       const response = await testContext.fetch('/api/v1/posts', {
         method: 'POST',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({
           platform: 'twitter',
@@ -52,7 +59,7 @@ describe('Posts API', () => {
       const response = await testContext.fetch('/api/v1/posts', {
         method: 'POST',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({
           platform: 'invalid-platform',
@@ -70,14 +77,17 @@ describe('Posts API', () => {
     })
 
     it('should store a valid post', async () => {
+      // Unique per run: the store route answers 201 only when it inserts a
+      // new row (a repeat post_id for the same user is an update -> 200).
+      const postId = `test-post-${Date.now()}`
       const response = await testContext.fetch('/api/v1/posts', {
         method: 'POST',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({
           platform: 'twitter',
-          post_id: 'test-post-123',
+          post_id: postId,
           text: 'This is a test post',
           author_id: 'author-123',
           author_username: 'testuser',
@@ -94,7 +104,7 @@ describe('Posts API', () => {
       expect(response.status).toBe(201)
       expect(response.body).toHaveProperty('id')
       expect(response.body).toHaveProperty('platform', 'twitter')
-      expect(response.body).toHaveProperty('post_id', 'test-post-123')
+      expect(response.body).toHaveProperty('post_id', postId)
     })
   })
 
@@ -114,7 +124,7 @@ describe('Posts API', () => {
       const response = await testContext.fetch('/api/v1/posts/bulk', {
         method: 'POST',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({
           posts: [],
@@ -139,7 +149,7 @@ describe('Posts API', () => {
       const response = await testContext.fetch('/api/v1/posts/bulk', {
         method: 'POST',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({ posts }),
       })
@@ -173,7 +183,7 @@ describe('Posts API', () => {
       const response = await testContext.fetch('/api/v1/posts/bulk', {
         method: 'POST',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({ posts }),
       })
@@ -195,7 +205,7 @@ describe('Posts API', () => {
     it('should return posts array with pagination', async () => {
       const response = await testContext.fetch('/api/v1/posts', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -210,7 +220,7 @@ describe('Posts API', () => {
     it('should filter posts by platform', async () => {
       const response = await testContext.fetch('/api/v1/posts?platform=twitter', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -229,7 +239,7 @@ describe('Posts API', () => {
     it('should return posts statistics', async () => {
       const response = await testContext.fetch('/api/v1/posts/stats', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -253,7 +263,7 @@ describe('Posts API', () => {
     it('should return 404 for non-existent post', async () => {
       const response = await testContext.fetch('/api/v1/posts/nonexistent-id', {
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 
@@ -275,7 +285,7 @@ describe('Posts API', () => {
       const response = await testContext.fetch('/api/v1/posts/some-id', {
         method: 'PUT',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({}),
       })
@@ -298,7 +308,7 @@ describe('Posts API', () => {
       const response = await testContext.fetch('/api/v1/posts/nonexistent-id', {
         method: 'DELETE',
         headers: {
-          authorization: 'Bearer valid-guest-token',
+          authorization: `Bearer ${authToken}`,
         },
       })
 

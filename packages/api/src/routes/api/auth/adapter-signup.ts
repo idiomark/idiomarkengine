@@ -170,8 +170,9 @@ async function findExistingUserInDb(
     const result = await pgClient.query(
       `SELECT u.id, p.public_key
        FROM users u
-       LEFT JOIN profiles p ON u.id = p.user_id
+       JOIN profiles p ON u.id = p.user_id
        WHERE u.oauth_provider = $1 AND u.oauth_id = $2
+         AND p.public_key IS NOT NULL
        LIMIT 1`,
       [provider, oauthId]
     )
@@ -199,7 +200,11 @@ async function createUserInDb(
   identity: PcpIdentity
 ): Promise<string | null> {
   try {
-    // Try to insert into database
+    // Create the user and their profile atomically: a user row without its
+    // profile (which holds the public key) can never authenticate again and
+    // would shadow the oauth_id on the next signup (see findExistingUserInDb).
+    await pgClient.query('BEGIN')
+
     const result = await pgClient.query(
       `INSERT INTO users (oauth_provider, oauth_id, email, display_name, avatar_url)
        VALUES ($1, $2, $3, $4, $5)
@@ -215,15 +220,22 @@ async function createUserInDb(
 
     const userId = result.rows[0].id
 
-    // Create profile with public key
+    // Create profile with public key. personality_data is NOT NULL in the
+    // schema created by initDatabase (src/utils/database.ts), so provide it.
     await pgClient.query(
-      `INSERT INTO profiles (user_id, public_key, name)
-       VALUES ($1, $2, $3)`,
+      `INSERT INTO profiles (user_id, public_key, name, personality_data)
+       VALUES ($1, $2, $3, '{}')`,
       [userId, identity.publicKey, oauthUser.displayName]
     )
 
+    await pgClient.query('COMMIT')
     return userId
   } catch (error) {
+    try {
+      await pgClient.query('ROLLBACK')
+    } catch {
+      // Ignore rollback errors
+    }
     console.warn('Failed to create user in DB:', error)
     return null
   }

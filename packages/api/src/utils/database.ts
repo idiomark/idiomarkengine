@@ -436,6 +436,18 @@ export function generateId(): string {
   return uuidv4();
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Check whether a string is a valid UUID.
+ * Route params are arbitrary strings; passing a non-UUID to a uuid column
+ * makes Postgres throw invalid_input_syntax (22P02), so callers should
+ * short-circuit to their not-found response instead of querying.
+ */
+export function isUuid(value: string): boolean {
+  return UUID_REGEX.test(value);
+}
+
 /**
  * Convert database row to Profile object
  */

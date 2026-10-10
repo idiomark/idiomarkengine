@@ -6,8 +6,9 @@
  */
 
 import { FastifyInstance } from 'fastify'
-import { getUserByEmail, initUserStore } from '../../../lib/user-store'
-import { verifyUserPassword } from '../../../lib/crypto'
+// verifyUserPassword lives in the user store (it loads the stored hash via
+// getUserByEmail); lib/crypto only exports the raw hashPassword/verifyPassword.
+import { getUserByEmail, initUserStore, verifyUserPassword } from '../../../lib/user-store'
 
 // Initialize user store (will be called from main server)
 export function initLoginRoute(db: any): void {
@@ -98,7 +99,7 @@ export async function loginRoutes(fastify: FastifyInstance): Promise<void> {
 
       return reply.status(201).send(response)
     } catch (error) {
-      fastify.log.error('Login error:', error)
+      fastify.log.error({ err: error }, 'Login error')
       return reply.status(500).send({
         error: 'Internal server error during login',
       })

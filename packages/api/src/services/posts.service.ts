@@ -6,6 +6,7 @@
 
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { emitCrystalEvent } from '@pcp/crystals';
+import { isUuid } from '../utils/database';
 
 export interface Post {
   id: string;
@@ -234,7 +235,8 @@ export class PostsService {
       query += ` ORDER BY ${sortField} ${sortDirection} LIMIT $${paramIndex} OFFSET $${paramIndex + 1}`;
       params.push(limit, offset);
 
-      const posts = await pg.query<Post>(query, params);
+      const result = await pg.query<Post>(query, params);
+      const posts = result.rows;
 
       const countQuery = 'SELECT COUNT(*) as count FROM posts WHERE user_id = $1' +
         (platform ? ' AND platform = $2' : '') +
@@ -274,6 +276,15 @@ export class PostsService {
       const { pg } = request.server as any;
       const userId = (request.user as any).userId;
       const { id } = request.params as { id: string };
+
+      // posts.id is a uuid column; a non-UUID id cannot exist, and querying
+      // with one would make Postgres throw invalid_input_syntax.
+      if (!isUuid(id)) {
+        return reply.status(404).send({
+          error: 'Not found',
+          message: 'Post not found',
+        });
+      }
 
       const post = await pg.queryOne<Post>(
         'SELECT * FROM posts WHERE id = $1 AND user_id = $2',
@@ -336,6 +347,14 @@ export class PostsService {
         });
       }
 
+      // Non-UUID ids cannot match a row (posts.id is a uuid column).
+      if (!isUuid(id)) {
+        return reply.status(404).send({
+          error: 'Not found',
+          message: 'Post not found',
+        });
+      }
+
       params.push(new Date().toISOString()); // updated_at
       updates.push(`updated_at = $${paramIndex++}`);
 
@@ -371,6 +390,14 @@ export class PostsService {
       const { pg } = request.server as any;
       const userId = (request.user as any).userId;
       const { id } = request.params as { id: string };
+
+      // Non-UUID ids cannot match a row (posts.id is a uuid column).
+      if (!isUuid(id)) {
+        return reply.status(404).send({
+          error: 'Not found',
+          message: 'Post not found',
+        });
+      }
 
       const result = await pg.query(
         'DELETE FROM posts WHERE id = $1 AND user_id = $2',
@@ -557,7 +584,7 @@ export class PostsService {
       );
 
       // Get posts by platform
-      const byPlatform = await pg.query<any>(
+      const byPlatformResult = await pg.query<any>(
         `SELECT
           platform,
           COUNT(*) as count,
@@ -568,6 +595,7 @@ export class PostsService {
          ORDER BY count DESC`,
         [userId]
       );
+      const byPlatform = byPlatformResult.rows;
 
       reply.send({
         total_posts: parseInt(stats.total_posts || '0'),

@@ -90,6 +90,18 @@ async function buildServer() {
     }),
   });
 
+  // The service layer (src/services, src/routes/mfa.routes.ts) is written
+  // against the DatabaseService contract from src/types/index.ts, which adds
+  // `queryOne` (first row or null) on top of the raw pg pool. Provide it here
+  // at the composition root so every consumer gets it.
+  const pgDb = server.pg as typeof server.pg & {
+    queryOne<T>(text: string, params?: unknown[]): Promise<T | null>;
+  };
+  pgDb.queryOne = async <T>(text: string, params?: unknown[]): Promise<T | null> => {
+    const result = await server.pg.query(text, params);
+    return (result.rows[0] as T | undefined) ?? null;
+  };
+
   // Redis is optional - used for session caching (disabled by default in development)
   const redisEnabled = process.env.REDIS_ENABLED === 'true';
   if (redisEnabled) {

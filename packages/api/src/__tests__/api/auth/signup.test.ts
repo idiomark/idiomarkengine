@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
-import { testContext, cleanupTestServer } from '../../helpers'
+import { testContext, cleanupTestServer, uniqueEmail } from '../../helpers'
 
 describe('Signup API', () => {
   beforeAll(async () => {
@@ -22,7 +22,9 @@ describe('Signup API', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: 'test@example.com',
+        // Unique per run: the database persists between runs and emails are
+        // UNIQUE, so a fixed address would 409 on the second run.
+        email: uniqueEmail('signup-create'),
         password: 'secure123',
         consents: {
           dataProcessing: true
@@ -53,12 +55,14 @@ describe('Signup API', () => {
   })
 
   it('rejects duplicate email', async () => {
+    const duplicateEmail = uniqueEmail('signup-duplicate')
+
     // First signup
     await testContext.fetch('/api/v1/auth/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: 'duplicate@example.com',
+        email: duplicateEmail,
         password: 'secure123',
         consents: {
           dataProcessing: true
@@ -71,7 +75,7 @@ describe('Signup API', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: 'duplicate@example.com',
+        email: duplicateEmail,
         password: 'different123',
         consents: {
           dataProcessing: true
@@ -103,7 +107,7 @@ describe('Signup API', () => {
         'Cookie': `guest_session_id=${guestSession.id}`
       },
       body: JSON.stringify({
-        email: 'handoff@example.com',
+        email: uniqueEmail('signup-handoff'),
         password: 'secure123',
         consents: {
           dataProcessing: true
@@ -114,6 +118,12 @@ describe('Signup API', () => {
     expect(response.status).toBe(201)
     expect(response.body.userId).toBeDefined()
     expect(response.body.sessionToken).toBeDefined()
-    expect(response.body.migratedData).toEqual({ test: 'data' })
+    // The signup route returns the migrated guest data wrapped by source
+    // (src/routes/api/auth/signup.ts builds migratedData as
+    // { pcpData, results } from the guest session).
+    expect(response.body.migratedData).toEqual({
+      pcpData: { test: 'data' },
+      results: { personality: 'friendly' }
+    })
   })
 })

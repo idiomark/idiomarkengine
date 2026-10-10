@@ -1,0 +1,32 @@
+# Local PostgreSQL for @pcp/api tests and development.
+#
+# Usage (from packages/api):
+#   docker compose up -d
+#   # wait for healthy: docker compose ps
+#
+# This matches the default DATABASE_URL the server/tests fall back to:
+#   postgres://postgres:postgres@localhost:5432/pcp_cloud
+# (see src/index.ts and .env.example — do NOT put the cloud Neon URL here;
+#  tests pin DATABASE_URL to this local URL via src/__tests__/setup.ts).
+#
+# The container is safe to leave running; data persists in the named volume.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pcp-api-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pcp_cloud
+    ports:
+      - '5432:5432'
+    volumes:
+      - pcp_api_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d pcp_cloud']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pcp_api_pgdata:
