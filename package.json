@@ -30,7 +30,7 @@
     "prompt-engineering"
   ],
   "author": "PCP Protocol Contributors",
-  "license": "MIT",
+  "license": "BUSL-1.1",
   "packageManager": "pnpm@10.17.0",
   "devDependencies": {
     "@radix-ui/react-progress": "^1.1.8",
