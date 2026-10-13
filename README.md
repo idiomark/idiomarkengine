@@ -339,7 +339,7 @@ We welcome contributions! See:
 
 ## License
 
-MIT © 2025 PCP Protocol Contributors
+BUSL-1.1 — see [LICENSE](LICENSE). Source-available; converts to MIT on 2030-10-12.
 
 ---
 
