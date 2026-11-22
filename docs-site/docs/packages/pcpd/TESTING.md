@@ -148,7 +148,7 @@ curl -X POST http://localhost:4000/api/v1/analyze \
 |-----------|----------------|----------|
 | High functional (0.7+) | `.map()`, `.filter()` | ✅ |
 | Low functional (0.3-) | For loops | ✅ |
-| Short functions (<20) | Single-purpose functions | ✅ |
+| Short functions (`<20`) | Single-purpose functions | ✅ |
 
 ### Naming Conventions
 
@@ -185,7 +185,7 @@ curl -X POST http://localhost:4000/api/v1/analyze \
 
 ### Needs Investigation
 
-- ⚠️ Low confidence (< 0.5)
+- ⚠️ Low confidence (`< 0.5`)
 - ⚠️ Inconsistent patterns across samples
 - ⚠️ Test failures with valid profiles
 

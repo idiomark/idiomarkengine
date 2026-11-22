@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 import { Footer } from '@/components/footer'
 import { Navigation } from "@/components/navigation"
@@ -129,6 +129,9 @@ function ChecklistItem({ children }: { children: React.ReactNode }) {
 }
 
 export default function ContributePage() {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+
   return (
     <div className="min-h-screen flex flex-col bg-background relative">
       {/* Grain texture overlay */}

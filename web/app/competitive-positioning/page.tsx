@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { SlideNavButton } from './slide-nav-button';
 
 export const metadata: Metadata = {
   title: 'PCP Competitive Positioning',
@@ -330,13 +331,7 @@ export default function CompetitivePositioningPage() {
         {/* Slides Navigation */}
         <div className="flex flex-wrap gap-2 mb-8 pb-4 border-b border-slate-800">
           {slides.map((slide) => (
-            <button
-              key={slide.id}
-              onClick={() => document.getElementById(`slide-${slide.id}`)?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-4 py-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 border border-slate-700 hover:border-primary transition-all text-sm"
-            >
-              {slide.id}. {slide.title}
-            </button>
+            <SlideNavButton key={slide.id} id={slide.id} title={slide.title} />
           ))}
         </div>
 
