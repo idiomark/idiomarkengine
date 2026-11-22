@@ -45,10 +45,10 @@ AI models generate generic responses by default. PCP files give AI **durable, po
 
 ```bash
 # Install CLI
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Or use with a project
-npm install @pcp/core
+npm install @idiomark/core
 ```
 
 ### Basic Usage
@@ -251,10 +251,10 @@ Run `pcp --help` for all options.
 ## Programmatic Usage
 
 ```typescript
-import { PCPReader, loadPCPFile, generateResponse } from "@pcp/core";
+import { IdiomarkReader, loadIdiomarkFile, generateResponse } from "@idiomark/core";
 
 // Load a PCP file
-const reader = await PCPReader.fromFile("./profile.pcp.json", {
+const reader = await IdiomarkReader.fromFile("./profile.pcp.json", {
   provider: "anthropic",
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
@@ -345,7 +345,7 @@ BUSL-1.1 — see [LICENSE](LICENSE). Source-available; converts to MIT on 2030-1
 
 ## Links
 
-- **npm**: [@pcp/cli](https://www.npmjs.com/package/@pcp/cli)
+- **npm**: [@idiomark/cli](https://www.npmjs.com/package/@idiomark/cli)
 - **GitHub**: [pcp-protocol](https://github.com/pcp-protocol/pcp-protocol)
 - **YouTube**: [@pcpprotocol](https://youtube.com/@pcpprotocol)
 - **Twitter**: [@pcpprotocol](https://twitter.com/pcpprotocol)

@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Updated `@pcp/core` package exports to include `./crypto` submodule
+- Updated `@idiomark/core` package exports to include `./crypto` submodule
 - Added `@noble/curves` dependency for X25519 cryptography
 
 ### Security
