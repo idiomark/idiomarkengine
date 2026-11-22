@@ -142,6 +142,7 @@ export class VRChatAdapter implements PlatformAdapter {
       type: 'post',
       text: userProfile.bio || '',
       timestamp: userProfile.last_activity,
+      created_at: userProfile.last_activity,
       author: {
         id: userProfile.id,
         username: userProfile.username,

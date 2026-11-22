@@ -37,7 +37,7 @@ export const FileIdSchema = z.string()
  * PCP file content validation
  */
 export const PCPFileSchema = z.object({
-  pcp: z.string().regex(/^\d+\.\d+\.\d+$/),
+  idiomark: z.string().regex(/^\d+\.\d+\.\d+$/),
   id: z.string().min(1).max(256),
   created: z.string().datetime(),
   updated: z.string().datetime(),

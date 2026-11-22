@@ -31,7 +31,8 @@
     "pg": "^8.11.5",
     "pino-pretty": "^11.0.0",
     "uuid": "^9.0.1",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "@idiomark/core": "^0.1.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.30",

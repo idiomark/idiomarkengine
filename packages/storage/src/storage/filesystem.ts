@@ -109,7 +109,7 @@ export class FilesystemAdapter extends BaseAdapter {
       const file = JSON.parse(data) as IdiomarkFile
 
       // Validate structure
-      if (!file.pcp || !file.personality) {
+      if (!file.idiomark || !file.personality) {
         throw new Error('Invalid PCP file structure')
       }
 
@@ -126,7 +126,7 @@ export class FilesystemAdapter extends BaseAdapter {
 
   async write(file: IdiomarkFile): Promise<StorageResult> {
     // Validate input
-    if (!file.id || !file.pcp) {
+    if (!file.id || !file.idiomark) {
       throw new Error('Invalid PCP file: missing id or pcp version')
     }
 

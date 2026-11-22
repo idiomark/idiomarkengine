@@ -16,9 +16,9 @@ import type { IdiomarkFile } from '../types'
 // Test Data
 // ============================================================================
 
-const mockPCPFile: IdiomarkFile = {
+const mockIdiomarkFile = {
   id: 'pcp_test_123',
-  pcp: '1.0.0',
+  idiomark: '1.0.0',
   created: new Date().toISOString(),
   updated: new Date().toISOString(),
   metadata: {
@@ -29,7 +29,7 @@ const mockPCPFile: IdiomarkFile = {
     traits: {},
     responses: []
   }
-}
+} as unknown as IdiomarkFile
 
 // ============================================================================
 // Memory Adapter Tests
@@ -48,18 +48,18 @@ describe('MemoryAdapter', () => {
 
   describe('basic operations', () => {
     it('should write a file successfully', async () => {
-      const result = await adapter.write(mockPCPFile)
+      const result = await adapter.write(mockIdiomarkFile)
 
       // StorageResult contract (types.ts): { id, version, etag, createdAt, updatedAt }
-      expect(result.id).toBe(mockPCPFile.id)
+      expect(result.id).toBe(mockIdiomarkFile.id)
     })
 
     it('should read a file successfully', async () => {
-      await adapter.write(mockPCPFile)
-      const file = await adapter.read(mockPCPFile.id)
+      await adapter.write(mockIdiomarkFile)
+      const file = await adapter.read(mockIdiomarkFile.id)
 
       expect(file).not.toBeNull()
-      expect(file?.id).toBe(mockPCPFile.id)
+      expect(file?.id).toBe(mockIdiomarkFile.id)
     })
 
     it('should return null for non-existent file', async () => {
@@ -69,26 +69,26 @@ describe('MemoryAdapter', () => {
     })
 
     it('should delete a file successfully', async () => {
-      await adapter.write(mockPCPFile)
-      const deleted = await adapter.delete(mockPCPFile.id)
+      await adapter.write(mockIdiomarkFile)
+      const deleted = await adapter.delete(mockIdiomarkFile.id)
 
       expect(deleted).toBe(true)
-      expect(await adapter.exists(mockPCPFile.id)).toBe(false)
+      expect(await adapter.exists(mockIdiomarkFile.id)).toBe(false)
     })
 
     it('should check file existence', async () => {
-      await adapter.write(mockPCPFile)
+      await adapter.write(mockIdiomarkFile)
 
-      expect(await adapter.exists(mockPCPFile.id)).toBe(true)
+      expect(await adapter.exists(mockIdiomarkFile.id)).toBe(true)
       expect(await adapter.exists('non_existent')).toBe(false)
     })
   })
 
   describe('list operations', () => {
     beforeEach(async () => {
-      await adapter.write(mockPCPFile)
-      await adapter.write({ ...mockPCPFile, id: 'pcp_test_456' })
-      await adapter.write({ ...mockPCPFile, id: 'pcp_test_789' })
+      await adapter.write(mockIdiomarkFile)
+      await adapter.write({ ...mockIdiomarkFile, id: 'pcp_test_456' })
+      await adapter.write({ ...mockIdiomarkFile, id: 'pcp_test_789' })
     })
 
     it('should list all files', async () => {
@@ -116,11 +116,11 @@ describe('MemoryAdapter', () => {
     it('should enforce maxFiles limit', async () => {
       const smallAdapter = new MemoryAdapter({ maxFiles: 2 })
 
-      await smallAdapter.write(mockPCPFile)
-      await smallAdapter.write({ ...mockPCPFile, id: 'pcp_2' })
+      await smallAdapter.write(mockIdiomarkFile)
+      await smallAdapter.write({ ...mockIdiomarkFile, id: 'pcp_2' })
 
       await expect(
-        smallAdapter.write({ ...mockPCPFile, id: 'pcp_3' })
+        smallAdapter.write({ ...mockIdiomarkFile, id: 'pcp_3' })
       ).rejects.toThrow('Maximum file limit reached')
     })
 
@@ -128,11 +128,11 @@ describe('MemoryAdapter', () => {
       const tinyAdapter = new MemoryAdapter({ maxSize: 100 })
 
       const largeFile = {
-        ...mockPCPFile,
+        ...mockIdiomarkFile,
         personality: {
           traits: { x: 'y'.repeat(200) }
         }
-      }
+      } as unknown as IdiomarkFile
 
       await expect(tinyAdapter.write(largeFile)).rejects.toThrow('Maximum size limit reached')
     })
@@ -228,7 +228,7 @@ describe('EncryptionManager', () => {
 
   describe('file encryption', () => {
     it('should encrypt and decrypt PCP files', async () => {
-      const encrypted = await manager.encryptFile(mockPCPFile, testKeyId)
+      const encrypted = await manager.encryptFile(mockIdiomarkFile, testKeyId)
 
       expect(encrypted.encryptedData).toBeDefined()
       expect(encrypted.iv).toBeDefined()
@@ -237,11 +237,11 @@ describe('EncryptionManager', () => {
       const decrypted = await manager.decryptFile(encrypted, testKeyId)
 
       expect(decrypted.success).toBe(true)
-      expect(decrypted.data?.id).toBe(mockPCPFile.id)
+      expect(decrypted.data?.id).toBe(mockIdiomarkFile.id)
     })
 
     it('should verify integrity on decrypt', async () => {
-      const encrypted = await manager.encryptFile(mockPCPFile, testKeyId)
+      const encrypted = await manager.encryptFile(mockIdiomarkFile, testKeyId)
 
       // Tamper with encrypted data
       encrypted.encryptedData = encrypted.encryptedData.slice(0, -1) + 'X'
@@ -296,10 +296,10 @@ describe('StorageValidator', () => {
 
   describe('PCP file validation', () => {
     it('should validate correct PCP file', () => {
-      const result = validator.validateIdiomarkFile(mockPCPFile)
+      const result = validator.validateIdiomarkFile(mockIdiomarkFile)
 
       expect(result.success).toBe(true)
-      expect(result.data).toEqual(mockPCPFile)
+      expect(result.data).toEqual(mockIdiomarkFile)
     })
 
     it('should reject file without required fields', () => {
@@ -311,7 +311,7 @@ describe('StorageValidator', () => {
     })
 
     it('should reject invalid PCP version', () => {
-      const invalidFile = { ...mockPCPFile, pcp: 'invalid' }
+      const invalidFile = { ...mockIdiomarkFile, idiomark: 'invalid' }
       const result = validator.validateIdiomarkFile(invalidFile)
 
       expect(result.success).toBe(false)

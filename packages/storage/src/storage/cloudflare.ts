@@ -154,7 +154,7 @@ export class R2Adapter extends BaseAdapter {
         Body: content,
         ContentType: 'application/json',
         Metadata: {
-          'pcp-version': file.pcp || '1.0.0',
+          'pcp-version': file.idiomark || '1.0.0',
           'created-at': file.created || new Date().toISOString(),
           'updated-at': file.updated || new Date().toISOString()
         },

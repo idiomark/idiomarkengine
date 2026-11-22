@@ -20,7 +20,7 @@ import type { IdiomarkFile } from '../types'
 function makePCPFile(id: string): IdiomarkFile {
   return {
     id,
-    pcp: '1.0.0',
+    idiomark: '1.0.0',
     created: '2026-01-01T00:00:00.000Z',
     updated: '2026-01-01T00:00:00.000Z',
     metadata: {
@@ -105,13 +105,13 @@ describe('FilesystemAdapter', () => {
 
       expect(read).not.toBeNull()
       expect(read?.id).toBe(file.id)
-      expect(read?.pcp).toBe(file.pcp)
+      expect(read?.idiomark).toBe(file.idiomark)
       expect(read?.personality.voice.tone.primary).toBe(file.personality.voice.tone.primary)
     })
 
     it('should reject writing a file without id or pcp version', async () => {
       const invalid = makePCPFile('pcp_fs_test_123')
-      delete (invalid as Partial<IdiomarkFile>).pcp
+      delete (invalid as Partial<IdiomarkFile>).idiomark
 
       await expect(adapter.write(invalid as IdiomarkFile)).rejects.toThrow(
         'Invalid PCP file: missing id or pcp version'

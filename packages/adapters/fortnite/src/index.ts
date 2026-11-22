@@ -249,6 +249,7 @@ export class FortniteAdapter implements PlatformAdapter {
       type: 'post',
       text,
       timestamp: new Date().toISOString(),
+      created_at: new Date().toISOString(),
       author: {
         id: stats.account.id,
         username: stats.account.name,
@@ -278,6 +279,7 @@ export class FortniteAdapter implements PlatformAdapter {
       type: 'post',
       text,
       timestamp: match.timestamp,
+      created_at: match.timestamp,
       author: {
         id: this.auth.accountName,
         username: this.auth.accountName,
@@ -305,7 +307,16 @@ export class FortniteAdapter implements PlatformAdapter {
    * Normalize to PCP format
    */
   normalize(raw: RawContent): NormalizedContent {
-    return raw
+    return {
+      id: raw.id,
+      platform: this.name,
+      type: raw.type === 'text' ? 'post' : 'comment',
+      text: raw.text,
+      timestamp: raw.created_at,
+      author: raw.author,
+      metrics: raw.metrics,
+      raw: raw.raw
+    }
   }
 
   /**

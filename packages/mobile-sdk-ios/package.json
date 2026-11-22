@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@pcp/storage": "workspace:*",
-    "@pcp/sync": "workspace:*",
+    "@pcp/sync": "workspace:*"
   },
   "devDependencies": {},
   "peerDependencies": {

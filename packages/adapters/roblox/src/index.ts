@@ -143,6 +143,7 @@ export class RobloxAdapter implements PlatformAdapter {
       type: 'post',
       text: userProfile.description || '',
       timestamp: userProfile.created,
+      created_at: userProfile.created,
       author: {
         id: userProfile.id,
         username: userProfile.username,
