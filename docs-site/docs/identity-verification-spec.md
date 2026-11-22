@@ -193,7 +193,7 @@ Response: {
 
 ```typescript
 // Extended PCP File with identity layer
-interface ExtendedPCPFile {
+interface ExtendedIdiomarkFile {
   // ...existing fields...
 
   // Identity Layer

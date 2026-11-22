@@ -10,38 +10,38 @@ The PCP Protocol v2.0 vision extends the current architecture with **universal p
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                    @pcp/core (Universal)                 │
+│                    @idiomark/core (Universal)                 │
 │  • Extended extraction, validation, generation   │
 │  • V1 Core + V2 Experimental dimensions        │
 │  • Universal adapter framework for community      │
 └─────────────────────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────┐
-│              @pcp/adapters (∞)              │
+│              @idiomark/adapters (∞)              │
 │  • 60+ stable adapters (current)            │
 │  • Community framework for infinite expansion      │
 │  • Any platform with API or public content       │
 └─────────────────────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────┐
-│               @pcp/cli (Universal)            │
+│               @idiomark/cli (Universal)            │
 │  • Cross-platform extraction                  │
 │  • Universal personality capture             │
 └─────────────────────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────┐
-│               @pcp/web (Universal)           │
+│               @idiomark/web (Universal)           │
 │  • Demo and universal results page                 │
 └─────────────────────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────┐
-│              @pcp/storage (New)               │
+│              @idiomark/storage (New)               │
 │  • Multi-provider cloud storage                     │
 │  • Encrypted PCP vault                             │
 └─────────────────────────────────────────────────────┘
                           ↓
 ┌─────────────────────────────────────────────────────┐
-│                @pcp/sync (New)                  │
+│                @idiomark/sync (New)                  │
 │  • Real-time synchronization across devices        │
 └─────────────────────────────────────────────────────┘
 ```
@@ -75,10 +75,10 @@ User → CLI → Universal Adapters → Raw Content → Universal Analyzer → P
 
 | Component         | V1.0 (Current)                                              | V2.0 (Vision)                                                         |
 | ----------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
-| **@pcp/core**     | V1 dimensions (voice, patterns, domains, values, knowledge) | V1 + V2 dimensions (Big Five, linguistic markers, cognitive patterns) |
-| **@pcp/adapters** | 60 platform adapters                                        | Universal framework + community-driven infinite adapters              |
-| **@pcp/cli**      | V1 extraction and validation                                | Universal extraction + v2 dimension analysis                          |
-| **@pcp/web**      | V1 demo interface                                           | Universal interface supporting all dimensions                         |
+| **@idiomark/core**     | V1 dimensions (voice, patterns, domains, values, knowledge) | V1 + V2 dimensions (Big Five, linguistic markers, cognitive patterns) |
+| **@idiomark/adapters** | 60 platform adapters                                        | Universal framework + community-driven infinite adapters              |
+| **@idiomark/cli**      | V1 extraction and validation                                | Universal extraction + v2 dimension analysis                          |
+| **@idiomark/web**      | V1 demo interface                                           | Universal interface supporting all dimensions                         |
 
 ---
 
@@ -164,7 +164,7 @@ Local PCP File
        ↓
 Client-Side Encryption (AES-256-GCM)
        ↓
-Encrypted Upload to @pcp/storage
+Encrypted Upload to @idiomark/storage
        ↓
 Decryption on Device
        ↓

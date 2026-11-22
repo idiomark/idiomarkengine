@@ -136,7 +136,7 @@ refactor(adapters): simplify Twitter parsing
 
 ```typescript
 // src/index.ts
-import { PlatformAdapter, ExtractedData } from '@pcp/core'
+import { PlatformAdapter, ExtractedData } from '@idiomark/core'
 
 export class YourPlatformAdapter implements PlatformAdapter {
   platform = 'your-platform'

@@ -3,14 +3,14 @@ title: Github
 sidebar_label: Github
 ---
 
-# @pcp/adapter-github
+# @idiomark/adapter-github
 
 GitHub adapter for the PCP (Personality Compression Protocol) system. This adapter extracts personality-relevant data from GitHub profiles, including commits, issues, pull requests, comments, and discussions.
 
 ## Installation
 
 ```bash
-npm install @pcp/adapter-github
+npm install @idiomark/adapter-github
 ```
 
 ## Authentication
@@ -26,7 +26,7 @@ You'll need a GitHub Personal Access Token to use this adapter. Create one at: h
 ### Basic Usage
 
 ```typescript
-import { GitHubAdapter } from '@pcp/adapter-github'
+import { GitHubAdapter } from '@idiomark/adapter-github'
 
 const adapter = new GitHubAdapter({
   token: 'your-github-token-here'
@@ -47,7 +47,7 @@ console.log(`Extracted ${rawContent.length} items from: ${metadata.sources.join(
 ### Advanced Usage
 
 ```typescript
-import { GitHubAdapter } from '@pcp/adapter-github'
+import { GitHubAdapter } from '@idiomark/adapter-github'
 
 const adapter = new GitHubAdapter({
   token: 'your-github-token-here',
@@ -229,8 +229,8 @@ interface GitHubAdapterOutput {
 ### Extract Full Personality Profile
 
 ```typescript
-import { GitHubAdapter } from '@pcp/adapter-github'
-import { PCPExtractor } from '@pcp/core'
+import { GitHubAdapter } from '@idiomark/adapter-github'
+import { IdiomarkExtractor } from '@idiomark/core'
 
 async function extractGitHubPersonality(username: string, token: string) {
   const adapter = new GitHubAdapter({ token, username })
@@ -246,7 +246,7 @@ async function extractGitHubPersonality(username: string, token: string) {
   })
 
   // Use PCP extractor to analyze
-  const extractor = new PCPExtractor()
+  const extractor = new IdiomarkExtractor()
   const pcp = await extractor.extract(rawContent, {
     entity: {
       name: username,

@@ -43,8 +43,8 @@ Every AI platform requires you to rebuild your personality from scratch. Every b
 ### What We've Built
 
 - ✅ **Core Protocol** — Open standard for portable claims
-- ✅ **Developer SDK** — `@pcp/sdk` — Build PCP into any application
-- ✅ **CLI Tools** — `@pcp/cli` — Create, validate, and manage claims from terminal
+- ✅ **Developer SDK** — `@idiomark/sdk` — Build PCP into any application
+- ✅ **CLI Tools** — `@idiomark/cli` — Create, validate, and manage claims from terminal
 - ✅ **Browser Extension** — Inject personalities into ChatGPT, Claude, Perplexity
 - ✅ **ZK Proof Engine** — Zero-knowledge proof system for privacy-preserving verification
 - ✅ **50+ Platform Adapters** — GitHub, Discord, Twitter, and more

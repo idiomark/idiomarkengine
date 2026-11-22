@@ -167,7 +167,7 @@ PCP enables **personality portability**:
 
 ```typescript
 // Extract once
-const pcp = await PCPExtractor.extract({
+const pcp = await IdiomarkExtractor.extract({
   sources: ['twitter', 'github'],
   user: '@developer'
 })
@@ -344,16 +344,16 @@ PCP follows **Meta-style parallel development**:
 ```
 PCP Protocol (Monorepo)
 │
-├── @pcp/core           # Extraction, validation, generation
-├── @pcp/adapters       # Platform integrations (Twitter, GitHub, etc.)
-├── @pcp/storage        # Multi-provider cloud storage
-├── @pcp/sync          # Real-time WebSocket synchronization
-├── @pcp/identity       # Privacy-preserving identity verification
-├── @pcp/teams         # Team collaboration with RBAC
-├── @pcp/cli            # Command-line interface
-├── @pcp/mobile-sdk-ios # Native iOS SDK
-├── @pcp/mobile-sdk-android # Native Android SDK
-└── @pcp/web           # Web application
+├── @idiomark/core           # Extraction, validation, generation
+├── @idiomark/adapters       # Platform integrations (Twitter, GitHub, etc.)
+├── @idiomark/storage        # Multi-provider cloud storage
+├── @idiomark/sync          # Real-time WebSocket synchronization
+├── @idiomark/identity       # Privacy-preserving identity verification
+├── @idiomark/teams         # Team collaboration with RBAC
+├── @idiomark/cli            # Command-line interface
+├── @idiomark/mobile-sdk-ios # Native iOS SDK
+├── @idiomark/mobile-sdk-android # Native Android SDK
+└── @idiomark/web           # Web application
 ```
 
 ### 5.2 Extraction Pipeline
@@ -405,8 +405,8 @@ As of February 2026, PCP supports **60+ adapters** across 10 categories:
 Any developer can build a PCP adapter for any platform:
 
 ```typescript
-// @pcp/adapter-yourplatform
-import { PlatformAdapter } from '@pcp/adapters'
+// @idiomark/adapter-yourplatform
+import { PlatformAdapter } from '@idiomark/adapters'
 
 export default class YourPlatformAdapter extends PlatformAdapter {
   async fetchContent(user: string): Promise<Content[]> {
@@ -465,7 +465,7 @@ All numeric dimensions use **0.0 to 1.0** range:
 The core innovation is converting PCP data into enhanced system prompts:
 
 ```typescript
-function generatePCPPrompt(userQuery: string, pcpData: PCPFile): string {
+function generatePCPPrompt(userQuery: string, pcpData: IdiomarkFile): string {
   const { voice, patterns, domains, values } = pcpData.personality
 
   return `You are an AI assistant with the following personality characteristics:
@@ -713,7 +713,7 @@ We invite participation in building the future of AI personality:
 ## References
 
 - **GitHub Repository**: [github.com/pcp-protocol/pcp-protocol](https://github.com/pcp-protocol/pcp-protocol)
-- **npm Package**: [@pcp/core](https://www.npmjs.com/package/@pcp/core)
+- **npm Package**: [@idiomark/core](https://www.npmjs.com/package/@idiomark/core)
 - **Documentation**: [docs.pcp.dev](https://docs.pcp.dev)
 
 ---
@@ -723,7 +723,7 @@ We invite participation in building the future of AI personality:
 ### Installation
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 ```
 
 ### Extract Personality
@@ -747,9 +747,9 @@ pcp chat my-personality.pcp.json
 ### Programmatic Usage
 
 ```typescript
-import { PCPReader, loadPCPFile } from '@pcp/core'
+import { IdiomarkReader, loadIdiomarkFile } from '@idiomark/core'
 
-const reader = await PCPReader.fromFile('./profile.pcp.json', {
+const reader = await IdiomarkReader.fromFile('./profile.pcp.json', {
   provider: 'anthropic',
   apiKey: process.env.ANTHROPIC_API_KEY
 })

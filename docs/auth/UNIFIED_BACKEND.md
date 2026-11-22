@@ -266,7 +266,7 @@ web/
 ### Fastify Integration
 
 ```typescript
-import { createFastifyAuthMiddleware } from '@pcp/shared-auth/fastify'
+import { createFastifyAuthMiddleware } from '@idiomark/shared-auth/fastify'
 
 const authMiddleware = createFastifyAuthMiddleware({
   jwtPublicKeyUrl: 'https://api.pcp-protocol.org/.well-known/jwks.json',
@@ -282,7 +282,7 @@ fastify.addHook('preHandler', authMiddleware)
 ### Hono Integration
 
 ```typescript
-import { createHonoAuthMiddleware, getAuthUser } from '@pcp/shared-auth/hono'
+import { createHonoAuthMiddleware, getAuthUser } from '@idiomark/shared-auth/hono'
 
 const app = new Hono()
 

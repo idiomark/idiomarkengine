@@ -3,7 +3,7 @@ title: Instagram
 sidebar_label: Instagram
 ---
 
-# @pcp/adapter-instagram
+# @idiomark/adapter-instagram
 
 Instagram adapter for PCP extraction using the Instagram Graph API.
 
@@ -21,7 +21,7 @@ Instagram adapter for PCP extraction using the Instagram Graph API.
 Uses OAuth 2.0 with access token from Instagram Graph API.
 
 ```typescript
-import { InstagramAdapter } from '@pcp/adapter-instagram'
+import { InstagramAdapter } from '@idiomark/adapter-instagram'
 
 const adapter = new InstagramAdapter({
   accessToken: 'your_access_token',
@@ -41,7 +41,7 @@ await adapter.authenticate()
 ## Usage
 
 ```typescript
-import { InstagramAdapter } from '@pcp/adapter-instagram'
+import { InstagramAdapter } from '@idiomark/adapter-instagram'
 
 // Initialize adapter
 const adapter = new InstagramAdapter({

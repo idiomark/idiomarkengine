@@ -3,7 +3,7 @@ title: Pinterest
 sidebar_label: Pinterest
 ---
 
-# @pcp/adapter-pinterest
+# @idiomark/adapter-pinterest
 
 Pinterest adapter for PCP (Personality & Communication Protocol) extraction.
 
@@ -41,7 +41,7 @@ Documentation: https://developers.pinterest.com/docs/api/v5/
 ### Basic Usage
 
 ```typescript
-import { PinterestAdapter } from '@pcp/adapter-pinterest'
+import { PinterestAdapter } from '@idiomark/adapter-pinterest'
 
 const adapter = new PinterestAdapter({
   accessToken: 'your_access_token'
@@ -67,7 +67,7 @@ console.log(structured.personalitySignals)
 ### Using Factory Function
 
 ```typescript
-import { createPinterestAdapter } from '@pcp/adapter-pinterest'
+import { createPinterestAdapter } from '@idiomark/adapter-pinterest'
 
 const adapter = createPinterestAdapter('your_access_token', {
   userId: 'optional_user_id',
@@ -80,7 +80,7 @@ const data = await adapter.fetchData({ limit: 50 })
 ### Quick Data Fetch
 
 ```typescript
-import { fetchUserPinterestData } from '@pcp/adapter-pinterest'
+import { fetchUserPinterestData } from '@idiomark/adapter-pinterest'
 
 const result = await fetchUserPinterestData('your_access_token', {
   limit: 100,
@@ -209,7 +209,7 @@ import {
   PinterestRateLimitError,
   PinterestAuthError,
   PinterestFetchError
-} from '@pcp/adapter-pinterest'
+} from '@idiomark/adapter-pinterest'
 
 try {
   await adapter.fetchData({ limit: 100 })

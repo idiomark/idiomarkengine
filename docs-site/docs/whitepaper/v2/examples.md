@@ -22,10 +22,10 @@ pcp extract --twitter --github --v2-dimensions -o universal.pcp.json
 ### Universal Programmatic Usage
 
 ```typescript
-import { UniversalPCPReader, loadUniversalPCPFile } from '@pcp/core'
+import { UniversalIdiomarkReader, loadUniversalIdiomarkFile } from '@idiomark/core'
 
 // Load universal PCP file with V2 dimensions
-const reader = await UniversalPCPReader.fromFile('./universal.pcp.json')
+const reader = await UniversalIdiomarkReader.fromFile('./universal.pcp.json')
 
 // Generate response with universal personality
 const response = await reader.respond(
@@ -206,7 +206,7 @@ pcp chat universal.pcp.json --v2-dimensions --context-aware
 ## Universal Prompt Generation
 
 ```typescript
-function generateUniversalPrompt(userQuery: string, universalPCP: UniversalPCPFile): string {
+function generateUniversalPrompt(userQuery: string, universalPCP: UniversalIdiomarkFile): string {
   const v1 = universalPCP.personality
   const v2 = universalPCP.personality_v2
 
@@ -242,7 +242,7 @@ Building adapters for universal framework:
 
 ```typescript
 // Create a universal adapter for any platform
-import { UniversalAdapter } from '@pcp/adapters'
+import { UniversalAdapter } from '@idiomark/adapters'
 
 export default class MyPlatformAdapter implements UniversalAdapter {
   async register(): Promise<void> {

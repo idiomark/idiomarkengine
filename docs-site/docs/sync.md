@@ -6,12 +6,12 @@ description: Real-time synchronization service for PCP files via WebSocket
 
 # Sync
 
-`@pcp/sync` provides real-time synchronization of PCP files across devices using WebSockets, with offline-first support, Merkle tree diffing, and backpressure handling.
+`@idiomark/sync` provides real-time synchronization of PCP files across devices using WebSockets, with offline-first support, Merkle tree diffing, and backpressure handling.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/sync
+pnpm add @idiomark/sync
 ```
 
 ## Key Features
@@ -28,7 +28,7 @@ pnpm add @pcp/sync
 ### Server
 
 ```typescript
-import { SyncServer } from "@pcp/sync";
+import { SyncServer } from "@idiomark/sync";
 
 const server = new SyncServer({
   port: 8080,
@@ -49,7 +49,7 @@ server.on("file:created", (data) => {
 ### Client
 
 ```typescript
-import { SyncClient } from "@pcp/sync";
+import { SyncClient } from "@idiomark/sync";
 
 const client = new SyncClient({
   url: "wss://api.pcp.protocol/sync",
@@ -110,7 +110,7 @@ Clients subscribe to channels for targeted updates:
 Coordinates the full sync lifecycle:
 
 ```typescript
-import { SyncOrchestrator } from "@pcp/sync";
+import { SyncOrchestrator } from "@idiomark/sync";
 
 const orchestrator = new SyncOrchestrator(config);
 await orchestrator.syncAll();
@@ -121,7 +121,7 @@ await orchestrator.syncAll();
 Efficient diff detection using Merkle trees:
 
 ```typescript
-import { MerkleTreeBuilder } from "@pcp/sync";
+import { MerkleTreeBuilder } from "@idiomark/sync";
 
 const merkle = new MerkleTreeBuilder();
 const root = merkle.build(fileHashes);
@@ -132,7 +132,7 @@ const root = merkle.build(fileHashes);
 Prevents overwhelming slow clients:
 
 ```typescript
-import { BackpressureHandler } from "@pcp/sync";
+import { BackpressureHandler } from "@idiomark/sync";
 
 const bp = new BackpressureHandler();
 bp.onPressure(() => console.log("Slow down!"));
@@ -143,7 +143,7 @@ bp.onPressure(() => console.log("Slow down!"));
 Queues operations while disconnected:
 
 ```typescript
-import { OfflineQueue } from "@pcp/sync";
+import { OfflineQueue } from "@idiomark/sync";
 
 const queue = new OfflineQueue();
 queue.enqueue({ type: "subscribe", channel: "pcp:file-id" });
@@ -157,7 +157,7 @@ const ops = queue.drain();
 Validates sync messages:
 
 ```typescript
-import { SyncProtocolValidator } from "@pcp/sync";
+import { SyncProtocolValidator } from "@idiomark/sync";
 
 const validator = new SyncProtocolValidator();
 const isValid = validator.validate(message);

@@ -47,26 +47,26 @@ curl https://api.pcp.dev/v1/extract?apiKey=YOUR_TOKEN
 
 ## Core API
 
-The core library (`@pcp/core`) provides the main extraction and analysis functionality.
+The core library (`@idiomark/core`) provides the main extraction and analysis functionality.
 
 ### Installation
 
 ```bash
-npm install @pcp/core
-pnpm add @pcp/core
-yarn add @pcp/core
+npm install @idiomark/core
+pnpm add @idiomark/core
+yarn add @idiomark/core
 ```
 
-### PCPExtractor
+### IdiomarkExtractor
 
 Main class for extracting personality from platforms.
 
 #### Constructor
 
 ```typescript
-import { PCPExtractor } from '@pcp/core';
+import { IdiomarkExtractor } from '@idiomark/core';
 
-const extractor = new PCPExtractor(
+const extractor = new IdiomarkExtractor(
   options: ExtractionOptions,
   analysisOptions?: AnalysisOptions
 );
@@ -113,15 +113,15 @@ interface AnalysisOptions {
 Main extraction method - fetches from platforms and analyzes.
 
 ```typescript
-async extract(): Promise<PCPResult>
+async extract(): Promise<IdiomarkResult>
 ```
 
-**Returns**: `PCPResult` containing the personality profile and metadata.
+**Returns**: `IdiomarkResult` containing the personality profile and metadata.
 
 **Example**:
 
 ```typescript
-const extractor = new PCPExtractor({
+const extractor = new IdiomarkExtractor({
   sources: ['github', 'twitter'],
   sampleSize: 500,
   verbose: true,
@@ -159,7 +159,7 @@ try {
 Extract personality from pre-normalized content.
 
 ```typescript
-async extractFromContent(content: NormalizedContent[]): Promise<PCPResult>
+async extractFromContent(content: NormalizedContent[]): Promise<IdiomarkResult>
 ```
 
 **Parameters**:
@@ -196,7 +196,7 @@ async extractFromText(
     platform?: string;
     timestamps?: string[];
   }
-): Promise<PCPResult>
+): Promise<IdiomarkResult>
 ```
 
 **Example**:
@@ -225,7 +225,7 @@ Lower-level class for analyzing text directly.
 #### Constructor
 
 ```typescript
-import { PersonalityAnalyzer } from '@pcp/core';
+import { PersonalityAnalyzer } from '@idiomark/core';
 
 const analyzer = new PersonalityAnalyzer(options?: AnalysisOptions);
 ```
@@ -325,7 +325,7 @@ clearCache(): void
 Extract from a single text string.
 
 ```typescript
-import { extractFromTextString } from '@pcp/core';
+import { extractFromTextString } from '@idiomark/core';
 
 const result = await extractFromTextString(
   'This is a sample text to analyze.',
@@ -338,7 +338,7 @@ const result = await extractFromTextString(
 Extract from multiple text strings.
 
 ```typescript
-import { extractFromTextStrings } from '@pcp/core';
+import { extractFromTextStrings } from '@idiomark/core';
 
 const result = await extractFromTextStrings(
   ['Text 1', 'Text 2', 'Text 3'],
@@ -351,7 +351,7 @@ const result = await extractFromTextStrings(
 Extract from multiple platforms with auto-configuration.
 
 ```typescript
-import { extractFromPlatforms } from '@pcp/core';
+import { extractFromPlatforms } from '@idiomark/core';
 
 const result = await extractFromPlatforms({
   sources: ['github', 'twitter'],
@@ -371,7 +371,7 @@ const result = await extractFromPlatforms({
 Direct text analysis utility.
 
 ```typescript
-import { analyzeText } from '@pcp/core';
+import { analyzeText } from '@idiomark/core';
 
 // Single text
 const result1 = await analyzeText('Sample text to analyze');
@@ -383,11 +383,11 @@ const result2 = await analyzeText(['Text 1', 'Text 2']);
 #### Platform Utilities
 
 ```typescript
-import { getSupportedPlatforms, isPlatformSupported, getAdapterPackage } from '@pcp/core';
+import { getSupportedPlatforms, isPlatformSupported, getAdapterPackage } from '@idiomark/core';
 
 // Get all supported platforms
 const platforms = getSupportedPlatforms();
-// { github: '@pcp/adapter-github', twitter: '@pcp/adapter-twitter', ... }
+// { github: '@idiomark/adapter-github', twitter: '@idiomark/adapter-twitter', ... }
 
 // Check if platform is supported
 if (isPlatformSupported('github')) {
@@ -396,7 +396,7 @@ if (isPlatformSupported('github')) {
 
 // Get adapter package name
 const packageName = getAdapterPackage('github');
-// '@pcp/adapter-github'
+// '@idiomark/adapter-github'
 ```
 
 ---
@@ -649,8 +649,8 @@ Command-line interface for terminal usage.
 ### Installation
 
 ```bash
-npm install -g @pcp/cli
-pnpm add -g @pcp/cli
+npm install -g @idiomark/cli
+pnpm add -g @idiomark/cli
 ```
 
 ### Commands
@@ -903,7 +903,7 @@ GET /v1/extract/:jobId
   "jobId": "job_abc123...",
   "status": "complete",
   "result": {
-    "file": { /* PCPFile */ },
+    "file": { /* IdiomarkFile */ },
     "confidence": 0.87
   }
 }
@@ -954,7 +954,7 @@ POST /v1/validate
 
 ```json
 {
-  "file": { /* PCPFile */ },
+  "file": { /* IdiomarkFile */ },
   "strict": true
 }
 ```
@@ -1010,7 +1010,7 @@ GET /v1/adapters/:name
 {
   "name": "github",
   "version": "1.0.0",
-  "package": "@pcp/adapter-github",
+  "package": "@idiomark/adapter-github",
   "platform": "github.com",
   "website": "https://github.com",
   "docs": "https://docs.github.com",
@@ -1055,12 +1055,12 @@ All endpoints return consistent error responses:
 
 ## Type Definitions
 
-### PCPFile
+### IdiomarkFile
 
 Complete personality profile file.
 
 ```typescript
-interface PCPFile {
+interface IdiomarkFile {
   pcp: string;              // Version (semver)
   id: string;               // Unique identifier (pcp_*)
   created: string;           // ISO timestamp
@@ -1209,13 +1209,13 @@ interface Knowledge {
 
 ```typescript
 import {
-  PCPExtractor,
+  IdiomarkExtractor,
   extractFromTextString,
   analyzeText
-} from '@pcp/core';
+} from '@idiomark/core';
 
 // 1. Extract from platforms
-const extractor = new PCPExtractor({
+const extractor = new IdiomarkExtractor({
   sources: ['github', 'twitter'],
   sampleSize: 500,
   auth: {
@@ -1251,7 +1251,7 @@ const analysis = await analyzeText([
 ### Custom Adapter
 
 ```typescript
-import { BaseAdapter, AdapterConfig } from '@pcp/core';
+import { BaseAdapter, AdapterConfig } from '@idiomark/core';
 
 class MyPlatformAdapter extends BaseAdapter {
   constructor(config: AdapterConfig) {

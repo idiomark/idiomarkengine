@@ -52,7 +52,7 @@ export interface PersonalityV2 {
   social_dynamics?: SocialDynamics
 }
 
-export interface PCPFileV2 extends PCPFile {
+export interface IdiomarkFileV2 extends IdiomarkFile {
   personality_v2?: PersonalityV2
 }
 ```
@@ -66,7 +66,7 @@ export interface PCPFileV2 extends PCPFile {
 **Success Criteria**:
 - Type definitions compile without errors
 - All V2 fields have proper documentation
-- Backward compatibility with V1 PCPFile
+- Backward compatibility with V1 IdiomarkFile
 
 ---
 
@@ -496,7 +496,7 @@ For each V2 dimension, complete before graduation:
 
 ```typescript
 // PCP 1.1.0 - V1 core + graduated V2 features
-export interface PCPFileV1_1 extends PCPFile {
+export interface IdiomarkFileV1_1 extends IdiomarkFile {
   pcp: "1.1.0"
 
   // V1 core (unchanged)
@@ -515,7 +515,7 @@ export interface PCPFileV1_1 extends PCPFile {
 
 ```typescript
 // Automatic migration for existing files
-export function migrateV2ToV1_1(pcpV2: PCPFileV2): PCPFileV1_1 {
+export function migrateV2ToV1_1(pcpV2: IdiomarkFileV2): IdiomarkFileV1_1 {
   return {
     ...pcpV2,
     pcp: "1.1.0",

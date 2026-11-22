@@ -3,7 +3,7 @@ title: Oura
 sidebar_label: Oura
 ---
 
-# @pcp/adapter-oura
+# @idiomark/adapter-oura
 
 Oura Ring adapter for PCP (Personality Compute Protocol) extraction.
 
@@ -34,7 +34,7 @@ Oura Ring adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 personal access token authentication with Oura API v3.
 
 ```typescript
-import { OuraAdapter } from '@pcp/adapter-oura'
+import { OuraAdapter } from '@idiomark/adapter-oura'
 
 const adapter = new OuraAdapter({
   accessToken: 'your-access-token'

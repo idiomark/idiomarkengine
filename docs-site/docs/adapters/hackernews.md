@@ -3,7 +3,7 @@ title: Hackernews
 sidebar_label: Hackernews
 ---
 
-# @pcp/adapter-hackernews
+# @idiomark/adapter-hackernews
 
 Hacker News adapter for PCP (Personality & Content Profile) extraction. This adapter fetches submissions, comments, and user activity from Hacker News for personality analysis.
 
@@ -19,7 +19,7 @@ Hacker News adapter for PCP (Personality & Content Profile) extraction. This ada
 No authentication required - Hacker News has a public API.
 
 ```typescript
-import { HackerNewsAdapter } from '@pcp/adapter-hackernews'
+import { HackerNewsAdapter } from '@idiomark/adapter-hackernews'
 
 const adapter = new HackerNewsAdapter({
   username: 'username-here'
@@ -29,7 +29,7 @@ const adapter = new HackerNewsAdapter({
 ## Usage
 
 ```typescript
-import { HackerNewsAdapter } from '@pcp/adapter-hackernews'
+import { HackerNewsAdapter } from '@idiomark/adapter-hackernews'
 
 const adapter = new HackerNewsAdapter({
   username: 'pg'

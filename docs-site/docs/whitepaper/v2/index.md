@@ -113,7 +113,7 @@ Beyond current dimensions (voice, patterns, domains, values, knowledge), v2 intr
 Any developer can contribute adapters:
 
 ```typescript
-import { UniversalAdapter } from '@pcp/adapters'
+import { UniversalAdapter } from '@idiomark/adapters'
 
 export default class MyPlatformAdapter implements UniversalAdapter {
   async register(): Promise<void> {

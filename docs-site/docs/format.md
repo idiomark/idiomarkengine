@@ -270,9 +270,9 @@ pcp validate file.pcp --strict
 Or programmatically:
 
 ```typescript
-import { PCPValidator } from '@pcp/core'
+import { IdiomarkValidator } from '@idiomark/core'
 
-const validator = new PCPValidator({ strict: true })
+const validator = new IdiomarkValidator({ strict: true })
 const result = await validator.validate(data)
 
 if (result.valid) {

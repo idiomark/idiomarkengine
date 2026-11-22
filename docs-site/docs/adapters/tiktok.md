@@ -3,7 +3,7 @@ title: Tiktok
 sidebar_label: Tiktok
 ---
 
-# @pcp/adapter-tiktok
+# @idiomark/adapter-tiktok
 
 TikTok adapter for PCP (Personality from Content Protocol) extraction using web scraping.
 
@@ -32,7 +32,7 @@ TikTok does not provide a public API for third-party applications. This adapter 
 ## Installation
 
 ```bash
-npm install @pcp/adapter-tiktok
+npm install @idiomark/adapter-tiktok
 ```
 
 ## Authentication
@@ -51,7 +51,7 @@ TikTok authentication requires a session cookie obtained from your browser:
 ### Using the Adapter
 
 ```typescript
-import { TikTokAdapter, createTikTokAdapter } from '@pcp/adapter-tiktok'
+import { TikTokAdapter, createTikTokAdapter } from '@idiomark/adapter-tiktok'
 
 // Method 1: Using the class
 const adapter = new TikTokAdapter({
@@ -268,7 +268,7 @@ import {
   TikTokRateLimitError,
   TikTokAuthError,
   TikTokFetchError
-} from '@pcp/adapter-tiktok'
+} from '@idiomark/adapter-tiktok'
 
 try {
   await adapter.authenticate()
@@ -342,7 +342,7 @@ interface TikTokComment {
 ### Basic Profile Analysis
 
 ```typescript
-import { TikTokAdapter } from '@pcp/adapter-tiktok'
+import { TikTokAdapter } from '@idiomark/adapter-tiktok'
 
 const adapter = new TikTokAdapter({
   sessionCookie: process.env.TIKTOK_SESSION_COOKIE,

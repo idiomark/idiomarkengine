@@ -78,11 +78,11 @@ All packages MUST use strict TypeScript configuration:
 
 ```typescript
 // ✅ GOOD
-import type { PCPFile, Personality } from '@pcp/core';
-import { PCPExtractor } from '@pcp/core';
+import type { IdiomarkFile, Personality } from '@idiomark/core';
+import { IdiomarkExtractor } from '@idiomark/core';
 
 // ❌ BAD
-import { PCPFile, Personality, PCPExtractor } from '@pcp/core';
+import { IdiomarkFile, Personality, IdiomarkExtractor } from '@idiomark/core';
 ```
 
 **Why**: Enables better tree-shaking and prevents accidental runtime usage of type-only imports.
@@ -115,9 +115,9 @@ export type FetchOptionsByPlatform<T extends string> = {
 
 | Category | Convention | Example |
 |----------|------------|---------|
-| **Interfaces** | PascalCase, no prefix | `PlatformAdapter`, `PCPFile` |
+| **Interfaces** | PascalCase, no prefix | `PlatformAdapter`, `IdiomarkFile` |
 | **Types** | PascalCase, no prefix | `FetchOptions`, `AuthConfig` |
-| **Classes** | PascalCase | `PCPExtractor`, `RateLimiter` |
+| **Classes** | PascalCase | `IdiomarkExtractor`, `RateLimiter` |
 | **Functions/Methods** | camelCase | `fetchContent()`, `normalize()` |
 | **Constants** | UPPER_SNAKE_CASE | `MAX_RETRY_ATTEMPTS`, `DEFAULT_TIMEOUT` |
 | **Private Members** | camelCase with # | `#cache`, `#authManager` |
@@ -566,20 +566,20 @@ All PRs MUST pass:
 Every package MUST have a README with:
 
 ```markdown
-# @pcp/package-name
+# @idiomark/package-name
 
 [One sentence description]
 
 ## Installation
 
 \`\`\`bash
-pnpm add @pcp/package-name
+pnpm add @idiomark/package-name
 \`\`\`
 
 ## Quick Start
 
 \`\`\`typescript
-import { Feature } from '@pcp/package-name';
+import { Feature } from '@idiomark/package-name';
 
 const instance = new Feature();
 await instance.doSomething();
@@ -926,7 +926,7 @@ Every release must have a documented rollback procedure:
 # Development
 pnpm dev                    # Start all packages in watch mode
 pnpm -r dev                 # Start all packages in watch mode
-pnpm --filter @pcp/core dev # Start specific package
+pnpm --filter @idiomark/core dev # Start specific package
 
 # Building
 pnpm -r build               # Build all packages

@@ -7,7 +7,7 @@ PEPs are extension protocols that extend the core PCP (Personality Characterizat
 A PEP (PCP Extension Protocol) is a specialized module that:
 - Extends PCP for a specific domain or use case
 - Has its own API server (for isolation)
-- Uses the core `@pcp/core` package
+- Uses the core `@idiomark/core` package
 - Can be enabled/disabled independently
 
 ## Current PEPs
@@ -91,7 +91,7 @@ curl -X POST http://localhost:4000/api/v1/analyze \
 │  └─────────────────┘ └─────────────────┘ └─────────────────┘    │
 │                                                                 │
 │  ┌─────────────────────────────────────────────────────────────┐│
-│  │                      @pcp/core                               ││
+│  │                      @idiomark/core                               ││
 │  │  - Type definitions                                         ││
 │  │  - Validation schemas                                       ││
 │  │  - Analysis engines                                         ││
@@ -129,7 +129,7 @@ cd packages/pcpd-api && pnpm dev
 
 1. Create package in `packages/your-pep/`
 2. Add to workspace in root `package.json`
-3. Use `@pcp/core` for shared functionality
+3. Use `@idiomark/core` for shared functionality
 4. Create API server with Hono
 5. Add frontend page in `web/app/playground/your-pep/`
 6. Add navigation link in `web/components/navigation.tsx`

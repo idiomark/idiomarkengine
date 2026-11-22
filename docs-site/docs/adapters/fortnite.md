@@ -19,7 +19,7 @@ PCP adapter for extracting personality data from Fortnite player statistics and 
 ## Installation
 
 ```bash
-npm install @pcp/adapter-fortnite
+npm install @idiomark/adapter-fortnite
 ```
 
 ## Usage
@@ -28,7 +28,7 @@ npm install @pcp/adapter-fortnite
 import {
   createFortniteAdapter,
   fetchFortniteStats,
-} from "@pcp/adapter-fortnite";
+} from "@idiomark/adapter-fortnite";
 
 // Basic usage
 const adapter = createFortniteAdapter(

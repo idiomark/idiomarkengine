@@ -3,7 +3,7 @@ title: Whoop
 sidebar_label: Whoop
 ---
 
-# @pcp/adapter-whoop
+# @idiomark/adapter-whoop
 
 Whoop adapter for PCP (Personality Compute Protocol) extraction.
 
@@ -31,7 +31,7 @@ Whoop adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 authentication with Whoop API.
 
 ```typescript
-import { WhoopAdapter } from '@pcp/adapter-whoop'
+import { WhoopAdapter } from '@idiomark/adapter-whoop'
 
 const adapter = new WhoopAdapter({
   accessToken: 'your-access-token'

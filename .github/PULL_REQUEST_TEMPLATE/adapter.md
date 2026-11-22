@@ -17,7 +17,7 @@ labels: ['adapter', 'enhancement']
 ### What This PR Adds
 
 - [x] New adapter package at `packages/adapters/{platform}/`
-- [x] Implements `PlatformAdapter` interface from `@pcp/core`
+- [x] Implements `PlatformAdapter` interface from `@idiomark/core`
 - [x] TypeScript types for all API responses
 - [x] Rate limiting ({requests per window})
 - [x] Comprehensive error handling

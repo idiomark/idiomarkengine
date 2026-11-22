@@ -33,7 +33,7 @@ pcp extract --twitter --github --discord -o me.pcp.json
 pcp chat me.pcp.json
 
 # Or use the SDK
-import { PCP } from '@pcp/core'`;
+import { PCP } from '@idiomark/core'`;
 
   return (
     <header className={styles.hero}>
@@ -226,9 +226,9 @@ function HomepageFeatures() {
 }
 
 function CodeExample() {
-  const tsCode = `import { PCPReader } from '@pcp/core'
+  const tsCode = `import { IdiomarkReader } from '@idiomark/core'
 
-const reader = await PCPReader.fromFile('./profile.pcp.json')
+const reader = await IdiomarkReader.fromFile('./profile.pcp.json')
 
 const response = await reader.respond(
   "What's your take on TypeScript?"
@@ -237,7 +237,7 @@ const response = await reader.respond(
 console.log(response.content)`;
 
   const bashCode = `# Install CLI
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Extract personality from your platforms
 pcp extract --twitter --github -o me.pcp.json

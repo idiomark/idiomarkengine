@@ -195,7 +195,7 @@ pcp info me.pcp.json
 ### Programmatically
 
 ```typescript
-import { PersonalityAnalyzer, analyzeText } from "@pcp/core";
+import { PersonalityAnalyzer, analyzeText } from "@idiomark/core";
 
 const analyzer = new PersonalityAnalyzer({
   provider: "anthropic",
@@ -217,10 +217,10 @@ console.log(result.personality.voice); // V1 data (always present)
 ### V2-Aware Prompt Building
 
 ```typescript
-import { buildResponsePromptFromPCPFile } from "@pcp/core";
+import { buildResponsePromptFromIdiomarkFile } from "@idiomark/core";
 
 // Automatically uses V2 if available, falls back to V1
-const prompt = buildResponsePromptFromPCPFile(pcpFile, userMessage);
+const prompt = buildResponsePromptFromIdiomarkFile(pcpFile, userMessage);
 
 // If pcpFile.personality_v2 exists:
 // → Uses enhanced V2 prompt with all experimental dimensions
@@ -410,10 +410,10 @@ pcp serve profile-v2.pcp.json -p 3000
 
 ```typescript
 import {
-  PCPReader,
+  IdiomarkReader,
   loadReader,
-  buildResponsePromptFromPCPFile,
-} from "@pcp/core";
+  buildResponsePromptFromIdiomarkFile,
+} from "@idiomark/core";
 
 // Load PCP file - automatically detects V2
 const reader = await loadReader("./profile.pcp.json");
@@ -427,8 +427,8 @@ const response = await reader.respond(
 );
 
 // V2-aware prompt building
-const prompt = buildResponsePromptFromPCPFile(
-  reader["pcpFile"], // Access internal PCPFile
+const prompt = buildResponsePromptFromIdiomarkFile(
+  reader["pcpFile"], // Access internal IdiomarkFile
   "What's your approach to problem-solving?",
 );
 ```
@@ -444,7 +444,7 @@ The system is **backward and forward compatible**:
 3. **V2-only file** (future): Uses only V2 dimensions
 
 ```typescript
-// Automatic fallback in buildResponsePromptFromPCPFile
+// Automatic fallback in buildResponsePromptFromIdiomarkFile
 const personality = pcpFile.personality_v2 || pcpFile.personality;
 
 return personality.big_five

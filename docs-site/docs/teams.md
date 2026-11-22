@@ -6,12 +6,12 @@ description: Team collaboration and access control for PCP files
 
 # Teams
 
-`@pcp/teams` provides enterprise team collaboration for managing PCP files across organizations — roles, permissions, invitations, resource sharing, and full audit trails.
+`@idiomark/teams` provides enterprise team collaboration for managing PCP files across organizations — roles, permissions, invitations, resource sharing, and full audit trails.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/teams
+pnpm add @idiomark/teams
 ```
 
 ## Quick Start
@@ -24,7 +24,7 @@ import {
   PermissionChecker,
   InMemoryTeamStore,
   InMemoryAuditLogger,
-} from "@pcp/teams";
+} from "@idiomark/teams";
 
 const store = new InMemoryTeamStore();
 const audit = new InMemoryAuditLogger();
@@ -155,7 +155,7 @@ await resourceMgr.shareResource(teamId, "pcp:files", fileId, name, {
 ## Invitations
 
 ```typescript
-import { InvitationManager } from "@pcp/teams";
+import { InvitationManager } from "@idiomark/teams";
 
 const inviteMgr = new InvitationManager(store, audit);
 

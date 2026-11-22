@@ -3,7 +3,7 @@ title: Stackexchange
 sidebar_label: Stackexchange
 ---
 
-# @pcp/adapter-stackexchange
+# @idiomark/adapter-stackexchange
 
 Stack Exchange adapter for PCP (Personality Compression Protocol). Extracts user personality data from Stack Exchange network (Stack Overflow, Super User, etc.) including questions, answers, comments, and reputation.
 
@@ -19,7 +19,7 @@ Stack Exchange adapter for PCP (Personality Compression Protocol). Extracts user
 Uses API Key or OAuth 2.0 authentication.
 
 ```typescript
-import { StackExchangeAdapter } from '@pcp/adapter-stackexchange'
+import { StackExchangeAdapter } from '@idiomark/adapter-stackexchange'
 
 const adapter = new StackExchangeAdapter({
   apiKey: 'your_api_key', // optional

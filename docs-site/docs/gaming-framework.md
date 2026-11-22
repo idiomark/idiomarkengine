@@ -56,10 +56,10 @@ All gaming adapters extract consistent personality signals:
 
 ```bash
 # Install all gaming adapters
-npm install @pcp/adapter-minecraft @pcp/adapter-roblox @pcp/adapter-vrchat @pcp/adapter-fortnite
+npm install @idiomark/adapter-minecraft @idiomark/adapter-roblox @idiomark/adapter-vrchat @idiomark/adapter-fortnite
 
 # Or install individually
-npm install @pcp/adapter-minecraft
+npm install @idiomark/adapter-minecraft
 ```
 
 ## Usage Examples
@@ -67,10 +67,10 @@ npm install @pcp/adapter-minecraft
 ### Multi-Platform Analysis
 
 ```typescript
-import { createMinecraftAdapter } from '@pcp/adapter-minecraft'
-import { createRobloxAdapter } from '@pcp/adapter-roblox'
-import { createVRChatAdapter } from '@pcp/adapter-vrchat'
-import { createFortniteAdapter } from '@pcp/adapter-fortnite'
+import { createMinecraftAdapter } from '@idiomark/adapter-minecraft'
+import { createRobloxAdapter } from '@idiomark/adapter-roblox'
+import { createVRChatAdapter } from '@idiomark/adapter-vrchat'
+import { createFortniteAdapter } from '@idiomark/adapter-fortnite'
 
 // Extract from multiple gaming platforms
 const minecraftAdapter = createMinecraftAdapter('./logs/latest.log')
@@ -152,9 +152,9 @@ interface PlatformAdapter {
 Output is compatible with PCP core extraction:
 
 ```typescript
-import { PCPExtractor } from '@pcp/core'
+import { IdiomarkExtractor } from '@idiomark/core'
 
-const extractor = new PCPExtractor({
+const extractor = new IdiomarkExtractor({
   sources: ['minecraft', 'roblox', 'vrchat', 'fortnite'],
   sampleSize: allContent.length
 })
@@ -168,7 +168,7 @@ To add a new gaming adapter:
 
 1. **Create adapter package**
    ```bash
-   pnpm --filter @pcp/cli adapter create new-game --template rest
+   pnpm --filter @idiomark/cli adapter create new-game --template rest
    ```
 
 2. **Implement personality signal extraction**
@@ -178,7 +178,7 @@ To add a new gaming adapter:
    - Interest profiling
 
 3. **Follow naming conventions**
-   - Package: `@pcp/adapter-{game}`
+   - Package: `@idiomark/adapter-{game}`
    - Class: `{Game}Adapter`
    - Types: `{Game}Auth`, `{Game}User`, etc.
 

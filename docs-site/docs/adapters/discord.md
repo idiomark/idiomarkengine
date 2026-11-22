@@ -3,7 +3,7 @@ title: Discord
 sidebar_label: Discord
 ---
 
-# @pcp/adapter-discord
+# @idiomark/adapter-discord
 
 Discord adapter for PCP (Personality Compression Protocol). Extracts user personality data from Discord including messages, reactions, presence, and guild activity.
 
@@ -19,7 +19,7 @@ Discord adapter for PCP (Personality Compression Protocol). Extracts user person
 Uses Bot Token authentication.
 
 ```typescript
-import { DiscordAdapter } from '@pcp/adapter-discord'
+import { DiscordAdapter } from '@idiomark/adapter-discord'
 
 const adapter = new DiscordAdapter({
   botToken: 'your_bot_token',

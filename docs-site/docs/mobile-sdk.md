@@ -104,7 +104,7 @@ Or add via Xcode:
 Add to your `Podfile`:
 
 ```ruby
-pod 'PCPSDK', '~> 1.0'
+pod 'IdiomarkSDK', '~> 1.0'
 ```
 
 </TabItem>
@@ -118,7 +118,7 @@ pod 'PCPSDK', '~> 1.0'
 ### Initialize the SDK
 
 ```kotlin
-import xyz.pcp.sdk.PCPSDK
+import xyz.pcp.sdk.IdiomarkSDK
 import kotlinx.coroutines.launch
 
 // In your Activity or Fragment
@@ -127,11 +127,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         // Start sync
-        PCPSDK.startSync()
+        IdiomarkSDK.startSync()
 
         // Observe state
         lifecycleScope.launch {
-            PCPSDK.state.collect { state ->
+            IdiomarkSDK.state.collect { state ->
                 updateConnectionUI(state.connected)
             }
         }
@@ -143,7 +143,7 @@ class MainActivity : AppCompatActivity() {
 
 ```kotlin
 lifecycleScope.launch {
-    val file = PCPSDK.load("personality-id")
+    val file = IdiomarkSDK.load("personality-id")
     file?.let {
         println("Loaded: ${it.personality?.voice?.tone?.primary}")
     }
@@ -154,7 +154,7 @@ lifecycleScope.launch {
 
 ```kotlin
 lifecycleScope.launch {
-    val response = PCPSDK.respond(
+    val response = IdiomarkSDK.respond(
         message = "What's your opinion on Kotlin?",
         personalityId = "personality-id"
     )
@@ -169,11 +169,11 @@ lifecycleScope.launch {
 
 ```swift
 import SwiftUI
-import PCPSDK
+import IdiomarkSDK
 
 @main
 struct YourApp: App {
-    @StateObject private var sdk = PCPSDK.shared
+    @StateObject private var sdk = IdiomarkSDK.shared
 
     var body: some Scene {
         WindowGroup {
@@ -191,7 +191,7 @@ struct YourApp: App {
 ```swift
 Task {
     do {
-        let file = try await PCPSDK.shared.load(id: "personality-id")
+        let file = try await IdiomarkSDK.shared.load(id: "personality-id")
         print("Loaded: \(file.personality?.voice.tone.primary ?? "Unknown")")
     } catch {
         print("Error: \(error)")
@@ -204,7 +204,7 @@ Task {
 ```swift
 Task {
     do {
-        let response = try await PCPSDK.shared.respond(
+        let response = try await IdiomarkSDK.shared.respond(
             message: "What's your opinion on Swift?",
             personalityId: "personality-id"
         )
@@ -257,7 +257,7 @@ let config = PCPConfig(
     debug: false
 )
 
-await PCPSDK.shared.initialize(config: config)
+await IdiomarkSDK.shared.initialize(config: config)
 ```
 
 </TabItem>
@@ -272,7 +272,7 @@ await PCPSDK.shared.initialize(config: config)
 
 ```kotlin
 // Load by ID
-val file = PCPSDK.load("personality-id")
+val file = IdiomarkSDK.load("personality-id")
 
 // Access personality data
 file?.let {
@@ -287,7 +287,7 @@ file?.let {
 
 ```swift
 // Load by ID
-let file = try await PCPSDK.shared.load(id: "personality-id")
+let file = try await IdiomarkSDK.shared.load(id: "personality-id")
 
 // Access personality data
 print("Voice: \(file.personality?.voice.tone.primary ?? "Unknown")")
@@ -309,7 +309,7 @@ import java.util.Date
 import java.util.UUID
 
 lifecycleScope.launch {
-    val file = PCPFile(
+    val file = IdiomarkFile(
         pcp = "1.0.0",
         id = UUID.randomUUID().toString(),
         created = Date(),
@@ -325,7 +325,7 @@ lifecycleScope.launch {
         signature = null
     )
 
-    val result = PCPSDK.save(file)
+    val result = IdiomarkSDK.save(file)
     println("Saved: ${result.id}")
 }
 ```
@@ -364,7 +364,7 @@ try await profileManager.saveProfile(profile)
 ```kotlin
 lifecycleScope.launch {
     // Generate with personality ID
-    val response = PCPSDK.respond(
+    val response = IdiomarkSDK.respond(
         message = "Tell me about yourself",
         personalityId = "personality-id"
     )
@@ -372,8 +372,8 @@ lifecycleScope.launch {
 }
 
 // Or use the inference manager directly
-PCPSDK.inference.setPersonality(personality)
-val response = PCPSDK.inference.respond(
+IdiomarkSDK.inference.setPersonality(personality)
+val response = IdiomarkSDK.inference.respond(
     message = "Hello!",
     personality = personality
 )
@@ -385,7 +385,7 @@ val response = PCPSDK.inference.respond(
 ```swift
 Task {
     // Generate with personality ID
-    let response = try await PCPSDK.shared.respond(
+    let response = try await IdiomarkSDK.shared.respond(
         message: "Tell me about yourself",
         personalityId: "personality-id"
     )
@@ -411,14 +411,14 @@ let response = try await inference.respond(
 
 ```kotlin
 // Start automatic sync
-PCPSDK.startSync()
+IdiomarkSDK.startSync()
 
 // Stop sync
-PCPSDK.stopSync()
+IdiomarkSDK.stopSync()
 
 // Observe sync state
 lifecycleScope.launch {
-    PCPSDK.state.collect { state ->
+    IdiomarkSDK.state.collect { state ->
         println("Connected: ${state.connected}")
         println("Reconnecting: ${state.reconnecting}")
         println("Pending events: ${state.pendingEvents}")
@@ -431,18 +431,18 @@ lifecycleScope.launch {
 
 ```swift
 // Start automatic sync
-try await PCPSDK.shared.startSync()
+try await IdiomarkSDK.shared.startSync()
 
 // Stop sync
-await PCPSDK.shared.stopSync()
+await IdiomarkSDK.shared.stopSync()
 
 // Check connection state
-if PCPSDK.shared.isConnected {
+if IdiomarkSDK.shared.isConnected {
     print("Sync is active")
 }
 
 // Check if syncing
-if PCPSDK.shared.isSyncing {
+if IdiomarkSDK.shared.isSyncing {
     print("Currently syncing...")
 }
 ```
@@ -467,7 +467,7 @@ class MainActivity : AppCompatActivity() {
         // Observe state with lifecycle awareness
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                PCPSDK.state.collect { state ->
+                IdiomarkSDK.state.collect { state ->
                     updateUI(state)
                 }
             }
@@ -490,7 +490,7 @@ class MainActivity : AppCompatActivity() {
 ```kotlin
 @Composable
 fun PCPScreen() {
-    val state by PCPSDK.state.collectAsState()
+    val state by IdiomarkSDK.state.collectAsState()
 
     Column {
         if (state.connected) {
@@ -518,13 +518,13 @@ class ViewModel: ObservableObject {
 
     init() {
         Task {
-            await PCPSDK.shared.initialize()
+            await IdiomarkSDK.shared.initialize()
             await updateState()
         }
     }
 
     func updateState() async {
-        self.isConnected = PCPSDK.shared.isConnected
+        self.isConnected = IdiomarkSDK.shared.isConnected
     }
 }
 
@@ -555,12 +555,12 @@ struct ContentView: View {
 
 ```kotlin
 // File change callback
-PCPSDK.onFileChanged = { file ->
+IdiomarkSDK.onFileChanged = { file ->
     println("File changed: ${file.id}")
 }
 
 // Sync complete callback
-PCPSDK.onSyncComplete = { result ->
+IdiomarkSDK.onSyncComplete = { result ->
     if (result.success) {
         println("Synced ${result.fileCount} files")
     } else {
@@ -569,7 +569,7 @@ PCPSDK.onSyncComplete = { result ->
 }
 
 // Error callback
-PCPSDK.onError = { error ->
+IdiomarkSDK.onError = { error ->
     println("Error: ${error.message}")
 }
 ```
@@ -579,12 +579,12 @@ PCPSDK.onError = { error ->
 
 ```swift
 // File change callback
-PCPSDK.shared.onFileChanged = { file in
+IdiomarkSDK.shared.onFileChanged = { file in
     print("File changed: \(file.id)")
 }
 
 // Sync complete callback
-PCPSDK.shared.onSyncComplete = { result in
+IdiomarkSDK.shared.onSyncComplete = { result in
     if result.success {
         print("Synced \(result.fileCount) files")
     } else {
@@ -593,7 +593,7 @@ PCPSDK.shared.onSyncComplete = { result in
 }
 
 // Error callback
-PCPSDK.shared.onError = { error in
+IdiomarkSDK.shared.onError = { error in
     print("Error: \(error.localizedDescription)")
 }
 ```
@@ -611,7 +611,7 @@ Access lower-level service managers for advanced use cases.
 <TabItem value="android" label="Android">
 
 ```kotlin
-val storage = PCPSDK.storage
+val storage = IdiomarkSDK.storage
 
 // List files
 val files = storage.list(ListRequest(limit = 50))
@@ -673,7 +673,7 @@ let result = try await storage.write(file: file)
 <TabItem value="android" label="Android">
 
 ```kotlin
-val sync = PCPSDK.sync
+val sync = IdiomarkSDK.sync
 
 // Connect
 sync.connect()
@@ -728,7 +728,7 @@ if sync.isConnected {
 <TabItem value="android" label="Android">
 
 ```kotlin
-val inference = PCPSDK.inference
+val inference = IdiomarkSDK.inference
 
 // Set active personality
 inference.setPersonality(personality)
@@ -890,7 +890,7 @@ let injector = PCPInjector(personality: personality, config: config)
 
 ```kotlin
 try {
-    val response = PCPSDK.respond(
+    val response = IdiomarkSDK.respond(
         message = "Hello!",
         personalityId = "personality-id"
     )
@@ -920,7 +920,7 @@ try {
 
 ```swift
 do {
-    let response = try await PCPSDK.shared.respond(
+    let response = try await IdiomarkSDK.shared.respond(
         message: "Hello!",
         personalityId: "personality-id"
     )
@@ -962,13 +962,13 @@ do {
 
 ## Data Models
 
-### PCPFile / PCPProfile
+### IdiomarkFile / PCPProfile
 
 <Tabs groupId="platform">
 <TabItem value="android" label="Android">
 
 ```kotlin
-data class PCPFile(
+data class IdiomarkFile(
     val pcp: String,          // Protocol version
     val id: String,           // Unique ID
     val created: Date,        // Creation time

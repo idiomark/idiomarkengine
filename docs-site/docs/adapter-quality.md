@@ -154,7 +154,7 @@ pnpm test:adapter myplatform  # Test specific adapter
 ```markdown
 # README.md Template
 
-## @pcp/adapter-myplatform
+## @idiomark/adapter-myplatform
 
 MyPlatform adapter for PCP personality extraction.
 
@@ -176,7 +176,7 @@ This adapter uses OAuth 2.0. See [MyPlatform OAuth Guide](https://docs.myplatfor
 ### Example Usage
 
 \`\`\`typescript
-import { MyPlatformAdapter } from '@pcp/adapter-myplatform'
+import { MyPlatformAdapter } from '@idiomark/adapter-myplatform'
 
 const adapter = new MyPlatformAdapter({
   accessToken: process.env.MYPLATFORM_TOKEN,
@@ -335,7 +335,7 @@ for (const post of posts) {
 
 ```json
 {
-  "name": "@pcp/adapter-myplatform",
+  "name": "@idiomark/adapter-myplatform",
   "version": "1.0.0",
   "description": "MyPlatform adapter for PCP personality extraction",
   "keywords": ["pcp", "adapter", "myplatform", "personality"],
@@ -357,19 +357,19 @@ All adapters are automatically checked in CI:
 # .github/workflows/adapter-test.yml
 steps:
   - name: Build adapter
-    run: pnpm build --filter @pcp/adapter-${{ adapter }}
+    run: pnpm build --filter @idiomark/adapter-${{ adapter }}
 
   - name: Type check
-    run: pnpm typecheck --filter @pcp/adapter-${{ adapter }}
+    run: pnpm typecheck --filter @idiomark/adapter-${{ adapter }}
 
   - name: Lint
-    run: pnpm lint --filter @pcp/adapter-${{ adapter }}
+    run: pnpm lint --filter @idiomark/adapter-${{ adapter }}
 
   - name: Run tests
-    run: pnpm test --filter @pcp/adapter-${{ adapter }}
+    run: pnpm test --filter @idiomark/adapter-${{ adapter }}
 
   - name: Check coverage
-    run: pnpm test:coverage --filter @pcp/adapter-${{ adapter }}
+    run: pnpm test:coverage --filter @idiomark/adapter-${{ adapter }}
 ```
 
 ### Validation Script

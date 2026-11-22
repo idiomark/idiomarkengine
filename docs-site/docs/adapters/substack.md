@@ -3,14 +3,14 @@ title: Substack
 sidebar_label: Substack
 ---
 
-# @pcp/adapter-substack
+# @idiomark/adapter-substack
 
 Substack adapter for PCP extraction. Fetches newsletter posts via RSS.
 
 ## Usage
 
 ```typescript
-import { SubstackAdapter } from '@pcp/adapter-substack'
+import { SubstackAdapter } from '@idiomark/adapter-substack'
 
 const adapter = new SubstackAdapter({
   username: 'publication-name'

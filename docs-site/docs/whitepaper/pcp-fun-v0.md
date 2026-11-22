@@ -130,7 +130,7 @@ Users shouldn't be locked into our format. Every export format is designed to wo
 
 ### Component Architecture
 
-#### Frontend (`@pcp/fun-web`)
+#### Frontend (`@idiomark/fun-web`)
 
 **Framework:** Next.js 14 (App Router)
 **Styling:** Tailwind CSS + shadcn/ui components
@@ -153,7 +153,7 @@ Users shouldn't be locked into our format. Every export format is designed to wo
 
 No server-side session storage. Results live in browser memory only.
 
-#### Backend (`@pcp/fun-api`)
+#### Backend (`@idiomark/fun-api`)
 
 **Framework:** Next.js Route Handlers
 **Runtime:** Vercel Edge Functions
@@ -181,7 +181,7 @@ No server-side session storage. Results live in browser memory only.
 {
   success: boolean,
   data?: {
-    personality: PCPFile,           // Full PCP personality object
+    personality: IdiomarkFile,           // Full PCP personality object
     metadata: {
       samples_analyzed: number,
       sources: string[],
@@ -195,7 +195,7 @@ No server-side session storage. Results live in browser memory only.
     },
     exports: {
       tavern_card: TavernCardV2,    // Primary format
-      pcp_file: PCPFile,           // Protocol format
+      pcp_file: IdiomarkFile,           // Protocol format
       system_prompt: string,          // For Cursor/etc.
       markdown: string                // README format
     }
@@ -439,7 +439,7 @@ Clear messaging on home page:
 
 ✅ **Infrastructure**
 
-- Monorepo structure (`@pcp/fun-web`, `@pcp/fun-api`)
+- Monorepo structure (`@idiomark/fun-web`, `@idiomark/fun-api`)
 - Next.js 14 with App Router
 - shadcn/ui component library
 - Framer Motion animations

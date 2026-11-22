@@ -18,7 +18,7 @@ PCP V2 introduces new personality dimensions while maintaining **100% backward c
 
 ```typescript
 // This continues to work exactly as before
-import { loadReader, buildResponsePrompt } from "@pcp/core";
+import { loadReader, buildResponsePrompt } from "@idiomark/core";
 
 const reader = await loadReader("./profile.pcp.json");
 const prompt = buildResponsePrompt(reader.getPersonality(), userMessage);
@@ -28,7 +28,7 @@ const prompt = buildResponsePrompt(reader.getPersonality(), userMessage);
 
 ```typescript
 // New: Enable V2 when extracting
-import { PersonalityAnalyzer } from "@pcp/core";
+import { PersonalityAnalyzer } from "@idiomark/core";
 
 const analyzer = new PersonalityAnalyzer({
   provider: "anthropic",
@@ -54,7 +54,7 @@ if (summary.big_five) {
 | **Extraction**      | `analyze(textSamples)`  | `analyze(textSamples, { enableV2 })`              | No        |
 | **Types**           | `Personality`           | `Personality` + `PersonalityV2`                   | No        |
 | **Readers**         | `loadReader(path)`      | `loadReader(path)` (auto-detects V2)              | No        |
-| **Prompt Building** | `buildResponsePrompt()` | `buildResponsePromptFromPCPFile()` (auto-detects) | No        |
+| **Prompt Building** | `buildResponsePrompt()` | `buildResponsePromptFromIdiomarkFile()` (auto-detects) | No        |
 | **CLI**             | `pcp extract`           | `pcp extract --experimental`                      | No        |
 
 ---
@@ -66,7 +66,7 @@ if (summary.big_five) {
 #### V1 Types (Unchanged)
 
 ```typescript
-// @pcp/core - These remain exactly the same
+// @idiomark/core - These remain exactly the same
 export interface Personality {
   voice: Voice;
   patterns: Patterns;
@@ -75,7 +75,7 @@ export interface Personality {
   knowledge: Knowledge;
 }
 
-export interface PCPFile {
+export interface IdiomarkFile {
   pcp: string;
   id: string;
   created: string;
@@ -86,7 +86,7 @@ export interface PCPFile {
 #### V2 Types (New)
 
 ```typescript
-// @pcp/core - New types added
+// @idiomark/core - New types added
 export interface PersonalityV2 {
   // All fields are optional
   big_five?: BigFivePersonality;
@@ -98,7 +98,7 @@ export interface PersonalityV2 {
 }
 
 // Extended PCP file (backward compatible)
-export interface PCPFileV2 extends PCPFile {
+export interface IdiomarkFileV2 extends IdiomarkFile {
   personality_v2?: PersonalityV2; // Optional V2 data
 }
 ```
@@ -106,15 +106,15 @@ export interface PCPFileV2 extends PCPFile {
 #### Usage Example
 
 ```typescript
-import type { PCPFile, PCPFileV2, PersonalityV2 } from "@pcp/core";
+import type { IdiomarkFile, IdiomarkFileV2, PersonalityV2 } from "@idiomark/core";
 
 // Type guard to check for V2 data
-function hasV2Data(file: PCPFile): file is PCPFileV2 {
+function hasV2Data(file: IdiomarkFile): file is IdiomarkFileV2 {
   return "personality_v2" in file && file.personality_v2 !== undefined;
 }
 
 // Usage
-const pcpFile = await loadPCPFile("./profile.json");
+const pcpFile = await loadIdiomarkFile("./profile.json");
 
 if (hasV2Data(pcpFile)) {
   // TypeScript knows personality_v2 exists
@@ -132,7 +132,7 @@ if (hasV2Data(pcpFile)) {
 #### Before (V1 Only)
 
 ```typescript
-import { PersonalityAnalyzer } from "@pcp/core";
+import { PersonalityAnalyzer } from "@idiomark/core";
 
 const analyzer = new PersonalityAnalyzer({
   provider: "anthropic",
@@ -148,7 +148,7 @@ console.log(result.personality.voice.tone);
 #### After (V1 + V2)
 
 ```typescript
-import { PersonalityAnalyzer } from "@pcp/core";
+import { PersonalityAnalyzer } from "@idiomark/core";
 
 const analyzer = new PersonalityAnalyzer({
   provider: "anthropic",
@@ -184,10 +184,10 @@ const analyzer = new PersonalityAnalyzer({
 
 ### 3. Reader API Changes
 
-#### PCPReader (Enhanced)
+#### IdiomarkReader (Enhanced)
 
 ```typescript
-import { loadReader } from "@pcp/core";
+import { loadReader } from "@idiomark/core";
 
 // Load automatically detects V1 or V2
 const reader = await loadReader("./profile.pcp.json");
@@ -212,10 +212,10 @@ if (bigFive) {
 #### Reader Interface Updates
 
 ```typescript
-export interface PCPReader {
+export interface IdiomarkReader {
   // V1 methods (unchanged)
   getPersonality(): Personality;
-  getPCPFile(): PCPFile;
+  getIdiomarkFile(): IdiomarkFile;
 
   // NEW: V2-aware methods
   getPersonalitySummary(): PersonalitySummary; // Includes V1 + V2
@@ -232,7 +232,7 @@ export interface PCPReader {
 #### Before (V1)
 
 ```typescript
-import { buildResponsePrompt } from "@pcp/core";
+import { buildResponsePrompt } from "@idiomark/core";
 
 const prompt = buildResponsePrompt(reader.getPersonality(), userMessage, {
   userName: "User",
@@ -243,11 +243,11 @@ const prompt = buildResponsePrompt(reader.getPersonality(), userMessage, {
 #### After (V1 + V2, Auto-Detect)
 
 ```typescript
-import { buildResponsePromptFromPCPFile } from "@pcp/core";
+import { buildResponsePromptFromIdiomarkFile } from "@idiomark/core";
 
 // NEW: Automatically uses V2 if available, falls back to V1
-const prompt = buildResponsePromptFromPCPFile(
-  reader.getPCPFile(),
+const prompt = buildResponsePromptFromIdiomarkFile(
+  reader.getIdiomarkFile(),
   userMessage,
   { userName: "User", task: "Answer question" },
 );
@@ -262,7 +262,7 @@ const prompt = buildResponsePromptFromPCPFile(
 import {
   buildResponsePrompt, // V1 prompt builder
   buildResponsePromptV2, // NEW: V2 prompt builder
-} from "@pcp/core";
+} from "@idiomark/core";
 
 // Build V1 prompt manually
 const v1Prompt = buildResponsePrompt(pcpFile.personality, userMessage, options);
@@ -351,7 +351,7 @@ Values:
 
 ```typescript
 // package.json - No version change needed
-// @pcp/core supports V1 and V2 in same package
+// @idiomark/core supports V1 and V2 in same package
 
 import {
   // V1 exports (unchanged)
@@ -364,7 +364,7 @@ import {
   type PersonalityV2,
   type BigFivePersonality,
   type LinguisticMarkers,
-} from "@pcp/core";
+} from "@idiomark/core";
 ```
 
 ### Python SDK (Future)
@@ -423,7 +423,7 @@ if result.PersonalityV2 != nil {
 
 ### For Library Authors
 
-If you maintain a library that uses `@pcp/core`:
+If you maintain a library that uses `@idiomark/core`:
 
 - [ ] **No action required** for V1 compatibility
 - [ ] Test with V2 PCP files to ensure compatibility
@@ -438,7 +438,7 @@ If you use PCP in your application:
 - [ ] Test with V2 PCP files
 - [ ] Consider enabling V2 extraction for new profiles
 - [ ] Update UI to display V2 data (optional)
-- [ ] Update prompts to use `buildResponsePromptFromPCPFile()`
+- [ ] Update prompts to use `buildResponsePromptFromIdiomarkFile()`
 
 ### For Adapter Developers
 
@@ -456,7 +456,7 @@ If you build platform adapters:
 ### Example 1: Reading Any PCP File (V1 or V2)
 
 ```typescript
-import { loadReader } from "@pcp/core";
+import { loadReader } from "@idiomark/core";
 
 async function printPersonalitySummary(filePath: string) {
   const reader = await loadReader(filePath);
@@ -480,14 +480,14 @@ async function printPersonalitySummary(filePath: string) {
 ### Example 2: Conditional V2 Usage
 
 ```typescript
-import { loadReader, buildResponsePromptFromPCPFile } from "@pcp/core";
+import { loadReader, buildResponsePromptFromIdiomarkFile } from "@idiomark/core";
 
 async function generateResponse(pcpPath: string, userMessage: string) {
   const reader = await loadReader(pcpPath);
 
   // Automatically uses V2 if available
-  const prompt = buildResponsePromptFromPCPFile(
-    reader.getPCPFile(),
+  const prompt = buildResponsePromptFromIdiomarkFile(
+    reader.getIdiomarkFile(),
     userMessage,
     { userName: "User" },
   );
@@ -509,7 +509,7 @@ async function generateResponse(pcpPath: string, userMessage: string) {
 ### Example 3: Extracting with V2
 
 ```typescript
-import { PersonalityAnalyzer } from "@pcp/core";
+import { PersonalityAnalyzer } from "@idiomark/core";
 
 async function extractPersonalityWithV2(textSamples: string[]) {
   const analyzer = new PersonalityAnalyzer({
@@ -540,14 +540,14 @@ async function extractPersonalityWithV2(textSamples: string[]) {
 
 ```typescript
 // web/lib/pcp.ts
-import { loadReader, buildResponsePromptFromPCPFile } from '@pcp/core'
+import { loadReader, buildResponsePromptFromIdiomarkFile } from '@idiomark/core'
 
 export async function chatWithPersonality(
-  pcpFile: PCPFile,
+  pcpFile: IdiomarkFile,
   userMessage: string
 ): Promise<string> {
   // Auto-detects V1 or V2
-  const prompt = buildResponsePromptFromPCPFile(
+  const prompt = buildResponsePromptFromIdiomarkFile(
     pcpFile,
     userMessage,
     { userName: 'User', task: 'Chat' }
@@ -563,11 +563,11 @@ export async function chatWithPersonality(
 
 // web/app/profile/[id]/page.tsx
 export default function ProfilePage({ params }) {
-  const [profile, setProfile] = useState<PCPFile | null>(null)
+  const [profile, setProfile] = useState<IdiomarkFile | null>(null)
 
   useEffect(() => {
     loadReader(`/profiles/${params.id}.pcp.json`)
-      .then(reader => setProfile(reader.getPCPFile()))
+      .then(reader => setProfile(reader.getIdiomarkFile()))
   }, [params.id])
 
   return (
@@ -599,7 +599,7 @@ export default function ProfilePage({ params }) {
 ### Pattern 1: Graceful Degradation
 
 ```typescript
-function displayPersonality(pcpFile: PCPFile) {
+function displayPersonality(pcpFile: IdiomarkFile) {
   // Always show V1 data
   displayVoice(pcpFile.personality.voice);
 
@@ -613,7 +613,7 @@ function displayPersonality(pcpFile: PCPFile) {
 ### Pattern 2: Progressive Enhancement
 
 ```typescript
-function buildPersonalityPrompt(pcpFile: PCPFile, message: string) {
+function buildPersonalityPrompt(pcpFile: IdiomarkFile, message: string) {
   const basePrompt = buildResponsePrompt(pcpFile.personality, message);
 
   if (pcpFile.personality_v2?.big_five) {
@@ -629,11 +629,11 @@ function buildPersonalityPrompt(pcpFile: PCPFile, message: string) {
 ### Pattern 3: Feature Detection
 
 ```typescript
-function supportsV2(pcpFile: PCPFile): pcpFile is PCPFileV2 {
+function supportsV2(pcpFile: IdiomarkFile): pcpFile is IdiomarkFileV2 {
   return "personality_v2" in pcpFile && !!pcpFile.personality_v2;
 }
 
-function processProfile(pcpFile: PCPFile) {
+function processProfile(pcpFile: IdiomarkFile) {
   if (supportsV2(pcpFile)) {
     // TypeScript knows V2 is available
     processV2Data(pcpFile.personality_v2);

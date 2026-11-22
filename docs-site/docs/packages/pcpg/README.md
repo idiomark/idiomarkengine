@@ -23,7 +23,7 @@ PCPG (PEP-4) extends the PCP Protocol with gaming-specific types for creating po
 ## Quick Example
 
 ```typescript
-import { PCPGNormalizer, validatePCPGFile } from '@pcp/core'
+import { PCPGNormalizer, validatePCPGFile } from '@idiomark/core'
 
 const normalizer = new PCPGNormalizer()
 

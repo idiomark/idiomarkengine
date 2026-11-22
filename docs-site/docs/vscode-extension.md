@@ -387,7 +387,7 @@ Or use a workspace-relative path:
 
 ## Architecture
 
-The extension uses the platform-agnostic integration interface from `@pcp/core`:
+The extension uses the platform-agnostic integration interface from `@idiomark/core`:
 
 ```mermaid
 graph TB

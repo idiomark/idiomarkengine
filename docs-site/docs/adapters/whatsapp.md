@@ -3,7 +3,7 @@ title: Whatsapp
 sidebar_label: Whatsapp
 ---
 
-# @pcp/adapter-whatsapp
+# @idiomark/adapter-whatsapp
 
 WhatsApp adapter for the PCP (Personality Compression Protocol) system. This adapter extracts personality-relevant data from WhatsApp chat exports, including message content, timestamps, communication patterns, and group interactions.
 
@@ -18,7 +18,7 @@ WhatsApp does **not** provide a public API for accessing chat history. This adap
 ## Installation
 
 ```bash
-npm install @pcp/adapter-whatsapp
+npm install @idiomark/adapter-whatsapp
 ```
 
 ## Getting Your Chat Data
@@ -65,7 +65,7 @@ Using tools like [WhatsApp Viewer](https://github.com/andreas-mausch/WhatsAppVie
 ### Basic Usage - Single Chat Export
 
 ```typescript
-import { WhatsAppAdapter } from '@pcp/adapter-whatsapp'
+import { WhatsAppAdapter } from '@idiomark/adapter-whatsapp'
 
 const adapter = new WhatsAppAdapter({
   type: 'local-export',
@@ -88,7 +88,7 @@ console.log(`Communication patterns:`, metadata.communicationPatterns)
 ### Advanced Usage - Multiple Chats Directory
 
 ```typescript
-import { WhatsAppAdapter } from '@pcp/adapter-whatsapp'
+import { WhatsAppAdapter } from '@idiomark/adapter-whatsapp'
 
 const adapter = new WhatsAppAdapter({
   type: 'local-export',
@@ -322,7 +322,7 @@ interface WhatsAppAdapterOutput {
 ## Error Handling
 
 ```typescript
-import { WhatsAppAdapterError } from '@pcp/adapter-whatsapp'
+import { WhatsAppAdapterError } from '@idiomark/adapter-whatsapp'
 
 try {
   await adapter.authenticate()
@@ -354,8 +354,8 @@ try {
 ### Complete Personality Extraction
 
 ```typescript
-import { WhatsAppAdapter } from '@pcp/adapter-whatsapp'
-import { PCPExtractor } from '@pcp/core'
+import { WhatsAppAdapter } from '@idiomark/adapter-whatsapp'
+import { IdiomarkExtractor } from '@idiomark/core'
 
 async function extractWhatsAppPersonality(exportPath: string) {
   const adapter = new WhatsAppAdapter({
@@ -374,7 +374,7 @@ async function extractWhatsAppPersonality(exportPath: string) {
   })
 
   // Use PCP extractor to analyze
-  const extractor = new PCPExtractor()
+  const extractor = new IdiomarkExtractor()
   const pcp = await extractor.extract(rawContent, {
     entity: {
       name: 'WhatsApp User',

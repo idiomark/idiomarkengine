@@ -3,7 +3,7 @@ title: Linkedin
 sidebar_label: Linkedin
 ---
 
-# @pcp/adapter-linkedin
+# @idiomark/adapter-linkedin
 
 LinkedIn adapter for PCP extraction.
 
@@ -27,7 +27,7 @@ Uses OAuth 2.0 with access token.
 ## Usage
 
 ```typescript
-import { LinkedInAdapter } from '@pcp/adapter-linkedin'
+import { LinkedInAdapter } from '@idiomark/adapter-linkedin'
 
 const adapter = new LinkedInAdapter({
   accessToken: 'your_access_token'

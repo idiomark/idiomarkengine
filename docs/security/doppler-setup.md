@@ -311,7 +311,7 @@ doppler setup
 
 ```powershell
 # Run the API in development
-doppler run -- pnpm --filter @pcp/api dev
+doppler run -- pnpm --filter @idiomark/api dev
 
 # Run all dev servers
 doppler run -- pnpm dev
@@ -320,7 +320,7 @@ doppler run -- pnpm dev
 doppler run -- pnpm test
 
 # Run a specific package
-doppler run -- pnpm --filter @pcp/api test
+doppler run -- pnpm --filter @idiomark/api test
 ```
 
 #### Option 2: Use Fallback File (Transition Period)
@@ -329,7 +329,7 @@ During migration, you can use a fallback `.env` file:
 
 ```powershell
 # Doppler will use Doppler secrets first, fall back to .env for missing values
-doppler run --fallback packages/api/.env -- pnpm --filter @pcp/api dev
+doppler run --fallback packages/api/.env -- pnpm --filter @idiomark/api dev
 ```
 
 ### Package-Specific Secrets
@@ -342,7 +342,7 @@ cd E:\dev\projects\pcp-protocol\packages\api
 doppler run -- pnpm dev
 
 # Run from root with filter
-doppler run -- pnpm --filter @pcp/api dev
+doppler run -- pnpm --filter @idiomark/api dev
 ```
 
 ---
@@ -380,8 +380,8 @@ Update root `package.json`:
     "clean": "turbo run clean && rm -rf node_modules",
 
     // Production commands
-    "start:api": "doppler run --config production -- pnpm --filter @pcp/api start",
-    "start:web": "doppler run --config production -- pnpm --filter @pcp/web start"
+    "start:api": "doppler run --config production -- pnpm --filter @idiomark/api start",
+    "start:web": "doppler run --config production -- pnpm --filter @idiomark/web start"
   }
 }
 ```
@@ -622,7 +622,7 @@ doppler configure
 ```powershell
 # Run from repository root
 cd E:\dev\projects\pcp-protocol
-doppler run -- pnpm --filter @pcp/api dev
+doppler run -- pnpm --filter @idiomark/api dev
 ```
 
 ### Debug Mode

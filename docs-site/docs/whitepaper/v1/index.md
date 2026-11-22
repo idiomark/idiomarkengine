@@ -116,7 +116,7 @@ Extract once, use everywhere:
 
 ```typescript
 // Extract once
-const pcp = await PCPExtractor.extract({
+const pcp = await IdiomarkExtractor.extract({
   sources: ['twitter', 'github'],
   user: '@developer'
 })
@@ -310,11 +310,11 @@ All numeric dimensions use **0.0 to 1.0**:
 
 ```
 PCP Protocol (Monorepo)
-├── @pcp/core           # Extraction, validation, generation
-├── @pcp/adapters       # Platform integrations
-├── @pcp/cli            # Command-line interface
-├── @pcp/web            # Web application
-├── @pcp/mobile-sdk-*   # Native mobile SDKs
+├── @idiomark/core           # Extraction, validation, generation
+├── @idiomark/adapters       # Platform integrations
+├── @idiomark/cli            # Command-line interface
+├── @idiomark/web            # Web application
+├── @idiomark/mobile-sdk-*   # Native mobile SDKs
 ```
 
 ### 5.2 Supported Platforms
@@ -343,7 +343,7 @@ PCP Protocol (Monorepo)
 Convert PCP data into enhanced system prompts:
 
 ```typescript
-function generatePCPPrompt(userQuery: string, pcpData: PCPFile): string {
+function generatePCPPrompt(userQuery: string, pcpData: IdiomarkFile): string {
   const { voice, patterns, domains, values } = pcpData.personality
 
   return `You are an AI assistant with the following personality characteristics:
@@ -425,7 +425,7 @@ Multiple AI workers with coordinated, consistent communication. Result: seamless
 ### Installation
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 ```
 
 ### Extract Personality
@@ -447,9 +447,9 @@ pcp chat my-personality.pcp.json
 ### Programmatic Usage
 
 ```typescript
-import { PCPReader, loadPCPFile } from '@pcp/core'
+import { IdiomarkReader, loadIdiomarkFile } from '@idiomark/core'
 
-const reader = await PCPReader.fromFile('./profile.pcp.json', {
+const reader = await IdiomarkReader.fromFile('./profile.pcp.json', {
   provider: 'anthropic',
   apiKey: process.env.ANTHROPIC_API_KEY
 })

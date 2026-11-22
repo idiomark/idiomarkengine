@@ -3,7 +3,7 @@ title: Outlook
 sidebar_label: Outlook
 ---
 
-# @pcp/adapter-outlook
+# @idiomark/adapter-outlook
 
 Outlook/Microsoft 365 adapter for the [PCP Protocol](https://github.com/your-repo/pcp-protocol). This adapter fetches data from Microsoft 365 using the Microsoft Graph API for personality analysis.
 
@@ -46,11 +46,11 @@ This adapter extracts personality-relevant data from:
 ## Installation
 
 ```bash
-npm install @pcp/adapter-outlook
+npm install @idiomark/adapter-outlook
 # or
-pnpm add @pcp/adapter-outlook
+pnpm add @idiomark/adapter-outlook
 # or
-yarn add @pcp/adapter-outlook
+yarn add @idiomark/adapter-outlook
 ```
 
 ## Authentication
@@ -83,7 +83,7 @@ This adapter uses OAuth 2.0 access tokens for authentication with Microsoft Grap
 ### Using the Adapter
 
 ```typescript
-import { OutlookAdapter } from '@pcp/adapter-outlook'
+import { OutlookAdapter } from '@idiomark/adapter-outlook'
 
 const adapter = new OutlookAdapter({
   accessToken: 'your-oauth2-access-token',
@@ -104,7 +104,7 @@ if (!isAuthenticated) {
 ### Basic Usage
 
 ```typescript
-import { OutlookAdapter, type OutlookFetchOptions } from '@pcp/adapter-outlook'
+import { OutlookAdapter, type OutlookFetchOptions } from '@idiomark/adapter-outlook'
 
 const adapter = new OutlookAdapter({
   accessToken: process.env.MICROSOFT_ACCESS_TOKEN!
@@ -416,7 +416,7 @@ interface OutlookAdapterOutput {
 ### Example 1: Analyze Email Writing Style
 
 ```typescript
-import { OutlookAdapter } from '@pcp/adapter-outlook'
+import { OutlookAdapter } from '@idiomark/adapter-outlook'
 
 const adapter = new OutlookAdapter({ accessToken: token })
 await adapter.authenticate()

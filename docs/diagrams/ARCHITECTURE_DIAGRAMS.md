@@ -16,10 +16,10 @@ graph TB
         end
 
         subgraph Packages["packages/"]
-            Core["@pcp/core"]
-            API["@pcp/api"]
-            SDK["@pcp/sdk"]
-            Crystals["@pcp/crystals"]
+            Core["@idiomark/core"]
+            API["@idiomark/api"]
+            SDK["@idiomark/sdk"]
+            Crystals["@idiomark/crystals"]
 
             subgraph Adapters["adapters/ (60+)"]
                 A1["twitter"]
@@ -153,7 +153,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph CorePackage["@pcp/core/src/"]
+    subgraph CorePackage["@idiomark/core/src/"]
         subgraph Analysis["Analysis Engine"]
             Analyzer["analyzer.ts"]
             AST["ast-analyzer.ts"]
@@ -217,7 +217,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph API["@pcp/api/src/"]
+    subgraph API["@idiomark/api/src/"]
         Index["index.ts (Fastify Server)"]
 
         subgraph Routes["Routes/"]
@@ -259,7 +259,7 @@ graph TB
         Fastify["@fastify/*"]
         JWT["jose"]
         Crypto["@noble/*"]
-        Crystals["@pcp/crystals"]
+        Crystals["@idiomark/crystals"]
     end
 
     Services --> Crystals
@@ -276,7 +276,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph Crystals["@pcp/crystals/src/"]
+    subgraph Crystals["@idiomark/crystals/src/"]
         subgraph Wallet["Wallet"]
             WalletIndex["wallet/"]
             Keys["keys.ts"]
@@ -327,7 +327,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph SDK["@pcp/sdk/src/"]
+    subgraph SDK["@idiomark/sdk/src/"]
         Index["index.ts"]
         Client["client.ts"]
         Config["config.ts"]
@@ -356,8 +356,8 @@ graph TB
     Services --> Types
 
     subgraph Dependencies["Dependencies"]
-        Core["@pcp/core"]
-        API["@pcp/api"]
+        Core["@idiomark/core"]
+        API["@idiomark/api"]
     end
 
     Client --> Dependencies
@@ -445,11 +445,11 @@ graph LR
 sequenceDiagram
     participant User as User
     participant Web as Web App
-    participant SDK as @pcp/sdk
-    participant Core as @pcp/core
-    participant API as @pcp/api
+    participant SDK as @idiomark/sdk
+    participant Core as @idiomark/core
+    participant API as @idiomark/api
     participant DB as Database
-    participant Crystal as @pcp/crystals
+    participant Crystal as @idiomark/crystals
 
     User->>Web: Upload data / connect adapter
     Web->>SDK: extract()
@@ -483,16 +483,16 @@ sequenceDiagram
 ```mermaid
 graph TB
     subgraph Foundation["Foundation Layer"]
-        Core["@pcp/core"]
-        Crystals["@pcp/crystals"]
+        Core["@idiomark/core"]
+        Crystals["@idiomark/crystals"]
     end
 
     subgraph Platform["Platform Layer"]
-        SDK["@pcp/sdk"]
-        API["@pcp/api"]
-        Storage["@pcp/storage"]
-        Sync["@pcp/sync"]
-        Identity["@pcp/identity"]
+        SDK["@idiomark/sdk"]
+        API["@idiomark/api"]
+        Storage["@idiomark/storage"]
+        Sync["@idiomark/sync"]
+        Identity["@idiomark/identity"]
     end
 
     subgraph Frontend["Frontend Layer"]
@@ -538,7 +538,7 @@ sequenceDiagram
     participant Web as web/app
     participant AuthLib as web/lib/auth-session.ts
     participant NextAuth as next-auth
-    participant API as @pcp/api
+    participant API as @idiomark/api
 
     Browser->>Web: Visit /login
     Web->>AuthLib: getAuthSession()

@@ -144,7 +144,7 @@ How review style evolves over time.
 }
 ```
 
-### New PEP: `@pcp/pcpd-evolution`
+### New PEP: `@idiomark/pcpd-evolution`
 
 ```bash
 packages/

@@ -6,7 +6,7 @@ description: Granular permissions, team management, and enterprise SSO for PCP
 
 # Access Control API
 
-`@pcp/api-access-control` is a Fastify-based API server providing granular permissions, team management, profile ACLs, selective disclosure, and enterprise SSO integration for PCP.
+`@idiomark/api-access-control` is a Fastify-based API server providing granular permissions, team management, profile ACLs, selective disclosure, and enterprise SSO integration for PCP.
 
 ## Tech Stack
 

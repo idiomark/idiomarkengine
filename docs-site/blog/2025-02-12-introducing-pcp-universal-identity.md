@@ -59,9 +59,9 @@ pcp chat me.pcp.json
 ### For Developers
 
 ```javascript
-import { PCPReader } from '@pcp/core'
+import { IdiomarkReader } from '@idiomark/core'
 
-const reader = await PCPReader.fromFile('./me.pcp.json')
+const reader = await IdiomarkReader.fromFile('./me.pcp.json')
 const response = await reader.respond("What's your opinion on React?")
 // Response sounds like YOU, not generic AI
 ```
@@ -110,7 +110,7 @@ PCP unifies your digital identity in one file:
 ## Get Started
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 pcp extract --twitter --github -o my-personality.pcp.json
 pcp chat my-personality.pcp.json
 ```

@@ -24,13 +24,13 @@ In this tutorial, you'll build a simple app that:
 ## Step 1: Install the PCP SDK
 
 ```bash
-npm install @pcp/core
+npm install @idiomark/core
 ```
 
 Or globally for CLI usage:
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 ```
 
 ---
@@ -96,11 +96,11 @@ Create `my-personality.pcp.json`:
 Create `index.js`:
 
 ```javascript
-import { PCPReader } from '@pcp/core'
+import { IdiomarkReader } from '@idiomark/core'
 
 async function main() {
   // Load the PCP file
-  const reader = await PCPReader.fromFile('./my-personality.pcp.json')
+  const reader = await IdiomarkReader.fromFile('./my-personality.pcp.json')
 
   // Get personality summary
   const summary = reader.getPersonalitySummary()
@@ -143,11 +143,11 @@ Output:
 Now let's generate a response using the personality:
 
 ```javascript
-import { PCPReader } from '@pcp/core'
+import { IdiomarkReader } from '@idiomark/core'
 
 async function generateResponse(pcpPath, userQuery) {
   // Load the PCP file
-  const reader = await PCPReader.fromFile(pcpPath, {
+  const reader = await IdiomarkReader.fromFile(pcpPath, {
     provider: 'anthropic', // or 'openai'
     apiKey: process.env.ANTHROPIC_API_KEY
   })
@@ -182,7 +182,7 @@ The response will reflect the personality:
 Different AI platforms respond better to different prompt formats. Let's create generators for ChatGPT and Claude:
 
 ```javascript
-import { PCPReader } from '@pcp/core'
+import { IdiomarkReader } from '@idiomark/core'
 
 function buildChatGPTPrompt(personality) {
   const { voice, domains, values } = personality
@@ -229,7 +229,7 @@ Maintain this personality throughout the conversation.`
 }
 
 async function main() {
-  const reader = await PCPReader.fromFile('./my-personality.pcp.json')
+  const reader = await IdiomarkReader.fromFile('./my-personality.pcp.json')
   const personality = reader.getPersonality()
 
   console.log('=== ChatGPT Prompt ===')
@@ -251,7 +251,7 @@ Let's build a simple Express app that accepts a PCP file and generates personali
 ```javascript
 import express from 'express'
 import multer from 'multer'
-import { PCPReader } from '@pcp/core'
+import { IdiomarkReader } from '@idiomark/core'
 
 const app = express()
 const upload = multer({ dest: 'uploads/' })
@@ -262,7 +262,7 @@ app.post('/api/respond', upload.single('pcp'), async (req, res) => {
     const pcpPath = req.file.path
 
     // Load PCP file with AI provider
-    const reader = await PCPReader.fromFile(pcpPath, {
+    const reader = await IdiomarkReader.fromFile(pcpPath, {
       provider: process.env.AI_PROVIDER || 'anthropic',
       apiKey: process.env.AI_API_KEY
     })
@@ -282,7 +282,7 @@ app.post('/api/respond', upload.single('pcp'), async (req, res) => {
 app.post('/api/prompt/:platform', upload.single('pcp'), async (req, res) => {
   try {
     const { platform } = req.params
-    const reader = await PCPReader.fromFile(req.file.path)
+    const reader = await IdiomarkReader.fromFile(req.file.path)
     const personality = reader.getPersonality()
 
     let prompt
@@ -314,7 +314,7 @@ app.listen(3000, () => {
 
 ```bash
 # Install dependencies
-npm install express multer @pcp/core
+npm install express multer @idiomark/core
 
 # Set your AI API key
 export ANTHROPIC_API_KEY=your_key_here

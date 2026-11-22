@@ -151,8 +151,8 @@ Get Verified         Receive Claim      Hold Claim           Use Anywhere
 | Component | Status | Description |
 |-----------|--------|-------------|
 | **Core Protocol** | ✅ Complete | Open standard for portable claims |
-| **Developer SDK** | ✅ Complete | `@pcp/sdk` — Integrate in minutes |
-| **CLI Tools** | ✅ Complete | `@pcp/cli` — Terminal interface |
+| **Developer SDK** | ✅ Complete | `@idiomark/sdk` — Integrate in minutes |
+| **CLI Tools** | ✅ Complete | `@idiomark/cli` — Terminal interface |
 | **Browser Extension** | ✅ Beta | Works on ChatGPT, Claude, Perplexity |
 | **ZK Proof Engine** | ✅ Complete | Privacy-preserving verification |
 | **Platform Adapters** | ✅ 50+ | GitHub, Discord, Twitter, more |

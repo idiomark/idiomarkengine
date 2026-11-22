@@ -131,7 +131,7 @@ PCP provides complete coverage of the Intelligent Interoperability stack:
 ├─────────────────────────────────────────────────────┤
 │  EXTRACTION LAYER                                   │
 │  59+ adapters, normalization, validation           │
-│  → @pcp/adapters, CLI extraction                   │
+│  → @idiomark/adapters, CLI extraction                   │
 ├─────────────────────────────────────────────────────┤
 │  SOURCE LAYER                                       │
 │  GitHub, Discord, Reddit, Twitter, Gaming, etc.    │

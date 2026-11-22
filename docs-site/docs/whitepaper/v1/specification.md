@@ -121,7 +121,7 @@ All PCP files MUST contain:
 ### Schema Validation
 
 ```typescript
-import { Validator } from '@pcp/core'
+import { Validator } from '@idiomark/core'
 
 const result = Validator.validate(pcpFile)
 

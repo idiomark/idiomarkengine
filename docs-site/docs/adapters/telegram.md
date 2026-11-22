@@ -3,7 +3,7 @@ title: Telegram
 sidebar_label: Telegram
 ---
 
-# @pcp/adapter-telegram
+# @idiomark/adapter-telegram
 
 Telegram adapter for PCP extraction.
 
@@ -30,7 +30,7 @@ Get your bot token from [@BotFather](https://t.me/botfather) on Telegram.
 ## Usage
 
 ```typescript
-import { TelegramAdapter, createTelegramAdapter } from '@pcp/adapter-telegram'
+import { TelegramAdapter, createTelegramAdapter } from '@idiomark/adapter-telegram'
 
 // Using the class directly
 const adapter = new TelegramAdapter({

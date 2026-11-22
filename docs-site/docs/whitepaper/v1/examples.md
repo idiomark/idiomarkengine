@@ -36,10 +36,10 @@ pcp validate my-personality.pcp.json --strict
 ### Basic Reader
 
 ```typescript
-import { PCPReader, loadPCPFile } from '@pcp/core'
+import { IdiomarkReader, loadIdiomarkFile } from '@idiomark/core'
 
 // Load a PCP file
-const reader = await PCPReader.fromFile('./profile.pcp.json', {
+const reader = await IdiomarkReader.fromFile('./profile.pcp.json', {
   provider: 'anthropic',
   apiKey: process.env.ANTHROPIC_API_KEY
 })
@@ -276,10 +276,10 @@ pcp extract --twitter --count 1000 -o twitter-personality.pcp.json
 ### Customer Service Bot
 
 ```typescript
-import { PCPReader } from '@pcp/core'
+import { IdiomarkReader } from '@idiomark/core'
 
 // Extract brand personality from existing content
-const brandPCP = await PCPReader.fromFile('./brand-personality.pcp.json')
+const brandPCP = await IdiomarkReader.fromFile('./brand-personality.pcp.json')
 
 // Use in customer service bot
 app.post('/support', async (req, res) => {

@@ -231,7 +231,7 @@ const config = {
             position: 'right',
           },
           {
-            href: 'https://npmjs.com/package/@pcp/cli',
+            href: 'https://npmjs.com/package/@idiomark/cli',
             label: 'npm',
             position: 'right',
           },

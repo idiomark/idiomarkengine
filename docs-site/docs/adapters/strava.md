@@ -3,7 +3,7 @@ title: Strava
 sidebar_label: Strava
 ---
 
-# @pcp/adapter-strava
+# @idiomark/adapter-strava
 
 Strava adapter for PCP (Personality Compute Protocol) extraction.
 
@@ -29,7 +29,7 @@ Strava adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 authentication with Strava.
 
 ```typescript
-import { StravaAdapter } from '@pcp/adapter-strava'
+import { StravaAdapter } from '@idiomark/adapter-strava'
 
 const adapter = new StravaAdapter({
   accessToken: 'your-access-token',

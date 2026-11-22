@@ -6,12 +6,12 @@ description: Zero-knowledge proof-based identity verification with DID support
 
 # Identity
 
-`@pcp/identity` provides privacy-preserving identity verification using zero-knowledge proofs, decentralized identifiers (DID), and a claims-based trust scoring system.
+`@idiomark/identity` provides privacy-preserving identity verification using zero-knowledge proofs, decentralized identifiers (DID), and a claims-based trust scoring system.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/identity
+pnpm add @idiomark/identity
 ```
 
 ## Quick Start
@@ -22,7 +22,7 @@ import {
   generateDID,
   ClaimManager,
   IdentityVerifier,
-} from "@pcp/identity";
+} from "@idiomark/identity";
 
 // Generate identity keys
 const keys = await generateKeyPair({ type: "ed25519" });
@@ -94,7 +94,7 @@ await manager.issuePCPAuthorshipClaim(subject, {
 ### Generate Proof
 
 ```typescript
-import { generateProof } from "@pcp/identity";
+import { generateProof } from "@idiomark/identity";
 
 const proof = await generateProof({
   type: "ownership",
@@ -107,14 +107,14 @@ const proof = await generateProof({
 ### Verify Proof
 
 ```typescript
-import { verifyProof } from "@pcp/identity";
+import { verifyProof } from "@idiomark/identity";
 const valid = await verifyProof(proof);
 ```
 
 ### Batch Verify
 
 ```typescript
-import { batchVerifyProofs, verifyProofChain } from "@pcp/identity";
+import { batchVerifyProofs, verifyProofChain } from "@idiomark/identity";
 
 const results = await batchVerifyProofs(proofs);
 const chainValid = await verifyProofChain(proofChain);
@@ -157,7 +157,7 @@ Trust scores are calculated from weighted components:
 Create W3C-compatible DID documents:
 
 ```typescript
-import { createDIDDocument } from "@pcp/identity";
+import { createDIDDocument } from "@idiomark/identity";
 
 const didDocument = createDIDDocument(keyPair);
 // {
@@ -179,12 +179,12 @@ import {
   generateKeyPair,
   sign,
   verify,
-  signPCPFile,
-  verifyPCPFile,
+  signIdiomarkFile,
+  verifyIdiomarkFile,
   hashMessage,
   generateNonce,
   deriveSharedSecret,
-} from "@pcp/identity";
+} from "@idiomark/identity";
 
 // Key generation
 const keys = await generateKeyPair({ type: "ed25519" });
@@ -194,14 +194,14 @@ const signature = await sign(message, keys.privateKey);
 const valid = await verify(message, signature, keys.publicKey);
 
 // Sign PCP files
-const signedFile = await signPCPFile(pcpFile, keys.privateKey);
-const fileValid = await verifyPCPFile(signedFile, keys.publicKey);
+const signedFile = await signIdiomarkFile(pcpFile, keys.privateKey);
+const fileValid = await verifyIdiomarkFile(signedFile, keys.publicKey);
 ```
 
 ## API Routes
 
 ```typescript
-import { identityRoutes } from "@pcp/identity";
+import { identityRoutes } from "@idiomark/identity";
 
 // Register with your framework
 app.use("/api/v1/identity", identityRoutes);

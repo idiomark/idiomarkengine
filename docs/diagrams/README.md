@@ -11,7 +11,7 @@ High-level overview of the entire codebase structure and component relationships
 
 - **Repository Overview** - Monorepo structure and package organization
 - **Web App Routes & PEPs** - All frontend routes and Protocol Extension Projects
-- **Core Package Structure** - The `@pcp/core` internal organization
+- **Core Package Structure** - The `@idiomark/core` internal organization
 - **API Architecture** - Backend API structure and routes
 - **Crystals Economic Layer** - Crystal protocol components
 - **SDK Architecture** - SDK package structure
@@ -90,10 +90,10 @@ Complete type system, data models, and their relationships.
 | Component | Documentation |
 |-----------|----------------|
 | **Web Frontend** | ARCHITECTURE → Web App Routes, SERVICE → Web Component Tree |
-| **@pcp/core** | ARCHITECTURE → Core Package Structure |
-| **@pcp/api** | ARCHITECTURE → API Architecture, SERVICE → API Routes |
-| **@pcp/crystals** | ARCHITECTURE → Crystals Economic Layer |
-| **@pcp/sdk** | ARCHITECTURE → SDK Architecture |
+| **@idiomark/core** | ARCHITECTURE → Core Package Structure |
+| **@idiomark/api** | ARCHITECTURE → API Architecture, SERVICE → API Routes |
+| **@idiomark/crystals** | ARCHITECTURE → Crystals Economic Layer |
+| **@idiomark/sdk** | ARCHITECTURE → SDK Architecture |
 | **Adapters** | ARCHITECTURE → Adapters System |
 | **Database** | SERVICE → Database Schema |
 | **Types** | DATA_MODELS → Core Type Hierarchy |

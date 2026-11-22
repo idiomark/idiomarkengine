@@ -214,7 +214,7 @@ We build portable, verifiable identity claims using zero-knowledge cryptography.
 
 **What We've Built:**
 - Open protocol for identity claims
-- Developer SDK (@pcp/sdk) for integration
+- Developer SDK (@idiomark/sdk) for integration
 - Browser extension for AI personality portability
 - ZK proof engine for privacy-preserving verification
 

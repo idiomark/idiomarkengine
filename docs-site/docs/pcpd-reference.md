@@ -50,7 +50,7 @@ curl -X POST http://localhost:4000/api/v1/analyze \
 ### Option 3: Programmatic
 
 ```typescript
-import { analyzeDeveloperBehavior, type CodeSample } from '@pcp/core/analyzer-dev'
+import { analyzeDeveloperBehavior, type CodeSample } from '@idiomark/core/analyzer-dev'
 
 const samples: CodeSample[] = [
   {

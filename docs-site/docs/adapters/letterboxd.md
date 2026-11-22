@@ -3,14 +3,14 @@ title: Letterboxd
 sidebar_label: Letterboxd
 ---
 
-# @pcp/adapter-letterboxd
+# @idiomark/adapter-letterboxd
 
 Letterboxd adapter for PCP extraction. Fetches film reviews via web scraping.
 
 ## Usage
 
 ```typescript
-import { LetterboxdAdapter } from '@pcp/adapter-letterboxd'
+import { LetterboxdAdapter } from '@idiomark/adapter-letterboxd'
 
 const adapter = new LetterboxdAdapter({
   username: 'username'

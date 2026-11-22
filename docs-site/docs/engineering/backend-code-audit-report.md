@@ -111,22 +111,22 @@ interface AnalysisOptions {
 
 ---
 
-### 2.3 PCPReader (`packages/core/src/reader.ts`)
+### 2.3 IdiomarkReader (`packages/core/src/reader.ts`)
 
 **Undocumented Features:**
 
 | API/Feature | Type | Description |
 |-------------|------|-------------|
 | `ReaderOptions` | Interface | Extends GenerationOptions |
-| `PCPReader.fromFile()` | Static method | Load from file path |
-| `PCPReader.fromPCPFile()` | Static method | Load from PCPFile object |
-| `PCPReader.fromPersonality()` | Static method | Load from Personality object |
-| `PCPReader.chat()` | Method | Interactive chat session |
-| `PCPReader.getSystemPrompt()` | Method | Get current system prompt |
-| `PCPReader.getMetadata()` | Method | Get PCP file metadata |
-| `PCPReader.getPersonalitySummary()` | Method | Get personality summary |
-| `PCPReader.updatePersonality()` | Method | Update personality |
-| `PCPReader.updateOptions()` | Method | Update generation options |
+| `IdiomarkReader.fromFile()` | Static method | Load from file path |
+| `IdiomarkReader.fromIdiomarkFile()` | Static method | Load from IdiomarkFile object |
+| `IdiomarkReader.fromPersonality()` | Static method | Load from Personality object |
+| `IdiomarkReader.chat()` | Method | Interactive chat session |
+| `IdiomarkReader.getSystemPrompt()` | Method | Get current system prompt |
+| `IdiomarkReader.getMetadata()` | Method | Get PCP file metadata |
+| `IdiomarkReader.getPersonalitySummary()` | Method | Get personality summary |
+| `IdiomarkReader.updatePersonality()` | Method | Update personality |
+| `IdiomarkReader.updateOptions()` | Method | Update generation options |
 | `loadReader()` | Function | Convenience function |
 | `createReader()` | Function | Convenience function |
 
@@ -140,15 +140,15 @@ interface AnalysisOptions {
 
 ---
 
-### 2.4 PCPExtractor (`packages/core/src/extractor.ts`)
+### 2.4 IdiomarkExtractor (`packages/core/src/extractor.ts`)
 
 **Undocumented Features:**
 
 | API/Feature | Type | Description |
 |-------------|------|-------------|
-| `PCPExtractor.extractFromContent()` | Method | Extract from pre-normalized content |
-| `PCPExtractor.extractFromText()` | Method | Extract from text strings |
-| `PCPExtractor.extract()` | Method | Main extraction with adapters |
+| `IdiomarkExtractor.extractFromContent()` | Method | Extract from pre-normalized content |
+| `IdiomarkExtractor.extractFromText()` | Method | Extract from text strings |
+| `IdiomarkExtractor.extract()` | Method | Main extraction with adapters |
 | `extractFromTextString()` | Function | Convenience for single text |
 | `extractFromTextStrings()` | Function | Convenience for multiple texts |
 | `extractFromPlatforms()` | Function | Platform extraction with auth |
@@ -171,12 +171,12 @@ interface AnalysisOptions {
 |-------------|------|-------------|
 | `LoadOptions` | Interface | validate, throwOnNotFound options |
 | `LoadResult` | Interface | file, path, validated fields |
-| `loadPCPFile()` | Function | Load with validation |
+| `loadIdiomarkFile()` | Function | Load with validation |
 | `loadPCPById()` | Function | Load by ID from directory |
-| `listPCPFiles()` | Function | List all PCP files in directory |
-| `loadAllPCPFiles()` | Function | Load all from directory |
-| `writePCPFile()` | Function | Write with formatting options |
-| `deletePCPFile()` | Function | Delete with boolean result |
+| `listIdiomarkFiles()` | Function | List all PCP files in directory |
+| `loadAllIdiomarkFiles()` | Function | Load all from directory |
+| `writeIdiomarkFile()` | Function | Write with formatting options |
+| `deleteIdiomarkFile()` | Function | Delete with boolean result |
 
 **File Extension Patterns (Undocumented):**
 - Searches for: `{id}.pcp.json`, `{id}.pcp`, `{id}.json`
@@ -191,8 +191,8 @@ interface AnalysisOptions {
 | API/Feature | Type | Description |
 |-------------|------|-------------|
 | `InferenceServerOptions` | Interface | port, model, personality, generation |
-| `PCPInferenceServer.start()` | Method | Start HTTP server |
-| `PCPInferenceServer.stop()` | Method | Stop server |
+| `IdiomarkInferenceServer.start()` | Method | Start HTTP server |
+| `IdiomarkInferenceServer.stop()` | Method | Stop server |
 | Endpoints: `/health` | GET | Health check |
 | Endpoints: `/personality` | GET | Get loaded personality JSON |
 | Endpoints: `/system-prompt` | GET | Get system prompt text |
@@ -357,7 +357,7 @@ interface AdapterMetrics {
 | `packages/core/API_REFERENCE.md` | **HIGH** | Complete API reference for all exported functions/classes |
 | `packages/core/ANALYZER.md` | HIGH | PersonalityAnalyzer usage guide |
 | `packages/core/GENERATOR.md` | HIGH | PCPGenerator usage guide |
-| `packages/core/READER.md` | HIGH | PCPReader usage guide |
+| `packages/core/READER.md` | HIGH | IdiomarkReader usage guide |
 | `packages/core/LOADER.md` | MEDIUM | File I/O operations guide |
 | `packages/core/INFERENCE_SERVER.md` | HIGH | Inference server API docs |
 | `packages/core/ADAPTER_BASE.md` | **HIGH** | BaseAdapter implementation guide |
@@ -398,12 +398,12 @@ From `packages/core/src/index.ts`, the following are exported but not documented
 - `createReader()`
 
 **Classes:**
-- `PCPExtractor`
+- `IdiomarkExtractor`
 - `PersonalityAnalyzer`
 - `PCPGenerator`
-- `PCPReader`
-- `PCPInferenceServer`
-- `PCPValidator`
+- `IdiomarkReader`
+- `IdiomarkInferenceServer`
+- `IdiomarkValidator`
 - `BaseAdapter`
 - `RateLimiter`
 - `CacheManager`
@@ -518,7 +518,7 @@ packages/core/
 ├── API_REFERENCE.md         # Complete API (NEW)
 ├── ANALYZER.md             # PersonalityAnalyzer guide (NEW)
 ├── GENERATOR.md             # PCPGenerator guide (NEW)
-├── READER.md               # PCPReader guide (NEW)
+├── READER.md               # IdiomarkReader guide (NEW)
 ├── LOADER.md               # File operations (NEW)
 ├── INFERENCE_SERVER.md      # Server API (NEW)
 ├── ADAPTER_BASE.md         # Adapter implementation (NEW)

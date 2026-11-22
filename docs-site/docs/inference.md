@@ -6,18 +6,18 @@ description: Apply personality to AI responses — the core PCP product
 
 # Inference Engine
 
-`@pcp/inference` is the core PCP product — it applies personality characterization to AI responses. Load a PCP file, point the engine at a provider, and every response comes back in-character.
+`@idiomark/inference` is the core PCP product — it applies personality characterization to AI responses. Load a PCP file, point the engine at a provider, and every response comes back in-character.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/inference
+pnpm add @idiomark/inference
 ```
 
 ## Quick Start
 
 ```typescript
-import { InferenceEngine, createPrompt } from "@pcp/inference";
+import { InferenceEngine, createPrompt } from "@idiomark/inference";
 
 // Load a PCP personality file
 const myPCP = JSON.parse(fs.readFileSync("my-personality.pcp.json"));
@@ -51,7 +51,7 @@ Control how strongly the personality influences output:
 Build personality-aware prompts directly:
 
 ```typescript
-import { createPrompt, applyPersonality } from "@pcp/inference";
+import { createPrompt, applyPersonality } from "@idiomark/inference";
 
 // Create a system prompt from PCP data
 const systemPrompt = createPrompt(pcpFile);

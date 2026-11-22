@@ -464,7 +464,7 @@ github.com/pcp-protocol
 ### Creating a PCP Extractor
 
 ```typescript
-import { PCPExtractor, PlatformAdapter } from '@pcp/sdk'
+import { IdiomarkExtractor, PlatformAdapter } from '@idiomark/sdk'
 
 class TwitterAdapter implements PlatformAdapter {
   async authenticate(credentials: OAuthCredentials): Promise<string> {
@@ -480,7 +480,7 @@ class TwitterAdapter implements PlatformAdapter {
   }
 }
 
-const extractor = new PCPExtractor()
+const extractor = new IdiomarkExtractor()
 extractor.registerAdapter('twitter', new TwitterAdapter())
 
 const pcpFile = await extractor.extract({

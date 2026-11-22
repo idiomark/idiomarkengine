@@ -3,7 +3,7 @@ title: Twitter
 sidebar_label: Twitter
 ---
 
-# @pcp/adapter-twitter
+# @idiomark/adapter-twitter
 
 Twitter/X adapter for the PCP (Personality Profile Protocol) extraction system.
 
@@ -20,7 +20,7 @@ This adapter fetches data from Twitter's API v2 and extracts personality signals
 ## Installation
 
 ```bash
-npm install @pcp/adapter-twitter
+npm install @idiomark/adapter-twitter
 ```
 
 ## Authentication
@@ -56,7 +56,7 @@ const adapter = createTwitterAdapter(bearerToken, { tier: 'free' })
 ## Quick Start
 
 ```typescript
-import { createTwitterAdapter } from '@pcp/adapter-twitter'
+import { createTwitterAdapter } from '@idiomark/adapter-twitter'
 
 // Initialize with your bearer token
 const adapter = createTwitterAdapter(process.env.TWITTER_BEARER_TOKEN!, {
@@ -274,7 +274,7 @@ import {
   TwitterRateLimitError,
   TwitterAuthError,
   TwitterFetchError
-} from '@pcp/adapter-twitter'
+} from '@idiomark/adapter-twitter'
 
 try {
   const result = await adapter.getStructuredOutput()
@@ -338,7 +338,7 @@ The adapter automatically extracts personality signals from fetched content:
 ### Basic Usage
 
 ```typescript
-import { createTwitterAdapter } from '@pcp/adapter-twitter'
+import { createTwitterAdapter } from '@idiomark/adapter-twitter'
 
 const adapter = createTwitterAdapter(process.env.TWITTER_BEARER_TOKEN!)
 
@@ -390,7 +390,7 @@ for (const item of content) {
 ### Error Handling Example
 
 ```typescript
-import { TwitterRateLimitError, TwitterAuthError } from '@pcp/adapter-twitter'
+import { TwitterRateLimitError, TwitterAuthError } from '@idiomark/adapter-twitter'
 
 async function fetchWithRetry() {
   try {

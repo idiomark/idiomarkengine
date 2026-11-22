@@ -3,7 +3,7 @@ title: Notion
 sidebar_label: Notion
 ---
 
-# @pcp/adapter-notion
+# @idiomark/adapter-notion
 
 Notion adapter for PCP (Personality Compute Protocol) extraction.
 
@@ -31,7 +31,7 @@ Notion adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 authentication with Notion API.
 
 ```typescript
-import { NotionAdapter } from '@pcp/adapter-notion'
+import { NotionAdapter } from '@idiomark/adapter-notion'
 
 const adapter = new NotionAdapter({
   accessToken: 'your-access-token'

@@ -6,18 +6,18 @@ description: Cross-platform identity orchestration with ZK proofs, access contro
 
 # Universal Identity
 
-`@pcp/universal-identity` orchestrates the full identity lifecycle — claims, ZK proofs, access control, privacy settings, session management, and token economics — into a single service.
+`@idiomark/universal-identity` orchestrates the full identity lifecycle — claims, ZK proofs, access control, privacy settings, session management, and token economics — into a single service.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/universal-identity
+pnpm add @idiomark/universal-identity
 ```
 
 ## Quick Start
 
 ```typescript
-import { createService } from "@pcp/universal-identity";
+import { createService } from "@idiomark/universal-identity";
 
 const identity = createService({
   storageUrl: "https://storage.pcp.protocol",

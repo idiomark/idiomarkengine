@@ -3,7 +3,7 @@ title: Wordpress
 sidebar_label: Wordpress
 ---
 
-# @pcp/adapter-wordpress
+# @idiomark/adapter-wordpress
 
 WordPress adapter for PCP extraction. Fetches posts and pages from WordPress sites via REST API.
 
@@ -17,7 +17,7 @@ WordPress adapter for PCP extraction. Fetches posts and pages from WordPress sit
 ## Authentication
 
 ```typescript
-import { WordPressAdapter } from '@pcp/adapter-wordpress'
+import { WordPressAdapter } from '@idiomark/adapter-wordpress'
 
 const adapter = new WordPressAdapter({
   siteUrl: 'https://example.com',

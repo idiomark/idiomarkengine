@@ -115,7 +115,7 @@ curl http://localhost:4000/health
 ### Installation
 
 ```bash
-npm install @pcp/core
+npm install @idiomark/core
 ```
 
 ### Exports
@@ -128,19 +128,19 @@ import type {
   DeveloperAIPersonality,
   DeveloperEnvironment,
   CodeSample
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Analysis
 import {
   DeveloperBehaviorAnalyzer,
   analyzeDeveloperBehavior
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Validation
 import {
   PCPDValidator,
   validatePCPD
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Integration
 import {
@@ -151,7 +151,7 @@ import {
   createIntegration,
   applyCodeStyle,
   generateComment
-} from '@pcp/core'
+} from '@idiomark/core'
 ```
 
 ## Core APIs
@@ -161,7 +161,7 @@ import {
 Analyzes code samples to extract developer behavioral patterns.
 
 ```typescript
-import { DeveloperBehaviorAnalyzer, type CodeSample } from '@pcp/core'
+import { DeveloperBehaviorAnalyzer, type CodeSample } from '@idiomark/core'
 
 const analyzer = new DeveloperBehaviorAnalyzer()
 
@@ -208,7 +208,7 @@ interface BehavioralAnalysisResult {
 Validates PCPD files against schema requirements.
 
 ```typescript
-import { PCPDValidator } from '@pcp/core'
+import { PCPDValidator } from '@idiomark/core'
 
 const validator = new PCPDValidator({ strict: false })
 
@@ -246,7 +246,7 @@ interface ValidationResult {
 Platform-agnostic interface for AI tools to consume PCPD profiles.
 
 ```typescript
-import { createIntegration, type DevBehavior, type CodeTransformation } from '@pcp/core'
+import { createIntegration, type DevBehavior, type CodeTransformation } from '@idiomark/core'
 
 const integration = createIntegration({
   name: 'my-tool'
@@ -272,7 +272,7 @@ console.log('Transformed:', result.transformed)
 Convenience function for validating PCPD files.
 
 ```typescript
-import { validatePCPD } from '@pcp/core'
+import { validatePCPD } from '@idiomark/core'
 
 // Validate PCPD file
 const result = await validatePCPD(pcpdData)
@@ -289,7 +289,7 @@ if (result.valid) {
 ### Installation
 
 ```bash
-npm install @pcp/cli
+npm install @idiomark/cli
 ```
 
 ### Commands
@@ -307,7 +307,7 @@ pcp validate profile.pcpd.json
 ### Installation
 
 ```bash
-npm install @pcp/adapter-github
+npm install @idiomark/adapter-github
 ```
 
 ### DeveloperExtractor
@@ -315,7 +315,7 @@ npm install @pcp/adapter-github
 Fetches code samples from GitHub repositories for behavioral analysis.
 
 ```typescript
-import { DeveloperExtractor, type DeveloperExtractionOptions } from '@pcp/adapter-github'
+import { DeveloperExtractor, type DeveloperExtractionOptions } from '@idiomark/adapter-github'
 
 const extractor = new DeveloperExtractor({ token: '...' })
 
@@ -454,7 +454,7 @@ interface DevBehavior {
 ### Validate PCPD File
 
 ```typescript
-import { validatePCPD } from '@pcp/core'
+import { validatePCPD } from '@idiomark/core'
 
 const pcpdData = {
   pcp: '1.1.0',
@@ -472,7 +472,7 @@ console.log('Errors:', result.errors)
 ### Extract Developer Behavior
 
 ```typescript
-import { analyzeDeveloperBehavior, type CodeSample } from '@pcp/core'
+import { analyzeDeveloperBehavior, type CodeSample } from '@idiomark/core'
 
 const samples: CodeSample[] = [
   {
@@ -491,7 +491,7 @@ console.log('Confidence:', result.confidence.overall)
 ### Apply Code Style
 
 ```typescript
-import { applyCodeStyle, type DevBehavior } from '@pcp/core'
+import { applyCodeStyle, type DevBehavior } from '@idiomark/core'
 
 const behavior: DevBehavior = { ... }
 const code = 'const x = 1'
@@ -527,7 +527,7 @@ interface ValidationError {
 
 ## TypeScript Support
 
-All types exported from `@pcp/core` include full TypeScript definitions.
+All types exported from `@idiomark/core` include full TypeScript definitions.
 
 ## Version Support
 

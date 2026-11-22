@@ -3,7 +3,7 @@ title: Phpbb
 sidebar_label: Phpbb
 ---
 
-# @pcp/adapter-phpbb
+# @idiomark/adapter-phpbb
 
 phpBB adapter for PCP extraction. Fetches forum posts via web scraping.
 
@@ -12,7 +12,7 @@ phpBB adapter for PCP extraction. Fetches forum posts via web scraping.
 ## Usage
 
 ```typescript
-import { PhpbbAdapter } from '@pcp/adapter-phpbb'
+import { PhpbbAdapter } from '@idiomark/adapter-phpbb'
 
 const adapter = new PhpbbAdapter({
   forumUrl: 'https://forum.example.com',

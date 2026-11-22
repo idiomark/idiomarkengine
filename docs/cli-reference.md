@@ -5,9 +5,9 @@ Complete command reference for the Personality Characterization Protocol CLI.
 ## Installation
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 # or
-pnpm add -g @pcp/cli
+pnpm add -g @idiomark/cli
 ```
 
 ## Quick Reference

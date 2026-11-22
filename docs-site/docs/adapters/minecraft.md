@@ -19,13 +19,13 @@ PCP adapter for extracting personality data from Minecraft server logs and playe
 ## Installation
 
 ```bash
-npm install @pcp/adapter-minecraft
+npm install @idiomark/adapter-minecraft
 ```
 
 ## Usage
 
 ```typescript
-import { createMinecraftAdapter, fetchMinecraftLogs } from '@pcp/adapter-minecraft'
+import { createMinecraftAdapter, fetchMinecraftLogs } from '@idiomark/adapter-minecraft'
 
 // Basic usage
 const adapter = createMinecraftAdapter('./logs/latest.log', {

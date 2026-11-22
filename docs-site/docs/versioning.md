@@ -6,18 +6,18 @@ description: Git-based version control for PCP files with diff, merge, and rollb
 
 # Versioning
 
-`@pcp/versioning` provides git-based version control for PCP files — full commit history, branching, diffing, three-way merge with conflict resolution, and snapshot-based rollback.
+`@idiomark/versioning` provides git-based version control for PCP files — full commit history, branching, diffing, three-way merge with conflict resolution, and snapshot-based rollback.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/versioning
+pnpm add @idiomark/versioning
 ```
 
 ## Quick Start
 
 ```typescript
-import { createVersionControl } from "@pcp/versioning";
+import { createVersionControl } from "@idiomark/versioning";
 
 // Initialize version control
 const vc = await createVersionControl("./pcp-repos");
@@ -80,7 +80,7 @@ await vc.checkout(fileId, "feature-branch");
 Compare two versions of a PCP file:
 
 ```typescript
-import { createDiffGenerator } from "@pcp/versioning";
+import { createDiffGenerator } from "@idiomark/versioning";
 
 const diffGen = createDiffGenerator();
 const diff = await diffGen.generateDiff(fromContent, toContent, {
@@ -107,7 +107,7 @@ console.log(
 Three-way merge with conflict resolution:
 
 ```typescript
-import { createMergeEngine } from "@pcp/versioning";
+import { createMergeEngine } from "@idiomark/versioning";
 
 const mergeEngine = createMergeEngine();
 
@@ -148,7 +148,7 @@ if (!result.success) {
 Snapshot-based rollback to any previous version:
 
 ```typescript
-import { createRollbackManager } from "@pcp/versioning";
+import { createRollbackManager } from "@idiomark/versioning";
 
 const rollbackMgr = createRollbackManager("./pcp-snapshots");
 
@@ -175,7 +175,7 @@ await rollbackMgr.cleanup(fileId, {
 Automatic snapshots before risky operations:
 
 ```typescript
-import { createSnapshotManager } from "@pcp/versioning";
+import { createSnapshotManager } from "@idiomark/versioning";
 
 const snapshotMgr = createSnapshotManager();
 
@@ -202,7 +202,7 @@ DELETE /api/snapshots/:snapshotId         - Delete snapshot
 ```
 
 ```typescript
-import { versionRoutes } from "@pcp/versioning";
+import { versionRoutes } from "@idiomark/versioning";
 import express from "express";
 
 const app = express();

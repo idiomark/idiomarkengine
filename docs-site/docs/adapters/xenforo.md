@@ -3,7 +3,7 @@ title: Xenforo
 sidebar_label: Xenforo
 ---
 
-# @pcp/adapter-xenforo
+# @idiomark/adapter-xenforo
 
 XenForo adapter for PCP extraction. Fetches forum posts via web scraping.
 
@@ -12,7 +12,7 @@ XenForo adapter for PCP extraction. Fetches forum posts via web scraping.
 ## Usage
 
 ```typescript
-import { XenforoAdapter } from '@pcp/adapter-xenforo'
+import { XenforoAdapter } from '@idiomark/adapter-xenforo'
 
 const adapter = new XenforoAdapter({
   forumUrl: 'https://forum.example.com',

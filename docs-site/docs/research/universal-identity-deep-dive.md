@@ -25,11 +25,11 @@
 | **SDK** | ✅ Exists | `packages/sdk/` | Programmatic access |
 
 **Packages Available:**
-- `@pcp/core` - Core extraction & inference
-- `@pcp/cli` - Command-line tools
-- `@pcp/sdk` - SDK for developers
-- `@pcp/inference` - Inference server
-- `@pcp/projectors` - Gaming projectors
+- `@idiomark/core` - Core extraction & inference
+- `@idiomark/cli` - Command-line tools
+- `@idiomark/sdk` - SDK for developers
+- `@idiomark/inference` - Inference server
+- `@idiomark/projectors` - Gaming projectors
 
 **Adapters Built/In Progress:**
 - ✅ GitHub, Twitter - Complete
@@ -135,7 +135,7 @@ User uploads tweets/GitHub → PCP extracts personality → AI uses personality
 ### 4.1 Extended PCP Schema
 
 ```typescript
-interface ExtendedPCPFile extends PCPFile {
+interface ExtendedIdiomarkFile extends IdiomarkFile {
   // ===== EXISTING =====
   pcp: string
   id: string
@@ -440,7 +440,7 @@ class PCPBrowserExtension {
   detectPlatform(url: string): 'chatgpt' | 'claude' | 'perplexity' | 'other'
 
   // === INJECTION ===
-  injectPersonality(pcpFile: ExtendedPCPFile): void
+  injectPersonality(pcpFile: ExtendedIdiomarkFile): void
 
   // === PLATFORM-SPECIFIC PROMPTS ===
   // Convert PCP personality to ChatGPT-optimal prompt
@@ -476,8 +476,8 @@ class PCPBrowserExtension {
 // Native mobile integration
 class PCPMobileSDK {
   // === CORE ===
-  loadProfile(profileId: string): Promise<ExtendedPCPFile>
-  getActiveProfile(): ExtendedPCPFile | null
+  loadProfile(profileId: string): Promise<ExtendedIdiomarkFile>
+  getActiveProfile(): ExtendedIdiomarkFile | null
 
   // === SYNC ===
   sync(): Promise<void>
@@ -498,7 +498,7 @@ class PCPMobileSDK {
   openInApp(packageName: string, profileId: string): boolean
 
   // === NOTIFICATION ===
-  notifyProfileUpdated(profile: ExtendedPCPFile): void
+  notifyProfileUpdated(profile: ExtendedIdiomarkFile): void
   notifySyncConflict(conflict: SyncConflict): void
 }
 ```
@@ -569,12 +569,12 @@ class PCPMobileSDK {
 
 | Feature | Status | Owner |
 |---------|----------|--------|
-| Core schema (V1) | ✅ Complete | @pcp/core |
-| V2 experimental dimensions | ✅ Complete | @pcp/core |
-| Extraction engine | ✅ Complete | @pcp/core |
-| Prompt templates | ✅ Proprietary | @pcp/core |
-| Adapter framework | ✅ Complete | @pcp/core |
-| CLI tool | ✅ Complete | @pcp/cli |
+| Core schema (V1) | ✅ Complete | @idiomark/core |
+| V2 experimental dimensions | ✅ Complete | @idiomark/core |
+| Extraction engine | ✅ Complete | @idiomark/core |
+| Prompt templates | ✅ Proprietary | @idiomark/core |
+| Adapter framework | ✅ Complete | @idiomark/core |
+| CLI tool | ✅ Complete | @idiomark/cli |
 | Web app | ✅ MVP | web/ |
 | Basic adapters | ✅ 5 complete | adapters/* |
 | Bounties system | ✅ Ready | bounties.yaml |

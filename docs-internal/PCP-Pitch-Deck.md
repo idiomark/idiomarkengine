@@ -163,8 +163,8 @@ You verify once → You hold portable claims → Use anywhere
 | Component | Status |
 |-----------|--------|
 | **Core Protocol** | ✅ Complete |
-| **Developer SDK** | ✅ `@pcp/sdk` — Integrate in minutes |
-| **CLI Tools** | ✅ `@pcp/cli` — Terminal interface |
+| **Developer SDK** | ✅ `@idiomark/sdk` — Integrate in minutes |
+| **CLI Tools** | ✅ `@idiomark/cli` — Terminal interface |
 | **Browser Extension** | ✅ Works on ChatGPT, Claude, Perplexity |
 | **ZK Proof Engine** | ✅ Privacy-preserving verification |
 | **Platform Adapters** | ✅ 50+ platforms (GitHub, Discord, Twitter) |

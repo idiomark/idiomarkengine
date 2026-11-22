@@ -3,7 +3,7 @@ title: Epic-games
 sidebar_label: Epic-games
 ---
 
-# @pcp/adapter-epic-games
+# @idiomark/adapter-epic-games
 
 Epic Games adapter for PCP extraction. Fetches game library data.
 
@@ -12,7 +12,7 @@ Epic Games adapter for PCP extraction. Fetches game library data.
 ## Usage
 
 ```typescript
-import { EpicGamesAdapter } from '@pcp/adapter-epic-games'
+import { EpicGamesAdapter } from '@idiomark/adapter-epic-games'
 
 const adapter = new EpicGamesAdapter({
   accessToken: 'your-access-token'

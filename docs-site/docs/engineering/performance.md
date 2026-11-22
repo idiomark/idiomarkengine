@@ -312,7 +312,7 @@ for (const batch of chunks(itemIds, 100)) {
 
 ```typescript
 // Lazy load adapter
-const adapter = await import(`@pcp/adapter-${platform}`);
+const adapter = await import(`@idiomark/adapter-${platform}`);
 ```
 
 **Impact**: 30% faster CLI startup time

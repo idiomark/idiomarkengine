@@ -5,11 +5,11 @@ Developer guide for integrating PCP into your applications.
 ## Installation
 
 ```bash
-npm install @pcp/sdk
+npm install @idiomark/sdk
 # or
-pnpm add @pcp/sdk
+pnpm add @idiomark/sdk
 # or
-yarn add @pcp/sdk
+yarn add @idiomark/sdk
 ```
 
 ## Quick Start
@@ -17,7 +17,7 @@ yarn add @pcp/sdk
 ### Basic Usage
 
 ```typescript
-import { PCPClient } from '@pcp/sdk'
+import { PCPClient } from '@idiomark/sdk'
 
 // Initialize the client
 const client = new PCPClient({
@@ -46,7 +46,7 @@ PCP_MODEL=gpt-4
 ```
 
 ```typescript
-import { PCPClient } from '@pcp/sdk'
+import { PCPClient } from '@idiomark/sdk'
 
 const client = new PCPClient() // Uses env vars
 ```
@@ -61,24 +61,24 @@ The PCP Protocol provides several npm packages for different use cases:
 
 | Package | Description |
 |---------|-------------|
-| `@pcp/sdk` | Full-featured SDK with storage, sync, and inference |
-| `@pcp/core` | Core functionality: extraction, validation, analysis |
-| `@pcp/core/adapters` | Platform adapter framework for data extraction |
+| `@idiomark/sdk` | Full-featured SDK with storage, sync, and inference |
+| `@idiomark/core` | Core functionality: extraction, validation, analysis |
+| `@idiomark/core/adapters` | Platform adapter framework for data extraction |
 
 ---
 
-## @pcp/sdk
+## @idiomark/sdk
 
 The main SDK package providing unified access to all PCP functionality.
 
-### PCPSDK Class
+### IdiomarkSDK Class
 
 The main SDK class providing unified access to storage, sync, and inference.
 
 ```typescript
-import { PCPSDK } from '@pcp/sdk'
+import { IdiomarkSDK } from '@idiomark/sdk'
 
-const sdk = new PCPSDK({
+const sdk = new IdiomarkSDK({
   apiKey: process.env.PCP_API_KEY
 })
 
@@ -88,7 +88,7 @@ await sdk.initialize()
 #### Constructor
 
 ```typescript
-new PCPSDK(config?: PCPConfig)
+new IdiomarkSDK(config?: PCPConfig)
 ```
 
 #### Configuration Options
@@ -152,7 +152,7 @@ Initialize the SDK. Must be called before using other methods.
 await sdk.initialize()
 ```
 
-##### `load(id: string): Promise<PCPFile>`
+##### `load(id: string): Promise<IdiomarkFile>`
 
 Load a PCP file by ID.
 
@@ -161,7 +161,7 @@ const file = await sdk.load('personality-123')
 console.log(file.personality.voice.tone.primary)
 ```
 
-##### `save(file: PCPFile): Promise<SaveResult>`
+##### `save(file: IdiomarkFile): Promise<SaveResult>`
 
 Save a PCP file.
 
@@ -357,7 +357,7 @@ await sdk.dispose()
 Low-level storage operations. Access via SDK or instantiate directly.
 
 ```typescript
-import { Storage } from '@pcp/sdk'
+import { Storage } from '@idiomark/sdk'
 
 const storage = new Storage({
   baseURL: 'https://api.pcp.protocol/storage',
@@ -416,7 +416,7 @@ interface ListOptions {
 Real-time WebSocket synchronization.
 
 ```typescript
-import { Sync } from '@pcp/sdk'
+import { Sync } from '@idiomark/sdk'
 
 const sync = new Sync({
   serverURL: 'wss://api.pcp.protocol/ws',
@@ -476,7 +476,7 @@ sync.on('error', (event) => {
 AI inference with personality injection.
 
 ```typescript
-import { Inference } from '@pcp/sdk'
+import { Inference } from '@idiomark/sdk'
 
 const inference = new Inference({
   baseURL: 'https://api.pcp.protocol/inference',
@@ -550,10 +550,10 @@ interface GenerateResponse {
 Standalone functions for generating personality-enhanced prompts.
 
 ```typescript
-import { generatePrompt, generateSystemPrompt } from '@pcp/sdk'
+import { generatePrompt, generateSystemPrompt } from '@idiomark/sdk'
 ```
 
-#### `generatePrompt(userQuery: string, pcpData: PCPFile): string`
+#### `generatePrompt(userQuery: string, pcpData: IdiomarkFile): string`
 
 Generate a full prompt with personality injection.
 
@@ -562,7 +562,7 @@ const prompt = generatePrompt("What's the best way to learn React?", personality
 // Returns detailed prompt with voice, patterns, domains, values
 ```
 
-#### `generateSystemPrompt(pcpData: PCPFile): string`
+#### `generateSystemPrompt(pcpData: IdiomarkFile): string`
 
 Generate a concise system prompt for chat completion APIs.
 
@@ -575,12 +575,12 @@ const systemPrompt = generateSystemPrompt(personality)
 
 ### Legacy PCPClient
 
-> **Deprecated**: Use `PCPSDK` instead. This class is kept for backward compatibility.
+> **Deprecated**: Use `IdiomarkSDK` instead. This class is kept for backward compatibility.
 
 ```typescript
-import { PCPClient } from '@pcp/sdk'
+import { PCPClient } from '@idiomark/sdk'
 
-// @deprecated - Use PCPSDK instead
+// @deprecated - Use IdiomarkSDK instead
 const client = new PCPClient({
   apiKey: process.env.PCP_API_KEY,
   baseUrl: 'https://api.pcp.protocol',
@@ -596,7 +596,7 @@ interface PCPClientOptions {
 
 ---
 
-## @pcp/core
+## @idiomark/core
 
 Core functionality for extraction, validation, and analysis.
 
@@ -604,19 +604,19 @@ Core functionality for extraction, validation, and analysis.
 
 ```typescript
 import {
-  PCPExtractor,
+  IdiomarkExtractor,
   extractFromTextString,
   extractFromTextStrings,
   extractFromPlatforms,
   getSupportedPlatforms,
   isPlatformSupported,
   getAdapterPackage
-} from '@pcp/core'
+} from '@idiomark/core'
 ```
 
 | Export | Description |
 |--------|-------------|
-| `PCPExtractor` | Main extractor class |
+| `IdiomarkExtractor` | Main extractor class |
 | `extractFromTextString(text)` | Extract from single text |
 | `extractFromTextStrings(texts)` | Extract from multiple texts |
 | `extractFromPlatforms(platforms, options)` | Extract from platforms |
@@ -627,9 +627,9 @@ import {
 ### Validation
 
 ```typescript
-import { PCPValidator, PCPDValidator, validatePCPD } from '@pcp/core'
+import { IdiomarkValidator, PCPDValidator, validatePCPD } from '@idiomark/core'
 
-const validator = new PCPValidator()
+const validator = new IdiomarkValidator()
 const result = validator.validate(pcpFile)
 
 if (!result.valid) {
@@ -646,7 +646,7 @@ import {
   createTextSamples,
   DeveloperBehaviorAnalyzer,
   analyzeDeveloperBehavior
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Text analysis
 const result = await analyzeText(textSamples)
@@ -659,7 +659,7 @@ const devResult = await analyzeDeveloperBehavior(codeSamples)
 ### AST Analysis
 
 ```typescript
-import { ASTAnalyzer, analyzeCodeAST } from '@pcp/core'
+import { ASTAnalyzer, analyzeCodeAST } from '@idiomark/core'
 
 const astResult = await analyzeCodeAST(sourceCode)
 console.log(astResult.metrics)
@@ -669,25 +669,25 @@ console.log(astResult.metrics)
 
 ```typescript
 import {
-  loadPCPFile,
+  loadIdiomarkFile,
   loadPCPById,
-  listPCPFiles,
-  loadAllPCPFiles,
-  writePCPFile,
-  deletePCPFile
-} from '@pcp/core'
+  listIdiomarkFiles,
+  loadAllIdiomarkFiles,
+  writeIdiomarkFile,
+  deleteIdiomarkFile
+} from '@idiomark/core'
 
 // Load from file path
-const file = await loadPCPFile('./personality.pcp')
+const file = await loadIdiomarkFile('./personality.pcp')
 
 // Load by ID from storage
 const file = await loadPCPById('personality-123')
 
 // List all files
-const files = await listPCPFiles('./personalities')
+const files = await listIdiomarkFiles('./personalities')
 
 // Write to file
-await writePCPFile('./output.pcp', pcpFile)
+await writeIdiomarkFile('./output.pcp', pcpFile)
 ```
 
 ### Response Generation
@@ -697,7 +697,7 @@ import {
   PCPGenerator,
   createGenerator,
   generateResponse
-} from '@pcp/core'
+} from '@idiomark/core'
 
 const generator = createGenerator({ model: 'gpt-4' })
 const response = await generator.generate({
@@ -709,7 +709,7 @@ const response = await generator.generate({
 ### PCP Reader
 
 ```typescript
-import { PCPReader, loadReader, createReader } from '@pcp/core'
+import { IdiomarkReader, loadReader, createReader } from '@idiomark/core'
 
 const reader = await loadReader('./personality.pcp')
 const response = await reader.respond('What do you think?')
@@ -724,8 +724,8 @@ import {
   buildChatHistoryPrompt,
   buildSystemPromptV2,
   buildResponsePromptV2,
-  buildResponsePromptFromPCPFile
-} from '@pcp/core'
+  buildResponsePromptFromIdiomarkFile
+} from '@idiomark/core'
 
 // V1 prompts
 const system = buildSystemPrompt(personality)
@@ -733,15 +733,15 @@ const response = buildResponsePrompt(personality, userQuery)
 
 // V2 enhanced prompts
 const v2System = buildSystemPromptV2(personalityV2)
-const v2Response = buildResponsePromptFromPCPFile(pcpFile)
+const v2Response = buildResponsePromptFromIdiomarkFile(pcpFile)
 ```
 
 ### Inference Server
 
 ```typescript
-import { PCPInferenceServer } from '@pcp/core'
+import { IdiomarkInferenceServer } from '@idiomark/core'
 
-const server = new PCPInferenceServer({
+const server = new IdiomarkInferenceServer({
   port: 3000,
   model: 'gpt-4'
 })
@@ -751,7 +751,7 @@ await server.start()
 
 ---
 
-## @pcp/core/adapters
+## @idiomark/core/adapters
 
 Platform adapter framework for data extraction.
 
@@ -767,7 +767,7 @@ import {
   ErrorHandler,
   MetricsCollector,
   sleep
-} from '@pcp/core/adapters'
+} from '@idiomark/core/adapters'
 ```
 
 ### Adapter Configuration
@@ -811,7 +811,7 @@ type AuthType = 'none' | 'api_key' | 'oauth2' | 'basic' | 'bearer'
 ### Creating a Custom Adapter
 
 ```typescript
-import { BaseAdapter, type NormalizedContent, type FetchOptions } from '@pcp/core/adapters'
+import { BaseAdapter, type NormalizedContent, type FetchOptions } from '@idiomark/core/adapters'
 
 class MyPlatformAdapter extends BaseAdapter {
   constructor(config: AdapterConfig) {
@@ -859,7 +859,7 @@ import {
   searchAdapters,
   checkAdapterHealth,
   extractFromMultiple
-} from '@pcp/core/adapters'
+} from '@idiomark/core/adapters'
 
 // Register an adapter
 registerAdapter('twitter', TwitterAdapter)
@@ -885,7 +885,7 @@ const results = await extractFromMultiple(['twitter', 'github'], {
 ### REST Adapter Template
 
 ```typescript
-import { RESTAdapterTemplate, createRESTAdapter } from '@pcp/core/adapters'
+import { RESTAdapterTemplate, createRESTAdapter } from '@idiomark/core/adapters'
 
 const myAdapter = createRESTAdapter({
   name: 'my-api',
@@ -916,7 +916,7 @@ import {
   generateMockOptions,
   createSpy,
   detectMemoryLeaks
-} from '@pcp/core/adapters'
+} from '@idiomark/core/adapters'
 
 // Create a mock server for testing
 const mockServer = await createMockServer({
@@ -949,12 +949,12 @@ console.log(benchmark.avgLatency, benchmark.throughput)
 
 ## Core Types
 
-### PCPFile
+### IdiomarkFile
 
 The main PCP file structure.
 
 ```typescript
-interface PCPFile {
+interface IdiomarkFile {
   pcp: string                     // Version: "1.0.0", "2.0.0-beta"
   id: string
   created: string                 // ISO timestamp
@@ -1312,7 +1312,7 @@ interface FetchOptions {
 ## Basic Error Handling
 
 ```typescript
-import { PCPClient, PCPError, PCPErrorCode } from '@pcp/sdk'
+import { PCPClient, PCPError, PCPErrorCode } from '@idiomark/sdk'
 
 const client = new PCPClient()
 
@@ -1348,7 +1348,7 @@ try {
 ## Error Callback Pattern
 
 ```typescript
-const sdk = new PCPSDK({ apiKey: process.env.PCP_API_KEY })
+const sdk = new IdiomarkSDK({ apiKey: process.env.PCP_API_KEY })
 
 sdk.onError = (error) => {
   // Global error handler
@@ -1363,7 +1363,7 @@ await sdk.initialize()
 The SDK includes automatic retry with exponential backoff for retryable errors:
 
 ```typescript
-const sdk = new PCPSDK({
+const sdk = new IdiomarkSDK({
   apiKey: process.env.PCP_API_KEY,
   maxRetries: 5,        // Maximum retry attempts
   timeout: 60000,       // 60 second timeout
@@ -1394,13 +1394,13 @@ try {
 
 ```typescript
 // lib/pcp.ts
-import { PCPSDK } from '@pcp/sdk'
+import { IdiomarkSDK } from '@idiomark/sdk'
 
-let sdkInstance: PCPSDK | null = null
+let sdkInstance: IdiomarkSDK | null = null
 
-export async function getSDK(): Promise<PCPSDK> {
+export async function getSDK(): Promise<IdiomarkSDK> {
   if (!sdkInstance) {
-    sdkInstance = new PCPSDK({
+    sdkInstance = new IdiomarkSDK({
       apiKey: process.env.PCP_API_KEY
     })
     await sdkInstance.initialize()
@@ -1418,7 +1418,7 @@ const response = await sdk.respond({ message: 'Hello', personalityId: '123' })
 ## Connection State Management
 
 ```typescript
-const sdk = new PCPSDK({ apiKey: process.env.PCP_API_KEY })
+const sdk = new IdiomarkSDK({ apiKey: process.env.PCP_API_KEY })
 
 await sdk.initialize()
 
@@ -1444,7 +1444,7 @@ await sdk.startSync()
 ## Real-time File Sync
 
 ```typescript
-const sdk = new PCPSDK({ enableSync: true })
+const sdk = new IdiomarkSDK({ enableSync: true })
 await sdk.initialize()
 
 // Listen for file changes
@@ -1464,7 +1464,7 @@ sdk.unsubscribe('personality-123')
 ## Batch Operations
 
 ```typescript
-const sdk = new PCPSDK()
+const sdk = new IdiomarkSDK()
 await sdk.initialize()
 
 // Batch load multiple personalities
@@ -1494,7 +1494,7 @@ const responses = await Promise.all(
 ## Custom Model Configuration
 
 ```typescript
-const sdk = new PCPSDK({
+const sdk = new IdiomarkSDK({
   apiKey: process.env.PCP_API_KEY,
   inferenceURL: 'https://custom-inference.example.com',
   timeout: 60000,
@@ -1650,10 +1650,10 @@ async function generateWithValidation(
 ```typescript
 // In long-running applications
 class PCPService {
-  private sdk: PCPSDK
+  private sdk: IdiomarkSDK
 
   async initialize() {
-    this.sdk = new PCPSDK({ apiKey: process.env.PCP_API_KEY })
+    this.sdk = new IdiomarkSDK({ apiKey: process.env.PCP_API_KEY })
     await this.sdk.initialize()
   }
 
@@ -1674,9 +1674,9 @@ class PCPService {
 
 ```typescript
 // app/api/chat/route.ts
-import { PCPSDK } from '@pcp/sdk'
+import { IdiomarkSDK } from '@idiomark/sdk'
 
-const sdk = new PCPSDK({ apiKey: process.env.PCP_API_KEY })
+const sdk = new IdiomarkSDK({ apiKey: process.env.PCP_API_KEY })
 
 // Initialize on first request
 let initialized = false
@@ -1702,15 +1702,15 @@ export async function POST(req: Request) {
 
 ```typescript
 // lib/pcp-instance.ts
-import { PCPSDK } from '@pcp/sdk'
+import { IdiomarkSDK } from '@idiomark/sdk'
 
 declare global {
-  var pcpSdk: PCPSDK | undefined
+  var pcpSdk: IdiomarkSDK | undefined
 }
 
-export function getSDK(): PCPSDK {
+export function getSDK(): IdiomarkSDK {
   if (!global.pcpSdk) {
-    global.pcpSdk = new PCPSDK({
+    global.pcpSdk = new IdiomarkSDK({
       apiKey: process.env.PCP_API_KEY
     })
     // Note: Initialize in your app startup
@@ -1723,13 +1723,13 @@ export function getSDK(): PCPSDK {
 
 ```typescript
 import express from 'express'
-import { PCPSDK } from '@pcp/sdk'
+import { IdiomarkSDK } from '@idiomark/sdk'
 
 const app = express()
 app.use(express.json())
 
 // Initialize SDK once
-const sdk = new PCPSDK({ apiKey: process.env.PCP_API_KEY })
+const sdk = new IdiomarkSDK({ apiKey: process.env.PCP_API_KEY })
 
 app.post('/chat', async (req, res) => {
   try {
@@ -1764,9 +1764,9 @@ start()
 
 ```typescript
 // src/lib/pcp.ts
-import { PCPSDK } from '@pcp/sdk'
+import { IdiomarkSDK } from '@idiomark/sdk'
 
-export const sdk = new PCPSDK({
+export const sdk = new IdiomarkSDK({
   apiKey: import.meta.env.VITE_PCP_API_KEY
 })
 
@@ -1809,9 +1809,9 @@ async function sendMessage() {
 ```typescript
 // hooks/usePCP.ts
 import { useState, useEffect, useCallback } from 'react'
-import { PCPSDK, GenerateResponse } from '@pcp/sdk'
+import { IdiomarkSDK, GenerateResponse } from '@idiomark/sdk'
 
-const sdk = new PCPSDK({ apiKey: process.env.REACT_APP_PCP_API_KEY })
+const sdk = new IdiomarkSDK({ apiKey: process.env.REACT_APP_PCP_API_KEY })
 
 export function usePCP() {
   const [ready, setReady] = useState(false)
@@ -1837,14 +1837,14 @@ export function usePCP() {
 
 # Migration Guide
 
-## From PCPClient to PCPSDK
+## From PCPClient to IdiomarkSDK
 
-The new `PCPSDK` class provides more features than the legacy `PCPClient`:
+The new `IdiomarkSDK` class provides more features than the legacy `PCPClient`:
 
 ### Before (PCPClient)
 
 ```typescript
-import { PCPClient } from '@pcp/sdk'
+import { PCPClient } from '@idiomark/sdk'
 
 const client = new PCPClient({
   apiKey: process.env.PCP_API_KEY,
@@ -1857,12 +1857,12 @@ const result = await client.generate({
 })
 ```
 
-### After (PCPSDK)
+### After (IdiomarkSDK)
 
 ```typescript
-import { PCPSDK } from '@pcp/sdk'
+import { IdiomarkSDK } from '@idiomark/sdk'
 
-const sdk = new PCPSDK({
+const sdk = new IdiomarkSDK({
   apiKey: process.env.PCP_API_KEY
 })
 
@@ -1878,7 +1878,7 @@ const result = await sdk.respond({
 
 ### Key Differences
 
-| Feature | PCPClient | PCPSDK |
+| Feature | PCPClient | IdiomarkSDK |
 |---------|-----------|--------|
 | Initialization | Auto | Requires `initialize()` |
 | Storage | No | Yes |
@@ -1909,7 +1909,7 @@ console.log(`Cache has ${stats.size} entries`)
 ```typescript
 // SDK handles connection pooling automatically
 // Just reuse the same instance
-const sdk = new PCPSDK({ maxRetries: 5 })
+const sdk = new IdiomarkSDK({ maxRetries: 5 })
 await sdk.initialize()
 
 // All operations use the same connections
@@ -1932,7 +1932,7 @@ const [p1, p2, p3] = await Promise.all([
 ## Debug Mode
 
 ```typescript
-const sdk = new PCPSDK({
+const sdk = new IdiomarkSDK({
   apiKey: process.env.PCP_API_KEY,
   debug: true  // Enable logging
 })
@@ -1952,15 +1952,15 @@ See the [examples](https://github.com/pcp-protocol/pcp-protocol/tree/main/exampl
 ## Complete Application Example
 
 ```typescript
-import { PCPSDK, PCPError, PCPErrorCode } from '@pcp/sdk'
+import { IdiomarkSDK, PCPError, PCPErrorCode } from '@idiomark/sdk'
 
 class ChatBot {
-  private sdk: PCPSDK
+  private sdk: IdiomarkSDK
   private personalityId: string
 
   constructor(personalityId: string) {
     this.personalityId = personalityId
-    this.sdk = new PCPSDK({
+    this.sdk = new IdiomarkSDK({
       apiKey: process.env.PCP_API_KEY,
       enableSync: true,
       debug: process.env.NODE_ENV === 'development'

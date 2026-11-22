@@ -74,10 +74,10 @@ Start with the [Quickstart Guide](quickstart.md) to create your first personalit
 
 ```bash
 # Install CLI
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Or use with a project
-npm install @pcp/core
+npm install @idiomark/core
 ```
 
 ### Basic Usage
@@ -165,7 +165,7 @@ See [V2 Usage Guide](v2-usage.md) for complete experimental features documentati
 
 ## Links
 
-- **npm**: [@pcp/cli](https://www.npmjs.com/package/@pcp/cli)
+- **npm**: [@idiomark/cli](https://www.npmjs.com/package/@idiomark/cli)
 - **GitHub**: [pcp-protocol](https://github.com/pcp-protocol/pcp-protocol)
 - **Discord**: [Join the community](https://discord.gg/pcp)
 

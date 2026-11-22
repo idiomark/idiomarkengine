@@ -49,11 +49,11 @@ This document defines the comprehensive testing and validation strategy for PCP 
 
 | Package | Target Coverage | Status |
 |---------|----------------|--------|
-| `@pcp/core` (types-v2.ts) | 100% | ⬜ |
-| `@pcp/core` (analyzers) | 90% | ⬜ |
-| `@pcp/core` (prompts-v2) | 85% | ⬜ |
-| `@pcp/core` (readers-v2) | 90% | ⬜ |
-| `@pcp/cli` (V2 commands) | 80% | ⬜ |
+| `@idiomark/core` (types-v2.ts) | 100% | ⬜ |
+| `@idiomark/core` (analyzers) | 90% | ⬜ |
+| `@idiomark/core` (prompts-v2) | 85% | ⬜ |
+| `@idiomark/core` (readers-v2) | 90% | ⬜ |
+| `@idiomark/cli` (V2 commands) | 80% | ⬜ |
 
 ### Test Categories
 
@@ -61,7 +61,7 @@ This document defines the comprehensive testing and validation strategy for PCP 
 
 ```typescript
 // packages/core/src/__tests__/types-v2.test.ts
-import { validatePCPFileV2, PersonalityV2 } from '../types-v2'
+import { validateIdiomarkFileV2, PersonalityV2 } from '../types-v2'
 
 describe('PersonalityV2 Type Validation', () => {
   describe('Big Five Personality', () => {
@@ -288,10 +288,10 @@ describe('V2 Extraction Integration', () => {
     const analyzer = new PersonalityAnalyzer({ enableV2: true, ... })
     const result = await analyzer.analyze(samples)
 
-    const pcpFile = toPCPFile(result)
+    const pcpFile = toIdiomarkFile(result)
 
     // Validate schema
-    const validation = validatePCPFileV2(pcpFile)
+    const validation = validateIdiomarkFileV2(pcpFile)
     expect(validation.valid).toBe(true)
   })
 })

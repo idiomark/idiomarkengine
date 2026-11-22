@@ -121,13 +121,13 @@ Analyzes code samples for developer behavioral patterns.
 
 ```bash
 # Analyze local codebase
-npx @pcp/core analyze-code ./src --format=pcpd
+npx @idiomark/core analyze-code ./src --format=pcpd
 
 # Analyze specific file
-npx @pcp/core analyze-code ./src/components/Button.tsx --format=pcpd
+npx @idiomark/core analyze-code ./src/components/Button.tsx --format=pcpd
 
 # Save to file
-npx @pcp/core analyze-code ./src --format=pcpd > my-developer-profile.pcpd
+npx @idiomark/core analyze-code ./src --format=pcpd > my-developer-profile.pcpd
 ```
 
 ---
@@ -181,7 +181,7 @@ curl http://localhost:4000/health
 ## TypeScript Types
 
 ```typescript
-import type { CodeSample, BehavioralAnalysisResult } from '@pcp/core/types-dev'
+import type { CodeSample, BehavioralAnalysisResult } from '@idiomark/core/types-dev'
 
 const samples: CodeSample[] = [
   {

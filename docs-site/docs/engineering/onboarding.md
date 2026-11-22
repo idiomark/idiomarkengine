@@ -127,7 +127,7 @@ ls packages/adapters/github/dist
 pnpm test
 
 # Run specific package tests
-pnpm --filter @pcp/core test
+pnpm --filter @idiomark/core test
 
 # Run tests with coverage
 pnpm test --coverage
@@ -194,7 +194,7 @@ cat packages/web/app/page.tsx
 
 ```bash
 # Run core tests with watch mode
-pnpm --filter @pcp/core test --watch
+pnpm --filter @idiomark/core test --watch
 
 # Make a small change and see tests update
 # Try: Add a console.log in extractor.ts
@@ -204,7 +204,7 @@ pnpm --filter @pcp/core test --watch
 
 ```typescript
 // Create test-file.ts
-import { extractFromTextString } from "@pcp/core";
+import { extractFromTextString } from "@idiomark/core";
 
 const result = await extractFromTextString(
   "I love building open source software!",
@@ -361,7 +361,7 @@ pnpm test --watch
 
 ```bash
 # Run affected tests only
-pnpm test --filter @pcp/core
+pnpm test --filter @idiomark/core
 
 # Run with coverage
 pnpm test --coverage
@@ -678,7 +678,7 @@ Fixes #67
 pnpm dev
 
 # Development mode (specific package)
-pnpm --filter @pcp/web dev
+pnpm --filter @idiomark/web dev
 
 # Production build
 pnpm -r build

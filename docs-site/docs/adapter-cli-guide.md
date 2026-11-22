@@ -6,7 +6,7 @@ The PCP Adapter Generator CLI is a fully functional command-line tool that gener
 
 ## Installation
 
-The CLI is part of the `@pcp/cli` package:
+The CLI is part of the `@idiomark/cli` package:
 
 ```bash
 cd /e/dev/projects/pcp-protocol

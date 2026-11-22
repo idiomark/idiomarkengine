@@ -104,8 +104,8 @@ Comprehensive testing utilities:
 ### Creating a New Adapter (REST API)
 
 ```typescript
-import { RESTAdapterTemplate } from '@pcp/core/adapters'
-import type { NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import { RESTAdapterTemplate } from '@idiomark/core/adapters'
+import type { NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export class GitHubAdapter extends RESTAdapterTemplate {
   protected baseURL = 'https://api.github.com'
@@ -143,9 +143,9 @@ export class GitHubAdapter extends RESTAdapterTemplate {
 ### Using the Adapter Registry
 
 ```typescript
-import { adapterRegistry, extractFromMultiple } from '@pcp/core/adapters'
-import { GitHubAdapter } from '@pcp/adapter-github'
-import { TwitterAdapter } from '@pcp/adapter-twitter'
+import { adapterRegistry, extractFromMultiple } from '@idiomark/core/adapters'
+import { GitHubAdapter } from '@idiomark/adapter-github'
+import { TwitterAdapter } from '@idiomark/adapter-twitter'
 
 // Register adapters
 adapterRegistry.registerMany([
@@ -181,7 +181,7 @@ const results = await extractFromMultiple([
 ### Testing an Adapter
 
 ```typescript
-import { createMockServer, createAdapterTestSuite } from '@pcp/core/adapters/testing'
+import { createMockServer, createAdapterTestSuite } from '@idiomark/core/adapters/testing'
 
 describe('MyAdapter', () => {
   createAdapterTestSuite({

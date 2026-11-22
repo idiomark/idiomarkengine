@@ -3,14 +3,14 @@ title: Discourse
 sidebar_label: Discourse
 ---
 
-# @pcp/adapter-discourse
+# @idiomark/adapter-discourse
 
 Discourse adapter for PCP extraction. Fetches forum posts via API.
 
 ## Usage
 
 ```typescript
-import { DiscourseAdapter } from '@pcp/adapter-discourse'
+import { DiscourseAdapter } from '@idiomark/adapter-discourse'
 
 const adapter = new DiscourseAdapter({
   apiUrl: 'https://forum.example.com',

@@ -277,7 +277,7 @@ wss://api.pcp.protocol/sync?token=YOUR_TOKEN
 {
   "type": "file:created",
   "fileId": "uuid-v4",
-  "file": { /* PCPFile */ },
+  "file": { /* IdiomarkFile */ },
   "timestamp": 1234567890
 }
 ```
@@ -288,7 +288,7 @@ wss://api.pcp.protocol/sync?token=YOUR_TOKEN
 {
   "type": "file:updated",
   "fileId": "uuid-v4",
-  "file": { /* PCPFile */ },
+  "file": { /* IdiomarkFile */ },
   "timestamp": 1234567890
 }
 ```

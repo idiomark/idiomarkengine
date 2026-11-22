@@ -39,10 +39,10 @@ pnpm tsx scripts/bounty.ts stats                     # Show statistics
 
 # Adapter Development
 pnpm cli generate adapter                            # Generate scaffold
-pnpm test --filter @pcp/adapter-<name>               # Run tests
-pnpm build --filter @pcp/adapter-<name>              # Build
-pnpm typecheck --filter @pcp/adapter-<name>          # Type check
-pnpm lint --filter @pcp/adapter-<name>               # Lint
+pnpm test --filter @idiomark/adapter-<name>               # Run tests
+pnpm build --filter @idiomark/adapter-<name>              # Build
+pnpm typecheck --filter @idiomark/adapter-<name>          # Type check
+pnpm lint --filter @idiomark/adapter-<name>               # Lint
 
 # Validation
 pnpm tsx scripts/validate-adapter.ts <name>          # Validate adapter

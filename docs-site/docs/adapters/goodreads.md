@@ -3,7 +3,7 @@ title: Goodreads
 sidebar_label: Goodreads
 ---
 
-# @pcp/adapter-goodreads
+# @idiomark/adapter-goodreads
 
 Goodreads adapter for PCP extraction. Fetches book reviews and reading activity.
 
@@ -12,7 +12,7 @@ Goodreads adapter for PCP extraction. Fetches book reviews and reading activity.
 ## Usage
 
 ```typescript
-import { GoodreadsAdapter } from '@pcp/adapter-goodreads'
+import { GoodreadsAdapter } from '@idiomark/adapter-goodreads'
 
 const adapter = new GoodreadsAdapter({
   username: 'username'

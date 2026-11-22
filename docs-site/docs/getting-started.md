@@ -50,10 +50,10 @@ The CLI is the easiest way to explore PCP. It provides interactive commands for 
 
 ```bash
 # Install PCP CLI globally
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Or using pnpm
-pnpm add -g @pcp/cli
+pnpm add -g @idiomark/cli
 
 # Verify installation
 pcp --version
@@ -63,10 +63,10 @@ pcp --version
 
 ```bash
 # Install core package
-npm install @pcp/core
+npm install @idiomark/core
 
 # Or with pnpm
-pnpm add @pcp/core
+pnpm add @idiomark/core
 ```
 
 ---
@@ -148,10 +148,10 @@ pcp ask your-profile.pcp "What's your opinion on React vs Vue?"
 ### In Your Code
 
 ```typescript
-import { loadPCPFile, generateResponse } from '@pcp/core'
+import { loadIdiomarkFile, generateResponse } from '@idiomark/core'
 
 // Load personality
-const personality = await loadPCPFile('./your-profile.pcp')
+const personality = await loadIdiomarkFile('./your-profile.pcp')
 
 // Generate response
 const response = await generateResponse(personality, {
@@ -196,13 +196,13 @@ pcp push
 ### iOS App
 
 ```swift
-import PCPSDK
+import IdiomarkSDK
 
 // Load personality
-let file = try await PCPSDK.shared.load(id: "your-profile-id")
+let file = try await IdiomarkSDK.shared.load(id: "your-profile-id")
 
 // Generate response
-let response = try await PCPSDK.shared.respond(
+let response = try await IdiomarkSDK.shared.respond(
     message: "Hello!",
     personalityId: "your-profile-id"
 )
@@ -211,13 +211,13 @@ let response = try await PCPSDK.shared.respond(
 ### Android App
 
 ```kotlin
-import xyz.pcp.sdk.PCPSDK
+import xyz.pcp.sdk.IdiomarkSDK
 
 // Load personality
-val file = PCPSDK.load("your-profile-id")
+val file = IdiomarkSDK.load("your-profile-id")
 
 // Generate response
-val response = PCPSDK.respond(
+val response = IdiomarkSDK.respond(
     message = "Hello!",
     personalityId = "your-profile-id"
 )
@@ -301,7 +301,7 @@ pcp identity trust your-did
 :::warning Common Issues and Solutions
 Most installation problems are caused by PATH configuration or missing dependencies. If you encounter errors, try these steps in order:
 1. Verify Node.js and pnpm are correctly installed
-2. Use `npx @pcp/cli` as an alternative to global installation
+2. Use `npx @idiomark/cli` as an alternative to global installation
 3. Check that your API keys are set correctly with `pcp config get apiKey`
 :::
 
@@ -309,10 +309,10 @@ Most installation problems are caused by PATH configuration or missing dependenc
 
 ```bash
 # Install CLI globally
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Or use npx
-npx @pcp/cli --help
+npx @idiomark/cli --help
 ```
 
 ### "Invalid API key"

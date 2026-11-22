@@ -115,7 +115,7 @@ This is the core technical innovation. We describe three approaches:
 ```python
 async def approximate_unlearning(
     model: LLM,
-    user_pcp_file: PCPFile,
+    user_pcp_file: IdiomarkFile,
     learning_rate: float = 0.001,
     max_iterations: int = 100,
     threshold: float = 2.0
@@ -642,7 +642,7 @@ Where:
 def calculate_forgettability_score(
     model_before: LLM,
     model_after: LLM,
-    user_pcp: PCPFile,
+    user_pcp: IdiomarkFile,
     test_prompts: List[str] = None
 ) -> float:
 
@@ -694,7 +694,7 @@ To ensure robustness, we employ adversarial testing:
 ```python
 def adversarial_unlearning_test(
     model: LLM,
-    user_pcp: PCPFile
+    user_pcp: IdiomarkFile
 ) -> TestResults:
 
     tests = []

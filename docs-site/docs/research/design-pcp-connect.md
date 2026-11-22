@@ -118,7 +118,7 @@ PCP Connect is a "personality sync" protocol - update your digital personality o
 
 ```javascript
 // Your AI agent
-import { PCPConnect } from '@pcp/sdk'
+import { PCPConnect } from '@idiomark/sdk'
 
 const pcp = new PCPConnect({
   url: 'https://pcp.io/u/your-brand.pcp',

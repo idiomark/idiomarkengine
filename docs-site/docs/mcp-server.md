@@ -59,13 +59,13 @@ For maximum privacy, use Engine mode with a local LLM like Ollama. Your personal
 ## Installation
 
 ```bash
-npm install @pcp/mcp
+npm install @idiomark/mcp
 ```
 
 Or use directly with npx (no installation required):
 
 ```bash
-npx @pcp/mcp --file ./me.pcp
+npx @idiomark/mcp --file ./me.pcp
 ```
 
 ### Requirements
@@ -80,9 +80,9 @@ npx @pcp/mcp --file ./me.pcp
 The simplest setup - read-only access to personality data with no LLM required:
 
 ```typescript
-import { PCPMCPServer } from '@pcp/mcp'
+import { IdiomarkMCPServer } from '@idiomark/mcp'
 
-const server = new PCPMCPServer({
+const server = new IdiomarkMCPServer({
   pcpFile: './me.pcp'
   // No llm config = Context mode
 })
@@ -95,9 +95,9 @@ await server.start()
 For generative capabilities while keeping data on-device:
 
 ```typescript
-import { PCPMCPServer } from '@pcp/mcp'
+import { IdiomarkMCPServer } from '@idiomark/mcp'
 
-const server = new PCPMCPServer({
+const server = new IdiomarkMCPServer({
   pcpFile: './me.pcp',
   mode: {
     mode: 'engine',
@@ -116,9 +116,9 @@ await server.start()
 For generative capabilities using your own API key:
 
 ```typescript
-import { PCPMCPServer } from '@pcp/mcp'
+import { IdiomarkMCPServer } from '@idiomark/mcp'
 
-const server = new PCPMCPServer({
+const server = new IdiomarkMCPServer({
   pcpFile: './me.pcp',
   mode: {
     mode: 'engine',
@@ -144,16 +144,16 @@ The MCP Server includes a CLI for quick setup and testing.
 
 ```bash
 # Context mode (automatic)
-npx @pcp/mcp --file ./me.pcp
+npx @idiomark/mcp --file ./me.pcp
 
 # Engine mode (local LLM)
-npx @pcp/mcp --file ./me.pcp --llm-type ollama
+npx @idiomark/mcp --file ./me.pcp --llm-type ollama
 
 # Engine mode (API key)
-npx @pcp/mcp --file ./me.pcp --llm-type anthropic --api-key $ANTHROPIC_API_KEY
+npx @idiomark/mcp --file ./me.pcp --llm-type anthropic --api-key $ANTHROPIC_API_KEY
 
 # HTTP transport
-npx @pcp/mcp --file ./me.pcp --transport http --port 3000
+npx @idiomark/mcp --file ./me.pcp --transport http --port 3000
 ```
 
 ### CLI Options
@@ -203,7 +203,7 @@ Add this to your Claude Desktop config file (`~/Library/Application Support/Clau
       "command": "npx",
       "args": [
         "-y",
-        "@pcp/mcp",
+        "@idiomark/mcp",
         "--file",
         "/Users/you/.pcp/me.pcp"
       ]
@@ -223,7 +223,7 @@ For generative capabilities with privacy:
       "command": "npx",
       "args": [
         "-y",
-        "@pcp/mcp",
+        "@idiomark/mcp",
         "--file",
         "/Users/you/.pcp/me.pcp",
         "--llm-type",
@@ -247,7 +247,7 @@ For maximum capability:
       "command": "npx",
       "args": [
         "-y",
-        "@pcp/mcp",
+        "@idiomark/mcp",
         "--file",
         "/Users/you/.pcp/me.pcp",
         "--llm-type",
@@ -271,22 +271,22 @@ For maximum capability:
 
 ## API Reference
 
-### PCPMCPServer Class
+### IdiomarkMCPServer Class
 
 Main server class for creating an MCP server.
 
 #### Constructor
 
 ```typescript
-new PCPMCPServer(config: PCPMCPServerConfig)
+new IdiomarkMCPServer(config: IdiomarkMCPServerConfig)
 ```
 
 #### Configuration Options
 
 ```typescript
-interface PCPMCPServerConfig {
-  // Path to PCP file or PCPFile object
-  pcpFile: string | PCPFile
+interface IdiomarkMCPServerConfig {
+  // Path to PCP file or IdiomarkFile object
+  pcpFile: string | IdiomarkFile
 
   // Transport type (default: 'stdio')
   transport?: 'stdio' | 'http'
@@ -534,7 +534,7 @@ Access personality data directly via MCP resources:
 For non-stdio scenarios, use HTTP transport:
 
 ```typescript
-const server = new PCPMCPServer({
+const server = new IdiomarkMCPServer({
   pcpFile: './me.pcp',
   transport: 'http',
   port: 3000
@@ -567,7 +567,7 @@ await server.start()
 PCP files can be encrypted for additional security. Keys stay local and data never leaves your machine.
 
 ```typescript
-const server = new PCPMCPServer({
+const server = new IdiomarkMCPServer({
   pcpFile: './me.pcp.enc',
   keyProvider: async () => {
     // Return decryption key
@@ -581,7 +581,7 @@ const server = new PCPMCPServer({
 Using cloud LLMs requires explicit consent:
 
 ```bash
-npx @pcp/mcp \
+npx @idiomark/mcp \
   --file ./me.pcp \
   --llm-type anthropic \
   --api-key $ANTHROPIC_API_KEY \
@@ -607,7 +607,7 @@ When using cloud LLMs, you will be warned before data is sent. Only proceed if y
 
 ## Comparison with Similar Tools
 
-| Feature | @pcp/mcp | Context7 | Clueo |
+| Feature | @idiomark/mcp | Context7 | Clueo |
 |---------|----------|----------|-------|
 | **Purpose** | Personality context | Code context | Personality engine |
 | **Data Extraction** | 43+ platforms | Codebases | Manual config |
@@ -619,7 +619,7 @@ When using cloud LLMs, you will be warned before data is sent. Only proceed if y
 ## Architecture
 
 ```
-@pcp/mcp/
+@idiomark/mcp/
 +-- src/
 |   +-- server.ts       # Main MCPServer class
 |   +-- modes/
@@ -658,7 +658,7 @@ When using cloud LLMs, you will be warned before data is sent. Only proceed if y
 Enable verbose logging for debugging:
 
 ```bash
-DEBUG=pcp:* npx @pcp/mcp --file ./me.pcp
+DEBUG=pcp:* npx @idiomark/mcp --file ./me.pcp
 ```
 
 ## Resources

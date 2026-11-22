@@ -19,13 +19,13 @@ PCP adapter for extracting personality data from VRChat user profiles, worlds, a
 ## Installation
 
 ```bash
-npm install @pcp/adapter-vrchat
+npm install @idiomark/adapter-vrchat
 ```
 
 ## Usage
 
 ```typescript
-import { createVRChatAdapter, fetchVRChatUser } from '@pcp/adapter-vrchat'
+import { createVRChatAdapter, fetchVRChatUser } from '@idiomark/adapter-vrchat'
 
 // Basic usage
 const adapter = createVRChatAdapter(process.env.VRCHAT_AUTH_TOKEN)

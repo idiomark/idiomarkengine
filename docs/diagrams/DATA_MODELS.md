@@ -8,7 +8,7 @@ Complete visualization of data structures, types, and their relationships throug
 
 ```mermaid
 graph TB
-    subgraph CoreTypes["@pcp/core/src/"]
+    subgraph CoreTypes["@idiomark/core/src/"]
         Base["types.ts<br/>(Base Types)"]
         Activity["types-activity.ts<br/>(Activity Types)"]
         Behavioral["types-behavioral.ts<br/>(Behavioral Types)"]
@@ -22,8 +22,8 @@ graph TB
     end
 
     subgraph Shared["Shared Types"]
-        SDKTypes["@pcp/sdk/src/types.ts"]
-        API["@pcp/api/src/types/"]
+        SDKTypes["@idiomark/sdk/src/types.ts"]
+        API["@idiomark/api/src/types/"]
     end
 
     Base --> Activity
@@ -49,7 +49,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph PCPFile["PCP File (.pcp)"]
+    subgraph IdiomarkFile["PCP File (.pcp)"]
         Header["Header"]
         HeaderID["id: UUID"]
         HeaderVersion["version: string"]
@@ -565,10 +565,10 @@ sequenceDiagram
 
 | Package | Main Types | Purpose |
 |---------|------------|---------|
-| `@pcp/core` | `Profile`, `Activity`, `Personality` | Core data structures |
-| `@pcp/crystals` | `Wallet`, `Transaction`, `Streak` | Economic layer |
-| `@pcp/sdk` | `SDKConfig`, `SDKResponse` | SDK interfaces |
-| `@pcp/api` | `APIRequest`, `APIResponse` | API contracts |
+| `@idiomark/core` | `Profile`, `Activity`, `Personality` | Core data structures |
+| `@idiomark/crystals` | `Wallet`, `Transaction`, `Streak` | Economic layer |
+| `@idiomark/sdk` | `SDKConfig`, `SDKResponse` | SDK interfaces |
+| `@idiomark/api` | `APIRequest`, `APIResponse` | API contracts |
 | `web/lib` | `MarketplaceItem`, `Bounty` | Frontend types |
 
 ---

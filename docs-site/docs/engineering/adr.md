@@ -671,8 +671,8 @@ const PersonalitySchema = z.object({
 export type Voice = z.infer<typeof VoiceSchema>;
 
 // Validation
-function validatePCPFile(data: unknown): PCPFile {
-  return PCPFileSchema.parse(data);
+function validateIdiomarkFile(data: unknown): IdiomarkFile {
+  return IdiomarkFileSchema.parse(data);
 }
 ```
 
@@ -686,7 +686,7 @@ const githubUser = GitHubUserSchema.parse(response.json());
 const analysis = PersonalityAnalysisSchema.parse(llmResponse);
 
 // Validate PCP files
-const pcpFile = PCPFileSchema.parse(rawFile);
+const pcpFile = IdiomarkFileSchema.parse(rawFile);
 ```
 
 ### Consequences
@@ -1100,7 +1100,7 @@ class AdapterRegistry {
     {
       "name": "github",
       "version": "1.0.0",
-      "package": "@pcp/adapter-github",
+      "package": "@idiomark/adapter-github",
       "className": "GitHubAdapter",
       "category": "development",
       "platform": "github.com",
@@ -1145,7 +1145,7 @@ class AdapterRegistry {
 #### Direct Import
 
 ```typescript
-import { GitHubAdapter } from '@pcp/adapter-github';
+import { GitHubAdapter } from '@idiomark/adapter-github';
 const adapter = new GitHubAdapter({ token });
 ```
 
@@ -1194,7 +1194,7 @@ PCP files represent personality profiles. Users may:
 Add optional **digital signature** field to PCP file format:
 
 ```typescript
-interface PCPFile {
+interface IdiomarkFile {
   pcp: string;              // "1.0.0"
   id: string;               // "pcp_abc123..."
   created: string;           // ISO timestamp
@@ -1210,7 +1210,7 @@ interface PCPFile {
 ```typescript
 import { createSign, createVerify } from 'crypto';
 
-function signPCPFile(pcpFile: PCPFile, privateKey: string): string {
+function signIdiomarkFile(pcpFile: IdiomarkFile, privateKey: string): string {
   // Create canonical representation
   const canonical = JSON.stringify({
     pcp: pcpFile.pcp,
@@ -1228,7 +1228,7 @@ function signPCPFile(pcpFile: PCPFile, privateKey: string): string {
   return sign.sign(privateKey, 'base64');
 }
 
-function verifyPCPFile(pcpFile: PCPFile, publicKey: string): boolean {
+function verifyIdiomarkFile(pcpFile: IdiomarkFile, publicKey: string): boolean {
   if (!pcpFile.signature) {
     return false; // No signature
   }
@@ -1337,7 +1337,7 @@ Implement reproducible builds with deterministic configuration and cryptographic
 1. Deterministic `tsup` and TypeScript configuration
 2. Build manifest with SHA-256 hashes of all artifacts
 3. SLSA attestations via GitHub Actions
-4. CLI verification command (`pcp verify @pcp/core`)
+4. CLI verification command (`pcp verify @idiomark/core`)
 
 ### Implementation
 

@@ -38,7 +38,7 @@ cd packages/adapters/myplatform
 # package.json
 cat > package.json << 'EOF'
 {
-  "name": "@pcp/adapter-myplatform",
+  "name": "@idiomark/adapter-myplatform",
   "version": "1.0.0",
   "description": "MyPlatform adapter for PCP extraction",
   "main": "./dist/index.js",
@@ -48,7 +48,7 @@ cat > package.json << 'EOF'
     "dev": "tsup --watch"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*"
+    "@idiomark/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.3",
@@ -62,7 +62,7 @@ EOF
 
 ```typescript
 // src/index.ts
-import type { PlatformAdapter, NormalizedContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent } from '@idiomark/core'
 
 export interface MyPlatformAuth {
   accessToken: string
@@ -145,10 +145,10 @@ export class MyPlatformAdapter implements PlatformAdapter {
 
 ```typescript
 // In your app or CLI
-import { PCPExtractor } from '@pcp/core'
-import { MyPlatformAdapter } from '@pcp/adapter-myplatform'
+import { IdiomarkExtractor } from '@idiomark/core'
+import { MyPlatformAdapter } from '@idiomark/adapter-myplatform'
 
-const extractor = new PCPExtractor({
+const extractor = new IdiomarkExtractor({
   sources: ['myplatform'],
   sampleSize: 1000
 })
@@ -407,7 +407,7 @@ pnpm install
 
 When contributing a new adapter to PCP:
 
-1. Follow the naming convention: `@pcp/adapter-{platform}`
+1. Follow the naming convention: `@idiomark/adapter-{platform}`
 2. Include tests and documentation
 3. Handle rate limits gracefully
 4. Support error recovery

@@ -208,7 +208,7 @@ const prompt = buildPrompt(
 class CachedPromptBuilder {
   private cache = new Map<string, string>()
 
-  build(pcpFile: PCPFileV2, message: string): string {
+  build(pcpFile: IdiomarkFileV2, message: string): string {
     const cacheKey = this.getCacheKey(pcpFile)
 
     // Reuse cached personality section
@@ -223,7 +223,7 @@ class CachedPromptBuilder {
     return `${personalitySection}\n\nUser: ${message}\nResponse:`
   }
 
-  private getCacheKey(file: PCPFileV2): string {
+  private getCacheKey(file: IdiomarkFileV2): string {
     // Hash of personality_v2 structure
     return JSON.stringify(file.personality_v2)
   }
@@ -427,7 +427,7 @@ export class PerformanceBenchmark {
     const start = performance.now()
 
     for (let i = 0; i < iterations; i++) {
-      buildResponsePromptFromPCPFile(pcpFile, 'test message')
+      buildResponsePromptFromIdiomarkFile(pcpFile, 'test message')
     }
 
     const duration = performance.now() - start

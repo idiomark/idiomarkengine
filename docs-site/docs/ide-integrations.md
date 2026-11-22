@@ -38,7 +38,7 @@ PCPD (PCP for Developers) is an extension of the PCP protocol specifically desig
 
 ## GitHub Copilot Integration
 
-The `@pcp/copilot-integration` package provides integration with GitHub Copilot in VS Code.
+The `@idiomark/copilot-integration` package provides integration with GitHub Copilot in VS Code.
 
 ### Installation
 
@@ -57,7 +57,7 @@ First, create your developer profile using the PCP CLI:
 
 ```bash
 # Analyze your codebase to generate a PCPD profile
-npx @pcp/core analyze-code ./src --format=pcpd > my-developer-profile.pcpd.json
+npx @idiomark/core analyze-code ./src --format=pcpd > my-developer-profile.pcpd.json
 ```
 
 #### 2. Set Up Environment
@@ -83,7 +83,7 @@ Add to your `.vscode/settings.json`:
 ### Programmatic Usage
 
 ```typescript
-import { createCopilotIntegration, COPILOT_LIMITATIONS } from '@pcp/copilot-integration'
+import { createCopilotIntegration, COPILOT_LIMITATIONS } from '@idiomark/copilot-integration'
 
 // Initialize integration
 const integration = createCopilotIntegration({
@@ -207,7 +207,7 @@ Generate VS Code snippets matching your style:
 
 ## Cursor AI Integration
 
-The `@pcp/cursor-integration` package provides integration with Cursor AI editor.
+The `@idiomark/cursor-integration` package provides integration with Cursor AI editor.
 
 ### Installation
 
@@ -224,7 +224,7 @@ npm run build
 
 ```bash
 # Analyze your codebase to generate a PCPD profile
-npx @pcp/core analyze-code ./src --format=pcpd > my-developer-profile.pcpd.json
+npx @idiomark/core analyze-code ./src --format=pcpd > my-developer-profile.pcpd.json
 ```
 
 #### 2. Set Environment Variable
@@ -243,7 +243,7 @@ cursor .
 import {
   initCursorIntegration,
   createCursorIntegration
-} from '@pcp/cursor-integration'
+} from '@idiomark/cursor-integration'
 
 // Initialize with environment-based profile
 const result = await initCursorIntegration()
@@ -431,13 +431,13 @@ const requiredFields = {
 
 ```bash
 # Analyze your local codebase
-npx @pcp/core analyze-code ./src --format=pcpd > profile.pcpd.json
+npx @idiomark/core analyze-code ./src --format=pcpd > profile.pcpd.json
 
 # Analyze specific files
-npx @pcp/core analyze-code ./src/components/*.tsx --format=pcpd
+npx @idiomark/core analyze-code ./src/components/*.tsx --format=pcpd
 
 # Analyze with sample size limit
-npx @pcp/core analyze-code ./src --samples=50 --format=pcpd
+npx @idiomark/core analyze-code ./src --samples=50 --format=pcpd
 ```
 
 ### Manual Creation
@@ -609,7 +609,7 @@ import {
   createCopilotIntegration,
   COPILOT_LIMITATIONS,
   COPILOT_WORKAROUNDS
-} from '@pcp/copilot-integration'
+} from '@idiomark/copilot-integration'
 
 // Types
 interface CopilotIntegrationOptions {
@@ -638,7 +638,7 @@ integration.dispose()
 import {
   createCursorIntegration,
   initCursorIntegration
-} from '@pcp/cursor-integration'
+} from '@idiomark/cursor-integration'
 
 // Types
 interface CursorIntegrationOptions {

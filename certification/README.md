@@ -269,7 +269,7 @@ Once approved:
 
 | Implementation | Language | Level | Version | Repository |
 |---------------|----------|-------|---------|------------|
-| @pcp/core | TypeScript | Official | 1.0.0 | [GitHub](https://github.com/pcp-protocol/pcp-protocol) |
+| @idiomark/core | TypeScript | Official | 1.0.0 | [GitHub](https://github.com/pcp-protocol/pcp-protocol) |
 
 ### Community Implementations
 

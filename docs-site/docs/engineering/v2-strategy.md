@@ -17,7 +17,7 @@ This is how you ship: **stable product + beta experiments simultaneously**.
 ### PCP File Structure
 
 ```typescript
-interface PCPFile {
+interface IdiomarkFile {
   pcp: string              // "1.0.0" or "2.0.0-beta"
   personality: Personality  // V1 core (always present)
   personality_v2?: PersonalityV2  // V2 experimental (optional)
@@ -35,7 +35,7 @@ interface PCPFile {
 
 ```typescript
 // Readers/generators automatically use V2 if available, fall back to V1
-export function buildResponsePromptFromPCPFile(pcpFile, message, options) {
+export function buildResponsePromptFromIdiomarkFile(pcpFile, message, options) {
   const personality = pcpFile.personality_v2 || pcpFile.personality
   return pcpFile.personality_v2
     ? buildResponsePromptV2(pcpFile.personality_v2, message, options)
@@ -181,7 +181,7 @@ This is how you **iterate without breaking**.
 ### For Users
 
 ```typescript
-import { PCPReader, loadReader } from '@pcp/core'
+import { IdiomarkReader, loadReader } from '@idiomark/core'
 
 // Load a PCP file - automatically uses V2 if available
 const reader = await loadReader('./my-personality.pcp.json')
@@ -197,10 +197,10 @@ const response = await reader.respond("What's your opinion?")
 ### For Developers
 
 ```typescript
-import { buildResponsePromptFromPCPFile } from '@pcp/core'
+import { buildResponsePromptFromIdiomarkFile } from '@idiomark/core'
 
 // Automatically uses V2 or falls back to V1
-const prompt = buildResponsePromptFromPCPFile(pcpFile, userMessage, {
+const prompt = buildResponsePromptFromIdiomarkFile(pcpFile, userMessage, {
   userName: 'User',
   task: 'Answer the question'
 })

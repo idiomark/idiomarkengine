@@ -72,7 +72,7 @@ Before starting, check if an adapter already exists:
 
 ```bash
 # List all adapters
-pnpm ls --filter @pcp/adapter-*
+pnpm ls --filter @idiomark/adapter-*
 
 # Or check the adapters directory
 ls packages/adapters/
@@ -157,7 +157,7 @@ packages/adapters/myplatform/
 
 ```json
 {
-  "name": "@pcp/adapter-myplatform",
+  "name": "@idiomark/adapter-myplatform",
   "version": "1.0.0",
   "description": "MyPlatform adapter for PCP extraction",
   "main": "./dist/index.js",
@@ -178,10 +178,10 @@ packages/adapters/myplatform/
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*"
+    "@idiomark/core": "workspace:*"
   },
   "devDependencies": {
-    "@pcp/tsconfig": "workspace:*",
+    "@idiomark/tsconfig": "workspace:*",
     "typescript": "^5.7.3",
     "tsup": "^8.4.0",
     "vitest": "^2.0.0",
@@ -201,7 +201,7 @@ import type {
   NormalizedContent,
   RawContent,
   FetchOptions
-} from '@pcp/core'
+} from '@idiomark/core'
 
 export interface MyPlatformAuth {
   accessToken: string
@@ -680,7 +680,7 @@ Maintainers will check:
 
 ### Best Practices
 
-1. **Use the shared rate limiter** from `@pcp/core`
+1. **Use the shared rate limiter** from `@idiomark/core`
 2. **Follow the adapter template** structure
 3. **Add JSDoc comments** for all public methods
 4. **Provide example output** in README
@@ -690,8 +690,8 @@ Maintainers will check:
 
 ### Example Good Adapters
 
-- [`@pcp/adapter-github`](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters/github) - OAuth 2.0, pagination, comprehensive types
-- [`@pcp/adapter-twitter`](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters/twitter) - Rate limiting, error handling, caching
+- [`@idiomark/adapter-github`](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters/github) - OAuth 2.0, pagination, comprehensive types
+- [`@idiomark/adapter-twitter`](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/adapters/twitter) - Rate limiting, error handling, caching
 
 ## Getting Help
 

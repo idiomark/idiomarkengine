@@ -26,10 +26,10 @@ You can verify with: `node --version && pnpm --version`
 
 ```bash
 # Install the CLI globally
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Or use with pnpm
-pnpm add -g @pcp/cli
+pnpm add -g @idiomark/cli
 ```
 
 ## Your First PCP File
@@ -117,11 +117,11 @@ mkdir my-pcp-app && cd my-pcp-app
 pnpm init
 
 # Install the SDK
-pnpm add @pcp/sdk
+pnpm add @idiomark/sdk
 
 # Create index.js
 cat > index.js << 'EOF'
-import { PCPClient } from '@pcp/sdk'
+import { PCPClient } from '@idiomark/sdk'
 
 const client = new PCPClient()
 
@@ -148,18 +148,18 @@ node index.js
 
 :::warning Quick Fixes for Common Errors
 If something goes wrong, here are the most likely solutions:
-- **Command not found**: Install globally with `npm install -g @pcp/cli` or use `npx @pcp/cli`
+- **Command not found**: Install globally with `npm install -g @idiomark/cli` or use `npx @idiomark/cli`
 - **Module errors**: Run `pnpm install` from the monorepo root to link workspaces
 - **Validation failures**: Use `pcp validate --strict` for detailed error messages
 - **Port conflicts**: If port 3000 is in use, specify another: `pcp serve demo.pcp -p 3001`
 :::
 
 ### "pcp: command not found"
-- Make sure you installed globally: `npm install -g @pcp/cli`
+- Make sure you installed globally: `npm install -g @idiomark/cli`
 - Check your PATH is set up correctly
 - Try `npx pcp` instead
 
-### "Cannot find module '@pcp/core'"
+### "Cannot find module '@idiomark/core'"
 - Make sure you're in the monorepo root
 - Run `pnpm install` to link workspaces
 

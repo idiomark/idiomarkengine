@@ -5,7 +5,7 @@ Complete reference for all PCP CLI commands.
 ## Installation
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 ```
 
 ## Commands

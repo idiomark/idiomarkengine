@@ -19,7 +19,7 @@ These privacy features ensure:
 
 ### The Problem
 
-You download `@pcp/core` from npm. The code on GitHub looks safe. But...
+You download `@idiomark/core` from npm. The code on GitHub looks safe. But...
 
 **How do you know the npm package was actually built from that GitHub code?**
 
@@ -57,14 +57,14 @@ Our Published ─fingerprint─> Hash B
 
 ```bash
 # Verify a specific package
-pcp verify @pcp/core
+pcp verify @idiomark/core
 
 # Output:
 # 🔍 Verifying package integrity...
-#    Package: @pcp/core
+#    Package: @idiomark/core
 #
 #    Fetching published manifest...
-# ✅ @pcp/core v1.0.0 verified
+# ✅ @idiomark/core v1.0.0 verified
 #    12 files match published fingerprints
 ```
 
@@ -72,10 +72,10 @@ pcp verify @pcp/core
 
 ```bash
 # Verify with detailed file listing
-pcp verify @pcp/core --verbose
+pcp verify @idiomark/core --verbose
 
 # Output:
-# ✅ @pcp/core v1.0.0 verified
+# ✅ @idiomark/core v1.0.0 verified
 #    12 files match published fingerprints
 #
 #    Files verified:
@@ -86,20 +86,20 @@ pcp verify @pcp/core --verbose
 #    ... and 8 more
 
 # Verify multiple packages
-pcp verify @pcp/sdk
-pcp verify @pcp/sync
+pcp verify @idiomark/sdk
+pcp verify @idiomark/sync
 
 # For development: verify against local build
-pcp verify @pcp/core --local
+pcp verify @idiomark/core --local
 ```
 
 #### What Happens When Verification Fails
 
 ```bash
-pcp verify @pcp/core
+pcp verify @idiomark/core
 
 # Output:
-# ❌ @pcp/core v1.0.0 FAILED
+# ❌ @idiomark/core v1.0.0 FAILED
 #
 #    Mismatched files:
 #    ✗ index.mjs (hash mismatch)
@@ -299,7 +299,7 @@ PCP Sync now includes end-to-end encrypted synchronization with forward secrecy.
 ### Setting Up a Secure Session
 
 ```typescript
-import { SecureSyncSession } from '@pcp/sync'
+import { SecureSyncSession } from '@idiomark/sync'
 
 // Alice (initiator) creates an offer
 const aliceSession = new SecureSyncSession()

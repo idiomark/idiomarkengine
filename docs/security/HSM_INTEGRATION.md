@@ -32,7 +32,7 @@ SOFTHSM2_MODULE=/usr/lib/libykcs11.so
 ```
 
 ```typescript
-import { createKeyProvider } from '@pcp/core/crypto/key-provider'
+import { createKeyProvider } from '@idiomark/core/crypto/key-provider'
 
 const provider = await createKeyProvider()
 const key = await provider.generateKey('ed25519', ['sign', 'verify'])
@@ -251,7 +251,7 @@ az keyvault key create \
 ### Basic Usage
 
 ```typescript
-import { createKeyProvider } from '@pcp/core/crypto/key-provider'
+import { createKeyProvider } from '@idiomark/core/crypto/key-provider'
 
 // Create provider (uses PCP_KEY_PROVIDER env var)
 const provider = await createKeyProvider()
@@ -309,7 +309,7 @@ console.log('Decrypted:', new TextDecoder().decode(decrypted))
 Migrate keys from software to HSM:
 
 ```typescript
-import { migrateToHSM, createMigrationPlan } from '@pcp/core/crypto/key-provider'
+import { migrateToHSM, createMigrationPlan } from '@idiomark/core/crypto/key-provider'
 
 // Plan migration first
 const plan = await createMigrationPlan(softwareProvider, hsmProvider)

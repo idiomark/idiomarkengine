@@ -284,7 +284,7 @@ curl -X POST http://localhost:3000/generate \
 #### SDK Method (JavaScript)
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 const client = new PCPClient({
   apiKey: process.env.OPENAI_API_KEY,
@@ -342,7 +342,7 @@ Yes. PCP works as a **system prompt overlay**:
 const systemPrompt = "You are a helpful coding assistant.";
 
 // PCP-enhanced
-const pcpPrompt = generatePCPPrompt(myPCPFile);
+const pcpPrompt = generatePCPPrompt(myIdiomarkFile);
 const combinedPrompt = `${systemPrompt}\n\n${pcpPrompt}`;
 ```
 
@@ -351,7 +351,7 @@ The PCP personality augments rather than replaces your instructions.
 ### How do I integrate PCP into my application?
 
 1. **CLI** - Use the `pcp serve` command for local development
-2. **SDK** - Install `@pcp/sdk` (JavaScript) or `pcp-sdk` (Python)
+2. **SDK** - Install `@idiomark/sdk` (JavaScript) or `pcp-sdk` (Python)
 3. **API** - Use the hosted Inference API for production
 4. **Custom** - Implement the protocol directly (see [spec.md](spec.md))
 
@@ -362,7 +362,7 @@ Yes. PCP is ideal for agent systems:
 ```typescript
 // AutoGPT example
 const agent = new AutoGPT({
-  personality: loadPCPFile("./brand-voice.pcp"),
+  personality: loadIdiomarkFile("./brand-voice.pcp"),
   // Agent will communicate in brand voice
 });
 ```
@@ -373,7 +373,7 @@ Yes. Blend multiple `.pcp` files:
 
 ```typescript
 const blended = blendPersonalities(
-  [loadPCPFile("./primary.pcp"), loadPCPFile("./secondary.pcp")],
+  [loadIdiomarkFile("./primary.pcp"), loadIdiomarkFile("./secondary.pcp")],
   {
     weights: [0.7, 0.3], // 70% primary, 30% secondary
   },
@@ -451,17 +451,17 @@ Areas needing contribution:
 
 ```bash
 # Reinstall globally
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Or use npx (no install needed)
-npx @pcp/cli extract --twitter
+npx @idiomark/cli extract --twitter
 
 # Verify installation
 which pcp  # Unix/Linux/Mac
 where pcp  # Windows
 ```
 
-### "Cannot find module '@pcp/core'"
+### "Cannot find module '@idiomark/core'"
 
 **Cause:** Workspace linking issue in monorepo
 
@@ -475,7 +475,7 @@ pnpm install
 pnpm build
 
 # Verify links
-pnpm --filter @pcp/cli exec pcp --version
+pnpm --filter @idiomark/cli exec pcp --version
 ```
 
 ### "OAuth authorization failed"

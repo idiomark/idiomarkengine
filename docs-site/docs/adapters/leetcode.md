@@ -3,14 +3,14 @@ title: Leetcode
 sidebar_label: Leetcode
 ---
 
-# @pcp/adapter-leetcode
+# @idiomark/adapter-leetcode
 
 LeetCode adapter for PCP extraction. Fetches solved problems via GraphQL API.
 
 ## Usage
 
 ```typescript
-import { LeetcodeAdapter } from '@pcp/adapter-leetcode'
+import { LeetcodeAdapter } from '@idiomark/adapter-leetcode'
 
 const adapter = new LeetcodeAdapter({
   username: 'username'

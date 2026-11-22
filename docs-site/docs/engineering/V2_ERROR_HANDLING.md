@@ -201,13 +201,13 @@ async function extractBigFiveSafe(
 
 ```typescript
 function buildPromptWithFallback(
-  pcpFile: PCPFile,
+  pcpFile: IdiomarkFile,
   message: string,
   options: PromptOptions
 ): string {
   try {
     // Try V2-aware builder
-    return buildResponsePromptFromPCPFile(pcpFile, message, options)
+    return buildResponsePromptFromIdiomarkFile(pcpFile, message, options)
   } catch (error) {
     logger.warn('V2 prompt builder failed, using V1', {
       error: error.message
@@ -449,7 +449,7 @@ describe('V2 Error Handling', () => {
       personality_v2: { big_five: "not an object" }  // Invalid
     }
 
-    const reader = new PCPReader(badPCP)
+    const reader = new IdiomarkReader(badPCP)
 
     // Should not crash
     expect(reader.hasV2Data()).toBe(false)

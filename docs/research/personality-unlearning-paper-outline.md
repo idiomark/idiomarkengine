@@ -351,7 +351,7 @@ Tier 4: Exact Unlearning (Training-Time Design)
 ```python
 async def approximate_unlearning(
     model: LLM,
-    user_pcp_file: PCPFile,
+    user_pcp_file: IdiomarkFile,
     learning_rate: float = 0.001,
     max_iterations: int = 100
 ) -> UnlearningResult:
@@ -550,7 +550,7 @@ FS = 0.0 → No deletion occurred
 def calculate_forgettability_score(
     model_before: LLM,
     model_after: LLM,
-    user_pcp: PCPFile,
+    user_pcp: IdiomarkFile,
     test_prompts: List[str] = None
 ) -> float:
 
@@ -776,7 +776,7 @@ PCP becomes: The standard for privacy-respecting AI
 
 **Developer experience:**
 ```typescript
-import { PCP } from '@pcp/sdk'
+import { PCP } from '@idiomark/sdk'
 
 // User grants access
 const user = await PCP.connect(userWallet)

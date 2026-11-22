@@ -1587,7 +1587,7 @@ registry.register({
 await registry.loadFromDirectory('./adapters')
 
 // Load from npm packages
-await registry.loadFromPackages(['@pcp/adapter-*'])
+await registry.loadFromPackages(['@idiomark/adapter-*'])
 
 // List all adapters
 const allAdapters = registry.list()
@@ -1720,7 +1720,7 @@ async function generateCodeAdapter(
   await fs.writeJson(
     path.join(dir, 'package.json'),
     {
-      name: `@pcp/adapter-${adapterName}`,
+      name: `@idiomark/adapter-${adapterName}`,
       version: '1.0.0',
       description: `${adapterName} adapter for PCP extraction`,
       main: './dist/index.js',
@@ -1732,7 +1732,7 @@ async function generateCodeAdapter(
         lint: 'eslint src/'
       },
       dependencies: {
-        '@pcp/core': 'workspace:*'
+        '@idiomark/core': 'workspace:*'
       },
       devDependencies: {
         typescript: '^5.7.3',
@@ -1837,10 +1837,10 @@ import type {
   NormalizedContent,
   FetchOptions,
   RawContent
-} from '@pcp/core'
+} from '@idiomark/core'
 
 import type { ${toPascalCase(name)}Auth, ${toPascalCase(name)}Post } from './types'
-${options.template === 'rest' || options.template === undefined ? `import { RESTAdapterTemplate } from '@pcp/core/adapters'` : ''}
+${options.template === 'rest' || options.template === undefined ? `import { RESTAdapterTemplate } from '@idiomark/core/adapters'` : ''}
 
 export type { ${toPascalCase(name)}Auth, ${toPascalCase(name)}Post }
 export { ${className} }
@@ -1974,13 +1974,13 @@ PCP adapter for ${name}.
 ## Installation
 
 \`\`\`bash
-npm install @pcp/adapter-${name}
+npm install @idiomark/adapter-${name}
 \`\`\`
 
 ## Usage
 
 \`\`\`\`typescript
-import { ${toPascalCase(name)}Adapter } from '@pcp/adapter-${name}'
+import { ${toPascalCase(name)}Adapter } from '@idiomark/adapter-${name}'
 
 const adapter = new ${toPascalCase(name)}Adapter({
 ${getAuthExample(options.auth)}
@@ -2305,7 +2305,7 @@ export async function benchmarkAdapter(
 // packages/adapters/twitter/src/__tests__/adapter.test.ts
 import { describe, it, expect } from 'vitest'
 import { TwitterAdapter } from '../index'
-import { createAdapterTestSuite, MockServer } from '@pcp/core/testing'
+import { createAdapterTestSuite, MockServer } from '@idiomark/core/testing'
 
 describe('TwitterAdapter', () => {
   createAdapterTestSuite({
@@ -2593,7 +2593,7 @@ export class TwitterAdapter extends RESTAdapterTemplate {
 ### Example 1: Simple REST API Adapter
 
 ```typescript
-import { RESTAdapterTemplate } from '@pcp/core/adapters'
+import { RESTAdapterTemplate } from '@idiomark/core/adapters'
 
 export class ProductHuntAdapter extends RESTAdapterTemplate {
   protected baseURL = 'https://api.producthunt.com/v2'
@@ -2693,10 +2693,10 @@ extraction:
 ### Example 3: Using Multiple Adapters
 
 ```typescript
-import { AdapterRegistry } from '@pcp/core/adapters'
-import { GitHubAdapter } from '@pcp/adapter-github'
-import { TwitterAdapter } from '@pcp/adapter-twitter'
-import { RedditAdapter } from '@pcp/adapter-reddit'
+import { AdapterRegistry } from '@idiomark/core/adapters'
+import { GitHubAdapter } from '@idiomark/adapter-github'
+import { TwitterAdapter } from '@idiomark/adapter-twitter'
+import { RedditAdapter } from '@idiomark/adapter-reddit'
 
 // Create registry
 const registry = new AdapterRegistry()
@@ -2730,7 +2730,7 @@ const allContent = [
 ]
 
 // Extract personality
-const extractor = new PCPExtractor({
+const extractor = new IdiomarkExtractor({
   sources: ['github', 'twitter', 'reddit'],
   sampleSize: allContent.length
 })

@@ -255,8 +255,8 @@ Before filing, your lawyer should search for:
 **Products/Services:**
 
 1. **Class 9 (Software):**
-   - PCP SDK (@pcp/sdk) — Developer library for integrating PCP
-   - PCP CLI (@pcp/cli) — Command-line interface for managing claims
+   - PCP SDK (@idiomark/sdk) — Developer library for integrating PCP
+   - PCP CLI (@idiomark/cli) — Command-line interface for managing claims
    - Browser extension — For injecting personalities into AI platforms
    - Mobile apps (future) — For managing claims on mobile devices
 

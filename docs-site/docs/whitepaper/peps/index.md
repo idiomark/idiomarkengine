@@ -98,8 +98,8 @@ These PEPs provide guidelines and best practices:
 **Example:**
 
 ```typescript
-import { validatePCP } from "@pcp/validator";
-import { validatePCPD } from "@pcp/pcpd";
+import { validatePCP } from "@idiomark/validator";
+import { validatePCPD } from "@idiomark/pcpd";
 
 const profile = JSON.parse(pcpFile);
 

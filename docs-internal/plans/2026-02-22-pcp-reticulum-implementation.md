@@ -13,8 +13,8 @@
 
 ```typescript
 // Serialize PCP claims into Reticulum packets
-export function pcpToReticulum(claim: PCPFile): Uint8Array
-export function reticulumToPCP(data: Uint8Array): PCPFile
+export function pcpToReticulum(claim: IdiomarkFile): Uint8Array
+export function reticulumToPCP(data: Uint8Array): IdiomarkFile
 ```
 
 **Acceptance:**
@@ -54,7 +54,7 @@ export class RadioManager {
 ```typescript
 export class ClaimCache {
   get(claimId: string): CachedClaim | null
-  set(claim: PCPFile, ttl: number): void
+  set(claim: IdiomarkFile, ttl: number): void
   checkRevocation(claimId: string): boolean
   sync(packets: SyncPacket[]): void
 }
@@ -93,7 +93,7 @@ export const CONSISTENCY_LEVELS = {
 ```typescript
 export class FederatedIssuer {
   // Local commanders can issue limited-scope claims
-  issueTacticalClaim(subject: string, scope: TacticalScope): PCPFile
+  issueTacticalClaim(subject: string, scope: TacticalScope): IdiomarkFile
   revoke(claimId: string): RevocationProof
   syncWithCentral(): Promise<void>
 }
@@ -130,7 +130,7 @@ export class IssuerRegistry {
 
 ```typescript
 export function verifyOffline(
-  claim: PCPFile,
+  claim: IdiomarkFile,
   cache: ClaimCache
 ): VerificationResult {
   // 1. Check cache for proof
@@ -246,9 +246,9 @@ pcp-protocol/
 - `circom` - ZK-SNARK circuits
 
 ### Internal
-- `@pcp/core` - Base PCP types
+- `@idiomark/core` - Base PCP types
 - `@pcp/crypto` - ZK proof utilities
-- `@pcp/sdk` - Existing SDK functions
+- `@idiomark/sdk` - Existing SDK functions
 
 ---
 

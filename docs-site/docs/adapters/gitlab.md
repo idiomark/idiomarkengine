@@ -3,7 +3,7 @@ title: Gitlab
 sidebar_label: Gitlab
 ---
 
-# @pcp/adapter-gitlab
+# @idiomark/adapter-gitlab
 
 GitLab adapter for PCP extraction.
 
@@ -39,7 +39,7 @@ The adapter automatically handles rate limiting by:
 ## Usage
 
 ```typescript
-import { GitLabAdapter } from '@pcp/adapter-gitlab'
+import { GitLabAdapter } from '@idiomark/adapter-gitlab'
 
 const adapter = new GitLabAdapter({
   token: 'your_gitlab_token',

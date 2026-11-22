@@ -258,7 +258,7 @@ We believe personality unlearning will transition from "academic curiosity" to "
 **Developer experience:**
 
 ```typescript
-import { PCP } from '@pcp/sdk'
+import { PCP } from '@idiomark/sdk'
 
 // User creates personality
 const user = await PCP.create({ source: 'writing_samples' })

@@ -6,18 +6,18 @@ description: Zero-knowledge proof generation using Groth16 ZK-SNARKs
 
 # ZK Proof Engine
 
-`@pcp/zk-proof-engine` provides zero-knowledge proof generation and verification using Groth16 ZK-SNARKs. Prove identity claims without revealing private data.
+`@idiomark/zk-proof-engine` provides zero-knowledge proof generation and verification using Groth16 ZK-SNARKs. Prove identity claims without revealing private data.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/zk-proof-engine
+pnpm add @idiomark/zk-proof-engine
 ```
 
 ## Quick Start
 
 ```typescript
-import { createProofGenerator } from "@pcp/zk-proof-engine";
+import { createProofGenerator } from "@idiomark/zk-proof-engine";
 
 const generator = createProofGenerator();
 
@@ -47,7 +47,7 @@ console.log(valid); // true
 Main class for generating and verifying proofs:
 
 ```typescript
-import { ZKProofGenerator, MockProofStorage } from "@pcp/zk-proof-engine";
+import { ZKProofGenerator, MockProofStorage } from "@idiomark/zk-proof-engine";
 
 const storage = new MockProofStorage();
 const generator = new ZKProofGenerator(storage);
@@ -121,7 +121,7 @@ interface ZKProof {
 ## Utilities
 
 ```typescript
-import { hash, randomEntropy } from "@pcp/zk-proof-engine";
+import { hash, randomEntropy } from "@idiomark/zk-proof-engine";
 
 // Cryptographic hash
 const h = hash("input-data");
@@ -142,7 +142,7 @@ The engine uses typed error codes:
 | `VERIFICATION_FAILED`     | Proof verification failed              |
 
 ```typescript
-import { errorCodes, ZKProofError } from "@pcp/zk-proof-engine";
+import { errorCodes, ZKProofError } from "@idiomark/zk-proof-engine";
 
 try {
   await generator.generateProof(request);

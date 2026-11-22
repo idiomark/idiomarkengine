@@ -375,7 +375,7 @@ export function buildResponsePromptV1_1(
 
 ```typescript
 // packages/core/src/migration/v1-to-v1.1.ts
-export function migrateV1ToV1_1(pcpV1: PCPFile): PCPFileV1_1 {
+export function migrateV1ToV1_1(pcpV1: IdiomarkFile): IdiomarkFileV1_1 {
   // If file already has personality_v2, copy graduated fields
   if ('personality_v2' in pcpV1 && pcpV1.personality_v2) {
     return {
@@ -425,7 +425,7 @@ Existing PCP files work unchanged. To use new features:
 
 ```typescript
 // New V1.1 personality interface
-import type { PersonalityV1_1 } from '@pcp/core'
+import type { PersonalityV1_1 } from '@idiomark/core'
 
 const personality: PersonalityV1_1 = {
   // V1 fields

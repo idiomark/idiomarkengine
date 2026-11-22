@@ -133,7 +133,7 @@ Personality:
 #### 1. Install the CLI
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 ```
 
 #### 2. Configure Authentication
@@ -285,17 +285,17 @@ curl -X POST http://localhost:3000/generate \
 #### Installation
 
 ```bash
-npm install @pcp/sdk
+npm install @idiomark/sdk
 # or
-pnpm add @pcp/sdk
+pnpm add @idiomark/sdk
 # or
-yarn add @pcp/sdk
+yarn add @idiomark/sdk
 ```
 
 #### Basic Usage
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 // Initialize the client
 const client = new PCPClient({
@@ -327,7 +327,7 @@ PCP_MODEL=gpt-4
 Then use in your code:
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 const client = new PCPClient(); // Uses env vars
 ```
@@ -335,7 +335,7 @@ const client = new PCPClient(); // Uses env vars
 #### Chatbot Implementation
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 import personality from "./brand-personality.pcp";
 
 const client = new PCPClient();
@@ -357,7 +357,7 @@ console.log(await chat("What's your return policy?"));
 #### Customer Service Bot
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 const client = new PCPClient({
   model: "gpt-4",
@@ -380,11 +380,11 @@ async function customerService(query: string): Promise<string> {
 #### Content Generator
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 async function generateTweet(
   topic: string,
-  personality: PCPFile,
+  personality: IdiomarkFile,
 ): Promise<string> {
   const result = await client.generate({
     message: `Write a tweet about ${topic}`,
@@ -400,7 +400,7 @@ async function generateTweet(
 #### Multiple Personalities
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 const client = new PCPClient();
 
@@ -427,7 +427,7 @@ async function respond(message: string, tone: string): Promise<string> {
 Create `app/api/chat/route.ts`:
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 import personality from "@/lib/brand-personality.pcp";
 
 const client = new PCPClient();
@@ -448,7 +448,7 @@ export async function POST(req: Request) {
 
 ```typescript
 import express from "express";
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 const app = express();
 const client = new PCPClient();
@@ -469,7 +469,7 @@ app.post("/chat", async (req, res) => {
 #### Error Handling
 
 ```typescript
-import { PCPClient, PCPError } from "@pcp/sdk";
+import { PCPClient, PCPError } from "@idiomark/sdk";
 
 const client = new PCPClient();
 
@@ -778,7 +778,7 @@ pcp extract --reddit --include-comments -o me.pcp
 ### Custom Adapter Implementation
 
 ```typescript
-import { PlatformAdapter, NormalizedContent } from "@pcp/core";
+import { PlatformAdapter, NormalizedContent } from "@idiomark/core";
 
 interface LinkedInAuth {
   accessToken: string;
@@ -846,9 +846,9 @@ export class LinkedInAdapter implements PlatformAdapter {
 }
 
 // Usage
-import { PCPExtractor } from "@pcp/core";
+import { IdiomarkExtractor } from "@idiomark/core";
 
-const extractor = new PCPExtractor({
+const extractor = new IdiomarkExtractor({
   sources: ["linkedin"],
   sampleSize: 500,
 });
@@ -883,11 +883,11 @@ pcp extract --twitter --exclude-mentions "bot1,spam2" -o me.pcp
 ### Batch Processing
 
 ```typescript
-import { PCPClient } from "@pcp/sdk";
+import { PCPClient } from "@idiomark/sdk";
 
 const client = new PCPClient();
 
-async function processBatch(personalities: PCPFile[], messages: string[]) {
+async function processBatch(personalities: IdiomarkFile[], messages: string[]) {
   const results: Record<string, string[]> = {};
 
   for (const personality of personalities) {

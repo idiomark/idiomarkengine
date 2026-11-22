@@ -38,11 +38,11 @@ Signal Desktop stores its SQLite database at the following locations:
 ## Installation
 
 ```bash
-npm install @pcp/adapter-signal
+npm install @idiomark/adapter-signal
 # or
-pnpm add @pcp/adapter-signal
+pnpm add @idiomark/adapter-signal
 # or
-yarn add @pcp/adapter-signal
+yarn add @idiomark/adapter-signal
 ```
 
 ### Dependencies
@@ -65,7 +65,7 @@ sudo apt-get install build-essential
 ### Basic Usage
 
 ```typescript
-import { SignalAdapter, findSignalDatabasePath } from '@pcp/adapter-signal'
+import { SignalAdapter, findSignalDatabasePath } from '@idiomark/adapter-signal'
 
 // Find the default Signal database path
 const dbPath = findSignalDatabasePath()
@@ -120,7 +120,7 @@ await adapter.dispose()
 ### Using the Convenience Function
 
 ```typescript
-import { fetchSignalMessages, findSignalDatabasePath } from '@pcp/adapter-signal'
+import { fetchSignalMessages, findSignalDatabasePath } from '@idiomark/adapter-signal'
 
 const dbPath = findSignalDatabasePath()
 
@@ -141,7 +141,7 @@ if (dbPath) {
 ### Getting Database Information
 
 ```typescript
-import { getSignalDatabaseInfo, findSignalDatabasePath } from '@pcp/adapter-signal'
+import { getSignalDatabaseInfo, findSignalDatabasePath } from '@idiomark/adapter-signal'
 
 // Auto-detect database
 const dbPath = findSignalDatabasePath()
@@ -279,7 +279,7 @@ import {
   SignalDatabaseError,
   SignalAuthError,
   SignalConfigError
-} from '@pcp/adapter-signal'
+} from '@idiomark/adapter-signal'
 
 try {
   const adapter = new SignalAdapter({ databasePath: '/path/to/db.sqlite' })
@@ -372,8 +372,8 @@ Contributions are welcome! Please read the contributing guidelines before submit
 
 ## Related Packages
 
-- [@pcp/core](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/core) - Core PCP protocol types and utilities
-- [@pcp/cli](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/cli) - CLI tool for PCP extraction
+- [@idiomark/core](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/core) - Core PCP protocol types and utilities
+- [@idiomark/cli](https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/cli) - CLI tool for PCP extraction
 
 ## Support
 

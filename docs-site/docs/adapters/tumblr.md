@@ -3,7 +3,7 @@ title: Tumblr
 sidebar_label: Tumblr
 ---
 
-# @pcp/adapter-tumblr
+# @idiomark/adapter-tumblr
 
 Tumblr adapter for the PCP Protocol - extracts personality signals from Tumblr posts, reblogs, and notes.
 
@@ -19,7 +19,7 @@ Tumblr adapter for the PCP Protocol - extracts personality signals from Tumblr p
 ## Installation
 
 ```bash
-pnpm add @pcp/adapter-tumblr
+pnpm add @idiomark/adapter-tumblr
 ```
 
 ## Authentication
@@ -31,7 +31,7 @@ Tumblr uses API keys (OAuth 1.0a optional):
 3. Optionally get Access Token for authenticated requests
 
 ```typescript
-import { createTumblrAdapter } from '@pcp/adapter-tumblr'
+import { createTumblrAdapter } from '@idiomark/adapter-tumblr'
 
 const adapter = createTumblrAdapter('your-api-key', {
   blogIdentifier: 'your-blog-name',

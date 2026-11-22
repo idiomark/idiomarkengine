@@ -469,7 +469,7 @@ calculateWinRate(0, 0)   // 0 (no games played)
 Transforms raw platform data into unified PCPG schema.
 
 ```typescript
-import { PCPGNormalizer, pcpgNormalizer } from '@pcp/core'
+import { PCPGNormalizer, pcpgNormalizer } from '@idiomark/core'
 
 // Use singleton
 const gaming = pcpgNormalizer.normalize(aggregatedData)
@@ -614,33 +614,33 @@ const file = normalizer.createPCPGFile(
 
 ```typescript
 // Import everything
-import * as PCPG from '@pcp/core'
+import * as PCPG from '@idiomark/core'
 
 // Import specific types
 import type {
   PlayStyle,
   PlatformPresence,
   PCPGFile
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Import schemas
 import {
   PlayStyleSchema,
   PCPGFileSchema
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Import validation functions
 import {
   validatePlayStyle,
   validatePCPGFile
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Import helpers
 import {
   createEmptyPlayStyle,
   mmrToSkillLevel,
   calculateWinRate
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Import normalizer
 import {
@@ -648,5 +648,5 @@ import {
   pcpgNormalizer,
   type RawPlatformData,
   type AggregatedPlatformData
-} from '@pcp/core'
+} from '@idiomark/core'
 ```

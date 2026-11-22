@@ -3,7 +3,7 @@ title: Twitch
 sidebar_label: Twitch
 ---
 
-# @pcp/adapter-twitch
+# @idiomark/adapter-twitch
 
 Twitch adapter for PCP extraction.
 
@@ -27,7 +27,7 @@ Uses OAuth 2.0 with user access token.
 ## Usage
 
 ```typescript
-import { TwitchAdapter } from '@pcp/adapter-twitch'
+import { TwitchAdapter } from '@idiomark/adapter-twitch'
 
 const adapter = new TwitchAdapter({
   accessToken: 'your_access_token'

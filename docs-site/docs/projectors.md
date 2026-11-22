@@ -17,10 +17,10 @@ Apply PCP personalities to external systems - MCP servers, shopping agents, HTTP
 
 | Projector       | Description                                                      | Package                  |
 | --------------- | ---------------------------------------------------------------- | ------------------------ |
-| **MCP Server**  | Model Context Protocol server with personality-driven tools      | `@pcp/projectors/mcp`    |
-| **UCP Adapter** | Universal Commerce Protocol shopping agent                       | `@pcp/projectors/ucp`    |
-| **HTTP Server** | REST API that responds with personality                          | `@pcp/projectors/http`   |
-| **Gaming**      | In-game NPCs and chat bots (Minecraft, Roblox, VRChat, Fortnite) | `@pcp/projectors/gaming` |
+| **MCP Server**  | Model Context Protocol server with personality-driven tools      | `@idiomark/projectors/mcp`    |
+| **UCP Adapter** | Universal Commerce Protocol shopping agent                       | `@idiomark/projectors/ucp`    |
+| **HTTP Server** | REST API that responds with personality                          | `@idiomark/projectors/http`   |
+| **Gaming**      | In-game NPCs and chat bots (Minecraft, Roblox, VRChat, Fortnite) | `@idiomark/projectors/gaming` |
 
 ## Architecture
 
@@ -71,7 +71,7 @@ Creates an MCP server that exposes your personality as tools and resources.
 ### Usage
 
 ```typescript
-import { MCPServer } from "@pcp/projectors/mcp";
+import { MCPServer } from "@idiomark/projectors/mcp";
 import myPersonality from "./my-personality.pcp";
 
 const server = new MCPServer({
@@ -89,7 +89,7 @@ await server.start();
 interface MCPServerConfig {
   transport: "stdio" | "http";
   port?: number;
-  personality: PCPFile;
+  personality: IdiomarkFile;
   provider?: "anthropic" | "openai" | "auto";
   model?: string;
 }
@@ -111,7 +111,7 @@ Creates a Universal Commerce Protocol shopping agent infused with your personali
 ### Usage
 
 ```typescript
-import { UCPAdapter } from "@pcp/projectors/ucp";
+import { UCPAdapter } from "@idiomark/projectors/ucp";
 import myPersonality from "./my-personality.pcp";
 
 const adapter = new UCPAdapter({
@@ -170,7 +170,7 @@ Simple REST API that applies your personality to incoming requests.
 ### Usage
 
 ```typescript
-import { HTTPServerAdapter } from "@pcp/projectors/http";
+import { HTTPServerAdapter } from "@idiomark/projectors/http";
 import myPersonality from "./my-personality.pcp";
 
 const server = new HTTPServerAdapter({
@@ -209,7 +209,7 @@ Create personality-powered in-game bots and NPCs.
 ### Usage
 
 ```typescript
-import { MinecraftAdapter } from "@pcp/projectors/gaming/minecraft";
+import { MinecraftAdapter } from "@idiomark/projectors/gaming/minecraft";
 import myPersonality from "./my-personality.pcp";
 
 const bot = new MinecraftAdapter({
@@ -609,9 +609,9 @@ pcp projector info ./my-server --json
 
 📦 Dependencies:
 ────────────────────────────────────
-  @pcp/core           ^2.0.0
-  @pcp/inference      ^2.0.0
-  @pcp/projectors ^2.0.0
+  @idiomark/core           ^2.0.0
+  @idiomark/inference      ^2.0.0
+  @idiomark/projectors ^2.0.0
 ────────────────────────────────────
 
 🔧 Configuration:

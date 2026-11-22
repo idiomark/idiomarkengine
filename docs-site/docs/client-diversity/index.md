@@ -91,7 +91,7 @@ Step-by-step guide for building a PCP client:
 
 | Implementation | Language | Level | Repository |
 |---------------|----------|-------|------------|
-| @pcp/core | TypeScript | Official | [GitHub](https://github.com/pcp-protocol/pcp-protocol) |
+| @idiomark/core | TypeScript | Official | [GitHub](https://github.com/pcp-protocol/pcp-protocol) |
 
 See the [full registry](/docs/client-diversity/certification#registry) for all certified implementations.
 

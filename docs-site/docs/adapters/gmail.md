@@ -3,7 +3,7 @@ title: Gmail
 sidebar_label: Gmail
 ---
 
-# @pcp/adapter-gmail
+# @idiomark/adapter-gmail
 
 Gmail adapter for the Personality Collection Protocol (PCP). This adapter extracts email communications, threads, drafts, and organizational patterns from Gmail accounts for personality analysis.
 
@@ -19,7 +19,7 @@ Gmail adapter for the Personality Collection Protocol (PCP). This adapter extrac
 ## Installation
 
 ```bash
-pnpm install @pcp/adapter-gmail
+pnpm install @idiomark/adapter-gmail
 ```
 
 ## Authentication
@@ -40,7 +40,7 @@ Follow the [Gmail API authentication guide](https://developers.google.com/gmail/
 ### Basic Usage
 
 ```typescript
-import { GmailAdapter } from '@pcp/adapter-gmail'
+import { GmailAdapter } from '@idiomark/adapter-gmail'
 
 // Initialize with OAuth2 access token
 const adapter = new GmailAdapter({

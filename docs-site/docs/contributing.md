@@ -84,7 +84,7 @@ Use conventional commits:
 feat: add Twitter platform adapter
 fix: resolve validation error for missing fields
 docs: update spec with new personality dimensions
-test: add tests for PCPExtractor
+test: add tests for IdiomarkExtractor
 ```
 
 ### Submitting Changes

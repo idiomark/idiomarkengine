@@ -22,10 +22,10 @@ MCL extends PCP with four major subsystems:
 
 | Subsystem | Purpose | Package |
 |-----------|---------|---------|
-| **Robot Profiles** | Discover and match compatible robots | `@pcp/core` |
-| **Behavioral Intelligence** | Learn from interactions in real-time | `@pcp/core` |
-| **Advanced Features** | Proximity, anticipatory, biometrics | `@pcp/core` |
-| **Consent Tokens** | Privacy-preserving access control | `@pcp/mcl` |
+| **Robot Profiles** | Discover and match compatible robots | `@idiomark/core` |
+| **Behavioral Intelligence** | Learn from interactions in real-time | `@idiomark/core` |
+| **Advanced Features** | Proximity, anticipatory, biometrics | `@idiomark/core` |
+| **Consent Tokens** | Privacy-preserving access control | `@idiomark/mcl` |
 
 ---
 
@@ -36,7 +36,7 @@ MCL extends PCP with four major subsystems:
 Robot profiles use the PCPRFile format (PCP for Robots) to describe robot capabilities and personality.
 
 ```typescript
-import type { PCPRFile, RobotPersona } from '@pcp/core'
+import type { PCPRFile, RobotPersona } from '@idiomark/core'
 
 const robotProfile: PCPRFile = {
   pcp: 'R-1.0.0',  // Robot version indicator
@@ -119,7 +119,7 @@ compatibility = 0.35 * personality_similarity
 ## Using the Matcher
 
 ```typescript
-import { findBestMatches, computeMatchScore } from '@pcp/core'
+import { findBestMatches, computeMatchScore } from '@idiomark/core'
 
 // Find best matching robots
 const matches = findBestMatches(humanPCP, robotProfiles, {
@@ -169,7 +169,7 @@ interface HumanRobotMatchScore {
 Track interactions for pattern detection:
 
 ```typescript
-import type { BehavioralEvent } from '@pcp/core'
+import type { BehavioralEvent } from '@idiomark/core'
 
 const event: BehavioralEvent = {
   event_id: 'evt-001',
@@ -207,7 +207,7 @@ const event: BehavioralEvent = {
 ## Pattern Detection
 
 ```typescript
-import { PatternDetector, detectTimePatterns } from '@pcp/core'
+import { PatternDetector, detectTimePatterns } from '@idiomark/core'
 
 // Detect time-based patterns
 const timePatterns = detectTimePatterns(events)
@@ -228,7 +228,7 @@ const results = detector.detectAllPatterns(events)
 ## On-Device Detection (Privacy-Preserving)
 
 ```typescript
-import { OnDeviceDetector } from '@pcp/core'
+import { OnDeviceDetector } from '@idiomark/core'
 
 const detector = new OnDeviceDetector({
   maxMemoryBytes: 100 * 1024,  // 100KB limit
@@ -250,7 +250,7 @@ const summary = detector.exportPrivacySafeSummary()
 ## Collecting Feedback
 
 ```typescript
-import { FeedbackCollector, FeedbackProcessor } from '@pcp/mcl'
+import { FeedbackCollector, FeedbackProcessor } from '@idiomark/mcl'
 
 const collector = new FeedbackCollector()
 
@@ -297,7 +297,7 @@ const result = await processor.process(feedback)
 Secure physical-world robot detection:
 
 ```typescript
-import { ProximityHandshake, ProximityDetector } from '@pcp/core'
+import { ProximityHandshake, ProximityDetector } from '@idiomark/core'
 
 const detector = new ProximityDetector()
 
@@ -338,7 +338,7 @@ const verification = await handshake.verify({ challenge, response })
 Predict user needs before explicit request:
 
 ```typescript
-import { AnticipatoryEngine } from '@pcp/core'
+import { AnticipatoryEngine } from '@idiomark/core'
 
 const engine = new AnticipatoryEngine()
 
@@ -369,7 +369,7 @@ import {
   FaceBiometrics,
   VoiceBiometrics,
   validateBiometricsSection
-} from '@pcp/core'
+} from '@idiomark/core'
 
 const bioSection = {
   face_biometrics: {
@@ -398,7 +398,7 @@ const validation = validateBiometricsSection(bioSection)
 ## Multi-Robot Coordination
 
 ```typescript
-import { RobotCoordinator } from '@pcp/core'
+import { RobotCoordinator } from '@idiomark/core'
 
 const coordinator = new RobotCoordinator()
 
@@ -446,7 +446,7 @@ User presents token → Algorithm reads preferences → Shows relevant offers
 ## Token Generation
 
 ```typescript
-import { generateToken, TOKEN_TEMPLATES } from '@pcp/mcl'
+import { generateToken, TOKEN_TEMPLATES } from '@idiomark/mcl'
 import { generateKeyPair } from 'jose'
 
 const { privateKey } = await generateKeyPair('ES256')
@@ -469,7 +469,7 @@ const token = await generateToken(
 ## Token Validation
 
 ```typescript
-import { validateToken } from '@pcp/mcl'
+import { validateToken } from '@idiomark/mcl'
 
 const result = await validateToken(token, 'expected-pcp-id', publicKey)
 
@@ -508,7 +508,7 @@ if (result.valid) {
 
 # TypeScript Types
 
-All types are exported from `@pcp/core` and `@pcp/mcl`:
+All types are exported from `@idiomark/core` and `@idiomark/mcl`:
 
 ```typescript
 // Robot types
@@ -520,7 +520,7 @@ import type {
   HumanRobotMatchScore,
   MatchingFactors,
   MatchRecommendation
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Behavioral types
 import type {
@@ -528,7 +528,7 @@ import type {
   BehavioralStream,
   PatternMatch,
   BehavioralFeedback
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Matching functions
 import {
@@ -538,14 +538,14 @@ import {
   jaccardSimilarity,
   DEFAULT_WEIGHTS,
   ALGORITHM_VERSION
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Consent token types
 import type {
   TokenTemplate,
   TokenPayload,
   TokenValidationResult
-} from '@pcp/mcl'
+} from '@idiomark/mcl'
 ```
 
 ---

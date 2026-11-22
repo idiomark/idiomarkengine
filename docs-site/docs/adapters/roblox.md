@@ -18,13 +18,13 @@ PCP adapter for extracting personality data from Roblox user profiles, games, an
 ## Installation
 
 ```bash
-npm install @pcp/adapter-roblox
+npm install @idiomark/adapter-roblox
 ```
 
 ## Usage
 
 ```typescript
-import { createRobloxAdapter, fetchRobloxUser } from '@pcp/adapter-roblox'
+import { createRobloxAdapter, fetchRobloxUser } from '@idiomark/adapter-roblox'
 
 // Basic usage
 const adapter = createRobloxAdapter(process.env.ROBLOX_COOKIE)

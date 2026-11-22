@@ -22,7 +22,7 @@ Get PCP up and running on your machine.
 Install the PCP CLI globally to use the `pcp` command anywhere:
 
 ```bash npm2yarn
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 ```
 
 Verify installation:
@@ -36,7 +36,7 @@ pcp --version
 Install as a project dependency:
 
 ```bash npm2yarn
-npm install @pcp/cli
+npm install @idiomark/cli
 ```
 
 Then run with:
@@ -52,7 +52,7 @@ npx pcp --version
 For programmatic usage, install the core package:
 
 ```bash npm2yarn
-npm install @pcp/core
+npm install @idiomark/core
 ```
 
 ---
@@ -87,16 +87,16 @@ npm install @pcp/adapter-twitter @pcp/adapter-github
 
 ### `pcp: command not found`
 
-1. Make sure you installed globally: `npm install -g @pcp/cli`
+1. Make sure you installed globally: `npm install -g @idiomark/cli`
 2. Check your npm global bin directory is in your PATH
-3. Try `npx @pcp/cli --version` to test without installation
+3. Try `npx @idiomark/cli --version` to test without installation
 
 ### Permission Errors
 
 On Unix systems, you may need `sudo` for global installs:
 
 ```bash
-sudo npm install -g @pcp/cli
+sudo npm install -g @idiomark/cli
 ```
 
 Or use a node version manager like `nvm` or `fnm` to avoid sudo.

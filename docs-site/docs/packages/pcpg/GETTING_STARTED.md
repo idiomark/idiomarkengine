@@ -32,7 +32,7 @@ import {
   PCPGNormalizer,
   createEmptyPlayStyle,
   validatePCPGFile
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Create normalizer instance
 const normalizer = new PCPGNormalizer()
@@ -72,7 +72,7 @@ import {
   createEmptySocialGraph,
   createEmptySkillProfile,
   validatePCPGFile
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Build profile piece by piece
 const playStyle = {
@@ -113,7 +113,7 @@ if (result.valid) {
 import {
   mmrToSkillLevel,
   calculateWinRate
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Convert MMR to skill level
 const skill = mmrToSkillLevel(2500) // 'advanced'
@@ -196,7 +196,7 @@ const similar = gamers.filter(g => {
 All PCPG types include Zod schemas for runtime validation:
 
 ```typescript
-import { validatePlayStyle, validateSkillProfile } from '@pcp/core'
+import { validatePlayStyle, validateSkillProfile } from '@idiomark/core'
 
 const result = validatePlayStyle({
   archetype: ['invalid'], // Will fail

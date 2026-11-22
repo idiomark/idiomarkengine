@@ -3,7 +3,7 @@ title: Devto
 sidebar_label: Devto
 ---
 
-# @pcp/adapter-devto
+# @idiomark/adapter-devto
 
 DEV.to adapter for PCP (Personality & Content Profile) extraction. This adapter fetches blog posts, comments, and user interactions from DEV.to for personality analysis.
 
@@ -20,7 +20,7 @@ DEV.to adapter for PCP (Personality & Content Profile) extraction. This adapter 
 The DEV.to adapter uses API key authentication:
 
 ```typescript
-import { DevtoAdapter } from '@pcp/adapter-devto'
+import { DevtoAdapter } from '@idiomark/adapter-devto'
 
 const adapter = new DevtoAdapter({
   apiKey: 'your-devto-api-key',
@@ -33,7 +33,7 @@ Get your API key from: https://dev.to/settings/account
 ## Usage
 
 ```typescript
-import { DevtoAdapter } from '@pcp/adapter-devto'
+import { DevtoAdapter } from '@idiomark/adapter-devto'
 
 const adapter = new DevtoAdapter({
   apiKey: 'your-api-key',

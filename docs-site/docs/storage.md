@@ -6,12 +6,12 @@ description: Multi-provider cloud storage for PCP files
 
 # Storage
 
-`@pcp/storage` provides a unified interface for storing PCP files across multiple storage backends with encryption, versioning, and sync integration.
+`@idiomark/storage` provides a unified interface for storing PCP files across multiple storage backends with encryption, versioning, and sync integration.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/storage
+pnpm add @idiomark/storage
 ```
 
 ## Supported Backends
@@ -30,7 +30,7 @@ import {
   createStorageManager,
   S3Adapter,
   FilesystemAdapter,
-} from "@pcp/storage";
+} from "@idiomark/storage";
 
 // Create a multi-provider storage manager
 const storage = createStorageManager([
@@ -62,7 +62,7 @@ const health = await storage.healthCheck();
 ### S3Adapter
 
 ```typescript
-import { S3Adapter } from "@pcp/storage";
+import { S3Adapter } from "@idiomark/storage";
 
 const s3 = new S3Adapter({
   bucket: "my-bucket",
@@ -78,7 +78,7 @@ const s3 = new S3Adapter({
 ### R2Adapter (Cloudflare)
 
 ```typescript
-import { R2Adapter } from "@pcp/storage";
+import { R2Adapter } from "@idiomark/storage";
 
 const r2 = new R2Adapter({
   accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
@@ -93,7 +93,7 @@ const r2 = new R2Adapter({
 ### FilesystemAdapter
 
 ```typescript
-import { FilesystemAdapter } from "@pcp/storage";
+import { FilesystemAdapter } from "@idiomark/storage";
 
 const fs = new FilesystemAdapter({
   basePath: "./pcp-files",
@@ -104,7 +104,7 @@ const fs = new FilesystemAdapter({
 ### MemoryAdapter
 
 ```typescript
-import { MemoryAdapter } from "@pcp/storage";
+import { MemoryAdapter } from "@idiomark/storage";
 
 const mem = new MemoryAdapter(); // perfect for tests
 ```
@@ -119,10 +119,10 @@ interface StorageAdapter {
   readonly type: "local" | "s3" | "cloudflare" | "memory";
 
   // CRUD
-  read(id: string): Promise<PCPFile | null>;
-  write(file: PCPFile): Promise<StorageResult>;
+  read(id: string): Promise<IdiomarkFile | null>;
+  write(file: IdiomarkFile): Promise<StorageResult>;
   delete(id: string): Promise<boolean>;
-  list(options?: ListOptions): Promise<PCPFile[]>;
+  list(options?: ListOptions): Promise<IdiomarkFile[]>;
   exists(id: string): Promise<boolean>;
 
   // Sync
@@ -157,7 +157,7 @@ await manager.write(pcpFile);
 Client-side AES-256-GCM encryption is built-in:
 
 ```typescript
-import { encryptFile, decryptFile } from "@pcp/storage";
+import { encryptFile, decryptFile } from "@idiomark/storage";
 
 // Encrypt before storing
 const encrypted = await encryptFile(pcpFile, "secret-key");
@@ -169,7 +169,7 @@ const decrypted = await decryptFile(encrypted, "secret-key");
 
 ## Sync Integration
 
-Storage emits events that integrate with `@pcp/sync`:
+Storage emits events that integrate with `@idiomark/sync`:
 
 ```typescript
 storage.on("written", (data) => {

@@ -21,7 +21,7 @@ graph TB
     end
 
     subgraph Backend["Backend Layer"]
-        API["@pcp/api<br/>Fastify Server"]
+        API["@idiomark/api<br/>Fastify Server"]
         Inference["inference/<br/>AI Inference"]
         Extraction["extraction-service/<br/>Data Extraction"]
     end
@@ -38,10 +38,10 @@ graph TB
     end
 
     subgraph Services["Core Services"]
-        Storage["@pcp/storage"]
-        Sync["@pcp/sync"]
-        Identity["@pcp/identity"]
-        Crystals["@pcp/crystals<br/>Economic Layer"]
+        Storage["@idiomark/storage"]
+        Sync["@idiomark/sync"]
+        Identity["@idiomark/identity"]
+        Crystals["@idiomark/crystals<br/>Economic Layer"]
     end
 
     Clients -->|HTTPS| Frontend
@@ -270,7 +270,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph APIRoutes["@pcp/api/src/routes/"]
+    subgraph APIRoutes["@idiomark/api/src/routes/"]
         subgraph AuthRoutes["Authentication"]
             Auth["auth.routes.ts"]
             MFA["mfa.routes.ts"]
@@ -386,20 +386,20 @@ graph LR
 graph TB
     subgraph BuildOrder["Turborepo Build Order"]
         subgraph Layer1["Layer 1: Foundation"]
-            Core["@pcp/core"]
-            Crystals["@pcp/crystals"]
+            Core["@idiomark/core"]
+            Crystals["@idiomark/crystals"]
         end
 
         subgraph Layer2["Layer 2: Platform"]
-            Storage["@pcp/storage"]
-            Sync["@pcp/sync"]
-            Identity["@pcp/identity"]
-            Teams["@pcp/teams"]
+            Storage["@idiomark/storage"]
+            Sync["@idiomark/sync"]
+            Identity["@idiomark/identity"]
+            Teams["@idiomark/teams"]
         end
 
         subgraph Layer3["Layer 3: Services"]
-            API["@pcp/api"]
-            SDK["@pcp/sdk"]
+            API["@idiomark/api"]
+            SDK["@idiomark/sdk"]
         end
 
         subgraph Layer4["Layer 4: Frontend"]
@@ -501,7 +501,7 @@ flowchart TD
     NextAuth --> Profile[Fetch User Profile]
     Profile --> Session[Create Session]
     Session --> JWT[Generate JWT]
-    JWT --> API[@pcp/api verify]
+    JWT --> API[@idiomark/api verify]
     API --> Success([Login Successful])
 
     style Provider fill:#e3f2fd

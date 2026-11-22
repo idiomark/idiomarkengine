@@ -97,7 +97,7 @@ PCP files contain **derived personality metrics**, not raw content. When storing
 ```typescript
 // Recommended PCP file storage
 interface PCPStorage {
-  save(file: PCPFile, options: {
+  save(file: IdiomarkFile, options: {
     encrypt?: boolean,
     key?: string,
     location: 'local' | 'user-cloud'
@@ -320,7 +320,7 @@ PCP files SHOULD include a signature for integrity verification:
 // Signature generation
 import { createHash } from 'crypto'
 
-function signPCPFile(pcpData: PCPFile): string {
+function signIdiomarkFile(pcpData: IdiomarkFile): string {
   // Exclude signature field from hash
   const { signature, ...dataToSign } = pcpData
 
@@ -332,14 +332,14 @@ function signPCPFile(pcpData: PCPFile): string {
 }
 
 // Signature verification
-function verifyPCPFile(pcpData: PCPFile): boolean {
+function verifyIdiomarkFile(pcpData: IdiomarkFile): boolean {
   const { signature } = pcpData
 
   if (!signature) {
     return false // Unsigned files are not trusted
   }
 
-  const computed = signPCPFile(pcpData)
+  const computed = signIdiomarkFile(pcpData)
   return computed === signature
 }
 ```
@@ -380,8 +380,8 @@ For sensitive deployments, PCP files can be encrypted:
 // Optional AES-256-GCM encryption
 import { createCipheriv, createDecipheriv, randomBytes, scrypt } from 'crypto'
 
-async function encryptPCPFile(
-  pcpData: PCPFile,
+async function encryptIdiomarkFile(
+  pcpData: IdiomarkFile,
   password: string
 ): Promise<{ data: Buffer; iv: Buffer; salt: Buffer }> {
   const salt = randomBytes(16)

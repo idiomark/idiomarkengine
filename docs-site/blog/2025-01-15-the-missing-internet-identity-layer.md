@@ -144,7 +144,7 @@ The internet needs an identity layer. Let's build it together.
 **Get Started:**
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 pcp extract --twitter --github -o my-personality.pcp.json
 pcp chat my-personality.pcp.json
 ```

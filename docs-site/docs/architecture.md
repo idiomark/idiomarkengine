@@ -131,41 +131,41 @@ flowchart LR
 ### Package Dependencies
 
 ```
-@pcp/core
+@idiomark/core
   └── (no internal dependencies)
 
-@pcp/adapters
-  └── @pcp/core
+@idiomark/adapters
+  └── @idiomark/core
 
-@pcp/storage
-  ├── @pcp/core
+@idiomark/storage
+  ├── @idiomark/core
   ├── @aws-sdk/client-s3
   └── @cloudflare/workers-types
 
-@pcp/sync
-  ├── @pcp/storage
+@idiomark/sync
+  ├── @idiomark/storage
   └── ws (WebSocket)
 
-@pcp/identity
-  └── @pcp/core
+@idiomark/identity
+  └── @idiomark/core
   ├── tweetnacl (crypto)
   ├── @noble/curves (crypto)
   └── uuid
 
-@pcp/teams
-  ├── @pcp/core
-  ├── @pcp/storage
+@idiomark/teams
+  ├── @idiomark/core
+  ├── @idiomark/storage
   └── zod (validation)
 
-@pcp/mobile-sdk-ios
-  ├── @pcp/storage
-  ├── @pcp/sync
-  └── @pcp/inference
+@idiomark/mobile-sdk-ios
+  ├── @idiomark/storage
+  ├── @idiomark/sync
+  └── @idiomark/inference
 
-@pcp/mobile-sdk-android
-  ├── @pcp/storage
-  ├── @pcp/sync
-  ├── @pcp/inference
+@idiomark/mobile-sdk-android
+  ├── @idiomark/storage
+  ├── @idiomark/sync
+  ├── @idiomark/inference
   └── okhttp3 (networking)
 ```
 
@@ -173,17 +173,17 @@ flowchart LR
 
 ## Component Design
 
-### 1. Core (@pcp/core)
+### 1. Core (@idiomark/core)
 
 **Purpose**: Extraction, validation, and generation of PCP files.
 
 **Key Classes**:
 
 ```typescript
-PCPExtractor     // Extract personality from content
+IdiomarkExtractor     // Extract personality from content
 PCPGenerator     // Generate PCP file from personality
-PCPValidator     // Validate PCP file structure
-PCPReader        // Consume personality for inference
+IdiomarkValidator     // Validate PCP file structure
+IdiomarkReader        // Consume personality for inference
 ```
 
 **Design Principles**:
@@ -192,7 +192,7 @@ PCPReader        // Consume personality for inference
 - Zod for runtime validation
 - Adapter pattern for extensibility
 
-### 2. Storage (@pcp/storage)
+### 2. Storage (@idiomark/storage)
 
 **Purpose**: Multi-provider cloud storage with caching and encryption.
 
@@ -220,7 +220,7 @@ PCPReader        // Consume personality for inference
 - **Strategy Pattern**: Different storage strategies (cache-first, write-through)
 - **Observer Pattern**: Event emission for lifecycle hooks
 
-### 3. Sync (@pcp/sync)
+### 3. Sync (@idiomark/sync)
 
 **Purpose**: Real-time WebSocket-based synchronization.
 
@@ -266,7 +266,7 @@ PCPReader        // Consume personality for inference
 - **Command Pattern**: Encapsulated actions in message types
 - **State Pattern**: Connection state management
 
-### 4. Identity (@pcp/identity)
+### 4. Identity (@idiomark/identity)
 
 **Purpose**: Privacy-preserving identity verification with ZK proofs.
 
@@ -298,7 +298,7 @@ PCPReader        // Consume personality for inference
 - **Strategy Pattern**: Different proof types
 - **Factory Pattern**: Key and claim generation
 
-### 5. Teams (@pcp/teams)
+### 5. Teams (@idiomark/teams)
 
 **Purpose**: Team collaboration with RBAC.
 
@@ -341,7 +341,7 @@ PCPReader        // Consume personality for inference
 
 ```
 ┌─────────────────────────────────────────────┐
-│              PCPSDK (Swift)                    │
+│              IdiomarkSDK (Swift)                    │
 │                                               │
 │  ┌─────────────────────────────────────────┐  │
 │  │         State Management               │  │
@@ -366,7 +366,7 @@ PCPReader        // Consume personality for inference
 
 ```
 ┌─────────────────────────────────────────────┐
-│             PCPSDK (Kotlin)                    │
+│             IdiomarkSDK (Kotlin)                    │
 │                                               │
 │  ┌─────────────────────────────────────────┐  │
 │  │         State Management               │  │
