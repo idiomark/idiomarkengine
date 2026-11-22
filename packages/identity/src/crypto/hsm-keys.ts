@@ -14,7 +14,7 @@ import {
   type KeyProvider,
   type KeyReference,
   type KeyProviderConfig
-} from '@pcp/core/crypto'
+} from '@idiomark/core/crypto'
 import { sha256 } from '@noble/hashes/sha256'
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils'
 import type { KeyPair, DIDDocument } from '../types.js'

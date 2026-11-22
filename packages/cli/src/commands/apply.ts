@@ -14,9 +14,9 @@ import ora from 'ora'
 import { readFileSync } from 'fs'
 import path from 'path'
 import {
-  loadPCPFile
-} from '@pcp/core/loader'
-import type { PCPFile } from '@pcp/core'
+  loadIdiomarkFile
+} from '@idiomark/core/loader'
+import type { IdiomarkFile } from '@idiomark/core'
 import type {
   ApplyOptions
 } from '../types'
@@ -59,7 +59,7 @@ export async function apply(options: ApplyOptions): Promise<void> {
     // Load PCP file
     const pcpPath = path.resolve(options.file)
     // Skip validation for now - schema needs to match test file format
-    const result = await loadPCPFile(pcpPath, { validate: false, throwOnNotFound: true })
+    const result = await loadIdiomarkFile(pcpPath, { validate: false, throwOnNotFound: true })
 
     if (!result) {
       spinner.fail('PCP file not found')
@@ -96,8 +96,8 @@ export async function apply(options: ApplyOptions): Promise<void> {
 // MCP Application
 // ============================================================
 
-async function applyMCP(personality: PCPFile, options: ApplyOptions): Promise<void> {
-  const { MCPServer } = await import('@pcp/projectors/mcp')
+async function applyMCP(personality: IdiomarkFile, options: ApplyOptions): Promise<void> {
+  const { MCPServer } = await import('@idiomark/projectors/mcp')
   const spinner = ora(chalk.cyan('🎭 Starting MCP Server...\n')).start()
 
   const server = new MCPServer({
@@ -166,8 +166,8 @@ async function applyMCP(personality: PCPFile, options: ApplyOptions): Promise<vo
 // UCP Application
 // ============================================================
 
-async function applyUCP(personality: PCPFile, options: ApplyOptions): Promise<void> {
-  const { UCPAdapter } = await import('@pcp/projectors/ucp')
+async function applyUCP(personality: IdiomarkFile, options: ApplyOptions): Promise<void> {
+  const { UCPAdapter } = await import('@idiomark/projectors/ucp')
   const spinner = ora(chalk.cyan('🏪 Generating UCP Profile...\n')).start()
 
   const merchantId = options.ucpMerchant || 'default-merchant'
@@ -223,8 +223,8 @@ async function applyUCP(personality: PCPFile, options: ApplyOptions): Promise<vo
 // HTTP Application
 // ============================================================
 
-async function applyHTTP(personality: PCPFile, options: ApplyOptions): Promise<void> {
-  const { HTTPServerAdapter } = await import('@pcp/projectors/http')
+async function applyHTTP(personality: IdiomarkFile, options: ApplyOptions): Promise<void> {
+  const { HTTPServerAdapter } = await import('@idiomark/projectors/http')
   const spinner = ora(chalk.cyan('🌐 Starting HTTP Server...\n')).start()
 
   const server = new HTTPServerAdapter({

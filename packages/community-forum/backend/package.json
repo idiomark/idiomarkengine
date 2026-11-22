@@ -14,7 +14,7 @@
     "socket.io": "^4.7.0",
     "drizzle-orm": "^0.29.0",
     "postgres": "^3.4.0",
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "^0.1.1",
     "@pcp/shared-auth": "workspace:*",
     "zod": "^3.22.0"
   },

@@ -4,7 +4,7 @@
  * Run with: npx tsx examples/extract-personality.ts
  */
 
-import { extractPersonality, validatePCPFile } from '@pcp/sdk'
+import { extractPersonality, validateIdiomarkFile } from '@idiomark/sdk'
 
 async function main() {
   console.log('PCP Protocol - Personality Extraction Example\n')
@@ -31,7 +31,7 @@ async function main() {
   })
 
   // Validate the result
-  const validation = validatePCPFile(result.file)
+  const validation = validateIdiomarkFile(result.file)
 
   console.log('\n=== Results ===\n')
   console.log(`Valid: ${validation.valid}`)

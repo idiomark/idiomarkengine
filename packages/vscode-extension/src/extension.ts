@@ -10,7 +10,7 @@ import {
   DevBehavior,
   createIntegration
   type CodeTransformation
-} from '@pcp/core'
+} from '@idiomark/core'
 
 /**
  * Extension state management

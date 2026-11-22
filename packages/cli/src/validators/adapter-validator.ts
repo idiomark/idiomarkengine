@@ -161,7 +161,7 @@ async function validatePackageJson(
     }
 
     // Check dependencies
-    if (!packageJson.dependencies || !packageJson.dependencies['@pcp/core']) {
+    if (!packageJson.dependencies || !packageJson.dependencies['@idiomark/core']) {
       errors.push({
         field: 'package.json:dependencies',
         message: 'Missing @pcp/core dependency',
@@ -293,7 +293,7 @@ async function validateSourceCode(
     }
 
     // Check for @pcp/core import
-    if (!content.includes("'@pcp/core'") && !content.includes('"@pcp/core"')) {
+    if (!content.includes("'@idiomark/core'") && !content.includes('"@idiomark/core"')) {
       errors.push({
         field: 'src/index.ts',
         message: 'Must import types from @pcp/core',

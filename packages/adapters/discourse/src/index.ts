@@ -4,7 +4,7 @@
  * Fetches posts and comments from Discourse forums via API
  */
 
-import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export interface DiscourseAuth {
   apiUrl: string

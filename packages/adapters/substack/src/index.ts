@@ -4,7 +4,7 @@
  * Fetches content from Substack newsletters via RSS feeds
  */
 
-import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export interface SubstackAuth {
   username?: string

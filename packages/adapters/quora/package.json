@@ -12,7 +12,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*"
+    "@idiomark/core": "^0.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.13.5",

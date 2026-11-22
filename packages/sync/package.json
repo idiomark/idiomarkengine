@@ -24,7 +24,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "^0.1.1",
     "@pcp/storage": "workspace:*",
     "zod": "^3.24.0",
     "ws": "^8.18.0"

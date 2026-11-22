@@ -36,15 +36,15 @@ function generateIndexFile(name: string, className: string): string {
  * Applies PCP personality to Universal Commerce Protocol interactions
  */
 
-import { UCPAdapter } from '@pcp/projectors'
-import type { UCPAdapterOptions } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import { UCPAdapter } from '@idiomark/projectors'
+import type { UCPAdapterOptions } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 import { generateUCPProfile } from './ucp-profile'
 import { getPersonalityRecommendations } from './recommendations'
 import { getPersonalityResponseConfig } from './responses'
 
 export interface ${className}UCPOptions extends UCPAdapterOptions {
-  personality: PCPFile | string
+  personality: IdiomarkFile | string
   merchantId?: string
   businessName?: string
 }
@@ -55,7 +55,7 @@ export interface ${className}UCPOptions extends UCPAdapterOptions {
 export async function create${className}UCPAdapter(options: ${className}UCPOptions): Promise<UCPAdapter> {
   // Load personality
   const personality = typeof options.personality === 'string'
-    ? JSON.parse(await (await import('fs/promises')).readFile(options.personality, 'utf-8')) as PCPFile
+    ? JSON.parse(await (await import('fs/promises')).readFile(options.personality, 'utf-8')) as IdiomarkFile
     : options.personality
 
   // Generate UCP profile from personality
@@ -114,8 +114,8 @@ function generateProfileFile(name: string, className: string): string {
  * Converts PCP personality to UCP merchant profile
  */
 
-import type { UCPProfile } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import type { UCPProfile } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 
 export interface ProfileOptions {
   merchantId: string
@@ -126,7 +126,7 @@ export interface ProfileOptions {
  * Generate UCP profile from PCP personality
  */
 export function generateUCPProfile(
-  personality: PCPFile,
+  personality: IdiomarkFile,
   options: ProfileOptions
 ): UCPProfile {
   const { personality: pers } = personality
@@ -175,7 +175,7 @@ export function generateUCPProfile(
 /**
  * Generate system prompt for UCP interactions
  */
-function generateSystemPrompt(personality: PCPFile): string {
+function generateSystemPrompt(personality: IdiomarkFile): string {
   const { voice, values } = personality.personality || {}
 
   const parts = [
@@ -198,7 +198,7 @@ function generateRecommendationsFile(name: string, className: string): string {
  * Infuses personality into product recommendation logic
  */
 
-import type { PCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
 
 export interface RecommendationStrategy {
   values_alignment: string[]
@@ -210,7 +210,7 @@ export interface RecommendationStrategy {
 /**
  * Get personality-driven recommendation strategy
  */
-export function getPersonalityRecommendations(personality: PCPFile): RecommendationStrategy {
+export function getPersonalityRecommendations(personality: IdiomarkFile): RecommendationStrategy {
   const { values, domains, knowledge } = personality.personality || {}
 
   return {
@@ -256,7 +256,7 @@ function generateResponsesFile(name: string, className: string): string {
  * Configures how personality affects customer interactions
  */
 
-import type { PCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
 
 export interface ResponseConfig {
   greeting: string
@@ -270,7 +270,7 @@ export interface ResponseConfig {
 /**
  * Get response configuration based on personality
  */
-export function getPersonalityResponseConfig(personality: PCPFile): ResponseConfig {
+export function getPersonalityResponseConfig(personality: IdiomarkFile): ResponseConfig {
   const { voice } = personality.personality || {}
   const tone = voice?.tone?.primary || 'neutral'
   const formality = voice?.formality || 0.5
@@ -335,9 +335,9 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions): st
       clean: 'rm -rf dist'
     },
     dependencies: {
-      '@pcp/core': 'workspace:*',
-      '@pcp/projectors': 'workspace:*',
-      '@pcp/inference': 'workspace:*'
+      '@idiomark/core': 'workspace:*',
+      '@idiomark/projectors': 'workspace:*',
+      '@idiomark/inference': 'workspace:*'
     },
     devDependencies: {
       '@types/node': '^22.13.5',

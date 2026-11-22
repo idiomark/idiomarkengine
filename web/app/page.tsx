@@ -395,8 +395,8 @@ export default function HomePage() {
             <div className="max-w-3xl mx-auto space-y-4">
               {[
                 { name: 'Core Protocol', status: 'Complete', icon: Shield },
-                { name: 'Developer SDK', status: '@pcp/sdk — Integrate in minutes', icon: Zap },
-                { name: 'CLI Tools', status: '@pcp/cli — Terminal interface', icon: Lock },
+                { name: 'Developer SDK', status: '@idiomark/sdk — Integrate in minutes', icon: Zap },
+                { name: 'CLI Tools', status: '@idiomark/cli — Terminal interface', icon: Lock },
                 { name: 'Browser Extension', status: 'Works on ChatGPT, Claude, Perplexity', icon: Globe },
                 { name: 'ZK Proof Engine', status: 'Privacy-preserving verification', icon: Shield },
                 { name: 'Platform Adapters', status: '50+ platforms (GitHub, Discord, Twitter)', icon: Users },

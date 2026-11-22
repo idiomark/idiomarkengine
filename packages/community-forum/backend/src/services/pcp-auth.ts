@@ -1,5 +1,5 @@
-import type { PCPFile } from '@pcp/core'
-import { PCPValidator, loadPCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
+import { IdiomarkValidator, loadIdiomarkFile } from '@idiomark/core'
 import { db } from '../../db'
 import { users } from '../../db/schema'
 import { eq } from 'drizzle-orm'
@@ -9,7 +9,7 @@ export interface AuthResult {
   user?: {
     id: string
     pcp_id: string
-    pcp_file: PCPFile
+    pcp_file: IdiomarkFile
     trust_score: number
   }
   error?: string
@@ -19,14 +19,14 @@ export interface AuthResult {
  * Authenticate user by PCP ID (fetch from public URL or validate pasted file)
  */
 export async function authenticateByPCPID(pcpInput: string): Promise<AuthResult> {
-  let pcpFile: PCPFile
+  let pcpFile: IdiomarkFile
 
   try {
     // Try to load as PCP ID (fetch from public sources)
     if (pcpInput.startsWith('pcp_')) {
       // For now, we'll expect PCP files to be stored locally
       // In production, this would fetch from a public URL or CDN
-      const loadResult = await loadPCPFile(`./data/pcp/${pcpInput}.json`, { validate: false })
+      const loadResult = await loadIdiomarkFile(`./data/pcp/${pcpInput}.json`, { validate: false })
       if (!loadResult) {
         return { success: false, error: 'PCP file not found' }
       }
@@ -44,7 +44,7 @@ export async function authenticateByPCPID(pcpInput: string): Promise<AuthResult>
     }
 
     // Validate PCP structure
-    const validator = new PCPValidator({ strict: false })
+    const validator = new IdiomarkValidator({ strict: false })
     const validation = await validator.validate(pcpFile)
     if (!validation.valid) {
       return { success: false, error: validation.errors.map(e => e.message).join(', ') }
@@ -67,7 +67,7 @@ export async function authenticateByPCPID(pcpInput: string): Promise<AuthResult>
       user: {
         id: user.id,
         pcp_id: user.pcp_id,
-        pcp_file: user.pcp_file as PCPFile,
+        pcp_file: user.pcp_file as IdiomarkFile,
         trust_score: Number(user.trust_score)
       }
     }
@@ -89,13 +89,13 @@ export async function authenticateByPCPID(pcpInput: string): Promise<AuthResult>
     user: {
       id: newUser.id,
       pcp_id: newUser.pcp_id,
-      pcp_file: newUser.pcp_file as PCPFile,
+      pcp_file: newUser.pcp_file as IdiomarkFile,
       trust_score: Number(newUser.trust_score)
     }
   }
 }
 
-function calculateTrustScore(pcp: PCPFile): number {
+function calculateTrustScore(pcp: IdiomarkFile): number {
   let score = 0.5
 
   const sources = pcp.metadata?.entity?.sources || []

@@ -187,7 +187,7 @@ export class StorageValidator {
   /**
    * Validate PCP file content
    */
-  validatePCPFile(file: unknown): ValidationResult<z.infer<typeof PCPFileSchema>> {
+  validateIdiomarkFile(file: unknown): ValidationResult<z.infer<typeof PCPFileSchema>> {
     try {
       const valid = PCPFileSchema.parse(file)
 

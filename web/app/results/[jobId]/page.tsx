@@ -95,7 +95,7 @@ interface Personality {
   knowledge: Knowledge
 }
 
-interface PCPFile {
+interface IdiomarkFile {
   pcp: string
   id: string
   created: string
@@ -122,7 +122,7 @@ interface PCPFile {
 
 interface JobResponse {
   status: 'processing' | 'completed' | 'failed'
-  result?: PCPFile
+  result?: IdiomarkFile
   error?: string
   platforms?: string[]
   sampleSize?: number
@@ -136,7 +136,7 @@ export default function ResultsPage() {
   const jobId = params.jobId as string
 
   const [jobStatus, setJobStatus] = useState<'processing' | 'completed' | 'failed'>('processing')
-  const [pcpFile, setPcpFile] = useState<PCPFile | null>(null)
+  const [pcpFile, setPcpFile] = useState<IdiomarkFile | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
 

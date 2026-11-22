@@ -7,7 +7,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { PCPExtractor } from '@pcp/core'
+import { IdiomarkExtractor } from '@idiomark/core'
 import { jobStorage } from '@/lib/job-storage'
 
 export const dynamic = 'force-dynamic'
@@ -136,7 +136,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ExtractRe
       console.log(`Processing extraction for job ${job.id}`)
       
       try {
-        const extractor = new PCPExtractor({
+        const extractor = new IdiomarkExtractor({
           sources: body.platforms,
           sampleSize: body.sampleSize,
           verbose: true

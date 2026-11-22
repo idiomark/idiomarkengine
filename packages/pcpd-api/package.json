@@ -9,7 +9,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "^0.1.1",
     "hono": "^4.11.9"
   },
   "devDependencies": {

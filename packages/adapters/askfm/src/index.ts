@@ -4,7 +4,7 @@
  * Fetches questions and answers from Ask.fm via web scraping
  */
 
-import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export interface AskfmAuth {
   username?: string

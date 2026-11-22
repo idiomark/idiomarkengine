@@ -9,7 +9,7 @@
  *   TWITTER_BEARER=xxxxx npx tsx scripts/test-adapters/test-adapter.ts twitter
  */
 
-import type { PlatformAdapter } from '@pcp/core'
+import type { PlatformAdapter } from '@idiomark/core'
 
 // Test results interface
 interface TestResult {

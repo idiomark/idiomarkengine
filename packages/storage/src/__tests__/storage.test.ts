@@ -10,13 +10,13 @@ import { R2Adapter } from '../storage/cloudflare'
 import { MemoryAdapter } from '../storage/memory'
 import { EncryptionManager } from '../utils/encryption'
 import { StorageValidator } from '../utils/validation'
-import type { PCPFile } from '../types'
+import type { IdiomarkFile } from '../types'
 
 // ============================================================================
 // Test Data
 // ============================================================================
 
-const mockPCPFile: PCPFile = {
+const mockPCPFile: IdiomarkFile = {
   id: 'pcp_test_123',
   pcp: '1.0.0',
   created: new Date().toISOString(),
@@ -296,7 +296,7 @@ describe('StorageValidator', () => {
 
   describe('PCP file validation', () => {
     it('should validate correct PCP file', () => {
-      const result = validator.validatePCPFile(mockPCPFile)
+      const result = validator.validateIdiomarkFile(mockPCPFile)
 
       expect(result.success).toBe(true)
       expect(result.data).toEqual(mockPCPFile)
@@ -304,7 +304,7 @@ describe('StorageValidator', () => {
 
     it('should reject file without required fields', () => {
       const invalidFile = { id: 'test' } as any
-      const result = validator.validatePCPFile(invalidFile)
+      const result = validator.validateIdiomarkFile(invalidFile)
 
       expect(result.success).toBe(false)
       expect(result.errors?.length).toBeGreaterThan(0)
@@ -312,7 +312,7 @@ describe('StorageValidator', () => {
 
     it('should reject invalid PCP version', () => {
       const invalidFile = { ...mockPCPFile, pcp: 'invalid' }
-      const result = validator.validatePCPFile(invalidFile)
+      const result = validator.validateIdiomarkFile(invalidFile)
 
       expect(result.success).toBe(false)
     })

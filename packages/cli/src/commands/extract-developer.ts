@@ -6,7 +6,7 @@ import {
   DeveloperBehaviorAnalyzer,
   type BehavioralAnalysisResult,
   type CodeSample
-} from '@pcp/core'
+} from '@idiomark/core'
 import { DeveloperExtractor, type DeveloperExtractionOptions } from '@pcp/adapter-github'
 import type { ExtractDeveloperOptions } from '../types'
 

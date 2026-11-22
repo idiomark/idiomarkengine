@@ -1,9 +1,9 @@
-import type { PCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
 
 export interface User {
   id: string
   pcp_id: string
-  pcp_file: PCPFile
+  pcp_file: IdiomarkFile
   pcp_version: string
   trust_score: number
   karma: number

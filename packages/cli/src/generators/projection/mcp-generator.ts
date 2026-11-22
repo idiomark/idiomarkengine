@@ -39,9 +39,9 @@ function generateIndexFile(name: string, className: string, transport: string, p
  * Transport: ${transport}
  */
 
-import { MCPServer } from '@pcp/projectors'
-import type { MCPServerConfig } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import { MCPServer } from '@idiomark/projectors'
+import type { MCPServerConfig } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
@@ -51,7 +51,7 @@ import { getCustomResources } from './resources'
 import { registerCustomHandlers } from './handlers'
 
 export interface ${className}ServerOptions {
-  personality: PCPFile | string
+  personality: IdiomarkFile | string
   transport?: 'stdio' | 'http'
   port?: number
 }
@@ -62,7 +62,7 @@ export interface ${className}ServerOptions {
 export async function create${className}Server(options: ${className}ServerOptions): Promise<MCPServer> {
   // Load personality
   const personality = typeof options.personality === 'string'
-    ? JSON.parse(readFileSync(options.personality, 'utf-8')) as PCPFile
+    ? JSON.parse(readFileSync(options.personality, 'utf-8')) as IdiomarkFile
     : options.personality
 
   // Configure server
@@ -123,13 +123,13 @@ function generateToolsFile(name: string, className: string): string {
  * Define custom tools that expose personality-specific capabilities
  */
 
-import type { MCPTool } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import type { MCPTool } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 
 /**
  * Get custom tools for this personality
  */
-export function getCustomTools(personality: PCPFile): MCPTool[] {
+export function getCustomTools(personality: IdiomarkFile): MCPTool[] {
   const { voice, values, domains } = personality.personality || {}
 
   return [
@@ -195,13 +195,13 @@ function generateResourcesFile(name: string, className: string): string {
  * Define resources that expose personality data
  */
 
-import type { MCPResource } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import type { MCPResource } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 
 /**
  * Get custom resources for this personality
  */
-export function getCustomResources(personality: PCPFile): MCPResource[] {
+export function getCustomResources(personality: IdiomarkFile): MCPResource[] {
   const { metadata } = personality
 
   return [
@@ -247,14 +247,14 @@ function generateHandlersFile(name: string, className: string): string {
  * Implement the actual logic for each tool
  */
 
-import type { MCPServer } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
-import type { MCPToolResult } from '@pcp/projectors'
+import type { MCPServer } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
+import type { MCPToolResult } from '@idiomark/projectors'
 
 /**
  * Register custom tool handlers
  */
-export function registerCustomHandlers(server: MCPServer, personality: PCPFile): void {
+export function registerCustomHandlers(server: MCPServer, personality: IdiomarkFile): void {
   // The server already has default handlers for:
   // - generate_response
   // - get_personality
@@ -276,7 +276,7 @@ export function registerCustomHandlers(server: MCPServer, personality: PCPFile):
 /**
  * Example custom tool handler
  */
-async function handleCustomTool(args: Record<string, unknown>, personality: PCPFile): Promise<MCPToolResult> {
+async function handleCustomTool(args: Record<string, unknown>, personality: IdiomarkFile): Promise<MCPToolResult> {
   // Implement your custom logic here
 
   return {
@@ -314,9 +314,9 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions, tra
       clean: 'rm -rf dist'
     },
     dependencies: {
-      '@pcp/core': 'workspace:*',
-      '@pcp/projectors': 'workspace:*',
-      '@pcp/inference': 'workspace:*'
+      '@idiomark/core': 'workspace:*',
+      '@idiomark/projectors': 'workspace:*',
+      '@idiomark/inference': 'workspace:*'
     },
     devDependencies: {
       '@types/node': '^22.13.5',

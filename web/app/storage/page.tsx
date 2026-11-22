@@ -28,7 +28,7 @@ import {
   SortDesc,
 } from 'lucide-react'
 
-interface PCPFile {
+interface IdiomarkFile {
   id: string
   name: string
   createdAt: string
@@ -55,8 +55,8 @@ interface PaginationParams {
 
 export default function StoragePage() {
   const [mounted, setMounted] = useState(false)
-  const [files, setFiles] = useState<PCPFile[]>([])
-  const [filteredFiles, setFilteredFiles] = useState<PCPFile[]>([])
+  const [files, setFiles] = useState<IdiomarkFile[]>([])
+  const [filteredFiles, setFilteredFiles] = useState<IdiomarkFile[]>([])
   const [health, setHealth] = useState<StorageHealth | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
@@ -221,7 +221,7 @@ export default function StoragePage() {
     }
   }
 
-  const handleDownloadFile = async (file: PCPFile) => {
+  const handleDownloadFile = async (file: IdiomarkFile) => {
     try {
       const response = await fetch(`/api/storage/files/${file.id}`)
       if (response.ok) {
@@ -874,7 +874,7 @@ export default function StoragePage() {
 }
 
 // Mock data for development
-const mockFiles: PCPFile[] = [
+const mockFiles: IdiomarkFile[] = [
   {
     id: 'pcp-abc123',
     name: 'my-personality.pcp',

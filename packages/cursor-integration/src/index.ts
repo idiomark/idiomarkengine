@@ -5,7 +5,7 @@
  * for code generation matching developer style.
  */
 
-import { DevBehavior } from '@pcp/core'
+import { DevBehavior } from '@idiomark/core'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 

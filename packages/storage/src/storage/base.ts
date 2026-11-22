@@ -5,7 +5,7 @@
  * Provides common functionality: retry logic, caching, rate limiting
  */
 
-import type { StorageAdapter, StorageOptions, StorageType, StorageResult, PCPFile } from '../types.js'
+import type { StorageAdapter, StorageOptions, StorageType, StorageResult, IdiomarkFile } from '../types.js'
 
 // ============================================================================
 // Base Adapter Configuration
@@ -379,13 +379,13 @@ export abstract class BaseAdapter implements StorageAdapter {
    * Read a PCP file by ID
    * @param id - File identifier
    */
-  abstract read(id: string): Promise<PCPFile | null>
+  abstract read(id: string): Promise<IdiomarkFile | null>
 
   /**
    * Write/create a PCP file
    * @param file - The PCP file to write
    */
-  abstract write(file: PCPFile): Promise<StorageResult>
+  abstract write(file: IdiomarkFile): Promise<StorageResult>
 
   /**
    * Delete a PCP file by ID
@@ -397,7 +397,7 @@ export abstract class BaseAdapter implements StorageAdapter {
    * List PCP files with optional filtering
    * @param options - List options (limit, offset, sort, filter)
    */
-  abstract list(options?: import('../types.js').ListOptions): Promise<PCPFile[]>
+  abstract list(options?: import('../types.js').ListOptions): Promise<IdiomarkFile[]>
 
   /**
    * Check if a file exists

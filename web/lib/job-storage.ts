@@ -4,7 +4,7 @@
  * TODO: Replace with database persistence (Redis, PostgreSQL, etc.)
  */
 
-import { PCPFile } from '@pcp/core'
+import { IdiomarkFile } from '@idiomark/core'
 
 export type JobStatus = 'processing' | 'completed' | 'failed'
 
@@ -15,7 +15,7 @@ export interface PCPJob {
   sampleSize: number
   filename: string
   createdAt: string
-  result?: PCPFile // Properly typed result
+  result?: IdiomarkFile // Properly typed result
   error?: string
 }
 

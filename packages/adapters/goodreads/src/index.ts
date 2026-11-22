@@ -5,7 +5,7 @@
  * (Goodreads API is deprecated and requires special access)
  */
 
-import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export interface GoodreadsAuth {
   userId?: string

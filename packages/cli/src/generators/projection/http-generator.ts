@@ -36,15 +36,15 @@ function generateIndexFile(name: string, className: string, port: number): strin
  * Simple HTTP server that applies PCP personality to requests
  */
 
-import { HTTPServerAdapter } from '@pcp/projectors'
-import type { HTTPServerOptions } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import { HTTPServerAdapter } from '@idiomark/projectors'
+import type { HTTPServerOptions } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 import { readFileSync } from 'fs'
 import { setupRoutes } from './routes'
 import { setupMiddleware } from './middleware'
 
 export interface ${className}ServerOptions {
-  personality: PCPFile | string
+  personality: IdiomarkFile | string
   port?: number
   cors?: boolean
 }
@@ -55,7 +55,7 @@ export interface ${className}ServerOptions {
 export async function create${className}Server(options: ${className}ServerOptions): Promise<HTTPServerAdapter> {
   // Load personality
   const personality = typeof options.personality === 'string'
-    ? JSON.parse(readFileSync(options.personality, 'utf-8')) as PCPFile
+    ? JSON.parse(readFileSync(options.personality, 'utf-8')) as IdiomarkFile
     : options.personality
 
   // Configure server
@@ -110,13 +110,13 @@ function generateRoutesFile(name: string, className: string): string {
  * Add custom endpoints beyond the default /generate, /stream, etc.
  */
 
-import type { HTTPServerAdapter } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import type { HTTPServerAdapter } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 
 /**
  * Setup custom routes for the server
  */
-export function setupRoutes(server: HTTPServerAdapter, personality: PCPFile): void {
+export function setupRoutes(server: HTTPServerAdapter, personality: IdiomarkFile): void {
   // The HTTPServerAdapter already provides:
   // - POST /generate - Generate response with personality
   // - POST /stream - Stream response (SSE)
@@ -182,13 +182,13 @@ function generateMiddlewareFile(name: string, className: string): string {
  * Add request/response processing middleware
  */
 
-import type { HTTPServerAdapter } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import type { HTTPServerAdapter } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 
 /**
  * Setup custom middleware for the server
  */
-export function setupMiddleware(server: HTTPServerAdapter, personality: PCPFile): void {
+export function setupMiddleware(server: HTTPServerAdapter, personality: IdiomarkFile): void {
   // Add request logging
   /*
   server.app?.use((req, res, next) => {
@@ -274,9 +274,9 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions, por
       clean: 'rm -rf dist'
     },
     dependencies: {
-      '@pcp/core': 'workspace:*',
-      '@pcp/projectors': 'workspace:*',
-      '@pcp/inference': 'workspace:*'
+      '@idiomark/core': 'workspace:*',
+      '@idiomark/projectors': 'workspace:*',
+      '@idiomark/inference': 'workspace:*'
     },
     devDependencies: {
       '@types/node': '^22.13.5',

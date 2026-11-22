@@ -10,10 +10,10 @@
  * - Encryption support
  */
 
-import type { PCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
 
-// Re-export so consumers of this package can import PCPFile from here
-export type { PCPFile } from '@pcp/core'
+// Re-export so consumers of this package can import IdiomarkFile from here
+export type { IdiomarkFile } from '@idiomark/core'
 
 // ============================================================================
 // Storage Types
@@ -238,7 +238,7 @@ export interface PendingChange {
   /**
    * The PCP file to sync
    */
-  file: PCPFile
+  file: IdiomarkFile
 
   /**
    * When the change occurred
@@ -268,12 +268,12 @@ export interface SyncConflict {
   /**
    * Local PCP file
    */
-  localFile: PCPFile
+  localFile: IdiomarkFile
 
   /**
    * Remote PCP file
    */
-  remoteFile: PCPFile
+  remoteFile: IdiomarkFile
 
   /**
    * How the conflict was (or should be) resolved
@@ -314,14 +314,14 @@ export interface StorageAdapter {
    * @param id - File identifier
    * @returns The PCP file or null if not found
    */
-  read(id: string): Promise<PCPFile | null>
+  read(id: string): Promise<IdiomarkFile | null>
 
   /**
    * Write/create a PCP file
    * @param file - The PCP file to write
    * @returns Storage result with ID, version, ETag
    */
-  write(file: PCPFile): Promise<StorageResult>
+  write(file: IdiomarkFile): Promise<StorageResult>
 
   /**
    * Delete a PCP file by ID
@@ -335,7 +335,7 @@ export interface StorageAdapter {
    * @param options - List options (limit, offset, sort, filter)
    * @returns Array of PCP files
    */
-  list(options?: ListOptions): Promise<PCPFile[]>
+  list(options?: ListOptions): Promise<IdiomarkFile[]>
 
   /**
    * Check if a file exists

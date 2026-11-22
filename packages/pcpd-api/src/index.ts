@@ -6,8 +6,8 @@
 
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
-import { analyzeDeveloperBehavior } from '@pcp/core/analyzer-dev'
-import type { CodeSample } from '@pcp/core/types-dev'
+import { analyzeDeveloperBehavior } from '@idiomark/core'
+import type { CodeSample } from '@idiomark/core'
 
 const PORT = parseInt(process.env.PORT || '4000')
 const HOST = process.env.HOST || '0.0.0.0'

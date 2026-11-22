@@ -10,8 +10,8 @@ export { S3Adapter } from './storage/s3'
 export { R2Adapter } from './storage/cloudflare'
 export { MemoryAdapter } from './storage/memory'
 
-import type { StorageAdapter, PCPFile, StorageResult, StorageHealth } from './types'
-export type { StorageAdapter, PCPFile, StorageResult, StorageHealth } from './types'
+import type { StorageAdapter, IdiomarkFile, StorageResult, StorageHealth } from './types'
+export type { StorageAdapter, IdiomarkFile, StorageResult, StorageHealth } from './types'
 
 // ============================================================================
 // Utilities
@@ -68,7 +68,7 @@ export class StorageManager {
   /**
    * Read from any provider
    */
-  async read(id: string, provider?: string): Promise<PCPFile | null> {
+  async read(id: string, provider?: string): Promise<IdiomarkFile | null> {
     const storageProvider = provider
       ? this.getProvider(provider)
       : this.getDefaultProvider()

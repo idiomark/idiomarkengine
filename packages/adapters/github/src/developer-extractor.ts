@@ -5,7 +5,7 @@
  * for PCPD (PCP for Developers) profiles.
  */
 
-import type { CodeSample } from '@pcp/core'
+import type { CodeSample } from '@idiomark/core'
 
 export interface DeveloperExtractionOptions {
   /** Maximum number of code samples to fetch (default: 100) */

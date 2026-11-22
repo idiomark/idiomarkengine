@@ -4,7 +4,7 @@
  * Fetches answers and questions from Quora via web scraping
  */
 
-import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export interface QuoraAuth {
   username?: string

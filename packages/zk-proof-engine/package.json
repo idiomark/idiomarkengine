@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "^0.1.1",
     "@pcp/universal-identity": "workspace:*",
     "ethers": "^6.0.0",
     "uuid": "^9.0.0"

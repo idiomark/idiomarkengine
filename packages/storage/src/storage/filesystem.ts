@@ -12,7 +12,7 @@ import { createHash, randomUUID } from 'node:crypto'
 
 import type {
   ListOptions,
-  PCPFile,
+  IdiomarkFile,
   StorageHealth,
   StorageResult,
   StorageVersion
@@ -83,14 +83,14 @@ export class FilesystemAdapter extends BaseAdapter {
   // CRUD Operations
   // ========================================================================
 
-  async read(id: string): Promise<PCPFile | null> {
+  async read(id: string): Promise<IdiomarkFile | null> {
     // Check rate limit (configured via BaseAdapterConfig.rateLimit)
     if (!this.checkRateLimit()) {
       throw new Error('Rate limit exceeded')
     }
 
     // Check cache
-    const cached = this.getCached<PCPFile>(`file:${id}`)
+    const cached = this.getCached<IdiomarkFile>(`file:${id}`)
     if (cached) {
       this.emit('cache:hit', { key: id })
       return cached
@@ -106,7 +106,7 @@ export class FilesystemAdapter extends BaseAdapter {
 
     try {
       const data = await readFile(filePath, 'utf-8')
-      const file = JSON.parse(data) as PCPFile
+      const file = JSON.parse(data) as IdiomarkFile
 
       // Validate structure
       if (!file.pcp || !file.personality) {
@@ -124,7 +124,7 @@ export class FilesystemAdapter extends BaseAdapter {
     }
   }
 
-  async write(file: PCPFile): Promise<StorageResult> {
+  async write(file: IdiomarkFile): Promise<StorageResult> {
     // Validate input
     if (!file.id || !file.pcp) {
       throw new Error('Invalid PCP file: missing id or pcp version')
@@ -206,7 +206,7 @@ export class FilesystemAdapter extends BaseAdapter {
     }
   }
 
-  async list(options: ListOptions = {}): Promise<PCPFile[]> {
+  async list(options: ListOptions = {}): Promise<IdiomarkFile[]> {
     // Check rate limit
     if (!this.checkRateLimit()) {
       throw new Error('Rate limit exceeded')
@@ -357,14 +357,14 @@ export class FilesystemAdapter extends BaseAdapter {
    * Hidden files, temp files and non-JSON entries are skipped, as are
    * files that fail to parse. A missing root directory lists as empty.
    */
-  private async readAll(): Promise<PCPFile[]> {
+  private async readAll(): Promise<IdiomarkFile[]> {
     if (!existsSync(this.rootDir)) {
       return []
     }
 
     const entries = await readdir(this.rootDir, { withFileTypes: true })
 
-    const files: PCPFile[] = []
+    const files: IdiomarkFile[] = []
 
     for (const entry of entries) {
       // Skip hidden files, subdirectories and non-.json entries (incl. temp files)
@@ -418,7 +418,7 @@ export class FilesystemAdapter extends BaseAdapter {
   private getSortFunction(
     sortBy: ListOptions['sortBy'],
     sortOrder: ListOptions['sortOrder']
-  ): (a: PCPFile, b: PCPFile) => number {
+  ): (a: IdiomarkFile, b: IdiomarkFile) => number {
     // Default order is descending (most recent first)
     const direction = sortOrder === 'asc' ? 1 : -1
 

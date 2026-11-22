@@ -101,7 +101,7 @@ export interface Metadata {
   validator?: string
 }
 
-export interface PCPFile {
+export interface IdiomarkFile {
   pcp: string // version
   id: string
   created: string
@@ -114,7 +114,7 @@ export interface PCPFile {
 /**
  * Utility function to check if a PCP file is valid
  */
-export function isValidPCP(obj: any): obj is PCPFile {
+export function isValidPCP(obj: any): obj is IdiomarkFile {
   return (
     typeof obj === 'object' &&
     typeof obj.pcp === 'string' &&

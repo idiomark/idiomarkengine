@@ -2,7 +2,7 @@ import chalk from 'chalk'
 import inquirer from 'inquirer'
 import { writeFileSync, existsSync } from 'fs'
 import { resolve } from 'path'
-import type { PCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
 
 export interface InitOptions {
   name?: string
@@ -22,7 +22,7 @@ function generateId(name: string): string {
 /**
  * Create a minimal valid PCP v1.0.0 file
  */
-function createMinimalPCP(name: string, entityType: 'human' | 'ai' | 'fictional'): PCPFile {
+function createMinimalPCP(name: string, entityType: 'human' | 'ai' | 'fictional'): IdiomarkFile {
   const now = new Date().toISOString()
   const id = generateId(name)
 

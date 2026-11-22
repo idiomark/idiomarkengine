@@ -62,7 +62,7 @@ export interface ExtractionOptions {
 
 export interface ExtractionResult {
   /** Generated PCP v1.0 file */
-  pcp: PCPFile
+  pcp: IdiomarkFile
 
   /** Metadata about the extraction */
   metadata: {
@@ -74,7 +74,7 @@ export interface ExtractionResult {
   }
 }
 
-export interface PCPFile {
+export interface IdiomarkFile {
   pcp: '1.0.0'
   id: string
   created: string
@@ -201,7 +201,7 @@ export class ExtractionService {
     sources: string[],
     startDate: Date,
     endDate: Date
-  ): PCPFile {
+  ): IdiomarkFile {
     const personality = this.analyzeContent(content)
 
     return {
@@ -231,7 +231,7 @@ export class ExtractionService {
   /**
    * Analyze normalized content to extract personality traits
    */
-  private analyzeContent(content: any[]): PCPFile['personality'] {
+  private analyzeContent(content: any[]): IdiomarkFile['personality'] {
     if (!content || content.length === 0) {
       return this.getDefaultPersonality()
     }
@@ -305,7 +305,7 @@ export class ExtractionService {
     }
   }
 
-  private getDefaultPersonality(): PCPFile['personality'] {
+  private getDefaultPersonality(): IdiomarkFile['personality'] {
     return {
       voice: {
         tone: { primary: 'Casual', secondary: 'Friendly', confidence: 0.5 },

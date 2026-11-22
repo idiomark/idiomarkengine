@@ -348,7 +348,7 @@ web/
                     </div>
                     <pre className="font-mono text-sm p-4 overflow-x-auto text-muted-foreground">
 {`// packages/adapters/your-platform/src/index.ts
-import { PlatformAdapter, ExtractedData } from '@pcp/core'
+import { PlatformAdapter, ExtractedData } from '@idiomark/core'
 
 export class YourPlatformAdapter implements PlatformAdapter {
   platform = 'your-platform'

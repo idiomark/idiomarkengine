@@ -37,16 +37,16 @@ function generateIndexFile(name: string, className: string, gameType: string): s
  * Applies PCP personality to ${gameType} game interactions
  */
 
-import { GameAdapter } from '@pcp/projectors'
-import type { GamingAdapterOptions, GameServerConfig } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import { GameAdapter } from '@idiomark/projectors'
+import type { GamingAdapterOptions, GameServerConfig } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 import { readFileSync } from 'fs'
 import { ${className}GameClient } from './game-client'
 import { setupChatHandlers } from './chat-handler'
 import { setupNPCHandlers } from './npc-handler'
 
 export interface ${className}GameOptions {
-  personality: PCPFile | string
+  personality: IdiomarkFile | string
   host: string
   port?: number
   rconPort?: number
@@ -59,7 +59,7 @@ export interface ${className}GameOptions {
 export async function create${className}Adapter(options: ${className}GameOptions): Promise<${className}Adapter> {
   // Load personality
   const personality = typeof options.personality === 'string'
-    ? JSON.parse(readFileSync(options.personality, 'utf-8')) as PCPFile
+    ? JSON.parse(readFileSync(options.personality, 'utf-8')) as IdiomarkFile
     : options.personality
 
   // Configure game connection
@@ -207,7 +207,7 @@ function generateGameClientFile(name: string, className: string, gameType: strin
  * Handles connection and communication with ${gameType} servers
  */
 
-import type { GameServerConfig } from '@pcp/projectors'
+import type { GameServerConfig } from '@idiomark/projectors'
 import { EventEmitter } from 'events'
 
 export interface ServerInfo {
@@ -343,13 +343,13 @@ function generateChatHandlerFile(name: string, className: string): string {
  * Apply personality to in-game chat messages
  */
 
-import type { GameAdapter } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import type { GameAdapter } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 
 /**
  * Setup chat message handlers
  */
-export function setupChatHandlers(adapter: GameAdapter, personality: PCPFile): void {
+export function setupChatHandlers(adapter: GameAdapter, personality: IdiomarkFile): void {
   const { voice, values, knowledge } = personality.personality || {}
 
   // Define personality-based chat patterns
@@ -399,7 +399,7 @@ export function setupChatHandlers(adapter: GameAdapter, personality: PCPFile): v
  */
 async function generateChatResponse(
   message: string,
-  personality: PCPFile,
+  personality: IdiomarkFile,
   patterns: Record<string, string[]>
 ): Promise<string> {
   const lowerMessage = message.toLowerCase()
@@ -434,7 +434,7 @@ async function generateChatResponse(
 /**
  * Generate contextual response based on personality
  */
-function generateContextualResponse(message: string, personality: PCPFile): string {
+function generateContextualResponse(message: string, personality: IdiomarkFile): string {
   const voice = personality.personality?.voice
   const tone = voice?.tone?.primary || 'neutral'
 
@@ -483,7 +483,7 @@ function generateContextualResponse(message: string, personality: PCPFile): stri
 /**
  * Get random emoji from personality
  */
-function getRandomEmoji(personality: PCPFile): string {
+function getRandomEmoji(personality: IdiomarkFile): string {
   const emojis = personality.personality?.knowledge?.frequent_terms?.filter(
     (term: string) => /^[\u{1F300}-\u{1F9FF}]$/u.test(term)
   ) || []
@@ -505,8 +505,8 @@ function generateNPCHandlerFile(name: string, className: string): string {
  * Apply personality to NPC dialogue and interactions
  */
 
-import type { GameAdapter } from '@pcp/projectors'
-import type { PCPFile } from '@pcp/core'
+import type { GameAdapter } from '@idiomark/projectors'
+import type { IdiomarkFile } from '@idiomark/core'
 
 export interface NPCDialogue {
   npcType: string
@@ -517,7 +517,7 @@ export interface NPCDialogue {
 /**
  * Setup NPC interaction handlers
  */
-export function setupNPCHandlers(adapter: GameAdapter, personality: PCPFile): void {
+export function setupNPCHandlers(adapter: GameAdapter, personality: IdiomarkFile): void {
   const { voice, values } = personality.personality || {}
 
   // Define personality-based NPC dialogue
@@ -559,7 +559,7 @@ export function setupNPCHandlers(adapter: GameAdapter, personality: PCPFile): vo
  */
 async function generateNPCDialogue(
   interaction: NPCDialogue,
-  personality: PCPFile,
+  personality: IdiomarkFile,
   templates: Record<string, Record<string, string>>
 ): Promise<string> {
   const voice = personality.personality?.voice
@@ -610,9 +610,9 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions): st
       clean: 'rm -rf dist'
     },
     dependencies: {
-      '@pcp/core': 'workspace:*',
-      '@pcp/projectors': 'workspace:*',
-      '@pcp/inference': 'workspace:*'
+      '@idiomark/core': 'workspace:*',
+      '@idiomark/projectors': 'workspace:*',
+      '@idiomark/inference': 'workspace:*'
     },
     devDependencies: {
       '@types/node': '^22.13.5',

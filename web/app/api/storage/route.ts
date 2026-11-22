@@ -10,7 +10,7 @@ import {
   StorageManager,
   MemoryAdapter,
   StorageValidator,
-  type PCPFile,
+  type IdiomarkFile,
   type StorageResult,
   type StorageHealth
 } from '@pcp/storage'
@@ -37,7 +37,7 @@ const validator = new StorageValidator()
 // Types
 // ============================================================================
 
-interface PCPFileWithMeta extends PCPFile {
+interface PCPFileWithMeta extends IdiomarkFile {
   createdAt?: string
   updatedAt?: string
 }

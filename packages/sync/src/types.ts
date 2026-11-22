@@ -7,7 +7,7 @@
  * - Storage integration (trigger sync on mutations)
  */
 
-import type { PCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
 
 // ============================================================================
 // Sync Protocol Types
@@ -171,7 +171,7 @@ export interface FileChangeEvent {
   /**
    * The PCP file that changed
    */
-  file: PCPFile
+  file: IdiomarkFile
 
   /**
    * Change type
@@ -186,7 +186,7 @@ export interface SyncPushData {
   /**
    * Files to create/update
    */
-  files: PCPFile[]
+  files: IdiomarkFile[]
 
   /**
    * Files to delete (IDs only)
@@ -256,7 +256,7 @@ export interface SyncConflict {
    */
   localVersion: {
     version: string
-    file: PCPFile
+    file: IdiomarkFile
   }
 
   /**
@@ -264,7 +264,7 @@ export interface SyncConflict {
    */
   remoteVersion: {
     version: string
-    file: PCPFile
+    file: IdiomarkFile
   }
 
   /**

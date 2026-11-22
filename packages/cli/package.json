@@ -16,9 +16,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*",
-    "@pcp/projectors": "workspace:*",
-    "@pcp/sdk": "workspace:*",
+    "@idiomark/core": "^0.1.1",
+    "@idiomark/projectors": "^0.1.1",
+    "@idiomark/sdk": "^0.1.1",
     "chalk": "^5.4.1",
     "commander": "^13.1.0",
     "inquirer": "^9.2.23",

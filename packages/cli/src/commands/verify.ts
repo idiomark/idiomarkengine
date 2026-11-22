@@ -229,7 +229,7 @@ async function verifyPackage(
 
 export const verifyCommand = new Command('verify')
   .description('Verify installed packages match published fingerprints')
-  .argument('[package]', 'Package to verify (e.g., @pcp/core)', '@pcp/core')
+  .argument('[package]', 'Package to verify (e.g., @pcp/core)', '@idiomark/core')
   .option('-l, --local', 'Use local manifest instead of fetching from GitHub')
   .option('-v, --verbose', 'Show detailed output')
   .action(async (packageName: string, options: { local?: boolean; verbose?: boolean }) => {

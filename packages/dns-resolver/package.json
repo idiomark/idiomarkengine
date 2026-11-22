@@ -39,8 +39,8 @@
   "author": "PCP Protocol",
   "license": "MIT",
   "dependencies": {
-    "@pcp/core": "workspace:*",
-    "@pcp/sdk": "workspace:*"
+    "@idiomark/core": "^0.1.1",
+    "@idiomark/sdk": "^0.1.1"
   },
   "devDependencies": {
     "@types/node": "^20.17.11",

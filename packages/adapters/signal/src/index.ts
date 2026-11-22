@@ -21,7 +21,7 @@ import type {
   NormalizedContent,
   FetchOptions,
   RawContent
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Import types
 export type {

@@ -4,7 +4,7 @@
  * Fetches solved problems and discussions from LeetCode via GraphQL API
  */
 
-import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export interface LeetcodeAuth {
   username: string

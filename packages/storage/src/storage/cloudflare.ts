@@ -11,7 +11,7 @@ import type {
   StorageType,
   StorageOptions,
   StorageResult,
-  PCPFile,
+  IdiomarkFile,
   StorageVersion,
   StorageHealth
 } from '../types.js'
@@ -101,10 +101,10 @@ export class R2Adapter extends BaseAdapter {
   /**
    * Read a PCP file by ID
    */
-  async read(id: string): Promise<PCPFile | null> {
+  async read(id: string): Promise<IdiomarkFile | null> {
     try {
       // Check cache first
-      const cached = this.getCached<PCPFile>(id)
+      const cached = this.getCached<IdiomarkFile>(id)
       if (cached) return cached
 
       const key = this.getKey(id)
@@ -124,7 +124,7 @@ export class R2Adapter extends BaseAdapter {
         return null
       }
 
-      const pcpFile = JSON.parse(body) as PCPFile
+      const pcpFile = JSON.parse(body) as IdiomarkFile
 
       // Cache the result
       this.setCached(id, pcpFile)
@@ -141,7 +141,7 @@ export class R2Adapter extends BaseAdapter {
   /**
    * Write/create a PCP file
    */
-  async write(file: PCPFile, options?: StorageOptions): Promise<StorageResult> {
+  async write(file: IdiomarkFile, options?: StorageOptions): Promise<StorageResult> {
     try {
       const id = (file as any).id || this.generateFileId()
 
@@ -223,11 +223,11 @@ export class R2Adapter extends BaseAdapter {
   /**
    * List PCP files with optional filtering
    */
-  async list(options?: { limit?: number; offset?: number; sort?: 'updated' | 'created' | 'name' }): Promise<PCPFile[]> {
+  async list(options?: { limit?: number; offset?: number; sort?: 'updated' | 'created' | 'name' }): Promise<IdiomarkFile[]> {
     try {
       // Check cache first
       const cacheKey = `list:${JSON.stringify(options || {})}`
-      const cached = this.getCached<PCPFile[]>(cacheKey)
+      const cached = this.getCached<IdiomarkFile[]>(cacheKey)
       if (cached) return cached
 
       const listCommand = new ListObjectsV2Command({
@@ -241,7 +241,7 @@ export class R2Adapter extends BaseAdapter {
         return await this.client.send(listCommand)
       }, 'r2:list')
 
-      const files: PCPFile[] = []
+      const files: IdiomarkFile[] = []
 
       for (const object of result.result.Contents || []) {
         try {
@@ -255,7 +255,7 @@ export class R2Adapter extends BaseAdapter {
           const body = await objResult.Body?.transformToString()
 
           if (body) {
-            const pcpFile = JSON.parse(body) as PCPFile
+            const pcpFile = JSON.parse(body) as IdiomarkFile
             files.push(pcpFile)
           }
         } catch {

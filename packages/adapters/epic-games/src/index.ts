@@ -4,7 +4,7 @@
  * Fetches game library and achievements from Epic Games Store
  */
 
-import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, FetchOptions, RawContent } from '@idiomark/core'
 
 export interface EpicGamesAuth {
   accessToken: string

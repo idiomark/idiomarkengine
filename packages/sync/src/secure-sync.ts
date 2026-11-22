@@ -24,7 +24,7 @@ import {
   type RatchetState,
   type RatchetMessage,
   type DHKeyPair
-} from '@pcp/core/crypto'
+} from '@idiomark/core/crypto'
 
 // ============================================================================
 // Types

@@ -9,7 +9,7 @@
 
 // ===== CORE PCP TYPES =====
 
-import type { PCPFile, Personality } from '@pcp/core'
+import type { IdiomarkFile, Personality } from '@idiomark/core'
 
 // ===== EXTENDED SCHEMA =====
 
@@ -215,14 +215,14 @@ export interface SessionToken {
 /**
  * Extended PCP file with identity layer
  */
-export interface ExtendedPCPFile extends PCPFile {
+export interface ExtendedPCPFile extends IdiomarkFile {
   // Existing PCP fields
   pcp: string
   id: string
   created: string
   updated: string
-  metadata: PCPFile['metadata']
-  personality: PCPFile['personality']
+  metadata: IdiomarkFile['metadata']
+  personality: IdiomarkFile['personality']
 
   // ===== NEW: IDENTITY LAYER =====
 
@@ -425,6 +425,6 @@ export {
 // ===== RE-EXPORT CORE TYPES FOR COMPATIBILITY =====
 
 export type {
-  PCPFile,
+  IdiomarkFile,
   Personality
-} from '@pcp/core'
+} from '@idiomark/core'

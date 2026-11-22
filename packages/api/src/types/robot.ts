@@ -8,7 +8,7 @@ import type {
   RobotPersona,
   RobotCapability,
   RobotPerformanceMetrics
-} from '@pcp/core';
+} from '@idiomark/core';
 
 // ============================================
 // Robot Profile Types

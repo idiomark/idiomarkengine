@@ -5,7 +5,7 @@
  * Note: Copilot's public API has limited customization options.
  */
 
-import { DevBehavior } from '@pcp/core'
+import { DevBehavior } from '@idiomark/core'
 import { readFileSync } from 'fs'
 
 /**

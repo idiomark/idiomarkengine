@@ -2,7 +2,7 @@ import * as fs from 'fs/promises'
 import * as path from 'path'
 import chalk from 'chalk'
 import ora from 'ora'
-import { PCPValidator } from '@pcp/core'
+import { IdiomarkValidator } from '@idiomark/core'
 
 interface DoctorResult {
   status: 'error' | 'warning' | 'pass'
@@ -26,7 +26,7 @@ export async function doctor(filePath: string): Promise<void> {
 
     // 1. Schema validity
     spinner.text = 'Checking schema validity...'
-    const validator = new PCPValidator({ strict: false })
+    const validator = new IdiomarkValidator({ strict: false })
     const validation = await validator.validate(pcpFile)
 
     if (!validation.valid) {

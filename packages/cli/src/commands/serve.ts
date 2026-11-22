@@ -1,7 +1,7 @@
 import chalk from 'chalk'
 import ora from 'ora'
 import { readFileSync } from 'fs'
-import { PCPInferenceServer } from '@pcp/core'
+import { IdiomarkInferenceServer } from '@idiomark/core'
 import type { ServeOptions } from '../types'
 
 export async function serve(file: string, options: ServeOptions) {
@@ -26,7 +26,7 @@ export async function serve(file: string, options: ServeOptions) {
       : process.env.OPENAI_API_KEY || ''
 
     // Create the inference server with generation options
-    const server = new PCPInferenceServer({
+    const server = new IdiomarkInferenceServer({
       port: parseInt(port),
       model: model || (isAnthropic ? 'claude-3-5-sonnet-20241022' : 'gpt-4o'),
       personality: data,

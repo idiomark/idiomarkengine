@@ -10,7 +10,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "^0.1.1",
     "lit": "^3.2.0",
     "webextension-polyfill": "^0.12.0"
   }

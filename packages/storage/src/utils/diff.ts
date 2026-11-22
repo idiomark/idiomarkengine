@@ -4,7 +4,7 @@
  * JSON diff generation for sync conflict detection
  */
 
-import type { PCPFile } from '@pcp/core'
+import type { IdiomarkFile } from '@idiomark/core'
 
 // ============================================================================
 // Types
@@ -41,8 +41,8 @@ export class DiffGenerator {
    * Generate diff between two PCP files
    */
   async generateDiff(
-    from: PCPFile,
-    to: PCPFile,
+    from: IdiomarkFile,
+    to: IdiomarkFile,
     options: DiffGeneratorOptions = {}
   ): Promise<DiffResult> {
     const changes: DiffChange[] = []
@@ -107,7 +107,7 @@ export class DiffGenerator {
   /**
    * Check if two files are equal
    */
-  areEqual(file1: PCPFile, file2: PCPFile): boolean {
+  areEqual(file1: IdiomarkFile, file2: IdiomarkFile): boolean {
     return JSON.stringify(file1) === JSON.stringify(file2)
   }
 }

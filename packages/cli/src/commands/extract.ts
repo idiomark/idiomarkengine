@@ -1,6 +1,6 @@
 import chalk from 'chalk'
 import ora from 'ora'
-import { PCPExtractor } from '@pcp/core'
+import { IdiomarkExtractor } from '@idiomark/core'
 import type { ExtractOptions } from '../types'
 
 export async function extract(options: ExtractOptions) {
@@ -27,7 +27,7 @@ export async function extract(options: ExtractOptions) {
 
   try {
     // Initialize extractor
-    const extractor = new PCPExtractor({
+    const extractor = new IdiomarkExtractor({
       sources,
       sampleSize: parseInt(sampleSize),
       verbose: verbose || false

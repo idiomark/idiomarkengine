@@ -243,7 +243,7 @@ export default function MCPPage() {
       "command": "npx",
       "args": [
         "-y",
-        "@pcp/mcp-server",
+        "@idiomark/mcp-server",
         "--profile",
         "~/.pcp/profile.json"
       ]

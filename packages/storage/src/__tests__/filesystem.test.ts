@@ -10,14 +10,14 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { FilesystemAdapter } from '../storage/filesystem'
-import type { PCPFile } from '../types'
+import type { IdiomarkFile } from '../types'
 
 // ============================================================================
 // Test Data
 // ============================================================================
 
-// Fully valid PCPFile per @pcp/core's type contract
-function makePCPFile(id: string): PCPFile {
+// Fully valid IdiomarkFile per @pcp/core's type contract
+function makePCPFile(id: string): IdiomarkFile {
   return {
     id,
     pcp: '1.0.0',
@@ -111,9 +111,9 @@ describe('FilesystemAdapter', () => {
 
     it('should reject writing a file without id or pcp version', async () => {
       const invalid = makePCPFile('pcp_fs_test_123')
-      delete (invalid as Partial<PCPFile>).pcp
+      delete (invalid as Partial<IdiomarkFile>).pcp
 
-      await expect(adapter.write(invalid as PCPFile)).rejects.toThrow(
+      await expect(adapter.write(invalid as IdiomarkFile)).rejects.toThrow(
         'Invalid PCP file: missing id or pcp version'
       )
     })

@@ -10,7 +10,7 @@
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "^0.1.1",
     "@pcp/identity": "workspace:*",
     "@pcp/storage": "workspace:*",
     "@pcp/sync": "workspace:*",

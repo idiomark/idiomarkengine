@@ -7,7 +7,7 @@
 import chalk from 'chalk'
 import ora from 'ora'
 import readline from 'readline'
-import { PCPReader, loadPCPFile } from '@pcp/core'
+import { IdiomarkReader, loadIdiomarkFile } from '@idiomark/core'
 import type { ChatOptions } from '../types'
 import { getApiKey, getDefault } from '../config'
 
@@ -20,7 +20,7 @@ export async function chat(options: ChatOptions) {
 
   try {
     // Load PCP file
-    const loadResult = await loadPCPFile(file, {
+    const loadResult = await loadIdiomarkFile(file, {
       validate: true,
       throwOnNotFound: true
     })
@@ -54,7 +54,7 @@ export async function chat(options: ChatOptions) {
     }
 
     // Create reader
-    const reader = await PCPReader.fromFile(file, {
+    const reader = await IdiomarkReader.fromFile(file, {
       provider: effectiveProvider,
       model: effectiveModel,
       stream: stream !== false,
@@ -159,7 +159,7 @@ export async function respond(options: ChatOptions & { message: string }) {
   const spinner = ora('Loading personality...').start()
 
   try {
-    const loadResult = await loadPCPFile(file, {
+    const loadResult = await loadIdiomarkFile(file, {
       validate: true,
       throwOnNotFound: true
     })
@@ -182,7 +182,7 @@ export async function respond(options: ChatOptions & { message: string }) {
       process.exit(1)
     }
 
-    const reader = await PCPReader.fromFile(file, {
+    const reader = await IdiomarkReader.fromFile(file, {
       provider: effectiveProvider,
       model: effectiveModel,
       apiKey

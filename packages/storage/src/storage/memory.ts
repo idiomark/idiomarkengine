@@ -9,7 +9,7 @@ import type {
   StorageType,
   StorageOptions,
   StorageResult,
-  PCPFile,
+  IdiomarkFile,
   StorageVersion,
   StorageHealth
 } from '../types.js'
@@ -55,7 +55,7 @@ export class MemoryAdapter extends BaseAdapter {
   readonly name = 'memory' as const
   readonly type = 'local' as StorageType
 
-  private readonly files = new Map<string, { file: PCPFile; versions: StorageVersion[] }>()
+  private readonly files = new Map<string, { file: IdiomarkFile; versions: StorageVersion[] }>()
   private readonly versions = new Map<string, StorageVersion[]>()
   // Narrowed view of BaseAdapter's config (assigned once by the base constructor)
   protected declare readonly config: MemoryAdapterConfig
@@ -87,10 +87,10 @@ export class MemoryAdapter extends BaseAdapter {
   /**
    * Read a PCP file by ID
    */
-  async read(id: string): Promise<PCPFile | null> {
+  async read(id: string): Promise<IdiomarkFile | null> {
     try {
       // Check cache first
-      const cached = this.getCached<PCPFile>(id)
+      const cached = this.getCached<IdiomarkFile>(id)
       if (cached) return cached
 
       const stored = this.files.get(id)
@@ -117,7 +117,7 @@ export class MemoryAdapter extends BaseAdapter {
   /**
    * Write/create a PCP file
    */
-  async write(file: PCPFile, options?: StorageOptions): Promise<StorageResult> {
+  async write(file: IdiomarkFile, options?: StorageOptions): Promise<StorageResult> {
     try {
       const id = (file as any).id || this.generateFileId()
       const content = JSON.stringify(file, null, 2)
@@ -208,11 +208,11 @@ export class MemoryAdapter extends BaseAdapter {
   /**
    * List PCP files with optional filtering
    */
-  async list(options?: { limit?: number; offset?: number; sort?: 'updated' | 'created' | 'name' }): Promise<PCPFile[]> {
+  async list(options?: { limit?: number; offset?: number; sort?: 'updated' | 'created' | 'name' }): Promise<IdiomarkFile[]> {
     try {
       // Check cache first
       const cacheKey = `list:${JSON.stringify(options || {})}`
-      const cached = this.getCached<PCPFile[]>(cacheKey)
+      const cached = this.getCached<IdiomarkFile[]>(cacheKey)
       if (cached) return cached
 
       const files = Array.from(this.files.values()).map(v => v.file)

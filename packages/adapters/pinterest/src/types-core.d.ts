@@ -1,5 +1,5 @@
 // Type declaration for @pcp/core to resolve module resolution issue
-declare module '@pcp/core' {
+declare module '@idiomark/core' {
   export interface PlatformAdapter {
     readonly name: string
     authenticate(): Promise<boolean>

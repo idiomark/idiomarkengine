@@ -21,7 +21,7 @@
   "author": "PCP Protocol",
   "license": "MIT",
   "dependencies": {
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "^0.1.1",
     "hono": "^4.6.0",
     "@hono/node-server": "^1.13.0"
   },

@@ -13,7 +13,7 @@
     "hono": "^4.11.9",
     "@hono/node-server": "^1.13.7",
     "@pcp/extraction-service": "workspace:*",
-    "@pcp/core": "workspace:*"
+    "@idiomark/core": "^0.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",

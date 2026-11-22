@@ -21,7 +21,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*"
+    "@idiomark/core": "^0.1.1"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

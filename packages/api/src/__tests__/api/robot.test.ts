@@ -265,7 +265,7 @@ describe('Robot API', () => {
 describe('Matching Algorithm Integration', () => {
   it('should compute consistent match scores', async () => {
     // Import the matching functions
-    const { computeMatchScore, findBestMatches } = await import('@pcp/core');
+    const { computeMatchScore, findBestMatches } = await import('@idiomark/core');
 
     // Test data would go here
     // This verifies the algorithm produces consistent results

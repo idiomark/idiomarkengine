@@ -3,12 +3,12 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Progress as PCPProgress } from '@/components/ui/progress'
-import { PCPFile, getConfidenceLevel, getConfidenceColorClass, getSentimentColorClass } from '@/lib/pcp'
+import { IdiomarkFile, getConfidenceLevel, getConfidenceColorClass, getSentimentColorClass } from '@/lib/pcp'
 import { MessageCircle, Sparkles, BarChart3, Brain, TrendingUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface PCPCardProps {
-  pcp: PCPFile
+  pcp: IdiomarkFile
   compact?: boolean
   className?: string
 }

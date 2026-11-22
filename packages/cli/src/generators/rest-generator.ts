@@ -47,7 +47,7 @@ import type {
   NormalizedContent,
   FetchOptions,
   RawContent
-} from '@pcp/core'
+} from '@idiomark/core'
 
 ${authImports}
 
@@ -605,7 +605,7 @@ function generatePackageJson(name: string, options: CreateOptions): string {
       clean: 'rm -rf dist'
     },
     dependencies: {
-      '@pcp/core': 'workspace:*'
+      '@idiomark/core': 'workspace:*'
     },
     devDependencies: {
       '@types/node': '^22.13.5',

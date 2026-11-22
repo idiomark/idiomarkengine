@@ -18,7 +18,7 @@ import type {
   PerformanceMetricsResponse
 } from '../types';
 import { generateId } from '../utils/database';
-import { findBestMatches, ALGORITHM_VERSION } from '@pcp/core';
+import { findBestMatches, ALGORITHM_VERSION } from '@idiomark/core';
 
 export class RobotService {
   /**

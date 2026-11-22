@@ -1,8 +1,8 @@
 import chalk from 'chalk'
 import ora from 'ora'
 import { readFileSync } from 'fs'
-import { PCPValidator } from '@pcp/core'
-import { PCPDValidator, validatePCPD } from '@pcp/core'
+import { IdiomarkValidator } from '@idiomark/core'
+import { IdiomarkDValidator, validateIdiomarkD } from '@idiomark/core'
 import type { ValidateOptions } from '../types'
 
 export async function validate(file: string, options: ValidateOptions) {
@@ -28,7 +28,7 @@ export async function validate(file: string, options: ValidateOptions) {
       console.log(chalk.gray('Detected: PCPD (PCP for Developers) profile'))
 
       // Validate against PCPD schema
-      const validator = new PCPDValidator({ strict: strict || false })
+      const validator = new IdiomarkDValidator({ strict: strict || false })
       const result = await validator.validate(data)
 
       if (result.valid) {
@@ -125,7 +125,7 @@ export async function validate(file: string, options: ValidateOptions) {
       console.log(chalk.gray('Detected: PCP (Personality Characterization Protocol) profile'))
 
       // Validate against schema
-      const validator = new PCPValidator({ strict: strict || false })
+      const validator = new IdiomarkValidator({ strict: strict || false })
       const result = await validator.validate(data)
 
       if (result.valid) {
