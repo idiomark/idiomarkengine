@@ -46,3 +46,5 @@ nul
 
 # Claude session files
 .claude/session-*.md
+.zcode/
+.claude/settings.local.json
