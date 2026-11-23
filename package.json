@@ -53,5 +53,14 @@
   "bugs": {
     "url": "https://github.com/pcp-protocol/pcp-protocol/issues"
   },
-  "homepage": "https://pcp.protocol"
+  "homepage": "https://pcp.protocol",
+  "pnpm": {
+    "overrides": {
+      "shell-quote": ">=1.8.4",
+      "websocket-driver": ">=0.7.5",
+      "proxy-addr": ">=2.0.8",
+      "tinypool": ">=2.1.2",
+      "vitest": "3.2.6"
+    }
+  }
 }
