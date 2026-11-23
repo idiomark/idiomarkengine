@@ -9,17 +9,26 @@ import { EventEmitter } from 'events'
 import { createServer, IncomingMessage } from 'http'
 import { WebSocketServer, WebSocket } from 'ws'
 
+import { SYNC_PROTOCOL_VERSION } from '../types.js'
 import type {
   SyncServerConfig,
   ClientInfo,
+  DeviceInfo,
   SyncMessage,
   ServerSyncMessage,
   ClientSyncMessage,
-} from './types.js'
+} from '../types.js'
 
 // ============================================================================
 // Sync Server
 // ============================================================================
+
+/**
+ * Internal connected-client record: public ClientInfo plus live socket
+ */
+interface ConnectedClient extends ClientInfo {
+  ws: WebSocket
+}
 
 /**
  * Main sync server class
@@ -28,7 +37,7 @@ export class SyncServer extends EventEmitter {
   /**
    * Connected clients
    */
-  private readonly clients = new Map<string, ClientInfo>()
+  private readonly clients = new Map<string, ConnectedClient>()
 
   /**
    * Server configuration
@@ -82,7 +91,7 @@ export class SyncServer extends EventEmitter {
     this.wsServer = new WebSocketServer({ noServer: true, path })
 
     this.wsServer.on('connection', this.handleConnection.bind(this))
-    this.wsServer.on('error', (error) => {
+    this.wsServer.on('error', (error: Error) => {
       this.emit('server:error', { error })
     })
 
@@ -106,9 +115,10 @@ export class SyncServer extends EventEmitter {
     }
 
     // Close HTTP server
-    if (this.httpServer) {
+    const httpServer = this.httpServer
+    if (httpServer) {
       return new Promise<void>((resolve) => {
-        this.httpServer.close(() => resolve())
+        httpServer.close(() => resolve())
       })
     }
 
@@ -196,22 +206,22 @@ export class SyncServer extends EventEmitter {
       id: clientId,
       userId: token ? this.getUserIdFromToken(token) : undefined,
       connectedAt: new Date(),
+      lastHeartbeat: new Date(),
       device: this.parseDeviceHeader(req.headers['user-agent'])
     }
 
     // Store client
     this.clients.set(clientId, {
-      id: clientId,
-      ws,
-      ...clientInfo
+      ...clientInfo,
+      ws
     })
 
     // Setup heartbeat
     this.startHeartbeat(clientId)
 
-    ws.on('message', (data) => this.handleMessage(clientId, data))
+    ws.on('message', (data: WebSocket.Data) => this.handleMessage(clientId, data))
     ws.on('close', () => this.handleDisconnect(clientId))
-    ws.on('error', (error) => this.handleError(clientId, error))
+    ws.on('error', (error: Error) => this.handleError(clientId, error))
     ws.on('pong', () => this.handlePong(clientId))
 
     this.emit('client:connected', clientInfo)
@@ -240,6 +250,7 @@ export class SyncServer extends EventEmitter {
       // Validate message structure
       if (!this.isValidMessage(message)) {
         this.send(clientId, {
+          version: SYNC_PROTOCOL_VERSION,
           type: 'error',
           payload: 'Invalid message format'
         })
@@ -262,6 +273,7 @@ export class SyncServer extends EventEmitter {
 
         default:
           this.send(clientId, {
+            version: SYNC_PROTOCOL_VERSION,
             type: 'error',
             payload: `Unknown message type: ${message.type}`
           })
@@ -285,6 +297,7 @@ export class SyncServer extends EventEmitter {
     }
 
     this.send(clientId, {
+      version: SYNC_PROTOCOL_VERSION,
       type: 'sync:push',
       payload: subscription
     })
@@ -302,6 +315,7 @@ export class SyncServer extends EventEmitter {
     // This would integrate with Storage API
     // For now, acknowledge the request
     this.send(clientId, {
+      version: SYNC_PROTOCOL_VERSION,
       type: 'sync:push',
       payload: {
         files: [],
@@ -318,10 +332,11 @@ export class SyncServer extends EventEmitter {
    */
   private handlePresenceUpdate(clientId: string, payload: unknown): void {
     this.broadcast({
+      version: SYNC_PROTOCOL_VERSION,
       type: 'presence:update',
       payload: {
         userId: this.clients.get(clientId)?.userId,
-        ...payload
+        ...(payload as Record<string, unknown>)
       }
     })
   }
@@ -431,12 +446,38 @@ export class SyncServer extends EventEmitter {
   }
 
   /**
+   * Handle WebSocket upgrade request (noServer mode)
+   */
+  private handleUpgrade(
+    req: IncomingMessage,
+    socket: import('net').Socket | undefined,
+    headers: IncomingMessage['headers']
+  ): void {
+    if (!this.wsServer || !socket) {
+      return
+    }
+    this.wsServer.handleUpgrade(req, socket, Buffer.alloc(0), (ws: WebSocket) => {
+      this.wsServer?.emit('connection', ws, req)
+    })
+  }
+
+  /**
+   * Handle client connection error
+   */
+  private handleError(clientId: string, error: unknown): void {
+    const message = error instanceof Error ? error.message : String(error)
+    this.emit('client:error', { id: clientId, error: message })
+    this.handleDisconnect(clientId)
+  }
+
+  /**
    * Validate sync message structure
    */
-  private isValidMessage(message: any): message is {
-    version: string
-    type: string
-    id?: string
-    timestamp?: string
+  private isValidMessage(message: unknown): message is SyncMessage {
+    if (typeof message !== 'object' || message === null) {
+      return false
+    }
+    const msg = message as Record<string, unknown>
+    return typeof msg.version === 'string' && typeof msg.type === 'string'
   }
 }

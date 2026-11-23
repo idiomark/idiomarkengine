@@ -192,7 +192,7 @@ export class TorSyncClient extends EventEmitter {
           resolve()
         })
 
-        this.ws.on('message', (data) => {
+        this.ws.on('message', (data: Buffer) => {
           try {
             const parsed = JSON.parse(data.toString())
             this.emit('message', parsed)
@@ -201,7 +201,7 @@ export class TorSyncClient extends EventEmitter {
           }
         })
 
-        this.ws.on('close', (code, reason) => {
+        this.ws.on('close', (code: number, reason: Buffer) => {
           clearTimeout(timeout)
           const reasonStr = reason.toString() || `Code ${code}`
           this.handleDisconnect(reasonStr)
@@ -210,7 +210,7 @@ export class TorSyncClient extends EventEmitter {
           }
         })
 
-        this.ws.on('error', (error) => {
+        this.ws.on('error', (error: Error) => {
           clearTimeout(timeout)
           this.setState('error')
           this.emit('error', error)
@@ -287,13 +287,3 @@ export function createTorClient(config?: TorSyncClientConfig): TorSyncClient {
   return new TorSyncClient(config)
 }
 
-// ============================================================================
-// Exports
-// ============================================================================
-
-export {
-  TorSyncClient,
-  createTorClient,
-  type TorSyncClientConfig,
-  type ConnectionState
-}

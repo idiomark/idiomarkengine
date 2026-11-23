@@ -479,13 +479,3 @@ export class SecureSyncSession {
   }
 }
 
-// ============================================================================
-// Exports
-// ============================================================================
-
-export type {
-  SecureSessionState,
-  EncryptedSyncMessage,
-  SyncPayload,
-  SecureSyncOptions
-}

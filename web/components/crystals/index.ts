@@ -49,6 +49,7 @@ export { CrystalBalanceCard } from './CrystalBalanceCard'
 export type { CrystalBalance, StreakInfo, TodayEarning } from './CrystalBalanceCard'
 
 export { StreakTracker } from './StreakTracker'
+export type { StreakInfo as StreakTrackerInfo } from './StreakTracker'
 
 export { CrystalLedger } from './CrystalLedger'
 export type { CrystalTransaction } from './CrystalLedger'

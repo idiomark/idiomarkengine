@@ -6,13 +6,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import {
-  SyncOrchestrator,
-  createDiffGenerator,
-  type SyncPullOptions,
-  type SyncState,
-  SYNC_PROTOCOL_VERSION
-} from '@pcp/sync'
+import { SyncOrchestrator, SYNC_PROTOCOL_VERSION } from '@pcp/sync'
 import { StorageManager, MemoryAdapter } from '@pcp/storage'
 
 // ============================================================================
@@ -33,7 +27,7 @@ if (!globalForSync.storageManager) {
 }
 
 // Initialize sync orchestrator
-const syncOrchestrator = globalForSync.syncOrchestrator ?? new SyncOrchestrator(storageManager)
+const syncOrchestrator = globalForSync.syncOrchestrator ?? new SyncOrchestrator()
 if (!globalForSync.syncOrchestrator) {
   globalForSync.syncOrchestrator = syncOrchestrator
 }
@@ -89,8 +83,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         return handlePush(request)
       case 'presence':
         return handlePresence(request)
-      case 'diff':
-        return handleDiff(request)
       default:
         return NextResponse.json({ error: 'Invalid action' }, { status: 400 })
     }
@@ -126,21 +118,12 @@ async function handleGetState(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'File ID required' }, { status: 400 })
   }
 
-  try {
-    // Get sync state using the orchestrator
-    const state: SyncState = await syncOrchestrator.getState(fileId)
-
-    return NextResponse.json({
-      fileId,
-      state,
-      timestamp: new Date().toISOString()
-    })
-  } catch (error) {
-    return NextResponse.json({
-      error: 'Failed to get sync state',
-      message: (error as Error).message
-    }, { status: 500 })
-  }
+  // SyncOrchestrator.compareStates needs local+remote state maps plus a remote
+  // endpoint — no remote is configured for this demo route yet
+  return NextResponse.json({
+    error: 'Not implemented',
+    message: 'Sync state requires a configured remote endpoint'
+  }, { status: 501 })
 }
 
 async function handleSubscribe(request: NextRequest): Promise<NextResponse> {
@@ -195,31 +178,12 @@ async function handlePull(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'File ID required' }, { status: 400 })
   }
 
-  try {
-    // Perform pull sync using the orchestrator
-    const options: SyncPullOptions = {
-      since: body.since ? new Date(body.since) : undefined,
-      limit: body.limit || 100
-    }
-
-    const result = await syncOrchestrator.pull(body.fileId, options)
-
-    return NextResponse.json({
-      fileId: body.fileId,
-      success: result.success,
-      pulled: result.pulled,
-      failed: result.failed,
-      duration: result.duration,
-      serverChanges: result.serverChanges,
-      error: result.error,
-      timestamp: new Date().toISOString()
-    })
-  } catch (error) {
-    return NextResponse.json({
-      error: 'Pull failed',
-      message: (error as Error).message
-    }, { status: 500 })
-  }
+  // SyncOrchestrator.pull needs local+remote state maps plus a fetch callback —
+  // no remote is configured for this demo route yet
+  return NextResponse.json({
+    error: 'Not implemented',
+    message: 'Pull sync requires a configured remote endpoint'
+  }, { status: 501 })
 }
 
 async function handlePush(request: NextRequest): Promise<NextResponse> {
@@ -229,28 +193,12 @@ async function handlePush(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'File ID required' }, { status: 400 })
   }
 
-  if (!body.changes || !Array.isArray(body.changes)) {
-    return NextResponse.json({ error: 'Changes required' }, { status: 400 })
-  }
-
-  try {
-    // Perform push sync using the orchestrator
-    const result = await syncOrchestrator.push(body.fileId)
-
-    return NextResponse.json({
-      fileId: body.fileId,
-      success: result.success,
-      pushed: result.pushed,
-      errors: result.errors,
-      duration: result.duration,
-      timestamp: new Date().toISOString()
-    })
-  } catch (error) {
-    return NextResponse.json({
-      error: 'Push failed',
-      message: (error as Error).message
-    }, { status: 500 })
-  }
+  // SyncOrchestrator.push needs local+remote state maps plus a push callback —
+  // no remote is configured for this demo route yet
+  return NextResponse.json({
+    error: 'Not implemented',
+    message: 'Push sync requires a configured remote endpoint'
+  }, { status: 501 })
 }
 
 async function handlePresence(request: NextRequest): Promise<NextResponse> {
@@ -267,34 +215,6 @@ async function handlePresence(request: NextRequest): Promise<NextResponse> {
     fileId: body.fileId,
     timestamp: new Date().toISOString()
   })
-}
-
-async function handleDiff(request: NextRequest): Promise<NextResponse> {
-  const body = await request.json()
-
-  if (!body.from || !body.to) {
-    return NextResponse.json({ error: 'From and to files required' }, { status: 400 })
-  }
-
-  try {
-    // Generate diff using the diff generator
-    const diffGen = createDiffGenerator()
-    const diff = await diffGen.generateDiff(body.from, body.to, {
-      format: body.format || 'json',
-      fromSha: body.fromSha,
-      toSha: body.toSha
-    })
-
-    return NextResponse.json({
-      diff,
-      timestamp: new Date().toISOString()
-    })
-  } catch (error) {
-    return NextResponse.json({
-      error: 'Diff generation failed',
-      message: (error as Error).message
-    }, { status: 500 })
-  }
 }
 
 /**
@@ -388,21 +308,12 @@ export async function POST_pull(request: NextRequest): Promise<NextResponse> {
       }, { status: 400 })
     }
 
-    const options: SyncPullOptions = {
-      since: body.since ? new Date(body.since) : undefined,
-      limit: body.limit || 100
-    }
-
-    const result = await syncOrchestrator.pull(body.fileId, options)
-
+    // SyncOrchestrator.pull needs local+remote state maps plus a fetch
+    // callback — no remote is configured for this demo route yet
     return NextResponse.json({
-      fileId: body.fileId,
-      success: result.success,
-      pulled: result.pulled,
-      failed: result.failed,
-      duration: result.duration,
-      timestamp: new Date().toISOString()
-    })
+      error: 'Not implemented',
+      message: 'Pull sync requires a configured remote endpoint'
+    }, { status: 501 })
   } catch (error) {
     return NextResponse.json({
       error: 'Pull failed',
@@ -431,15 +342,12 @@ export async function POST_push(request: NextRequest): Promise<NextResponse> {
       }, { status: 400 })
     }
 
-    const result = await syncOrchestrator.push(body.fileId)
-
+    // SyncOrchestrator.push needs local+remote state maps plus a push
+    // callback — no remote is configured for this demo route yet
     return NextResponse.json({
-      success: result.success,
-      pushed: result.pushed,
-      errors: result.errors,
-      duration: result.duration,
-      timestamp: new Date().toISOString()
-    })
+      error: 'Not implemented',
+      message: 'Push sync requires a configured remote endpoint'
+    }, { status: 501 })
   } catch (error) {
     return NextResponse.json({
       error: 'Push failed',

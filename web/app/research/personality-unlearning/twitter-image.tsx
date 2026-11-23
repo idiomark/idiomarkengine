@@ -74,6 +74,10 @@ export default async function Image() {
         {/* Main title */}
         <h1
           style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            alignItems: 'baseline',
             fontSize: '72px',
             fontWeight: 800,
             color: '#ffffff',
@@ -84,7 +88,7 @@ export default async function Image() {
             letterSpacing: '-2px',
           }}
         >
-          Personality{' '}
+          <span>Personality&nbsp;</span>
           <span style={{ color: '#C9A86C' }}>Unlearning</span>
         </h1>
 
@@ -113,6 +117,8 @@ export default async function Image() {
         >
           <div
             style={{
+              display: 'flex',
+              flexDirection: 'column',
               padding: '16px 24px',
               borderRadius: '12px',
               background: 'rgba(255, 255, 255, 0.03)',
@@ -125,6 +131,8 @@ export default async function Image() {
 
           <div
             style={{
+              display: 'flex',
+              flexDirection: 'column',
               padding: '16px 24px',
               borderRadius: '12px',
               background: 'rgba(255, 255, 255, 0.03)',
@@ -137,6 +145,8 @@ export default async function Image() {
 
           <div
             style={{
+              display: 'flex',
+              flexDirection: 'column',
               padding: '16px 24px',
               borderRadius: '12px',
               background: 'rgba(255, 255, 255, 0.03)',
@@ -151,6 +161,8 @@ export default async function Image() {
         {/* Provocative question */}
         <div
           style={{
+            display: 'flex',
+            flexDirection: 'column',
             marginTop: '60px',
             padding: '20px 40px',
             borderRadius: '16px',
@@ -160,6 +172,10 @@ export default async function Image() {
         >
           <p
             style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '6px',
               fontSize: '22px',
               color: 'rgba(255, 255, 255, 0.7)',
               margin: 0,
@@ -167,8 +183,7 @@ export default async function Image() {
               lineHeight: 1.4,
             }}
           >
-            Your personality is now a digital asset.
-            <br />
+            <span>Your personality is now a digital asset.</span>
             <span style={{ color: '#C9A86C', fontWeight: 600 }}>Can you ever get it back?</span>
           </p>
         </div>

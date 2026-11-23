@@ -13,6 +13,8 @@ import type {
   AuditLogEntry
 } from '../types.js'
 
+export type { TeamMember, MemberStatus } from '../types.js'
+
 // ============================================================================
 // Member Manager
 // ============================================================================
@@ -181,7 +183,8 @@ export class MemberManager {
       resourceId: member.id,
       target: member.userId,
       timestamp: new Date(),
-      success: true
+      success: true,
+      metadata: {}
     })
 
     return true
@@ -220,7 +223,8 @@ export class MemberManager {
       resourceId: member.id,
       target: member.userId,
       timestamp: new Date(),
-      success: true
+      success: true,
+      metadata: {}
     })
 
     return true
@@ -260,7 +264,8 @@ export class MemberManager {
       resourceId: member.id,
       target: member.userId,
       timestamp: new Date(),
-      success: true
+      success: true,
+      metadata: {}
     })
 
     return member
@@ -293,7 +298,8 @@ export class MemberManager {
       resourceId: member.id,
       target: member.userId,
       timestamp: new Date(),
-      success: true
+      success: true,
+      metadata: {}
     })
 
     return member

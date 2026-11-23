@@ -61,7 +61,7 @@ export class ClaimManager {
     )
 
     // Create claim
-    const claim = this.createClaim(
+    const claim = await this.createClaim(
       'platform:ownership',
       subject,
       data,
@@ -82,7 +82,7 @@ export class ClaimManager {
     const proof = await generateVerifiedProof(data, this.publicKey)
 
     // Create claim
-    const claim = this.createClaim(
+    const claim = await this.createClaim(
       'platform:verified',
       subject,
       data,
@@ -100,7 +100,7 @@ export class ClaimManager {
     data: IdentityCreatedData
   ): Promise<IdentityClaim> {
     // Identity created is a simple claim
-    const claim = this.createClaim(
+    const claim = await this.createClaim(
       'identity:created',
       subject,
       data,
@@ -127,7 +127,7 @@ export class ClaimManager {
     const proof = await generatePCPAuthorshipProof(data, this.privateKey)
 
     // Create claim
-    const claim = this.createClaim(
+    const claim = await this.createClaim(
       'pcp:authorship',
       subject,
       data,
@@ -145,7 +145,7 @@ export class ClaimManager {
     data: PCPDelegationData
   ): Promise<IdentityClaim> {
     // Create claim
-    const claim = this.createClaim(
+    const claim = await this.createClaim(
       'pcp:delegation',
       subject,
       data,
@@ -170,7 +170,7 @@ export class ClaimManager {
     data: CredentialIssuedData
   ): Promise<IdentityClaim> {
     // Create claim
-    const claim = this.createClaim(
+    const claim = await this.createClaim(
       'credential:issued',
       subject,
       data,
@@ -242,12 +242,12 @@ export class ClaimManager {
   /**
    * Create a claim with signature
    */
-  private createClaim(
+  private async createClaim(
     type: ClaimType,
     subject: string,
     data: ClaimData,
     proof: unknown
-  ): IdentityClaim {
+  ): Promise<IdentityClaim> {
     const claim: Omit<IdentityClaim, 'signature'> = {
       id: uuidv4(),
       type,
@@ -261,7 +261,7 @@ export class ClaimManager {
     }
 
     // Sign the claim
-    const signature = sign(JSON.stringify(claim), this.privateKey, 'ed25519')
+    const signature = await sign(JSON.stringify(claim), this.privateKey, 'ed25519')
 
     return {
       ...claim,
@@ -273,7 +273,7 @@ export class ClaimManager {
    * Sign data for proof
    */
   private async signData(data: Record<string, unknown>): Promise<string> {
-    const signature = sign(JSON.stringify(data), this.privateKey, 'ed25519')
+    const signature = await sign(JSON.stringify(data), this.privateKey, 'ed25519')
     return signature.signature
   }
 }
@@ -345,7 +345,7 @@ export class ClaimBuilder {
   /**
    * Build the claim (without signature)
    */
-  build(): Omit<IdentityClaim, 'id' | 'issuedAt' | 'signature' | 'revoked'> {
+  build(): Omit<IdentityClaim, 'id' | 'signature' | 'revoked'> {
     if (!this.claim.type || !this.claim.subject || !this.claim.issuer) {
       throw new Error('Claim must have type, subject, and issuer')
     }

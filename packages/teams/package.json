@@ -7,24 +7,23 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
     },
-    "./models": {
-      "types": "./dist/models/index.d.ts",
-      "import": "./dist/models/index.js"
-    },
-    "/permissions": {
-      "types": "./dist/permissions/index.d.ts",
-      "import": "./dist/permissions/index.js"
+    "./permissions": {
+      "types": "./dist/permissions.d.ts",
+      "import": "./dist/permissions.mjs",
+      "require": "./dist/permissions.js"
     },
     "./teams": {
-      "types": "./dist/teams/index.d.ts",
-      "import": "./dist/teams/index.js"
+      "types": "./dist/teams.d.ts",
+      "import": "./dist/teams.mjs",
+      "require": "./dist/teams.js"
     },
     "./resources": {
-      "types": "./dist/resources/index.d.ts",
-      "import": "./dist/resources/index.js"
+      "types": "./dist/resources.d.ts",
+      "import": "./dist/resources.mjs",
+      "require": "./dist/resources.js"
     }
   },
   "scripts": {

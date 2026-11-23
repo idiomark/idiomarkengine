@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 import { Star, Eye } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -27,7 +28,15 @@ import { useCollectionStorage } from '@/hooks/useCollectionStorage'
 import './cabinet-theme.css'
 
 export default function CollectionRoomPage() {
-  const categories = getActiveCategories(allPersonalities)
+  return (
+    <Suspense>
+      <CollectionRoomContent />
+    </Suspense>
+  )
+}
+
+function CollectionRoomContent() {
+  const categories = getActiveCategories()
   const searchParams = useSearchParams()
 
   // Use the localStorage hook for state management
@@ -318,6 +327,7 @@ export default function CollectionRoomPage() {
             <StagingZone
               stagedProfiles={stagedProfiles}
               onUnstage={handleUnstage}
+              onExtract={handleExtract}
               onClearStaging={handleClearStaging}
             />
           </div>

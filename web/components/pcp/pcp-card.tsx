@@ -28,7 +28,7 @@ export function PCPCard({ pcp, compact = false, className }: PCPCardProps) {
             </CardDescription>
           </div>
           <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">
-            v{pcp.pcp}
+            v{pcp.idiomark}
           </Badge>
         </div>
       </CardHeader>

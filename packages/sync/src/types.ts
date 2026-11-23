@@ -43,6 +43,14 @@ export type SyncEventType =
   | 'client:disconnected'
   | 'error'
 
+  // Client requests
+  | 'subscribe'
+  | 'sync:pull'
+  | 'sync:push'
+
+  // Presence updates
+  | 'presence:update'
+
 /**
  * Base sync message interface
  */
@@ -106,6 +114,16 @@ export interface SubscribeChannels {
    * Array of channel names to subscribe to
    */
   channels: string[]
+
+  /**
+   * Last sync timestamp (optional)
+   */
+  since?: string
+
+  /**
+   * Whether to receive presence events on these channels
+   */
+  presence?: boolean
 }
 
 /**
@@ -339,7 +357,7 @@ export interface DeviceInfo {
   /**
    * Device type
    */
-  type: 'browser' | 'mobile' | 'desktop'
+  type: 'browser' | 'mobile' | 'desktop' | 'unknown'
 
   /**
    * Platform identifier

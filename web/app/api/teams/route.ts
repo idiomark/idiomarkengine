@@ -14,6 +14,7 @@ import {
   PermissionChecker,
   InMemoryTeamStore,
   InMemoryAuditLogger,
+  type PermissionContext,
   type Team,
   type TeamMember,
   type SharedResource,
@@ -385,14 +386,15 @@ export async function POST_resources(request: NextRequest, { params }: { params:
     }
 
     // Share resource using ResourceManager
-    const resource = await resourceManager.shareResource(team.id, {
-      type: body.type,
-      resourceId: body.resourceId,
-      name: body.name,
-      description: body.description,
-      permissions: body.permissions || ['read'],
-      sharedBy: body.actor || team.owner
-    })
+    const resource = await resourceManager.shareResource(
+      team.id,
+      body.type,
+      body.resourceId,
+      body.name,
+      {
+        description: body.description
+      }
+    )
 
     return NextResponse.json(formatResourceResponse(resource), { status: 201 })
   } catch (error) {
@@ -615,19 +617,36 @@ export async function POST_check_permission(request: NextRequest): Promise<NextR
       }, { status: 404 })
     }
 
-    // Check permission using PermissionChecker
+    // Check permission using PermissionChecker with a store-backed context
     const checker = new PermissionChecker()
+    const permissionContext: PermissionContext = {
+      getTeam: (teamId) => teamStore.get(teamId),
+      getMember: async (teamId, userId) => {
+        const t = await teamStore.get(teamId)
+        return t?.members.find(m => m.userId === userId) ?? null
+      },
+      getRole: async (teamId, roleId) => {
+        const t = await teamStore.get(teamId)
+        return t?.roles.find(r => r.id === roleId) ?? null
+      },
+      getSharedResource: async (teamId, type, resourceId) => {
+        const t = await teamStore.get(teamId)
+        return t?.resources.find(r => r.teamId === teamId && r.type === type && r.resourceId === resourceId) ?? null
+      }
+    }
     const result = await checker.check({
-      team,
       userId: body.userId,
+      teamId: team.id,
       resource: body.resource,
       action: body.action,
       context: body.context
-    })
+    }, permissionContext)
 
     return NextResponse.json({
-      allowed: result.allowed,
-      reason: result.reason,
+      allowed: result.result === 'allowed',
+      result: result.result,
+      matchedPermissions: result.matchedPermissions,
+      userRoles: result.userRoles,
       timestamp: new Date().toISOString()
     })
   } catch (error) {
@@ -678,9 +697,11 @@ function formatResourceResponse(resource: SharedResource) {
     type: resource.type,
     resourceId: resource.resourceId,
     name: resource.name,
-    description: resource.description,
-    permissions: resource.permissions,
-    sharedBy: resource.sharedBy,
+    description: resource.metadata.description,
+    allowedRoles: resource.allowedRoles,
+    allowedUsers: resource.allowedUsers,
+    deniedUsers: resource.deniedUsers,
+    createdBy: resource.createdBy,
     createdAt: resource.createdAt.toISOString(),
     updatedAt: resource.updatedAt.toISOString()
   }

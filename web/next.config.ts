@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
 
+  // Native HSM binding inside @idiomark/core's dynamic import — leave to Node at
+  // runtime (only touched on the HSM path); bundling it fails (no .node binary)
+  serverExternalPackages: ["pkcs11js"],
+
   // Production source maps (disable for smaller bundles)
   productionBrowserSourceMaps: false,
 

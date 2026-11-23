@@ -67,12 +67,6 @@ export {
   combinePermissionsAny
 } from './permissions/index.js'
 
-export type {
-  PermissionContext,
-  KeyType,
-  SigningResult,
-  KeyGenerationOptions
-} from './permissions/index.js'
 
 // ============================================================================
 // Team Management
@@ -136,7 +130,7 @@ export type {
 // API Routes
 // ============================================================================
 
-export { teamsRoutes } from './api/routes.js'
+export type { PermissionContext } from './permissions/index.js'
 
 // ============================================================================
 // Package Metadata

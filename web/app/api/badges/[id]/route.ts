@@ -104,9 +104,9 @@ function generateSVG(
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const id = params.id
+  const id = (await params).id
 
   // Handle static badge redirects
   if (id === 'certified-bronze' || id === 'certified-silver' || id === 'certified-gold' || id === 'certified-official') {

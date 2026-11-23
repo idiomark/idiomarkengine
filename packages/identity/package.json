@@ -7,20 +7,23 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
     },
     "./crypto": {
-      "types": "./dist/crypto/index.d.ts",
-      "import": "./dist/crypto/index.js"
+      "types": "./dist/crypto.d.ts",
+      "import": "./dist/crypto.mjs",
+      "require": "./dist/crypto.js"
     },
     "./claims": {
-      "types": "./dist/claims/index.d.ts",
-      "import": "./dist/claims/index.js"
+      "types": "./dist/claims.d.ts",
+      "import": "./dist/claims.mjs",
+      "require": "./dist/claims.js"
     },
     "./verifier": {
-      "types": "./dist/verifier/index.d.ts",
-      "import": "./dist/verifier/index.js"
+      "types": "./dist/verifier.d.ts",
+      "import": "./dist/verifier.mjs",
+      "require": "./dist/verifier.js"
     }
   },
   "scripts": {

@@ -10,6 +10,7 @@ import type {
   Team,
   TeamSettings,
   TeamTier,
+  Role,
   AuditLogEntry,
   AuditEventType
 } from '../types.js'
@@ -59,17 +60,18 @@ export class TeamManager {
 
     // Create team
     const now = new Date()
+    const teamId = uuidv4()
     const team: Team = {
-      id: uuidv4(),
+      id: teamId,
       name: name.trim(),
       slug,
       description: options.description?.trim(),
       createdAt: now,
       updatedAt: now,
       owner,
-      settings: options.settings ?? this.getDefaultSettings(),
+      settings: { ...this.getDefaultSettings(), ...(options.settings ?? {}) },
       members: [],
-      roles: this.createSystemRoles(),
+      roles: this.createSystemRoles(teamId),
       resources: [],
       invitations: [],
       active: true,
@@ -320,9 +322,10 @@ export class TeamManager {
     }
   }
 
-  private createSystemRoles() {
+  private createSystemRoles(teamId: string): Role[] {
     return Object.entries(SYSTEM_ROLES).map(([id, role]) => ({
       id,
+      teamId,
       ...role,
       createdAt: new Date()
     }))

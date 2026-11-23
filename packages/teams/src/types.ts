@@ -20,6 +20,7 @@ export type ResourceType =
   | 'billing:info'
   | 'team:settings'
   | 'audit:logs'
+  | '*'
 
 /**
  * Action types for permissions

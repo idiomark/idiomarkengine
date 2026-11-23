@@ -532,6 +532,7 @@ export class ResourceManager {
     if (!team) return null
 
     const byType: Record<ResourceType, number> = {
+      '*': 0,
       'pcp:files': 0,
       'pcp:profiles': 0,
       'team:members': 0,
@@ -609,6 +610,9 @@ export interface AuditLogger {
  * Share resource options
  */
 export interface ShareResourceOptions {
+  /** Resource display name */
+  name?: string
+
   /** Sharing scope */
   scope?: ResourceScope
 
@@ -623,6 +627,9 @@ export interface ShareResourceOptions {
 
   /** Resource description */
   description?: string
+
+  /** Resource metadata overrides */
+  metadata?: Partial<ResourceMetadata>
 
   /** Resource tags */
   tags?: string[]

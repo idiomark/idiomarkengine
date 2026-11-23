@@ -30,7 +30,7 @@ export function StreakTracker({ streak, onCheckIn, loading = false }: StreakTrac
 
     const updateCountdown = () => {
       const now = new Date()
-      const next = new Date(streak.nextCheckIn)
+      const next = streak.nextCheckIn as Date
       const diff = next.getTime() - now.getTime()
 
       if (diff <= 0) {

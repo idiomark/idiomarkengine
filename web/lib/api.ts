@@ -125,8 +125,8 @@ export async function validatePCP(file: File): Promise<ValidationResult> {
         const warnings: Array<{ path: string; message: string }> = []
 
         // Check version
-        if (!pcp.pcp) {
-          errors.push({ path: 'pcp', message: 'Missing PCP version' })
+        if (!pcp.idiomark) {
+          errors.push({ path: 'idiomark', message: 'Missing format version' })
         }
 
         // Check ID
@@ -158,7 +158,7 @@ export async function validatePCP(file: File): Promise<ValidationResult> {
 
         resolve({
           valid: errors.length === 0,
-          version: pcp.pcp,
+          version: pcp.idiomark,
           errors: errors.length > 0 ? errors : undefined,
           warnings: warnings.length > 0 ? warnings : undefined
         })

@@ -55,8 +55,8 @@ async function getImplementation(id: string): Promise<{ entry: RegistryEntry | n
   }
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const { entry, status } = await getImplementation(params.id)
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { entry, status } = await getImplementation((await params).id)
 
   if (!entry) {
     return {
@@ -94,8 +94,8 @@ const LEVEL_INFO = {
   }
 }
 
-export default async function CertificationVerificationPage({ params }: { params: { id: string } }) {
-  const { entry, status } = await getImplementation(params.id)
+export default async function CertificationVerificationPage({ params }: { params: Promise<{ id: string }> }) {
+  const { entry, status } = await getImplementation((await params).id)
 
   if (!entry) {
     notFound()

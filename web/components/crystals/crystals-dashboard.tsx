@@ -14,7 +14,7 @@ import { CrystalGallery } from './crystal-gallery'
 import { StatusBanner } from './status-banner'
 import { StreakWidget } from './streak-widget'
 import { EarningsFeed } from './earnings-feed'
-import { performDailyCheckin, canCheckIn, type CrystalBalance, type StreakInfo, type CheckinResult } from '@/lib/crystals/api'
+import { performDailyCheckin, canUserCheckIn, type CrystalBalance, type StreakInfo, type CheckinResult } from '@/lib/crystals/api'
 import type { CrystalEvent } from '@/lib/crystals/formatting'
 import type { CrystalTypeName } from './crystal-types'
 import '@/app/crystals/crystals-theme.css'
@@ -59,7 +59,7 @@ export function CrystalsDashboard({
   // Update check-in eligibility when user or streak changes
   useEffect(() => {
     if (isAuthenticated && user?.id) {
-      canCheckIn(user.id).then(setCanCheckInToday)
+      canUserCheckIn(user.id).then(setCanCheckInToday)
     }
   }, [isAuthenticated, user?.id])
 

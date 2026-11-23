@@ -102,7 +102,7 @@ export interface Metadata {
 }
 
 export interface IdiomarkFile {
-  pcp: string // version
+  idiomark: string // version
   id: string
   created: string
   updated: string

@@ -14,7 +14,9 @@
     "./server": "./dist/server.js",
     "./client": "./dist/client.js"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
@@ -27,13 +29,15 @@
     "@idiomark/core": "^0.1.1",
     "@pcp/storage": "workspace:*",
     "zod": "^3.24.0",
-    "ws": "^8.18.0"
+    "ws": "^8.18.0",
+    "socks-proxy-agent": "^8.0.5"
   },
   "devDependencies": {
     "tsup": "^8.0.0",
     "vitest": "^2.1.0",
     "eslint": "^9.0.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "@types/ws": "^8.5.10"
   },
   "peerDependencies": {
     "typescript": ">=5.6.0"

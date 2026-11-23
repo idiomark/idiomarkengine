@@ -298,7 +298,7 @@ export async function getEarningsLedger(
         }
       })
       // Filter to only show earning events (MINT and received transfers)
-      .filter((event) => {
+      .filter((event: CrystalEvent) => {
         return event.metadata?.transactionType === 'MINT' || event.type === 'crystal.received'
       })
 
@@ -322,6 +322,22 @@ export async function getEarningsLedger(
  * @param lastCheckinAt - Last check-in date
  * @returns true if check-in is available
  */
+/**
+ * Check whether a user is eligible for today's check-in (server-backed)
+ *
+ * @param userId - User ID from auth session
+ * @returns Promise<boolean> - true if the user can check in today
+ */
+export async function canUserCheckIn(userId: string): Promise<boolean> {
+  try {
+    const streak = await getCrystalStreak(userId)
+    return canCheckIn(streak.lastCheckinAt)
+  } catch (error) {
+    console.error('Failed to check check-in eligibility:', error)
+    return false
+  }
+}
+
 export function canCheckIn(lastCheckinAt: Date | null): boolean {
   if (!lastCheckinAt) {
     return true // Never checked in before

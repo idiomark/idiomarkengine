@@ -144,7 +144,7 @@ export default function FunLandingPage() {
   const [activeProfile, setActiveProfile] = useState(() => Math.floor(Math.random() * shuffledProfiles.length))
 
   const stats = getStats(allPersonalities)
-  const categories = getActiveCategories(allPersonalities)
+  const categories = getActiveCategories()
   const current = shuffledProfiles[activeProfile]
   const frameStyle = getFrameStyle(current?.category || '')
 

@@ -9,7 +9,7 @@ import { jobStorage } from '@/lib/job-storage'
 
 // Demo PCP file for testing
 const demoPcpFile = {
-  pcp: "1.0.0",
+  idiomark: "1.0.0",
   id: "pcp_demo_example",
   created: new Date().toISOString(),
   updated: new Date().toISOString(),

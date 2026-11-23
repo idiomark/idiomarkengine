@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { CrystalTierDisplay, CRYSTAL_TIERS, type CrystalType } from './CrystalTierDisplay'
 import { Flame, TrendingUp, Award } from 'lucide-react'
+import type { StreakInfo as TrackerStreakInfo } from './StreakTracker'
 
 export interface CrystalBalance {
   sparkle: number
@@ -12,12 +13,7 @@ export interface CrystalBalance {
   star: number
 }
 
-export interface StreakInfo {
-  current: number
-  longest: number
-  frozen?: boolean
-  nextCheckIn?: Date
-}
+export type StreakInfo = TrackerStreakInfo
 
 export interface TodayEarning {
   amount: number

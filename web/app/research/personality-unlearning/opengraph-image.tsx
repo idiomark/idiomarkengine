@@ -74,6 +74,10 @@ export default async function Image() {
         {/* Main title */}
         <h1
           style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            alignItems: 'baseline',
             fontSize: '56px',
             fontWeight: 700,
             color: '#ffffff',
@@ -84,7 +88,7 @@ export default async function Image() {
             letterSpacing: '-1px',
           }}
         >
-          Personality{' '}
+          <span>Personality&nbsp;</span>
           <span style={{ color: '#C9A86C' }}>Unlearning</span>
         </h1>
 

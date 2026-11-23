@@ -142,20 +142,20 @@ export async function POST_files(request: NextRequest): Promise<NextResponse> {
     const { searchParams } = new URL(request.url)
     const provider = searchParams.get('provider') || undefined
 
-    // Validate PCP file
-    if (!body.pcp || !body.id) {
+    // Validate idiomark file
+    if (!body.idiomark || !body.id) {
       return NextResponse.json({
-        error: 'Invalid PCP file',
-        errors: ['Missing pcp version or file ID']
+        error: 'Invalid idiomark file',
+        errors: ['Missing idiomark version or file ID']
       }, { status: 400 })
     }
 
     // Use storage validator to validate the file
-    const validation = validator.validateFile(body)
-    if (!validation.valid) {
+    const validation = validator.validateIdiomarkFile(body)
+    if (!validation.success) {
       return NextResponse.json({
-        error: 'Invalid PCP file structure',
-        errors: validation.errors
+        error: 'Invalid idiomark file structure',
+        errors: validation.errors?.map(e => `${e.field}: ${e.message}`)
       }, { status: 400 })
     }
 
@@ -293,10 +293,10 @@ export async function GET_health(request: NextRequest): Promise<NextResponse> {
     const health: StorageHealth = await storageManager.healthCheck(provider)
 
     return NextResponse.json({
-      status: health.status,
+      status: health.healthy ? 'healthy' : 'unhealthy',
       providers: ['memory', 'default'],
       latency: health.latency,
-      details: health.details,
+      error: health.error,
       timestamp: new Date().toISOString()
     })
   } catch (error) {

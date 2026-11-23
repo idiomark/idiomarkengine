@@ -6,6 +6,7 @@
  */
 
 import { EventEmitter } from 'events'
+import { SYNC_PROTOCOL_VERSION } from '../types.js'
 import type {
   SyncClientConfig,
   ClientState,
@@ -44,7 +45,7 @@ export class SyncClient extends EventEmitter {
   /**
    * Message queue for offline events
    */
-  private readonly offlineQueue: Array<{ event: SyncMessage; timestamp: number }> = []
+  private offlineQueue: Array<{ event: SyncMessage; timestamp: number }> = []
 
   /**
    * Auth token
@@ -187,8 +188,9 @@ export class SyncClient extends EventEmitter {
   /**
    * Subscribe to channels
    */
-  subscribe(channels: string[], options?: { since?: Date; presence?: boolean }): void {
+  subscribe(channels: string[], options?: { since?: string; presence?: boolean }): void {
     this.send<ClientSyncMessage>({
+      version: SYNC_PROTOCOL_VERSION,
       type: 'subscribe',
       payload: { channels, ...options }
     })
@@ -197,10 +199,11 @@ export class SyncClient extends EventEmitter {
   /**
    * Request sync from server
    */
-  syncPull(options?: { since?: Date; fileId?: string }): void {
+  syncPull(options?: { since?: string; fileId?: string }): void {
     this.send<ClientSyncMessage>({
+      version: SYNC_PROTOCOL_VERSION,
       type: 'sync:pull',
-      payload: options
+      payload: options ?? {}
     })
   }
 
@@ -209,6 +212,7 @@ export class SyncClient extends EventEmitter {
    */
   updatePresence(status: 'online' | 'offline' | 'typing'): void {
     this.send<ClientSyncMessage>({
+      version: SYNC_PROTOCOL_VERSION,
       type: 'presence:update',
       payload: { status }
     })
@@ -229,8 +233,9 @@ export class SyncClient extends EventEmitter {
    * Handle incoming message from server
    */
   private handleMessage(data: ArrayBuffer): void {
+    let text = ''
     try {
-      const text = new TextDecoder().decode(data)
+      text = new TextDecoder().decode(data)
       const message: ServerSyncMessage = JSON.parse(text)
 
       this.emit('message', message)
@@ -315,6 +320,16 @@ export class SyncClient extends EventEmitter {
   /**
    * Schedule reconnection attempt
    */
+  /**
+   * Handle unexpected disconnection
+   */
+  private handleDisconnect(): void {
+    this.state.connected = false
+    this.state.reconnecting = true
+    this.emit('disconnected')
+    this.scheduleReconnect()
+  }
+
   private scheduleReconnect(): void {
     if (this.reconnectTimer) return
 

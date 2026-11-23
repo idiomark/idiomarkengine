@@ -49,6 +49,13 @@ function getRandomBytes(length: number): Uint8Array {
 }
 
 /**
+ * TS 5.7+ typed-array generics: adapt Uint8Array<ArrayBufferLike> to BufferSource
+ */
+function asBufferSource(bytes: Uint8Array): BufferSource {
+  return bytes as unknown as BufferSource
+}
+
+/**
  * Convert bytes to hex string
  */
 function bytesToHex(bytes: Uint8Array): string {
@@ -70,7 +77,7 @@ function hexToBytes(hex: string): Uint8Array {
  * SHA-256 hash using Web Crypto API
  */
 async function sha256(data: Uint8Array): Promise<Uint8Array> {
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
+  const hashBuffer = await crypto.subtle.digest('SHA-256', asBufferSource(data))
   return new Uint8Array(hashBuffer)
 }
 
@@ -257,7 +264,7 @@ export async function signWithEphemeralKey(
 
     const privateKey = await crypto.subtle.importKey(
       'raw',
-      privateKeyBytes,
+      asBufferSource(privateKeyBytes),
       { name: 'Ed25519' },
       false,
       ['sign']
@@ -275,7 +282,7 @@ export async function signWithEphemeralKey(
     const keyBytes = hexToBytes(session.ephemeralKeys.privateKey)
     const key = await crypto.subtle.importKey(
       'raw',
-      keyBytes,
+      asBufferSource(keyBytes),
       { name: 'HMAC', hash: 'SHA-256' },
       false,
       ['sign']

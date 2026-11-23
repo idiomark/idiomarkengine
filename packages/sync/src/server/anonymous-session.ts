@@ -258,7 +258,7 @@ export class AnonymousSessionManager {
   private async verifyIdentityProof(proof: string): Promise<boolean> {
     // TODO: Integrate with actual ZK proof system
     // For now, just check it's not empty
-    return proof && proof.length > 0
+    return proof.length > 0
   }
 
   /**
@@ -295,13 +295,3 @@ export class AnonymousSessionManager {
   }
 }
 
-// ============================================================================
-// Exports
-// ============================================================================
-
-export {
-  AnonymousSessionManager,
-  type AnonymousSessionToken,
-  type AnonymousSessionConfig,
-  type SessionCapabilities
-}

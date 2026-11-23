@@ -353,13 +353,3 @@ export class TorHiddenSyncServer {
   }
 }
 
-// ============================================================================
-// Exports
-// ============================================================================
-
-export {
-  TorController,
-  TorHiddenSyncServer,
-  type TorHiddenServiceConfig,
-  type HiddenServiceInfo
-}

@@ -28,9 +28,8 @@ const mockStreak: StreakInfo = {
   current: 7,
   longest: 14,
   frozen: false,
-  lastCheckIn: new Date(Date.now() - 24 * 60 * 60 * 1000),
+  nextCheckIn: new Date(Date.now() + 12 * 60 * 60 * 1000),
   canCheckIn: true,
-  frozenTokens: 1,
 }
 
 const mockTodayEarnings: TodayEarning[] = [
