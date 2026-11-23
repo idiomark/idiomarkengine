@@ -102,7 +102,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: pnpm build
+        run: pnpm --dir web run build
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
