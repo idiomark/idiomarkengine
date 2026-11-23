@@ -28,16 +28,17 @@
   "dependencies": {
     "@idiomark/core": "^0.1.1",
     "@pcp/storage": "workspace:*",
-    "zod": "^3.24.0",
+    "socks-proxy-agent": "^8.0.5",
+    "uuid": "11.1.1",
     "ws": "^8.18.0",
-    "socks-proxy-agent": "^8.0.5"
+    "zod": "^3.24.0"
   },
   "devDependencies": {
-    "tsup": "^8.0.0",
-    "vitest": "^2.1.0",
+    "@types/ws": "^8.5.10",
     "eslint": "^9.0.0",
+    "tsup": "^8.0.0",
     "typescript": "^5.6.0",
-    "@types/ws": "^8.5.10"
+    "vitest": "^2.1.0"
   },
   "peerDependencies": {
     "typescript": ">=5.6.0"
