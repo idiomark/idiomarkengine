@@ -1,0 +1,286 @@
+{
+  "generated_by": "eval-corpus/corpus-prep.mjs",
+  "sources": [
+    "docs/research",
+    "docs-internal"
+  ],
+  "normalization": "strip code fences, comments, urls, list markers; collapse whitespace",
+  "documents": 38,
+  "words": 59284,
+  "extraction": {
+    "documents": 35,
+    "words": 53262
+  },
+  "held_out": {
+    "documents": 3,
+    "words": 6022
+  },
+  "docs": [
+    {
+      "slug": "docs-internal-email-templates-partnership-outreach-email",
+      "source": "docs-internal/Email-Templates/partnership-outreach-email.md",
+      "era": "unknown",
+      "words": 233,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-customization-checklist",
+      "source": "docs-internal/PCP-Customization-Checklist.md",
+      "era": "unknown",
+      "words": 561,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-detailed-objection-handling",
+      "source": "docs-internal/PCP-Detailed-Objection-Handling.md",
+      "era": "unknown",
+      "words": 1940,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-email-templates",
+      "source": "docs-internal/PCP-Email-Templates.md",
+      "era": "unknown",
+      "words": 1562,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-incorporation-strategy",
+      "source": "docs-internal/PCP-Incorporation-Strategy.md",
+      "era": "unknown",
+      "words": 2273,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-pitch-deck",
+      "source": "docs-internal/PCP-Pitch-Deck.md",
+      "era": "unknown",
+      "words": 1041,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-pitch-deck-content",
+      "source": "docs-internal/PCP-Pitch-Deck-Content.md",
+      "era": "unknown",
+      "words": 1311,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-protocol-one-pager",
+      "source": "docs-internal/PCP-Protocol-One-Pager.md",
+      "era": "unknown",
+      "words": 442,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-public-pitch-deck",
+      "source": "docs-internal/PCP-Public-Pitch-Deck.md",
+      "era": "unknown",
+      "words": 1159,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-pcp-trademark-filing-instructions",
+      "source": "docs-internal/PCP-Trademark-Filing-Instructions.md",
+      "era": "unknown",
+      "words": 1755,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-plans-2026-02-22-banking-partnership-workup",
+      "source": "docs-internal/plans/2026-02-22-banking-partnership-workup.md",
+      "era": "2026-02",
+      "words": 2897,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-plans-2026-02-22-defense-partnership-workup",
+      "source": "docs-internal/plans/2026-02-22-defense-partnership-workup.md",
+      "era": "2026-02",
+      "words": 3878,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-plans-2026-02-22-pcp-reticulum-defense-field-operations-design",
+      "source": "docs-internal/plans/2026-02-22-pcp-reticulum-defense-field-operations-design.md",
+      "era": "2026-02",
+      "words": 1046,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-internal-plans-2026-02-22-pcp-reticulum-implementation",
+      "source": "docs-internal/plans/2026-02-22-pcp-reticulum-implementation.md",
+      "era": "2026-02",
+      "words": 624,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-paper-outline",
+      "source": "docs/research/paper-outline.md",
+      "era": "unknown",
+      "words": 1704,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-pcp-fluid-identity-thesis",
+      "source": "docs/research/pcp-fluid-identity-thesis.md",
+      "era": "unknown",
+      "words": 1609,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-pcp-one-pager",
+      "source": "docs/research/pcp-one-pager.md",
+      "era": "unknown",
+      "words": 511,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-personality-unlearning-blog-post",
+      "source": "docs/research/personality-unlearning-blog-post.md",
+      "era": "unknown",
+      "words": 1027,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-personality-unlearning-full-paper",
+      "source": "docs/research/personality-unlearning-full-paper.md",
+      "era": "unknown",
+      "words": 930,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-personality-unlearning-paper-outline",
+      "source": "docs/research/personality-unlearning-paper-outline.md",
+      "era": "unknown",
+      "words": 1971,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-01-introduction",
+      "source": "docs/research/sections/01-introduction.md",
+      "era": "unknown",
+      "words": 1480,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-01-provocation",
+      "source": "docs/research/sections/01-provocation.md",
+      "era": "unknown",
+      "words": 1150,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-02-background-related-work",
+      "source": "docs/research/sections/02-background-related-work.md",
+      "era": "unknown",
+      "words": 2517,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-02-the-gap",
+      "source": "docs/research/sections/02-the-gap.md",
+      "era": "unknown",
+      "words": 1391,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-03-the-vision",
+      "source": "docs/research/sections/03-the-vision.md",
+      "era": "unknown",
+      "words": 935,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-03-threat-model",
+      "source": "docs/research/sections/03-threat-model.md",
+      "era": "unknown",
+      "words": 2154,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-04-system-design",
+      "source": "docs/research/sections/04-system-design.md",
+      "era": "unknown",
+      "words": 2046,
+      "split": "held-out"
+    },
+    {
+      "slug": "docs-research-sections-04-technical-framework",
+      "source": "docs/research/sections/04-technical-framework.md",
+      "era": "unknown",
+      "words": 707,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-05-implementation",
+      "source": "docs/research/sections/05-implementation.md",
+      "era": "unknown",
+      "words": 705,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-05-unconventional-ideas",
+      "source": "docs/research/sections/05-unconventional-ideas.md",
+      "era": "unknown",
+      "words": 1468,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-06-07-conclusion",
+      "source": "docs/research/sections/06-07-conclusion.md",
+      "era": "unknown",
+      "words": 1647,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-06-security-analysis",
+      "source": "docs/research/sections/06-security-analysis.md",
+      "era": "unknown",
+      "words": 2940,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-07-performance-evaluation",
+      "source": "docs/research/sections/07-performance-evaluation.md",
+      "era": "unknown",
+      "words": 2558,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-08-discussion",
+      "source": "docs/research/sections/08-discussion.md",
+      "era": "unknown",
+      "words": 2073,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-09-conclusion",
+      "source": "docs/research/sections/09-conclusion.md",
+      "era": "unknown",
+      "words": 2579,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-appendix-a-protocol-details",
+      "source": "docs/research/sections/appendix-a-protocol-details.md",
+      "era": "unknown",
+      "words": 484,
+      "split": "extraction"
+    },
+    {
+      "slug": "docs-research-sections-appendix-b-performance-metrics",
+      "source": "docs/research/sections/appendix-b-performance-metrics.md",
+      "era": "unknown",
+      "words": 1976,
+      "split": "held-out"
+    },
+    {
+      "slug": "docs-research-sections-appendix-c-cryptographic-proofs",
+      "source": "docs/research/sections/appendix-c-cryptographic-proofs.md",
+      "era": "unknown",
+      "words": 2000,
+      "split": "held-out"
+    }
+  ]
+}

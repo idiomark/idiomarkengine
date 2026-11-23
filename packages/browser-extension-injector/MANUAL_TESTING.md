@@ -89,11 +89,11 @@ Use the sample profile at `public/sample-profile.pcp.json` or create a custom PC
 
 1. Click the extension icon to open the popup
 2. Click the "Import" button
-3. Select a valid `.json` or `.pcp` file
+3. Select a valid `.json`, `.pcp`, or `.idiomark` file
 4. Verify:
    - The profile appears in the profile list
    - The profile name and description are displayed
-   - The profile is automatically set as active
+   - The profile is automatically set as active (when no profile was active)
 
 #### 2. Select Active Profile
 
@@ -147,7 +147,7 @@ Verify that the extension correctly injects profiles into supported platforms.
 4. Click "Inject Profile"
 5. Verify:
    - Success message is shown
-   - Platform settings page opens
+   - Platform settings page opens in a new tab
    - Instructions are copied to clipboard (check with Ctrl+V)
    - No console errors
 
@@ -179,7 +179,7 @@ After injection:
 
 ### ChatGPT (`chatgpt.com`)
 
-**Settings Location:** `https://chat.gpt.com/settings`
+**Settings Location:** Settings modal → Personalization
 
 **Custom Instructions Fields:**
 - "What would you like ChatGPT to know about you?"
@@ -188,7 +188,8 @@ After injection:
 **Test Steps:**
 1. Inject a profile into ChatGPT
 2. Verify the settings page opens
-3. Paste into BOTH fields (the extension splits instructions into two parts)
+3. Paste into BOTH fields — the clipboard contains both parts separated by a
+   `----------` split marker (part 1 above the marker, part 2 below)
 4. Save and test with a new conversation
 
 **Expected Behavior:**

@@ -2,8 +2,10 @@
 
 import type { PCPProfile } from '../types/profile'
 import type { Platform } from '../types/platform'
+import { PLATFORM_CONFIGS } from '../types/platform'
 import { detectPlatform } from '../detectors/platform-detector'
 import { pcpToCustomInstructions } from '../converters/custom-instructions'
+import { parseProfileFile } from '../import/profile-import'
 import type { ExtensionMessage, MessageResponse, GetProfilesResponse, GetActiveProfileResponse, InjectIntoTabResponse } from '../background/background'
 
 /**
@@ -160,12 +162,13 @@ class PopupController {
    */
   private async loadProfiles(): Promise<void> {
     try {
-      const response = await this.sendMessage<{}, GetProfilesResponse>({
+      const response = await this.sendMessage({
         type: 'GET_PROFILES'
       })
 
       if (response.success && response.data) {
-        this.profiles = response.data.profiles.map((profile: PCPProfile) => ({
+        const { profiles } = response.data as GetProfilesResponse
+        this.profiles = profiles.map((profile: PCPProfile) => ({
           ...profile,
           _id: profile.identity?.id || profile.metadata.created_at
         }))
@@ -190,12 +193,13 @@ class PopupController {
    */
   private async loadActiveProfile(): Promise<void> {
     try {
-      const response = await this.sendMessage<{}, GetActiveProfileResponse>({
+      const response = await this.sendMessage({
         type: 'GET_ACTIVE_PROFILE'
       })
 
-      if (response.success && response.data?.profile) {
-        this.activeProfileId = response.data.profile.identity?.id || response.data.profile.metadata.created_at
+      if (response.success && (response.data as GetActiveProfileResponse | undefined)?.profile) {
+        const profile = (response.data as GetActiveProfileResponse).profile!
+        this.activeProfileId = profile.identity?.id || profile.metadata.created_at
       } else {
         this.activeProfileId = null
       }
@@ -303,7 +307,7 @@ class PopupController {
    */
   private async selectProfile(profileId: string): Promise<void> {
     try {
-      const response = await this.sendMessage<{ profileId: string | null }, { profileId: string | null }>({
+      const response = await this.sendMessage({
         type: 'SET_ACTIVE_PROFILE',
         profileId
       })
@@ -328,12 +332,12 @@ class PopupController {
     }
 
     try {
-      const response = await this.sendMessage<{ profileId: string }, { deleted: boolean }>({
+      const response = await this.sendMessage({
         type: 'DELETE_PROFILE',
         profileId
       })
 
-      if (response.success && response.data?.deleted) {
+      if (response.success && (response.data as { deleted: boolean } | undefined)?.deleted) {
         // Remove from local state
         this.profiles = this.profiles.filter(p => p._id !== profileId)
 
@@ -427,16 +431,24 @@ class PopupController {
       this.injectButton.querySelector('.inject-text')!.textContent = 'Injecting...'
 
       // Send injection message
-      const response = await this.sendMessage<{ tabId: number; profileId?: string }, InjectIntoTabResponse>({
+      const response = await this.sendMessage({
         type: 'INJECT_INTO_TAB',
         tabId: tab.id,
         profileId: this.activeProfileId
       })
 
-      if (response.success && response.data?.injected) {
+      if (response.success && (response.data as InjectIntoTabResponse | undefined)?.injected) {
         this.showToast(`Injected into ${this.platformName.textContent}`, 'success')
-        this.injectStatus.textContent = `Successfully injected into ${response.data.platform}`
+        this.injectStatus.textContent = `Instructions copied - paste them into ${this.platformName.textContent} settings`
         this.injectStatus.className = 'inject-status success'
+
+        // Open the platform's settings page so the user can paste.
+        // Done here (not in the content script) so the page isn't navigated
+        // away before the injection response reaches the background worker.
+        const settingsUrl = PLATFORM_CONFIGS[this.currentPlatform].settingsUrl
+        if (settingsUrl) {
+          chrome.tabs.create({ url: settingsUrl })
+        }
 
         // Clear status after 3 seconds
         setTimeout(() => {
@@ -465,27 +477,30 @@ class PopupController {
 
     try {
       const text = await file.text()
-      const profile = JSON.parse(text) as PCPProfile
-
-      // Validate profile structure
-      if (!profile.format || !profile.protocol_version || !profile.personality) {
-        throw new Error('Invalid PCP profile format')
-      }
+      // Accepts native PCP profiles and .idiomark persona files
+      const profile = parseProfileFile(text)
 
       // Add profile
-      const response = await this.sendMessage<{ profile: PCPProfile }, { profileId: string }>({
+      const response = await this.sendMessage({
         type: 'ADD_PROFILE',
         profile
       })
 
       if (response.success) {
+        // Activate the first imported profile so inject is one click away
+        const importedId = (response.data as { profileId: string } | undefined)?.profileId
+        if (this.activeProfileId === null && importedId) {
+          await this.selectProfile(importedId)
+        }
+
         // Reload profiles
         await this.loadProfiles()
         this.showToast('Profile imported successfully', 'success')
       }
     } catch (error) {
       this.log('Failed to import profile:', error)
-      this.showToast('Failed to import profile', 'error')
+      const reason = error instanceof Error ? error.message : 'Unknown error'
+      this.showToast(`Failed to import profile: ${reason}`, 'error')
     } finally {
       // Reset file input
       this.fileInput.value = ''
@@ -586,9 +601,10 @@ class PopupController {
   }
 
   /**
-   * Send a message to the background script
+   * Send a message to the background script.
+   * The caller narrows response.data to the expected response type.
    */
-  private sendMessage<T extends ExtensionMessage, R = unknown>(message: T): Promise<MessageResponse & { data?: R }> {
+  private sendMessage(message: ExtensionMessage): Promise<MessageResponse> {
     return new Promise((resolve, reject) => {
       chrome.runtime.sendMessage(message, (response) => {
         if (chrome.runtime.lastError) {

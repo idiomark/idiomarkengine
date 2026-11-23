@@ -27,12 +27,3 @@ export function detectPlatform(url: string): Platform {
     return 'unknown'
   }
 }
-
-export function detectPlatformFromTab(): Platform | null {
-  if (typeof chrome === 'undefined' || !chrome.tabs) {
-    return null
-  }
-
-  // This will be called from content script with access to current tab
-  return detectPlatform(window.location.href)
-}

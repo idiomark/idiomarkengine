@@ -477,16 +477,16 @@ describe('StorageManager', () => {
       await manager.updateSettings({ autoInject: true })
       const settings = await manager.getSettings()
       expect(settings.autoInject).toBe(true)
-      expect(settings.showNotifications).toBe(DEFAULT_STORAGE.settings.showNotifications)
+      expect(settings.theme).toBe(DEFAULT_STORAGE.settings.theme)
     })
 
     it('should merge partial settings with existing settings', async () => {
-      mockStorage.set('settings', { autoInject: false, showNotifications: true })
+      mockStorage.set('settings', { autoInject: false, theme: 'dark' })
       const manager = new StorageManager()
       await manager.updateSettings({ autoInject: true })
       const settings = await manager.getSettings()
       expect(settings.autoInject).toBe(true)
-      expect(settings.showNotifications).toBe(true)
+      expect(settings.theme).toBe('dark')
     })
   })
 

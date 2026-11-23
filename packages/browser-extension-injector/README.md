@@ -63,7 +63,7 @@ A browser extension that enables you to apply PCP (Personality & Character Proto
 1. **Import a Profile**
    - Click the extension icon in your browser toolbar
    - Click the "Import" button
-   - Select a `.pcp.json` or `.json` file containing a PCP profile
+   - Select a `.pcp.json`, `.json`, or `.idiomark` persona file
 
 2. **Select a Platform**
    - Navigate to ChatGPT, Claude, or Gemini

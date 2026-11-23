@@ -2,21 +2,15 @@
 // Content script for Claude personality injection
 
 import type { PCPProfile } from '../types/profile'
-import { PLATFORM_CONFIGS } from '../types/platform'
 
 // Message types for runtime communication
-export type InjectorMessage =
-  | { type: 'PCP_INJECT'; profile: PCPProfile }
-  | { type: 'PCP_OPEN_SETTINGS' }
+export type InjectorMessage = { type: 'PCP_INJECT'; profile: PCPProfile }
 
 // Injection result interface
 interface InjectionResult {
   instructions: string
   step: 'custom_instructions'
 }
-
-// Claude platform config
-const CLAUDE_CONFIG = PLATFORM_CONFIGS.claude
 
 console.log('[PCP Injector] Claude content script loaded')
 
@@ -42,11 +36,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       })
     return true // Keep message channel open for async response
   }
-
-  if (message.type === 'PCP_OPEN_SETTINGS') {
-    openSettings()
-    sendResponse({ success: true })
-  }
 })
 
 async function handleInject(profile: PCPProfile): Promise<string> {
@@ -66,10 +55,10 @@ async function handleInject(profile: PCPProfile): Promise<string> {
     // Copy to clipboard
     await copyToClipboard(instructions)
 
-    // Open settings page
-    await openSettings()
-
-    // Return instructions for overlay guidance
+    // Return instructions for overlay guidance.
+    // Do NOT navigate to settings here: navigating before sendResponse
+    // tears down the message channel and the popup reports failure.
+    // The popup opens the settings page in a new tab after success.
     const result: InjectionResult = {
       instructions,
       step: 'custom_instructions'
@@ -81,15 +70,6 @@ async function handleInject(profile: PCPProfile): Promise<string> {
       `Failed to inject profile: ${error instanceof Error ? error.message : String(error)}`
     )
   }
-}
-
-function openSettings(): void {
-  // Use PLATFORM_CONFIGS instead of hardcoded URL
-  if (!CLAUDE_CONFIG.settingsUrl) {
-    console.error('[PCP Injector] Claude settings URL not configured')
-    return
-  }
-  window.location.href = CLAUDE_CONFIG.settingsUrl
 }
 
 async function copyToClipboard(text: string): Promise<void> {

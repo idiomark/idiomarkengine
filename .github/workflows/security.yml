@@ -113,14 +113,19 @@ jobs:
   container-scan:
     name: Container Vulnerability Scan
     runs-on: ubuntu-latest
-    # Only run if Dockerfile exists
-    if: hashFiles('**/Dockerfile') != ''
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        # Only scan if a Dockerfile exists
+        if: hashFiles('**/Dockerfile') != ''
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
+        if: hashFiles('**/Dockerfile') != ''
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -130,7 +135,7 @@ jobs:
 
       - name: Upload Trivy scan results
         uses: github/codeql-action/upload-sarif@v3
-        if: always()
+        if: always() && hashFiles('**/Dockerfile') != ''
         with:
           sarif_file: 'trivy-results.sarif'
 

@@ -2,12 +2,9 @@
 // Content script for ChatGPT personality injection
 
 import type { PCPProfile } from '../types/profile'
-import { PLATFORM_CONFIGS } from '../types/platform'
 
 // Message types for runtime communication
-export type InjectorMessage =
-  | { type: 'PCP_INJECT'; profile: PCPProfile }
-  | { type: 'PCP_OPEN_SETTINGS' }
+export type InjectorMessage = { type: 'PCP_INJECT'; profile: PCPProfile }
 
 // Injection result interface
 interface InjectionResult {
@@ -15,9 +12,6 @@ interface InjectionResult {
   howToRespond: string
   step: 'how_to_respond'
 }
-
-// ChatGPT platform config
-const CHATGPT_CONFIG = PLATFORM_CONFIGS.chatgpt
 
 console.log('[PCP Injector] ChatGPT content script loaded')
 
@@ -42,11 +36,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ success: false, error: errorMessage })
       })
     return true // Keep message channel open for async response
-  }
-
-  if (message.type === 'PCP_OPEN_SETTINGS') {
-    openSettings()
-    sendResponse({ success: true })
   }
 })
 
@@ -73,11 +62,16 @@ async function handleInject(profile: PCPProfile): Promise<string> {
       )
     }
 
-    // Copy to clipboard
-    await copyToClipboard(howToRespond) // Copy "how to respond" first
-    await openSettings()
+    // Copy to clipboard.
+    // ChatGPT has two separate fields, so deliver both separated by a
+    // clear split marker: part 1 -> "What would you like ChatGPT to know
+    // about you?", part 2 -> "How would you like ChatGPT to respond?".
+    await copyToClipboard(`${aboutYou}\n\n----------\n\n${howToRespond}`)
 
-    // Return instructions for overlay guidance
+    // Return instructions for overlay guidance.
+    // Do NOT navigate to settings here: navigating before sendResponse
+    // tears down the message channel and the popup reports failure.
+    // The popup opens the settings page in a new tab after success.
     const result: InjectionResult = {
       aboutYou,
       howToRespond,
@@ -90,15 +84,6 @@ async function handleInject(profile: PCPProfile): Promise<string> {
       `Failed to inject profile: ${error instanceof Error ? error.message : String(error)}`
     )
   }
-}
-
-function openSettings(): void {
-  // Use PLATFORM_CONFIGS instead of hardcoded URL
-  if (!CHATGPT_CONFIG.settingsUrl) {
-    console.error('[PCP Injector] ChatGPT settings URL not configured')
-    return
-  }
-  window.location.href = CHATGPT_CONFIG.settingsUrl
 }
 
 async function copyToClipboard(text: string): Promise<void> {
