@@ -9,7 +9,7 @@ import { FastifyInstance } from 'fastify'
 import { createUser, getUserByEmail, initUserStore, saveMigratedData } from '../../../lib/user-store'
 import { hashPassword } from '../../../lib/crypto'
 import { getGuestSession, expireGuestSession } from '../../../lib/session-store'
-import { emitCrystalEvent } from '@pcp/crystals'
+import { emitCrystalEvent } from '@idiomark/crystals'
 
 // Initialize user store (will be called from main server)
 export function initSignupRoute(db: any): void {

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-steam",
+  "name": "@idiomark/adapter-steam",
   "version": "1.0.0",
   "description": "Steam adapter for PCP Protocol - Fetches game library, achievements, reviews, and profile data",
   "main": "dist/index.js",

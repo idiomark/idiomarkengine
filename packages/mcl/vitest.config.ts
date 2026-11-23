@@ -1,5 +1,5 @@
 /**
- * Vitest configuration for @pcp/mcl package
+ * Vitest configuration for @idiomark/mcl package
  */
 import { defineConfig } from 'vitest/config'
 

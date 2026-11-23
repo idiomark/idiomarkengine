@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-codeberg",
+  "name": "@idiomark/adapter-codeberg",
   "version": "1.0.0",
   "description": "Codeberg adapter for PCP Protocol",
   "type": "module",

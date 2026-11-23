@@ -8,7 +8,7 @@
       "name": "PCP TypeScript SDK",
       "language": "typescript",
       "repository": "https://github.com/pcp-protocol/pcp-protocol",
-      "package": "@pcp/core",
+      "package": "@idiomark/core",
       "certification": {
         "level": "official",
         "version": "1.0.0",

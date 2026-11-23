@@ -5,7 +5,7 @@
  */
 
 import { Hono } from 'hono'
-// TODO: Wire up to @pcp/core IdiomarkExtractor
+// TODO: Wire up to @idiomark/core IdiomarkExtractor
 // import { IdiomarkExtractor } from '@idiomark/core'
 import { createError } from '../middleware/error'
 
@@ -46,7 +46,7 @@ app.post('/', async (c) => {
   })
 
   // Simulate immediate processing for demo
-  // TODO: Connect to actual IdiomarkExtractor from @pcp/core
+  // TODO: Connect to actual IdiomarkExtractor from @idiomark/core
   const result = {
     id: extractionId,
     extractedAt: new Date().toISOString(),

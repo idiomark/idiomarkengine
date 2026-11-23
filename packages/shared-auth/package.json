@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/shared-auth",
+  "name": "@idiomark/shared-auth",
   "version": "0.1.0",
   "description": "Shared authentication middleware for PCP Protocol services",
   "main": "dist/index.js",

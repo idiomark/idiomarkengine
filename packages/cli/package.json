@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/cli",
+  "name": "@idiomark/cli",
   "version": "1.0.0",
   "type": "module",
   "description": "PCP Protocol CLI - Extract, validate, and serve personality blueprints",

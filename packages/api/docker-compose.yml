@@ -1,4 +1,4 @@
-# Local PostgreSQL for @pcp/api tests and development.
+# Local PostgreSQL for @idiomark/api tests and development.
 #
 # Usage (from packages/api):
 #   docker compose up -d

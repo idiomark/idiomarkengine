@@ -570,7 +570,7 @@ export class ${toPascalCase(name)}Config {
 
 function generateScrapePackageJson(name: string, options: CreateOptions): string {
   return JSON.stringify({
-    name: `@pcp/adapter-${name}`,
+    name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
     description: `${name} web scraper adapter for PCP Protocol`,
     main: './dist/index.mjs',
@@ -642,7 +642,7 @@ export default defineConfig({
 }
 
 function generateScrapeReadme(name: string, options: CreateOptions): string {
-  return `# @pcp/adapter-${name} (Web Scraper)
+  return `# @idiomark/adapter-${name} (Web Scraper)
 
 ${options.description || `${name} web scraper adapter for PCP Protocol`}
 
@@ -656,13 +656,13 @@ ${options.description || `${name} web scraper adapter for PCP Protocol`}
 ## Installation
 
 \`\`\`bash
-npm install @pcp/adapter-${name}
+npm install @idiomark/adapter-${name}
 \`\`\`
 
 ## Usage
 
 \`\`\`typescript
-import { create${toPascalCase(name)}Adapter } from '@pcp/adapter-${name}'
+import { create${toPascalCase(name)}Adapter } from '@idiomark/adapter-${name}'
 
 const adapter = create${toPascalCaseName()}Adapter({
   requestDelay: 1000,

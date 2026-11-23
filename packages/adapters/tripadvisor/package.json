@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-tripadvisor",
+  "name": "@idiomark/adapter-tripadvisor",
   "version": "1.0.0",
   "description": "TripAdvisor adapter for PCP extraction",
   "main": "./dist/index.mjs",

@@ -325,15 +325,15 @@ export default function GoldPaperPage() {
 
           <div className="gold-diagram">{`┌─────────────────────────────────────────────────────────────┐
 │                    CORE LAYER (MIT)                          │
-│  @pcp/core │ @pcp/extraction-service │ @pcp/adapters/*      │
+│  @idiomark/core │ @idiomark/extraction-service │ @idiomark/adapters/*      │
 └─────────────────────┬───────────────────────────────────────┘
                       │
           ┌───────────┴───────────┐
           ▼                       ▼
 ┌─────────────────────┐   ┌─────────────────────┐
 │   FUN LAYER (MIT)   │   │  CLOUD (COMMERCIAL) │
-│  @pcp/fun-api       │   │  @pcp/api           │
-│  @pcp/fun-web       │   │  @pcp/extension     │
+│  @idiomark/fun-api       │   │  @idiomark/api           │
+│  @idiomark/fun-web       │   │  @idiomark/extension     │
 │                     │   │                     │
 │  + Roasts           │   │  + Accounts         │
 │  + Facts            │   │  + Storage          │

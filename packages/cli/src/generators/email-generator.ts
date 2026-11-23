@@ -545,7 +545,7 @@ export class ${toPascalCase(name)}Config {
 
 function generateEmailPackageJson(name: string, options: CreateOptions): string {
   return JSON.stringify({
-    name: `@pcp/adapter-${name}`,
+    name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
     description: `${name} email adapter for PCP Protocol`,
     main: './dist/index.mjs',
@@ -618,7 +618,7 @@ export default defineConfig({
 }
 
 function generateEmailReadme(name: string, options: CreateOptions): string {
-  return `# @pcp/adapter-${name} (Email)
+  return `# @idiomark/adapter-${name} (Email)
 
 ${options.description || `${name} email adapter for PCP Protocol`}
 
@@ -632,13 +632,13 @@ ${options.description || `${name} email adapter for PCP Protocol`}
 ## Installation
 
 \`\`\`bash
-npm install @pcp/adapter-${name}
+npm install @idiomark/adapter-${name}
 \`\`\`
 
 ## Usage
 
 \`\`\`typescript
-import { create${toPascalCase(name)}Adapter } from '@pcp/adapter-${name}'
+import { create${toPascalCase(name)}Adapter } from '@idiomark/adapter-${name}'
 
 const adapter = create${toPascalCase(name)}Adapter({
   host: 'imap.example.com',

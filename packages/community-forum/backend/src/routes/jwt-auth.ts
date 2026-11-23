@@ -8,13 +8,13 @@
  */
 
 import { Hono } from 'hono'
-import { createHonoAuthMiddleware } from '@pcp/shared-auth/hono'
+import { createHonoAuthMiddleware } from '@idiomark/shared-auth/hono'
 import {
   verifyToken,
   extractToken,
   type AuthConfig,
   type AuthUser,
-} from '@pcp/shared-auth'
+} from '@idiomark/shared-auth'
 
 // ============================================================================
 // Types

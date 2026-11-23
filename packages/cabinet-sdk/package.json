@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/cabinet-sdk",
+  "name": "@idiomark/cabinet-sdk",
   "version": "0.1.0",
   "description": "PCP Cabinet SDK - Personality-as-a-Service for games, chat apps, and AI products",
   "type": "module",

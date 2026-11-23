@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/sync",
+  "name": "@idiomark/sync",
   "version": "0.1.0",
   "description": "Real-time synchronization service for PCP files via WebSocket",
   "type": "module",
@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@idiomark/core": "^0.1.1",
-    "@pcp/storage": "workspace:*",
+    "@idiomark/storage": "workspace:*",
     "socks-proxy-agent": "^8.0.5",
     "uuid": "11.1.1",
     "ws": "^8.18.0",

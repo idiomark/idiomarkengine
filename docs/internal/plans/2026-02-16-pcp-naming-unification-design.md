@@ -67,7 +67,7 @@ PEPs as a public-facing concept are retired. The protocol is in solo development
 
 - Documentation path: `docs/extensions/`
 - JSON schema field: `"extensions": { "pcpd": {...} }`
-- Package names: `@pcp/pcpd`, `@pcp/fun`
+- Package names: `@idiomark/pcpd`, `@idiomark/fun`
 - Technical discussion
 
 ### 2. Elements (Brand Layer)

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-slack",
+  "name": "@idiomark/adapter-slack",
   "version": "1.0.0",
   "description": "Slack adapter for PCP extraction",
   "main": "./dist/index.mjs",

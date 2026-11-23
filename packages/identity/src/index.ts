@@ -164,6 +164,6 @@ export {
 // Package Metadata
 // ============================================================================
 
-export const PACKAGE_NAME = '@pcp/identity'
+export const PACKAGE_NAME = '@idiomark/identity'
 export const PACKAGE_VERSION = '1.0.0'
 export const PROTOCOL_VERSION = '1.0.0'

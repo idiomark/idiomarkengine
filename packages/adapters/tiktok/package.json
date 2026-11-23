@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-tiktok",
+  "name": "@idiomark/adapter-tiktok",
   "version": "1.0.0",
   "description": "TikTok adapter for PCP extraction using web scraping",
   "main": "./dist/index.mjs",

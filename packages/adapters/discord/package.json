@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-discord",
+  "name": "@idiomark/adapter-discord",
   "version": "1.0.0",
   "description": "Discord adapter for PCP extraction",
   "main": "./dist/index.mjs",

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/universal-identity",
+  "name": "@idiomark/universal-identity",
   "version": "0.1.0",
   "description": "Universal Identity Layer for PCP Protocol - claims, verification, access control, tokens",
   "main": "./src/index.ts",

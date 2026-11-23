@@ -28,7 +28,7 @@ The core protocol is open source (MIT license) and free to use. We offer optiona
 ### How do I get started?
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 pcp extract --github --twitter -o my-personality.pcp.json
 ```
 
@@ -350,7 +350,7 @@ Yes. The .pcp file is JSON—edit it directly. Or re-extract with different cont
 ### The CLI won't install. Help?
 
 1. Ensure Node.js 18+ is installed
-2. Try: `npm install -g @pcp/cli --force`
+2. Try: `npm install -g @idiomark/cli --force`
 3. Check npm permissions
 4. File an [issue](link)
 

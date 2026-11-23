@@ -10,15 +10,15 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   // Anchor the config to this file's directory so include/exclude patterns
   // resolve the same way regardless of the process CWD (e.g. when invoked
-  // via `pnpm --filter @pcp/core exec vitest run` from a package directory).
+  // via `pnpm --filter @idiomark/core exec vitest run` from a package directory).
   root: __dirname,
   resolve: {
     alias: {
       // Workspace packages ship "exports" pointing at dist/, which is not
-      // built during test runs. Resolve @pcp/storage to its source entry so
+      // built during test runs. Resolve @idiomark/storage to its source entry so
       // dependent packages' tests can be collected (and always exercise the
       // current source).
-      '@pcp/storage': resolve(__dirname, 'packages/storage/src/index.ts')
+      '@idiomark/storage': resolve(__dirname, 'packages/storage/src/index.ts')
     }
   },
   test: {

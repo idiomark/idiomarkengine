@@ -33,7 +33,7 @@ The PCPD extension adds a `development` field to the PCP extensions object:
 
 ## Implementation Notes
 
-- Package: `@pcp/pcpd`
+- Package: `@idiomark/pcpd`
 - Extraction: GitHub commit history, PR patterns
 - Validation: JSON schema in `packages/core/schemas/`
 

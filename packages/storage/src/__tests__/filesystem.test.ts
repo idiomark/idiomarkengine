@@ -16,7 +16,7 @@ import type { IdiomarkFile } from '../types'
 // Test Data
 // ============================================================================
 
-// Fully valid IdiomarkFile per @pcp/core's type contract
+// Fully valid IdiomarkFile per @idiomark/core's type contract
 function makePCPFile(id: string): IdiomarkFile {
   return {
     id,

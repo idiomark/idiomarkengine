@@ -293,7 +293,7 @@ async function handleCustomTool(args: Record<string, unknown>, personality: Idio
 
 function generatePackageJson(name: string, options: ProjectionCreateOptions, transport: string, port: number): string {
   return JSON.stringify({
-    name: `@pcp/projection-adapter-${name}`,
+    name: `@idiomark/projection-adapter-${name}`,
     version: '1.0.0',
     description: options.description || `${name} MCP projection adapter for PCP Protocol`,
     type: 'module',
@@ -374,7 +374,7 @@ export default defineConfig({
 }
 
 function generateReadme(name: string, className: string, transport: string, port: number, description?: string): string {
-  return `# @pcp/projection-adapter-${name}
+  return `# @idiomark/projection-adapter-${name}
 
 ${description || `${name} MCP projection adapter for PCP Protocol`}
 

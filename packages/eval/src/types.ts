@@ -1,11 +1,11 @@
 /**
- * Shared types for the @pcp/eval offline metrics library.
+ * Shared types for the @idiomark/eval offline metrics library.
  *
  * Everything in this package is deterministic and offline: no LLM calls,
  * no network. Adapters that produce generations run elsewhere (Phase 1);
  * this library consumes plain text and scores it.
  *
- * @module @pcp/eval
+ * @module @idiomark/eval
  */
 
 /** A named set of held-out writing samples for one corpus/author. */

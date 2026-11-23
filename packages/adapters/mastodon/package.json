@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-mastodon",
+  "name": "@idiomark/adapter-mastodon",
   "version": "1.0.0",
   "description": "Mastodon adapter for PCP extraction",
   "main": "./dist/index.mjs",

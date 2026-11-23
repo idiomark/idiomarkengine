@@ -489,7 +489,7 @@ export class ${toPascalCase(name)}Config {
 
 function generateRssPackageJson(name: string, options: CreateOptions): string {
   return JSON.stringify({
-    name: `@pcp/adapter-${name}`,
+    name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
     description: `${name} RSS/Atom feed adapter for PCP Protocol`,
     main: './dist/index.mjs',
@@ -561,7 +561,7 @@ export default defineConfig({
 }
 
 function generateRssReadme(name: string, options: CreateOptions): string {
-  return `# @pcp/adapter-${name} (RSS/Atom)
+  return `# @idiomark/adapter-${name} (RSS/Atom)
 
 ${options.description || `${name} RSS/Atom feed adapter for PCP Protocol`}
 
@@ -575,13 +575,13 @@ ${options.description || `${name} RSS/Atom feed adapter for PCP Protocol`}
 ## Installation
 
 \`\`\`bash
-npm install @pcp/adapter-${name}
+npm install @idiomark/adapter-${name}
 \`\`\`
 
 ## Usage
 
 \`\`\`typescript
-import { create${toPascalCase(name)}Adapter } from '@pcp/adapter-${name}'
+import { create${toPascalCase(name)}Adapter } from '@idiomark/adapter-${name}'
 
 // Create adapter with feed URL
 const adapter = create${toPascalCase(name)}Adapter(

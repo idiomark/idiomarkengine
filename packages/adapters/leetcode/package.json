@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-leetcode",
+  "name": "@idiomark/adapter-leetcode",
   "version": "1.0.0",
   "description": "LeetCode adapter for PCP extraction",
   "main": "./dist/index.mjs",

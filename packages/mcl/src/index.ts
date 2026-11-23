@@ -5,7 +5,7 @@
  * the Machine Consumer Loop, enabling privacy-preserving interactions
  * between AI systems and PCP personality profiles.
  *
- * @module @pcp/mcl
+ * @module @idiomark/mcl
  */
 
 export {

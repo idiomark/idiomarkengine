@@ -44,18 +44,18 @@ PCP-Fun becomes a **community project** (MIT license, stateless, fun-focused) wh
 
 | Package | Purpose | License |
 |---------|---------|---------|
-| `@pcp/core` | Protocol engine, validation | MIT |
-| `@pcp/extraction-service` | Extraction orchestration | MIT |
-| `@pcp/adapters/*` | Platform adapters (GitHub, Twitter, etc.) | MIT |
-| `@pcp/sdk` | Client SDK | MIT |
-| `@pcp/cli` | Command-line tool | MIT |
+| `@idiomark/core` | Protocol engine, validation | MIT |
+| `@idiomark/extraction-service` | Extraction orchestration | MIT |
+| `@idiomark/adapters/*` | Platform adapters (GitHub, Twitter, etc.) | MIT |
+| `@idiomark/sdk` | Client SDK | MIT |
+| `@idiomark/cli` | Command-line tool | MIT |
 
 ### Fun Layer (MIT, Community)
 
 | Package | Purpose | License |
 |---------|---------|---------|
-| `@pcp/fun-api` | Fun API (extraction + fun layer) | MIT |
-| `@pcp/fun-web` | Fun frontend | MIT |
+| `@idiomark/fun-api` | Fun API (extraction + fun layer) | MIT |
+| `@idiomark/fun-web` | Fun frontend | MIT |
 
 **Characteristics:**
 - Stateless (no database, no accounts)
@@ -68,8 +68,8 @@ PCP-Fun becomes a **community project** (MIT license, stateless, fun-focused) wh
 
 | Package | Purpose | License |
 |---------|---------|---------|
-| `@pcp/api` | Cloud API (accounts, storage) | Commercial |
-| `@pcp/browser-extension` | Extension for AI sites | Commercial |
+| `@idiomark/api` | Cloud API (accounts, storage) | Commercial |
+| `@idiomark/browser-extension` | Extension for AI sites | Commercial |
 | Future packages | Billing, enterprise features | Commercial |
 
 **Characteristics:**
@@ -97,11 +97,11 @@ PCP-Fun becomes a **community project** (MIT license, stateless, fun-focused) wh
 ### Shared Infrastructure
 
 ```
-@pcp/extraction-service (shared)
+@idiomark/extraction-service (shared)
         │
    ┌────┴────┐
    ▼         ▼
-@pcp/fun   @pcp/api
+@idiomark/fun   @idiomark/api
 + fun      + storage
   layer    + identity
            + sync
@@ -181,10 +181,10 @@ This is the Red Hat / Vercel model:
 
 ### Current State
 
-- [x] `@pcp/core` exists (v1.0)
-- [x] `@pcp/extraction-service` exists
-- [x] `@pcp/fun-api` exists (real extraction, fun layer)
-- [ ] `@pcp/fun-web` needs separation from main web app
+- [x] `@idiomark/core` exists (v1.0)
+- [x] `@idiomark/extraction-service` exists
+- [x] `@idiomark/fun-api` exists (real extraction, fun layer)
+- [ ] `@idiomark/fun-web` needs separation from main web app
 - [ ] Fun designated as "community" in docs
 - [ ] MIT license applied to fun packages
 - [ ] CONTRIBUTING.md for fun contributions

@@ -8,7 +8,7 @@
  *   - Tor daemon running locally (tor --daemon)
  *   - SOCKS5 proxy on 127.0.0.1:9050 (default)
  *
- * @module @pcp/sync/client/tor
+ * @module @idiomark/sync/client/tor
  */
 
 import WebSocket from 'ws'

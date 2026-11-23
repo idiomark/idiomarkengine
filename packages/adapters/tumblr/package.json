@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-tumblr",
+  "name": "@idiomark/adapter-tumblr",
   "version": "1.0.0",
   "description": "Tumblr adapter for PCP Protocol",
   "type": "module",

@@ -88,7 +88,7 @@ Community platform where "who you are" matters more than "how many times you've 
 │          └────────────────────┼────────────────────┘                  │
 │                             │                                       │
 │                    ┌──────────▼──────────┐                            │
-│                    │    @pcp/core        │                            │
+│                    │    @idiomark/core        │                            │
 │                    │    (reuse existing)  │                            │
 │                    └─────────────────────┘                            │
 └─────────────────────────────────────────────────────────────────────────┘

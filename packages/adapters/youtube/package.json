@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-youtube",
+  "name": "@idiomark/adapter-youtube",
   "version": "1.0.0",
   "description": "YouTube adapter for PCP extraction",
   "main": "./dist/index.mjs",

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-twitch",
+  "name": "@idiomark/adapter-twitch",
   "version": "1.0.0",
   "description": "Twitch adapter for PCP extraction",
   "main": "./dist/index.mjs",

@@ -63,7 +63,7 @@ PCP bridges that gap.
 ## Try It Now
 
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 pcp extract --github --twitter -o me.pcp.json
 ```
 

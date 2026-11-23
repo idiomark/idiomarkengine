@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-letterboxd",
+  "name": "@idiomark/adapter-letterboxd",
   "version": "1.0.0",
   "description": "Letterboxd adapter for PCP extraction",
   "main": "./dist/index.mjs",

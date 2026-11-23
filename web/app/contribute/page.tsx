@@ -305,7 +305,7 @@ cd pcp
 pnpm install
 
 # Start the fun API
-pnpm -F @pcp/api-fun dev
+pnpm -F @idiomark/api-fun dev
 
 # Start the web playground
 pnpm -F web dev`}</CodeBlock>
@@ -410,13 +410,13 @@ const funFacts = [
 pnpm test
 
 # Run tests for a specific package
-pnpm -F @pcp/api-fun test
+pnpm -F @idiomark/api-fun test
 
 # Run tests in watch mode
-pnpm -F @pcp/api-fun test -- --watch
+pnpm -F @idiomark/api-fun test -- --watch
 
 # Generate coverage report
-pnpm -F @pcp/api-fun test -- --coverage`}</CodeBlock>
+pnpm -F @idiomark/api-fun test -- --coverage`}</CodeBlock>
 
                   <p className="mt-4 text-sm">
                     We aim for 80%+ coverage on new code.

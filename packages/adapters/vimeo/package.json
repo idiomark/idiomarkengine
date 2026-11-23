@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-vimeo",
+  "name": "@idiomark/adapter-vimeo",
   "version": "1.0.0",
   "description": "Vimeo adapter for PCP Protocol",
   "type": "module",

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/api",
+  "name": "@idiomark/api",
   "version": "1.0.0",
   "description": "PCP Cloud API - Backend service for profile storage and authentication",
   "main": "dist/index.js",
@@ -12,7 +12,7 @@
     "test:server": "tsx src/test-server.ts"
   },
   "dependencies": {
-    "@pcp/crystals": "workspace:*",
+    "@idiomark/crystals": "workspace:*",
     "@fastify/cookie": "^9.2.0",
     "@fastify/cors": "^8.4.1",
     "@fastify/jwt": "^7.2.4",

@@ -5,7 +5,7 @@
  * Each session gets a fresh anonymous token, preventing the server
  * from building user profiles over time.
  *
- * @module @pcp/sync/server/anonymous-session
+ * @module @idiomark/sync/server/anonymous-session
  */
 
 import { randomBytes, createHash } from 'crypto'

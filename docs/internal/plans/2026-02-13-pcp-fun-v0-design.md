@@ -143,7 +143,7 @@ PCP-Fun V0 is a **lightweight minting tool** for creating PCP personality profil
 ```typescript
 // packages/api-v0/
 - Next.js Route Handlers (/api/mint)
-- @pcp/core (PersonalityAnalyzer, adapters)
+- @idiomark/core (PersonalityAnalyzer, adapters)
 - Redis (optional, for rate limiting cache only)
 - Upstash/Cloudflare KV (edge-compatible KV)
 ```
@@ -420,7 +420,7 @@ const dataPolicy = {
 |-------|----------|--------|
 | Set up Next.js project structure | 2h | |
 | Implement `/api/mint` endpoint | 4h | |
-| Integrate `@pcp/core` analyzer | 3h | |
+| Integrate `@idiomark/core` analyzer | 3h | |
 | Build roast generator (pattern-based) | 3h | |
 | Create Tavern card V3 builder | 2h | |
 | Basic UI (input → loading → result) | 6h | |

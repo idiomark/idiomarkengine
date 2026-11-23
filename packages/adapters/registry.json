@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "storage",
-      "package": "@pcp/storage",
+      "package": "@idiomark/storage",
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
@@ -21,7 +21,7 @@
     },
     {
       "name": "sync",
-      "package": "@pcp/sync",
+      "package": "@idiomark/sync",
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
@@ -37,7 +37,7 @@
     },
     {
       "name": "identity",
-      "package": "@pcp/identity",
+      "package": "@idiomark/identity",
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
@@ -53,7 +53,7 @@
     },
     {
       "name": "teams",
-      "package": "@pcp/teams",
+      "package": "@idiomark/teams",
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
@@ -69,7 +69,7 @@
     },
     {
       "name": "versioning",
-      "package": "@pcp/versioning",
+      "package": "@idiomark/versioning",
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
@@ -85,7 +85,7 @@
     },
     {
       "name": "mobile-sdk-ios",
-      "package": "@pcp/mobile-sdk-ios",
+      "package": "@idiomark/mobile-sdk-ios",
       "version": "1.0.0",
       "status": "stable",
       "type": "sdk",
@@ -108,7 +108,7 @@
     },
     {
       "name": "mobile-sdk-android",
-      "package": "@pcp/mobile-sdk-android",
+      "package": "@idiomark/mobile-sdk-android",
       "version": "1.0.0",
       "status": "stable",
       "type": "sdk",
@@ -133,7 +133,7 @@
   "adapters": [
     {
       "name": "github",
-      "package": "@pcp/adapter-github",
+      "package": "@idiomark/adapter-github",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -178,7 +178,7 @@
     },
     {
       "name": "twitter",
-      "package": "@pcp/adapter-twitter",
+      "package": "@idiomark/adapter-twitter",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -223,7 +223,7 @@
     },
     {
       "name": "reddit",
-      "package": "@pcp/adapter-reddit",
+      "package": "@idiomark/adapter-reddit",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -263,7 +263,7 @@
     },
     {
       "name": "discord",
-      "package": "@pcp/adapter-discord",
+      "package": "@idiomark/adapter-discord",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -308,7 +308,7 @@
     },
     {
       "name": "youtube",
-      "package": "@pcp/adapter-youtube",
+      "package": "@idiomark/adapter-youtube",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -348,7 +348,7 @@
     },
     {
       "name": "stackexchange",
-      "package": "@pcp/adapter-stackexchange",
+      "package": "@idiomark/adapter-stackexchange",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -388,7 +388,7 @@
     },
     {
       "name": "mastodon",
-      "package": "@pcp/adapter-mastodon",
+      "package": "@idiomark/adapter-mastodon",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -428,7 +428,7 @@
     },
     {
       "name": "bluesky",
-      "package": "@pcp/adapter-bluesky",
+      "package": "@idiomark/adapter-bluesky",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -468,7 +468,7 @@
     },
     {
       "name": "linkedin",
-      "package": "@pcp/adapter-linkedin",
+      "package": "@idiomark/adapter-linkedin",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -508,7 +508,7 @@
     },
     {
       "name": "telegram",
-      "package": "@pcp/adapter-telegram",
+      "package": "@idiomark/adapter-telegram",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -548,7 +548,7 @@
     },
     {
       "name": "slack",
-      "package": "@pcp/adapter-slack",
+      "package": "@idiomark/adapter-slack",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -588,7 +588,7 @@
     },
     {
       "name": "twitch",
-      "package": "@pcp/adapter-twitch",
+      "package": "@idiomark/adapter-twitch",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -628,7 +628,7 @@
     },
     {
       "name": "pinterest",
-      "package": "@pcp/adapter-pinterest",
+      "package": "@idiomark/adapter-pinterest",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -668,7 +668,7 @@
     },
     {
       "name": "flickr",
-      "package": "@pcp/adapter-flickr",
+      "package": "@idiomark/adapter-flickr",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -708,7 +708,7 @@
     },
     {
       "name": "medium",
-      "package": "@pcp/adapter-medium",
+      "package": "@idiomark/adapter-medium",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -748,7 +748,7 @@
     },
     {
       "name": "gitlab",
-      "package": "@pcp/adapter-gitlab",
+      "package": "@idiomark/adapter-gitlab",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -788,7 +788,7 @@
     },
     {
       "name": "instagram",
-      "package": "@pcp/adapter-instagram",
+      "package": "@idiomark/adapter-instagram",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -828,7 +828,7 @@
     },
     {
       "name": "minecraft",
-      "package": "@pcp/adapter-minecraft",
+      "package": "@idiomark/adapter-minecraft",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -868,7 +868,7 @@
     },
     {
       "name": "roblox",
-      "package": "@pcp/adapter-roblox",
+      "package": "@idiomark/adapter-roblox",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -908,7 +908,7 @@
     },
     {
       "name": "vrchat",
-      "package": "@pcp/adapter-vrchat",
+      "package": "@idiomark/adapter-vrchat",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -948,7 +948,7 @@
     },
     {
       "name": "steam",
-      "package": "@pcp/adapter-steam",
+      "package": "@idiomark/adapter-steam",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -988,7 +988,7 @@
     },
     {
       "name": "xbox",
-      "package": "@pcp/adapter-xbox",
+      "package": "@idiomark/adapter-xbox",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1028,7 +1028,7 @@
     },
     {
       "name": "fortnite",
-      "package": "@pcp/adapter-fortnite",
+      "package": "@idiomark/adapter-fortnite",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1068,7 +1068,7 @@
     },
     {
       "name": "signal",
-      "package": "@pcp/adapter-signal",
+      "package": "@idiomark/adapter-signal",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1113,7 +1113,7 @@
     },
     {
       "name": "tiktok",
-      "package": "@pcp/adapter-tiktok",
+      "package": "@idiomark/adapter-tiktok",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1158,7 +1158,7 @@
     },
     {
       "name": "whatsapp",
-      "package": "@pcp/adapter-whatsapp",
+      "package": "@idiomark/adapter-whatsapp",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1198,7 +1198,7 @@
     },
     {
       "name": "gmail",
-      "package": "@pcp/adapter-gmail",
+      "package": "@idiomark/adapter-gmail",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1238,7 +1238,7 @@
     },
     {
       "name": "outlook",
-      "package": "@pcp/adapter-outlook",
+      "package": "@idiomark/adapter-outlook",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1278,7 +1278,7 @@
     },
     {
       "name": "behance",
-      "package": "@pcp/adapter-behance",
+      "package": "@idiomark/adapter-behance",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1318,7 +1318,7 @@
     },
     {
       "name": "threads",
-      "package": "@pcp/adapter-threads",
+      "package": "@idiomark/adapter-threads",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1358,7 +1358,7 @@
     },
     {
       "name": "tumblr",
-      "package": "@pcp/adapter-tumblr",
+      "package": "@idiomark/adapter-tumblr",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1398,7 +1398,7 @@
     },
     {
       "name": "bitbucket",
-      "package": "@pcp/adapter-bitbucket",
+      "package": "@idiomark/adapter-bitbucket",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1438,7 +1438,7 @@
     },
     {
       "name": "vimeo",
-      "package": "@pcp/adapter-vimeo",
+      "package": "@idiomark/adapter-vimeo",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1478,7 +1478,7 @@
     },
     {
       "name": "soundcloud",
-      "package": "@pcp/adapter-soundcloud",
+      "package": "@idiomark/adapter-soundcloud",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1518,7 +1518,7 @@
     },
     {
       "name": "spotify",
-      "package": "@pcp/adapter-spotify",
+      "package": "@idiomark/adapter-spotify",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1558,7 +1558,7 @@
     },
     {
       "name": "snapchat",
-      "package": "@pcp/adapter-snapchat",
+      "package": "@idiomark/adapter-snapchat",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1598,7 +1598,7 @@
     },
     {
       "name": "codeberg",
-      "package": "@pcp/adapter-codeberg",
+      "package": "@idiomark/adapter-codeberg",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1638,7 +1638,7 @@
     },
     {
       "name": "strava",
-      "package": "@pcp/adapter-strava",
+      "package": "@idiomark/adapter-strava",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1678,7 +1678,7 @@
     },
     {
       "name": "oura",
-      "package": "@pcp/adapter-oura",
+      "package": "@idiomark/adapter-oura",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1718,7 +1718,7 @@
     },
     {
       "name": "whoop",
-      "package": "@pcp/adapter-whoop",
+      "package": "@idiomark/adapter-whoop",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1758,7 +1758,7 @@
     },
     {
       "name": "fitbit",
-      "package": "@pcp/adapter-fitbit",
+      "package": "@idiomark/adapter-fitbit",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1798,7 +1798,7 @@
     },
     {
       "name": "notion",
-      "package": "@pcp/adapter-notion",
+      "package": "@idiomark/adapter-notion",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1838,7 +1838,7 @@
     },
     {
       "name": "devto",
-      "package": "@pcp/adapter-devto",
+      "package": "@idiomark/adapter-devto",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1878,7 +1878,7 @@
     },
     {
       "name": "hackernews",
-      "package": "@pcp/adapter-hackernews",
+      "package": "@idiomark/adapter-hackernews",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1918,7 +1918,7 @@
     },
     {
       "name": "wordpress",
-      "package": "@pcp/adapter-wordpress",
+      "package": "@idiomark/adapter-wordpress",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1958,7 +1958,7 @@
     },
     {
       "name": "facebook",
-      "package": "@pcp/adapter-facebook",
+      "package": "@idiomark/adapter-facebook",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -1998,7 +1998,7 @@
     },
     {
       "name": "substack",
-      "package": "@pcp/adapter-substack",
+      "package": "@idiomark/adapter-substack",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2038,7 +2038,7 @@
     },
     {
       "name": "discourse",
-      "package": "@pcp/adapter-discourse",
+      "package": "@idiomark/adapter-discourse",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2078,7 +2078,7 @@
     },
     {
       "name": "phpbb",
-      "package": "@pcp/adapter-phpbb",
+      "package": "@idiomark/adapter-phpbb",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2118,7 +2118,7 @@
     },
     {
       "name": "xenforo",
-      "package": "@pcp/adapter-xenforo",
+      "package": "@idiomark/adapter-xenforo",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2158,7 +2158,7 @@
     },
     {
       "name": "codewars",
-      "package": "@pcp/adapter-codewars",
+      "package": "@idiomark/adapter-codewars",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2198,7 +2198,7 @@
     },
     {
       "name": "leetcode",
-      "package": "@pcp/adapter-leetcode",
+      "package": "@idiomark/adapter-leetcode",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2238,7 +2238,7 @@
     },
     {
       "name": "epic-games",
-      "package": "@pcp/adapter-epic-games",
+      "package": "@idiomark/adapter-epic-games",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2278,7 +2278,7 @@
     },
     {
       "name": "goodreads",
-      "package": "@pcp/adapter-goodreads",
+      "package": "@idiomark/adapter-goodreads",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2318,7 +2318,7 @@
     },
     {
       "name": "letterboxd",
-      "package": "@pcp/adapter-letterboxd",
+      "package": "@idiomark/adapter-letterboxd",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2358,7 +2358,7 @@
     },
     {
       "name": "yelp",
-      "package": "@pcp/adapter-yelp",
+      "package": "@idiomark/adapter-yelp",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2398,7 +2398,7 @@
     },
     {
       "name": "tripadvisor",
-      "package": "@pcp/adapter-tripadvisor",
+      "package": "@idiomark/adapter-tripadvisor",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2438,7 +2438,7 @@
     },
     {
       "name": "quora",
-      "package": "@pcp/adapter-quora",
+      "package": "@idiomark/adapter-quora",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",
@@ -2478,7 +2478,7 @@
     },
     {
       "name": "askfm",
-      "package": "@pcp/adapter-askfm",
+      "package": "@idiomark/adapter-askfm",
       "version": "1.0.0",
       "status": "stable",
       "maintainer": "@pcp-team",

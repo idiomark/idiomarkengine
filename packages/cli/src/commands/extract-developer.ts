@@ -7,7 +7,7 @@ import {
   type BehavioralAnalysisResult,
   type CodeSample
 } from '@idiomark/core'
-import { DeveloperExtractor, type DeveloperExtractionOptions } from '@pcp/adapter-github'
+import { DeveloperExtractor, type DeveloperExtractionOptions } from '@idiomark/adapter-github'
 import type { ExtractDeveloperOptions } from '../types'
 
 export async function extractDeveloper(options: ExtractDeveloperOptions) {

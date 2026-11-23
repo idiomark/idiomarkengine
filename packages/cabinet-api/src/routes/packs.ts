@@ -7,7 +7,7 @@
 import { Hono } from 'hono'
 import { allPersonalities, getByCategory, getCategories } from '@/personalities'
 import type { PersonalityCategory } from '@/personalities/schema'
-import type { PersonalityPack, GameDevProfile, EngineFormat } from '@pcp/cabinet-sdk/types'
+import type { PersonalityPack, GameDevProfile, EngineFormat } from '@idiomark/cabinet-sdk/types'
 import { createError } from '../middleware/error'
 import { categoryToId } from './specimens'
 

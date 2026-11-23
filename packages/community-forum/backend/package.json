@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/community-forum-backend",
+  "name": "@idiomark/community-forum-backend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,7 +15,7 @@
     "drizzle-orm": "^0.29.0",
     "postgres": "^3.4.0",
     "@idiomark/core": "^0.1.1",
-    "@pcp/shared-auth": "workspace:*",
+    "@idiomark/shared-auth": "workspace:*",
     "zod": "^3.22.0"
   },
   "devDependencies": {

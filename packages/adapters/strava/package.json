@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-strava",
+  "name": "@idiomark/adapter-strava",
   "version": "1.0.0",
   "description": "Strava adapter for PCP extraction",
   "main": "./dist/index.mjs",

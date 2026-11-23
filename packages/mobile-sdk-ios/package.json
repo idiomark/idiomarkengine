@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/mobile-sdk-ios",
+  "name": "@idiomark/mobile-sdk-ios",
   "version": "0.1.0",
   "description": "iOS SDK for PCP personality storage and inference",
   "type": "module",
@@ -18,8 +18,8 @@
     "typecheck": "swift -type-check Sources/**/*.swift"
   },
   "dependencies": {
-    "@pcp/storage": "workspace:*",
-    "@pcp/sync": "workspace:*"
+    "@idiomark/storage": "workspace:*",
+    "@idiomark/sync": "workspace:*"
   },
   "devDependencies": {},
   "peerDependencies": {

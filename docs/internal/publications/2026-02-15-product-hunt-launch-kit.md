@@ -74,7 +74,7 @@ Happy to answer questions in the comments.
 
 **Quick start:**
 ```bash
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 pcp extract --github --twitter -o my-personality.pcp.json
 pcp chat my-personality.pcp.json
 ```
@@ -85,7 +85,7 @@ pcp chat my-personality.pcp.json
 3. Chat with an AI that knows your style
 
 **Try it now:**
-- CLI: `npm install -g @pcp/cli`
+- CLI: `npm install -g @idiomark/cli`
 - Web: [link to web app]
 - GitHub: github.com/pcp-protocol
 

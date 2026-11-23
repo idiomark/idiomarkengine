@@ -116,11 +116,11 @@ async function validatePackageJson(
       }
     }
 
-    // Check that name starts with @pcp/adapter-
-    if (packageJson.name && !packageJson.name.startsWith('@pcp/adapter-')) {
+    // Check that name starts with @idiomark/adapter-
+    if (packageJson.name && !packageJson.name.startsWith('@idiomark/adapter-')) {
       errors.push({
         field: 'package.json:name',
-        message: 'Package name must start with @pcp/adapter-',
+        message: 'Package name must start with @idiomark/adapter-',
         code: 'INVALID_PACKAGE_NAME'
       })
     }
@@ -164,7 +164,7 @@ async function validatePackageJson(
     if (!packageJson.dependencies || !packageJson.dependencies['@idiomark/core']) {
       errors.push({
         field: 'package.json:dependencies',
-        message: 'Missing @pcp/core dependency',
+        message: 'Missing @idiomark/core dependency',
         code: 'MISSING_CORE_DEPENDENCY'
       })
     }
@@ -292,11 +292,11 @@ async function validateSourceCode(
       })
     }
 
-    // Check for @pcp/core import
+    // Check for @idiomark/core import
     if (!content.includes("'@idiomark/core'") && !content.includes('"@idiomark/core"')) {
       errors.push({
         field: 'src/index.ts',
-        message: 'Must import types from @pcp/core',
+        message: 'Must import types from @idiomark/core',
         code: 'MISSING_IMPORT'
       })
     }

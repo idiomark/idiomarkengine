@@ -7,7 +7,7 @@
 import { Hono } from 'hono'
 import { allPersonalities, getCategories, getByCategory } from '@/personalities'
 import type { PersonalityCategory } from '@/personalities/schema'
-import type { Category } from '@pcp/cabinet-sdk/types'
+import type { Category } from '@idiomark/cabinet-sdk/types'
 import { createError } from '../middleware/error'
 import { categoryToId, toSpecimenSummary } from './specimens'
 

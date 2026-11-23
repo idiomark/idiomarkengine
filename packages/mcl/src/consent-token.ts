@@ -92,7 +92,7 @@ export interface TokenValidationResult {
  * @example
  * ```typescript
  * import { generateKeyPair } from 'jose'
- * import { generateToken, TOKEN_TEMPLATES } from '@pcp/mcl'
+ * import { generateToken, TOKEN_TEMPLATES } from '@idiomark/mcl'
  *
  * const { privateKey } = await generateKeyPair('ES256')
  * const token = await generateToken(
@@ -151,7 +151,7 @@ export async function generateToken(
  *
  * @example
  * ```typescript
- * import { validateToken } from '@pcp/mcl'
+ * import { validateToken } from '@idiomark/mcl'
  *
  * const result = await validateToken(token, 'user-12345', publicKey)
  * if (result.valid) {

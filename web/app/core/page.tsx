@@ -551,7 +551,7 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
               </div>
               <pre className="text-xs font-mono text-[var(--text-muted)] overflow-x-auto">
 {`# Install the CLI
-npm install -g @pcp/cli
+npm install -g @idiomark/cli
 
 # Extract from multiple platforms
 pcp extract --github --twitter --discord -o profile.pcp.json

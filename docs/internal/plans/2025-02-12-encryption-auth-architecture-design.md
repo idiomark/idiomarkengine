@@ -219,13 +219,13 @@ pcp extract --twitter --github --encrypt -o profile.pcp
 
 | Package | Type | Owner | Purpose |
 |---------|------|-------|---------|
-| `@pcp/core` | Open | Protocol | Extraction, validation, inference engine |
-| `@pcp/adapters/*` | Open | Protocol | Platform integrations |
-| `@pcp/cli` | Open | Protocol | Local CLI tools |
-| `@pcp/storage` | Mixed | Service | Cloud storage abstraction |
-| `@pcp/sync` | Closed | Service | Real-time sync |
-| `@pcp/teams` | Closed | Service | Team collaboration, RBAC |
-| `@pcp/api` | Mixed | Service | API layer |
+| `@idiomark/core` | Open | Protocol | Extraction, validation, inference engine |
+| `@idiomark/adapters/*` | Open | Protocol | Platform integrations |
+| `@idiomark/cli` | Open | Protocol | Local CLI tools |
+| `@idiomark/storage` | Mixed | Service | Cloud storage abstraction |
+| `@idiomark/sync` | Closed | Service | Real-time sync |
+| `@idiomark/teams` | Closed | Service | Team collaboration, RBAC |
+| `@idiomark/api` | Mixed | Service | API layer |
 | `web/` | Mixed | Both | Progressive UI (guest + logged-in) |
 
 ### 4.2 API Routes

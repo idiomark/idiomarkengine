@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-soundcloud",
+  "name": "@idiomark/adapter-soundcloud",
   "version": "1.0.0",
   "description": "SoundCloud adapter for PCP Protocol",
   "type": "module",

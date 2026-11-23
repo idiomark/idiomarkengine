@@ -479,7 +479,7 @@ This is the initial specification. Future versions MUST:
 
 # Reference Implementation
 
-- Validator: `@pcp/validator` (planned)
+- Validator: `@idiomark/validator` (planned)
 - CLI: `pcp-cli validate` (planned)
 
 # Security Considerations

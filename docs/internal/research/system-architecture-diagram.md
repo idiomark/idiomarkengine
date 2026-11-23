@@ -124,7 +124,7 @@ graph TB
     subgraph CONSUME["🤖  Consumption Layer"]
         direction LR
         CAPI["Consumption API\nREST · GraphQL"]
-        SDK["@pcp/sdk\nRead · Query · Inject"]
+        SDK["@idiomark/sdk\nRead · Query · Inject"]
         PBLD["Prompt Builder\nInject personality into LLM"]
         LLM["LLM / AI System\nClaude · GPT · Gemini"]
         BEXT["Browser Extension\nConsumer wedge product"]

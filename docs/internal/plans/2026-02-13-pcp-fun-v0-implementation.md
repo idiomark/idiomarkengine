@@ -6,7 +6,7 @@
 
 **Architecture:** Serverless Next.js on Vercel Edge, no database, stateless design, ephemeral share URLs (24hr TTL)
 
-**Tech Stack:** Next.js 14, shadcn/ui, Framer Motion, @pcp/core, Redis/Upstash KV for rate limiting
+**Tech Stack:** Next.js 14, shadcn/ui, Framer Motion, @idiomark/core, Redis/Upstash KV for rate limiting
 
 ---
 
@@ -26,7 +26,7 @@
 ```bash
 # packages/web-v0/package.json
 {
-  "name": "@pcp/fun-web",
+  "name": "@idiomark/fun-web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -37,8 +37,8 @@
   "dependencies": {
     "next": "^14.2.0",
     "react": "^18.3.0",
-    "@pcp/core": "workspace:*",
-    "@pcp/adapters-github": "workspace:*",
+    "@idiomark/core": "workspace:*",
+    "@idiomark/adapters-github": "workspace:*",
     "framer-motion": "^11.0.0",
     "tailwindcss": "^3.4.0",
     "lucide-react": "^0.400.0"
@@ -57,12 +57,12 @@
 ```bash
 # packages/api-v0/package.json
 {
-  "name": "@pcp/fun-api",
+  "name": "@idiomark/fun-api",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@pcp/core": "workspace:*",
-    "@pcp/adapters-github": "workspace:*"
+    "@idiomark/core": "workspace:*",
+    "@idiomark/adapters-github": "workspace:*"
   }
 }
 ```
@@ -99,9 +99,9 @@ git commit -m "feat: initialize pcp-fun v0 monorepo structure"
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@pcp/core', '@pcp/adapters-github'],
+  transpilePackages: ['@idiomark/core', '@idiomark/adapters-github'],
   experimental: {
-    serverComponentsExternalPackages: ['@pcp/core']
+    serverComponentsExternalPackages: ['@idiomark/core']
   }
 }
 
@@ -327,8 +327,8 @@ export async function checkRateLimit(
 // packages/api-v0/src/app/api/mint/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { checkRateLimit } from '../lib/rate-limiter'
-import { GitHubAdapter } from '@pcp/adapters-github'
-import { PersonalityAnalyzer } from '@pcp/core'
+import { GitHubAdapter } from '@idiomark/adapters-github'
+import { PersonalityAnalyzer } from '@idiomark/core'
 
 interface MintRequest {
   source: 'github' | 'twitter'
@@ -488,7 +488,7 @@ git commit -m "feat: implement /api/mint endpoint with rate limiting"
 
 ```typescript
 // packages/api-v0/src/lib/roasts.ts
-import type { Personality } from '@pcp/core'
+import type { Personality } from '@idiomark/core'
 
 interface RoastPattern {
   condition: (p: Personality) => boolean
@@ -644,7 +644,7 @@ export function generateFunFacts(
 
 ```typescript
 // packages/api-v0/src/lib/fun-layer.ts
-import type { Personality } from '@pcp/core'
+import type { Personality } from '@idiomark/core'
 import { generateRoast, generateSpicinessLevel } from './roasts'
 import { generateFunFacts, type ExtractionStats } from './fun-facts'
 
@@ -688,7 +688,7 @@ git commit -m "feat: implement fun layer generators (roasts, fun facts)"
 
 ```typescript
 // packages/api-v0/src/lib/exporters/tavern-card.ts
-import type { Personality, PCPFile } from '@pcp/core'
+import type { Personality, PCPFile } from '@idiomark/core'
 import type { FunLayer } from '../fun-layer'
 
 interface TavernCardV2 {
@@ -748,7 +748,7 @@ export function buildTavernCard(
 
 ```typescript
 // packages/api-v0/src/lib/exporters/pcp-file.ts
-import type { Personality, PCPFile } from '@pcp/core'
+import type { Personality, PCPFile } from '@idiomark/core'
 
 export function buildPCPFile(personality: Personality): PCPFile {
   return {
@@ -779,7 +779,7 @@ export function buildPCPFile(personality: Personality): PCPFile {
 
 ```typescript
 // packages/api-v0/src/lib/exporters/system-prompt.ts
-import type { Personality } from '@pcp/core'
+import type { Personality } from '@idiomark/core'
 
 export function buildSystemPrompt(personality: Personality): string {
   const { voice, patterns, domains, values, knowledge } = personality
@@ -821,7 +821,7 @@ When generating code or responding:
 
 ```typescript
 // packages/api-v0/src/lib/exporters/markdown.ts
-import type { Personality } from '@pcp/core'
+import type { Personality } from '@idiomark/core'
 import type { FunLayer } from '../fun-layer'
 
 export function buildMarkdownSummary(
@@ -1294,7 +1294,7 @@ describe('Rate Limiting', () => {
 ```typescript
 // packages/api-v0/src/__tests__/lib/roasts.test.ts
 import { generateRoast, generateSpicinessLevel } from '@/lib/roasts'
-import type { Personality } from '@pcp/core'
+import type { Personality } from '@idiomark/core'
 
 describe('Roast Generation', () => {
   it('should generate casual roast for informal personality', () => {

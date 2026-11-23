@@ -9,9 +9,9 @@
 
 | Fact | Evidence |
 |---|---|
-| ~30 packages exist; only two have real surface: `@pcp/cli` (34 TS files) and `@pcp/mcp` (6 TS files, "Context7 for personality", Context + Engine modes) | repo audit, 2026-10-09 |
+| ~30 packages exist; only two have real surface: `@idiomark/cli` (34 TS files) and `@idiomark/mcp` (6 TS files, "Context7 for personality", Context + Engine modes) | repo audit, 2026-10-09 |
 | `packages/adapters/src` contains **0 files** while public copy claims 30+/43+/50+/59+ adapters | repo audit; `2026-02-15-pre-launch-assessment.md` |
-| `@pcp/cli` and `@pcp/sdk` are **not on npm** while site claims "Protocol v1.0 Stable" | pre-launch assessment (the "→ Beta" fix is still an unchecked box, 8 months later) |
+| `@idiomark/cli` and `@idiomark/sdk` are **not on npm** while site claims "Protocol v1.0 Stable" | pre-launch assessment (the "→ Beta" fix is still an unchecked box, 8 months later) |
 | Demand for persona portability is now **proven by the labs themselves**: Claude memory import (Mar 2 2026), Gemini "Import memory" (Apr 29 2026) — both marketed as migration tools | market refresh §3.1 |
 | **Nobody** exports a structured, re-importable persona; no funded startup brands on consumer portable persona (negative search) | market refresh §3.1–3.2 |
 | MCP is the distribution channel: 97M+ monthly SDK downloads, ~10k servers, free official registry; spec 2026-07-28 added an extensions framework; deprecates Sampling/Roots/Logging | market refresh §1 |
@@ -57,7 +57,7 @@ Why this and not anything else:
 
 **Fact-thesis:** import tools prove switching demand; ChatGPT's data export is a stable documented JSON dump; Claude is the only structured export. Parsing exports into *one open file* is days of work, not quarters.
 
-- [ ] Build `@pcp/cli` commands: `pcp import chatgpt|claude|gemini` → **`persona.pcp.json`** (+ human-readable `persona.md`).
+- [ ] Build `@idiomark/cli` commands: `pcp import chatgpt|claude|gemini` → **`persona.pcp.json`** (+ human-readable `persona.md`).
   - ChatGPT: settings data export (JSON). Claude: memory export flow. Gemini: Takeout/paste path.
   - Schema: identity traits, voice/style samples, preferences, facts, memory summaries — each item **provenance-tagged** (source platform, date, confidence). Provenance is the differentiator nobody's format has; CogMem (EMNLP 2026) shows provenance-aware memory is where the research is heading.
 - [ ] Publish the schema as a versioned spec doc (`spec/persona-file-v0.1.md`) — this is the protocol seed.
@@ -69,8 +69,8 @@ Why this and not anything else:
 
 **Fact-thesis:** MCP registry listing is free distribution into the largest agent ecosystem; the 2026-07-28 spec's extensions framework is the sanctioned hook; protocol fatigue punishes non-MCP-native launches.
 
-- [ ] Finish `@pcp/mcp` **Context mode only** (read-only persona tools: `get_persona`, `get_preferences`, `get_voice`) — it's 6 files today; Engine mode waits.
-- [ ] Publish `@pcp/mcp` to npm (fixes the 404 credibility gap with a *working* package) and list in the official MCP registry.
+- [ ] Finish `@idiomark/mcp` **Context mode only** (read-only persona tools: `get_persona`, `get_preferences`, `get_voice`) — it's 6 files today; Engine mode waits.
+- [ ] Publish `@idiomark/mcp` to npm (fixes the 404 credibility gap with a *working* package) and list in the official MCP registry.
 - [ ] Ensure it also works as an **OpenMemory-compatible** memory server — mem0 defined the dev-side pattern; interop beats competition (protocol-fatigue fact).
 - [ ] `pcp.json` one-liner install docs (Claude Desktop, Cursor, VS Code, Gemini CLI — all first-class MCP clients per the AAIF announcement).
 

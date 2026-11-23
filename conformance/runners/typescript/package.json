@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/conformance",
+  "name": "@idiomark/conformance",
   "version": "1.0.0",
   "description": "PCP Protocol conformance test runner",
   "type": "module",

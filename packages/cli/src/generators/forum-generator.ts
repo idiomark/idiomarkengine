@@ -670,7 +670,7 @@ export class ${toPascalCase(name)}Config {
 
 function generateForumPackageJson(name: string, options: CreateOptions): string {
   return JSON.stringify({
-    name: `@pcp/adapter-${name}`,
+    name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
     description: `${name} forum adapter for PCP Protocol`,
     main: './dist/index.mjs',
@@ -741,7 +741,7 @@ export default defineConfig({
 }
 
 function generateForumReadme(name: string, options: CreateOptions): string {
-  return `# @pcp/adapter-${name} (Forum)
+  return `# @idiomark/adapter-${name} (Forum)
 
 ${options.description || `${name} forum adapter for PCP Protocol`}
 
@@ -755,13 +755,13 @@ ${options.description || `${name} forum adapter for PCP Protocol`}
 ## Installation
 
 \`\`\`bash
-npm install @pcp/adapter-${name}
+npm install @idiomark/adapter-${name}
 \`\`\`
 
 ## Usage
 
 \`\`\`typescript
-import { create${toPascalCase(name)}Adapter } from '@pcp/adapter-${name}'
+import { create${toPascalCase(name)}Adapter } from '@idiomark/adapter-${name}'
 
 const adapter = create${toPascalCase(name)}Adapter({
   username: 'your-username',

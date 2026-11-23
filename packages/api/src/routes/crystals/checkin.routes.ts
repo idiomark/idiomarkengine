@@ -1,9 +1,9 @@
 import { FastifyInstance } from 'fastify'
-import { CrystalWallet, InMemoryWalletStorage } from '@pcp/crystals/wallet'
-import { CrystalLedger, InMemoryLedgerStorage } from '@pcp/crystals/ledger'
-import { CheckinService, DailyCheckin, InMemoryStreakStorage } from '@pcp/crystals/streaks'
-import { CrystalRulesEngine, InMemoryRuleStorage } from '@pcp/crystals/rules'
-import { emitCrystalEvent } from '@pcp/crystals'
+import { CrystalWallet, InMemoryWalletStorage } from '@idiomark/crystals/wallet'
+import { CrystalLedger, InMemoryLedgerStorage } from '@idiomark/crystals/ledger'
+import { CheckinService, DailyCheckin, InMemoryStreakStorage } from '@idiomark/crystals/streaks'
+import { CrystalRulesEngine, InMemoryRuleStorage } from '@idiomark/crystals/rules'
+import { emitCrystalEvent } from '@idiomark/crystals'
 
 // In-memory stores (TODO: replace with real database storage)
 const walletStorage = new InMemoryWalletStorage()

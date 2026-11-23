@@ -521,8 +521,8 @@ user-pcp-profile/
 
 ### Phase 4: CLI & SDK Updates (Weeks 7-8)
 
-- [ ] Update `@pcp/core` to support binary format
-- [ ] Update `@pcp/cli` to support binary format
+- [ ] Update `@idiomark/core` to support binary format
+- [ ] Update `@idiomark/cli` to support binary format
 - [ ] Add `loadBinary()` and `saveBinary()` methods
 - [ ] Backward compatibility layer (JSON import/export)
 

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-devto",
+  "name": "@idiomark/adapter-devto",
   "version": "1.0.0",
   "description": "DEV.to adapter for PCP extraction",
   "main": "./dist/index.mjs",

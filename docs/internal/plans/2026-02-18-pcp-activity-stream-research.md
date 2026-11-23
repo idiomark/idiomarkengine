@@ -217,7 +217,7 @@ Selector (What should NPC do?)
 - Merkle trees: Efficient sync verification
 
 **Application to PCP:**
-- Existing `@pcp/sync` package handles this
+- Existing `@idiomark/sync` package handles this
 - Activity stream needs similar conflict resolution
 - Event sourcing with unique IDs
 
@@ -479,7 +479,7 @@ class PCPGActivityProcessor {
 - [ ] Finalize `RawActivityEvent` schema
 - [ ] Finalize `AggregatedMetrics` schema
 - [ ] Define standard verb taxonomy
-- [ ] Create TypeScript interfaces in `@pcp/core`
+- [ ] Create TypeScript interfaces in `@idiomark/core`
 - [ ] Write JSON Schema for validation
 
 ### Phase 3: Binary Section Implementation (Weeks 5-8)
@@ -500,7 +500,7 @@ class PCPGActivityProcessor {
 
 ### Phase 5: Sync & Privacy (Weeks 13-14)
 
-- [ ] Integrate with `@pcp/sync` for real-time updates
+- [ ] Integrate with `@idiomark/sync` for real-time updates
 - [ ] Implement event conflict resolution
 - [ ] Add privacy controls per binary spec
 - [ ] User dashboard for activity visibility

@@ -30,8 +30,8 @@ PCP Protocol is a monorepo with 200+ moving parts across protocol, product, plat
 | Component | Status | Notes |
 |-----------|--------|-------|
 | Monorepo build | ❌ FAILS | Turbo config: `pipeline` → `tasks` rename needed |
-| @pcp/cli on npm | ❌ NOT PUBLISHED | `npm install -g @pcp/cli` returns 404 |
-| @pcp/sdk on npm | ❌ NOT PUBLISHED | `pnpm add @pcp/sdk` returns 404 |
+| @idiomark/cli on npm | ❌ NOT PUBLISHED | `npm install -g @idiomark/cli` returns 404 |
+| @idiomark/sdk on npm | ❌ NOT PUBLISHED | `pnpm add @idiomark/sdk` returns 404 |
 | Quickstart docs | ❌ BROKEN | Commands don't work for external users |
 | API routes | ⚠️ MOCKS | Most return fake/placeholder data |
 
@@ -40,7 +40,7 @@ PCP Protocol is a monorepo with 200+ moving parts across protocol, product, plat
 ```
 WEBSITE SAYS:              REALITY:
 "Protocol v1.0 Stable"  →  Packages not published
-"npm install -g @pcp/cli" → 404 Not Found
+"npm install -g @idiomark/cli" → 404 Not Found
 ```
 
 **Result**: Immediate trust loss when new users try the quickstart.
@@ -79,7 +79,7 @@ WEBSITE SAYS:              REALITY:
 **Required actions**:
 - Don't go public yet
 - Fix monorepo build
-- Publish @pcp/cli, @pcp/sdk
+- Publish @idiomark/cli, @idiomark/sdk
 - One complete flow working end-to-end
 - Reveal with "one more thing" energy
 
@@ -115,14 +115,14 @@ WEBSITE SAYS:              REALITY:
 
 ### Priority 2: This Week
 
-- [ ] Publish @pcp/cli to npm (even as 0.0.1-alpha)
+- [ ] Publish @idiomark/cli to npm (even as 0.0.1-alpha)
 - [ ] One complete flow working end-to-end for strangers
 - [ ] Remove or clearly mark all mock API responses
 
 ### Priority 3: Before Real Launch
 
 - [ ] All mock APIs → real implementations
-- [ ] Publish @pcp/sdk to npm
+- [ ] Publish @idiomark/sdk to npm
 - [ ] Remove "Beta" labels
 - [ ] Full quickstart verification with fresh environment
 

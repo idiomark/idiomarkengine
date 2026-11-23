@@ -137,7 +137,7 @@ You own your file. You control where it goes. No lock-in.
 
 If this sounds interesting:
 - Star the repo: github.com/pcp-protocol
-- Try the CLI: npm install -g @pcp/cli
+- Try the CLI: npm install -g @idiomark/cli
 - Join the Discord: [link]
 
 Your AI should know you. Now it can.

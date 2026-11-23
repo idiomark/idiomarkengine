@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/mcl",
+  "name": "@idiomark/mcl",
   "version": "1.0.0",
   "description": "PCP Protocol Machine Consumer Loop - Consent token generation and validation",
   "main": "./dist/index.js",

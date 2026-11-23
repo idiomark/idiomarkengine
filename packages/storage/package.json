@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/storage",
+  "name": "@idiomark/storage",
   "version": "0.1.0",
   "description": "Cloud storage adapters for PCP files with sync support",
   "type": "module",

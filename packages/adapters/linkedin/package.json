@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-linkedin",
+  "name": "@idiomark/adapter-linkedin",
   "version": "1.0.0",
   "description": "LinkedIn adapter for PCP extraction",
   "main": "./dist/index.mjs",

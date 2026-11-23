@@ -57,7 +57,7 @@ describe('Guest Session Management', () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @pcp/api test guest-session`
+Run: `pnpm --filter @idiomark/api test guest-session`
 Expected: FAIL with "cannot find module"
 
 **Step 3: Implement session store with Redis**
@@ -106,7 +106,7 @@ export async function expireGuestSession(id: string): Promise<void> {
 
 **Step 4: Run test to verify it passes**
 
-Run: `pnpm --filter @pcp/api test guest-session`
+Run: `pnpm --filter @idiomark/api test guest-session`
 Expected: PASS
 
 **Step 5: Commit**
@@ -150,7 +150,7 @@ describe('Guest Session API', () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @pcp/api test guest-session-api`
+Run: `pnpm --filter @idiomark/api test guest-session-api`
 Expected: FAIL with route not found
 
 **Step 3: Implement guest session routes**
@@ -208,7 +208,7 @@ export default app
 
 **Step 4: Run test to verify it passes**
 
-Run: `pnpm --filter @pcp/api test guest-session-api`
+Run: `pnpm --filter @idiomark/api test guest-session-api`
 Expected: PASS
 
 **Step 5: Commit**
@@ -263,7 +263,7 @@ describe('Guest Rate Limiting', () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @pcp/api test guest-rate-limit`
+Run: `pnpm --filter @idiomark/api test guest-rate-limit`
 Expected: FAIL with middleware not found
 
 **Step 3: Implement rate limiting middleware**
@@ -315,7 +315,7 @@ export async function guestRateLimit(
 
 **Step 4: Run test to verify it passes**
 
-Run: `pnpm --filter @pcp/api test guest-rate-limit`
+Run: `pnpm --filter @idiomark/api test guest-rate-limit`
 Expected: PASS
 
 **Step 5: Commit**
@@ -554,7 +554,7 @@ describe('Signup API', () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @pcp/api test auth-signup`
+Run: `pnpm --filter @idiomark/api test auth-signup`
 Expected: FAIL with route not found
 
 **Step 3: Implement user store**
@@ -657,7 +657,7 @@ export default app
 
 **Step 5: Run test to verify it passes**
 
-Run: `pnpm --filter @pcp/api test auth-signup`
+Run: `pnpm --filter @idiomark/api test auth-signup`
 Expected: PASS
 
 **Step 6: Commit**
@@ -867,7 +867,7 @@ describe('PCP Encryption', () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @pcp/api test encryption`
+Run: `pnpm --filter @idiomark/api test encryption`
 Expected: FAIL with module not found
 
 **Step 3: Implement AES-256-GCM encryption**
@@ -945,7 +945,7 @@ export async function decryptPCP(
 
 **Step 4: Run test to verify it passes**
 
-Run: `pnpm --filter @pcp/api test encryption`
+Run: `pnpm --filter @idiomark/api test encryption`
 Expected: PASS
 
 **Step 5: Commit**
@@ -1004,7 +1004,7 @@ describe('Profiles API', () => {
 
 **Step 2: Run test to verify it fails**
 
-Run: `pnpm --filter @pcp/api test profiles-api`
+Run: `pnpm --filter @idiomark/api test profiles-api`
 Expected: FAIL with route not found
 
 **Step 3: Implement profiles API with encryption**
@@ -1015,7 +1015,7 @@ import { Hono } from 'hono'
 import { verifySession } from '../../lib/session-tokens'
 import { encryptPCP, decryptPCP } from '../../lib/encryption'
 import { getUserEncryptionKey } from '../../lib/user-store'
-import { storage } from '@pcp/storage'
+import { storage } from '@idiomark/storage'
 
 const app = new Hono()
 
@@ -1077,7 +1077,7 @@ export default app
 
 **Step 4: Run test to verify it passes**
 
-Run: `pnpm --filter @pcp/api test profiles-api`
+Run: `pnpm --filter @idiomark/api test profiles-api`
 Expected: PASS
 
 **Step 5: Commit**

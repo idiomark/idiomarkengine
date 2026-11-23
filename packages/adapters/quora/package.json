@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-quora",
+  "name": "@idiomark/adapter-quora",
   "version": "1.0.0",
   "description": "Quora adapter for PCP extraction",
   "main": "./dist/index.mjs",

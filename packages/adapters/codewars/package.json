@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-codewars",
+  "name": "@idiomark/adapter-codewars",
   "version": "1.0.0",
   "description": "Codewars adapter for PCP extraction",
   "main": "./dist/index.mjs",

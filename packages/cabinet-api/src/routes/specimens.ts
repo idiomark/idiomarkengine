@@ -7,7 +7,7 @@
 import { Hono } from 'hono'
 import { allPersonalities, getById, getByCategory, searchProfiles, getCategories } from '@/personalities'
 import type { PersonalityProfile, PersonalityCategory } from '@/personalities/schema'
-import type { Specimen, SpecimenSummary, PersonalityCategory as SDKCategory } from '@pcp/cabinet-sdk/types'
+import type { Specimen, SpecimenSummary, PersonalityCategory as SDKCategory } from '@idiomark/cabinet-sdk/types'
 import { createError } from '../middleware/error'
 
 const app = new Hono()
@@ -144,7 +144,7 @@ app.post('/:id/match', async (c) => {
     throw createError('INVALID_REQUEST', 'extractedId is required')
   }
 
-  // TODO: Implement actual matching algorithm using @pcp/core
+  // TODO: Implement actual matching algorithm using @idiomark/core
   // For now, return a placeholder response
   const similarity = Math.random() * 0.3 + 0.5 // Random 0.5-0.8
 

@@ -45,7 +45,7 @@ FUTURE:     Build the bridge
 VIRAL SURFACE          INFRASTRUCTURE
 ─────────────────      ─────────────────
 pcp.fun (web app)  →   Extraction MCP
-"Get your profile"  →  @pcp/core
+"Get your profile"  →  @idiomark/core
 Shareable results   →  59 adapters
 ```
 
@@ -99,7 +99,7 @@ Shareable results   →  59 adapters
 
 ## Existing Infrastructure Discovered
 
-### MCP Package: `@pcp/mcp`
+### MCP Package: `@idiomark/mcp`
 **Location:** `packages/mcp/`
 **Status:** Built and functional
 
@@ -127,7 +127,7 @@ Shareable results   →  59 adapters
 
 **This is the moat.** No competitor has this.
 
-### CLI: `@pcp/cli`
+### CLI: `@idiomark/cli`
 **Location:** `packages/cli/`
 
 **Commands include:**
@@ -163,7 +163,7 @@ Shareable results   →  59 adapters
 
 ## Open Questions / Decisions Needed
 
-1. **Extraction MCP**: Build separate package or enhance existing `@pcp/mcp`?
+1. **Extraction MCP**: Build separate package or enhance existing `@idiomark/mcp`?
 2. **pcp.fun**: When to build the viral extraction surface?
 3. **Registry listing**: When to submit to mcp.run, smithery, etc.?
 4. **Priority focus**: What's THE thing to ship this week?

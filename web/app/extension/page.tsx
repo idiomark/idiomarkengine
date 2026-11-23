@@ -348,7 +348,7 @@ communication style.`}
                     <code className="block">  /pcp-protocol/pcp-protocol.git</code>
                     <code className="block mt-2">cd pcp-protocol</code>
                     <code className="block">pnpm install</code>
-                    <code className="block">pnpm -F @pcp/browser-extension build</code>
+                    <code className="block">pnpm -F @idiomark/browser-extension build</code>
                   </div>
                   <p className="text-xs text-muted-foreground/60 pt-2">
                     The built extension will be in <code className="text-xs bg-muted/50 px-1 py-0.5">packages/browser-extension/dist/</code>

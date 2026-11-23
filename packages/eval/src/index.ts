@@ -1,5 +1,5 @@
 /**
- * @pcp/eval — offline metrics library for the idiomark persona-fidelity
+ * @idiomark/eval — offline metrics library for the idiomark persona-fidelity
  * evaluation (eval plan Phase 0).
  *
  * Deterministic, offline, $0: no LLM calls, no network, no paid APIs.
@@ -17,7 +17,7 @@
  * Generation adapters (Phase 1) and LLM judges (Phase 2) live elsewhere;
  * they consume text and call into this library.
  *
- * @module @pcp/eval
+ * @module @idiomark/eval
  */
 
 export * from './types.js'

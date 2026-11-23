@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-whoop",
+  "name": "@idiomark/adapter-whoop",
   "version": "1.0.0",
   "description": "Whoop adapter for PCP extraction",
   "main": "./dist/index.mjs",

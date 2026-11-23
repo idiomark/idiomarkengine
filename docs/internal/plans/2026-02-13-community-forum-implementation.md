@@ -4,9 +4,9 @@
 
 **Goal:** Build a custom community forum where PCP ID authentication serves as both access control and rich profile system, with real-time features and dual experiences (Developer Hub + Consumer Lounge).
 
-**Architecture:** Next.js 15 frontend + Hono backend + Postgres with JSONB for PCP storage, Socket.io for real-time, PCP-based trust scoring for auto-moderation. Reuses existing @pcp/core for validation and personality injection.
+**Architecture:** Next.js 15 frontend + Hono backend + Postgres with JSONB for PCP storage, Socket.io for real-time, PCP-based trust scoring for auto-moderation. Reuses existing @idiomark/core for validation and personality injection.
 
-**Tech Stack:** Next.js 15, React 19, Socket.io, Hono, Drizzle ORM, Postgres + Supabase Realtime, Tailwind, shadcn/ui, @pcp/core
+**Tech Stack:** Next.js 15, React 19, Socket.io, Hono, Drizzle ORM, Postgres + Supabase Realtime, Tailwind, shadcn/ui, @idiomark/core
 
 ---
 
@@ -61,7 +61,7 @@ packages/community-forum/
 
 ```json
 {
-  "name": "@pcp/community-forum",
+  "name": "@idiomark/community-forum",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -155,7 +155,7 @@ git commit -m "feat(forum): initialize monorepo package structure"
 
 ```json
 {
-  "name": "@pcp/community-forum-frontend",
+  "name": "@idiomark/community-forum-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -169,7 +169,7 @@ git commit -m "feat(forum): initialize monorepo package structure"
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "socket.io-client": "^4.7.0",
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "workspace:*",
     "zustand": "^4.5.0",
     "framer-motion": "^11.0.0"
   },
@@ -193,7 +193,7 @@ git commit -m "feat(forum): initialize monorepo package structure"
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@pcp/core'],
+  transpilePackages: ['@idiomark/core'],
   env: {
     NEXT_PUBLIC_WS_URL: process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:3001'
   }
@@ -318,7 +318,7 @@ git commit -m "feat(forum): initialize Next.js frontend with Tailwind"
 
 ```json
 {
-  "name": "@pcp/community-forum-backend",
+  "name": "@idiomark/community-forum-backend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -333,7 +333,7 @@ git commit -m "feat(forum): initialize Next.js frontend with Tailwind"
     "socket.io": "^4.7.0",
     "drizzle-orm": "^0.29.0",
     "postgres": "^3.4.0",
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "workspace:*",
     "zod": "^3.22.0"
   },
   "devDependencies": {
@@ -436,7 +436,7 @@ git commit -m "feat(forum): initialize Hono backend with health check"
 
 ```json
 {
-  "name": "@pcp/community-forum-shared",
+  "name": "@idiomark/community-forum-shared",
   "version": "0.1.0",
   "private": true,
   "main": "./dist/types.js",
@@ -445,7 +445,7 @@ git commit -m "feat(forum): initialize Hono backend with health check"
     "build": "tsup"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*"
+    "@idiomark/core": "workspace:*"
   },
   "devDependencies": {
     "tsup": "^8.0.0",
@@ -459,7 +459,7 @@ git commit -m "feat(forum): initialize Hono backend with health check"
 Create: `packages/community-forum/shared/src/types.ts`
 
 ```ts
-import type { PCPFile } from '@pcp/core'
+import type { PCPFile } from '@idiomark/core'
 
 export interface User {
   id: string
@@ -791,7 +791,7 @@ git commit -m "feat(forum): setup database schema with Drizzle ORM"
 Create: `packages/community-forum/backend/src/services/pcp-auth.ts`
 
 ```ts
-import { PCPFile, loadPCPFile, validatePCP } from '@pcp/core'
+import { PCPFile, loadPCPFile, validatePCP } from '@idiomark/core'
 import { db } from '../db'
 import { users } from '../db/schema'
 import { eq } from 'drizzle-orm'
@@ -1534,7 +1534,7 @@ Create: `packages/community-forum/backend/src/middleware/auth.ts`
 
 ```ts
 import { MiddlewareHandler } from 'hono'
-import { verify } from '@pcp/core'
+import { verify } from '@idiomark/core'
 
 interface AuthContext {
   user: {

@@ -401,7 +401,7 @@ async function checkImports(adapterPath: string): Promise<{ success: boolean; er
       const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, 'utf-8'))
       const deps = { ...pkgJson.dependencies, ...pkgJson.devDependencies }
 
-      if (!deps[packageName.replace('@pcp/', '')]) {
+      if (!deps[packageName.replace('@idiomark/', '')]) {
         return { success: false, error: `Missing dependency: ${packageName}` }
       }
     }
@@ -884,7 +884,7 @@ async function getProjectionAdapterInfo(adapterPath: string): Promise<Projection
     const packageJsonPath = path.join(adapterPath, 'package.json')
     const packageJson = JSON.parse(await fs.readFile(packageJsonPath, 'utf-8'))
 
-    const name = packageJson.name?.replace('@pcp/projection-adapter-', '') || path.basename(adapterPath)
+    const name = packageJson.name?.replace('@idiomark/projection-adapter-', '') || path.basename(adapterPath)
 
     let description = packageJson.description
     const readmePath = path.join(adapterPath, 'README.md')
@@ -911,8 +911,8 @@ async function getProjectionAdapterInfo(adapterPath: string): Promise<Projection
     const deps: string[] = []
     const allDeps = { ...packageJson.dependencies, ...packageJson.devDependencies }
     for (const [name, version] of Object.entries(allDeps)) {
-      if (name.startsWith('@pcp/')) {
-        deps.push(`${name.replace('@pcp/', '')}@${version}`)
+      if (name.startsWith('@idiomark/')) {
+        deps.push(`${name.replace('@idiomark/', '')}@${version}`)
       }
     }
 

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/extraction-service",
+  "name": "@idiomark/extraction-service",
   "version": "1.0.0",
   "description": "Unified extraction service that orchestrates platform adapters to produce PCP files",
   "type": "module",
@@ -18,8 +18,8 @@
   },
   "dependencies": {
     "@idiomark/core": "^0.1.1",
-    "@pcp/adapter-github": "workspace:*",
-    "@pcp/adapter-twitter": "workspace:*"
+    "@idiomark/adapter-github": "workspace:*",
+    "@idiomark/adapter-twitter": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

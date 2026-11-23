@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-fortnite",
+  "name": "@idiomark/adapter-fortnite",
   "version": "1.0.0",
   "description": "Fortnite adapter for PCP - extracts personality from player stats and matches",
   "main": "./dist/index.js",

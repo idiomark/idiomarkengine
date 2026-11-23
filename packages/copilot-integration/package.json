@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/copilot-integration",
+  "name": "@idiomark/copilot-integration",
   "version": "0.1.0",
   "description": "PCPD integration for GitHub Copilot",
   "main": "dist/index.js",

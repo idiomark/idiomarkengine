@@ -1,7 +1,7 @@
 /**
  * Tests for SecureSyncSession
  *
- * @module @pcp/sync/secure-sync.test
+ * @module @idiomark/sync/secure-sync.test
  */
 
 import { describe, it, expect, beforeEach } from 'vitest'

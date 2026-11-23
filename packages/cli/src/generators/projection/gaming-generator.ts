@@ -589,7 +589,7 @@ async function generateNPCDialogue(
 
 function generatePackageJson(name: string, options: ProjectionCreateOptions): string {
   return JSON.stringify({
-    name: `@pcp/projection-adapter-${name}`,
+    name: `@idiomark/projection-adapter-${name}`,
     version: '1.0.0',
     description: options.description || `${name} gaming projection adapter for PCP Protocol`,
     type: 'module',
@@ -669,7 +669,7 @@ export default defineConfig({
 }
 
 function generateReadme(name: string, className: string, gameType: string, description?: string): string {
-  return `# @pcp/projection-adapter-${name}
+  return `# @idiomark/projection-adapter-${name}
 
 ${description || `${name} gaming projection adapter for PCP Protocol`}
 

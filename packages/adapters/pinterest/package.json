@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-pinterest",
+  "name": "@idiomark/adapter-pinterest",
   "version": "1.0.0",
   "description": "Pinterest adapter for PCP extraction",
   "main": "./dist/index.mjs",

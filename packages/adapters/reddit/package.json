@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-reddit",
+  "name": "@idiomark/adapter-reddit",
   "version": "1.0.0",
   "description": "Reddit adapter for PCP extraction",
   "main": "./dist/index.mjs",

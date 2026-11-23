@@ -36,7 +36,7 @@ async function testAdapter(
 
   try {
     // Dynamic import to avoid loading all adapters
-    const adapterModule = await import(`@pcp/adapter-${adapterName}`)
+    const adapterModule = await import(`@idiomark/adapter-${adapterName}`)
     const AdapterClass = adapterModule[`${adapterName.charAt(0).toUpperCase() + adapterName.slice(1)}Adapter`]
 
     if (!AdapterClass) {

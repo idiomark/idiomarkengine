@@ -12,7 +12,7 @@ export const runtime = 'nodejs'
 
 interface JobResponse {
   status: 'processing' | 'completed' | 'failed'
-  result?: any // IdiomarkFile from @pcp/core
+  result?: any // IdiomarkFile from @idiomark/core
   error?: string
   platforms?: string[]
   sampleSize?: number

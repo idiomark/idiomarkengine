@@ -141,7 +141,7 @@ function main() {
     const failed = submissions.filter(s => s.failed > 0)
     if (failed.length > 0) {
       report += `- ❌ Review and fix failed tests above\n`
-      report += `- Re-run tests locally: \`pnpm --filter @pcp/conformance-test test\`\n`
+      report += `- Re-run tests locally: \`pnpm --filter @idiomark/conformance-test test\`\n`
       report += `- Update submission with new test results\n`
     } else {
       report += `- ✅ All submissions passed!\n`

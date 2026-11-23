@@ -2,7 +2,7 @@
  * PCP Teams API Routes
  *
  * Next.js API routes for team collaboration operations
- * Wired to @pcp/teams package
+ * Wired to @idiomark/teams package
  */
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -19,7 +19,7 @@ import {
   type TeamMember,
   type SharedResource,
   type Invitation
-} from '@pcp/teams'
+} from '@idiomark/teams'
 
 // ============================================================================
 // Teams Managers (Singleton)

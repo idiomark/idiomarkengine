@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-vrchat",
+  "name": "@idiomark/adapter-vrchat",
   "version": "1.0.0",
   "description": "VRChat adapter for PCP - extracts personality from profiles, worlds, and chat",
   "main": "./dist/index.js",

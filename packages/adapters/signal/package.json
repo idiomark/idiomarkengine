@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-signal",
+  "name": "@idiomark/adapter-signal",
   "version": "1.0.0",
   "description": "Signal adapter for PCP extraction via local data import",
   "main": "./dist/index.mjs",

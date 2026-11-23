@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/crystals",
+  "name": "@idiomark/crystals",
   "version": "0.1.0",
   "description": "Crystal Protocol - Proof of Contribution economic layer",
   "type": "module",

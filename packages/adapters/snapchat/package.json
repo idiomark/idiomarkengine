@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-snapchat",
+  "name": "@idiomark/adapter-snapchat",
   "version": "1.0.0",
   "description": "Snapchat adapter for PCP Protocol",
   "type": "module",

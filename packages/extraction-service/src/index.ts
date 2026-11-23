@@ -11,8 +11,8 @@
  */
 
 // Direct imports of real adapters
-import { GitHubAdapter } from '@pcp/adapter-github'
-import { TwitterAdapter } from '@pcp/adapter-twitter'
+import { GitHubAdapter } from '@idiomark/adapter-github'
+import { TwitterAdapter } from '@idiomark/adapter-twitter'
 
 // ============================================================
 // Types

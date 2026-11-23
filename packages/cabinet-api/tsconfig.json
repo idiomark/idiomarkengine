@@ -15,8 +15,8 @@
     "outDir": "./dist",
     "baseUrl": ".",
     "paths": {
-      "@pcp/cabinet-sdk/types": ["../cabinet-sdk/src/types.ts"],
-      "@pcp/core": ["../core/src/index.ts"],
+      "@idiomark/cabinet-sdk/types": ["../cabinet-sdk/src/types.ts"],
+      "@idiomark/core": ["../core/src/index.ts"],
       "@/personalities": ["../../web/lib/personalities/index.ts"],
       "@/personalities/schema": ["../../web/lib/personalities/schema.ts"]
     }

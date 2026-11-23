@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/community-forum-shared",
+  "name": "@idiomark/community-forum-shared",
   "version": "0.1.0",
   "private": true,
   "main": "./dist/types.js",

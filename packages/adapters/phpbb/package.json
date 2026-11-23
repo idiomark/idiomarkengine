@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-phpbb",
+  "name": "@idiomark/adapter-phpbb",
   "version": "1.0.0",
   "description": "phpBB adapter for PCP extraction",
   "main": "./dist/index.mjs",

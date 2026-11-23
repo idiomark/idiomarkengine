@@ -182,9 +182,9 @@ async function generateManifest() {
 
     try {
       console.log(`  📦 ${pkg}...`)
-      manifest.packages[`@pcp/${pkg}`] = await hashPackage(pkgPath)
+      manifest.packages[`@idiomark/${pkg}`] = await hashPackage(pkgPath)
 
-      const fileCount = Object.keys(manifest.packages[`@pcp/${pkg}`].files).length
+      const fileCount = Object.keys(manifest.packages[`@idiomark/${pkg}`].files).length
       console.log(`     ✓ ${fileCount} files hashed`)
     } catch (err) {
       console.log(`     ✗ ${err.message}`)
@@ -212,7 +212,7 @@ async function verifyAgainstPublished(manifestUrl) {
   let allVerified = true
 
   for (const [pkgName, publishedPkg] of Object.entries(publishedManifest.packages)) {
-    const pkgShortName = pkgName.replace('@pcp/', '')
+    const pkgShortName = pkgName.replace('@idiomark/', '')
     const pkgPath = join(PACKAGES_DIR, pkgShortName)
 
     console.log(`  📦 ${pkgName} v${publishedPkg.version}`)

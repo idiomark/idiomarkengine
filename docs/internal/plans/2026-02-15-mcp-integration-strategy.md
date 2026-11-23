@@ -10,7 +10,7 @@
 
 MCP (Model Context Protocol) is the **de facto standard** for AI tool access. Anthropic created it, Linux Foundation now hosts it, and hundreds of companies have built servers. **There is NO personality extraction server in the ecosystem.**
 
-PCP should immediately build `@pcp/mcp-server` to become the personality layer for every AI agent using MCP.
+PCP should immediately build `@idiomark/mcp-server` to become the personality layer for every AI agent using MCP.
 
 ---
 
@@ -39,7 +39,7 @@ PCP should immediately build `@pcp/mcp-server` to become the personality layer f
 
 ---
 
-## PCP MCP Server: `@pcp/mcp-server`
+## PCP MCP Server: `@idiomark/mcp-server`
 
 ### Positioning
 ```
@@ -60,7 +60,7 @@ PCP should immediately build `@pcp/mcp-server` to become the personality layer f
 ### Core Tools
 
 ```typescript
-// @pcp/mcp-server tools
+// @idiomark/mcp-server tools
 
 1. pcp_extract_personality
    - Input: platform (github, discord, reddit, etc.), identifier
@@ -104,7 +104,7 @@ PCP should immediately build `@pcp/mcp-server` to become the personality layer f
     },
     "pcp": {
       "command": "npx",
-      "args": ["-y", "@pcp/mcp-server"],
+      "args": ["-y", "@idiomark/mcp-server"],
       "env": {
         "PCP_API_KEY": "your-api-key"
       }
@@ -133,7 +133,7 @@ Claude calls:
 - [ ] Implement stdio transport (standard MCP)
 - [ ] Implement 5 core tools
 - [ ] Test with Claude Desktop
-- [ ] Publish to npm as `@pcp/mcp-server`
+- [ ] Publish to npm as `@idiomark/mcp-server`
 
 ### Phase 2: Enhanced (1 week)
 - [ ] Add SSE transport for remote hosting
@@ -229,8 +229,8 @@ packages/mcp-server/
 
 ### Dependencies
 - `@modelcontextprotocol/sdk` - Official MCP SDK
-- `@pcp/core` - PCP extraction logic
-- `@pcp/mcl` - MCL interpretation
+- `@idiomark/core` - PCP extraction logic
+- `@idiomark/mcl` - MCL interpretation
 
 ---
 

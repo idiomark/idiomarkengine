@@ -83,7 +83,7 @@
   },
   "devDependencies": {
     "@idiomark/core": "^0.1.1",
-    "@pcp/adapter-github": "workspace:*",
+    "@idiomark/adapter-github": "workspace:*",
     "@types/vscode": "^1.80.0"
   },
   "dependencies": {

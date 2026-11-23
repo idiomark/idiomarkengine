@@ -32,7 +32,7 @@ class AdapterValidator {
   }
 
   async validate(): Promise<void> {
-    console.log(`\n🔍 Validating @pcp/adapter-${this.adapterName}\n`)
+    console.log(`\n🔍 Validating @idiomark/adapter-${this.adapterName}\n`)
 
     // Check if adapter directory exists
     if (!existsSync(this.adapterPath)) {
@@ -199,7 +199,7 @@ class AdapterValidator {
       // Run tests and get coverage
       try {
         const output = execSync(
-          `pnpm test:coverage --filter @pcp/adapter-${this.adapterName} --reporter=json`,
+          `pnpm test:coverage --filter @idiomark/adapter-${this.adapterName} --reporter=json`,
           { encoding: 'utf-8', cwd: resolve(__dirname, '..') }
         )
 
@@ -304,7 +304,7 @@ class AdapterValidator {
   private async checkBuild(): Promise<void> {
     try {
       // Try to build the adapter
-      execSync(`pnpm build --filter @pcp/adapter-${this.adapterName}`, {
+      execSync(`pnpm build --filter @idiomark/adapter-${this.adapterName}`, {
         encoding: 'utf-8',
         cwd: resolve(__dirname, '..'),
         stdio: 'pipe'

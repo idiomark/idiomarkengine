@@ -77,26 +77,26 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build core
-        run: pnpm build --filter @pcp/core
+        run: pnpm build --filter @idiomark/core
 
       - name: Type check adapter
-        run: pnpm typecheck --filter @pcp/adapter-${{ matrix.adapter }}
+        run: pnpm typecheck --filter @idiomark/adapter-${{ matrix.adapter }}
 
       - name: Lint adapter
-        run: pnpm lint --filter @pcp/adapter-${{ matrix.adapter }}
+        run: pnpm lint --filter @idiomark/adapter-${{ matrix.adapter }}
 
       - name: Build adapter
-        run: pnpm build --filter @pcp/adapter-${{ matrix.adapter }}
+        run: pnpm build --filter @idiomark/adapter-${{ matrix.adapter }}
 
       - name: Test adapter
-        run: pnpm test --filter @pcp/adapter-${{ matrix.adapter }}
+        run: pnpm test --filter @idiomark/adapter-${{ matrix.adapter }}
 
       - name: Test coverage
-        run: pnpm test:coverage --filter @pcp/adapter-${{ matrix.adapter }}
+        run: pnpm test:coverage --filter @idiomark/adapter-${{ matrix.adapter }}
 
       - name: Check coverage threshold
         run: |
-          COVERAGE=$(pnpm --filter @pcp/adapter-${{ matrix.adapter }} exec coverage-percent)
+          COVERAGE=$(pnpm --filter @idiomark/adapter-${{ matrix.adapter }} exec coverage-percent)
           if (( $(echo "$COVERAGE < 80" | bc -l) )); then
             echo "Coverage $COVERAGE% is below 80% threshold"
             exit 1
@@ -142,7 +142,7 @@ jobs:
             if [ -f "$adapter/package.json" ]; then
               echo "Checking $adapter"
               # Check required fields
-              jq -e '.name | test("^@pcp/adapter-")' "$adapter/package.json" > /dev/null || exit 1
+              jq -e '.name | test("^@idiomark/adapter-")' "$adapter/package.json" > /dev/null || exit 1
               jq -e '.version | test("^\\d+\\.\\d+\\.\\d+$")' "$adapter/package.json" > /dev/null || exit 1
               jq -e '.description' "$adapter/package.json" > /dev/null || exit 1
               jq -e '.repository' "$adapter/package.json" > /dev/null || exit 1
@@ -200,7 +200,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build all adapters
-        run: pnpm build --filter @pcp/adapter-*
+        run: pnpm build --filter @idiomark/adapter-*
 
       - name: Test adapter imports
         run: |

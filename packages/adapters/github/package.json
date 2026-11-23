@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-github",
+  "name": "@idiomark/adapter-github",
   "version": "1.0.0",
   "description": "GitHub adapter for PCP extraction",
   "main": "./dist/index.mjs",

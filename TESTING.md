@@ -22,10 +22,10 @@ pnpm test
 ### Run Tests for Specific Package
 ```bash
 # Storage package
-pnpm --filter @pcp/storage test
+pnpm --filter @idiomark/storage test
 
 # Sync package
-pnpm --filter @pcp/sync test
+pnpm --filter @idiomark/sync test
 ```
 
 ### Run Tests with UI

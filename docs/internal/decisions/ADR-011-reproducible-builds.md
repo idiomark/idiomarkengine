@@ -23,7 +23,7 @@ PCP Protocol is already open source, but users cannot independently verify that 
 
 ## Decision
 
-Implement **reproducible builds** with cryptographic verification for all `@pcp/*` packages.
+Implement **reproducible builds** with cryptographic verification for all `@idiomark/*` packages.
 
 ### 1. Deterministic Build Configuration
 
@@ -65,7 +65,7 @@ export const baseConfig: Options = {
     options.define = options.define || {}
     options.define['process.env.NODE_ENV'] = '"production"'
     // Remove timestamps from output
-    options.banner = { js: '// @pcp/build-hash: ${BUILD_HASH}' }
+    options.banner = { js: '// @idiomark/build-hash: ${BUILD_HASH}' }
   },
   // Consistent chunk names
   chunkNames: 'chunks/[hash]'
@@ -168,7 +168,7 @@ Add `build-manifest.json` to git releases:
   "timestamp": "2026-02-17",
   "commit": "abc123def456",
   "packages": {
-    "@pcp/core": {
+    "@idiomark/core": {
       "version": "1.0.0",
       "files": {
         "dist/index.mjs": "sha256:a1b2c3...",
@@ -253,7 +253,7 @@ export async function verifyPackage(packageName: string): Promise<VerificationRe
 - **Trust by default**: Published packages match source code exactly
 - **Audit trail**: Every release has cryptographic proof
 - **CI/CD integration**: Automatic verification on every release
-- **Simple UX**: `npx @pcp/cli verify @pcp/core`
+- **Simple UX**: `npx @idiomark/cli verify @idiomark/core`
 
 ### Negative
 

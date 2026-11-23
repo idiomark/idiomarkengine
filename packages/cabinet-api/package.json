@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/cabinet-api",
+  "name": "@idiomark/cabinet-api",
   "version": "0.1.0",
   "description": "PCP Cabinet API - Personality-as-a-Service",
   "type": "module",

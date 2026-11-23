@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-flickr",
+  "name": "@idiomark/adapter-flickr",
   "version": "1.0.0",
   "description": "Flickr adapter for PCP extraction",
   "main": "./dist/index.mjs",

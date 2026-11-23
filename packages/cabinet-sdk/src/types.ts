@@ -4,7 +4,7 @@
  * TypeScript types for the Cabinet API and SDK.
  * These types mirror the OpenAPI schema and add SDK-specific convenience types.
  *
- * @module @pcp/cabinet-sdk
+ * @module @idiomark/cabinet-sdk
  */
 
 // ============================================================================

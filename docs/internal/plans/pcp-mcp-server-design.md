@@ -1,7 +1,7 @@
 # PCP MCP Server - IMPLEMENTED ✅
 
 **Status:** BUILT (2026-02-12, Day 7)
-**Package:** `@pcp/mcp` (Single package, configurable modes)
+**Package:** `@idiomark/mcp` (Single package, configurable modes)
 **License:** MIT (100% open source)
 
 ---
@@ -21,8 +21,8 @@
 | **Tier** | Open | **FREE** (MIT) | **FREE** (MIT) |
 
 **KEY CHANGE FROM ORIGINAL DESIGN:**
-- Original: Two separate packages (`@pcp/mcp-context`, `@pcp/mcp-engine`)
-- Built: Single package (`@pcp/mcp`) with auto-detected modes
+- Original: Two separate packages (`@idiomark/mcp-context`, `@idiomark/mcp-engine`)
+- Built: Single package (`@idiomark/mcp`) with auto-detected modes
 - Reason: Avoid code duplication, user confusion, split upgrades
 
 ## 🔗 Implementation Links
@@ -112,7 +112,7 @@ pcp:///system_prompt   - System prompt template
   "mcpServers": {
     "my-personality": {
       "command": "npx",
-      "args": ["-y", "@pcp/mcp-context", "--file", "./me.pcp"]
+      "args": ["-y", "@idiomark/mcp-context", "--file", "./me.pcp"]
     }
   }
 }
@@ -214,7 +214,7 @@ pcp:///templates        - Custom response templates
   "mcpServers": {
     "my-personality-engine": {
       "command": "npx",
-      "args": ["-y", "@pcp/mcp-engine", "--file", "./me.pcp", "--api-key", "$ANTHROPIC_API_KEY"]
+      "args": ["-y", "@idiomark/mcp-engine", "--file", "./me.pcp", "--api-key", "$ANTHROPIC_API_KEY"]
     }
   }
 }
@@ -227,7 +227,7 @@ pcp:///templates        - Custom response templates
 ```json
 // package.json
 {
-  "name": "@pcp/mcp-context",
+  "name": "@idiomark/mcp-context",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": ["mcp", "pcp", "personality", "context"],
@@ -258,7 +258,7 @@ pcp:///templates        - Custom response templates
 ```json
 // package.json
 {
-  "name": "@pcp/mcp-engine",
+  "name": "@idiomark/mcp-engine",
   "license": "SEE LICENSE IN LICENSE.md",  // Commercial dual-license
   "version": "1.0.0"
 }

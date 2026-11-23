@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/identity",
+  "name": "@idiomark/identity",
   "version": "1.0.0",
   "description": "PCP Identity Verification Service - ZK proofs and claims system",
   "main": "./dist/index.js",
@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@idiomark/core": "^0.1.1",
-    "@pcp/storage": "workspace:*",
+    "@idiomark/storage": "workspace:*",
     "zod": "^3.22.4",
     "tweetnacl": "^1.0.3",
     "@noble/curves": "^1.2.0",

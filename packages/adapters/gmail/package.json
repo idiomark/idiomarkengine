@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-gmail",
+  "name": "@idiomark/adapter-gmail",
   "version": "1.0.0",
   "description": "Gmail adapter for PCP extraction",
   "main": "./dist/index.mjs",

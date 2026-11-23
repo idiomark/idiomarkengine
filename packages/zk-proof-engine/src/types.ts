@@ -6,7 +6,7 @@
  * @version 0.1.0
  */
 
-import type { IdentityClaim } from '@pcp/universal-identity'
+import type { IdentityClaim } from '@idiomark/universal-identity'
 
 // ===== ZK PROOF TYPES =====
 

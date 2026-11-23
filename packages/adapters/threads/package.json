@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-threads",
+  "name": "@idiomark/adapter-threads",
   "version": "1.0.0",
   "description": "Threads.net adapter for PCP Protocol",
   "type": "module",

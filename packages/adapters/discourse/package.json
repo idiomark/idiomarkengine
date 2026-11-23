@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-discourse",
+  "name": "@idiomark/adapter-discourse",
   "version": "1.0.0",
   "description": "Discourse adapter for PCP extraction",
   "main": "./dist/index.mjs",

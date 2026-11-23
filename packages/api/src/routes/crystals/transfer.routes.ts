@@ -4,7 +4,7 @@
  */
 
 import { FastifyInstance } from 'fastify'
-import { CrystalTransfer } from '@pcp/crystals/transfer'
+import { CrystalTransfer } from '@idiomark/crystals/transfer'
 import { crystalEngine, ruleStorage, wallet, ledger } from './checkin.routes'
 
 // Create transfer service

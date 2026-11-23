@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/dns-resolver",
+  "name": "@idiomark/dns-resolver",
   "version": "0.0.1",
   "description": "PCP DNS Resolver — Network-layer identity resolution via DNS infrastructure",
   "type": "module",

@@ -59,7 +59,7 @@ Implement **Forward Secrecy** using the Double Ratchet Algorithm, adapted for PC
  * Based on Signal Protocol's Double Ratchet algorithm.
  * Adapted for PCP's identity synchronization use case.
  *
- * @module @pcp/core/crypto/ratchet
+ * @module @idiomark/core/crypto/ratchet
  */
 
 import { xchacha20poly1305 } from '@noble/ciphers/chacha'
@@ -635,8 +635,8 @@ import {
   ratchetDecrypt,
   type RatchetState,
   type RatchetMessage
-} from '@pcp/core/crypto'
-import { encrypt, decrypt } from '@pcp/core/crypto'
+} from '@idiomark/core/crypto'
+import { encrypt, decrypt } from '@idiomark/core/crypto'
 
 /**
  * PCP Sync Session with Forward Secrecy

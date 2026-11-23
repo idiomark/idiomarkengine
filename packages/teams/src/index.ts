@@ -136,6 +136,6 @@ export type { PermissionContext } from './permissions/index.js'
 // Package Metadata
 // ============================================================================
 
-export const PACKAGE_NAME = '@pcp/teams'
+export const PACKAGE_NAME = '@idiomark/teams'
 export const PACKAGE_VERSION = '1.0.0'
 export const PROTOCOL_VERSION = '1.0.0'

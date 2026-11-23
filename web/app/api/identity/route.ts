@@ -2,7 +2,7 @@
  * PCP Identity API Routes
  *
  * Next.js API routes for identity verification operations
- * Wired to @pcp/identity package
+ * Wired to @idiomark/identity package
  */
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -15,7 +15,7 @@ import {
   IdentityVerifier,
   type KeyType,
   type ZKProofType
-} from '@pcp/identity'
+} from '@idiomark/identity'
 
 // ============================================================================
 // Identity API Routes
@@ -70,7 +70,7 @@ async function handleGenerate(request: NextRequest): Promise<NextResponse> {
     const body = await request.json()
     const keyType = (body.keyType || 'ed25519') as KeyType
 
-    // Generate actual key pair using @pcp/identity
+    // Generate actual key pair using @idiomark/identity
     const keyPair = await generateKeyPair({ type: keyType })
     const did = generateDID(keyPair.publicKey)
     const didDocument = createDIDDocument(keyPair)
@@ -102,7 +102,7 @@ async function handleProof(request: NextRequest): Promise<NextResponse> {
   }
 
   try {
-    // Generate actual ZK proof using @pcp/identity
+    // Generate actual ZK proof using @idiomark/identity
     const proof = await generateProof({
       type: proofType,
       publicInputs: body.publicInputs || body.inputs || {},
@@ -190,7 +190,7 @@ export async function POST_generate(request: NextRequest): Promise<NextResponse>
     const body = await request.json()
     const keyType = (body.keyType || 'ed25519') as KeyType
 
-    // Generate actual key pair using @pcp/identity
+    // Generate actual key pair using @idiomark/identity
     const keyPair = await generateKeyPair({ type: keyType })
     const did = generateDID(keyPair.publicKey)
 
@@ -226,7 +226,7 @@ export async function POST_proof(request: NextRequest): Promise<NextResponse> {
       }, { status: 400 })
     }
 
-    // Generate actual proof using @pcp/identity
+    // Generate actual proof using @idiomark/identity
     const proof = await generateProof({
       type: proofType,
       publicInputs: body.publicInputs || body.inputs || {},

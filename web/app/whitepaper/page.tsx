@@ -520,7 +520,7 @@ USER: [Conversation proceeds with full context, no repetition]`}</pre>
                 <tr><td>Adapters (59+)</td><td>✅ Built</td></tr>
                 <tr><td>Extractor CLI</td><td>✅ <code>pcp extract</code></td></tr>
                 <tr><td>Analyzer</td><td>✅ NLP, LIWC, Big Five, AST</td></tr>
-                <tr><td>SDK</td><td>✅ <code>@pcp/sdk</code></td></tr>
+                <tr><td>SDK</td><td>✅ <code>@idiomark/sdk</code></td></tr>
                 <tr><td>Cryptography</td><td>✅ Ed25519, AES-256, PQ wrapper</td></tr>
               </tbody>
             </table>

@@ -248,7 +248,7 @@ PCP owns: "Stripe for personality" - infrastructure, not destination
 - [ ] Local LLMs: Ollama, LM Studio first
 - [ ] Security: Encrypted-at-rest, local-only default
 
-### Day 5-7: Build @pcp/mcp (BLOCKING)
+### Day 5-7: Build @idiomark/mcp (BLOCKING)
 - [ ] Initialize package structure
 - [ ] Implement MCP protocol layer
 - [ ] Build Context mode (read-only)

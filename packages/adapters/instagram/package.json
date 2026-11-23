@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-instagram",
+  "name": "@idiomark/adapter-instagram",
   "version": "1.0.0",
   "description": "Instagram adapter for PCP extraction",
   "main": "./dist/index.mjs",

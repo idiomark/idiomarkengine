@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-outlook",
+  "name": "@idiomark/adapter-outlook",
   "version": "1.0.0",
   "description": "Outlook/Microsoft 365 adapter for PCP extraction using Microsoft Graph API",
   "main": "./dist/index.mjs",

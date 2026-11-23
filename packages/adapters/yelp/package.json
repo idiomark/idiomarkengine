@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-yelp",
+  "name": "@idiomark/adapter-yelp",
   "version": "1.0.0",
   "description": "Yelp adapter for PCP extraction",
   "main": "./dist/index.mjs",

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-minecraft",
+  "name": "@idiomark/adapter-minecraft",
   "version": "1.0.0",
   "description": "Minecraft adapter for PCP - extracts personality from server logs and chat",
   "main": "./dist/index.js",

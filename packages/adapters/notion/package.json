@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-notion",
+  "name": "@idiomark/adapter-notion",
   "version": "1.0.0",
   "description": "Notion adapter for PCP extraction",
   "main": "./dist/index.mjs",

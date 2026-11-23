@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-twitter",
+  "name": "@idiomark/adapter-twitter",
   "version": "1.0.0",
   "description": "Twitter adapter for PCP extraction",
   "main": "./dist/index.mjs",

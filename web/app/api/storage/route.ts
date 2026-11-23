@@ -2,7 +2,7 @@
  * PCP Storage API Routes
  *
  * Next.js API routes for storage operations
- * Wired to @pcp/storage package
+ * Wired to @idiomark/storage package
  */
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -13,7 +13,7 @@ import {
   type IdiomarkFile,
   type StorageResult,
   type StorageHealth
-} from '@pcp/storage'
+} from '@idiomark/storage'
 
 // ============================================================================
 // In-Memory Storage Instance (for demo)
@@ -265,13 +265,13 @@ export async function DELETE_file(request: NextRequest, { params }: { params: { 
  */
 export async function GET_sync(request: NextRequest): Promise<NextResponse> {
   try {
-    // This would trigger a sync operation using @pcp/sync
+    // This would trigger a sync operation using @idiomark/sync
     // For now, return sync status
     return NextResponse.json({
       message: 'Sync triggered',
       timestamp: new Date().toISOString(),
       status: 'pending',
-      note: 'Connect @pcp/sync for full sync functionality'
+      note: 'Connect @idiomark/sync for full sync functionality'
     })
   } catch (error) {
     return NextResponse.json({

@@ -2,12 +2,12 @@
  * PCP Sync API Routes
  *
  * Next.js API routes for sync operations
- * Wired to @pcp/sync package
+ * Wired to @idiomark/sync package
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { SyncOrchestrator, SYNC_PROTOCOL_VERSION } from '@pcp/sync'
-import { StorageManager, MemoryAdapter } from '@pcp/storage'
+import { SyncOrchestrator, SYNC_PROTOCOL_VERSION } from '@idiomark/sync'
+import { StorageManager, MemoryAdapter } from '@idiomark/storage'
 
 // ============================================================================
 // Sync Orchestrator Instance

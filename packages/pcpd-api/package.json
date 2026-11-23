@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/pcpd-api",
+  "name": "@idiomark/pcpd-api",
   "version": "1.0.0",
   "type": "module",
   "scripts": {

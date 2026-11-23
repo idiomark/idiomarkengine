@@ -4,9 +4,9 @@
 
 **Goal:** Implement the Activity Stream types, schemas, and PCPG activity processor for Binary Section 11, enabling "living profiles" that evolve from activity events.
 
-**Architecture:** Create TypeScript types in `@pcp/core`, Zod schemas for validation, and an activity processor that incrementally updates PCPG profiles from events. Follow event sourcing patterns from game AI research.
+**Architecture:** Create TypeScript types in `@idiomark/core`, Zod schemas for validation, and an activity processor that incrementally updates PCPG profiles from events. Follow event sourcing patterns from game AI research.
 
-**Tech Stack:** TypeScript, Zod, UUID v7, existing `@pcp/core` and `@pcp/sync` packages
+**Tech Stack:** TypeScript, Zod, UUID v7, existing `@idiomark/core` and `@idiomark/sync` packages
 
 ---
 
@@ -2026,7 +2026,7 @@ import {
   gamePlayed,
   matchCompleted,
   PCPGActivityProcessor
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // Create a gaming event
 const event = gamePlayed('cs2', 'Counter-Strike 2', {

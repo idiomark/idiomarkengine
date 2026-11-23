@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-wordpress",
+  "name": "@idiomark/adapter-wordpress",
   "version": "1.0.0",
   "description": "WordPress adapter for PCP extraction",
   "main": "./dist/index.mjs",

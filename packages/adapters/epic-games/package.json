@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-epic-games",
+  "name": "@idiomark/adapter-epic-games",
   "version": "1.0.0",
   "description": "Epic Games adapter for PCP extraction",
   "main": "./dist/index.mjs",

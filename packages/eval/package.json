@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/eval",
+  "name": "@idiomark/eval",
   "version": "0.1.0",
   "description": "Offline stylometric metrics library + lineup identification scoring for the idiomark persona-fidelity evaluation (Phase 0)",
   "type": "module",

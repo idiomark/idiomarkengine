@@ -389,7 +389,7 @@ async def load_personality(tenant_id: str, user_id: str) -> PersonalityProfile:
 - Redis for caching (new)
 
 ### PCP Side
-- @pcp/core (existing)
+- @idiomark/core (existing)
 - Python bindings (new - `curtis-personality` package)
 - Profile storage backend (configurable)
 
@@ -477,6 +477,6 @@ All work landed in `E:\dev\projects\curtis` (commits `fb66097`..`3426a77`):
   profile echoes, audit events — **SMOKE PASSED (8/8 checks)**
 
 **Deferred** (unchanged): Phase 5 skills personality-awareness, adapter
-bridge, npm publishing of `@pcp/*`, `packages/api` profile-serving endpoint.
+bridge, npm publishing of `@idiomark/*`, `packages/api` profile-serving endpoint.
 `ProfileProvider` is interface-shaped so an HTTP backend drops in later
 without touching consumers.

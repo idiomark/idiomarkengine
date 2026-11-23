@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/browser-extension-injector",
+  "name": "@idiomark/browser-extension-injector",
   "version": "0.1.0",
   "type": "module",
   "scripts": {

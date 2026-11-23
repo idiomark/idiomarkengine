@@ -586,7 +586,7 @@ export class ${className}Config {
 
 function generatePackageJson(name: string, options: CreateOptions): string {
   return JSON.stringify({
-    name: `@pcp/adapter-${name}`,
+    name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
     description: `${name} adapter for PCP Protocol`,
     main: './dist/index.mjs',
@@ -664,7 +664,7 @@ export default defineConfig({
 }
 
 function generateReadme(name: string, className: string, options: CreateOptions): string {
-  return `# @pcp/adapter-${name}
+  return `# @idiomark/adapter-${name}
 
 ${options.description || `${name} adapter for PCP Protocol`}
 
@@ -678,7 +678,7 @@ ${options.description || `${name} adapter for PCP Protocol`}
 ## Installation
 
 \`\`\`bash
-npm install @pcp/adapter-${name}
+npm install @idiomark/adapter-${name}
 \`\`\`
 
 ## Setup
@@ -693,7 +693,7 @@ For more details on the ${name} API, see: [${options.docs}](${options.docs})` : 
 ## Usage
 
 \`\`\`typescript
-import { create${className}Adapter } from '@pcp/adapter-${name}'
+import { create${className}Adapter } from '@idiomark/adapter-${name}'
 
 const adapter = create${className}Adapter({
 ${getAuthExample(name, options.auth)}
@@ -715,7 +715,7 @@ const normalized = content.map(item => adapter.normalize(item))
 ## Configuration
 
 \`\`\`typescript
-import { ${className}Config } from '@pcp/adapter-${name}'
+import { ${className}Config } from '@idiomark/adapter-${name}'
 
 const config = new ${className}Config({
   timeout: 30000,

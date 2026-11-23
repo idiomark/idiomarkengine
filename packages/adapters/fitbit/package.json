@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-fitbit",
+  "name": "@idiomark/adapter-fitbit",
   "version": "1.0.0",
   "description": "Fitbit adapter for PCP extraction",
   "main": "./dist/index.mjs",

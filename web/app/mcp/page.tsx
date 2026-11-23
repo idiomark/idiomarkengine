@@ -337,8 +337,8 @@ export default function MCPPage() {
                 <div className="space-y-3 font-mono text-xs text-muted-foreground">
                   <div className="p-3 bg-muted/20 border border-border/30">
                     <div className="text-muted-foreground/60 mb-2"># Run directly with npx</div>
-                    <code className="block">npx -y @pcp/mcp-server</code>
-                    <code className="block mt-2">npx -y @pcp/mcp-server \\</code>
+                    <code className="block">npx -y @idiomark/mcp-server</code>
+                    <code className="block mt-2">npx -y @idiomark/mcp-server \\</code>
                     <code className="block">  --profile ./profile.pcp.json</code>
                   </div>
                   <p className="text-xs text-muted-foreground/60 pt-2">

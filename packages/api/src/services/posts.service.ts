@@ -5,7 +5,7 @@
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify';
-import { emitCrystalEvent } from '@pcp/crystals';
+import { emitCrystalEvent } from '@idiomark/crystals';
 import { isUuid } from '../utils/database';
 
 export interface Post {

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/fun-api",
+  "name": "@idiomark/fun-api",
   "version": "0.1.0",
   "description": "PCP-Fun: Community personality extraction API with fun layer (roasts, facts, spiciness)",
   "license": "MIT",
@@ -12,7 +12,7 @@
   "dependencies": {
     "hono": "^4.11.9",
     "@hono/node-server": "^1.13.7",
-    "@pcp/extraction-service": "workspace:*",
+    "@idiomark/extraction-service": "workspace:*",
     "@idiomark/core": "^0.1.1"
   },
   "devDependencies": {

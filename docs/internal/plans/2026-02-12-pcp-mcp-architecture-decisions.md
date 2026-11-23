@@ -32,7 +32,7 @@
 ```
 
 ### What's Open
-- ✓ `@pcp/mcp` - Full MCP server (Context + Engine modes)
+- ✓ `@idiomark/mcp` - Full MCP server (Context + Engine modes)
 - ✓ All adapters (43+ platforms)
 - ✓ All extraction, validation, inference code
 - ✓ Documentation, examples, tutorials
@@ -68,7 +68,7 @@
 │              2026 REALITY CHECK                                    │
 └─────────────────────────────────────────────────────────────────┘
 
-If we close-source @pcp/mcp:
+If we close-source @idiomark/mcp:
 • Cursor: "Replicate PCP's inference engine" → 80% similar in 35 days
 • Competitor: Adds LLM support we "protected" → Feature parity in 60 days
 • Community: "Why pay when X works and is free?" → Fork kills moat
@@ -168,7 +168,7 @@ MRR: $130K/mo → $1.5M/year
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                                                                   │
-│      SINGLE PACKAGE (@pcp/mcp) WITH CONFIGURABLE MODES                 │
+│      SINGLE PACKAGE (@idiomark/mcp) WITH CONFIGURABLE MODES                 │
 │                                                                   │
 │  Not "Context" vs "Engine" packages. ONE package, behavior changes.      │
 └─────────────────────────────────────────────────────────────────┘
@@ -177,7 +177,7 @@ MRR: $130K/mo → $1.5M/year
 ### Package Structure
 
 ```
-@pcp/mcp/
+@idiomark/mcp/
 ├── src/
 │   ├── server.ts              # Main MCPServer class (mode-aware)
 │   ├── modes/
@@ -210,7 +210,7 @@ MRR: $130K/mo → $1.5M/year
 ### Mode Detection (Automatic)
 
 ```typescript
-import { PCPMCPServer } from '@pcp/mcp'
+import { PCPMCPServer } from '@idiomark/mcp'
 
 // CONTEXT MODE (Automatic)
 // No API key = read-only
@@ -260,12 +260,12 @@ const apiServer = new PCPMCPServer({
 │              TWO PACKAGES (ALTERNATIVE CONSIDERED)              │
 └─────────────────────────────────────────────────────────────────┘
 
-@pcp/mcp-context (Free, MIT)
+@idiomark/mcp-context (Free, MIT)
 └── Read-only resources
 └── Query tools
 └── ~200 LOC
 
-@pcp/mcp-engine (Premium, Commercial)
+@idiomark/mcp-engine (Premium, Commercial)
 └── LLM integration
 └── Generative tools
 └── ~2000 LOC
@@ -308,8 +308,8 @@ REJECTED BECAUSE:
 │              LOCAL LLM DEFAULT FLOW                              │
 └─────────────────────────────────────────────────────────────────┘
 
-1. User runs: npx @pcp/mcp --file ./me.pcp
-2. @pcp/mcp detects:
+1. User runs: npx @idiomark/mcp --file ./me.pcp
+2. @idiomark/mcp detects:
    • No llm.config → Context mode (read-only)
    • llm.config = { type: 'ollama' } → Check if Ollama running
 3. If Ollama detected:
@@ -439,7 +439,7 @@ CHOSEN: Encrypted at rest, local key control
       "command": "npx",
       "args": [
         "-y",
-        "@pcp/mcp",
+        "@idiomark/mcp",
         "--file",
         "~/.pcp/me.pcp.enc",
         "--key-prompt",  // Prompts for key on startup
@@ -473,7 +473,7 @@ CHOSEN: Encrypted at rest, local key control
 - [x] Lock security model (encrypted-at-rest, local keys)
 
 ### Day 5-7: Build (BLOCKING)
-- [ ] Initialize `@pcp/mcp` package structure
+- [ ] Initialize `@idiomark/mcp` package structure
 - [ ] Implement MCP protocol layer
 - [ ] Build Context mode (read-only resources + query tools)
 - [ ] Build Engine mode scaffold (local LLM integration)

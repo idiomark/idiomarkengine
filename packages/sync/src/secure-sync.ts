@@ -5,7 +5,7 @@
  * It provides end-to-end encrypted synchronization with forward secrecy.
  *
  * @see docs/proposals/ADR-012-forward-secrecy.md
- * @module @pcp/sync/secure-sync
+ * @module @idiomark/sync/secure-sync
  */
 
 import {

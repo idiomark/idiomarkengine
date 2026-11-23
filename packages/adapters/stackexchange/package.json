@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-stackexchange",
+  "name": "@idiomark/adapter-stackexchange",
   "version": "1.0.0",
   "description": "Stack Exchange adapter for PCP extraction",
   "main": "./dist/index.mjs",

@@ -5,7 +5,7 @@
  *
  * @example
  * ```typescript
- * import { Cabinet } from '@pcp/cabinet-sdk'
+ * import { Cabinet } from '@idiomark/cabinet-sdk'
  *
  * const cabinet = new Cabinet({ apiKey: 'your-api-key' })
  *
@@ -22,7 +22,7 @@
  * })
  * ```
  *
- * @module @pcp/cabinet-sdk
+ * @module @idiomark/cabinet-sdk
  */
 
 import type {

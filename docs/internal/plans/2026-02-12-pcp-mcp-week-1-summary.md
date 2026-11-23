@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Built `@pcp/mcp` - **Context7 for personality** - from concept to shipping in 7 days.
+Built `@idiomark/mcp` - **Context7 for personality** - from concept to shipping in 7 days.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -16,7 +16,7 @@ Built `@pcp/mcp` - **Context7 for personality** - from concept to shipping in 7 
 ├─────────────────────────────────────────────────────────────┤
 │  Day 1-2: Competitive Research              │
 │  Day 3-4: Architecture Decisions              │
-│  Day 5-7: Build @pcp/mcp                   │
+│  Day 5-7: Build @idiomark/mcp                   │
 │                                                             │
 │  Status: READY FOR LAUNCH (Day 8-10)                        │
 └─────────────────────────────────────────────────────────────┘
@@ -66,7 +66,7 @@ Built `@pcp/mcp` - **Context7 for personality** - from concept to shipping in 7 
 |----------|--------|-----|
 | **Open Source** | 100% MIT | AI replicates code in 30-60 days |
 | **Monetization** | Infrastructure (Vercel-style) | Monetize what AI can't replicate |
-| **Structure** | Single `@pcp/mcp` package | Not split Context/Engine |
+| **Structure** | Single `@idiomark/mcp` package | Not split Context/Engine |
 | **Local LLMs** | Ollama first | Privacy-first |
 | **Security** | Encrypted-at-rest, local keys | User controls data |
 | **Timeline** | Ship Day 7 | 2-week sprint, no delays |
@@ -113,7 +113,7 @@ Year 3 (100K users)
 ### MCP Server: Single Package, Not Two
 
 ```
-@pcp/mcp/
+@idiomark/mcp/
 ├── src/
 │   ├── modes/
 │   │   ├── context.ts   # Context mode (read-only)
@@ -125,7 +125,7 @@ Mode detection:
 • llm.config → Engine mode
 ```
 
-**REJECTED:** Two packages (`@pcp/mcp-context`, `@pcp/mcp-engine`)
+**REJECTED:** Two packages (`@idiomark/mcp-context`, `@idiomark/mcp-engine`)
 - Code duplication (MCP protocol, types, loader)
 - Update both when schema changes
 - User confusion: "Which one?"
@@ -191,7 +191,7 @@ packages/mcp/
 | **Context Mode** | ✅ | Read-only resources + query tools |
 | **Engine Mode** | ✅ | Local LLM (Ollama) + User's API key |
 | **Claude Desktop** | ✅ | Config examples |
-| **CLI** | ✅ | `npx @pcp/mcp --file ./me.pcp` |
+| **CLI** | ✅ | `npx @idiomark/mcp --file ./me.pcp` |
 | **Documentation** | ✅ | README with examples |
 
 ### Context Mode Tools (4)
@@ -245,7 +245,7 @@ packages/mcp/
 ├─────────────────────────────────────────────────────────────┤
 │  Documents Created        │ 3                    │
 │  Decisions Locked         │ 6                    │
-│  Packages Built          │ 1 (@pcp/mcp)         │
+│  Packages Built          │ 1 (@idiomark/mcp)         │
 │  Modes Implemented        │ 2 (Context + Engine)  │
 │  Tools Created           │ 8 (4 + 4)            │
 │  Resources Created        │ 7                    │
@@ -307,14 +307,14 @@ packages/mcp/
 
 **Why:** Avoid code duplication, user confusion, split upgrades.
 
-**Rejected:** Two packages (`@pcp/mcp-context`, `@pcp/mcp-engine`)
+**Rejected:** Two packages (`@idiomark/mcp-context`, `@idiomark/mcp-engine`)
 - MCP protocol duplicated
 - Types duplicated
 - Loader duplicated
 - Update both when schema changes
 - "Which one do I use?"
 
-**Chosen:** `@pcp/mcp` with mode detection
+**Chosen:** `@idiomark/mcp` with mode detection
 - No code duplication
 - Clear upgrade path
 - Mode auto-detection based on config
@@ -346,7 +346,7 @@ packages/mcp/
 **Completed:**
 - Day 1-2: Competitive research ✅
 - Day 3-4: Architecture decisions ✅
-- Day 5-7: Build @pcp/mcp ✅
+- Day 5-7: Build @idiomark/mcp ✅
 
 ---
 

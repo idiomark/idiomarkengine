@@ -108,10 +108,10 @@ export default function DownloadPage() {
               </h2>
             </div>
             <div className="border border-primary/20 bg-card/30 overflow-hidden">
-              <InstallRow label="npm" command="npm install -g @pcp/cli" note="Node 18+" />
-              <InstallRow label="yarn" command="yarn global add @pcp/cli" />
-              <InstallRow label="pnpm" command="pnpm add -g @pcp/cli" />
-              <InstallRow label="bun" command="bun install -g @pcp/cli" />
+              <InstallRow label="npm" command="npm install -g @idiomark/cli" note="Node 18+" />
+              <InstallRow label="yarn" command="yarn global add @idiomark/cli" />
+              <InstallRow label="pnpm" command="pnpm add -g @idiomark/cli" />
+              <InstallRow label="bun" command="bun install -g @idiomark/cli" />
             </div>
           </section>
 

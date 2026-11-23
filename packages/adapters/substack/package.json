@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-substack",
+  "name": "@idiomark/adapter-substack",
   "version": "1.0.0",
   "description": "Substack adapter for PCP extraction",
   "main": "./dist/index.mjs",

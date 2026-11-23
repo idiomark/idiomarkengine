@@ -152,8 +152,8 @@
 **Content:**
 - **What PCP Has:**
   - ✅ Protocol specification
-  - ✅ Core library (`@pcp/core`)
-  - ✅ CLI tool (`@pcp/cli`)
+  - ✅ Core library (`@idiomark/core`)
+  - ✅ CLI tool (`@idiomark/cli`)
   - ✅ 43+ platform adapters
   - ✅ Bounty system ($25-$100 per adapter)
   - ✅ Pioneer Registry (Hall of Fame)
@@ -220,7 +220,7 @@
 
 **Content:**
 - **Monorepo Structure:**
-  - Core as hub (`@pcp/core`)
+  - Core as hub (`@idiomark/core`)
   - Adapters as leaves (no interdependencies)
   - Separate packages: CLI, inference, storage, sync, projectors
 

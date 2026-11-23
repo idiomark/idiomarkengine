@@ -147,7 +147,7 @@ Everything that makes PCP **valuable and easy**:
 | **Logo**            | Same                                  | Same                                   |
 | **Sub-brands**      | Same (Fu, D, Gg, H, etc.)             | Same                                   |
 | **File extension**  | `.pcp`                                | `.pcp` (same)                          |
-| **npm packages**    | `@pcp/*`                              | `@pcp/*` (same)                        |
+| **npm packages**    | `@idiomark/*`                              | `@idiomark/*` (same)                        |
 | **Domains/socials** | Same                                  | Same                                   |
 
 **One word changed. Nothing else breaks.**

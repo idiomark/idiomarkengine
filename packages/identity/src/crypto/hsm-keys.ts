@@ -5,7 +5,7 @@
  * Use this for production deployments requiring FIPS compliance or
  * enhanced key protection.
  *
- * @module @pcp/identity/crypto/hsm-keys
+ * @module @idiomark/identity/crypto/hsm-keys
  */
 
 import {

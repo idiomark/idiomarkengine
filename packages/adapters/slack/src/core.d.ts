@@ -1,5 +1,5 @@
 /**
- * Type declaration for @pcp/core
+ * Type declaration for @idiomark/core
  * This is a local declaration to work around build issues
  */
 

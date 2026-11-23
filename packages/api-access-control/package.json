@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/api-access-control",
+  "name": "@idiomark/api-access-control",
   "version": "1.0.0",
   "description": "PCP Access Control API - Granular permissions, team management, and enterprise SSO",
   "main": "dist/index.js",

@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-whatsapp",
+  "name": "@idiomark/adapter-whatsapp",
   "version": "1.0.0",
   "description": "WhatsApp adapter for PCP extraction using local chat database imports",
   "main": "./dist/index.mjs",

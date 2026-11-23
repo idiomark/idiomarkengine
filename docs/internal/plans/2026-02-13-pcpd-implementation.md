@@ -16,7 +16,7 @@ Implement PCPD (PCP for Developers) to capture developer behavioral patterns thr
 
 ## Architecture
 
-PCPD extends the existing PCP protocol through a layered approach: (1) **Core schema layer** in `@pcp/core` defining PCPD-specific types and Zod validation, (2) **Extraction layer** analyzing GitHub code for behavioral patterns rather than linguistic personality, and (3) **Integration layer** providing platform-agnostic interfaces for AI tools (VS Code, Cursor, Copilot) to consume PCPD files. The architecture follows PCP's proven pattern of separating concerns—schema, extraction, validation, and consumption—while maintaining backward compatibility through a shared `PCPFile` interface.
+PCPD extends the existing PCP protocol through a layered approach: (1) **Core schema layer** in `@idiomark/core` defining PCPD-specific types and Zod validation, (2) **Extraction layer** analyzing GitHub code for behavioral patterns rather than linguistic personality, and (3) **Integration layer** providing platform-agnostic interfaces for AI tools (VS Code, Cursor, Copilot) to consume PCPD files. The architecture follows PCP's proven pattern of separating concerns—schema, extraction, validation, and consumption—while maintaining backward compatibility through a shared `PCPFile` interface.
 
 ---
 
@@ -24,16 +24,16 @@ PCPD extends the existing PCP protocol through a layered approach: (1) **Core sc
 
 **Core Technologies:**
 - **TypeScript 5.7+** - Type safety across all packages
-- **Zod 3.24+** - Runtime schema validation (already in @pcp/core)
+- **Zod 3.24+** - Runtime schema validation (already in @idiomark/core)
 - **Vitest 3.0+** - Unit and integration testing
 - **tsup 8.4+** - Build tooling (already configured)
 
 **AI/Analysis:**
-- **LLM integration** - Extends existing `@pcp/inference` for behavioral analysis
+- **LLM integration** - Extends existing `@idiomark/inference` for behavioral analysis
 - **AST parsing** - Tree-sitter or TypeScript compiler API for code pattern analysis
 
 **Platform Integrations:**
-- **GitHub Adapter** - Extends existing `@pcp/adapter-github`
+- **GitHub Adapter** - Extends existing `@idiomark/adapter-github`
 - **VS Code Extension API** - For editor integration
 - **Language Server Protocol** - Platform-agnostic editor integration
 
@@ -88,7 +88,7 @@ PCPD extends the existing PCP protocol through a layered approach: (1) **Core sc
 **Tasks (10 min):**
 - [ ] Create function to convert Zod schema to JSON Schema
 - [ ] Export JSON Schema at `/packages/core/schemas/pcpd.schema.json`
-- [ ] Add schema export to `@pcp/core` package.json exports
+- [ ] Add schema export to `@idiomark/core` package.json exports
 - [ ] Document JSON Schema usage in README
 
 **Success Criteria:** Third-party tools can validate PCPD against JSON Schema

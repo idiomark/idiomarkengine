@@ -16,13 +16,13 @@
  *
  * ```bash
  * # Verify a specific package
- * pcp verify @pcp/core
+ * pcp verify @idiomark/core
  *
  * # Verify with verbose output
- * pcp verify @pcp/core --verbose
+ * pcp verify @idiomark/core --verbose
  *
  * # Verify using local manifest (for development)
- * pcp verify @pcp/core --local
+ * pcp verify @idiomark/core --local
  * ```
  *
  * ## Exit Codes
@@ -44,7 +44,7 @@
  * @see docs/proposals/ADR-011-reproducible-builds.md
  * @see docs-site/docs/privacy-features.md
  *
- * @module @pcp/cli/commands/verify
+ * @module @idiomark/cli/commands/verify
  */
 
 import { Command } from 'commander'
@@ -82,7 +82,7 @@ interface BuildManifest {
  * Result of verifying a single package
  */
 interface VerifyResult {
-  /** Package name (e.g., @pcp/core) */
+  /** Package name (e.g., @idiomark/core) */
   packageName: string
   /** Package version */
   version: string
@@ -229,7 +229,7 @@ async function verifyPackage(
 
 export const verifyCommand = new Command('verify')
   .description('Verify installed packages match published fingerprints')
-  .argument('[package]', 'Package to verify (e.g., @pcp/core)', '@idiomark/core')
+  .argument('[package]', 'Package to verify (e.g., @idiomark/core)', '@idiomark/core')
   .option('-l, --local', 'Use local manifest instead of fetching from GitHub')
   .option('-v, --verbose', 'Show detailed output')
   .action(async (packageName: string, options: { local?: boolean; verbose?: boolean }) => {
@@ -262,7 +262,7 @@ export const verifyCommand = new Command('verify')
     }
 
     // Determine local path
-    const shortName = packageName.replace('@pcp/', '')
+    const shortName = packageName.replace('@idiomark/', '')
     const localPath = join(process.cwd(), 'packages', shortName)
 
     // Verify
@@ -320,7 +320,7 @@ export async function verify(packageName: string): Promise<VerifyResult> {
     }
   }
 
-  const shortName = packageName.replace('@pcp/', '')
+  const shortName = packageName.replace('@idiomark/', '')
   const localPath = join(process.cwd(), 'packages', shortName)
 
   return verifyPackage(packageName, localPath, manifest)

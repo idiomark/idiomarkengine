@@ -381,7 +381,7 @@ Create `packages/adapter-twitter/package.json`:
 
 ```json
 {
-  "name": "@pcp/adapter-twitter",
+  "name": "@idiomark/adapter-twitter",
   "version": "0.1.0",
   "description": "Twitter/X platform adapter for PCP Protocol",
   "main": "dist/index.js",
@@ -392,7 +392,7 @@ Create `packages/adapter-twitter/package.json`:
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*"
+    "@idiomark/core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.3.0",
@@ -482,7 +482,7 @@ export interface TwitterFetchOptions {
 Create `packages/adapter-twitter/src/adapter.ts`:
 
 ```typescript
-import type { PlatformAdapter, NormalizedContent, RawContent, FetchOptions } from '@pcp/core'
+import type { PlatformAdapter, NormalizedContent, RawContent, FetchOptions } from '@idiomark/core'
 import type { TwitterAuth, TwitterTweet, TwitterFetchOptions } from './types'
 
 /**
@@ -746,7 +746,7 @@ Create `packages/sdk/package.json`:
 
 ```json
 {
-  "name": "@pcp/sdk",
+  "name": "@idiomark/sdk",
   "version": "0.1.0",
   "description": "Developer SDK for PCP Protocol - extract, validate, and use personality profiles",
   "main": "dist/index.js",
@@ -764,7 +764,7 @@ Create `packages/sdk/package.json`:
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@pcp/core": "workspace:*",
+    "@idiomark/core": "workspace:*",
     "zod": "^3.22.0"
   },
   "devDependencies": {
@@ -780,8 +780,8 @@ Create `packages/sdk/package.json`:
 Create `packages/sdk/src/extract.ts`:
 
 ```typescript
-import { PCPExtractor } from '@pcp/core'
-import type { PCPResult, ExtractionOptions } from '@pcp/core'
+import { PCPExtractor } from '@idiomark/core'
+import type { PCPResult, ExtractionOptions } from '@idiomark/core'
 
 export interface QuickExtractOptions {
   /** Text samples to analyze */
@@ -799,7 +799,7 @@ export interface QuickExtractOptions {
  *
  * @example
  * ```ts
- * import { extractPersonality } from '@pcp/sdk'
+ * import { extractPersonality } from '@idiomark/sdk'
  *
  * const result = await extractPersonality({
  *   texts: [
@@ -851,7 +851,7 @@ export async function extractFromTexts(
 Create `packages/sdk/src/validate.ts`:
 
 ```typescript
-import type { PCPFile } from '@pcp/core'
+import type { PCPFile } from '@idiomark/core'
 
 export interface ValidationResult {
   valid: boolean
@@ -864,7 +864,7 @@ export interface ValidationResult {
  *
  * @example
  * ```ts
- * import { validatePCPFile } from '@pcp/sdk'
+ * import { validatePCPFile } from '@idiomark/sdk'
  *
  * const result = validatePCPFile(pcpFile)
  * if (!result.valid) {
@@ -948,7 +948,7 @@ export type {
   Domain,
   Value,
   Knowledge
-} from '@pcp/core'
+} from '@idiomark/core'
 
 // SDK functions
 export { extractPersonality, extractFromText, extractFromTexts } from './extract'
@@ -1052,7 +1052,7 @@ Create `packages/sdk/src/__tests__/validate.test.ts`:
 ```typescript
 import { describe, it, expect } from 'vitest'
 import { validatePCPFile, isPCPFile } from '../validate'
-import type { PCPFile } from '@pcp/core'
+import type { PCPFile } from '@idiomark/core'
 
 describe('validatePCPFile', () => {
   it('should validate a correct PCP file', () => {
@@ -1240,7 +1240,7 @@ Create `examples/extract-personality.ts`:
  * Example: Extract personality from text using PCP SDK
  */
 
-import { extractPersonality, validatePCPFile } from '@pcp/sdk'
+import { extractPersonality, validatePCPFile } from '@idiomark/sdk'
 
 async function main() {
   console.log('PCP Protocol - Personality Extraction Example\n')

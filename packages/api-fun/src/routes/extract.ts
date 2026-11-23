@@ -9,7 +9,7 @@ import { Hono } from 'hono'
 import {
   extractPersonality,
   type PlatformName
-} from '@pcp/extraction-service'
+} from '@idiomark/extraction-service'
 import { generateFunLayer } from '../lib/fun-layer'
 
 export const extractRouter = new Hono()

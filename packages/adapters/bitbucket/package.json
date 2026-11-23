@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-bitbucket",
+  "name": "@idiomark/adapter-bitbucket",
   "version": "1.0.0",
   "description": "Bitbucket adapter for PCP Protocol",
   "type": "module",

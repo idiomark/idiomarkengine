@@ -1,5 +1,5 @@
 {
-  "name": "pcp-protocol",
+  "name": "idiomarkengine",
   "version": "1.0.0",
   "description": "Personality Characterization Protocol - The missing standard for AI personality representation",
   "private": true,
@@ -17,7 +17,7 @@
     "lint": "turbo run lint",
     "clean": "turbo run clean && rm -rf node_modules",
     "cli": "node packages/cli/dist/index.js",
-    "link": "pnpm --filter @pcp/cli link --global",
+    "link": "pnpm --filter @idiomark/cli link --global",
     "pcp": "node packages/cli/dist/index.js"
   },
   "keywords": [

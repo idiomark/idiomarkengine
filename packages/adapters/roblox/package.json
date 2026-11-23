@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-roblox",
+  "name": "@idiomark/adapter-roblox",
   "version": "1.0.0",
   "description": "Roblox adapter for PCP - extracts personality from profiles, games, and activity",
   "main": "./dist/index.js",

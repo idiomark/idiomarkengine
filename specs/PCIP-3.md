@@ -397,8 +397,8 @@ This PCIP introduces new security requirements. Existing implementations should:
 
 # Reference Implementation
 
-- Crypto utilities: `@pcp/crypto` (planned)
-- Consent manager: `@pcp/consent` (planned)
+- Crypto utilities: `@idiomark/crypto` (planned)
+- Consent manager: `@idiomark/consent` (planned)
 
 # Security Considerations
 

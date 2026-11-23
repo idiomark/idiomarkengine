@@ -79,7 +79,7 @@ jobs:
       - name: Verify conformance test results
         if: steps.detect.outputs.found == 'true'
         run: |
-          pnpm --filter @pcp/conformance-test test --verify
+          pnpm --filter @idiomark/conformance-test test --verify
         continue-on-error: true
 
       - name: Generate verification report
@@ -155,7 +155,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run conformance test suite
-        run: pnpm --filter @pcp/conformance-test test --json
+        run: pnpm --filter @idiomark/conformance-test test --json
         continue-on-error: true
 
       - name: Generate conformance badge data

@@ -513,7 +513,7 @@ async function getAdapterInfo(adapterPath: string): Promise<AdapterInfo | null> 
     const packageJsonPath = path.join(adapterPath, 'package.json')
     const packageJson = JSON.parse(await fs.readFile(packageJsonPath, 'utf-8'))
 
-    const name = packageJson.name?.replace('@pcp/adapter-', '') || path.basename(adapterPath)
+    const name = packageJson.name?.replace('@idiomark/adapter-', '') || path.basename(adapterPath)
 
     // Try to read README for description
     let description = packageJson.description

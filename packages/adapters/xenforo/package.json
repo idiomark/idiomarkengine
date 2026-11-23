@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-xenforo",
+  "name": "@idiomark/adapter-xenforo",
   "version": "1.0.0",
   "description": "XenForo adapter for PCP extraction",
   "main": "./dist/index.mjs",

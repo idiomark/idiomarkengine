@@ -2,7 +2,7 @@
  * Filesystem Storage Adapter
  *
  * Local filesystem storage for PCP files
- * Refactored from existing @pcp/core loader.ts
+ * Refactored from existing @idiomark/core loader.ts
  */
 
 import { existsSync, mkdirSync } from 'node:fs'

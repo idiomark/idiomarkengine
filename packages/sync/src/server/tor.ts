@@ -9,7 +9,7 @@
  *   - ControlPort enabled in /etc/tor/torrc (default 9051)
  *   - Cookie or password authentication for control port
  *
- * @module @pcp/sync/server/tor
+ * @module @idiomark/sync/server/tor
  */
 
 import { spawn, exec } from 'child_process'
@@ -294,7 +294,7 @@ export class TorController extends EventEmitter {
  *
  * @example
  * ```typescript
- * import { SyncServer } from '@pcp/sync'
+ * import { SyncServer } from '@idiomark/sync'
  *
  * // Create sync server
  * const syncServer = new SyncServer({ port: 8080, host: '127.0.0.1' })

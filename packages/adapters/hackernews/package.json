@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/adapter-hackernews",
+  "name": "@idiomark/adapter-hackernews",
   "version": "1.0.0",
   "description": "Hacker News adapter for PCP extraction",
   "main": "./dist/index.mjs",

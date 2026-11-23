@@ -1,5 +1,5 @@
 {
-  "name": "@pcp/zk-proof-engine",
+  "name": "@idiomark/zk-proof-engine",
   "version": "0.1.0",
   "description": "Zero-knowledge proof system for privacy-preserving identity verification using ZK-SNARKs",
   "main": "./src/index.ts",
@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@idiomark/core": "^0.1.1",
-    "@pcp/universal-identity": "workspace:*",
+    "@idiomark/universal-identity": "workspace:*",
     "ethers": "^6.0.0",
     "uuid": "^9.0.0"
   },
