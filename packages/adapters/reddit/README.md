@@ -1,6 +1,6 @@
-# @pcp/adapter-reddit
+# @idiomark/adapter-reddit
 
-Reddit adapter for PCP (Personality Compression Protocol). Extracts user personality data from Reddit including posts, comments, upvotes, and subreddit activity.
+Reddit adapter for Idiomark (Personality Compression Protocol). Extracts user personality data from Reddit including posts, comments, upvotes, and subreddit activity.
 
 ## Features
 
@@ -15,7 +15,7 @@ Reddit adapter for PCP (Personality Compression Protocol). Extracts user persona
 Uses OAuth 2.0 with Bearer token.
 
 ```typescript
-import { RedditAdapter } from '@pcp/adapter-reddit'
+import { RedditAdapter } from '@idiomark/adapter-reddit'
 
 const adapter = new RedditAdapter({
   accessToken: 'your_access_token',

@@ -14,7 +14,7 @@ import { v4 as uuidv4 } from 'uuid';
  * Input for collecting feedback
  */
 export interface FeedbackInput {
-  human_pcp_id: string;
+  human_idiomark_id: string;
   robot_id?: string;
   interaction_id?: string;
   rating?: number;
@@ -27,7 +27,7 @@ export interface FeedbackInput {
  * Implicit feedback signals
  */
 export interface ImplicitFeedbackSignals {
-  human_pcp_id: string;
+  human_idiomark_id: string;
   robot_id?: string;
   session_duration_seconds?: number;
   returned_within_24h?: boolean;
@@ -42,7 +42,7 @@ export interface ImplicitFeedbackSignals {
 export interface CollectedFeedback {
   feedback_id: string;
   timestamp: string;
-  human_pcp_id: string;
+  human_idiomark_id: string;
   robot_id?: string;
   interaction_id?: string;
   feedback_type: 'explicit' | 'implicit';
@@ -111,7 +111,7 @@ export class FeedbackCollector {
     return {
       feedback_id: uuidv4(),
       timestamp: new Date().toISOString(),
-      human_pcp_id: input.human_pcp_id,
+      human_idiomark_id: input.human_idiomark_id,
       robot_id: input.robot_id,
       interaction_id: input.interaction_id,
       feedback_type: 'explicit',
@@ -151,7 +151,7 @@ export class FeedbackCollector {
     return {
       feedback_id: uuidv4(),
       timestamp: new Date().toISOString(),
-      human_pcp_id: signals.human_pcp_id,
+      human_idiomark_id: signals.human_idiomark_id,
       robot_id: signals.robot_id,
       feedback_type: 'implicit',
       behavioral_signals: signals,
@@ -177,7 +177,7 @@ export class PreferenceAdjuster {
     const adjustments: PreferenceAdjustment[] = [];
 
     // Track feedback history for consistency calculation
-    const humanId = feedback.human_pcp_id;
+    const humanId = feedback.human_idiomark_id;
     if (!this.feedbackHistory.has(humanId)) {
       this.feedbackHistory.set(humanId, []);
     }
@@ -198,7 +198,7 @@ export class PreferenceAdjuster {
     // Process aspects
     if (feedback.aspects) {
       for (const [aspect, value] of Object.entries(feedback.aspects)) {
-        const adjustment = this.adjustFromAspect(aspect, value, feedback.human_pcp_id);
+        const adjustment = this.adjustFromAspect(aspect, value, feedback.human_idiomark_id);
         adjustments.push(adjustment);
       }
     }
@@ -315,7 +315,7 @@ export class FeedbackProcessor {
     }
 
     // Store processed feedback
-    const humanId = collectedFeedback.human_pcp_id;
+    const humanId = collectedFeedback.human_idiomark_id;
     if (!this.processedFeedback.has(humanId)) {
       this.processedFeedback.set(humanId, []);
     }
@@ -369,8 +369,8 @@ export class FeedbackProcessor {
   /**
    * Get matching weights for a human
    */
-  getMatchingWeights(humanPcpId: string): MatchingWeights {
-    return this.matchingWeights.get(humanPcpId) || {
+  getMatchingWeights(humanIdiomarkId: string): MatchingWeights {
+    return this.matchingWeights.get(humanIdiomarkId) || {
       robot_penalties: [],
       robot_bonuses: [],
       aspect_weights: {}
@@ -380,8 +380,8 @@ export class FeedbackProcessor {
   /**
    * Get feedback history for a human
    */
-  getFeedbackHistory(humanPcpId: string): FeedbackHistory {
-    const feedbacks = this.processedFeedback.get(humanPcpId) || [];
+  getFeedbackHistory(humanIdiomarkId: string): FeedbackHistory {
+    const feedbacks = this.processedFeedback.get(humanIdiomarkId) || [];
 
     // Calculate average rating
     const ratings = feedbacks

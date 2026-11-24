@@ -1,5 +1,5 @@
 /**
- * LeetCode Adapter for PCP
+ * LeetCode Adapter for Idiomark
  *
  * Fetches solved problems and discussions from LeetCode via GraphQL API
  */

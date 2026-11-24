@@ -1,5 +1,5 @@
 /**
- * Ask.fm Adapter for PCP
+ * Ask.fm Adapter for Idiomark
  *
  * Fetches questions and answers from Ask.fm via web scraping
  */

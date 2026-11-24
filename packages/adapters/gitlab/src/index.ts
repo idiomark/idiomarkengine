@@ -1,8 +1,8 @@
 /**
- * GitLab Adapter for PCP
+ * GitLab Adapter for Idiomark
  *
  * Fetches user data, commits, issues, merge requests, comments, and snippets from GitLab
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  *
  * GitLab API Documentation: https://docs.gitlab.com/ee/api/
  */
@@ -687,7 +687,7 @@ export class GitLabAdapter implements PlatformAdapter {
     const headers: Record<string, string> = {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
-      'User-Agent': 'pcp-protocol-gitlab-adapter'
+      'User-Agent': 'idiomark-gitlab-adapter'
     }
 
     if (this.auth.token) {

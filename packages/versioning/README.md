@@ -1,13 +1,13 @@
-# PCP Versioning
+# Idiomark Versioning
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Git-based version control for [PCP Protocol](https://github.com/pcp-protocol/pcp-protocol) files with diff generation, merge support, and rollback capabilities.
+Git-based version control for [Idiomark](https://github.com/idiomark/idiomarkengine) files with diff generation, merge support, and rollback capabilities.
 
 ## Features
 
-- 📝 **Version History** - Full git-based version tracking for PCP files
+- 📝 **Version History** - Full git-based version tracking for Idiomark files
 - 🔀 **Branching** - Create and manage branches for parallel development
 - 📊 **Diff Generation** - JSON patch, unified diff, and minimal formats
 - 🔄 **3-Way Merge** - Automatic conflict detection and resolution
@@ -17,21 +17,21 @@ Git-based version control for [PCP Protocol](https://github.com/pcp-protocol/pcp
 ## Installation
 
 ```bash
-npm install @pcp/versioning
+npm install @idiomark/versioning
 ```
 
 ## Quick Start
 
 ```typescript
-import { createVersionControl } from '@pcp/versioning'
+import { createVersionControl } from '@idiomark/versioning'
 
 // Initialize version control
-const vc = await createVersionControl('./pcp-repos')
+const vc = await createVersionControl('./idiomark-repos')
 
 // Commit a new version
 const commit = await vc.commitVersion(
   'file-id',
-  pcpFileContent,
+  idiomarkFileContent,
   'Added new personality traits',
   { name: 'John Doe', email: 'john@example.com' }
 )
@@ -51,12 +51,12 @@ const result = await rollbackManager.rollback('file-id', commit.sha)
 
 ### Version Control
 
-Each PCP file gets its own git repository for version tracking:
+Each Idiomark file gets its own git repository for version tracking:
 
 ```typescript
-import { createVersionControl } from '@pcp/versioning'
+import { createVersionControl } from '@idiomark/versioning'
 
-const vc = await createVersionControl('./pcp-repos')
+const vc = await createVersionControl('./idiomark-repos')
 
 // Commit changes
 const commit = await vc.commitVersion(
@@ -90,10 +90,10 @@ await vc.checkout(fileId, 'feature-branch')
 
 ### Diff Generation
 
-Compare two versions of a PCP file:
+Compare two versions of a Idiomark file:
 
 ```typescript
-import { createDiffGenerator } from '@pcp/versioning'
+import { createDiffGenerator } from '@idiomark/versioning'
 
 const diffGen = createDiffGenerator()
 
@@ -126,7 +126,7 @@ const unified = diff.changes[0].unifiedDiff
 Merge changes from different branches:
 
 ```typescript
-import { createMergeEngine } from '@pcp/versioning'
+import { createMergeEngine } from '@idiomark/versioning'
 
 const mergeEngine = createMergeEngine()
 
@@ -164,9 +164,9 @@ const { resolved, remaining } = await mergeEngine.autoResolve(
 Create snapshots and rollback to previous versions:
 
 ```typescript
-import { createRollbackManager } from '@pcp/versioning'
+import { createRollbackManager } from '@idiomark/versioning'
 
-const rollbackManager = createRollbackManager('./pcp-snapshots')
+const rollbackManager = createRollbackManager('./idiomark-snapshots')
 
 // Create a snapshot
 const snapshot = await rollbackManager.createRollbackPoint(
@@ -209,7 +209,7 @@ console.log(`Total size: ${stats.totalSize} bytes`)
 Create automatic snapshots before major operations:
 
 ```typescript
-import { createSnapshotManager } from '@pcp/versioning'
+import { createSnapshotManager } from '@idiomark/versioning'
 
 const snapshotManager = createSnapshotManager()
 
@@ -314,7 +314,7 @@ DELETE /api/snapshots/:snapshotId          - Delete snapshot
 ### API Example
 
 ```typescript
-import { versionRoutes } from '@pcp/versioning'
+import { versionRoutes } from '@idiomark/versioning'
 import express from 'express'
 
 const app = express()
@@ -360,15 +360,15 @@ interface HistoryOptions {
 }
 ```
 
-## Integration with PCP Workflow
+## Integration with Idiomark Workflow
 
 ```typescript
-import { createVersionControl } from '@pcp/versioning'
-import { PCPFile } from '@pcp/core'
+import { createVersionControl } from '@idiomark/versioning'
+import { IdiomarkFile } from '@idiomark/core'
 
 const vc = await createVersionControl()
 
-// Before updating a PCP file, create snapshot
+// Before updating a Idiomark file, create snapshot
 const snapshot = await vc.createRollbackPoint(
   fileId,
   currentCommit,
@@ -376,12 +376,12 @@ const snapshot = await vc.createRollbackPoint(
 )
 
 // Update the file
-pcpFile.personality.domains.push(newDomain)
+idiomarkFile.personality.domains.push(newDomain)
 
 // Commit changes
 const newCommit = await vc.commitVersion(
   fileId,
-  pcpFile,
+  idiomarkFile,
   'Added new domain expertise',
   { name: 'User', email: 'user@example.com' }
 )

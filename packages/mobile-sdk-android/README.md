@@ -1,14 +1,14 @@
-# PCP SDK for Android
+# Idiomark SDK for Android
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.9-orange.svg)](https://kotlinlang.org)
 [![Android](https://img.shields.io/badge/API-21%2B-blue.svg)](https://android.com)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-The official Android SDK for the [PCP Protocol](https://github.com/pcp-protocol/pcp-protocol) - Personality Characterization Protocol for AI personality representation.
+The official Android SDK for the [Idiomark](https://github.com/idiomark/idiomarkengine) - Personality Characterization Protocol for AI personality representation.
 
 ## Features
 
-- 🗂️ **Storage** - Store and retrieve PCP personality files
+- 🗂️ **Storage** - Store and retrieve Idiomark personality files
 - 🔄 **Sync** - Real-time WebSocket synchronization
 - 🤖 **Inference** - Generate personality-powered AI responses
 - 🔒 **Secure** - Client-side encryption support
@@ -29,7 +29,7 @@ Add to your `build.gradle.kts` (module level):
 
 ```kotlin
 dependencies {
-    implementation("xyz.pcp:sdk:1.0.0")
+    implementation("xyz.idiomark:sdk:1.0.0")
 }
 ```
 
@@ -37,7 +37,7 @@ Or `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation 'xyz.pcp:sdk:1.0.0'
+    implementation 'xyz.idiomark:sdk:1.0.0'
 }
 ```
 
@@ -45,7 +45,7 @@ dependencies {
 
 ```xml
 <dependency>
-    <groupId>xyz.pcp</groupId>
+    <groupId>xyz.idiomark</groupId>
     <artifactId>sdk</artifactId>
     <version>1.0.0</version>
 </dependency>
@@ -54,11 +54,11 @@ dependencies {
 ## Quick Start
 
 ```kotlin
-import xyz.pcp.sdk.PCPSDK
+import xyz.idiomark.sdk.IdiomarkSDK
 
 // Load a personality
 lifecycleScope.launch {
-    val file = PCPSDK.load("personality-id")
+    val file = IdiomarkSDK.load("personality-id")
     file?.let {
         println("Loaded: ${it.personality?.voice?.tone?.primary}")
     }
@@ -66,7 +66,7 @@ lifecycleScope.launch {
 
 // Generate a response
 lifecycleScope.launch {
-    val response = PCPSDK.respond(
+    val response = IdiomarkSDK.respond(
         message = "What's your opinion on Kotlin?",
         personalityId = "personality-id"
     )
@@ -74,7 +74,7 @@ lifecycleScope.launch {
 }
 
 // Start sync
-PCPSDK.startSync()
+IdiomarkSDK.startSync()
 ```
 
 ## Configuration
@@ -89,7 +89,7 @@ PCPSDK.startSync()
 ### Loading Personalities
 
 ```kotlin
-val file = PCPSDK.load("personality-id")
+val file = IdiomarkSDK.load("personality-id")
 file?.let {
     println("Voice: ${it.personality?.voice?.tone?.primary}")
     println("Domains: ${it.personality?.domains?.map { d -> d.name }}")
@@ -100,23 +100,23 @@ file?.let {
 
 ```kotlin
 lifecycleScope.launch {
-    val file = PCPFile(
-        pcp = "1.0.0",
+    val file = IdiomarkFile(
+        idiomark = "1.0.0",
         id = UUID.randomUUID().toString(),
         created = Date(),
         updated = Date(),
-        metadata = PCPMetadata(
-            entity = PCPEntityType.HUMAN,
+        metadata = IdiomarkMetadata(
+            entity = IdiomarkEntityType.HUMAN,
             sources = listOf("twitter"),
             extractedAt = Date(),
             sampleSize = 1000,
-            extractor = "pcp-cli@1.0.0"
+            extractor = "idiomark-cli@1.0.0"
         ),
         personality = personality,
         signature = null
     )
 
-    val result = PCPSDK.save(file)
+    val result = IdiomarkSDK.save(file)
     println("Saved: ${result.id}")
 }
 ```
@@ -125,7 +125,7 @@ lifecycleScope.launch {
 
 ```kotlin
 lifecycleScope.launch {
-    val response = PCPSDK.respond(
+    val response = IdiomarkSDK.respond(
         message = "Tell me about yourself",
         personalityId = "personality-id"
     )
@@ -137,14 +137,14 @@ lifecycleScope.launch {
 
 ```kotlin
 // Start automatic sync
-PCPSDK.startSync()
+IdiomarkSDK.startSync()
 
 // Stop sync
-PCPSDK.stopSync()
+IdiomarkSDK.stopSync()
 
 // Observe sync state
 lifecycleScope.launch {
-    PCPSDK.state.collect { state ->
+    IdiomarkSDK.state.collect { state ->
         println("Connected: ${state.connected}")
         println("Pending events: ${state.pendingEvents}")
     }
@@ -155,10 +155,10 @@ lifecycleScope.launch {
 
 ```kotlin
 // Set active personality for inference
-PCPSDK.setPersonality(personality)
+IdiomarkSDK.setPersonality(personality)
 
 // Clear active personality
-PCPSDK.clearPersonality()
+IdiomarkSDK.clearPersonality()
 ```
 
 ## Observing State
@@ -168,7 +168,7 @@ The SDK uses Kotlin StateFlow for reactive state management:
 ```kotlin
 // In a ViewModel or Activity
 lifecycleScope.launch {
-    PCPSDK.state.collect { state ->
+    IdiomarkSDK.state.collect { state ->
         when {
             state.connected -> binding.status.text = "Connected"
             state.reconnecting -> binding.status.text = "Reconnecting..."
@@ -188,7 +188,7 @@ class MainActivity : AppCompatActivity() {
         // Observe state
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                PCPSDK.state.collect { state ->
+                IdiomarkSDK.state.collect { state ->
                     updateUI(state)
                 }
             }
@@ -201,8 +201,8 @@ class MainActivity : AppCompatActivity() {
 
 ```kotlin
 @Composable
-fun PCPScreen() {
-    val state by PCPSDK.state.collectAsState()
+fun IdiomarkScreen() {
+    val state by IdiomarkSDK.state.collectAsState()
 
     Column {
         if (state.connected) {
@@ -218,34 +218,34 @@ fun PCPScreen() {
 
 ```kotlin
 // File change callback
-PCPSDK.onFileChanged = { file ->
+IdiomarkSDK.onFileChanged = { file ->
     println("File changed: ${file.id}")
 }
 
 // Sync complete callback
-PCPSDK.onSyncComplete = { result ->
+IdiomarkSDK.onSyncComplete = { result ->
     if (result.success) {
         println("Synced ${result.fileCount} files")
     }
 }
 
 // Error callback
-PCPSDK.onError = { error ->
+IdiomarkSDK.onError = { error ->
     println("Error: ${error.message}")
 }
 ```
 
 ## Models
 
-### PCPFile
+### IdiomarkFile
 
 ```kotlin
-data class PCPFile(
-    val pcp: String,          // Protocol version
+data class IdiomarkFile(
+    val idiomark: String,          // Protocol version
     val id: String,           // Unique ID
     val created: Date,        // Creation time
     val updated: Date,        // Last update
-    val metadata: PCPMetadata?,
+    val metadata: IdiomarkMetadata?,
     val personality: Personality?,
     val signature: String?    // Digital signature
 )
@@ -263,10 +263,10 @@ data class Personality(
 )
 ```
 
-### PCPState
+### IdiomarkState
 
 ```kotlin
-data class PCPState(
+data class IdiomarkState(
     val connected: Boolean,
     val reconnecting: Boolean,
     val pendingEvents: Int,
@@ -278,7 +278,7 @@ data class PCPState(
 
 ```kotlin
 try {
-    val response = PCPSDK.respond(
+    val response = IdiomarkSDK.respond(
         message = "Hello!",
         personalityId = "personality-id"
     )
@@ -302,7 +302,7 @@ try {
 ### Storage
 
 ```kotlin
-val storage = PCPSDK.storage
+val storage = IdiomarkSDK.storage
 
 // Read file
 val file = storage.get("file-id")
@@ -320,7 +320,7 @@ val files = storage.list()
 ### Sync
 
 ```kotlin
-val sync = PCPSDK.sync
+val sync = IdiomarkSDK.sync
 
 // Connect
 sync.connect()
@@ -329,7 +329,7 @@ sync.connect()
 sync.disconnect()
 
 // Subscribe
-sync.subscribe("pcp:file-id")
+sync.subscribe("idiomark:file-id")
 
 // Update presence
 sync.updatePresence("online")
@@ -338,7 +338,7 @@ sync.updatePresence("online")
 ### Inference
 
 ```kotlin
-val inference = PCPSDK.inference
+val inference = IdiomarkSDK.inference
 
 // Set personality
 inference.setPersonality(personality)
@@ -355,10 +355,10 @@ val response = inference.respond(
 Add to your `proguard-rules.pro`:
 
 ```proguard
-# PCP SDK
--keep class xyz.pcp.sdk.** { * }
--keepclassmembers class xyz.pcp.sdk.models.** { * }
--dontwarn xyz.pcp.sdk.**
+# Idiomark SDK
+-keep class xyz.idiomark.sdk.** { * }
+-keepclassmembers class xyz.idiomark.sdk.models.** { * }
+-dontwarn xyz.idiomark.sdk.**
 ```
 
 ## Dependencies
@@ -386,6 +386,6 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Support
 
-- GitHub Issues: [pcp-protocol/android-sdk](https://github.com/pcp-protocol/android-sdk/issues)
-- Documentation: [docs.pcp.protocol](https://docs.pcp.protocol)
-- Twitter: [@pcpprotocol](https://twitter.com/pcpprotocol)
+- GitHub Issues: [idiomark/android-sdk](https://github.com/idiomark/idiomarkengine/android-sdk/issues)
+- Documentation: [docs.idiomark.protocol](https://docs.idiomark.protocol)
+- Twitter: [@idiomarkprotocol](https://twitter.com/idiomarkprotocol)

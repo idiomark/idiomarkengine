@@ -1,6 +1,6 @@
-# PCP Cloud Documentation
+# Idiomark Cloud Documentation
 
-Documentation for PCP Cloud - self-sovereign identity infrastructure.
+Documentation for Idiomark Cloud - self-sovereign identity infrastructure.
 
 ## Documentation Index
 

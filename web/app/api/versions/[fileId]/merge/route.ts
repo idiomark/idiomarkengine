@@ -1,5 +1,5 @@
 /**
- * PCP Version History API Routes
+ * Idiomark Version History API Routes
  *
  * POST /api/versions/:fileId/merge - Merge branches
  */
@@ -27,7 +27,7 @@ export async function POST(
       sha: `merged_${Date.now()}`.padEnd(40, '0'),
       shortSha: `merged_${Date.now()}`.substring(0, 7),
       message: `Merge ${from} into ${to}`,
-      author: { name: 'System', email: 'system@pcp.protocol' },
+      author: { name: 'System', email: 'system@idiomark.protocol' },
       timestamp: new Date().toISOString()
     }
 

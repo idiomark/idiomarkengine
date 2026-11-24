@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-reddit",
   "version": "1.0.0",
-  "description": "Reddit adapter for PCP extraction",
+  "description": "Reddit adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

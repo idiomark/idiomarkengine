@@ -4,7 +4,7 @@
  * Login Page
  *
  * User authentication with email/password and GitHub OAuth.
- * Part of the unified authentication system for PCP Protocol.
+ * Part of the unified authentication system for Idiomark.
  */
 
 import { useState, useEffect, Suspense } from 'react'
@@ -112,7 +112,7 @@ function LoginForm() {
           Welcome <span className="italic text-primary">Back</span>
         </h1>
         <p className="font-display text-muted-foreground">
-          Sign in to access your PCP identity.
+          Sign in to access your Idiomark identity.
         </p>
       </div>
 

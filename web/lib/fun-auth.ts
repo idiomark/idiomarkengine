@@ -1,7 +1,7 @@
 /**
  * Fun Authentication Hook
  *
- * Optional authentication for the PCP Fun service.
+ * Optional authentication for the Idiomark Fun service.
  * Works for both logged-in users AND guests.
  * - Logged-in users get personalized features
  * - Guests get basic access

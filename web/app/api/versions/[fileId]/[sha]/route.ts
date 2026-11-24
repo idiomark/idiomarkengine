@@ -1,5 +1,5 @@
 /**
- * PCP Version History API Routes
+ * Idiomark Version History API Routes
  *
  * GET /api/versions/:fileId/:sha - Get specific version
  */
@@ -18,11 +18,11 @@ export async function GET(
       sha,
       shortSha: sha.substring(0, 7),
       message: 'Personality snapshot',
-      author: { name: 'System', email: 'system@pcp.protocol' },
+      author: { name: 'System', email: 'system@idiomark.protocol' },
       timestamp: new Date().toISOString(),
       file: {
         id: fileId,
-        pcp: '1.0.0',
+        idiomark: '1.0.0',
         personality: {
           core: {
             openness: 0.75,

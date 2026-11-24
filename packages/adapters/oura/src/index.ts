@@ -1,8 +1,8 @@
 /**
- * Oura Ring Adapter for PCP
+ * Oura Ring Adapter for Idiomark
  *
  * Fetches sleep, activity, heart rate, readiness, and workout data from Oura Ring
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {

@@ -1,19 +1,19 @@
-# @pcp/cabinet-sdk
+# @idiomark/cabinet-sdk
 
-> PCP Cabinet SDK - Personality-as-a-Service for games, chat apps, and AI products
+> Idiomark Cabinet SDK - Personality-as-a-Service for games, chat apps, and AI products
 
 ## Installation
 
 ```bash
-npm install @pcp/cabinet-sdk
+npm install @idiomark/cabinet-sdk
 # or
-pnpm add @pcp/cabinet-sdk
+pnpm add @idiomark/cabinet-sdk
 ```
 
 ## Quick Start
 
 ```typescript
-import { Cabinet } from '@pcp/cabinet-sdk'
+import { Cabinet } from '@idiomark/cabinet-sdk'
 
 const cabinet = new Cabinet({ apiKey: 'your-api-key' })
 
@@ -93,7 +93,7 @@ Main client class.
 ```typescript
 const cabinet = new Cabinet({
   apiKey: string,      // Required
-  baseUrl?: string,    // Default: https://api.cabinet.pcpprotocol.com/v1
+  baseUrl?: string,    // Default: https://api.cabinet.idiomarkprotocol.com/v1
   timeout?: number,    // Default: 30000
   fetch?: typeof fetch // Custom fetch for edge runtimes
 })

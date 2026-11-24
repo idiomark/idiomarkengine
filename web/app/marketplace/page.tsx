@@ -153,7 +153,7 @@ export default function MarketplacePage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-xs">
                 <div>
                   <span className="text-muted-foreground">Score</span>
-                  <div className="text-foreground">{userScore.toLocaleString()} PCP</div>
+                  <div className="text-foreground">{userScore.toLocaleString()} Idiomark</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Max Listings</span>
@@ -344,7 +344,7 @@ export default function MarketplacePage() {
                                 <span className="font-display text-lg text-primary">
                                   {listing.currentBid || listing.basePrice}
                                 </span>
-                                <span className="font-mono text-[10px] text-muted-foreground">PCP</span>
+                                <span className="font-mono text-[10px] text-muted-foreground">Idiomark</span>
                               </div>
                             </div>
                             <span className={cn("px-2 py-1 font-mono text-[10px] uppercase", rarityStyles.bg, rarityStyles.text)}>
@@ -395,7 +395,7 @@ export default function MarketplacePage() {
                 </div>
                 <div>
                   <h3 className="font-display text-base font-light">Build More. Trade More.</h3>
-                  <p className="text-sm text-muted-foreground">Earn PCP Score to unlock higher marketplace tiers</p>
+                  <p className="text-sm text-muted-foreground">Earn Idiomark Score to unlock higher marketplace tiers</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider hover:bg-accent transition-colors">

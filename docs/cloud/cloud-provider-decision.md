@@ -1,4 +1,4 @@
-# PCP Protocol - Cloud Provider Decision Matrix
+# Idiomark - Cloud Provider Decision Matrix
 
 **Document Version:** 1.0
 **Date:** 2026-02-19
@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-This document analyzes three cloud deployment strategies for the PCP Protocol:
+This document analyzes three cloud deployment strategies for the Idiomark:
 
 1. **AWS-Only** - Single vendor approach
 2. **Vercel + AWS Hybrid** - Best-of-breed for Next.js + crypto

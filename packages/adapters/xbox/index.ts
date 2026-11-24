@@ -1,8 +1,8 @@
 /**
- * Xbox Adapter for PCP
+ * Xbox Adapter for Idiomark
  *
  * Fetches game library, achievements, clips, and profile data from Xbox Live API
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  *
  * Documentation: https://learn.microsoft.com/en-us/gaming/gdk/_content/gc/reference/live/cs
  */
@@ -206,7 +206,7 @@ export class XboxAdapter implements PlatformAdapter {
           headers: {
             'Authorization': `Bearer ${this.auth.accessToken}`,
             'x-xbl-contract-version': '3',
-            'User-Agent': 'pcp-protocol-xbox-adapter/1.0'
+            'User-Agent': 'idiomark-xbox-adapter/1.0'
           }
         }
       )
@@ -323,7 +323,7 @@ export class XboxAdapter implements PlatformAdapter {
           headers: {
             'Authorization': `Bearer ${this.auth.accessToken}`,
             'x-xbl-contract-version': '3',
-            'User-Agent': 'pcp-protocol-xbox-adapter/1.0'
+            'User-Agent': 'idiomark-xbox-adapter/1.0'
           }
         }
       )
@@ -367,7 +367,7 @@ export class XboxAdapter implements PlatformAdapter {
           headers: {
             'Authorization': `Bearer ${this.auth.accessToken}`,
             'x-xbl-contract-version': '3',
-            'User-Agent': 'pcp-protocol-xbox-adapter/1.0'
+            'User-Agent': 'idiomark-xbox-adapter/1.0'
           }
         }
       )
@@ -417,7 +417,7 @@ export class XboxAdapter implements PlatformAdapter {
               headers: {
                 'Authorization': `Bearer ${this.auth.accessToken}`,
                 'x-xbl-contract-version': '3',
-                'User-Agent': 'pcp-protocol-xbox-adapter/1.0'
+                'User-Agent': 'idiomark-xbox-adapter/1.0'
               }
             }
           )
@@ -461,7 +461,7 @@ export class XboxAdapter implements PlatformAdapter {
           headers: {
             'Authorization': `Bearer ${this.auth.accessToken}`,
             'x-xbl-contract-version': '3',
-            'User-Agent': 'pcp-protocol-xbox-adapter/1.0'
+            'User-Agent': 'idiomark-xbox-adapter/1.0'
           }
         }
       )
@@ -502,7 +502,7 @@ export class XboxAdapter implements PlatformAdapter {
           headers: {
             'Authorization': `Bearer ${this.auth.accessToken}`,
             'x-xbl-contract-version': '3',
-            'User-Agent': 'pcp-protocol-xbox-adapter/1.0'
+            'User-Agent': 'idiomark-xbox-adapter/1.0'
           }
         }
       )
@@ -543,7 +543,7 @@ export class XboxAdapter implements PlatformAdapter {
           headers: {
             'Authorization': `Bearer ${this.auth.accessToken}`,
             'x-xbl-contract-version': '3',
-            'User-Agent': 'pcp-protocol-xbox-adapter/1.0'
+            'User-Agent': 'idiomark-xbox-adapter/1.0'
           }
         }
       )
@@ -567,7 +567,7 @@ export class XboxAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: XboxFetchOptions = {}): Promise<XboxAdapterOutput> {
     const content = await this.fetchData(options)

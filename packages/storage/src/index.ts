@@ -1,7 +1,7 @@
 /**
- * PCP Storage Package
+ * Idiomark Storage Package
  *
- * Multi-provider cloud storage for PCP files
+ * Multi-provider cloud storage for Idiomark files
  */
 
 export { BaseAdapter } from './storage/base'

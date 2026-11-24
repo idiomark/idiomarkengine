@@ -1,9 +1,9 @@
 /**
- * PCP Consent Token Module
+ * Idiomark Consent Token Module
  *
  * Implements consent token generation and validation for the Machine Consumer Loop (MCL).
  * Consent tokens are JWT-like tokens with ES256 signatures that grant time-limited
- * access to specific PCP sections.
+ * access to specific Idiomark sections.
  *
  * @module consent-token
  */
@@ -16,7 +16,7 @@ import { SignJWT, jwtVerify, KeyLike, JWK } from 'jose'
 export interface TokenPermission {
   /** List of reader types allowed to use this token */
   allowed_readers: string[]
-  /** PCP sections this token grants access to */
+  /** Idiomark sections this token grants access to */
   sections_allowed: number[]
   /** Purpose of the token (e.g., 'restaurant_service', 'emergency_medical') */
   purpose: string
@@ -28,10 +28,10 @@ export interface TokenPermission {
  * Full token payload structure
  */
 export interface TokenPayload {
-  /** PCP identifier this token is associated with */
-  pcp_id: string
-  /** Hash of the PCP data for integrity verification */
-  pcp_hash: string
+  /** Idiomark identifier this token is associated with */
+  idiomark_id: string
+  /** Hash of the Idiomark data for integrity verification */
+  idiomark_hash: string
   /** Permissions granted by this token */
   permissions: TokenPermission
   /** Optional user preferences */
@@ -59,7 +59,7 @@ export interface TokenPayload {
 export interface TokenTemplate {
   /** Human-readable name for the token template */
   name: string
-  /** PCP sections this template grants access to */
+  /** Idiomark sections this template grants access to */
   sections: number[]
   /** Purpose identifier for this token */
   purpose: string
@@ -85,7 +85,7 @@ export interface TokenValidationResult {
  * Generates a consent token from a template.
  *
  * @param template - The token template to use
- * @param pcpId - The PCP identifier this token is associated with
+ * @param idiomarkId - The Idiomark identifier this token is associated with
  * @param privateKey - The ES256 private key to sign with (KeyLike or JWK)
  * @returns Promise resolving to the signed JWT token string
  *
@@ -104,7 +104,7 @@ export interface TokenValidationResult {
  */
 export async function generateToken(
   template: TokenTemplate,
-  pcpId: string,
+  idiomarkId: string,
   privateKey: KeyLike | JWK | Uint8Array
 ): Promise<string> {
   const now = Math.floor(Date.now() / 1000)
@@ -115,8 +115,8 @@ export async function generateToken(
     : now + template.expiresAfterSeconds
 
   const payload: TokenPayload = {
-    pcp_id: pcpId,
-    pcp_hash: '', // Would compute from actual PCP data in production
+    idiomark_id: idiomarkId,
+    idiomark_hash: '', // Would compute from actual Idiomark data in production
     permissions: {
       allowed_readers: [], // Would map from sections/purpose in production
       sections_allowed: template.sections,
@@ -131,7 +131,7 @@ export async function generateToken(
   const token = await new SignJWT({ ...payload })
     .setProtectedHeader({
       alg: 'ES256',
-      typ: 'PCP-Consent',
+      typ: 'Idiomark-Consent',
       version: '1.0'
     })
     .setIssuedAt(now)
@@ -145,7 +145,7 @@ export async function generateToken(
  * Validates a consent token.
  *
  * @param token - The JWT token string to validate
- * @param expectedPcpId - The expected PCP identifier
+ * @param expectedIdiomarkId - The expected Idiomark identifier
  * @param publicKey - The ES256 public key to verify with (KeyLike or JWK)
  * @returns Promise resolving to validation result
  *
@@ -163,7 +163,7 @@ export async function generateToken(
  */
 export async function validateToken(
   token: string,
-  expectedPcpId: string,
+  expectedIdiomarkId: string,
   publicKey: KeyLike | JWK | Uint8Array
 ): Promise<TokenValidationResult> {
   try {
@@ -173,11 +173,11 @@ export async function validateToken(
     // Type assertion for our custom payload structure
     const tokenPayload = payload as unknown as TokenPayload
 
-    // Verify PCP ID matches
-    if (tokenPayload.pcp_id !== expectedPcpId) {
+    // Verify Idiomark ID matches
+    if (tokenPayload.idiomark_id !== expectedIdiomarkId) {
       return {
         valid: false,
-        error: `PCP ID mismatch: expected ${expectedPcpId}, got ${tokenPayload.pcp_id}`
+        error: `Idiomark ID mismatch: expected ${expectedIdiomarkId}, got ${tokenPayload.idiomark_id}`
       }
     }
 

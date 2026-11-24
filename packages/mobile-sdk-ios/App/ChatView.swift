@@ -1,6 +1,6 @@
 //
 //  ChatView.swift
-//  PCPApp
+//  IdiomarkApp
 //
 //  Personality-powered chat interface matching web app
 //
@@ -10,7 +10,7 @@ import SwiftUI
 // MARK: - Chat View
 
 struct ChatView: View {
-    @State private var selectedPersonality: PCPFile?
+    @State private var selectedPersonality: IdiomarkFile?
     @State private var messages: [ChatMessage] = []
     @State private var messageText = ""
     @State private var isGenerating = false
@@ -53,7 +53,7 @@ struct ChatView: View {
                 Spacer()
                     .frame(height: 0) // Push content above keyboard
             }
-            .background(PCPTheme.Colors.background)
+            .background(IdiomarkTheme.Colors.background)
         }
         .navigationBarHidden(true)
         .sheet(isPresented: $showPersonalitySelector) {
@@ -76,7 +76,7 @@ struct ChatView: View {
                 if let personality = selectedPersonality {
                     HStack(spacing: 8) {
                         Circle()
-                            .fill(PCPTheme.Colors.cyan)
+                            .fill(IdiomarkTheme.Colors.cyan)
                             .frame(width: 32, height: 32)
                             .overlay {
                                 Text(String((personality.metadata?.entity?.name ?? "?").prefix(1)))
@@ -92,7 +92,7 @@ struct ChatView: View {
 
                             Text(personality.personality?.voice.tone.primary ?? "")
                                 .font(.system(size: 11))
-                                .foregroundStyle(PCPTheme.Colors.white.opacity(0.7))
+                                .foregroundStyle(IdiomarkTheme.Colors.white.opacity(0.7))
                         }
                     }
                 } else {
@@ -120,7 +120,7 @@ struct ChatView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .background(PCPTheme.Colors.cyan)
+        .background(IdiomarkTheme.Colors.cyan)
     }
 
     // MARK: - Input Area
@@ -132,10 +132,10 @@ struct ChatView: View {
                 Button(action: { showPersonalitySelector = true }) {
                     Text("Select Personality")
                         .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(PCPTheme.Colors.textSecondary)
+                        .foregroundStyle(IdiomarkTheme.Colors.textSecondary)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
-                        .background(PCPTheme.Colors.backgroundSecondary)
+                        .background(IdiomarkTheme.Colors.backgroundSecondary)
                         .cornerRadius(12)
                 }
             }
@@ -148,7 +148,7 @@ struct ChatView: View {
                     .font(.system(size: 16))
                     .foregroundStyle(.white)
                     .padding()
-                    .background(PCPTheme.Colors.backgroundSecondary)
+                    .background(IdiomarkTheme.Colors.backgroundSecondary)
                     .cornerRadius(20)
                     .focused($isFocused)
                     .disabled(selectedPersonality == nil || isGenerating)
@@ -156,10 +156,10 @@ struct ChatView: View {
                 Button(action: sendMessage) {
                     Image(systemName: "arrow.up.circle.fill")
                         .font(.system(size: 24))
-                        .foregroundStyle(messageText.isEmpty ? PCPTheme.Colors.textMuted : .white)
+                        .foregroundStyle(messageText.isEmpty ? IdiomarkTheme.Colors.textMuted : .white)
                         .disabled(messageText.isEmpty || selectedPersonality == nil || isGenerating)
                         .padding(12)
-                        .background(messageText.isEmpty ? PCPTheme.Colors.cyan.opacity(0.5) : PCPTheme.Colors.cyan)
+                        .background(messageText.isEmpty ? IdiomarkTheme.Colors.cyan.opacity(0.5) : IdiomarkTheme.Colors.cyan)
                         .cornerRadius(20)
                 }
             }
@@ -167,7 +167,7 @@ struct ChatView: View {
             .padding()
         }
         .padding()
-        .background(PCPTheme.Colors.card)
+        .background(IdiomarkTheme.Colors.card)
     }
 
     @FocusState private var isFocused: Bool
@@ -219,7 +219,7 @@ struct ChatView: View {
         }
     }
 
-    private func generateResponse(for prompt: String, personality: PCPFile) -> String {
+    private func generateResponse(for prompt: String, personality: IdiomarkFile) -> String {
         // Simple personality-based response simulation
         let tone = personality.personality?.voice.tone.primary ?? "friendly"
 
@@ -264,7 +264,7 @@ struct ChatBubble: View {
                         }
                 } else {
                     Circle()
-                        .fill(PCPTheme.Colors.textMuted)
+                        .fill(IdiomarkTheme.Colors.textMuted)
                         .frame(width: 36, height: 36)
                         .overlay {
                             Text("You")
@@ -276,7 +276,7 @@ struct ChatBubble: View {
                 // Message content
                 Text(message.text)
                     .font(.system(size: 15))
-                    .foregroundStyle(message.isUser ? PCPTheme.Colors.textPrimary : .white)
+                    .foregroundStyle(message.isUser ? IdiomarkTheme.Colors.textPrimary : .white)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
                     .background(messageBackgroundColor)
@@ -291,16 +291,16 @@ struct ChatBubble: View {
         .padding(.horizontal)
     }
 
-    private var personalityGradient: (PCPFile) -> LinearGradient {
+    private var personalityGradient: (IdiomarkFile) -> LinearGradient {
         LinearGradient(
-            colors: [PCPTheme.Colors.cyan, PCPTheme.Colors.blue],
+            colors: [IdiomarkTheme.Colors.cyan, IdiomarkTheme.Colors.blue],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
     }
 
     private var messageBackgroundColor: Color {
-        message.isUser ? PCPTheme.Colors.backgroundSecondary : PCPTheme.Colors.cyan.opacity(0.8)
+        message.isUser ? IdiomarkTheme.Colors.backgroundSecondary : IdiomarkTheme.Colors.cyan.opacity(0.8)
     }
 }
 
@@ -313,11 +313,11 @@ struct TypingIndicator: View {
         HStack(spacing: 8) {
             Text("Typing")
                 .font(.system(size: 14))
-                .foregroundStyle(PCPTheme.Colors.textMuted)
+                .foregroundStyle(IdiomarkTheme.Colors.textMuted)
 
             Text(dots)
                 .font(.system(size: 14))
-                .foregroundStyle(PCPTheme.Colors.cyan)
+                .foregroundStyle(IdiomarkTheme.Colors.cyan)
         }
         .onAppear {
             animateDots()
@@ -340,11 +340,11 @@ struct TypingIndicator: View {
 // MARK: - Personality Selector
 
 struct PersonalitySelectorView: View {
-    @Binding var selectedPersonality: PCPFile?
-    let onSelect: (PCPFile) -> Void
+    @Binding var selectedPersonality: IdiomarkFile?
+    let onSelect: (IdiomarkFile) -> Void
     @Environment(\.dismiss) var dismiss
 
-    @State private var personalities: [PCPFile] = []
+    @State private var personalities: [IdiomarkFile] = []
 
     var body: some View {
         NavigationStack {
@@ -352,7 +352,7 @@ struct PersonalitySelectorView: View {
                 // Header
                 HStack {
                     Text("Select Personality")
-                        .pcpH1()
+                        .idiomarkH1()
 
                     Spacer()
 
@@ -364,19 +364,19 @@ struct PersonalitySelectorView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
-                .background(PCPTheme.Colors.cyan)
+                .background(IdiomarkTheme.Colors.cyan)
 
                 // Search
                 HStack(spacing: 12) {
                     Image(systemName: "magnifyingglass")
-                        .foregroundStyle(PCPTheme.Colors.textMuted)
+                        .foregroundStyle(IdiomarkTheme.Colors.textMuted)
 
                     TextField("Search personalities...", text: .constant(""))
                         .textFieldStyle(.plain)
                         .font(.system(size: 16))
                         .foregroundStyle(.white)
                         .padding()
-                        .background(PCPTheme.Colors.backgroundSecondary)
+                        .background(IdiomarkTheme.Colors.backgroundSecondary)
                         .cornerRadius(12)
                 }
                 .padding(.vertical)
@@ -406,7 +406,7 @@ struct PersonalitySelectorView: View {
 }
 
 struct PersonalityRow: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     let isSelected: Bool
     let onTap: () -> Void
 
@@ -414,12 +414,12 @@ struct PersonalityRow: View {
         Button(action: onTap) {
             HStack(spacing: 16) {
                 Circle()
-                    .fill(isSelected ? PCPTheme.Colors.cyan : Color.gray.opacity(0.3))
+                    .fill(isSelected ? IdiomarkTheme.Colors.cyan : Color.gray.opacity(0.3))
                     .frame(width: 50, height: 50)
                     .overlay {
                         Text(String((personality.metadata?.entity?.name ?? "?").prefix(1)))
                             .font(.system(size: 20, weight: .bold))
-                            .foregroundStyle(isSelected ? .white : PCPTheme.Colors.textSecondary)
+                            .foregroundStyle(isSelected ? .white : IdiomarkTheme.Colors.textSecondary)
                     }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -429,7 +429,7 @@ struct PersonalityRow: View {
 
                     Text(personality.personality?.voice.tone.primary.capitalized() ?? "")
                         .font(.system(size: 13))
-                        .foregroundStyle(isSelected ? PCPTheme.Colors.white.opacity(0.7) : PCPTheme.Colors.textMuted)
+                        .foregroundStyle(isSelected ? IdiomarkTheme.Colors.white.opacity(0.7) : IdiomarkTheme.Colors.textMuted)
                 }
 
                 Spacer()
@@ -452,7 +452,7 @@ struct ChatMessage: Identifiable, Equatable {
     let isUser: Bool
     let text: String
     let timestamp: Date
-    let personality: PCPFile?
+    let personality: IdiomarkFile?
 
     static func == (lhs: ChatMessage, rhs: ChatMessage) -> Bool {
         lhs.id == rhs.id

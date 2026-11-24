@@ -1,7 +1,7 @@
 /**
- * PCP Versioning - Diff Generation
+ * Idiomark Versioning - Diff Generation
  *
- * Generate diffs between PCP file versions
+ * Generate diffs between Idiomark file versions
  */
 
 import type {
@@ -9,7 +9,7 @@ import type {
   DiffFormat,
   DiffSummary,
   FileChange,
-  PCPFileContent,
+  IdiomarkFileContent,
   MetadataChange,
   PersonalityChange,
   DomainChange,
@@ -21,15 +21,15 @@ import type {
 // ============================================================================
 
 /**
- * Diff generator for PCP files
+ * Diff generator for Idiomark files
  */
 export class DiffGenerator {
   /**
-   * Generate a diff between two PCP files
+   * Generate a diff between two Idiomark files
    */
   async generateDiff(
-    fromContent: PCPFileContent | null,
-    toContent: PCPFileContent | null,
+    fromContent: IdiomarkFileContent | null,
+    toContent: IdiomarkFileContent | null,
     options: DiffOptions = {}
   ): Promise<Diff> {
     const format = options.format || 'json'
@@ -123,8 +123,8 @@ export class DiffGenerator {
    * Generate JSON Patch (RFC 6902)
    */
   generateJSONPatch(
-    fromContent: PCPFileContent,
-    toContent: PCPFileContent
+    fromContent: IdiomarkFileContent,
+    toContent: IdiomarkFileContent
   ): FileChange['jsonPatch'] {
     const patch: FileChange['jsonPatch'] = []
 
@@ -155,8 +155,8 @@ export class DiffGenerator {
    * Generate unified diff format
    */
   generateUnifiedDiff(
-    fromContent: PCPFileContent | null,
-    toContent: PCPFileContent | null
+    fromContent: IdiomarkFileContent | null,
+    toContent: IdiomarkFileContent | null
   ): string {
     const fromJson = fromContent ? JSON.stringify(fromContent, null, 2) : ''
     const toJson = toContent ? JSON.stringify(toContent, null, 2) : ''
@@ -196,8 +196,8 @@ export class DiffGenerator {
   // ========================================================================
 
   private detectChanges(
-    fromContent: PCPFileContent,
-    toContent: PCPFileContent
+    fromContent: IdiomarkFileContent,
+    toContent: IdiomarkFileContent
   ): { hasChanges: boolean; metadataChange?: MetadataChange; personalityChange?: PersonalityChange } {
     const metadataChange = this.detectMetadataChanges(
       fromContent.metadata || {},
@@ -571,7 +571,7 @@ export class DiffGenerator {
     return patch
   }
 
-  private generateDeletePatch(content: PCPFileContent): FileChange['jsonPatch'] {
+  private generateDeletePatch(content: IdiomarkFileContent): FileChange['jsonPatch'] {
     return [
       {
         op: 'remove',
@@ -581,7 +581,7 @@ export class DiffGenerator {
     ]
   }
 
-  private generateAddPatch(content: PCPFileContent): FileChange['jsonPatch'] {
+  private generateAddPatch(content: IdiomarkFileContent): FileChange['jsonPatch'] {
     return [
       {
         op: 'add',
@@ -592,8 +592,8 @@ export class DiffGenerator {
   }
 
   private generateModifyPatch(
-    fromContent: PCPFileContent,
-    toContent: PCPFileContent
+    fromContent: IdiomarkFileContent,
+    toContent: IdiomarkFileContent
   ): FileChange['jsonPatch'] {
     const metadataPatch = this.compareMetadata(
       fromContent.metadata || {},
@@ -640,7 +640,7 @@ export class DiffGenerator {
     }
   }
 
-  private getFilePath(content: PCPFileContent): string {
+  private getFilePath(content: IdiomarkFileContent): string {
     return (content as any).id || 'unknown'
   }
 }

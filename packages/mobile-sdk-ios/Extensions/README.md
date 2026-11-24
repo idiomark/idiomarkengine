@@ -1,6 +1,6 @@
-# PCP iOS Extensions
+# Idiomark iOS Extensions
 
-iOS extensions for the PCP (Personality Characterization Protocol) mobile SDK.
+iOS extensions for the Idiomark (Personality Characterization Protocol) mobile SDK.
 
 ## Extensions Overview
 
@@ -25,7 +25,7 @@ iOS extensions for the PCP (Personality Characterization Protocol) mobile SDK.
 ### Widget Types
 
 ```
-PCPWidget              - Main personality widget (all sizes)
+IdiomarkWidget              - Main personality widget (all sizes)
 PersonalityStatusWidget - Active personality indicator
 QuickChatWidget        - Quick personality selector
 ```
@@ -34,15 +34,15 @@ QuickChatWidget        - Quick personality selector
 
 | URL | Action |
 |-----|---------|
-| `pcp://chat` | Open chat view |
-| `pcp://personalities` | Open personality list |
-| `pcp://chat/{id}` | Open chat with specific personality |
+| `idiomark://chat` | Open chat view |
+| `idiomark://personalities` | Open personality list |
+| `idiomark://chat/{id}` | Open chat with specific personality |
 
 ### Implementation
 
 ```swift
 // Start a live activity
-let manager = PCPLiveActivityManager()
+let manager = IdiomarkLiveActivityManager()
 manager.startActivity(
     personalityId: "casual-dev",
     personalityName: "Casual Developer",
@@ -131,15 +131,15 @@ struct YourApp: App {
 
 | URL | Action |
 |-----|---------|
-| `pcp://share/personality/{id}` | Pre-select personality for sharing |
-| `pcp://chat/{id}` | Open chat with specific personality |
-| `pcp://preview/{id}` | Preview personality in app clip |
-| `pcp://appclip/complete` | Transition to full app |
+| `idiomark://share/personality/{id}` | Pre-select personality for sharing |
+| `idiomark://chat/{id}` | Open chat with specific personality |
+| `idiomark://preview/{id}` | Preview personality in app clip |
+| `idiomark://appclip/complete` | Transition to full app |
 
 ### QR Code Example
 
 ```
-Generate QR: pcp://share/personality/casual-dev
+Generate QR: idiomark://share/personality/casual-dev
 
 User scans → App Clip opens → "Casual Developer" selected
          ↓
@@ -151,8 +151,8 @@ User scans → App Clip opens → "Casual Developer" selected
 ### Personality Sharing Format
 
 ```
-Check out my "Casual Developer" AI personality on PCP!
-https://pcp.protocol/personality/casual-dev
+Check out my "Casual Developer" AI personality on Idiomark!
+https://idiomark.protocol/personality/casual-dev
 ```
 
 ---
@@ -166,7 +166,7 @@ https://pcp.protocol/personality/casual-dev
    - File → New → Target → App Clip
 
 2. Configure each extension:
-   - Set bundle identifier: `com.yourapp.PCPExtension`
+   - Set bundle identifier: `com.yourapp.IdiomarkExtension`
    - Set deployment target: iOS 16.0 (widgets), iOS 14.0 (App Clip)
 
 3. Add capabilities:
@@ -180,7 +180,7 @@ https://pcp.protocol/personality/casual-dev
 <!-- Entitlements -->
 <key>com.apple.security.application-groups</key>
 <array>
-    <string>group.com.yourapp.pcp</string>
+    <string>group.com.yourapp.idiomark</string>
 </array>
 ```
 
@@ -188,7 +188,7 @@ https://pcp.protocol/personality/casual-dev
 
 ```swift
 // Access shared data from app or extension
-let sharedDefaults = UserDefaults(suiteName: "group.com.yourapp.pcp")
+let sharedDefaults = UserDefaults(suiteName: "group.com.yourapp.idiomark")
 sharedDefaults?.set(personalityId, forKey: "activePersonality")
 ```
 
@@ -197,19 +197,19 @@ sharedDefaults?.set(personalityId, forKey: "activePersonality")
 ## Configuration Files
 
 ### Widget
-- [PCPWidget.swift](Widget/PCPWidget.swift) - Widget implementation
+- [IdiomarkWidget.swift](Widget/IdiomarkWidget.swift) - Widget implementation
 - [Info.plist](Widget/Info.plist) - Widget configuration
-- [PCPWidget.entitlements](Widget/PCPWidget.entitlements) - Permissions
+- [IdiomarkWidget.entitlements](Widget/IdiomarkWidget.entitlements) - Permissions
 
 ### Live Activity
-- [PCPLiveActivity.swift](LiveActivity/PCPLiveActivity.swift) - Live activity implementation
+- [IdiomarkLiveActivity.swift](LiveActivity/IdiomarkLiveActivity.swift) - Live activity implementation
 - [Info.plist](LiveActivity/Info.plist) - Live activity configuration
-- [PCPLiveActivity.entitlements](LiveActivity/PCPLiveActivity.entitlements) - Permissions
+- [IdiomarkLiveActivity.entitlements](LiveActivity/IdiomarkLiveActivity.entitlements) - Permissions
 
 ### App Clip
-- [PCPAppClip.swift](AppClip/PCPAppClip.swift) - App clip implementation
+- [IdiomarkAppClip.swift](AppClip/IdiomarkAppClip.swift) - App clip implementation
 - [Info.plist](AppClip/Info.plist) - App clip configuration
-- [PCPAppClip.entitlements](AppClip/PCPAppClip.entitlements) - Permissions
+- [IdiomarkAppClip.entitlements](AppClip/IdiomarkAppClip.entitlements) - Permissions
 
 ---
 
@@ -225,10 +225,10 @@ Add to your main app's `Info.plist`:
     <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-            <string>pcp</string>
+            <string>idiomark</string>
         </array>
         <key>CFBundleURLName</key>
-        <string>com.pcp.protocol</string>
+        <string>com.idiomark.protocol</string>
     </dict>
 </array>
 ```
@@ -267,7 +267,7 @@ func handleDeepLink(_ url: URL) {
 
 ```swift
 #Preview(as: .systemSmall) {
-    PCPWidget()
+    IdiomarkWidget()
 } timeline: {
     PersonalityEntry(date: Date(), personality: .preview, isActive: true)
 }
@@ -277,9 +277,9 @@ func handleDeepLink(_ url: URL) {
 
 ```swift
 #Preview("Compact", as: .dynamicIsland(.compact)) {
-    PCPChatActivity()
+    IdiomarkChatActivity()
 } content: {
-    PCPChatAttributes.ContentState(
+    IdiomarkChatAttributes.ContentState(
         personalityName: "Casual Dev",
         personalityTone: "friendly",
         messageCount: 3,
@@ -288,7 +288,7 @@ func handleDeepLink(_ url: URL) {
         progress: 0
     )
 } attributes: {
-    PCPChatAttributes(personalityId: "casual-dev", personalityName: "Casual Dev")
+    IdiomarkChatAttributes(personalityId: "casual-dev", personalityName: "Casual Dev")
 }
 ```
 
@@ -297,7 +297,7 @@ func handleDeepLink(_ url: URL) {
 1. Build and run App Clip scheme
 2. Test with deep links:
    ```bash
-   xcrun simctl openurl booted "pcp://share/personality/casual-dev"
+   xcrun simctl openurl booted "idiomark://share/personality/casual-dev"
    ```
 
 ---

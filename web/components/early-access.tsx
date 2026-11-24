@@ -43,7 +43,7 @@ export function EarlyAccess({ feature, headline, benefits = defaultBenefits }: E
     setMounted(true)
 
     // Load existing signups from localStorage
-    const stored = localStorage.getItem('pcp_early_access')
+    const stored = localStorage.getItem('idiomark_early_access')
     if (stored) {
       const data = JSON.parse(stored)
       // Add stored signups to base count for "real" feel
@@ -62,7 +62,7 @@ export function EarlyAccess({ feature, headline, benefits = defaultBenefits }: E
     if (!email) return
 
     // Store in localStorage
-    const stored = localStorage.getItem('pcp_early_access')
+    const stored = localStorage.getItem('idiomark_early_access')
     const data = stored ? JSON.parse(stored) : { emails: [], features: {} }
 
     if (!data.emails.includes(email)) {
@@ -75,7 +75,7 @@ export function EarlyAccess({ feature, headline, benefits = defaultBenefits }: E
       timestamp: new Date().toISOString()
     }
 
-    localStorage.setItem('pcp_early_access', JSON.stringify(data))
+    localStorage.setItem('idiomark_early_access', JSON.stringify(data))
 
     // Increment counter for immediate feedback
     setWaitlistCount(prev => prev + 1)

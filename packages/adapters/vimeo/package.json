@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-vimeo",
   "version": "1.0.0",
-  "description": "Vimeo adapter for PCP Protocol",
+  "description": "Vimeo adapter for Idiomark",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -21,24 +21,24 @@
     "prepublishOnly": "pnpm run build"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "vimeo",
     "video",
     "content",
     "personality",
     "adapter"
   ],
-  "author": "PCP Team",
+  "author": "Idiomark Team",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "url": "https://github.com/idiomark/idiomarkengine.git",
     "directory": "packages/adapters/vimeo"
   },
   "bugs": {
-    "url": "https://github.com/pcp-protocol/pcp-protocol/issues"
+    "url": "https://github.com/idiomark/idiomarkengine/issues"
   },
-  "homepage": "https://github.com/pcp-protocol/pcp-protocol#readme",
+  "homepage": "https://github.com/idiomark/idiomarkengine#readme",
   "dependencies": {
     "@idiomark/core": "^0.1.1"
   },

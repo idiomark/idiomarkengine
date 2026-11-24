@@ -21,7 +21,7 @@ export interface AccessDetails {
 }
 
 export interface Authentication {
-  method: 'pcp_token' | 'biometric_face' | 'biometric_voice' | 'proximity_nfc';
+  method: 'idiomark_token' | 'biometric_face' | 'biometric_voice' | 'proximity_nfc';
   token_id?: string;
   biometric_confidence?: number;
 }
@@ -81,11 +81,11 @@ function getApiBaseUrl(): string {
  * Fetch audit events from the MCL API
  */
 export async function fetchAuditEvents(
-  pcpId: string,
+  idiomarkId: string,
   options: FetchAuditEventsOptions = {}
 ): Promise<AuditEventsResponse> {
   const baseUrl = getApiBaseUrl();
-  const params = new URLSearchParams({ pcp_id: pcpId });
+  const params = new URLSearchParams({ idiomark_id: idiomarkId });
 
   if (options.limit !== undefined) {
     params.append('limit', options.limit.toString());
@@ -116,11 +116,11 @@ export async function fetchAuditEvents(
  * Fetch audit summary only (without events)
  */
 export async function fetchAuditSummary(
-  pcpId: string,
+  idiomarkId: string,
   options: { from?: string; to?: string } = {}
 ): Promise<AuditSummary> {
   const baseUrl = getApiBaseUrl();
-  const params = new URLSearchParams({ pcp_id: pcpId });
+  const params = new URLSearchParams({ idiomark_id: idiomarkId });
 
   if (options.from) {
     params.append('from', options.from);
@@ -139,8 +139,8 @@ export async function fetchAuditSummary(
 }
 
 /**
- * PCP Section names mapping
- * Based on the PCP specification section numbering
+ * Idiomark Section names mapping
+ * Based on the Idiomark specification section numbering
  */
 const SECTION_NAMES: Record<number, string> = {
   1: 'Core Identity',
@@ -162,7 +162,7 @@ const SECTION_NAMES: Record<number, string> = {
 };
 
 /**
- * Get a human-readable name for a PCP section number
+ * Get a human-readable name for a Idiomark section number
  */
 export function getSectionName(sectionNumber: number): string {
   return SECTION_NAMES[sectionNumber] || 'Unknown Section';
@@ -230,8 +230,8 @@ export function getAccessorLabel(type: Accessor['type']): string {
  */
 export function getAuthMethodLabel(method: Authentication['method']): string {
   switch (method) {
-    case 'pcp_token':
-      return 'PCP Token';
+    case 'idiomark_token':
+      return 'Idiomark Token';
     case 'biometric_face':
       return 'Face Recognition';
     case 'biometric_voice':

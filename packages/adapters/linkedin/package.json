@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-linkedin",
   "version": "1.0.0",
-  "description": "LinkedIn adapter for PCP extraction",
+  "description": "LinkedIn adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

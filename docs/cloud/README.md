@@ -1,10 +1,10 @@
-# PCP Cloud - User Documentation
+# Idiomark Cloud - User Documentation
 
-Your identity, everywhere. PCP Cloud provides self-sovereign identity for AI personality profiles.
+Your identity, everywhere. Idiomark Cloud provides self-sovereign identity for AI personality profiles.
 
 ## Overview
 
-PCP Cloud lets you create a single account using any OAuth provider, then use that identity across all AI platforms. Your personality profile travels with you.
+Idiomark Cloud lets you create a single account using any OAuth provider, then use that identity across all AI platforms. Your personality profile travels with you.
 
 ### Key Features
 
@@ -19,7 +19,7 @@ PCP Cloud lets you create a single account using any OAuth provider, then use th
 
 ### Create Your Account
 
-1. Visit [cloud.pcp.dev](https://cloud.pcp.dev)
+1. Visit [cloud.idiomark.dev](https://cloud.idiomark.dev)
 2. Click your preferred adapter (GitHub, X, Discord, etc.)
 3. Authorize with the provider
 4. Your identity is created automatically
@@ -122,7 +122,7 @@ Yes, but each identity requires a separate account with a different adapter or e
 
 ### Is my personality data encrypted?
 
-Profile data is stored securely. For maximum privacy, consider running PCP locally.
+Profile data is stored securely. For maximum privacy, consider running Idiomark locally.
 
 ### Which adapters are supported?
 
@@ -140,5 +140,5 @@ Currently supported:
 ## Need Help?
 
 - [Documentation](/docs)
-- [GitHub Issues](https://github.com/pcp-protocol/pcp-protocol/issues)
-- [Discord Community](https://discord.gg/pcp)
+- [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
+- [Discord Community](https://discord.gg/idiomark)

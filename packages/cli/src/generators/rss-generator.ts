@@ -27,7 +27,7 @@ export async function generateRssAdapter(
 
 function generateRssIndex(name: string, className: string, options: CreateOptions): string {
   return `/**
- * ${toPascalCase(name)} RSS/Atom Feed Adapter for PCP
+ * ${toPascalCase(name)} RSS/Atom Feed Adapter for Idiomark
  *
  * Fetches and parses RSS/Atom feeds from ${name} for personality analysis
  */
@@ -308,7 +308,7 @@ export class FeedParser {
         signal: controller.signal,
         headers: {
           'Accept': 'application/rss+xml, application/xml, text/xml, application/atom+xml',
-          'User-Agent': 'pcp-protocol-rss-adapter/1.0.0'
+          'User-Agent': 'idiomark-rss-adapter/1.0.0'
         }
       })
 
@@ -491,7 +491,7 @@ function generateRssPackageJson(name: string, options: CreateOptions): string {
   return JSON.stringify({
     name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
-    description: `${name} RSS/Atom feed adapter for PCP Protocol`,
+    description: `${name} RSS/Atom feed adapter for Idiomark`,
     main: './dist/index.mjs',
     types: './dist/index.d.mts',
     exports: {
@@ -517,7 +517,7 @@ function generateRssPackageJson(name: string, options: CreateOptions): string {
       vitest: '^3.0.7',
       'fast-xml-parser': '^4.3.2'
     },
-    pcp: {
+    idiomark: {
       type: options.template,
       auth: 'none',
       baseUrl: options.baseUrl,
@@ -563,7 +563,7 @@ export default defineConfig({
 function generateRssReadme(name: string, options: CreateOptions): string {
   return `# @idiomark/adapter-${name} (RSS/Atom)
 
-${options.description || `${name} RSS/Atom feed adapter for PCP Protocol`}
+${options.description || `${name} RSS/Atom feed adapter for Idiomark`}
 
 ## Features
 

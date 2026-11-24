@@ -1,5 +1,5 @@
 /**
- * Hacker News Adapter for PCP
+ * Hacker News Adapter for Idiomark
  *
  * Fetches user data from Hacker News using the official Firebase API.
  * No authentication required - all data is public.

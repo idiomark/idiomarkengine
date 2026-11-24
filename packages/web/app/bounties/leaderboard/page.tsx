@@ -1,5 +1,5 @@
 /**
- * PCP Leaderboard
+ * Idiomark Leaderboard
  *
  * Top contributors and rankings
  */
@@ -54,7 +54,7 @@ export default function LeaderboardPage() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link href="/bounties" className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              ← PCP Bounties
+              ← Idiomark Bounties
             </Link>
             <div className="flex gap-4">
               <Link href="/bounties/list" className="text-slate-400 hover:text-white transition">

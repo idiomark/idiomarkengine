@@ -1,8 +1,8 @@
-# PCP Protocol Whitepaper
+# Idiomark Whitepaper
 
 **Status:** Draft
 **Version:** 0.1.0
-**Tagline:** "PCP: The gold standard for digital personality"
+**Tagline:** "Idiomark: The gold standard for digital personality"
 
 ## Files
 

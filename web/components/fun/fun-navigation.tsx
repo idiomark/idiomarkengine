@@ -7,13 +7,13 @@ import { cn } from '@/lib/utils'
 import { FunLogo } from './fun-logo'
 import { ArrowLeft, Menu, X } from 'lucide-react'
 
-// PEP Elements - The periodic table of PCP extensions
+// PEP Elements - The periodic table of Idiomark extensions
 const pepElements = [
   { id: 'fun', symbol: 'Fu', name: 'Fun', path: '/fun', number: 12, color: '#FF00FF' },
-  { id: 'pcpd', symbol: 'D', name: 'PCPD', path: '/pcpd', number: 8, color: '#00E5FF' },
-  { id: 'pcpg', symbol: 'Gg', name: 'PCPG', path: '/pcpg', number: 4, color: '#00FF88' },
+  { id: 'idiomarkd', symbol: 'D', name: 'IdiomarkD', path: '/idiomarkd', number: 8, color: '#00E5FF' },
+  { id: 'idiomarkg', symbol: 'Gg', name: 'IdiomarkG', path: '/idiomarkg', number: 4, color: '#00FF88' },
   // Future PEPs will be added here
-  // { id: 'h', symbol: 'H', name: 'H', path: '/pcph', number: 1, color: '#C9A86C' },
+  // { id: 'h', symbol: 'H', name: 'H', path: '/idiomarkh', number: 1, color: '#C9A86C' },
 ]
 
 export function FunNavigation() {
@@ -49,14 +49,14 @@ export function FunNavigation() {
             ))}
           </nav>
 
-          {/* Right: Back to PCP */}
+          {/* Right: Back to Idiomark */}
           <div className="flex items-center gap-4">
             <Link
               href="/"
               className="hidden sm:flex items-center gap-2 font-mono text-xs text-[var(--text-ghost)] hover:text-[var(--heritage-gold)] transition-colors"
             >
               <ArrowLeft className="w-3 h-3" />
-              PCP Protocol
+              Idiomark
             </Link>
 
             {/* Mobile Menu Toggle */}
@@ -122,7 +122,7 @@ export function FunNavigation() {
                   className="flex items-center gap-2 font-mono text-sm text-[var(--text-ghost)] hover:text-[var(--heritage-gold)] transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
-                  Back to PCP Protocol
+                  Back to Idiomark
                 </Link>
               </div>
             </div>

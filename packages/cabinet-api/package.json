@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/cabinet-api",
   "version": "0.1.0",
-  "description": "PCP Cabinet API - Personality-as-a-Service",
+  "description": "Idiomark Cabinet API - Personality-as-a-Service",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,12 +13,12 @@
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "personality",
     "api",
     "cabinet"
   ],
-  "author": "PCP Protocol",
+  "author": "Idiomark",
   "license": "MIT",
   "dependencies": {
     "@idiomark/core": "^0.1.1",

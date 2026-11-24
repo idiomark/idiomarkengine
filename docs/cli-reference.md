@@ -1,4 +1,4 @@
-# PCP CLI Reference
+# Idiomark CLI Reference
 
 Complete command reference for the Personality Characterization Protocol CLI.
 
@@ -14,30 +14,30 @@ pnpm add -g @idiomark/cli
 
 | Command | Alias | Purpose |
 |---------|-------|---------|
-| `pcp extract` | `x` | Extract personality from platforms |
-| `pcp init` | `n` | Create new PCP file interactively |
-| `pcp validate` | `v` | Validate PCP file |
-| `pcp info` | `i` | Display PCP file information |
-| `pcp serve` | `s` | Start inference server |
-| `pcp chat` | `c` | Interactive chat with personality |
-| `pcp clone` | - | Smart personality extraction |
-| `pcp become` | - | Enter personality mode |
-| `pcp whoami` | - | Quick personality summary |
-| `pcp doctor` | - | Health check PCP file |
-| `pcp diff` | - | Compare two personalities |
-| `pcp merge` | - | Blend personalities |
+| `idiomark extract` | `x` | Extract personality from platforms |
+| `idiomark init` | `n` | Create new Idiomark file interactively |
+| `idiomark validate` | `v` | Validate Idiomark file |
+| `idiomark info` | `i` | Display Idiomark file information |
+| `idiomark serve` | `s` | Start inference server |
+| `idiomark chat` | `c` | Interactive chat with personality |
+| `idiomark clone` | - | Smart personality extraction |
+| `idiomark become` | - | Enter personality mode |
+| `idiomark whoami` | - | Quick personality summary |
+| `idiomark doctor` | - | Health check Idiomark file |
+| `idiomark diff` | - | Compare two personalities |
+| `idiomark merge` | - | Blend personalities |
 
 ---
 
 ## Commands
 
-### `pcp extract` | `pcp x`
+### `idiomark extract` | `idiomark x`
 
 Extract personality from connected platforms.
 
 ```bash
-pcp extract [options]
-pcp x [options]
+idiomark extract [options]
+idiomark x [options]
 ```
 
 **Options:**
@@ -47,24 +47,24 @@ pcp x [options]
 | `-t, --twitter` | Include Twitter data |
 | `-g, --github` | Include GitHub data |
 | `-r, --reddit` | Include Reddit data |
-| `-o, --output <file>` | Output file path (default: `entity.pcp`) |
+| `-o, --output <file>` | Output file path (default: `entity.idiomark`) |
 | `-s, --sample-size <number>` | Number of posts to analyze (default: `1000`) |
 | `-v, --verbose` | Verbose output |
 
 **Example:**
 
 ```bash
-pcp extract --twitter --github --output me.pcp
+idiomark extract --twitter --github --output me.idiomark
 ```
 
 ---
 
-### `pcp clone`
+### `idiomark clone`
 
 Smart personality extraction with automatic source detection.
 
 ```bash
-pcp clone <source> [options]
+idiomark clone <source> [options]
 ```
 
 **Source Formats:**
@@ -80,19 +80,19 @@ pcp clone <source> [options]
 **Examples:**
 
 ```bash
-pcp clone @username
-pcp clone @user --github --output combined.pcp
-pcp clone github:username --output dev.pcp
+idiomark clone @username
+idiomark clone @user --github --output combined.idiomark
+idiomark clone github:username --output dev.idiomark
 ```
 
 ---
 
-### `pcp init` | `pcp n`
+### `idiomark init` | `idiomark n`
 
-Create a new PCP file interactively.
+Create a new Idiomark file interactively.
 
 ```bash
-pcp init [options]
+idiomark init [options]
 ```
 
 **Options:**
@@ -105,12 +105,12 @@ pcp init [options]
 
 ---
 
-### `pcp validate` | `pcp v`
+### `idiomark validate` | `idiomark v`
 
-Validate a PCP file.
+Validate a Idiomark file.
 
 ```bash
-pcp validate <file> [options]
+idiomark validate <file> [options]
 ```
 
 **Options:**
@@ -122,18 +122,18 @@ pcp validate <file> [options]
 **Example:**
 
 ```bash
-pcp validate personality.pcp
-pcp v personality.pcp --strict
+idiomark validate personality.idiomark
+idiomark v personality.idiomark --strict
 ```
 
 ---
 
-### `pcp info` | `pcp i`
+### `idiomark info` | `idiomark i`
 
-Display detailed information about a PCP file.
+Display detailed information about a Idiomark file.
 
 ```bash
-pcp info <file>
+idiomark info <file>
 ```
 
 **Output includes:**
@@ -144,12 +144,12 @@ pcp info <file>
 
 ---
 
-### `pcp whoami`
+### `idiomark whoami`
 
 Quick personality summary - compact format.
 
 ```bash
-pcp whoami <file>
+idiomark whoami <file>
 ```
 
 **Output:**
@@ -163,12 +163,12 @@ pcp whoami <file>
 
 ---
 
-### `pcp doctor`
+### `idiomark doctor`
 
-Health check and improvement suggestions for a PCP file.
+Health check and improvement suggestions for a Idiomark file.
 
 ```bash
-pcp doctor <file>
+idiomark doctor <file>
 ```
 
 **Checks:**
@@ -182,12 +182,12 @@ pcp doctor <file>
 
 ---
 
-### `pcp chat` | `pcp c`
+### `idiomark chat` | `idiomark c`
 
-Interactive chat with a PCP personality.
+Interactive chat with a Idiomark personality.
 
 ```bash
-pcp chat <file> [options]
+idiomark chat <file> [options]
 ```
 
 **Options:**
@@ -201,12 +201,12 @@ pcp chat <file> [options]
 
 ---
 
-### `pcp become`
+### `idiomark become`
 
 Semantic alias for `chat` - more intuitive phrasing.
 
 ```bash
-pcp become <file> [options]
+idiomark become <file> [options]
 ```
 
 **Options:** Same as `chat`, plus:
@@ -218,18 +218,18 @@ pcp become <file> [options]
 **Examples:**
 
 ```bash
-pcp become personality.pcp
-pcp become personality.pcp --message "What's your vision?"
+idiomark become personality.idiomark
+idiomark become personality.idiomark --message "What's your vision?"
 ```
 
 ---
 
-### `pcp respond`
+### `idiomark respond`
 
-Generate a single response from a PCP personality.
+Generate a single response from a Idiomark personality.
 
 ```bash
-pcp respond <file> <message> [options]
+idiomark respond <file> <message> [options]
 ```
 
 **Options:** Same as `chat`
@@ -237,17 +237,17 @@ pcp respond <file> <message> [options]
 **Example:**
 
 ```bash
-pcp respond elon.pcp "What's your favorite Mars project?"
+idiomark respond elon.idiomark "What's your favorite Mars project?"
 ```
 
 ---
 
-### `pcp diff`
+### `idiomark diff`
 
-Compare two PCP personalities side-by-side.
+Compare two Idiomark personalities side-by-side.
 
 ```bash
-pcp diff <file1> <file2>
+idiomark diff <file1> <file2>
 ```
 
 **Output includes:**
@@ -259,17 +259,17 @@ pcp diff <file1> <file2>
 **Example:**
 
 ```bash
-pcp diff me.pcp elon.pcp
+idiomark diff me.idiomark elon.idiomark
 ```
 
 ---
 
-### `pcp merge`
+### `idiomark merge`
 
-Merge multiple PCP personalities into one.
+Merge multiple Idiomark personalities into one.
 
 ```bash
-pcp merge <files...> [options]
+idiomark merge <files...> [options]
 ```
 
 **Options:**
@@ -277,29 +277,29 @@ pcp merge <files...> [options]
 | Flag | Description |
 |------|-------------|
 | `-w, --weights <numbers...>` | Weights for each personality (equal if not specified) |
-| `-o, --output <file>` | Output file path (default: `merged.pcp`) |
+| `-o, --output <file>` | Output file path (default: `merged.idiomark`) |
 
 **Examples:**
 
 ```bash
 # Equal weighting
-pcp merge elon.pcp sam.pcp -o hybrid.pcp
+idiomark merge elon.idiomark sam.idiomark -o hybrid.idiomark
 
 # Custom weighting (70% elon, 30% sam)
-pcp merge elon.pcp sam.pcp --weights 0.7 0.3 -o hybrid.pcp
+idiomark merge elon.idiomark sam.idiomark --weights 0.7 0.3 -o hybrid.idiomark
 
 # Merge three personalities
-pcp merge a.pcp b.pcp c.pcp --weights 0.5 0.3 0.2
+idiomark merge a.idiomark b.idiomark c.idiomark --weights 0.5 0.3 0.2
 ```
 
 ---
 
-### `pcp serve` | `pcp s`
+### `idiomark serve` | `idiomark s`
 
 Start a local inference server with a personality.
 
 ```bash
-pcp serve <file> [options]
+idiomark serve <file> [options]
 ```
 
 **Options:**
@@ -311,12 +311,12 @@ pcp serve <file> [options]
 
 ---
 
-### `pcp apply`
+### `idiomark apply`
 
-Apply a PCP personality to external systems.
+Apply a Idiomark personality to external systems.
 
 ```bash
-pcp apply <file> [options]
+idiomark apply <file> [options]
 ```
 
 **Options:**
@@ -331,12 +331,12 @@ pcp apply <file> [options]
 
 ---
 
-### `pcp config`
+### `idiomark config`
 
-View and edit PCP CLI configuration.
+View and edit Idiomark CLI configuration.
 
 ```bash
-pcp config [options]
+idiomark config [options]
 ```
 
 **Options:**
@@ -362,12 +362,12 @@ pcp config [options]
 
 | Variable | Description |
 |----------|-------------|
-| `PCP_CONFIG_DIR` | Custom config directory |
-| `PCP_API_KEY` | Default API key for LLM providers |
-| `PCP_DEFAULT_MODEL` | Default AI model |
+| `IDIOMARK_CONFIG_DIR` | Custom config directory |
+| `IDIOMARK_API_KEY` | Default API key for LLM providers |
+| `IDIOMARK_DEFAULT_MODEL` | Default AI model |
 
 ## See Also
 
-- [PCP File Format](./pcp-format.md)
+- [Idiomark File Format](./idiomark-format.md)
 - [Integration Guide](./integration.md)
 - [Examples](./examples.md)

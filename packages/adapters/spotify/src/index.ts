@@ -1,8 +1,8 @@
 /**
- * Spotify Adapter for PCP
+ * Spotify Adapter for Idiomark
  *
  * Fetches tracks, playlists, and artists from Spotify
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {

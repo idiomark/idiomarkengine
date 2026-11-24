@@ -1,4 +1,4 @@
-# PCP Protocol Incident Response Runbook
+# Idiomark Incident Response Runbook
 
 > **Last Updated:** 2026-02-19
 > **Owner:** [TEAM-LEAD-PLACEHOLDER]
@@ -30,7 +30,7 @@
 
 - **Incident Slack:** `#incidents`
 - **War Room:** `#war-room` (created during P1)
-- **Status Page:** `https://status.pcpprotocol.com`
+- **Status Page:** `https://status.idiomarkprotocol.com`
 - **PagerDuty:** [PAGERDUTY-LINK-PLACEHOLDER]
 
 ---
@@ -139,7 +139,7 @@ IC: [@username]
 
 ```bash
 # Check service health
-curl -s https://api.pcpprotocol.com/health | jq
+curl -s https://api.idiomarkprotocol.com/health | jq
 
 # Check AWS resources
 aws ec2 describe-instances --query 'Reservations[*].Instances[*].[InstanceId,State.Name]'
@@ -147,13 +147,13 @@ aws rds describe-db-instances --query 'DBInstances[*].[DBInstanceIdentifier,DBIn
 aws lambda list-functions --query 'Functions[*].FunctionName'
 
 # Check recent deployments
-aws codedeploy list-deployments --application-name pcp-api
+aws codedeploy list-deployments --application-name idiomark-api
 
 # Check CloudWatch metrics
 aws cloudwatch get-metric-statistics \
   --namespace AWS/Lambda \
   --metric-name Errors \
-  --dimensions Name=FunctionName,Value=pcp-extract \
+  --dimensions Name=FunctionName,Value=idiomark-extract \
   --start-time $(date -u -d '1 hour ago' +%Y-%m-%dT%H:%M:%SZ) \
   --end-time $(date -u +%Y-%m-%dT%H:%M:%SZ) \
   --period 300 \
@@ -168,7 +168,7 @@ redis-cli info stats | grep instantaneous_ops_per_sec
 
 # Check OAuth token status (if OAuth issues)
 # Verify token encryption keys are accessible
-aws kms describe-key --key-id alias/pcp-oauth-tokens
+aws kms describe-key --key-id alias/idiomark-oauth-tokens
 ```
 
 ### Phase 3: Mitigation (Varies)
@@ -178,10 +178,10 @@ aws kms describe-key --key-id alias/pcp-oauth-tokens
 #### API Down
 ```bash
 # Restart ECS service
-aws ecs update-service --cluster pcp-prod --service pcp-api --force-new-deployment
+aws ecs update-service --cluster idiomark-prod --service idiomark-api --force-new-deployment
 
 # Or if Lambda
-aws lambda update-function-code --function-name pcp-api --s3-bucket pcp-deployments --s3-key latest/api.zip
+aws lambda update-function-code --function-name idiomark-api --s3-bucket idiomark-deployments --s3-key latest/api.zip
 ```
 
 #### Database Issues
@@ -193,14 +193,14 @@ psql $DATABASE_URL -c "SELECT count(*), state FROM pg_stat_activity GROUP BY sta
 psql $DATABASE_URL -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state = 'active' AND query_start < NOW() - INTERVAL '5 minutes';"
 
 # Failover to replica (LAST RESORT)
-aws rds failover-db-cluster --db-cluster-identifier pcp-prod-cluster
+aws rds failover-db-cluster --db-cluster-identifier idiomark-prod-cluster
 ```
 
 #### OAuth Provider Down
 ```bash
 # Disable affected provider in feature flags
 # This prevents users from hitting a broken flow
-aws ssm put-parameter --name "/pcp/feature/twitter-extract" --value "false" --type String --overwrite
+aws ssm put-parameter --name "/idiomark/feature/twitter-extract" --value "false" --type String --overwrite
 
 # Update status page
 # Use statuspage.io API or manual update
@@ -211,11 +211,11 @@ aws ssm put-parameter --name "/pcp/feature/twitter-extract" --value "false" --ty
 1. **Verify fix is working**
    ```bash
    # Run health checks
-   curl -s https://api.pcpprotocol.com/health
-   curl -s https://api.pcpprotocol.com/v1/status
+   curl -s https://api.idiomarkprotocol.com/health
+   curl -s https://api.idiomarkprotocol.com/v1/status
 
    # Check error rates returning to normal
-   aws logs tail /aws/lambda/pcp-api --since 5m | grep -i error | wc -l
+   aws logs tail /aws/lambda/idiomark-api --since 5m | grep -i error | wc -l
    ```
 
 2. **Update status page** (if user-facing)
@@ -326,7 +326,7 @@ Action Items:
 ### Customer: Service Disruption
 
 ```
-Subject: PCP Protocol - Service Disruption
+Subject: Idiomark - Service Disruption
 
 We are currently experiencing a service disruption affecting [feature/service].
 
@@ -338,15 +338,15 @@ We will provide updates every [30 minutes / 1 hour] until resolved.
 
 Current Workaround: [If applicable]
 
-We apologize for any inconvenience. Check status.pcpprotocol.com for real-time updates.
+We apologize for any inconvenience. Check status.idiomarkprotocol.com for real-time updates.
 
-— PCP Protocol Team
+— Idiomark Team
 ```
 
 ### Customer: Service Restored
 
 ```
-Subject: [RESOLVED] PCP Protocol - Service Disruption
+Subject: [RESOLVED] Idiomark - Service Disruption
 
 The service disruption has been resolved.
 
@@ -356,11 +356,11 @@ Resolution: [Brief fix description]
 
 All services are operating normally. No action is required on your part.
 
-If you continue to experience issues, please contact support@pcpprotocol.com.
+If you continue to experience issues, please contact support@idiomarkprotocol.com.
 
 We apologize for the inconvenience and thank you for your patience.
 
-— PCP Protocol Team
+— Idiomark Team
 ```
 
 ### Public: Status Page Update
@@ -556,14 +556,14 @@ Recent Deployments:
 
 ### Logs
 
-- **CloudWatch Logs:** `/aws/lambda/pcp-*`, `/aws/rds/pcp-*`
+- **CloudWatch Logs:** `/aws/lambda/idiomark-*`, `/aws/rds/idiomark-*`
 - **Vercel Logs:** [LINK-PLACEHOLDER]
-- **Application Logs:** `s3://pcp-logs-prod/`
+- **Application Logs:** `s3://idiomark-logs-prod/`
 
 ### Status Page
 
 - **Management:** https://manage.statuspage.io
-- **Public:** https://status.pcpprotocol.com
+- **Public:** https://status.idiomarkprotocol.com
 
 ### Runbooks
 
@@ -576,28 +576,28 @@ Recent Deployments:
 
 ```bash
 # Check all service health
-curl -s https://api.pcpprotocol.com/health | jq
+curl -s https://api.idiomarkprotocol.com/health | jq
 
 # View recent Lambda errors
-aws logs tail /aws/lambda/pcp-api --since 10m | grep -i error
+aws logs tail /aws/lambda/idiomark-api --since 10m | grep -i error
 
 # Check database connections
 psql $DATABASE_URL -c "SELECT count(*) FROM pg_stat_activity;"
 
 # Get current deployments
-aws ecs describe-services --cluster pcp-prod --services pcp-api
+aws ecs describe-services --cluster idiomark-prod --services idiomark-api
 
 # Rollback last deployment
-aws ecs update-service --cluster pcp-prod --service pcp-api --task-definition pcp-api:PREVIOUS
+aws ecs update-service --cluster idiomark-prod --service idiomark-api --task-definition idiomark-api:PREVIOUS
 
 # Check KMS key status
-aws kms describe-key --key-id alias/pcp-oauth-tokens
+aws kms describe-key --key-id alias/idiomark-oauth-tokens
 
 # Force SSL certificate check
-openssl s_client -connect api.pcpprotocol.com:443 -servername api.pcpprotocol.com
+openssl s_client -connect api.idiomarkprotocol.com:443 -servername api.idiomarkprotocol.com
 
 # Quick load test
-hey -n 100 -c 10 https://api.pcpprotocol.com/health
+hey -n 100 -c 10 https://api.idiomarkprotocol.com/health
 ```
 
 ---

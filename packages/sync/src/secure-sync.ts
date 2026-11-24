@@ -112,7 +112,7 @@ export interface SecureSyncOptions {
  * Secure Sync Session with Forward Secrecy
  *
  * Provides end-to-end encrypted communication with forward secrecy
- * for PCP file synchronization.
+ * for Idiomark file synchronization.
  *
  * @example
  * ```ts

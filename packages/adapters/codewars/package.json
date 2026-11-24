@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-codewars",
   "version": "1.0.0",
-  "description": "Codewars adapter for PCP extraction",
+  "description": "Codewars adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

@@ -1,11 +1,11 @@
-# PCP Protocol Web Dashboard
+# Idiomark Web Dashboard
 
-A modern, developer-first web dashboard for the Personality Characterization Protocol (PCP). Extract personality profiles from Twitter, GitHub, and Reddit, then visualize and validate the results.
+A modern, developer-first web dashboard for the Personality Characterization Protocol (Idiomark). Extract personality profiles from Twitter, GitHub, and Reddit, then visualize and validate the results.
 
 ## Features
 
 ### Landing Page (`/`)
-- Beautiful hero section explaining the PCP protocol
+- Beautiful hero section explaining the Idiomark protocol
 - "Try Demo" functionality for instant preview
 - Platform selection cards (Twitter, GitHub, Reddit)
 - Real-time extraction with progress tracking
@@ -28,11 +28,11 @@ Comprehensive personality profile visualization:
 - **Metadata** - Sample size, sources, version info
 
 ### Validate Page (`/validate`)
-Drag-and-drop .pcp file validation:
-- Schema validation against PCP v1.0.0
+Drag-and-drop .idiomark file validation:
+- Schema validation against Idiomark v1.0.0
 - Error and warning reporting
 - File preview with quick stats
-- Download example valid PCP file
+- Download example valid Idiomark file
 
 ## Tech Stack
 
@@ -81,17 +81,17 @@ web/
 │   └── globals.css           # Global styles
 ├── components/
 │   ├── ui/                   # shadcn/ui components
-│   ├── pcp/                  # PCP-specific components
+│   ├── idiomark/                  # Idiomark-specific components
 │   │   ├── voice-radar-chart.tsx
 │   │   ├── domain-bar-chart.tsx
 │   │   ├── values-word-cloud.tsx
 │   │   ├── knowledge-graph.tsx
-│   │   ├── pcp-preview.tsx
-│   │   └── pcp-card.tsx
+│   │   ├── idiomark-preview.tsx
+│   │   └── idiomark-card.tsx
 │   └── navigation.tsx        # Site navigation
 └── lib/
     ├── api.ts                # API client
-    ├── pcp.ts                # PCP types and utilities
+    ├── idiomark.ts                # Idiomark types and utilities
     ├── utils.ts              # Utility functions
     ├── job-storage.ts        # In-memory job storage
     └── oauth-config.ts       # OAuth configuration
@@ -107,19 +107,19 @@ web/
 
 ### Reusable Components
 - **Navigation** - Site-wide navigation component
-- **PCPCard** - Compact personality profile summary
+- **IdiomarkCard** - Compact personality profile summary
 - **VoiceRadarChart** - Radar chart for voice metrics
 - **DomainBarChart** - Horizontal bar chart for expertise
 - **ValuesWordCloud** - Tag cloud for values and beliefs
 - **KnowledgeGraph** - Network graph for knowledge visualization
-- **PCPPreview** - JSON tree view of PCP file
+- **IdiomarkPreview** - JSON tree view of Idiomark file
 
 ### UI Components (shadcn/ui)
 - Button, Input, Card, Badge, Progress, Label
 
 ## API Integration
 
-The dashboard connects to the PCP backend via REST API:
+The dashboard connects to the Idiomark backend via REST API:
 
 ### Extraction Flow
 1. User submits extraction request via `/extract`
@@ -135,7 +135,7 @@ Currently, the API includes mock responses for development. Real implementation 
    ```typescript
    // lib/api.ts
    export async function extractPersonality(data: ExtractionInput) {
-     // TODO: Call actual PCP API
+     // TODO: Call actual Idiomark API
      return mockResponse
    }
    ```
@@ -193,7 +193,7 @@ REDDIT_CALLBACK_URL=http://localhost:3000/api/oauth/reddit/callback
 
 ### Phase 2 Features
 - [ ] User authentication and profiles
-- [ ] Saved PCP files library
+- [ ] Saved Idiomark files library
 - [ ] Compare multiple profiles
 - [ ] Export to different formats (PDF, HTML)
 - [ ] Shareable public profile URLs
@@ -214,7 +214,7 @@ When adding new features:
 1. **Pages** - Add to `app/` directory following App Router conventions
 2. **Components** - Add to `components/` with proper TypeScript types
 3. **Styles** - Use Tailwind utility classes, avoid custom CSS
-4. **Types** - Add PCP-related types to `lib/pcp.ts`
+4. **Types** - Add Idiomark-related types to `lib/idiomark.ts`
 5. **API** - Add API client methods to `lib/api.ts`
 
 ## License

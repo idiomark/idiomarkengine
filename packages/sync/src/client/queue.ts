@@ -1,5 +1,5 @@
 /**
- * PCP Sync - Offline Queue
+ * Idiomark Sync - Offline Queue
  *
  * Offline queue for sync client operations
  */
@@ -136,7 +136,7 @@ export class OfflineQueue {
   }
 
   constructor(config?: { storageKey?: string; maxConcurrent?: number }) {
-    this.storageKey = config?.storageKey ?? 'pcp-sync-queue'
+    this.storageKey = config?.storageKey ?? 'idiomark-sync-queue'
     this.maxConcurrent = config?.maxConcurrent ?? 5
   }
 
@@ -362,7 +362,7 @@ export class OfflineQueue {
       const os = require('os')
 
       const home = process.env.HOME || os.homedir()
-      const dataDir = path.join(home, '.pcp')
+      const dataDir = path.join(home, '.idiomark')
       const queueFile = path.join(dataDir, 'sync-queue.json')
 
       // The data directory does not exist on fresh installs — create it
@@ -387,7 +387,7 @@ export class OfflineQueue {
       const fs = require('fs')
       const path = require('path')
 
-      const dataDir = path.join(process.env.HOME || require('os').homedir(), '.pcp')
+      const dataDir = path.join(process.env.HOME || require('os').homedir(), '.idiomark')
       const queueFile = path.join(dataDir, 'sync-queue.json')
 
       try {

@@ -16,18 +16,18 @@ interface HealthCheckResult {
 }
 
 export async function doctor(filePath: string): Promise<void> {
-  const spinner = ora('Running PCP health check...').start()
+  const spinner = ora('Running Idiomark health check...').start()
 
   try {
     // Read file
     const content = await fs.readFile(filePath, 'utf-8')
-    const pcpFile = JSON.parse(content)
+    const idiomarkFile = JSON.parse(content)
     const checks: DoctorResult[] = []
 
     // 1. Schema validity
     spinner.text = 'Checking schema validity...'
     const validator = new IdiomarkValidator({ strict: false })
-    const validation = await validator.validate(pcpFile)
+    const validation = await validator.validate(idiomarkFile)
 
     if (!validation.valid) {
       checks.push({
@@ -38,15 +38,15 @@ export async function doctor(filePath: string): Promise<void> {
     } else {
       checks.push({
         status: 'pass',
-        message: 'PCP file conforms to schema',
+        message: 'Idiomark file conforms to schema',
         category: 'Schema'
       })
     }
 
     // 2. Required fields
     spinner.text = 'Checking required fields...'
-    const requiredFields = ['id', 'pcp', 'created', 'metadata', 'personality']
-    const missingFields = requiredFields.filter(field => !(field in pcpFile))
+    const requiredFields = ['id', 'idiomark', 'created', 'metadata', 'personality']
+    const missingFields = requiredFields.filter(field => !(field in idiomarkFile))
 
     if (missingFields.length > 0) {
       checks.push({
@@ -65,9 +65,9 @@ export async function doctor(filePath: string): Promise<void> {
     // 3. Confidence levels
     spinner.text = 'Analyzing confidence levels...'
     // Check both direct confidence and nested in tone.primary.confidence
-    let confidence = pcpFile.personality?.confidence
+    let confidence = idiomarkFile.personality?.confidence
     if (typeof confidence !== 'number') {
-      confidence = pcpFile.personality?.voice?.tone?.confidence
+      confidence = idiomarkFile.personality?.voice?.tone?.confidence
     }
     if (typeof confidence === 'number') {
       if (confidence < 0.4) {
@@ -99,7 +99,7 @@ export async function doctor(filePath: string): Promise<void> {
 
     // 4. Data sources
     spinner.text = 'Checking data source diversity...'
-    const sources = pcpFile.metadata?.sources || pcpFile.metadata?.entity?.sources || []
+    const sources = idiomarkFile.metadata?.sources || idiomarkFile.metadata?.entity?.sources || []
     // Handle both array of strings and array of objects with type property
     const sourceCount = sources.length > 0
       ? new Set(sources.map((s: any) => typeof s === 'string' ? s : s?.type || 'unknown')).size
@@ -123,8 +123,8 @@ export async function doctor(filePath: string): Promise<void> {
     spinner.text = 'Analyzing sample size...'
     // Check both old structure (sources with sampleSize) and new structure (extraction.sample_size)
     let totalSamples = 0
-    if (typeof pcpFile.metadata?.extraction?.sample_size === 'number') {
-      totalSamples = pcpFile.metadata.extraction.sample_size
+    if (typeof idiomarkFile.metadata?.extraction?.sample_size === 'number') {
+      totalSamples = idiomarkFile.metadata.extraction.sample_size
     } else {
       totalSamples = sources.reduce((sum: number, s: any) => sum + (s?.sampleSize || 0), 0)
     }
@@ -162,7 +162,7 @@ export async function doctor(filePath: string): Promise<void> {
 
     // Display results
     console.log('')
-    console.log(chalk.bold('PCP Health Check Report'))
+    console.log(chalk.bold('Idiomark Health Check Report'))
     console.log(chalk.gray('─'.repeat(50)))
     console.log('')
 

@@ -1,9 +1,9 @@
 /**
- * PCP Protocol - S3 Bucket Configuration
+ * Idiomark - S3 Bucket Configuration
  *
- * This file defines the Amazon S3 bucket configuration for the PCP Protocol.
+ * This file defines the Amazon S3 bucket configuration for the Idiomark.
  * S3 is used for storing:
- * - PCP profile data (.pcp files)
+ * - Idiomark profile data (.idiomark files)
  * - User uploads and exports
  * - Terraform state (optional, separate bucket recommended)
  *
@@ -16,13 +16,13 @@
  *
  * Bucket Architecture:
  * ┌─────────────────────────────────────────────────────────────────┐
- * │                    S3 Bucket (pcp-profiles)                     │
+ * │                    S3 Bucket (idiomark-profiles)                     │
  * │                                                                 │
  * │  ┌─────────────────────────────────────────────────────────┐   │
  * │  │  profiles/                                               │   │
  * │  │    ├── {user-id}/                                        │   │
- * │  │    │   ├── personality.pcp                              │   │
- * │  │    │   ├── backup.pcp                                   │   │
+ * │  │    │   ├── personality.idiomark                              │   │
+ * │  │    │   ├── backup.idiomark                                   │   │
  * │  │    │   └── exports/                                     │   │
  * │  │    │       ├── personality.json                         │   │
  * │  │    │       └── personality.xml                          │   │
@@ -40,7 +40,7 @@
  */
 
 # =============================================================================
-# S3 Bucket for PCP Profiles
+# S3 Bucket for Idiomark Profiles
 # =============================================================================
 
 resource "aws_s3_bucket" "profiles" {

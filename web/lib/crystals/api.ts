@@ -1,7 +1,7 @@
 /**
- * PCP Crystals API Client
+ * Idiomark Crystals API Client
  *
- * Client functions for interacting with the PCP Crystals backend API.
+ * Client functions for interacting with the Idiomark Crystals backend API.
  * All functions handle BigInt serialization and error handling.
  *
  * API Endpoints:

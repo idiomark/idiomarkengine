@@ -1,6 +1,6 @@
-# @pcp/adapter-tiktok
+# @idiomark/adapter-tiktok
 
-TikTok adapter for PCP (Personality from Content Protocol) extraction using web scraping.
+TikTok adapter for Idiomark (Personality from Content Protocol) extraction using web scraping.
 
 ## Overview
 
@@ -27,7 +27,7 @@ TikTok does not provide a public API for third-party applications. This adapter 
 ## Installation
 
 ```bash
-npm install @pcp/adapter-tiktok
+npm install @idiomark/adapter-tiktok
 ```
 
 ## Authentication
@@ -46,7 +46,7 @@ TikTok authentication requires a session cookie obtained from your browser:
 ### Using the Adapter
 
 ```typescript
-import { TikTokAdapter, createTikTokAdapter } from '@pcp/adapter-tiktok'
+import { TikTokAdapter, createTikTokAdapter } from '@idiomark/adapter-tiktok'
 
 // Method 1: Using the class
 const adapter = new TikTokAdapter({
@@ -134,7 +134,7 @@ const comments = await adapter.fetchComments({
 
 ##### `getStructuredOutput(options?: TikTokFetchOptions): Promise<TikTokAdapterOutput>`
 
-Returns structured data optimized for PCP personality analysis.
+Returns structured data optimized for Idiomark personality analysis.
 
 ```typescript
 const output = await adapter.getStructuredOutput({
@@ -263,7 +263,7 @@ import {
   TikTokRateLimitError,
   TikTokAuthError,
   TikTokFetchError
-} from '@pcp/adapter-tiktok'
+} from '@idiomark/adapter-tiktok'
 
 try {
   await adapter.authenticate()
@@ -337,7 +337,7 @@ interface TikTokComment {
 ### Basic Profile Analysis
 
 ```typescript
-import { TikTokAdapter } from '@pcp/adapter-tiktok'
+import { TikTokAdapter } from '@idiomark/adapter-tiktok'
 
 const adapter = new TikTokAdapter({
   sessionCookie: process.env.TIKTOK_SESSION_COOKIE,
@@ -418,7 +418,7 @@ MIT
 ## Support
 
 For issues and questions:
-- GitHub Issues: [pcp-protocol](https://github.com/your-org/pcp-protocol)
+- GitHub Issues: [idiomark](https://github.com/your-org/idiomark)
 - Documentation: See `/packages/adapters/tiktok/docs`
 
 ## Changelog

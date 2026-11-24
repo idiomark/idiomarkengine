@@ -16,7 +16,7 @@ const downloads = [
     title: 'Horizontal Wordmark',
     description: 'Protocol name and versioning metadata for headers',
     icon: FileText,
-    href: '/brand/logos/pcp-wordmark-horizontal.svg'
+    href: '/brand/logos/idiomark-wordmark-horizontal.svg'
   },
   {
     title: 'Brand Guidelines',
@@ -56,7 +56,7 @@ export default function PressPage() {
             <span className="text-primary italic">Assets</span>
           </h1>
           <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Official logos, brand assets, and resources for PCP Protocol
+            Official logos, brand assets, and resources for Idiomark
           </p>
         </div>
 
@@ -104,10 +104,10 @@ export default function PressPage() {
 
             <div className="font-display text-lg text-foreground leading-relaxed space-y-4">
               <p>
-                PCP Protocol is an open standard for AI personality characterization. The protocol enables users to extract their personality from social platforms, generate a portable .pcp file, and use it with any AI model to achieve personalized responses.
+                Idiomark is an open standard for AI personality characterization. The protocol enables users to extract their personality from social platforms, generate a portable .idiomark file, and use it with any AI model to achieve personalized responses.
               </p>
               <p>
-                Built on privacy-first principles and open source foundations, PCP Protocol ensures users maintain ownership of their digital personality. The protocol is designed for transparency, portability, and community-driven development.
+                Built on privacy-first principles and open source foundations, Idiomark ensures users maintain ownership of their digital personality. The protocol is designed for transparency, portability, and community-driven development.
               </p>
             </div>
           </div>
@@ -123,11 +123,11 @@ export default function PressPage() {
 
             <div className="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
               <a
-                href="mailto:press@pcp.protocol"
+                href="mailto:press@idiomark.protocol"
                 className="flex-1 flex items-center justify-center gap-3 px-6 py-4 bg-background/50 archive-border font-mono-display text-sm hover:bg-primary/10 hover-lift transition-all"
               >
                 <Mail className="w-5 h-5 text-primary" />
-                press@pcp.protocol
+                press@idiomark.protocol
               </a>
               <Button className="flex-1 bg-primary text-background hover:bg-accent archive-border-thick font-mono-display text-sm px-6 py-4 emboss-raised hover-lift">
                 VIEW PRESS KIT
@@ -149,10 +149,10 @@ export default function PressPage() {
                   For press inquiries, interview requests, and media coordination.
                 </p>
                 <a
-                  href="mailto:press@pcp.protocol"
+                  href="mailto:press@idiomark.protocol"
                   className="inline-flex items-center gap-2 text-primary hover:text-accent transition-colors font-mono-display text-sm mt-3"
                 >
-                  press@pcp.protocol
+                  press@idiomark.protocol
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -163,12 +163,12 @@ export default function PressPage() {
                   Source code, issues, and development discussions.
                 </p>
                 <a
-                  href="https://github.com/pcp-protocol/pcp-protocol"
+                  href="https://github.com/idiomark/idiomarkengine"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-primary hover:text-accent transition-colors font-mono-display text-sm"
                 >
-                  github.com/pcp-protocol
+                  github.com/idiomark/idiomarkengine
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -193,7 +193,7 @@ export default function PressPage() {
                   Join our Discord for real-time discussion and support.
                 </p>
                 <a
-                  href="https://discord.gg/pcp-protocol"
+                  href="https://discord.gg/idiomark"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-primary hover:text-accent transition-colors font-mono-display text-sm"
@@ -226,13 +226,13 @@ export default function PressPage() {
             <div>
               <h3 className="font-display text-lg font-light mb-3">Media Coverage</h3>
               <p className="font-mono-display text-xs text-muted-foreground leading-relaxed">
-                Articles, features, and mentions of PCP Protocol in the press.
+                Articles, features, and mentions of Idiomark in the press.
               </p>
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-primary/20 text-center">
             <p className="font-mono-display text-xs text-muted-foreground">
-              PCP Protocol • Press Kit • Last updated February 2026
+              Idiomark • Press Kit • Last updated February 2026
             </p>
           </div>
         </div>

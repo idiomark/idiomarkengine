@@ -14,7 +14,7 @@ app.use('/*', cors({
 
 // Health check
 app.get('/', (c) => {
-  return c.json({ status: 'ok', service: 'pcp-fun-api', version: '0.1.0' })
+  return c.json({ status: 'ok', service: 'idiomark-fun-api', version: '0.1.0' })
 })
 
 app.get('/health', (c) => {
@@ -27,11 +27,11 @@ app.route('/api', exportRouter)
 
 const port = 3002
 
-console.log(`🔥 PCP-Fun API starting on port ${port}`)
+console.log(`🔥 Idiomark-Fun API starting on port ${port}`)
 
 serve({
   fetch: app.fetch,
   port,
 })
 
-console.log(`✅ PCP-Fun API ready at http://localhost:${port}`)
+console.log(`✅ Idiomark-Fun API ready at http://localhost:${port}`)

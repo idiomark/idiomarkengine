@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/extraction-service",
   "version": "1.0.0",
-  "description": "Unified extraction service that orchestrates platform adapters to produce PCP files",
+  "description": "Unified extraction service that orchestrates platform adapters to produce Idiomark files",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -31,7 +31,7 @@
     "src"
   ],
   "keywords": [
-    "pcp",
+    "idiomark",
     "personality",
     "extraction",
     "ai",

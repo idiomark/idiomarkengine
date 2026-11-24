@@ -19,14 +19,14 @@ const paperContent: Record<string, {
     title: 'Competitive Platform Research',
     subtitle: 'Academic & Research Publishing Platforms Analysis',
     date: '2026-02-17',
-    authors: ['PCP Strategy Team'],
-    abstract: 'Identify where to publish PCP Protocol research and analyze competitor positioning strategies across academic and research publishing platforms.',
+    authors: ['Idiomark Strategy Team'],
+    abstract: 'Identify where to publish Idiomark research and analyze competitor positioning strategies across academic and research publishing platforms.',
     sections: [
       {
         id: 'executive-summary',
         title: 'Executive Summary',
         content: `
-          <p>For PCP Protocol, we recommend a <strong>multi-platform strategy</strong>:</p>
+          <p>For Idiomark, we recommend a <strong>multi-platform strategy</strong>:</p>
           <ol>
             <li><strong>Primary:</strong> arXiv (cs.CR/cs.DC) for broad academic visibility</li>
             <li><strong>Secondary:</strong> IACR ePrint for crypto-community credibility</li>
@@ -87,7 +87,7 @@ const paperContent: Record<string, {
         id: 'arxiv-recommendation',
         title: 'Primary Recommendation: arXiv',
         content: `
-          <h4>Why arXiv for PCP Protocol</h4>
+          <h4>Why arXiv for Idiomark</h4>
           <ul>
             <li><strong>cs.CR</strong> (Cryptography and Security) — Primary fit</li>
             <li><strong>cs.DC</strong> (Distributed Computing) — Secondary fit</li>
@@ -114,7 +114,7 @@ const paperContent: Record<string, {
         id: 'conclusion',
         title: 'Conclusion',
         content: `
-          <p>For maximum impact, PCP Protocol should adopt a <strong>dual strategy</strong>:</p>
+          <p>For maximum impact, Idiomark should adopt a <strong>dual strategy</strong>:</p>
 
           <div class="conclusion-grid">
             <div class="conclusion-item">
@@ -157,7 +157,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const researchPaper = researchPapers.find(p => p.url === `/research/${slug}`)
     if (researchPaper) {
       return {
-        title: `${researchPaper.title} | PCP Research`,
+        title: `${researchPaper.title} | Idiomark Research`,
         description: researchPaper.abstract,
       }
     }
@@ -165,7 +165,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${paper.title} | PCP Research`,
+    title: `${paper.title} | Idiomark Research`,
     description: paper.abstract,
   }
 }

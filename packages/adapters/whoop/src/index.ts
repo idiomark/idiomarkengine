@@ -1,8 +1,8 @@
 /**
- * Whoop Adapter for PCP
+ * Whoop Adapter for Idiomark
  *
  * Fetches strain, recovery, sleep, workouts, and journal data from Whoop
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {

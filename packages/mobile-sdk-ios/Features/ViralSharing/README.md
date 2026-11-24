@@ -1,6 +1,6 @@
 # Viral Sharing Features
 
-Elon-approved personality sharing that makes PCP spread organically.
+Elon-approved personality sharing that makes Idiomark spread organically.
 
 ## Features Overview
 
@@ -115,9 +115,9 @@ Custom share sheet with X/Twitter optimization.
 ```swift
 let shareSheet = ShareSheet(items: [generatedImage])
 shareSheet.attach(
-    text: "Check out my AI personality on PCP! 🧠",
-                    url: "https://pcp.protocol/p/\(id)",
-                    hashtags: ["#AI", "#PCP", "#Personality"]
+    text: "Check out my AI personality on Idiomark! 🧠",
+                    url: "https://idiomark.protocol/p/\(id)",
+                    hashtags: ["#AI", "#Idiomark", "#Personality"]
 )
 ```
 
@@ -184,8 +184,8 @@ Small embeddable widgets for websites and apps.
 ### HTML Embed Code
 
 ```html
-<a href="https://pcp.protocol/p/casual-dev">
-  <img src="https://pcp.protocol/badge/casual-dev.png"
+<a href="https://idiomark.protocol/p/casual-dev">
+  <img src="https://idiomark.protocol/badge/casual-dev.png"
        alt="Casual Developer AI Personality"
        width="160" height="160">
 </a>
@@ -204,14 +204,14 @@ Twitter Card / Open Graph support for rich previews.
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Casual Developer - AI Personality">
 <meta name="twitter:description" content="Friendly, enthusiastic iOS developer with Swift expertise.">
-<meta name="twitter:image" content="https://pcp.protocol/cards/casual-dev.png">
+<meta name="twitter:image" content="https://idiomark.protocol/cards/casual-dev.png">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Casual Developer - AI Personality">
 <meta property="og:description" content="Friendly, enthusiastic iOS developer with Swift expertise.">
-<meta property="og:image" content="https://pcp.protocol/cards/casual-dev.png">
-<meta property="og:url" content="https://pcp.protocol/p/casual-dev">
+<meta property="og:image" content="https://idiomark.protocol/cards/casual-dev.png">
+<meta property="og:url" content="https://idiomark.protocol/p/casual-dev">
 ```
 
 ---
@@ -376,11 +376,11 @@ Test different variants to optimize viral coefficient.
 
 | URL Pattern | Action |
 |-------------|---------|
-| `pcp://p/{id}` | Load personality |
-| `pcp://battle/{id}` | Start specific battle |
-| `pcp://compare/{a}/{b}` | Compare two personalities |
-| `https://pcp.protocol/p/{id}` | Web personality view |
-| `https://pcp.protocol/battle/{id}` | Web battle view |
+| `idiomark://p/{id}` | Load personality |
+| `idiomark://battle/{id}` | Start specific battle |
+| `idiomark://compare/{a}/{b}` | Compare two personalities |
+| `https://idiomark.protocol/p/{id}` | Web personality view |
+| `https://idiomark.protocol/battle/{id}` | Web battle view |
 
 ---
 

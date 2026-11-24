@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-twitter",
   "version": "1.0.0",
-  "description": "Twitter adapter for PCP extraction",
+  "description": "Twitter adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

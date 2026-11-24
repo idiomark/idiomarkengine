@@ -28,7 +28,7 @@ export async function generateScrapeAdapter(
 
 function generateScrapeIndex(name: string, className: string, options: CreateOptions): string {
   return `/**
- * ${toPascalCase(name)} Web Scraper Adapter for PCP
+ * ${toPascalCase(name)} Web Scraper Adapter for Idiomark
  *
  * Scrapes user content from ${name} website for personality analysis
  */
@@ -572,7 +572,7 @@ function generateScrapePackageJson(name: string, options: CreateOptions): string
   return JSON.stringify({
     name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
-    description: `${name} web scraper adapter for PCP Protocol`,
+    description: `${name} web scraper adapter for Idiomark`,
     main: './dist/index.mjs',
     types: './dist/index.d.mts',
     exports: {
@@ -598,7 +598,7 @@ function generateScrapePackageJson(name: string, options: CreateOptions): string
       vitest: '^3.0.7',
       'cheerio': '^1.0.0-rc.12'
     },
-    pcp: {
+    idiomark: {
       type: options.template,
       auth: 'none',
       baseUrl: options.baseUrl,
@@ -644,7 +644,7 @@ export default defineConfig({
 function generateScrapeReadme(name: string, options: CreateOptions): string {
   return `# @idiomark/adapter-${name} (Web Scraper)
 
-${options.description || `${name} web scraper adapter for PCP Protocol`}
+${options.description || `${name} web scraper adapter for Idiomark`}
 
 ## Features
 

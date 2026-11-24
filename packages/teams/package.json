@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/teams",
   "version": "1.0.0",
-  "description": "PCP Teams API - Access control, RBAC, and team collaboration",
+  "description": "Idiomark Teams API - Access control, RBAC, and team collaboration",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -57,12 +57,12 @@
     "dist"
   ],
   "keywords": [
-    "pcp",
+    "idiomark",
     "teams",
     "rbac",
     "access-control",
     "collaboration"
   ],
-  "author": "PCP Protocol",
+  "author": "Idiomark",
   "license": "MIT"
 }

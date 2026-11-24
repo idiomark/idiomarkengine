@@ -16,7 +16,7 @@ export async function clone(source: string, options: ExtractOptions = {}): Promi
       extractOptions = {
         ...extractOptions,
         twitter: true,
-        output: extractOptions.output || `${source.slice(1)}.pcp`
+        output: extractOptions.output || `${source.slice(1)}.idiomark`
       }
     } else if (source.startsWith('github:')) {
       // GitHub username
@@ -25,14 +25,14 @@ export async function clone(source: string, options: ExtractOptions = {}): Promi
       extractOptions = {
         ...extractOptions,
         github: true,
-        output: extractOptions.output || `${username}.pcp`
+        output: extractOptions.output || `${username}.idiomark`
       }
     } else if (source.startsWith('http://') || source.startsWith('https://')) {
       spinner.fail('URL extraction not yet implemented')
       console.log(chalk.yellow('URL scraping coming soon!'))
       console.log(chalk.gray('For now, use @username or github:username'))
       return
-    } else if (source.endsWith('.pcp')) {
+    } else if (source.endsWith('.idiomark')) {
       spinner.fail('File cloning not yet implemented')
       console.log(chalk.yellow('File copying coming soon!'))
       return

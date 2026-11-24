@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
   "lastUpdated": "2026-02-17T00:00:00Z",
-  "description": "Official registry of certified PCP Protocol implementations",
+  "description": "Official registry of certified Idiomark implementations",
   "implementations": [
     {
-      "id": "pcp-typescript",
-      "name": "PCP TypeScript SDK",
+      "id": "idiomark-typescript",
+      "name": "Idiomark TypeScript SDK",
       "language": "typescript",
-      "repository": "https://github.com/pcp-protocol/pcp-protocol",
+      "repository": "https://github.com/idiomark/idiomarkengine",
       "package": "@idiomark/core",
       "certification": {
         "level": "official",
@@ -17,8 +17,8 @@
         "vectorsTotal": 10
       },
       "maintainer": {
-        "name": "PCP Protocol Team",
-        "contact": "https://github.com/pcp-protocol"
+        "name": "Idiomark Team",
+        "contact": "https://github.com/idiomark/idiomarkengine"
       }
     }
   ],

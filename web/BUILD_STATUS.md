@@ -1,8 +1,8 @@
-# PCP Web Dashboard - Build Status
+# Idiomark Web Dashboard - Build Status
 
 ## Current State
 
-The web dashboard is **nearly complete** but cannot build yet because it depends on the `@pcp/core` workspace package which needs to be implemented.
+The web dashboard is **nearly complete** but cannot build yet because it depends on the `@idiomark/core` workspace package which needs to be implemented.
 
 ## Completed Components
 
@@ -15,25 +15,25 @@ The web dashboard is **nearly complete** but cannot build yet because it depends
 ### UI Components
 - [x] Button, Input, Card, Badge, Progress (shadcn/ui)
 - [x] Navigation component
-- [x] PCP-specific visualization components
+- [x] Idiomark-specific visualization components
 
-### PCP Components
+### Idiomark Components
 - [x] `VoiceRadarChart` - Canvas-based radar chart for voice metrics
 - [x] `DomainBarChart` - Horizontal bar chart for expertise domains
 - [x] `ValuesWordCloud` - Sentiment-colored tag cloud
 - [x] `KnowledgeGraph` - Network graph visualization
-- [x] `PCPPreview` - JSON tree viewer
-- [x] `PCPCard` - Compact profile summary card
+- [x] `IdiomarkPreview` - JSON tree viewer
+- [x] `IdiomarkCard` - Compact profile summary card
 
 ### Libraries
 - [x] `lib/api.ts` - API client with mock responses
-- [x] `lib/pcp.ts` - TypeScript types for PCP v1.0.0
+- [x] `lib/idiomark.ts` - TypeScript types for Idiomark v1.0.0
 - [x] `lib/utils.ts` - Utility functions
 - [x] `lib/job-storage.ts` - In-memory job storage
 - [x] `lib/oauth-config.ts` - OAuth configuration
 
 ### API Routes
-- [x] `POST /api/extract` - Extraction endpoint (needs @pcp/core)
+- [x] `POST /api/extract` - Extraction endpoint (needs @idiomark/core)
 - [x] `GET /api/jobs/[jobId]` - Job status polling
 - [x] `POST /api/oauth/twitter` - Twitter OAuth initiation
 - [x] `POST /api/oauth/github` - GitHub OAuth initiation
@@ -41,12 +41,12 @@ The web dashboard is **nearly complete** but cannot build yet because it depends
 
 ## Missing Dependencies
 
-### @pcp/core Package
-The dashboard expects a workspace package `@pcp/core` with a `PCPExtractor` class:
+### @idiomark/core Package
+The dashboard expects a workspace package `@idiomark/core` with a `IdiomarkExtractor` class:
 
 ```typescript
 // Expected interface
-class PCPExtractor {
+class IdiomarkExtractor {
   constructor(options: {
     sources: string[]
     sampleSize: number
@@ -54,18 +54,18 @@ class PCPExtractor {
   })
 
   async extract(): Promise<{
-    file: PCPFile
+    file: IdiomarkFile
   }>
 }
 ```
 
 **To fix the build error, you need to:**
 
-1. Create the `@pcp/core` package in the monorepo
-2. Implement the `PCPExtractor` class with the interface above
+1. Create the `@idiomark/core` package in the monorepo
+2. Implement the `IdiomarkExtractor` class with the interface above
 3. Add the package to `pnpm-workspace.yaml`
 
-## Building Without @pcp/core
+## Building Without @idiomark/core
 
 For development and testing, you can:
 
@@ -73,14 +73,14 @@ For development and testing, you can:
 Create `packages/core/src/index.ts`:
 
 ```typescript
-export class PCPExtractor {
+export class IdiomarkExtractor {
   constructor(options: any) {}
 
   async extract() {
-    // Return mock PCP file
+    // Return mock Idiomark file
     return {
       file: {
-        pcp: '1.0.0',
+        idiomark: '1.0.0',
         id: 'mock_' + Date.now(),
         created: new Date().toISOString(),
         updated: new Date().toISOString(),
@@ -93,14 +93,14 @@ export class PCPExtractor {
 ```
 
 ### Option 2: Remove Extractor Dependency
-Temporarily modify API routes to not use `@pcp/core` and return mock data directly.
+Temporarily modify API routes to not use `@idiomark/core` and return mock data directly.
 
 ## Running the Dashboard
 
-Once `@pcp/core` is available:
+Once `@idiomark/core` is available:
 
 ```bash
-cd E:/dev/projects/pcp-protocol/web
+cd E:/dev/projects/idiomark/web
 pnpm install
 pnpm dev
 ```
@@ -113,7 +113,7 @@ Visit `http://localhost:3000` to see:
 
 ## Next Steps
 
-1. **Implement @pcp/core** - Create the core extraction library
+1. **Implement @idiomark/core** - Create the core extraction library
 2. **Add OAuth callbacks** - Implement Twitter and GitHub OAuth callback handlers
 3. **Persistent job storage** - Replace in-memory storage with Redis or database
 4. **Add tests** - Write unit and integration tests

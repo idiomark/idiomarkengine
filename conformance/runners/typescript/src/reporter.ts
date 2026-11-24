@@ -39,7 +39,7 @@ export function formatJson(result: RunResult): string {
 export function formatJUnit(result: RunResult): string {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    `<testsuite name="pcp-conformance" tests="${result.passed + result.failed}" failures="${result.failed}" time="${result.duration / 1000}">`
+    `<testsuite name="idiomark-conformance" tests="${result.passed + result.failed}" failures="${result.failed}" time="${result.duration / 1000}">`
   ]
 
   for (const test of result.results) {
@@ -95,7 +95,7 @@ export function formatSummary(result: RunResult): string {
   const lines: string[] = []
 
   lines.push('═'.repeat(60))
-  lines.push('  PCP Conformance Test Results')
+  lines.push('  Idiomark Conformance Test Results')
   lines.push('═'.repeat(60))
   lines.push('')
 

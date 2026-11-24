@@ -28,9 +28,9 @@ export default function RigorPage() {
       label: 'Research Foundation',
       stats: `${totalPapers} papers · ${totalPages} pages`,
       items: [
-        { label: "PCP v1.0 Whitepaper", value: "45 pages" },
-        { label: "PCP v2.0 Vision", value: "60 pages" },
-        { label: "PCP-Fun Specification", value: "35 pages" },
+        { label: "Idiomark v1.0 Whitepaper", value: "45 pages" },
+        { label: "Idiomark v2.0 Vision", value: "60 pages" },
+        { label: "Idiomark-Fun Specification", value: "35 pages" },
         { label: "PEP Extensions", value: "4 formal specs" },
       ]
     },
@@ -48,7 +48,7 @@ export default function RigorPage() {
       id: 'peer-review',
       icon: Scale,
       label: 'Governance',
-      stats: 'IRB Protocol PCP-AUTH-2026-001',
+      stats: 'IRB Protocol Idiomark-AUTH-2026-001',
       items: [
         { label: "IRB Application", value: "85 pages" },
         { label: "PEP Governance", value: "Draft → Final → Active" },
@@ -305,7 +305,7 @@ export default function RigorPage() {
               </div>
 
               <div className="font-mono text-[10px] tracking-[0.15em] text-muted-foreground/50 uppercase">
-                IRB Protocol PCP-AUTH-2026-001
+                IRB Protocol Idiomark-AUTH-2026-001
               </div>
             </div>
           </div>

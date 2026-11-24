@@ -1,5 +1,5 @@
 /**
- * PCP Version History API Routes
+ * Idiomark Version History API Routes
  *
  * Next.js API routes for version control operations
  */
@@ -15,7 +15,7 @@ import { NextRequest, NextResponse } from 'next/server'
  */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   return NextResponse.json({
-    message: 'PCP Version History API',
+    message: 'Idiomark Version History API',
     endpoints: [
       'GET /api/versions/:fileId',
       'GET /api/versions/:fileId/:sha',
@@ -82,7 +82,7 @@ export async function GET_sha(request: NextRequest, { params }: { params: { file
       sha: params.sha,
       shortSha: params.sha.substring(0, 7),
       message: 'Mock commit message',
-      author: { name: 'System', email: 'system@pcp.protocol' },
+      author: { name: 'System', email: 'system@idiomark.protocol' },
       timestamp: new Date().toISOString(),
       file: {
         id: params.fileId,

@@ -1,8 +1,8 @@
 /**
- * GitHub Adapter for PCP
+ * GitHub Adapter for Idiomark
  *
  * Fetches user data, commits, issues, PRs, discussions, and comments from GitHub
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {
@@ -607,7 +607,7 @@ export class GitHubAdapter implements PlatformAdapter {
 
     const headers: Record<string, string> = {
       'Accept': 'application/vnd.github.v3+json',
-      'User-Agent': 'pcp-protocol-github-adapter'
+      'User-Agent': 'idiomark-github-adapter'
     }
 
     if (this.auth.token) {

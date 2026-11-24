@@ -1,19 +1,19 @@
 // src/converters/custom-instructions.ts
 
-import type { PCPProfile, VoiceProfile } from '../types/profile'
+import type { IdiomarkProfile, VoiceProfile } from '../types/profile'
 import type { Platform } from '../types/platform'
 import { PLATFORM_CONFIGS } from '../types/platform'
 
 /**
- * Convert a PCP profile to platform-specific custom instructions.
+ * Convert a Idiomark profile to platform-specific custom instructions.
  *
- * @param profile - The PCP profile to convert
+ * @param profile - The Idiomark profile to convert
  * @param platform - The target platform
  * @param splitFields - For ChatGPT, whether to return split fields [aboutYou, howToRespond]
  * @returns Single string for most platforms, or array of strings for split ChatGPT instructions
  */
-export function pcpToCustomInstructions(
-  profile: PCPProfile,
+export function idiomarkToCustomInstructions(
+  profile: IdiomarkProfile,
   platform: Platform,
   splitFields: boolean = false
 ): string | string[] {
@@ -47,7 +47,7 @@ export function pcpToCustomInstructions(
 /**
  * Build the "About You" section from domains and knowledge topics.
  */
-function buildAboutYouSection(personality: PCPProfile['personality']): string {
+function buildAboutYouSection(personality: IdiomarkProfile['personality']): string {
   const { domains, knowledge } = personality
   const parts: string[] = []
 
@@ -94,7 +94,7 @@ function buildAboutYouSection(personality: PCPProfile['personality']): string {
 /**
  * Build the "How to Respond" section from voice, patterns, and values.
  */
-function buildHowToRespondSection(personality: PCPProfile['personality']): string {
+function buildHowToRespondSection(personality: IdiomarkProfile['personality']): string {
   const { voice, patterns, values } = personality
   const parts: string[] = []
 

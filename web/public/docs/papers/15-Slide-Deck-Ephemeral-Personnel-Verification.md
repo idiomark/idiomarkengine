@@ -10,7 +10,7 @@
 # Ephemeral Personnel Verification
 ## Zero-Knowledge Identity for the Modern Battlefield
 
-**PCP (Personal Context Protocol)**
+**Idiomark (Personal Context Protocol)**
 
 Data that doesn't exist can't be leaked.
 
@@ -73,7 +73,7 @@ Data that doesn't exist can't be leaked.
 
 ---
 
-## Slide 5: Enter PCP
+## Slide 5: Enter Idiomark
 
 # Ephemeral, User-Controlled Identity
 
@@ -114,9 +114,9 @@ Data that doesn't exist can't be leaked.
 
 ## Slide 7: The Comparison
 
-# Traditional vs. PCP
+# Traditional vs. Idiomark
 
-| Aspect | Traditional | PCP |
+| Aspect | Traditional | Idiomark |
 |--------|-------------|-----|
 | **Data Storage** | Centralized database | User-held wallet |
 | **Verification** | Database query | ZK proof verification |
@@ -156,7 +156,7 @@ Data that doesn't exist can't be leaked.
 - Self-destructing chips in **10 seconds**
 - PARC/Xerox demonstrated working prototypes
 
-**PCP is VAPR for data.**
+**Idiomark is VAPR for data.**
 
 We're applying the same principle to personnel identity.
 
@@ -168,7 +168,7 @@ We're applying the same principle to personnel identity.
 
 ### DoD Zero Trust Strategy (2022) — 7 Pillars
 
-| Pillar | Current Implementation | PCP Enhancement |
+| Pillar | Current Implementation | Idiomark Enhancement |
 |--------|------------------------|-----------------|
 | User | MFA, CAC/PIV | ZK proofs replace physical tokens |
 | Device | EDR, certificates | Self-sovereign device identity |
@@ -182,7 +182,7 @@ We're applying the same principle to personnel identity.
 
 ## Slide 11: Use Cases
 
-# Where PCP Changes Everything
+# Where Idiomark Changes Everything
 
 ### 1. Contractor Access Control
 Verify clearances without holding CUI. No NIST 800-171 burden for personnel data.
@@ -245,7 +245,7 @@ Personnel can prove clearance without revealing identity, without creating persi
 | **Afghanistan Lessons** | 2021-2024 | OPSEC failures analyzed |
 | **SSI Production Maturity** | 2021-2024 | National IDs proven |
 
-**DoD is spending billions on Zero Trust. PCP completes the strategy.**
+**DoD is spending billions on Zero Trust. Idiomark completes the strategy.**
 
 ---
 
@@ -259,7 +259,7 @@ The Taliban got our biometric databases because we stored them.
 
 **What if we could verify identities without storing anything?**
 
-### PCP: Verification without custody.
+### Idiomark: Verification without custody.
 
 ---
 
@@ -283,7 +283,7 @@ The Taliban got our biometric databases because we stored them.
 - "Imagine being breached and having to explain why you held data you didn't need"
 - AMTEC and MAG are recent (2025) — this is happening NOW
 
-### Slide 5 (Enter PCP)
+### Slide 5 (Enter Idiomark)
 - Three principles are the foundation
 - Read each deliberately
 - Emphasize: "Cryptographic verification, NOT database queries"
@@ -306,7 +306,7 @@ The Taliban got our biometric databases because we stored them.
 ### Slide 9 (DARPA Precedent)
 - "$3.45M" — credible program
 - "10 seconds" — technically impressive
-- "PCP is VAPR for data" — the memorable line
+- "Idiomark is VAPR for data" — the memorable line
 
 ### Slide 10 (Zero Trust)
 - Walk through the pillars

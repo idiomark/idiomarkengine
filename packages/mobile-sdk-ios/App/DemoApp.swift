@@ -1,7 +1,7 @@
 /**
- * PCP Demo App
+ * Idiomark Demo App
  *
- * Demonstrates the PCP SDK functionality
+ * Demonstrates the Idiomark SDK functionality
  * Shows profile management, personality injection, and cloud sync
  */
 
@@ -11,8 +11,8 @@ import Combine
 // MARK: - Demo App Entry Point
 
 @main
-struct PCPDemoApp: App {
-    @StateObject private var sdk = PCPSDK.shared
+struct IdiomarkDemoApp: App {
+    @StateObject private var sdk = IdiomarkSDK.shared
 
     var body: some Scene {
         WindowGroup {
@@ -28,9 +28,9 @@ struct PCPDemoApp: App {
 // MARK: - Main Content View
 
 struct ContentView: View {
-    @StateObject private var profileManager = PCPProfileManager()
-    @StateObject private var cloudSync = PCPCloudSync()
-    @StateObject private var keychain = PCPKeychainService.default
+    @StateObject private var profileManager = IdiomarkProfileManager()
+    @StateObject private var cloudSync = IdiomarkCloudSync()
+    @StateObject private var keychain = IdiomarkKeychainService.default
 
     @State private var selectedTab: DemoTab = .profiles
     @State private var showingAddProfile = false
@@ -81,14 +81,14 @@ enum DemoTab: String, CaseIterable {
 // MARK: - Profiles View
 
 struct ProfilesView: View {
-    @EnvironmentObject var profileManager: PCPProfileManager
-    @EnvironmentObject var cloudSync: PCPCloudSync
+    @EnvironmentObject var profileManager: IdiomarkProfileManager
+    @EnvironmentObject var cloudSync: IdiomarkCloudSync
 
     @State private var searchText = ""
-    @State private var showingProfileDetail: PCPProfile?
+    @State private var showingProfileDetail: IdiomarkProfile?
     @State private var showingImporter = false
 
-    private var filteredProfiles: [PCPProfile] {
+    private var filteredProfiles: [IdiomarkProfile] {
         if searchText.isEmpty {
             return profileManager.profiles
         }
@@ -189,14 +189,14 @@ struct ProfilesView: View {
         }
     }
 
-    private func createSamplePersonalityProfile() -> PCPProfile {
-        return PCPProfile(
-            pcp: "1.0.0",
+    private func createSamplePersonalityProfile() -> IdiomarkProfile {
+        return IdiomarkProfile(
+            idiomark: "1.0.0",
             id: UUID().uuidString,
             created: Date(),
             updated: Date(),
-            metadata: PCPMetadata(
-                entity: PCPEntity(
+            metadata: IdiomarkMetadata(
+                entity: IdiomarkEntity(
                     name: "Demo User",
                     type: .human,
                     sources: ["manual"]
@@ -255,10 +255,10 @@ struct ProfilesView: View {
                     Value(name: "Collaboration", sentiment: .positive, confidence: 0.8)
                 ],
                 knowledge: Knowledge(
-                    frequentTerms: ["Swift", "iOS", "SwiftUI", "PCP"],
+                    frequentTerms: ["Swift", "iOS", "SwiftUI", "Idiomark"],
                     mentions: MentionCollection(
                         people: ["Apple", "Tim Cook"],
-                        projects: ["PCP SDK"],
+                        projects: ["Idiomark SDK"],
                         organizations: ["Apple", "GitHub"]
                     ),
                     topics: TopicCollection(
@@ -274,7 +274,7 @@ struct ProfilesView: View {
 // MARK: - Profile Row
 
 struct ProfileRow: View {
-    let profile: PCPProfile
+    let profile: IdiomarkProfile
 
     var body: some View {
         HStack(spacing: 12) {
@@ -340,9 +340,9 @@ struct ProfileRow: View {
 
 struct ProfileDetailView: View {
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var profileManager: PCPProfileManager
+    @EnvironmentObject var profileManager: IdiomarkProfileManager
 
-    let profile: PCPProfile
+    let profile: IdiomarkProfile
 
     var body: some View {
         NavigationView {
@@ -622,14 +622,14 @@ struct ProgressRow: View {
 // MARK: - Inject View
 
 struct InjectView: View {
-    @EnvironmentObject var profileManager: PCPProfileManager
+    @EnvironmentObject var profileManager: IdiomarkProfileManager
 
     @State private var inputText = ""
     @State private var selectedProfileId: String?
     @State private var injectedText = ""
-    @State private var injectionConfig = PCPInjectorConfig.default
+    @State private var injectionConfig = IdiomarkInjectorConfig.default
 
-    private var activeProfile: PCPProfile? {
+    private var activeProfile: IdiomarkProfile? {
         guard let id = selectedProfileId ?? profileManager.activeProfileId else {
             return nil
         }
@@ -672,9 +672,9 @@ struct InjectView: View {
 
                 Section("Injection") {
                     Picker("Strength", selection: $injectionConfig) {
-                        Text("Subtle").tag(PCPInjectorConfig.subtle)
-                        Text("Normal").tag(PCPInjectorConfig.default)
-                        Text("Strong").tag(PCPInjectorConfig.strong)
+                        Text("Subtle").tag(IdiomarkInjectorConfig.subtle)
+                        Text("Normal").tag(IdiomarkInjectorConfig.default)
+                        Text("Strong").tag(IdiomarkInjectorConfig.strong)
                     }
                     .pickerStyle(.segmented)
                 }
@@ -706,7 +706,7 @@ struct InjectView: View {
             return
         }
 
-        let injector = PCPInjector(personality: personality, config: injectionConfig)
+        let injector = IdiomarkInjector(personality: personality, config: injectionConfig)
         injectedText = injector.inject(into: inputText)
     }
 }
@@ -714,9 +714,9 @@ struct InjectView: View {
 // MARK: - Sync View
 
 struct SyncView: View {
-    @EnvironmentObject var cloudSync: PCPCloudSync
-    @EnvironmentObject var profileManager: PCPProfileManager
-    @EnvironmentObject var keychain: PCPKeychainService
+    @EnvironmentObject var cloudSync: IdiomarkCloudSync
+    @EnvironmentObject var profileManager: IdiomarkProfileManager
+    @EnvironmentObject var keychain: IdiomarkKeychainService
 
     @State private var email = ""
     @State private var password = ""
@@ -855,8 +855,8 @@ struct SyncView: View {
 // MARK: - Debug View
 
 struct DebugView: View {
-    @EnvironmentObject var profileManager: PCPProfileManager
-    @EnvironmentObject var cloudSync: PCPCloudSync
+    @EnvironmentObject var profileManager: IdiomarkProfileManager
+    @EnvironmentObject var cloudSync: IdiomarkCloudSync
 
     var body: some View {
         List {
@@ -934,7 +934,7 @@ struct DebugView: View {
 // MARK: - Settings View
 
 struct SettingsView: View {
-    @EnvironmentObject var keychain: PCPKeychainService
+    @EnvironmentObject var keychain: IdiomarkKeychainService
 
     @AppStorage("enableEncryption") private var enableEncryption = true
     @AppStorage("autoSync") private var autoSync = true
@@ -985,8 +985,8 @@ struct SettingsView: View {
                             .foregroundColor(.secondary)
                     }
 
-                    Link("Privacy Policy", destination: URL(string: "https://pcp.protocol/privacy")!)
-                    Link("Terms of Service", destination: URL(string: "https://pcp.protocol/terms")!)
+                    Link("Privacy Policy", destination: URL(string: "https://idiomark.protocol/privacy")!)
+                    Link("Terms of Service", destination: URL(string: "https://idiomark.protocol/terms")!)
                 }
             }
             .navigationTitle("Settings")
@@ -1006,7 +1006,7 @@ extension ValueSentiment: CustomStringConvertible {
     }
 }
 
-extension PCPKeychainService.BiometricType: CustomStringConvertible {
+extension IdiomarkKeychainService.BiometricType: CustomStringConvertible {
     public var description: String {
         switch self {
         case .faceID: return "Face ID"

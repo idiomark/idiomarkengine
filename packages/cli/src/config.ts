@@ -1,8 +1,8 @@
 /**
- * PCP CLI Configuration Management
+ * Idiomark CLI Configuration Management
  *
- * Handles loading, saving, and managing configuration stored in ~/.pcprc
- * or a custom path specified via PCP_CONFIG_PATH environment variable.
+ * Handles loading, saving, and managing configuration stored in ~/.idiomarkrc
+ * or a custom path specified via IDIOMARK_CONFIG_PATH environment variable.
  *
  * Config structure:
  * {
@@ -13,7 +13,7 @@
  *   "defaults": {
  *     "provider": "anthropic",
  *     "model": "claude-3-5-sonnet-latest",
- *     "output": "personality.pcp"
+ *     "output": "personality.idiomark"
  *   }
  * }
  */
@@ -21,30 +21,30 @@
 import * as fs from 'fs'
 import * as path from 'path'
 import * as os from 'os'
-import type { PCPConfig, APIProvider } from './types'
+import type { IdiomarkConfig, APIProvider } from './types'
 
 /**
  * Get the path to the config file
- * Respects PCP_CONFIG_PATH environment variable
+ * Respects IDIOMARK_CONFIG_PATH environment variable
  */
 export function getConfigPath(): string {
-  const envPath = process.env.PCP_CONFIG_PATH
+  const envPath = process.env.IDIOMARK_CONFIG_PATH
   if (envPath) {
     return path.resolve(envPath)
   }
-  return path.join(os.homedir(), '.pcprc')
+  return path.join(os.homedir(), '.idiomarkrc')
 }
 
 /**
  * Get the default configuration
  */
-export function getDefaultConfig(): PCPConfig {
+export function getDefaultConfig(): IdiomarkConfig {
   return {
     apiKey: {},
     defaults: {
       provider: 'anthropic',
       model: 'claude-3-5-sonnet-latest',
-      output: 'personality.pcp'
+      output: 'personality.idiomark'
     }
   }
 }
@@ -53,7 +53,7 @@ export function getDefaultConfig(): PCPConfig {
  * Load configuration from file
  * Creates default config if file doesn't exist
  */
-export function loadConfig(): PCPConfig {
+export function loadConfig(): IdiomarkConfig {
   const configPath = getConfigPath()
 
   try {
@@ -65,7 +65,7 @@ export function loadConfig(): PCPConfig {
     }
 
     const content = fs.readFileSync(configPath, 'utf-8')
-    const config = JSON.parse(content) as PCPConfig
+    const config = JSON.parse(content) as IdiomarkConfig
 
     // Merge with defaults to ensure all fields exist
     return {
@@ -90,7 +90,7 @@ export function loadConfig(): PCPConfig {
 /**
  * Save configuration to file
  */
-export function saveConfig(config: PCPConfig): void {
+export function saveConfig(config: IdiomarkConfig): void {
   const configPath = getConfigPath()
   const configDir = path.dirname(configPath)
 
@@ -152,9 +152,9 @@ export function setApiKey(provider: APIProvider, key: string): void {
  * @param key - The default key to get
  * @returns The default value or undefined
  */
-export function getDefault<K extends keyof PCPConfig['defaults']>(
+export function getDefault<K extends keyof IdiomarkConfig['defaults']>(
   key: K
-): PCPConfig['defaults'][K] | undefined {
+): IdiomarkConfig['defaults'][K] | undefined {
   const config = loadConfig()
   return config.defaults?.[key]
 }
@@ -165,9 +165,9 @@ export function getDefault<K extends keyof PCPConfig['defaults']>(
  * @param key - The default key to set
  * @param value - The value to set
  */
-export function setDefault<K extends keyof PCPConfig['defaults']>(
+export function setDefault<K extends keyof IdiomarkConfig['defaults']>(
   key: K,
-  value: PCPConfig['defaults'][K]
+  value: IdiomarkConfig['defaults'][K]
 ): void {
   const config = loadConfig()
   if (!config.defaults) {

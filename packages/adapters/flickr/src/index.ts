@@ -1,8 +1,8 @@
 /**
- * Flickr Adapter for PCP
+ * Flickr Adapter for Idiomark
  *
  * Fetches photos, comments, photostreams, and user data from Flickr
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  *
  * Flickr API Documentation: https://www.flickr.com/services/api/
  * Rate Limits: 3600 calls per hour (authenticated)
@@ -761,7 +761,7 @@ export class FlickrAdapter implements PlatformAdapter {
     const url = `${this.baseURL}?${queryParams.toString()}`
 
     const headers: Record<string, string> = {
-      'User-Agent': 'pcp-protocol-flickr-adapter/1.0',
+      'User-Agent': 'idiomark-flickr-adapter/1.0',
       'Accept': 'application/json'
     }
 

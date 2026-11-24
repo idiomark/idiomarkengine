@@ -1,10 +1,10 @@
 // src/content-scripts/chatgpt.ts
 // Content script for ChatGPT personality injection
 
-import type { PCPProfile } from '../types/profile'
+import type { IdiomarkProfile } from '../types/profile'
 
 // Message types for runtime communication
-export type InjectorMessage = { type: 'PCP_INJECT'; profile: PCPProfile }
+export type InjectorMessage = { type: 'IDIOMARK_INJECT'; profile: IdiomarkProfile }
 
 // Injection result interface
 interface InjectionResult {
@@ -13,15 +13,15 @@ interface InjectionResult {
   step: 'how_to_respond'
 }
 
-console.log('[PCP Injector] ChatGPT content script loaded')
+console.log('[Idiomark Injector] ChatGPT content script loaded')
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.type === 'PCP_INJECT') {
+  if (message.type === 'IDIOMARK_INJECT') {
     // Validate message.profile exists before passing to handleInject
     if (!message.profile) {
       sendResponse({
         success: false,
-        error: 'Missing profile in PCP_INJECT message'
+        error: 'Missing profile in IDIOMARK_INJECT message'
       })
       return
     }
@@ -39,12 +39,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 })
 
-async function handleInject(profile: PCPProfile): Promise<string> {
+async function handleInject(profile: IdiomarkProfile): Promise<string> {
   try {
-    const { pcpToCustomInstructions } = await import('../converters/custom-instructions')
+    const { idiomarkToCustomInstructions } = await import('../converters/custom-instructions')
 
     // Generate ChatGPT-specific format (split into two fields)
-    const instructions = pcpToCustomInstructions(profile, 'chatgpt', true)
+    const instructions = idiomarkToCustomInstructions(profile, 'chatgpt', true)
 
     // Validate result is array with exactly 2 elements before destructuring
     if (!Array.isArray(instructions) || instructions.length !== 2) {

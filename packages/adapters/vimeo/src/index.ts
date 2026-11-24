@@ -1,8 +1,8 @@
 /**
- * Vimeo Adapter for PCP
+ * Vimeo Adapter for Idiomark
  *
  * Fetches videos, comments, and likes from Vimeo
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -348,7 +348,7 @@ export class VimeoAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: VimeoFetchOptions = {}): Promise<VimeoAdapterOutput> {
     const content = await this.fetchData(options)

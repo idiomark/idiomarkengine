@@ -1,8 +1,8 @@
 /**
- * Slack Adapter for PCP
+ * Slack Adapter for Idiomark
  *
  * Fetches user messages, reactions, threads, and channel activity from Slack
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  *
  * Features:
  * - Web API integration with bot token authentication
@@ -221,10 +221,10 @@ export class SlackAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize raw Slack content to standard PCP format
+   * Normalize raw Slack content to standard Idiomark format
    *
    * @param raw - Raw content from Slack
-   * @returns NormalizedContent - Normalized content in PCP format
+   * @returns NormalizedContent - Normalized content in Idiomark format
    */
   normalize(raw: RawContent): NormalizedContent {
     const normalized: NormalizedContent = {
@@ -860,7 +860,7 @@ export class SlackAdapter implements PlatformAdapter {
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.auth.botToken}`,
       'Content-Type': 'application/x-www-form-urlencoded',
-      'User-Agent': 'pcp-protocol-slack-adapter/1.0'
+      'User-Agent': 'idiomark-slack-adapter/1.0'
     }
 
     try {

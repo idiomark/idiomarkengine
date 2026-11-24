@@ -8,7 +8,7 @@ created: "2026-02-18"
 
 # Abstract
 
-This PCIP defines the security model for PCP Protocol, including threat analysis, security guarantees, privacy properties, and trust assumptions. It provides guidance for implementers on security best practices and user protection.
+This PCIP defines the security model for Idiomark, including threat analysis, security guarantees, privacy properties, and trust assumptions. It provides guidance for implementers on security best practices and user protection.
 
 # Motivation
 
@@ -66,19 +66,19 @@ Attacker steals OAuth token → Extracts personality → Creates clone
 
 #### Scenario 2: File Tampering
 ```
-Attacker modifies .pcp file → Changes personality values → User misrepresented
+Attacker modifies .idiomark file → Changes personality values → User misrepresented
 ```
 **Mitigation:** Cryptographic signatures, integrity checks
 
 #### Scenario 3: Impersonation
 ```
-Attacker copies .pcp file → Uses with AI services → Acts as victim
+Attacker copies .idiomark file → Uses with AI services → Acts as victim
 ```
 **Mitigation:** Proof of identity binding, challenge-response
 
 #### Scenario 4: Data Exfiltration
 ```
-Malicious app requests .pcp → Sends to attacker server → Privacy violated
+Malicious app requests .idiomark → Sends to attacker server → Privacy violated
 ```
 **Mitigation:** User consent per access, audit logs, revocation
 
@@ -109,7 +109,7 @@ Malicious app requests .pcp → Sends to attacker server → Privacy violated
 
 **Verification:**
 ```typescript
-function verifyFile(file: PCPFile, publicKey: string): boolean {
+function verifyFile(file: IdiomarkFile, publicKey: string): boolean {
   const hash = sha256(JSON.stringify(file.personality));
   return verifySignature(file.signature, hash, publicKey);
 }
@@ -215,7 +215,7 @@ function verifyFile(file: PCPFile, publicKey: string): boolean {
 ┌─────────────────────────────────────────────┐
 │              TRUSTED ZONE                   │
 │  ┌─────────┐  ┌─────────┐  ┌─────────┐    │
-│  │  User   │  │  .pcp   │  │  Keys   │    │
+│  │  User   │  │  .idiomark   │  │  Keys   │    │
 │  │ Device  │  │  File   │  │         │    │
 │  └─────────┘  └─────────┘  └─────────┘    │
 │                                             │
@@ -326,7 +326,7 @@ const keyPair = ed25519.generateKeyPair();
 
 ### Reporting
 
-Email: security@pcp.sh
+Email: security@docs.idiomark.org
 
 ### Response Timeline
 
@@ -358,7 +358,7 @@ Email: security@pcp.sh
 
 ### Future Regulations
 
-PCP's user-owned model is designed to be regulation-agnostic:
+Idiomark's user-owned model is designed to be regulation-agnostic:
 - User controls data
 - User grants access
 - User can revoke
@@ -432,13 +432,13 @@ describe('Security', () => {
 
 ```typescript
 it('should require consent for extraction', async () => {
-  const extractor = new PCPExtractor();
+  const extractor = new IdiomarkExtractor();
   await expect(extractor.extract({ source: 'twitter' }))
     .rejects.toThrow('Consent required');
 });
 
 it('should log consent', async () => {
-  const extractor = new PCPExtractor();
+  const extractor = new IdiomarkExtractor();
   await extractor.extract({ source: 'twitter', consent: true });
   const log = await extractor.getConsentLog();
   expect(log).toContainEqual(expect.objectContaining({
@@ -470,4 +470,4 @@ This PCIP is licensed under MIT License.
 
 ---
 
-**Authors:** PCP Protocol Team
+**Authors:** Idiomark Team

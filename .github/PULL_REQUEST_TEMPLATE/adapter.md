@@ -7,7 +7,7 @@ labels: ['adapter', 'enhancement']
 ## Adapter Summary
 
 **Platform**: {PLATFORM_NAME}
-**Adapter Name**: `@pcp/adapter-{platform}`
+**Adapter Name**: `@idiomark/adapter-{platform}`
 **Issue**: #{issue_number}
 **Authentication**: {OAuth 2.0 / API Key / Bearer Token / None}
 **Data Types**: {posts, comments, reactions, etc.}
@@ -52,7 +52,7 @@ labels: ['adapter', 'enhancement']
 ## Example Usage
 
 ```typescript
-import { {Platform}Adapter } from '@pcp/adapter-{platform}'
+import { {Platform}Adapter } from '@idiomark/adapter-{platform}'
 
 const adapter = new {Platform}Adapter({
   {credential1}: process.env.{PLATFORM}_{CREDENTIAL_1},
@@ -98,10 +98,10 @@ const normalized = posts.map(post => adapter.normalize(post))
 
 ```bash
 # Run tests
-pnpm test --filter @pcp/adapter-{platform}
+pnpm test --filter @idiomark/adapter-{platform}
 
 # Run tests with coverage
-pnpm test:coverage --filter @pcp/adapter-{platform}
+pnpm test:coverage --filter @idiomark/adapter-{platform}
 
 # Validate adapter
 pnpm adapter validate {platform}

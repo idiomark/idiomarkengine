@@ -1,12 +1,12 @@
-# PCP Test Environment Deployment Guide
+# Idiomark Test Environment Deployment Guide
 
-> Deploy PCP DNS Resolver to a separate test machine
+> Deploy Idiomark DNS Resolver to a separate test machine
 
 ## Overview
 
-This guide sets up a complete PCP test environment on a separate machine with:
-- **DNS Server** (PowerDNS/Bind9) — Handles pcp.cloud zone
-- **PCP Orchestrator** — API server for claims and consent
+This guide sets up a complete Idiomark test environment on a separate machine with:
+- **DNS Server** (PowerDNS/Bind9) — Handles idiomark.cloud zone
+- **Idiomark Orchestrator** — API server for claims and consent
 - **Edge Function** — Cloudflared for local edge simulation
 - **Storage** — MinIO for S3-compatible storage
 - **Monitoring** — Prometheus + Grafana dashboards
@@ -29,8 +29,8 @@ This guide sets up a complete PCP test environment on a separate machine with:
 
 ```bash
 # 1. Clone repository on test machine
-git clone <your-repo> pcp-test
-cd pcp-test/packages/dns-resolver
+git clone <your-repo> idiomark-test
+cd idiomark-test/packages/dns-resolver
 
 # 2. Configure environment
 cp .env.example .env
@@ -58,7 +58,7 @@ open http://localhost:3000  # Grafana
 │                        TEST MACHINE                                     │
 │                                                                          │
 │  ┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐       │
-│  │  PowerDNS       │   │  PCP            │   │  MinIO          │       │
+│  │  PowerDNS       │   │  Idiomark            │   │  MinIO          │       │
 │  │  (port 53)      │──▶│  Orchestrator   │   │  (port 9000)    │       │
 │  │                 │   │  (port 3001)    │   │                 │       │
 │  └─────────────────┘   └─────────────────┘   └─────────────────┘       │
@@ -85,8 +85,8 @@ open http://localhost:3000  # Grafana
 
 | Service | Port | Purpose |
 |---------|------|---------|
-| **PowerDNS** | 53 | DNS server for pcp.cloud zone |
-| **PCP Orchestrator** | 3001 | API for claims and consent |
+| **PowerDNS** | 53 | DNS server for idiomark.cloud zone |
+| **Idiomark Orchestrator** | 3001 | API for claims and consent |
 | **MinIO** | 9000 | S3-compatible storage |
 | **Cloudflared** | 443 | Edge proxy (simulates Cloudflare) |
 | **Prometheus** | 9090 | Metrics collection |
@@ -100,9 +100,9 @@ open http://localhost:3000  # Grafana
 
 ```bash
 # DNS Configuration
-DNS_DOMAIN=pcp.cloud
-DNS_NS1=ns1.pcp.cloud
-DNS_NS2=ns2.pcp.cloud
+DNS_DOMAIN=idiomark.cloud
+DNS_NS1=ns1.idiomark.cloud
+DNS_NS2=ns2.idiomark.cloud
 
 # Orchestrator Configuration
 ORCHESTRATOR_PORT=3001
@@ -111,7 +111,7 @@ ORCHESTRATOR_LOG_LEVEL=debug
 # Storage Configuration
 MINIO_ROOT_USER=minioadmin
 MINIO_ROOT_PASSWORD=minioadmin
-MINIO_BUCKET=pcp-cloud
+MINIO_BUCKET=idiomark-cloud
 
 # Edge Configuration
 EDGE_PORT=443
@@ -159,15 +159,15 @@ nameserver <test-machine-ip>
 
 ```bash
 # Test DNS records
-dig @localhost _pcp._tcp.usr_abc123.pcp.cloud TXT
+dig @localhost _idiomark._tcp.usr_abc123.idiomark.cloud TXT
 
 # Expected output:
-# ; <<>> DiG 9.18.1 <<>> @localhost _pcp._tcp.usr_abc123.pcp.cloud TXT
+# ; <<>> DiG 9.18.1 <<>> @localhost _idiomark._tcp.usr_abc123.idiomark.cloud TXT
 # ...
-# _pcp._tcp.usr_abc123.pcp.cloud. 300 IN TXT "v=pcp1;..."
+# _idiomark._tcp.usr_abc123.idiomark.cloud. 300 IN TXT "v=idiomark1;..."
 
 # Test with nslookup
-nslookup -type=TXT _pcp._tcp.usr_abc123.pcp.cloud localhost
+nslookup -type=TXT _idiomark._tcp.usr_abc123.idiomark.cloud localhost
 ```
 
 ### Test Orchestrator API
@@ -178,8 +178,8 @@ curl http://localhost:3001/health
 
 # Get claims
 curl http://localhost:3001/claims/usr_abc123 \
-  -H "X-PCP-Requester: claude.ai" \
-  -H "X-PCP-Purpose: creative_writing_ai"
+  -H "X-Idiomark-Requester: claude.ai" \
+  -H "X-Idiomark-Purpose: creative_writing_ai"
 
 # Get consent policy
 curl http://localhost:3001/consent/usr_abc123
@@ -238,7 +238,7 @@ docker compose ps pdns
 docker compose logs pdns
 
 # Test DNS directly
-dig @localhost -p 53 pcp.cloud ANY
+dig @localhost -p 53 idiomark.cloud ANY
 ```
 
 ### Orchestrator Not Responding

@@ -27,7 +27,7 @@ const mockStreak = {
 const mockEvents = [
   {
     id: '1',
-    type: 'pcp.created',
+    type: 'idiomark.created',
     crystalType: 'crystal' as const,
     amount: 50n,
     timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),

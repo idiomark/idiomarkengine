@@ -1,5 +1,5 @@
 /**
- * PCP Teams - Invitation System
+ * Idiomark Teams - Invitation System
  *
  * Team member invitations with tokens and expiration
  */

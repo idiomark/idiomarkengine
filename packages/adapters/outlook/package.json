@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-outlook",
   "version": "1.0.0",
-  "description": "Outlook/Microsoft 365 adapter for PCP extraction using Microsoft Graph API",
+  "description": "Outlook/Microsoft 365 adapter for Idiomark extraction using Microsoft Graph API",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {
@@ -23,7 +23,7 @@
     "node": ">=18.0.0"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "outlook",
     "microsoft-365",
     "microsoft-graph",

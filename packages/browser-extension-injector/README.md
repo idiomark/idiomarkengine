@@ -1,13 +1,13 @@
-# @pcp/browser-extension-injector
+# @idiomark/browser-extension-injector
 
 > Inject your personality into every AI platform
 
-A browser extension that enables you to apply PCP (Personality & Character Protocol) profiles across ChatGPT, Claude, and Gemini. Transform how AI assistants respond by injecting custom personalities, voices, and behavioral patterns.
+A browser extension that enables you to apply Idiomark (Personality & Character Protocol) profiles across ChatGPT, Claude, and Gemini. Transform how AI assistants respond by injecting custom personalities, voices, and behavioral patterns.
 
 ## Features
 
 - **Multi-Platform Support**: Works with ChatGPT, Claude, and Gemini
-- **Profile Management**: Import, store, and switch between multiple PCP profiles
+- **Profile Management**: Import, store, and switch between multiple Idiomark profiles
 - **Smart Detection**: Automatically detects the active AI platform
 - **One-Click Injection**: Copy instructions and open settings with a single click
 - **Persistent Storage**: Profiles and selections persist across browser sessions
@@ -27,8 +27,8 @@ A browser extension that enables you to apply PCP (Personality & Character Proto
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-org/pcp-protocol.git
-   cd pcp-protocol/packages/browser-extension-injector
+   git clone https://github.com/your-org/idiomark.git
+   cd idiomark/packages/browser-extension-injector
    ```
 
 2. Install dependencies:
@@ -63,7 +63,7 @@ A browser extension that enables you to apply PCP (Personality & Character Proto
 1. **Import a Profile**
    - Click the extension icon in your browser toolbar
    - Click the "Import" button
-   - Select a `.pcp.json`, `.json`, or `.idiomark` persona file
+   - Select a `.idiomark.json`, `.json`, or `.idiomark` persona file
 
 2. **Select a Platform**
    - Navigate to ChatGPT, Claude, or Gemini
@@ -84,12 +84,12 @@ A sample "Tech Mentor" profile is included for testing:
 
 ```bash
 # Load the sample profile via the extension UI
-# Or find it at: public/sample-profile.pcp.json
+# Or find it at: public/sample-profile.idiomark.json
 ```
 
 ### Profile Structure
 
-PCP profiles follow the [PCP Schema](https://schemas.pcp.fun/v1/profile). A minimal profile includes:
+Idiomark profiles follow the [Idiomark Schema](https://schemas.idiomark.fun/v1/profile). A minimal profile includes:
 
 ```json
 {
@@ -119,13 +119,13 @@ browser-extension-injector/
 ├── src/
 │   ├── background/          # Service worker (background.ts)
 │   ├── content-scripts/     # Platform-specific injectors
-│   ├── converters/          # PCP → platform format converters
+│   ├── converters/          # Idiomark → platform format converters
 │   ├── detectors/           # Platform detection logic
 │   ├── popup/               # Extension popup UI
 │   └── types/               # TypeScript type definitions
 ├── public/
 │   ├── icons/               # Extension icons
-│   └── sample-profile.pcp.json  # Sample profile for testing
+│   └── sample-profile.idiomark.json  # Sample profile for testing
 ├── scripts/
 │   └── generate-icons.js    # Icon generation script
 ├── manifest.json            # Extension manifest
@@ -168,7 +168,7 @@ node scripts/generate-icons.js
    ```typescript
    // Follow the pattern of chatgpt.ts or claude.ts
    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-     if (message.type === 'PCP_INJECT') {
+     if (message.type === 'IDIOMARK_INJECT') {
        handleInject(message.profile)
          .then(result => sendResponse({ success: true, result }))
          .catch(error => sendResponse({ success: false, error }))
@@ -254,7 +254,7 @@ Popup UI → Background Service Worker → Content Script → Platform Settings
 ### Injection not working
 
 - Open DevTools (F12) and check console for errors
-- Verify content script loaded (look for `[PCP Injector]` logs)
+- Verify content script loaded (look for `[Idiomark Injector]` logs)
 - Check that you're on a supported platform URL
 
 ### Platform detection shows "Unknown"
@@ -277,14 +277,14 @@ Contributions are welcome! Please read our contributing guidelines before submit
 
 ## License
 
-MIT © PCP Protocol Team
+MIT © Idiomark Team
 
 ## Links
 
-- [PCP Schema](https://schemas.pcp.fun)
-- [Main Repository](https://github.com/your-org/pcp-protocol)
-- [Issue Tracker](https://github.com/your-org/pcp-protocol/issues)
-- [Documentation](https://docs.pcp.fun)
+- [Idiomark Schema](https://schemas.idiomark.fun)
+- [Main Repository](https://github.com/your-org/idiomark)
+- [Issue Tracker](https://github.com/your-org/idiomark/issues)
+- [Documentation](https://docs.idiomark.fun)
 
 ## Changelog
 

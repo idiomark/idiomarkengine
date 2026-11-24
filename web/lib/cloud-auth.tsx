@@ -1,7 +1,7 @@
 /**
  * Cloud Authentication Hook
  *
- * Authentication for the PCP Cloud service.
+ * Authentication for the Idiomark Cloud service.
  * Requires authentication - redirects to /cloud on 401.
  * Uses session_token cookie and validates against /api/v1/auth/me.
  */

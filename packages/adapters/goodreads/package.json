@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-goodreads",
   "version": "1.0.0",
-  "description": "Goodreads adapter for PCP extraction",
+  "description": "Goodreads adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

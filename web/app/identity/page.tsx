@@ -87,25 +87,25 @@ export default function IdentityPage() {
   const loadIdentityData = async () => {
     try {
       // Load keys from localStorage
-      const savedKeys = localStorage.getItem('pcp_identity_keys')
+      const savedKeys = localStorage.getItem('idiomark_identity_keys')
       if (savedKeys) {
         setKeys(JSON.parse(savedKeys))
       }
 
       // Load proofs from localStorage
-      const savedProofs = localStorage.getItem('pcp_identity_proofs')
+      const savedProofs = localStorage.getItem('idiomark_identity_proofs')
       if (savedProofs) {
         setProofs(JSON.parse(savedProofs))
       }
 
       // Load trust score
-      const savedTrust = localStorage.getItem('pcp_identity_trust')
+      const savedTrust = localStorage.getItem('idiomark_identity_trust')
       if (savedTrust) {
         setTrustScore(JSON.parse(savedTrust))
       }
 
       // Load claims
-      const savedClaims = localStorage.getItem('pcp_identity_claims')
+      const savedClaims = localStorage.getItem('idiomark_identity_claims')
       if (savedClaims) {
         setClaims(JSON.parse(savedClaims))
       }
@@ -137,13 +137,13 @@ export default function IdentityPage() {
 
       const updatedKeys = [...keys, newKey]
       setKeys(updatedKeys)
-      saveToLocalStorage('pcp_identity_keys', updatedKeys)
+      saveToLocalStorage('idiomark_identity_keys', updatedKeys)
 
       // Generate initial trust score
       const trustData = await fetchTrustScore(newKey.keyId)
       if (trustData) {
         setTrustScore(trustData)
-        saveToLocalStorage('pcp_identity_trust', trustData)
+        saveToLocalStorage('idiomark_identity_trust', trustData)
       }
     } catch (error) {
       console.error('Failed to generate key pair:', error)
@@ -176,7 +176,7 @@ export default function IdentityPage() {
 
       const updatedProofs = [...proofs, newProof]
       setProofs(updatedProofs)
-      saveToLocalStorage('pcp_identity_proofs', updatedProofs)
+      saveToLocalStorage('idiomark_identity_proofs', updatedProofs)
     } catch (error) {
       console.error('Failed to generate proof:', error)
     } finally {
@@ -206,7 +206,7 @@ export default function IdentityPage() {
         c.claimId === claimId ? { ...c, status: 'revoked' as const } : c
       )
       setClaims(updatedClaims)
-      saveToLocalStorage('pcp_identity_claims', updatedClaims)
+      saveToLocalStorage('idiomark_identity_claims', updatedClaims)
     } catch (error) {
       console.error('Failed to revoke claim:', error)
     } finally {
@@ -455,7 +455,7 @@ export default function IdentityPage() {
 
             <div className="space-y-4 mb-6">
               {[
-                { type: 'ownership' as const, label: 'Ownership Proof', desc: 'Prove ownership of PCP files' },
+                { type: 'ownership' as const, label: 'Ownership Proof', desc: 'Prove ownership of Idiomark files' },
                 { type: 'timestamp' as const, label: 'Timestamp Proof', desc: 'Verify creation timestamps' },
                 { type: 'authorship' as const, label: 'Authorship Proof', desc: 'Prove content authorship' }
               ].map((proofType) => (
@@ -597,7 +597,7 @@ export default function IdentityPage() {
           <div className="mb-6">
             <h2 className="font-display text-2xl font-light mb-2">Claims</h2>
             <p className="font-mono-display text-xs text-muted-foreground">
-              Attributions and authorship claims for your PCP files
+              Attributions and authorship claims for your Idiomark files
             </p>
           </div>
 
@@ -607,7 +607,7 @@ export default function IdentityPage() {
                 <FileText className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                 <p className="font-display text-lg text-muted-foreground mb-2">No claims yet</p>
                 <p className="font-mono-display text-xs text-muted-foreground">
-                  Claims will appear here when you create signed PCP files
+                  Claims will appear here when you create signed Idiomark files
                 </p>
               </div>
             ) : (
@@ -681,7 +681,7 @@ export default function IdentityPage() {
                   const url = URL.createObjectURL(blob)
                   const a = document.createElement('a')
                   a.href = url
-                  a.download = `pcp-identity-${Date.now()}.json`
+                  a.download = `idiomark-identity-${Date.now()}.json`
                   a.click()
                   URL.revokeObjectURL(url)
                 }}
@@ -703,19 +703,19 @@ export default function IdentityPage() {
                       const data = JSON.parse(text)
                       if (data.keys) {
                         setKeys(data.keys)
-                        saveToLocalStorage('pcp_identity_keys', data.keys)
+                        saveToLocalStorage('idiomark_identity_keys', data.keys)
                       }
                       if (data.proofs) {
                         setProofs(data.proofs)
-                        saveToLocalStorage('pcp_identity_proofs', data.proofs)
+                        saveToLocalStorage('idiomark_identity_proofs', data.proofs)
                       }
                       if (data.claims) {
                         setClaims(data.claims)
-                        saveToLocalStorage('pcp_identity_claims', data.claims)
+                        saveToLocalStorage('idiomark_identity_claims', data.claims)
                       }
                       if (data.trustScore) {
                         setTrustScore(data.trustScore)
-                        saveToLocalStorage('pcp_identity_trust', data.trustScore)
+                        saveToLocalStorage('idiomark_identity_trust', data.trustScore)
                       }
                     }
                   }

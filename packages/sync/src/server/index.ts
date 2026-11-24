@@ -1,7 +1,7 @@
 /**
- * PCP Sync - WebSocket Server
+ * Idiomark Sync - WebSocket Server
  *
- * Real-time synchronization server for PCP files
+ * Real-time synchronization server for Idiomark files
  * Handles client connections, broadcasts, and presence
  */
 

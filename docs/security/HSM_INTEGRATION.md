@@ -1,10 +1,10 @@
 # HSM Integration Guide
 
-Hardware Security Module (HSM) integration for PCP Protocol cryptographic operations.
+Hardware Security Module (HSM) integration for Idiomark cryptographic operations.
 
 ## Overview
 
-PCP Protocol supports multiple HSM backends through a unified abstraction layer:
+Idiomark supports multiple HSM backends through a unified abstraction layer:
 
 | Provider | Type | Cost | Best For |
 |----------|------|------|----------|
@@ -21,13 +21,13 @@ PCP Protocol supports multiple HSM backends through a unified abstraction layer:
 
 ```bash
 # Default (software, no HSM)
-PCP_KEY_PROVIDER=software
+IDIOMARK_KEY_PROVIDER=software
 
 # Development with SoftHSM2
-PCP_KEY_PROVIDER=softhsm
+IDIOMARK_KEY_PROVIDER=softhsm
 
 # YubiKey
-PCP_KEY_PROVIDER=softhsm
+IDIOMARK_KEY_PROVIDER=softhsm
 SOFTHSM2_MODULE=/usr/lib/libykcs11.so
 ```
 
@@ -48,7 +48,7 @@ const signature = await provider.sign(key, data)
 No configuration needed. Keys stored in memory.
 
 ```bash
-PCP_KEY_PROVIDER=software
+IDIOMARK_KEY_PROVIDER=software
 ```
 
 **Limitations:**
@@ -63,9 +63,9 @@ PCP_KEY_PROVIDER=software
 Free software HSM for development and testing.
 
 ```bash
-PCP_KEY_PROVIDER=softhsm
+IDIOMARK_KEY_PROVIDER=softhsm
 SOFTHSM2_MODULE=/usr/lib/softhsm/libsofthsm2.so
-SOFTHSM2_TOKEN=pcp-token
+SOFTHSM2_TOKEN=idiomark-token
 SOFTHSM2_PIN=1234
 ```
 
@@ -75,7 +75,7 @@ SOFTHSM2_PIN=1234
 apt install softhsm2
 
 # Initialize token
-softhsm2-util --init-token --slot 0 --label "pcp-token" --pin 1234 --so-pin 1234
+softhsm2-util --init-token --slot 0 --label "idiomark-token" --pin 1234 --so-pin 1234
 
 # Verify
 softhsm2-util --show-slots
@@ -87,7 +87,7 @@ softhsm2-util --show-slots
 brew install softhsm
 
 # Initialize
-softhsm2-util --init-token --slot 0 --label "pcp-token" --pin 1234 --so-pin 1234
+softhsm2-util --init-token --slot 0 --label "idiomark-token" --pin 1234 --so-pin 1234
 ```
 
 ---
@@ -97,7 +97,7 @@ softhsm2-util --init-token --slot 0 --label "pcp-token" --pin 1234 --so-pin 1234
 YubiKey 5 series supports PKCS#11 for cryptographic operations.
 
 ```bash
-PCP_KEY_PROVIDER=softhsm
+IDIOMARK_KEY_PROVIDER=softhsm
 SOFTHSM2_MODULE=/usr/lib/libykcs11.so      # Linux
 SOFTHSM2_MODULE=/usr/local/lib/libykcs11.so # macOS
 SOFTHSM2_MODULE=ykcs11.dll                  # Windows
@@ -139,7 +139,7 @@ ykman piv change-pin -P 123456 -N 654321
 Self-hosted HSM-as-a-Service.
 
 ```bash
-PCP_KEY_PROVIDER=vault-transit
+IDIOMARK_KEY_PROVIDER=vault-transit
 VAULT_ADDR=http://localhost:8200
 VAULT_TOKEN=your-token
 VAULT_NAMESPACE=optional-namespace  # Vault Enterprise
@@ -151,19 +151,19 @@ VAULT_NAMESPACE=optional-namespace  # Vault Enterprise
 vault secrets enable transit
 
 # Create a key
-vault write -f transit/keys/pcp-identity type=ed25519
+vault write -f transit/keys/idiomark-identity type=ed25519
 
 # Verify
-vault read transit/keys/pcp-identity
+vault read transit/keys/idiomark-identity
 ```
 
 **Operations:**
 ```bash
 # Sign
-vault write transit/sign/pcp-identity input=$(echo "hello" | base64)
+vault write transit/sign/idiomark-identity input=$(echo "hello" | base64)
 
 # Verify
-vault write transit/verify/pcp-identity \
+vault write transit/verify/idiomark-identity \
   input=$(echo "hello" | base64) \
   signature=vault:v1:...
 ```
@@ -175,9 +175,9 @@ vault write transit/verify/pcp-identity \
 Cloud HSM with managed keys.
 
 ```bash
-PCP_KEY_PROVIDER=aws-kms
+IDIOMARK_KEY_PROVIDER=aws-kms
 AWS_KMS_REGION=us-east-1
-AWS_KMS_KEY_ALIAS=alias/pcp-identity
+AWS_KMS_KEY_ALIAS=alias/idiomark-identity
 
 # Credentials (or use IAM roles)
 AWS_ACCESS_KEY_ID=your-access-key
@@ -188,19 +188,19 @@ AWS_SECRET_ACCESS_KEY=your-secret-key
 ```bash
 # Create key
 aws kms create-key \
-  --description "PCP Protocol Identity Key" \
+  --description "Idiomark Identity Key" \
   --key-usage SIGN_VERIFY \
   --key-spec ECC_NIST_P256
 
 # Create alias
 aws kms create-alias \
-  --alias-name alias/pcp-identity \
+  --alias-name alias/idiomark-identity \
   --target-key-id <key-id>
 
 # Tag for cost tracking
 aws kms tag-resource \
   --key-id <key-id> \
-  --tags TagKey=PCP-Protocol,TagValue=true
+  --tags TagKey=Idiomark,TagValue=true
 ```
 
 **Costs:**
@@ -215,7 +215,7 @@ aws kms tag-resource \
 Microsoft's cloud HSM.
 
 ```bash
-PCP_KEY_PROVIDER=azure-kv
+IDIOMARK_KEY_PROVIDER=azure-kv
 AZURE_KEY_VAULT_URL=https://your-vault.vault.azure.net/
 AZURE_TENANT_ID=your-tenant-id
 AZURE_CLIENT_ID=your-client-id
@@ -226,20 +226,20 @@ AZURE_CLIENT_SECRET=your-client-secret
 ```bash
 # Create Key Vault
 az keyvault create \
-  --name pcp-vault \
-  --resource-group pcp-rg \
+  --name idiomark-vault \
+  --resource-group idiomark-rg \
   --location eastus
 
 # Create service principal
 az ad sp create-for-rbac \
-  --name pcp-key-vault \
+  --name idiomark-key-vault \
   --role "Key Vault Crypto User" \
-  --scopes /subscriptions/<sub>/resourceGroups/pcp-rg/providers/Microsoft.KeyVault/vaults/pcp-vault
+  --scopes /subscriptions/<sub>/resourceGroups/idiomark-rg/providers/Microsoft.KeyVault/vaults/idiomark-vault
 
 # Create key
 az keyvault key create \
-  --vault-name pcp-vault \
-  --name pcp-identity \
+  --vault-name idiomark-vault \
+  --name idiomark-identity \
   --kty EC-HSM \
   --curve P-256
 ```
@@ -253,7 +253,7 @@ az keyvault key create \
 ```typescript
 import { createKeyProvider } from '@idiomark/core/crypto/key-provider'
 
-// Create provider (uses PCP_KEY_PROVIDER env var)
+// Create provider (uses IDIOMARK_KEY_PROVIDER env var)
 const provider = await createKeyProvider()
 
 // Or specify explicitly
@@ -347,7 +347,7 @@ if (result.success) {
 1. **Never use software provider in production**
    ```bash
    # Ensure HSM is configured
-   PCP_KEY_PROVIDER=aws-kms  # or vault-transit, azure-kv
+   IDIOMARK_KEY_PROVIDER=aws-kms  # or vault-transit, azure-kv
    ```
 
 2. **Use IAM roles (AWS) or Managed Identity (Azure)**
@@ -419,7 +419,7 @@ aws kms get-key-policy --key-id <key-id> --policy-name default
 
 ```bash
 # Provider selection
-PCP_KEY_PROVIDER=software|softhsm|vault-transit|aws-kms|azure-kv
+IDIOMARK_KEY_PROVIDER=software|softhsm|vault-transit|aws-kms|azure-kv
 
 # SoftHSM2 / YubiKey (PKCS#11)
 SOFTHSM2_MODULE=/path/to/pkcs11.so
@@ -434,7 +434,7 @@ VAULT_NAMESPACE=namespace          # Optional, Enterprise only
 
 # AWS KMS
 AWS_KMS_REGION=us-east-1
-AWS_KMS_KEY_ALIAS=alias/pcp-identity
+AWS_KMS_KEY_ALIAS=alias/idiomark-identity
 AWS_ACCESS_KEY_ID=xxx              # Or use IAM roles
 AWS_SECRET_ACCESS_KEY=xxx
 

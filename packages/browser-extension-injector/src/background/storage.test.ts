@@ -1,17 +1,17 @@
 // src/background/storage.test.ts
 
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import type { PCPProfile } from '../types/profile'
+import type { IdiomarkProfile } from '../types/profile'
 import type { Platform } from '../types/platform'
 import { DEFAULT_STORAGE } from '../types/storage'
 
 // Mock profile for testing
-const mockProfile: PCPProfile = {
-  format: 'PCPv1',
+const mockProfile: IdiomarkProfile = {
+  format: 'Idiomarkv1',
   protocol_version: '1.0.0',
   metadata: {
     created_at: '2026-02-20T00:00:00Z',
-    creator: 'pcp-protocol',
+    creator: 'idiomark',
     description: 'Test profile'
   },
   personality: {
@@ -42,12 +42,12 @@ const mockProfile: PCPProfile = {
 }
 
 // Mock profile without identity.id
-const mockProfileNoId: PCPProfile = {
-  format: 'PCPv1',
+const mockProfileNoId: IdiomarkProfile = {
+  format: 'Idiomarkv1',
   protocol_version: '1.0.0',
   metadata: {
     created_at: '2026-02-21T00:00:00Z',
-    creator: 'pcp-protocol',
+    creator: 'idiomark',
     description: 'Test profile without identity'
   },
   personality: {

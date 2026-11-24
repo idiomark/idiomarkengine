@@ -1,5 +1,5 @@
 /**
- * PCP Protocol - Root Vitest Configuration
+ * Idiomark - Root Vitest Configuration
  *
  * Shared test configuration for all packages
  */

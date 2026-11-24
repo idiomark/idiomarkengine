@@ -1,7 +1,7 @@
 /**
- * PCP Sync - Orchestration
+ * Idiomark Sync - Orchestration
  *
- * Pure sync orchestration for PCP file synchronization.
+ * Pure sync orchestration for Idiomark file synchronization.
  *
  * The orchestrator compares local and remote state maps and moves files with
  * injected fetch/push functions, so it carries no storage or network

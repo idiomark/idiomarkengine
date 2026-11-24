@@ -1,5 +1,5 @@
 /**
- * Quora Adapter for PCP
+ * Quora Adapter for Idiomark
  *
  * Fetches answers and questions from Quora via web scraping
  */

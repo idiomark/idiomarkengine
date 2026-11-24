@@ -3,7 +3,7 @@
 /**
  * Privacy Dashboard - Recent Activity Component
  *
- * Displays recent access events for a user's PCP data.
+ * Displays recent access events for a user's Idiomark data.
  * Part of the Machine Consumer Loop (MCL) privacy controls.
  */
 
@@ -24,14 +24,14 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 interface RecentActivityProps {
-  pcpId: string;
+  idiomarkId: string;
   limit?: number;
   className?: string;
 }
 
 type LoadingState = 'idle' | 'loading' | 'success' | 'error';
 
-export function RecentActivity({ pcpId, limit = 10, className }: RecentActivityProps) {
+export function RecentActivity({ idiomarkId, limit = 10, className }: RecentActivityProps) {
   const [events, setEvents] = useState<AuditEvent[]>([]);
   const [loadingState, setLoadingState] = useState<LoadingState>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -41,20 +41,20 @@ export function RecentActivity({ pcpId, limit = 10, className }: RecentActivityP
     setError(null);
 
     try {
-      const response: AuditEventsResponse = await fetchAuditEvents(pcpId, { limit });
+      const response: AuditEventsResponse = await fetchAuditEvents(idiomarkId, { limit });
       setEvents(response.events);
       setLoadingState('success');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load activity');
       setLoadingState('error');
     }
-  }, [pcpId, limit]);
+  }, [idiomarkId, limit]);
 
   useEffect(() => {
-    if (pcpId) {
+    if (idiomarkId) {
       loadEvents();
     }
-  }, [pcpId, limit, loadEvents]);
+  }, [idiomarkId, limit, loadEvents]);
 
   // Loading state
   if (loadingState === 'loading') {
@@ -111,7 +111,7 @@ export function RecentActivity({ pcpId, limit = 10, className }: RecentActivityP
         <CardHeader>
           <CardTitle>Recent Activity</CardTitle>
           <CardDescription>
-            View who has accessed your PCP data
+            View who has accessed your Idiomark data
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -119,7 +119,7 @@ export function RecentActivity({ pcpId, limit = 10, className }: RecentActivityP
             <p className="text-4xl mb-4">{'\u{1F512}'}</p>
             <p>No recent activity</p>
             <p className="text-sm mt-2">
-              When AI systems or platforms access your PCP, it will appear here
+              When AI systems or platforms access your Idiomark, it will appear here
             </p>
           </div>
         </CardContent>

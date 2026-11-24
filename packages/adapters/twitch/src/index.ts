@@ -1,8 +1,8 @@
 /**
- * Twitch Adapter for PCP
+ * Twitch Adapter for Idiomark
  *
  * Fetches streams, videos, clips, and chat messages from Twitch Helix API
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  *
  * Documentation: https://dev.twitch.tv/docs/api/reference
  */
@@ -615,7 +615,7 @@ export class TwitchAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: TwitchFetchOptions = {}): Promise<TwitchAdapterOutput> {
     const content = await this.fetchData(options)
@@ -783,7 +783,7 @@ export class TwitchAdapter implements PlatformAdapter {
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.auth.accessToken}`,
       'Client-Id': this.auth.clientId || 'kimne78kx3ncx6brgo4mv6wki5h1ko',
-      'User-Agent': 'pcp-protocol-twitch-adapter/1.0'
+      'User-Agent': 'idiomark-twitch-adapter/1.0'
     }
 
     return headers

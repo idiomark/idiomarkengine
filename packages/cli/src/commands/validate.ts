@@ -8,7 +8,7 @@ import type { ValidateOptions } from '../types'
 export async function validate(file: string, options: ValidateOptions) {
   const { strict } = options
 
-  console.log(chalk.cyan('\n✓ PCP/PCPD Validator\n'))
+  console.log(chalk.cyan('\n✓ Idiomark/IdiomarkD Validator\n'))
 
   const spinner = ora(`Validating ${file}...`).start()
 
@@ -21,18 +21,18 @@ export async function validate(file: string, options: ValidateOptions) {
     const data = JSON.parse(content)
 
     // Detect file type
-    const isPCPD = data.profile_type === 'developer'
+    const isIdiomarkD = data.profile_type === 'developer'
 
-    if (isPCPD) {
-      spinner.text = 'Validating as PCPD file...'
-      console.log(chalk.gray('Detected: PCPD (PCP for Developers) profile'))
+    if (isIdiomarkD) {
+      spinner.text = 'Validating as IdiomarkD file...'
+      console.log(chalk.gray('Detected: IdiomarkD (Idiomark for Developers) profile'))
 
-      // Validate against PCPD schema
+      // Validate against IdiomarkD schema
       const validator = new IdiomarkDValidator({ strict: strict || false })
       const result = await validator.validate(data)
 
       if (result.valid) {
-        spinner.succeed(chalk.green('\n✅ Valid PCPD file\n'))
+        spinner.succeed(chalk.green('\n✅ Valid IdiomarkD file\n'))
 
         console.log(chalk.cyan('👤 Developer Profile Details:'))
         console.log(chalk.gray('─'.repeat(40)))
@@ -121,15 +121,15 @@ export async function validate(file: string, options: ValidateOptions) {
 
       return result
     } else {
-      spinner.text = 'Validating as PCP file...'
-      console.log(chalk.gray('Detected: PCP (Personality Characterization Protocol) profile'))
+      spinner.text = 'Validating as Idiomark file...'
+      console.log(chalk.gray('Detected: Idiomark (Personality Characterization Protocol) profile'))
 
       // Validate against schema
       const validator = new IdiomarkValidator({ strict: strict || false })
       const result = await validator.validate(data)
 
       if (result.valid) {
-        spinner.succeed(chalk.green(`\n✅ Valid PCP file\n`))
+        spinner.succeed(chalk.green(`\n✅ Valid Idiomark file\n`))
 
         console.log(chalk.cyan('📋 File Details:'))
         console.log(chalk.gray('─'.repeat(40)))

@@ -176,7 +176,7 @@ export default function TechnicalPage() {
             </div>
           </div>
           <p className="text-xl text-muted-foreground max-w-3xl">
-            PCP uses W3C Verifiable Credentials, IETF RFC standards, and production-hardened
+            Idiomark uses W3C Verifiable Credentials, IETF RFC standards, and production-hardened
             cryptographic primitives to enable verification without data custody.
           </p>
         </div>

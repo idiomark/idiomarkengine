@@ -1,7 +1,7 @@
 /**
  * Collection Room Components
  *
- * Components for the PCP Collection Room - a cabinet of curiosities
+ * Components for the Idiomark Collection Room - a cabinet of curiosities
  * for browsing and extracting personality specimens.
  */
 

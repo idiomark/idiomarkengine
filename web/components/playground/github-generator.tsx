@@ -40,7 +40,7 @@ export function GithubGenerator({ onDataGenerated, onError, className }: GithubG
       if (data.success) {
         setGeneratedData(data.data)
         void updateGuestSession({
-          pcpData: data.data
+          idiomarkData: data.data
         })
         onDataGenerated?.(data.data)
       } else {
@@ -57,7 +57,7 @@ export function GithubGenerator({ onDataGenerated, onError, className }: GithubG
   const handleClear = useCallback(() => {
     setGeneratedData(null)
     setUsername('')
-    void updateGuestSession({ pcpData: undefined })
+    void updateGuestSession({ idiomarkData: undefined })
   }, [])
 
   return (

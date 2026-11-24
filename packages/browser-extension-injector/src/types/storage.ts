@@ -1,10 +1,10 @@
 // src/types/storage.ts
 
-import type { PCPProfile } from './profile'
+import type { IdiomarkProfile } from './profile'
 import type { Platform } from './platform'
 
 export interface ExtensionStorage {
-  profiles: PCPProfile[]
+  profiles: IdiomarkProfile[]
   activeProfileId: string | null
   settings: ExtensionSettings
   injectionHistory: InjectionRecord[]

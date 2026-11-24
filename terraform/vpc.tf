@@ -1,8 +1,8 @@
 /**
- * PCP Protocol - VPC Configuration
+ * Idiomark - VPC Configuration
  *
  * This file defines the Virtual Private Cloud (VPC) networking infrastructure
- * for the PCP Protocol. The design follows AWS best practices with:
+ * for the Idiomark. The design follows AWS best practices with:
  * - Public subnets for load balancers and NAT gateways
  * - Private subnets for ECS tasks and application workloads
  * - Database subnets for RDS (isolated, no direct internet access)

@@ -1,5 +1,5 @@
 /**
- * PCP Protocol - Universal Identity Main Entry Point
+ * Idiomark - Universal Identity Main Entry Point
  *
  * Orchestrates identity claims, verification, access control, and token economics
  *
@@ -7,7 +7,7 @@
  */
 
 import type {
-  ExtendedPCPFile,
+  ExtendedIdiomarkFile,
   IdentityClaim,
   IdentityProof,
   VerificationMetadata,
@@ -186,7 +186,7 @@ export class UniversalIdentityService {
         claimHash: this.hashClaim(claim)
       })),
       created_at: new Date().toISOString(),
-      created_by: 'pcp-protocol-service'
+      created_by: 'idiomark-service'
     }
 
     this.proofs.set(claim.id, proof)

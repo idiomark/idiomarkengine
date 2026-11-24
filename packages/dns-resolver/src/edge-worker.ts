@@ -1,16 +1,16 @@
 /**
- * Cloudflare Worker for PCP Edge Consent Enforcement
+ * Cloudflare Worker for Idiomark Edge Consent Enforcement
  *
  * Deploy with: wrangler publish
  */
 
 interface Env {
   // Cloudflare Workers KV for caching consent decisions
-  PCP_CONSENT: KVNamespace
+  IDIOMARK_CONSENT: KVNamespace
   // Cloudflare Workers KV for caching claim sets
-  PCP_CLAIMS: KVNamespace
+  IDIOMARK_CLAIMS: KVNamespace
   // Origin orchestrator URL
-  PCP_ORIGIN: string
+  IDIOMARK_ORIGIN: string
 }
 
 /**
@@ -57,9 +57,9 @@ async function handleClaimsRequest(
   const entityId = url.pathname.split('/')[2]
 
   // Extract request context from headers
-  const requester = request.headers.get('X-PCP-Requester') ?? 'unknown'
-  const purpose = request.headers.get('X-PCP-Purpose') ?? 'general'
-  const emergency = request.headers.get('X-PCP-Emergency') === 'true'
+  const requester = request.headers.get('X-Idiomark-Requester') ?? 'unknown'
+  const purpose = request.headers.get('X-Idiomark-Purpose') ?? 'general'
+  const emergency = request.headers.get('X-Idiomark-Emergency') === 'true'
 
   if (!entityId) {
     return jsonResponse({ error: 'Missing entity ID' }, 400)
@@ -67,25 +67,25 @@ async function handleClaimsRequest(
 
   // Check cache first
   const cacheKey = `claims:${entityId}:${requester}:${purpose}:${emergency ? 'emergency' : 'normal'}`
-  const cached = await env.PCP_CLAIMS.get(cacheKey, 'json')
+  const cached = await env.IDIOMARK_CLAIMS.get(cacheKey, 'json')
   if (cached) {
     return jsonResponse(cached, 200, {
-      'X-PCP-Cache': 'HIT',
-      'X-PCP-Edge-PoP': cf?.colo ?? 'unknown'
+      'X-Idiomark-Cache': 'HIT',
+      'X-Idiomark-Edge-PoP': cf?.colo ?? 'unknown'
     })
   }
 
   // Fetch consent decision from cache or evaluate
   const consentKey = `consent:${entityId}:${requester}:${purpose}`
-  let consent = await env.PCP_CONSENT.get(consentKey, 'json')
+  let consent = await env.IDIOMARK_CONSENT.get(consentKey, 'json')
 
   if (!consent) {
     // Fetch from origin
-    const consentResponse = await fetch(`${env.PCP_ORIGIN}/consent/${entityId}`, {
+    const consentResponse = await fetch(`${env.IDIOMARK_ORIGIN}/consent/${entityId}`, {
       method: 'GET',
       headers: {
-        'X-PCP-Requester': requester,
-        'X-PCP-Purpose': purpose
+        'X-Idiomark-Requester': requester,
+        'X-Idiomark-Purpose': purpose
       }
     })
 
@@ -96,7 +96,7 @@ async function handleClaimsRequest(
     consent = await consentResponse.json()
 
     // Cache consent decision for 5 minutes
-    await env.PCP_CONSENT.put(consentKey, JSON.stringify(consent), {
+    await env.IDIOMARK_CONSENT.put(consentKey, JSON.stringify(consent), {
       expirationTtl: 300
     })
   }
@@ -111,18 +111,18 @@ async function handleClaimsRequest(
       },
       403,
       {
-        'X-PCP-Cache': 'MISS'
+        'X-Idiomark-Cache': 'MISS'
       }
     )
   }
 
   // Fetch claims from origin
-  const claimsResponse = await fetch(`${env.PCP_ORIGIN}/claims/${entityId}`, {
+  const claimsResponse = await fetch(`${env.IDIOMARK_ORIGIN}/claims/${entityId}`, {
     method: 'GET',
     headers: {
-      'X-PCP-Requester': requester,
-      'X-PCP-Purpose': purpose,
-      'X-PCP-Emergency': emergency ? 'true' : 'false'
+      'X-Idiomark-Requester': requester,
+      'X-Idiomark-Purpose': purpose,
+      'X-Idiomark-Emergency': emergency ? 'true' : 'false'
     }
   })
 
@@ -136,13 +136,13 @@ async function handleClaimsRequest(
   const filteredClaims = filterClaimsAtEdge(fullClaims, consent)
 
   // Cache filtered claims for 5 minutes
-  await env.PCP_CLAIMS.put(cacheKey, JSON.stringify(filteredClaims), {
+  await env.IDIOMARK_CLAIMS.put(cacheKey, JSON.stringify(filteredClaims), {
     expirationTtl: 300
   })
 
   return jsonResponse(filteredClaims, 200, {
-    'X-PCP-Cache': 'MISS',
-    'X-PCP-Edge-PoP': cf?.colo ?? 'unknown',
+    'X-Idiomark-Cache': 'MISS',
+    'X-Idiomark-Edge-PoP': cf?.colo ?? 'unknown',
     'Cache-Control': 'public, max-age=300'
   })
 }

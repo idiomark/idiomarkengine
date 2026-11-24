@@ -1,13 +1,13 @@
 // src/converters/character-card.test.ts
 
 import { describe, it, expect } from 'vitest'
-import { pcpToCharacterCard } from './character-card'
-import type { PCPProfile } from '../types/profile'
+import { idiomarkToCharacterCard } from './character-card'
+import type { IdiomarkProfile } from '../types/profile'
 
-const mockProfile: PCPProfile = {
-  format: 'PCPv1',
+const mockProfile: IdiomarkProfile = {
+  format: 'Idiomarkv1',
   protocol_version: '1.0.0',
-  metadata: { created_at: '2026-02-20T00:00:00Z', creator: 'pcp-protocol' },
+  metadata: { created_at: '2026-02-20T00:00:00Z', creator: 'idiomark' },
   personality: {
     voice: {
       tone: { primary: 'encouraging', confidence: 0.9 },
@@ -28,16 +28,16 @@ const mockProfile: PCPProfile = {
   identity: { name: 'Tech Mentor', id: 'mentor-123' }
 }
 
-describe('pcpToCharacterCard', () => {
-  it('converts PCP to Character Card V2 format', () => {
-    const result = pcpToCharacterCard(mockProfile)
+describe('idiomarkToCharacterCard', () => {
+  it('converts Idiomark to Character Card V2 format', () => {
+    const result = idiomarkToCharacterCard(mockProfile)
 
     expect(result.spec).toBe('chara_card_v2')
     expect(result.data.name).toBe('Tech Mentor')
   })
 
   it('includes personality description with key traits', () => {
-    const result = pcpToCharacterCard(mockProfile)
+    const result = idiomarkToCharacterCard(mockProfile)
 
     expect(result.data.personality).toBeDefined()
     expect(result.data.personality).toContain('encouraging')
@@ -45,7 +45,7 @@ describe('pcpToCharacterCard', () => {
   })
 
   it('generates greeting based on voice tone', () => {
-    const result = pcpToCharacterCard(mockProfile)
+    const result = idiomarkToCharacterCard(mockProfile)
 
     expect(result.data.first_mes).toBeDefined()
     expect(result.data.first_mes.length).toBeGreaterThan(0)
@@ -53,7 +53,7 @@ describe('pcpToCharacterCard', () => {
   })
 
   it('generates example dialogues with correct format', () => {
-    const result = pcpToCharacterCard(mockProfile)
+    const result = idiomarkToCharacterCard(mockProfile)
 
     expect(result.data.mes_example).toBeDefined()
     expect(result.data.mes_example).toContain('<START>')
@@ -61,15 +61,15 @@ describe('pcpToCharacterCard', () => {
     expect(result.data.mes_example).toContain('{{char}}:')
   })
 
-  it('preserves original PCP in extensions.pcp_profile', () => {
-    const result = pcpToCharacterCard(mockProfile)
+  it('preserves original Idiomark in extensions.idiomark_profile', () => {
+    const result = idiomarkToCharacterCard(mockProfile)
 
     expect(result.data.extensions).toBeDefined()
-    expect(result.data.extensions.pcp_profile).toEqual(mockProfile)
+    expect(result.data.extensions.idiomark_profile).toEqual(mockProfile)
   })
 
   it('includes tags from domains and knowledge topics', () => {
-    const result = pcpToCharacterCard(mockProfile)
+    const result = idiomarkToCharacterCard(mockProfile)
 
     expect(result.data.tags).toBeDefined()
     expect(result.data.tags).toContain('technology')
@@ -78,7 +78,7 @@ describe('pcpToCharacterCard', () => {
   })
 
   it('includes scenario based on domains', () => {
-    const result = pcpToCharacterCard(mockProfile)
+    const result = idiomarkToCharacterCard(mockProfile)
 
     expect(result.data.scenario).toBeDefined()
     expect(result.data.scenario.length).toBeGreaterThan(0)

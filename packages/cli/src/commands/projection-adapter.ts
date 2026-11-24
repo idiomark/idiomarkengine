@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * Projection Adapter Commands for PCP CLI
+ * Projection Adapter Commands for Idiomark CLI
  *
  * Provides commands for creating, validating, testing, and managing projection adapters
- * Projection adapters apply PCP personalities TO external systems
+ * Projection adapters apply Idiomark personalities TO external systems
  *
  * Enhanced with dry-run, force, custom templates, improved validation,
  * testing enhancements, filtering, JSON output, and more.
@@ -94,7 +94,7 @@ export async function createProjectionAdapter(name: string, options: Partial<Pro
         transport: options.transport || 'stdio',
         port: options.port,
         output: options.output || path.join(process.cwd(), 'packages', 'projectors', name),
-        description: options.description || `${name} projection adapter for PCP Protocol`,
+        description: options.description || `${name} projection adapter for Idiomark`,
         interactive: false,
         dryRun: options.dryRun || false,
         force: options.force || false,
@@ -166,7 +166,7 @@ export async function createProjectionAdapter(name: string, options: Partial<Pro
     console.log('  2. npm install')
     console.log('  3. Implement the adapter methods in src/index.ts')
     console.log('  4. npm run build')
-    console.log(`  5. pcp projection-adapter validate ${name}`)
+    console.log(`  5. idiomark projection-adapter validate ${name}`)
 
   } catch (error) {
     spinner.fail('Failed to create projection adapter')
@@ -211,7 +211,7 @@ async function promptForProjectionDetails(name: string): Promise<ProjectionCreat
       type: 'input',
       name: 'description',
       message: 'Enter adapter description:',
-      default: `${name} projection adapter for PCP Protocol`
+      default: `${name} projection adapter for Idiomark`
     },
     {
       type: 'input',
@@ -328,13 +328,13 @@ export async function validateProjectionAdapterCmd(
       message: importResult.success ? 'All imports resolvable' : importResult.error
     })
 
-    // PCP schema validation
-    spinner.text = 'Validating PCP schema...'
-    const schemaResult = await validatePCPSchema(adapterPath)
+    // Idiomark schema validation
+    spinner.text = 'Validating Idiomark schema...'
+    const schemaResult = await validateIdiomarkSchema(adapterPath)
     results.push({
-      name: 'PCP schema validation',
+      name: 'Idiomark schema validation',
       passed: schemaResult.success,
-      message: schemaResult.success ? 'Valid PCP schema' : schemaResult.error
+      message: schemaResult.success ? 'Valid Idiomark schema' : schemaResult.error
     })
 
     spinner.stop()
@@ -390,8 +390,8 @@ async function checkImports(adapterPath: string): Promise<{ success: boolean; er
     const indexPath = path.join(adapterPath, 'src', 'index.ts')
     const content = await fs.readFile(indexPath, 'utf-8')
 
-    // Check for @pcp imports
-    const imports = content.match(/from ['"](@pcp\/[^'"]+)['"]/g) || []
+    // Check for @idiomark imports
+    const imports = content.match(/from ['"](@idiomark\/[^'"]+)['"]/g) || []
 
     for (const imp of imports) {
       const packageName = imp[1]
@@ -412,19 +412,19 @@ async function checkImports(adapterPath: string): Promise<{ success: boolean; er
   }
 }
 
-async function validatePCPSchema(adapterPath: string): Promise<{ success: boolean; error?: string }> {
+async function validateIdiomarkSchema(adapterPath: string): Promise<{ success: boolean; error?: string }> {
   try {
     const pkgJsonPath = path.join(adapterPath, 'package.json')
     const pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, 'utf-8'))
 
-    // Check for required PCP fields in pcp metadata
-    const pcpMeta = pkgJson.pcp || {}
+    // Check for required Idiomark fields in idiomark metadata
+    const idiomarkMeta = pkgJson.idiomark || {}
 
     const requiredFields = ['type']
-    const missing = requiredFields.filter(f => !pcpMeta[f])
+    const missing = requiredFields.filter(f => !idiomarkMeta[f])
 
     if (missing.length > 0) {
-      return { success: false, error: `Missing required PCP fields: ${missing.join(', ')}` }
+      return { success: false, error: `Missing required Idiomark fields: ${missing.join(', ')}` }
     }
 
     return { success: true }
@@ -543,7 +543,7 @@ async function runTests(adapterPath: string, withCoverage?: boolean): Promise<{ 
 }
 
 async function runIntegrationTest(adapterPath: string, personalityPath?: string): Promise<{ success: boolean; output: string }> {
-  const testPersonality = personalityPath || path.join(adapterPath, 'test', 'fixtures', 'personality.pcp')
+  const testPersonality = personalityPath || path.join(adapterPath, 'test', 'fixtures', 'personality.idiomark')
 
   return new Promise<{ success: boolean; output: string }>((resolve) => {
     const cmd = `node dist/index.js ${testPersonality}`
@@ -614,7 +614,7 @@ export async function listProjectionAdapters(options: {
 
     if (filtered.length === 0) {
       console.log(chalk.yellow('No projection adapters found matching criteria'))
-      console.log(chalk.gray(`Create one with: pcp projection-adapter create <name>`))
+      console.log(chalk.gray(`Create one with: idiomark projection-adapter create <name>`))
       return
     }
 
@@ -918,11 +918,11 @@ async function getProjectionAdapterInfo(adapterPath: string): Promise<Projection
 
     return {
       name,
-      type: packageJson.pcp?.type || 'unknown',
-      transport: packageJson.pcp?.transport,
-      port: packageJson.pcp?.port,
+      type: packageJson.idiomark?.type || 'unknown',
+      transport: packageJson.idiomark?.transport,
+      port: packageJson.idiomark?.port,
       description,
-      status: packageJson.pcp?.status || 'experimental',
+      status: packageJson.idiomark?.status || 'experimental',
       version: packageJson.version,
       lastUpdated,
       dependencies: deps.length > 0 ? deps : undefined

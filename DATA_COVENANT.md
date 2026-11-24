@@ -1,4 +1,4 @@
-# PCP Data Covenant
+# Idiomark Data Covenant
 
 **Version:** 1.0.0
 **Effective Date:** 2026-02-17
@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This covenant establishes binding commitments for any individual or organization operating a PCP Protocol node or service. By operating a PCP node, you agree to these terms.
+This covenant establishes binding commitments for any individual or organization operating a Idiomark node or service. By operating a Idiomark node, you agree to these terms.
 
 ---
 
@@ -43,7 +43,7 @@ This covenant establishes binding commitments for any individual or organization
 **You agree to:**
 - Delete guest session data within 24 hours of session expiration
 - Store only data necessary for the service to function
-- Never store raw scraped data for guest users (only processed PCP files)
+- Never store raw scraped data for guest users (only processed Idiomark files)
 - Provide users with a mechanism to request deletion of their data
 
 ### 4. Security Requirements
@@ -53,14 +53,14 @@ This covenant establishes binding commitments for any individual or organization
 - Encrypt all data in transit (TLS 1.3 or equivalent)
 - Never log private keys, passwords, or authentication tokens in plaintext
 - Implement rate limiting to prevent abuse
-- Report security incidents to security@pcp.protocol within 72 hours
+- Report security incidents to security@idiomark.protocol within 72 hours
 
 ### 5. User Rights
 
 **You agree to honor:**
 - Right to access: Users can request a copy of their stored data
 - Right to deletion: Users can request all their data be deleted
-- Right to portability: Users can export their PCP file in standard format
+- Right to portability: Users can export their Idiomark file in standard format
 - Right to know: Users can know what data is collected and why
 
 ---
@@ -69,7 +69,7 @@ This covenant establishes binding commitments for any individual or organization
 
 ### Self-Certification
 
-To operate a "Covenant-Compliant" PCP node, you must:
+To operate a "Covenant-Compliant" Idiomark node, you must:
 
 1. Publish a `/covenant` endpoint returning:
    ```json
@@ -79,7 +79,7 @@ To operate a "Covenant-Compliant" PCP node, you must:
      "contact": "privacy@yourdomain.com",
      "lastAudit": "2026-01-15",
      "algorithmPublished": true,
-     "algorithmUrl": "https://github.com/yourorg/pcp-extraction"
+     "algorithmUrl": "https://github.com/yourorg/idiomark-extraction"
    }
    ```
 
@@ -90,7 +90,7 @@ To operate a "Covenant-Compliant" PCP node, you must:
 ### Violations
 
 **If you violate this covenant:**
-- Your node may be removed from official PCP directories
+- Your node may be removed from official Idiomark directories
 - The community may publicly note non-compliance
 - Users may be warned before connecting to your service
 
@@ -118,15 +118,15 @@ Security researchers may temporarily violate terms if:
 
 ## Amendments
 
-This covenant may be updated via the PCP Enhancement Proposal (PEP) process. Operators will be notified of material changes via the PCP mailing list and have 90 days to comply.
+This covenant may be updated via the Idiomark Enhancement Proposal (PEP) process. Operators will be notified of material changes via the Idiomark mailing list and have 90 days to comply.
 
 ---
 
 ## Acknowledgment
 
-By operating a PCP Protocol node, you acknowledge that you have read, understood, and agree to be bound by this covenant.
+By operating a Idiomark node, you acknowledge that you have read, understood, and agree to be bound by this covenant.
 
-**Questions?** Contact covenant@pcp.protocol
+**Questions?** Contact covenant@idiomark.protocol
 
 ---
 

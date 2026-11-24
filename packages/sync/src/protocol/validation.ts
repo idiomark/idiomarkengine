@@ -1,5 +1,5 @@
 /**
- * PCP Sync - Protocol Validation
+ * Idiomark Sync - Protocol Validation
  *
  * Validate WebSocket messages and sync data
  */
@@ -304,7 +304,7 @@ export class SyncProtocolValidator {
   }
 
   /**
-   * Validate PCP file ID
+   * Validate Idiomark file ID
    */
   validateFileId(id: unknown): { valid: boolean; error?: string } {
     if (typeof id !== 'string') {
@@ -335,13 +335,13 @@ export class SyncProtocolValidator {
       }
     }
 
-    // Channel format: pcp:{id} or user:{userId}
-    const channelPattern = /^(pcp|user|presence):[a-zA-Z0-9_-]+$/
+    // Channel format: idiomark:{id} or user:{userId}
+    const channelPattern = /^(idiomark|user|presence):[a-zA-Z0-9_-]+$/
 
     if (!channelPattern.test(channel)) {
       return {
         valid: false,
-        error: 'Channel must match format pcp:{id} or user:{userId} or presence:{type}'
+        error: 'Channel must match format idiomark:{id} or user:{userId} or presence:{type}'
       }
     }
 

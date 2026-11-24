@@ -5,11 +5,11 @@ import type { ExtractOptions } from '../types'
 
 export async function extract(options: ExtractOptions) {
   const { twitter, github, reddit, sampleSize, verbose } = options
-  // Commander supplies the '-o, --output' default ('entity.pcp'); fall back to
+  // Commander supplies the '-o, --output' default ('entity.idiomark'); fall back to
   // the same value for programmatic calls where the flag default is not applied.
-  const output = options.output ?? 'entity.pcp'
+  const output = options.output ?? 'entity.idiomark'
 
-  console.log(chalk.cyan('\n🎭 PCP Extractor\n'))
+  console.log(chalk.cyan('\n🎭 Idiomark Extractor\n'))
 
   // Validate inputs
   const sources: string[] = []
@@ -19,11 +19,11 @@ export async function extract(options: ExtractOptions) {
 
   if (sources.length === 0) {
     console.log(chalk.yellow('⚠️  No sources specified. Use --twitter, --github, or --reddit'))
-    console.log(chalk.gray('\nExample: pcp extract --twitter --github -o me.pcp\n'))
+    console.log(chalk.gray('\nExample: idiomark extract --twitter --github -o me.idiomark\n'))
     return
   }
 
-  const spinner = ora('Initializing PCP extraction...').start()
+  const spinner = ora('Initializing Idiomark extraction...').start()
 
   try {
     // Initialize extractor
@@ -62,7 +62,7 @@ export async function extract(options: ExtractOptions) {
     console.log(`  ${chalk.white('Humor:')}          ${result.file.personality.voice.humor.toFixed(2)}`)
     console.log(`  ${chalk.white('Enthusiasm:')}     ${result.file.personality.voice.enthusiasm.toFixed(2)}`)
     console.log(chalk.gray('─'.repeat(40)))
-    console.log(chalk.gray(`\n💡 Run ${chalk.bold('pcp info ' + output)} for full details\n`))
+    console.log(chalk.gray(`\n💡 Run ${chalk.bold('idiomark info ' + output)} for full details\n`))
 
   } catch (error) {
     spinner.fail(chalk.red('\n❌ Extraction failed\n'))

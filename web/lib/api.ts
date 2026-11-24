@@ -1,7 +1,7 @@
 /**
- * PCP API Client
+ * Idiomark API Client
  *
- * This module provides a TypeScript client for interacting with the PCP extraction API.
+ * This module provides a TypeScript client for interacting with the Idiomark extraction API.
  * For production, this will make real API calls to the backend.
  * For development/demo, it provides mock responses.
  */
@@ -71,7 +71,7 @@ export async function getPlatforms(): Promise<PlatformsResponse> {
 
 /**
  * Extract personality from social platforms
- * TODO: Call actual PCP API endpoint
+ * TODO: Call actual Idiomark API endpoint
  */
 export async function extractPersonality(data: ExtractionInput): Promise<JobResponse> {
   'use client'
@@ -82,7 +82,7 @@ export async function extractPersonality(data: ExtractionInput): Promise<JobResp
     body: JSON.stringify({
       platforms: data.platforms,
       sampleSize: data.sampleSize,
-      filename: data.filename || 'personality.pcp'
+      filename: data.filename || 'personality.idiomark'
     })
   })
 
@@ -108,57 +108,57 @@ export async function getJobStatus(jobId: string): Promise<JobResponse> {
 }
 
 /**
- * Validate a PCP file
- * TODO: Implement actual validation logic according to PCP schema
+ * Validate a Idiomark file
+ * TODO: Implement actual validation logic according to Idiomark schema
  */
-export async function validatePCP(file: File): Promise<ValidationResult> {
+export async function validateIdiomark(file: File): Promise<ValidationResult> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
 
     reader.onload = (e) => {
       try {
         const content = e.target?.result as string
-        const pcp = JSON.parse(content)
+        const idiomark = JSON.parse(content)
 
         // Basic validation
         const errors: Array<{ path: string; message: string }> = []
         const warnings: Array<{ path: string; message: string }> = []
 
         // Check version
-        if (!pcp.idiomark) {
+        if (!idiomark.idiomark) {
           errors.push({ path: 'idiomark', message: 'Missing format version' })
         }
 
         // Check ID
-        if (!pcp.id) {
-          errors.push({ path: 'id', message: 'Missing PCP ID' })
+        if (!idiomark.id) {
+          errors.push({ path: 'id', message: 'Missing Idiomark ID' })
         }
 
         // Check personality object
-        if (!pcp.personality) {
+        if (!idiomark.personality) {
           errors.push({ path: 'personality', message: 'Missing personality object' })
         } else {
           // Check voice
-          if (!pcp.personality.voice) {
+          if (!idiomark.personality.voice) {
             warnings.push({ path: 'personality.voice', message: 'Voice profile missing' })
           }
 
           // Check patterns
-          if (!pcp.personality.patterns) {
+          if (!idiomark.personality.patterns) {
             warnings.push({ path: 'personality.patterns', message: 'Patterns missing' })
           }
         }
 
         // Check metadata
-        if (!pcp.metadata) {
+        if (!idiomark.metadata) {
           warnings.push({ path: 'metadata', message: 'Metadata missing' })
-        } else if (!pcp.metadata.extraction) {
+        } else if (!idiomark.metadata.extraction) {
           warnings.push({ path: 'metadata.extraction', message: 'Extraction metadata missing' })
         }
 
         resolve({
           valid: errors.length === 0,
-          version: pcp.idiomark,
+          version: idiomark.idiomark,
           errors: errors.length > 0 ? errors : undefined,
           warnings: warnings.length > 0 ? warnings : undefined
         })

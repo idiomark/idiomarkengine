@@ -1,5 +1,5 @@
 /**
- * PCP Protocol - Universal Identity Types
+ * Idiomark - Universal Identity Types
  *
  * Extended schema for digital identity claims, cryptographic verification,
  * access control, token economics, and privacy settings.
@@ -7,7 +7,7 @@
  * @version 0.1.0
  */
 
-// ===== CORE PCP TYPES =====
+// ===== CORE Idiomark TYPES =====
 
 import type { IdiomarkFile, Personality } from '@idiomark/core'
 
@@ -86,7 +86,7 @@ export interface VerificationMetadata {
 }
 
 /**
- * Access control and privacy settings for PCP profiles
+ * Access control and privacy settings for Idiomark profiles
  */
 export interface AccessControl {
   // Is this profile publicly visible?
@@ -135,7 +135,7 @@ export interface AccessControl {
  * Token economics and staking configuration
  */
 export interface TokenEconomics {
-  // PCP Identity Token contract address
+  // Idiomark Identity Token contract address
   token_contract?: string
 
   // Does user staked tokens?
@@ -210,14 +210,14 @@ export interface SessionToken {
   issued_at: string
 }
 
-// ===== EXTENDED PCP FILE =====
+// ===== EXTENDED Idiomark FILE =====
 
 /**
- * Extended PCP file with identity layer
+ * Extended Idiomark file with identity layer
  */
-export interface ExtendedPCPFile extends IdiomarkFile {
-  // Existing PCP fields
-  pcp: string
+export interface ExtendedIdiomarkFile extends IdiomarkFile {
+  // Existing Idiomark fields
+  idiomark: string
   id: string
   created: string
   updated: string
@@ -402,7 +402,7 @@ export interface ClaimFilter {
 
 export {
   // Types
-  ExtendedPCPFile,
+  ExtendedIdiomarkFile,
 
   // Identity layer
   IdentityClaim,

@@ -1,5 +1,5 @@
 /**
- * Example: Extract personality from text using PCP SDK
+ * Example: Extract personality from text using Idiomark SDK
  *
  * Run with: npx tsx examples/extract-personality.ts
  */
@@ -7,7 +7,7 @@
 import { extractPersonality, validateIdiomarkFile } from '@idiomark/sdk'
 
 async function main() {
-  console.log('PCP Protocol - Personality Extraction Example\n')
+  console.log('Idiomark - Personality Extraction Example\n')
 
   // Sample texts (e.g., from social media posts)
   const texts = [

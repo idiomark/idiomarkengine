@@ -11,7 +11,7 @@ export default defineConfig({
   esbuildOptions: {
     banner: {
       js: `/**
- * PCPD VS Code Extension
+ * IdiomarkD VS Code Extension
  * Generated from tsup
  */`,
     },

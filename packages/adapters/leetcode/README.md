@@ -1,11 +1,11 @@
-# @pcp/adapter-leetcode
+# @idiomark/adapter-leetcode
 
-LeetCode adapter for PCP extraction. Fetches solved problems via GraphQL API.
+LeetCode adapter for Idiomark extraction. Fetches solved problems via GraphQL API.
 
 ## Usage
 
 ```typescript
-import { LeetcodeAdapter } from '@pcp/adapter-leetcode'
+import { LeetcodeAdapter } from '@idiomark/adapter-leetcode'
 
 const adapter = new LeetcodeAdapter({
   username: 'username'

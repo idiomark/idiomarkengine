@@ -1,6 +1,6 @@
 # §8 Discussion
 
-This section discusses real-world deployment considerations, limitations, future work, and broader implications of PCP over Tor.
+This section discusses real-world deployment considerations, limitations, future work, and broader implications of Idiomark over Tor.
 
 ---
 
@@ -8,7 +8,7 @@ This section discusses real-world deployment considerations, limitations, future
 
 ### 8.1.1 Usability vs Privacy Trade-off
 
-PCP over Tor introduces **usability challenges** due to its privacy guarantees:
+Idiomark over Tor introduces **usability challenges** due to its privacy guarantees:
 
 | Challenge | Impact | Mitigation |
 |-----------|--------|------------|
@@ -17,13 +17,13 @@ PCP over Tor introduces **usability challenges** due to its privacy guarantees:
 | **Configuration complexity** | Users must configure .onion addresses | Pre-configured profiles, auto-discovery |
 | **Policy management** | Users must understand consent policies | GUI policy builders, presets for common cases |
 
-**Recommendation:** Position PCP over Tor as a **privacy-first alternative** for users who prioritize privacy over minimal latency. For latency-sensitive applications, offer a **clearnet mode** with reduced privacy guarantees.
+**Recommendation:** Position Idiomark over Tor as a **privacy-first alternative** for users who prioritize privacy over minimal latency. For latency-sensitive applications, offer a **clearnet mode** with reduced privacy guarantees.
 
 ### 8.1.2 Regulatory Compliance
 
-PCP over Tor must navigate **conflicting regulatory requirements**:
+Idiomark over Tor must navigate **conflicting regulatory requirements**:
 
-| Jurisdiction | Requirement | PCP over Tor Compliance |
+| Jurisdiction | Requirement | Idiomark over Tor Compliance |
 |--------------|-------------|-------------------------|
 | **GDPR (EU)** | Right to data access, consent | ✅ Consent engine provides granular control |
 | **CCPA (CA)** | Opt-out of data sale | ✅ No data sale, user-controlled policies |
@@ -40,7 +40,7 @@ PCP over Tor must navigate **conflicting regulatory requirements**:
 
 ### 8.1.3 Operational Challenges
 
-Deploying PCP over Tor at scale introduces **operational complexity**:
+Deploying Idiomark over Tor at scale introduces **operational complexity**:
 
 **Tor hidden service management:**
 - Onion address rotation (keys expire)
@@ -66,7 +66,7 @@ Deploying PCP over Tor at scale introduces **operational complexity**:
 - Performance monitoring (latency percentiles)
 - Health checks (circuit status, ORAM stash size)
 
-**Recommendation:** Provide a **managed service** (PCP-over-Tor-as-a-Service) to reduce operational burden on individual operators.
+**Recommendation:** Provide a **managed service** (Idiomark-over-Tor-as-a-Service) to reduce operational burden on individual operators.
 
 ---
 
@@ -74,7 +74,7 @@ Deploying PCP over Tor at scale introduces **operational complexity**:
 
 ### 8.2.1 User Adoption
 
-Users may hesitate to adopt PCP over Tor due to:
+Users may hesitate to adopt Idiomark over Tor due to:
 
 1. **Perceived complexity:** "Tor is for hackers/criminals"
 2. **Performance concerns:** "Why is this slower than regular verification?"
@@ -165,14 +165,14 @@ Issuers (identity providers, governments) may hesitate due to:
 - **Open question:** Can we design a recovery mechanism that doesn't compromise privacy (e.g., social recovery, threshold encryption)?
 
 **Cross-device synchronization:**
-- Users may want to use PCP over Tor on multiple devices
+- Users may want to use Idiomark over Tor on multiple devices
 - **Open question:** How can we synchronize state across devices without creating correlation points?
 
 ---
 
 ## 8.4 Future Work
 
-### 8.4.1 Post-Quantum PCP over Tor
+### 8.4.1 Post-Quantum Idiomark over Tor
 
 **Motivation:** Quantum computers threaten the VOPRF construction (DDH assumption) and AES-256 encryption.
 
@@ -181,7 +181,7 @@ Issuers (identity providers, governments) may hesitate due to:
 2. **Post-quantum ORAM:** ORAM with post-quantum encryption (e.g., Kyber-encrypted blocks)
 3. **Hybrid construction:** Combine classical and post-quantum for transitional security
 
-**Expected impact:** Extend PCP over Tor's security to the post-quantum era.
+**Expected impact:** Extend Idiomark over Tor's security to the post-quantum era.
 
 ### 8.4.2 Decentralized Issuer Model
 
@@ -237,7 +237,7 @@ Issuers (identity providers, governments) may hesitate due to:
 2. **Edge ORAM:** Client-side ORAM for frequently-accessed claims
 3. **Hardware acceleration:** Use secure enclaves (SGX, TrustZone) for cryptographic operations
 
-**Expected impact:** Enable PCP over Tor on mobile devices with acceptable performance and battery life.
+**Expected impact:** Enable Idiomark over Tor on mobile devices with acceptable performance and battery life.
 
 ---
 
@@ -245,7 +245,7 @@ Issuers (identity providers, governments) may hesitate due to:
 
 ### 8.5.1 Impact on the Identity Verification Ecosystem
 
-PCP over Tor has the potential to **transform identity verification**:
+Idiomark over Tor has the potential to **transform identity verification**:
 
 **For users:**
 - **Portability:** Credentials work across services without re-verification
@@ -269,11 +269,11 @@ PCP over Tor has the potential to **transform identity verification**:
 
 ### 8.5.2 Comparison with Centralized Identity Systems
 
-Table 1 compares PCP over Tor with centralized identity systems (e.g., Social Security numbers, national ID systems).
+Table 1 compares Idiomark over Tor with centralized identity systems (e.g., Social Security numbers, national ID systems).
 
-**Table 1: PCP over Tor vs centralized identity**
+**Table 1: Idiomark over Tor vs centralized identity**
 
-| Property | Centralized Identity | PCP over Tor |
+| Property | Centralized Identity | Idiomark over Tor |
 |----------|---------------------|--------------|
 | **User privacy** | ✗ (central database) | ✓ (no centralization) |
 | **Single point of failure** | ✓ (honeypot for attackers) | ✗ (distributed) |
@@ -282,13 +282,13 @@ Table 1 compares PCP over Tor with centralized identity systems (e.g., Social Se
 | **Portability** | ⚠️ (siloed per issuer) | ✓ (interoperable) |
 | **Lawful access** | ✓ (warrant-based) | ⚠️ (encrypt-at-rest) |
 
-**Key insight:** PCP over Tor trades **issuer accountability** and **lawful access** for **user privacy** and **distributed security**. This is a deliberate design choice that reflects different values (privacy over surveillance).
+**Key insight:** Idiomark over Tor trades **issuer accountability** and **lawful access** for **user privacy** and **distributed security**. This is a deliberate design choice that reflects different values (privacy over surveillance).
 
 ### 8.5.3 Alignment with Privacy Regulations
 
-PCP over Tor aligns with the principles of modern privacy regulations:
+Idiomark over Tor aligns with the principles of modern privacy regulations:
 
-| Regulation | Principle | PCP over Tor Alignment |
+| Regulation | Principle | Idiomark over Tor Alignment |
 |------------|-----------|-------------------------|
 | **GDPR Article 7** | Explicit consent | ✅ Consent engine requires explicit opt-in |
 | **GDPR Article 17** | Right to erasure | ✅ Users can delete claims, nullifiers expire |
@@ -304,7 +304,7 @@ PCP over Tor aligns with the principles of modern privacy regulations:
 
 ### 8.6.1 Dual Use Risk
 
-PCP over Tor can be used for both **legitimate** and **illegitimate** purposes:
+Idiomark over Tor can be used for both **legitimate** and **illegitimate** purposes:
 
 **Legitimate uses:**
 - Age verification for online services
@@ -324,7 +324,7 @@ PCP over Tor can be used for both **legitimate** and **illegitimate** purposes:
 
 ### 8.6.2 Equity and Access
 
-PCP over Tor may **exacerbate digital divides**:
+Idiomark over Tor may **exacerbate digital divides**:
 
 | Barrier | Affected Population | Mitigation |
 |---------|---------------------|------------|
@@ -333,13 +333,13 @@ PCP over Tor may **exacerbate digital divides**:
 | **Network requirements** | Low-bandwidth regions | Bandwidth optimization, batching |
 | **Language** | Non-English speakers | Localization, translated UI |
 
-**Goal:** Ensure PCP over Tor is **accessible to all**, regardless of technical expertise or resources.
+**Goal:** Ensure Idiomark over Tor is **accessible to all**, regardless of technical expertise or resources.
 
 ---
 
 ## 8.7 Conclusion of Discussion
 
-PCP over Tor represents a **significant advance** in privacy-preserving identity verification, but it also introduces **challenges and open questions**:
+Idiomark over Tor represents a **significant advance** in privacy-preserving identity verification, but it also introduces **challenges and open questions**:
 
 **Strengths:**
 - Complete privacy across all four layers (network, credential, access, content)
@@ -360,7 +360,7 @@ PCP over Tor represents a **significant advance** in privacy-preserving identity
 - Mobile optimization
 - Privacy-preserving analytics
 
-The **ultimate success** of PCP over Tor depends on:
+The **ultimate success** of Idiomark over Tor depends on:
 1. **User adoption:** Will users prioritize privacy over convenience?
 2. **Verifier adoption:** Will businesses integrate anonymous verification?
 3. **Regulatory acceptance:** Will regulators allow encrypt-at-rest without lawful access?

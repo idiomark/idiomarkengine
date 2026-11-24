@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-letterboxd",
   "version": "1.0.0",
-  "description": "Letterboxd adapter for PCP extraction",
+  "description": "Letterboxd adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

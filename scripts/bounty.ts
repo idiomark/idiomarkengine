@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PCP Adapter Bounty Management Script
+ * Idiomark Adapter Bounty Management Script
  *
  * Usage:
  *   pnpm tsx scripts/bounty.ts list                    # List all bounties
@@ -105,7 +105,7 @@ function parseYAML(content: string): BountyConfig {
 
 // Generate YAML from config
 function generateYAML(config: BountyConfig): string {
-  let yaml = `# PCP Adapter Bounties\n`
+  let yaml = `# Idiomark Adapter Bounties\n`
   yaml += `# Last updated: ${new Date().toISOString()}\n\n`
 
   const grouped = {
@@ -153,7 +153,7 @@ function listBounties(): void {
   const content = readFileSync(BOUNTY_FILE, 'utf-8')
   const config = parseYAML(content)
 
-  console.log('\n📋 PCP Adapter Bounties\n')
+  console.log('\n📋 Idiomark Adapter Bounties\n')
 
   const totalBounty = config.adapters.reduce((sum, a) => sum + a.bounty, 0)
   const openCount = config.adapters.filter(a => a.status === 'open').length
@@ -321,7 +321,7 @@ switch (command) {
     break
   default:
     console.log(`
-PCP Bounty Management Tool
+Idiomark Bounty Management Tool
 
 Commands:
   list                    List all available bounties

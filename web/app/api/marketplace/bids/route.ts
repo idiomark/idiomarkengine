@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     const currentBid = listing.currentBid || listing.basePrice;
     if (amount <= currentBid) {
       return NextResponse.json(
-        { error: `Bid must be higher than current bid of ${currentBid} PCP` },
+        { error: `Bid must be higher than current bid of ${currentBid} Idiomark` },
         { status: 400 }
       );
     }

@@ -11,7 +11,7 @@ import type { CrystalTypeName, RarityTier } from '@/components/crystals/crystal-
  */
 export interface CrystalEvent {
   id: string
-  type: string // 'user.daily_checkin', 'pcp.created', etc.
+  type: string // 'user.daily_checkin', 'idiomark.created', etc.
   crystalType: CrystalTypeName
   amount: bigint
   timestamp: Date
@@ -37,9 +37,9 @@ export function getEventDisplay(eventType: string): EventDisplayMeta {
       label: 'Daily Check-in',
       color: 'text-orange-500',
     },
-    'pcp.created': {
+    'idiomark.created': {
       icon: <Star className="w-4 h-4" />,
-      label: 'PCP Created',
+      label: 'Idiomark Created',
       color: 'text-yellow-500',
     },
     'forum.post_created': {

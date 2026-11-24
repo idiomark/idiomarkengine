@@ -26,16 +26,16 @@ const program = new Command()
 // ASCII Art Banner
 const banner = `
 ${chalk.cyan('╔═══════════════════════════════════════════════════════╗')}
-${chalk.cyan('║')}  ${chalk.bold.white('PCP')} - ${chalk.bold.white('Personality Characterization Protocol')}  ${chalk.cyan('║')}
+${chalk.cyan('║')}  ${chalk.bold.white('Idiomark')} - ${chalk.bold.white('Personality Characterization Protocol')}  ${chalk.cyan('║')}
 ${chalk.cyan('║')}  ${chalk.gray('The missing standard for AI personality')}        ${chalk.cyan('║')}
 ${chalk.cyan('║')}  ${chalk.gray('(No, not that one.)')}                               ${chalk.cyan('║')}
 ${chalk.cyan('╚═══════════════════════════════════════════════════════╝')}
 
-${chalk.gray('Try: pcp clone @user | pcp become file.pcp | pcp diff a.pcp b.pcp')}
+${chalk.gray('Try: idiomark clone @user | idiomark become file.idiomark | idiomark diff a.idiomark b.idiomark')}
 `
 
 program
-  .name('pcp')
+  .name('idiomark')
   .description('Personality Characterization Protocol CLI')
   .version('1.0.0')
   .addHelpText('beforeAll', banner)
@@ -48,7 +48,7 @@ program
   .option('-t, --twitter', 'Include Twitter data')
   .option('-g, --github', 'Include GitHub data')
   .option('-r, --reddit', 'Include Reddit data')
-  .option('-o, --output <file>', 'Output file path', 'entity.pcp')
+  .option('-o, --output <file>', 'Output file path', 'entity.idiomark')
   .option('-s, --sample-size <number>', 'Number of posts to analyze', '1000')
   .option('-v, --verbose', 'Verbose output')
   .action(extract)
@@ -57,18 +57,18 @@ program
 program
   .command('init')
   .alias('n')
-  .description('Create a new PCP file interactively')
+  .description('Create a new Idiomark file interactively')
   .option('-n, --name <name>', 'Entity name')
   .option('-t, --type <type>', 'Entity type (human, ai, fictional)')
   .option('-o, --output <file>', 'Output filename')
   .action(init)
 
-// Extract developer command (PCPD)
+// Extract developer command (IdiomarkD)
 program
   .command('extract:developer')
-  .description('Extract developer behavioral profile for PCPD')
+  .description('Extract developer behavioral profile for IdiomarkD')
   .option('-g, --github', 'Extract from GitHub (required)')
-  .option('-o, --output <file>', 'Output PCPD file path', 'profile.pcpd.json')
+  .option('-o, --output <file>', 'Output IdiomarkD file path', 'profile.idiomarkd.json')
   .option('-s, --sample-size <number>', 'Number of code samples to analyze', '100')
   .option('-e, --extensions <extensions...>', 'File extensions to include', ['.ts', '.tsx', '.js', '.jsx'])
   .option('--no-tests', 'Exclude test files')
@@ -82,8 +82,8 @@ program
 program
   .command('validate')
   .alias('v')
-  .description('Validate a PCP file')
-  .argument('<file>', 'PCP file to validate')
+  .description('Validate a Idiomark file')
+  .argument('<file>', 'Idiomark file to validate')
   .option('-s, --strict', 'Strict validation mode')
   .action(async (file, options) => {
     await validate(file, options)
@@ -94,7 +94,7 @@ program
   .command('serve')
   .alias('s')
   .description('Start a local inference server with a personality')
-  .argument('<file>', 'PCP file to serve')
+  .argument('<file>', 'Idiomark file to serve')
   .option('-p, --port <number>', 'Port to listen on', '3000')
   .option('-m, --model <model>', 'AI model to use', 'gpt-4')
   .action(serve)
@@ -103,16 +103,16 @@ program
 program
   .command('info')
   .alias('i')
-  .description('Display information about a PCP file')
-  .argument('<file>', 'PCP file to inspect')
+  .description('Display information about a Idiomark file')
+  .argument('<file>', 'Idiomark file to inspect')
   .action(info)
 
 // Chat command (interactive)
 program
   .command('chat')
   .alias('c')
-  .description('Interactive chat with a PCP personality')
-  .argument('<file>', 'PCP file to load')
+  .description('Interactive chat with a Idiomark personality')
+  .argument('<file>', 'Idiomark file to load')
   .option('-p, --provider <provider>', 'LLM provider (anthropic, openai)', 'anthropic')
   .option('-m, --model <model>', 'AI model to use')
   .option('-v, --verbose', 'Verbose output')
@@ -122,8 +122,8 @@ program
 // Respond command (single message)
 program
   .command('respond')
-  .description('Generate a single response from a PCP personality')
-  .argument('<file>', 'PCP file to load')
+  .description('Generate a single response from a Idiomark personality')
+  .argument('<file>', 'Idiomark file to load')
   .argument('<message>', 'Message to respond to')
   .option('-p, --provider <provider>', 'LLM provider (anthropic, openai)', 'anthropic')
   .option('-m, --model <model>', 'AI model to use')
@@ -133,7 +133,7 @@ program
 // Become command (semantic alias for chat)
 program
   .command('become <file>')
-  .description('Become a PCP personality (alias for chat)')
+  .description('Become a Idiomark personality (alias for chat)')
   .option('-p, --provider <provider>', 'LLM provider (anthropic, openai)', 'anthropic')
   .option('-m, --model <model>', 'AI model to use')
   .option('-v, --verbose', 'Verbose output')
@@ -144,8 +144,8 @@ program
 // Apply command
 program
   .command('apply')
-  .description('Apply a PCP personality to external systems (MCP, UCP, HTTP)')
-  .argument('<file>', 'PCP file to apply')
+  .description('Apply a Idiomark personality to external systems (MCP, UCP, HTTP)')
+  .argument('<file>', 'Idiomark file to apply')
   .option('-m, --mcp-server <name>', 'Start MCP server with personality')
   .option('--mcp-transport <stdio|http>', 'MCP transport method (default: stdio)', 'stdio')
   .option('--mcp-port <number>', 'Port for MCP HTTP transport')
@@ -159,7 +159,7 @@ program
 // Config command
 program
   .command('config')
-  .description('View and edit PCP CLI configuration')
+  .description('View and edit Idiomark CLI configuration')
   .option('-l, --list', 'List all config values (non-interactive)')
   .option('-g, --get <key>', 'Get a specific config value')
   .option('-s, --set <key> <value>', 'Set a config value', (value, prev: string[]) => [...prev, value], [])
@@ -188,13 +188,13 @@ registerProjectionAdapterCommands(program)
 // Whoami command
 program
   .command('whoami <file>')
-  .description('Quick identity dump of a PCP personality')
+  .description('Quick identity dump of a Idiomark personality')
   .action(whoami)
 
 // Doctor command
 program
   .command('doctor <file>')
-  .description('Run health checks on a PCP file')
+  .description('Run health checks on a Idiomark file')
   .action(doctor)
 
 // Clone command
@@ -211,15 +211,15 @@ program
 // Diff command
 program
   .command('diff <file1> <file2>')
-  .description('Compare two PCP personalities side-by-side')
+  .description('Compare two Idiomark personalities side-by-side')
   .action(diff)
 
 // Merge command
 program
   .command('merge <files...>')
-  .description('Merge multiple PCP personalities into one')
+  .description('Merge multiple Idiomark personalities into one')
   .option('-w, --weights <numbers...>', 'Weights for each personality (equal if not specified)')
-  .option('-o, --output <file>', 'Output file path', 'merged.pcp')
+  .option('-o, --output <file>', 'Output file path', 'merged.idiomark')
   .action((files, options) => merge(files, options))
 
 // Parse arguments

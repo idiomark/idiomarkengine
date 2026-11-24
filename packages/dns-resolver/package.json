@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/dns-resolver",
   "version": "0.0.1",
-  "description": "PCP DNS Resolver — Network-layer identity resolution via DNS infrastructure",
+  "description": "Idiomark DNS Resolver — Network-layer identity resolution via DNS infrastructure",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -29,14 +29,14 @@
     "lint": "eslint src"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "dns",
     "identity",
     "resolver",
     "edge",
     "cloudflare"
   ],
-  "author": "PCP Protocol",
+  "author": "Idiomark",
   "license": "MIT",
   "dependencies": {
     "@idiomark/core": "^0.1.1",

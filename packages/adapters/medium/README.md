@@ -1,6 +1,6 @@
-# @pcp/adapter-medium
+# @idiomark/adapter-medium
 
-Medium adapter for PCP (Personality & Content Profile) extraction. This adapter fetches long-form articles, publications, and user interactions from Medium for personality analysis.
+Medium adapter for Idiomark (Personality & Content Profile) extraction. This adapter fetches long-form articles, publications, and user interactions from Medium for personality analysis.
 
 ## Features
 
@@ -20,7 +20,7 @@ The Medium adapter supports two modes of operation:
 Fetches public posts via Medium's RSS feeds. Only requires the username.
 
 ```typescript
-import { MediumAdapter } from '@pcp/adapter-medium'
+import { MediumAdapter } from '@idiomark/adapter-medium'
 
 const adapter = new MediumAdapter({
   username: 'username-here'
@@ -32,7 +32,7 @@ const adapter = new MediumAdapter({
 Full access to user's content including comments and highlights via Medium's OAuth API.
 
 ```typescript
-import { MediumAdapter } from '@pcp/adapter-medium'
+import { MediumAdapter } from '@idiomark/adapter-medium'
 
 const adapter = new MediumAdapter({
   accessToken: 'your-medium-access-token',
@@ -55,7 +55,7 @@ The adapter implements polite scraping with configurable rate limits:
 ### Basic Usage (RSS Feed)
 
 ```typescript
-import { MediumAdapter, createMediumAdapter } from '@pcp/adapter-medium'
+import { MediumAdapter, createMediumAdapter } from '@idiomark/adapter-medium'
 
 // Create adapter with username only
 const adapter = new MediumAdapter({
@@ -70,7 +70,7 @@ const content = await adapter.fetchData({
   endDate: new Date('2024-12-31')
 })
 
-// Get structured output for PCP analysis
+// Get structured output for Idiomark analysis
 const result = await adapter.getStructuredOutput({
   limit: 100,
   includePublications: true,
@@ -86,7 +86,7 @@ console.log('Writing style:', result.personalitySignals?.writingStyle)
 ### Authenticated Usage (Full API Access)
 
 ```typescript
-import { MediumAdapter } from '@pcp/adapter-medium'
+import { MediumAdapter } from '@idiomark/adapter-medium'
 
 const adapter = new MediumAdapter({
   accessToken: 'your-access-token',
@@ -108,7 +108,7 @@ const result = await adapter.getStructuredOutput({
 ### Convenience Functions
 
 ```typescript
-import { fetchUserPosts, fetchAuthenticatedPosts } from '@pcp/adapter-medium'
+import { fetchUserPosts, fetchAuthenticatedPosts } from '@idiomark/adapter-medium'
 
 // Quick fetch from RSS feed
 const result = await fetchUserPosts('johndoe', {
@@ -198,7 +198,7 @@ import {
   MediumAuthError,
   MediumFetchError,
   MediumRateLimitError
-} from '@pcp/adapter-medium'
+} from '@idiomark/adapter-medium'
 
 try {
   await adapter.fetchData({ limit: 100 })
@@ -229,7 +229,7 @@ try {
 
 ### Class: MediumAdapter
 
-Implements the `PlatformAdapter` interface from `@pcp/core`.
+Implements the `PlatformAdapter` interface from `@idiomark/core`.
 
 #### Methods
 

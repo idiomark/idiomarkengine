@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PCPAndroidSDK"
-include(":pcp-sdk")
+rootProject.name = "IdiomarkAndroidSDK"
+include(":idiomark-sdk")
 include(":app")

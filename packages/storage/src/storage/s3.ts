@@ -1,7 +1,7 @@
 /**
- * PCP Storage - S3 Adapter
+ * Idiomark Storage - S3 Adapter
  *
- * AWS S3 storage adapter for PCP files
+ * AWS S3 storage adapter for Idiomark files
  */
 
 import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command, ListObjectVersionsCommand } from '@aws-sdk/client-s3'
@@ -45,7 +45,7 @@ export interface S3AdapterConfig extends BaseAdapterConfig {
   bucket: string
 
   /**
-   * Key prefix for all PCP files
+   * Key prefix for all Idiomark files
    */
   prefix?: string
 
@@ -70,7 +70,7 @@ export interface S3AdapterConfig extends BaseAdapterConfig {
 // ============================================================================
 
 /**
- * AWS S3 storage adapter for PCP files
+ * AWS S3 storage adapter for Idiomark files
  */
 export class S3Adapter extends BaseAdapter {
   readonly name = 's3' as const
@@ -87,7 +87,7 @@ export class S3Adapter extends BaseAdapter {
 
     this.config = config
     this.bucket = config.bucket
-    this.prefix = config.prefix || 'pcp/'
+    this.prefix = config.prefix || 'idiomark/'
 
     // Initialize S3 client
     const clientConfig: any = {
@@ -115,7 +115,7 @@ export class S3Adapter extends BaseAdapter {
   // ========================================================================
 
   /**
-   * Read a PCP file by ID
+   * Read a Idiomark file by ID
    */
   async read(id: string): Promise<IdiomarkFile | null> {
     try {
@@ -137,14 +137,14 @@ export class S3Adapter extends BaseAdapter {
         return null
       }
 
-      const pcpFile = JSON.parse(body) as IdiomarkFile
+      const idiomarkFile = JSON.parse(body) as IdiomarkFile
 
       // Cache the result
-      this.setCached(id, pcpFile)
+      this.setCached(id, idiomarkFile)
 
       this.emit('file:read', { id, size: body.length })
 
-      return pcpFile
+      return idiomarkFile
     } catch (error) {
       this.emit('file:read:error', { id, error })
       throw new Error(`Failed to read file ${id}: ${(error as Error).message}`)
@@ -152,7 +152,7 @@ export class S3Adapter extends BaseAdapter {
   }
 
   /**
-   * Write/create a PCP file
+   * Write/create a Idiomark file
    */
   async write(file: IdiomarkFile, options?: StorageOptions): Promise<StorageResult> {
     try {
@@ -167,7 +167,7 @@ export class S3Adapter extends BaseAdapter {
         Body: content,
         ContentType: 'application/json',
         Metadata: {
-          'pcp-version': file.idiomark || '1.0.0',
+          'idiomark-version': file.idiomark || '1.0.0',
           'created-at': file.created || new Date().toISOString(),
           'updated-at': file.updated || new Date().toISOString()
         },
@@ -203,7 +203,7 @@ export class S3Adapter extends BaseAdapter {
   }
 
   /**
-   * Delete a PCP file by ID
+   * Delete a Idiomark file by ID
    */
   async delete(id: string): Promise<boolean> {
     try {
@@ -234,7 +234,7 @@ export class S3Adapter extends BaseAdapter {
   }
 
   /**
-   * List PCP files with optional filtering
+   * List Idiomark files with optional filtering
    */
   async list(options?: { limit?: number; offset?: number; sort?: 'updated' | 'created' | 'name' }): Promise<IdiomarkFile[]> {
     try {
@@ -268,8 +268,8 @@ export class S3Adapter extends BaseAdapter {
           const body = await objResult.Body?.transformToString()
 
           if (body) {
-            const pcpFile = JSON.parse(body) as IdiomarkFile
-            files.push(pcpFile)
+            const idiomarkFile = JSON.parse(body) as IdiomarkFile
+            files.push(idiomarkFile)
           }
         } catch {
           // Skip invalid objects
@@ -418,15 +418,15 @@ export class S3Adapter extends BaseAdapter {
    * Generate unique file ID
    */
   private generateFileId(): string {
-    return `pcp_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
+    return `idiomark_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
   }
 
   /**
    * Get S3 key for a file ID
    */
   private getKey(id: string): string {
-    // Remove 'pcp_' prefix if already present
-    const cleanId = id.replace(/^pcp_/, '')
+    // Remove 'idiomark_' prefix if already present
+    const cleanId = id.replace(/^idiomark_/, '')
     return `${this.prefix}${cleanId}.json`
   }
 
@@ -435,7 +435,7 @@ export class S3Adapter extends BaseAdapter {
    */
   private extractId(key: string): string {
     const cleanKey = key.replace(this.prefix, '').replace('.json', '')
-    return cleanKey.startsWith('pcp_') ? cleanKey : `pcp_${cleanKey}`
+    return cleanKey.startsWith('idiomark_') ? cleanKey : `idiomark_${cleanKey}`
   }
 }
 
@@ -460,8 +460,8 @@ export function createS3AdapterFromEnv(): S3Adapter {
       secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || '',
       sessionToken: process.env.AWS_SESSION_TOKEN
     },
-    bucket: process.env.S3_BUCKET || 'pcp-files',
-    prefix: process.env.S3_PREFIX || 'pcp/',
+    bucket: process.env.S3_BUCKET || 'idiomark-files',
+    prefix: process.env.S3_PREFIX || 'idiomark/',
     region: process.env.S3_REGION || 'us-east-1',
     retry: {
       maxAttempts: 3,

@@ -94,7 +94,7 @@ function generateSVG(
     ${name}
   </text>
   <text x="56" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#e2e8f0">
-    PCP ${statusText}
+    Idiomark ${statusText}
   </text>
   <text x="56" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" fill="#64748b">
     ${subtext}
@@ -153,8 +153,8 @@ export async function GET(
     headers: {
       'Content-Type': 'image/svg+xml',
       'Cache-Control': 'public, max-age=600',
-      'X-PCP-Certification': implementation.certification.level,
-      'X-PCP-Version': implementation.certification.version
+      'X-Idiomark-Certification': implementation.certification.level,
+      'X-Idiomark-Version': implementation.certification.version
     }
   })
 }

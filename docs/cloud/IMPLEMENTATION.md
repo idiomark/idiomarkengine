@@ -1,4 +1,4 @@
-# PCP Cloud Implementation Summary
+# Idiomark Cloud Implementation Summary
 
 **Date:** 2026-02-19
 **Status:** V1 Complete
@@ -7,7 +7,7 @@
 
 ## Overview
 
-PCP Cloud provides self-sovereign identity infrastructure for the PCP Protocol. Users own their cryptographic keys and can authenticate across any AI platform using a single identity.
+Idiomark Cloud provides self-sovereign identity infrastructure for the Idiomark. Users own their cryptographic keys and can authenticate across any AI platform using a single identity.
 
 ---
 
@@ -57,7 +57,7 @@ PCP Cloud provides self-sovereign identity infrastructure for the PCP Protocol. 
 |-----------|-------------|
 | `cloud-api.ts` | API client with challenge-response auth |
 | `background.ts` | Extension background worker |
-| `pcp-web.ts` | Content script for web app communication |
+| `idiomark-web.ts` | Content script for web app communication |
 
 ### 4. Documentation (`docs/cloud`)
 
@@ -224,12 +224,12 @@ created_at      TIMESTAMP
 
 | Type | Direction | Description |
 |------|-----------|-------------|
-| `PCP_CHECK_EXTENSION` | Web → Extension | Check if installed |
-| `PCP_EXTENSION_READY` | Extension → Web | Extension status |
-| `PCP_IDENTITY_TRANSFER` | Web → Extension | Send identity after OAuth |
-| `PCP_IDENTITY_TRANSFER_RESULT` | Extension → Web | Transfer result |
-| `PCP_REQUEST_SYNC` | Web → Extension | Trigger profile sync |
-| `PCP_SYNC_RESULT` | Extension → Web | Sync result |
+| `IDIOMARK_CHECK_EXTENSION` | Web → Extension | Check if installed |
+| `IDIOMARK_EXTENSION_READY` | Extension → Web | Extension status |
+| `IDIOMARK_IDENTITY_TRANSFER` | Web → Extension | Send identity after OAuth |
+| `IDIOMARK_IDENTITY_TRANSFER_RESULT` | Extension → Web | Transfer result |
+| `IDIOMARK_REQUEST_SYNC` | Web → Extension | Trigger profile sync |
+| `IDIOMARK_SYNC_RESULT` | Extension → Web | Sync result |
 
 ---
 

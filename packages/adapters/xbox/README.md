@@ -1,4 +1,4 @@
-# Xbox Adapter for PCP Protocol
+# Xbox Adapter for Idiomark
 
 Fetches game library, achievements, clips, and profile data from Xbox Live API for personality analysis.
 
@@ -23,7 +23,7 @@ Requires **Microsoft OAuth 2.0** access token:
 4. Use the token with this adapter
 
 ```typescript
-import { createXboxAdapter } from '@pcp/adapter-xbox'
+import { createXboxAdapter } from '@idiomark/adapter-xbox'
 
 const adapter = createXboxAdapter('YOUR_ACCESS_TOKEN', {
   userId: 'xuid(123456789)', // Optional

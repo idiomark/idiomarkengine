@@ -63,7 +63,7 @@ export default function NotFound() {
                 <div className="p-4 rounded-lg bg-slate-800/50 hover:bg-slate-800 transition-colors">
                   <FileQuestion className="w-6 h-6 text-cyan-400 mx-auto mb-2 group-hover:scale-110 transition-transform" />
                   <p className="text-sm text-white font-medium">Validate</p>
-                  <p className="text-xs text-slate-500">Check a PCP file</p>
+                  <p className="text-xs text-slate-500">Check a Idiomark file</p>
                 </div>
               </Link>
             </div>
@@ -76,7 +76,7 @@ export default function NotFound() {
             </p>
             <div className="flex justify-center gap-6">
               <a
-                href="https://github.com/pcp-protocol/pcp-protocol"
+                href="https://github.com/idiomark/idiomarkengine"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-white transition-colors flex items-center gap-2"
@@ -85,13 +85,13 @@ export default function NotFound() {
                 <span className="text-sm">GitHub</span>
               </a>
               <a
-                href="https://twitter.com/pcp_protocol"
+                href="https://twitter.com/idiomark_protocol"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-white transition-colors flex items-center gap-2"
               >
                 <Twitter className="w-5 h-5" />
-                <span className="text-sm">@pcp_protocol</span>
+                <span className="text-sm">@idiomark_protocol</span>
               </a>
             </div>
           </div>

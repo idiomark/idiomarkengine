@@ -1,12 +1,12 @@
 {
   "name": "@idiomark/conformance",
   "version": "1.0.0",
-  "description": "PCP Protocol conformance test runner",
+  "description": "Idiomark conformance test runner",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "pcp-conformance": "./dist/cli.js"
+    "idiomark-conformance": "./dist/cli.js"
   },
   "scripts": {
     "build": "tsc",
@@ -29,7 +29,7 @@
     "dist/"
   ],
   "keywords": [
-    "pcp",
+    "idiomark",
     "protocol",
     "conformance",
     "validation",
@@ -38,7 +38,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "url": "https://github.com/idiomark/idiomarkengine.git",
     "directory": "conformance/runners/typescript"
   }
 }

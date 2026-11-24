@@ -1,8 +1,8 @@
 /**
- * Signal Adapter for PCP
+ * Signal Adapter for Idiomark
  *
  * Fetches messages, reactions, and conversations from Signal Desktop local database
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  *
  * Signal does not provide a public API, so this adapter reads from the local SQLite
  * database used by Signal Desktop.
@@ -829,7 +829,7 @@ export class SignalAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: SignalFetchOptions = {}): Promise<SignalAdapterOutput> {
     const content = await this.fetchData(options)

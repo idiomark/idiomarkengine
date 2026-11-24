@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/mcl",
   "version": "1.0.0",
-  "description": "PCP Protocol Machine Consumer Loop - Consent token generation and validation",
+  "description": "Idiomark Machine Consumer Loop - Consent token generation and validation",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

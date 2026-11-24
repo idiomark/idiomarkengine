@@ -11,9 +11,9 @@ import SwiftUI
 
 struct PersonalityBattleView: View {
     @State private var battleMode: BattleMode = .random
-    @State private var personalities: [PCPFile] = []
-    @State private var leftPersonality: PCPFile?
-    @State private var rightPersonality: PCPFile?
+    @State private var personalities: [IdiomarkFile] = []
+    @State private var leftPersonality: IdiomarkFile?
+    @State private var rightPersonality: IdiomarkFile?
     @State private var leftVotes = 0
     @State private var rightVotes = 0
     @State private var hasVoted = false
@@ -83,7 +83,7 @@ struct PersonalityBattleView: View {
     private func loadPersonalities() async {
         // Load personalities from SDK
         personalities = [
-            PCPFile.sample,
+            IdiomarkFile.sample,
             createAltSample()
         ]
 
@@ -148,18 +148,18 @@ struct PersonalityBattleView: View {
         setupBattle()
     }
 
-    private func createAltSample() -> PCPFile {
-        PCPFile(
-            pcp: "1.0.0",
+    private func createAltSample() -> IdiomarkFile {
+        IdiomarkFile(
+            idiomark: "1.0.0",
             id: "alt-sample",
             created: Date(),
             updated: Date(),
-            metadata: PCPMetadata(
-                entity: PCPEntity(type: .human, name: "Tech Lead"),
+            metadata: IdiomarkMetadata(
+                entity: IdiomarkEntity(type: .human, name: "Tech Lead"),
                 sources: ["stackoverflow"],
                 extractedAt: Date(),
                 sampleSize: 1000,
-                extractor: "pcp-cli@1.0.0"
+                extractor: "idiomark-cli@1.0.0"
             ),
             personality: Personality(
                 voice: Voice(
@@ -197,8 +197,8 @@ struct PersonalityBattleView: View {
 // MARK: - Battle Arena View
 
 struct BattleArenaView: View {
-    let left: PCPFile?
-    let right: PCPFile?
+    let left: IdiomarkFile?
+    let right: IdiomarkFile?
     let hasVoted: Bool
     let onVoteLeft: () -> Void
     let onVoteRight: () -> Void
@@ -247,7 +247,7 @@ struct BattleArenaView: View {
 // MARK: - Contestant Card
 
 struct ContestantCard: View {
-    let personality: PCPFile?
+    let personality: IdiomarkFile?
     let position: Position
     let isVoted: Bool
 
@@ -333,8 +333,8 @@ struct StatBadge: View {
 // MARK: - Battle Result View
 
 struct BattleResultView: View {
-    let left: PCPFile?
-    let right: PCPFile?
+    let left: IdiomarkFile?
+    let right: IdiomarkFile?
     let leftVotes: Int
     let rightVotes: Int
     let onNext: () -> Void

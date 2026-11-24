@@ -1,8 +1,8 @@
 //
 //  SDKManager.swift
-//  PCP Demo App
+//  Idiomark Demo App
 //
-//  Manages PCP SDK state and provides environment object
+//  Manages Idiomark SDK state and provides environment object
 //
 
 import Foundation
@@ -20,10 +20,10 @@ class SDKManager: ObservableObject {
     @Published var isConnected = false
 
     /// Active personality file
-    @Published var activePersonality: PCPFile?
+    @Published var activePersonality: IdiomarkFile?
 
     /// List of available personalities
-    @Published var personalities: [PCPFile] = []
+    @Published var personalities: [IdiomarkFile] = []
 
     /// Loading state
     @Published var isLoading = false
@@ -41,19 +41,19 @@ class SDKManager: ObservableObject {
     // MARK: - Initialization
 
     func initialize() {
-        var config = PCPConfig.default
+        var config = IdiomarkConfig.default
         config.debug = true
 
-        PCPSDK.shared.initialize(config: config)
+        IdiomarkSDK.shared.initialize(config: config)
 
         // Setup callbacks
-        PCPSDK.shared.onFileChanged = { [weak self] file in
+        IdiomarkSDK.shared.onFileChanged = { [weak self] file in
             Task { @MainActor in
                 self?.activePersonality = file
             }
         }
 
-        PCPSDK.shared.onError = { [weak self] error in
+        IdiomarkSDK.shared.onError = { [weak self] error in
             Task { @MainActor in
                 self?.errorMessage = error.localizedDescription
             }
@@ -79,7 +79,7 @@ class SDKManager: ObservableObject {
         isLoading = false
     }
 
-    func selectPersonality(_ personality: PCPFile) {
+    func selectPersonality(_ personality: IdiomarkFile) {
         activePersonality = personality
     }
 
@@ -95,7 +95,7 @@ class SDKManager: ObservableObject {
         errorMessage = nil
 
         do {
-            let response = try await PCPSDK.shared.respond(
+            let response = try await IdiomarkSDK.shared.respond(
                 message: message,
                 personalityId: personality.id
             )
@@ -113,7 +113,7 @@ class SDKManager: ObservableObject {
         isLoading = true
 
         do {
-            try await PCPSDK.shared.startSync()
+            try await IdiomarkSDK.shared.startSync()
             isConnected = true
         } catch {
             errorMessage = error.localizedDescription
@@ -123,27 +123,27 @@ class SDKManager: ObservableObject {
     }
 
     func stopSync() async {
-        await PCPSDK.shared.stopSync()
+        await IdiomarkSDK.shared.stopSync()
         isConnected = false
     }
 
     // MARK: - Sample Data
 
-    private func createSamplePersonalities() -> [PCPFile] {
+    private func createSamplePersonalities() -> [IdiomarkFile] {
         let dateFormatter = ISO8601DateFormatter()
 
         return [
-            PCPFile(
-                pcp: "1.0.0",
+            IdiomarkFile(
+                idiomark: "1.0.0",
                 id: "casual-dev",
                 created: Date().addingTimeInterval(-86400 * 7),
                 updated: Date(),
-                metadata: PCPMetadata(
-                    entity: PCPEntity(type: .human, name: "Casual Developer"),
+                metadata: IdiomarkMetadata(
+                    entity: IdiomarkEntity(type: .human, name: "Casual Developer"),
                     sources: ["github", "twitter"],
                     extractedAt: Date(),
                     sampleSize: 1500,
-                    extractor: "pcp-cli@1.0.0"
+                    extractor: "idiomark-cli@1.0.0"
                 ),
                 personality: Personality(
                     voice: Voice(
@@ -186,17 +186,17 @@ class SDKManager: ObservableObject {
                 )
             ),
 
-            PCPFile(
-                pcp: "1.0.0",
+            IdiomarkFile(
+                idiomark: "1.0.0",
                 id: "tech-lead",
                 created: Date().addingTimeInterval(-86400 * 14),
                 updated: Date(),
-                metadata: PCPMetadata(
-                    entity: PCPEntity(type: .human, name: "Technical Lead"),
+                metadata: IdiomarkMetadata(
+                    entity: IdiomarkEntity(type: .human, name: "Technical Lead"),
                     sources: ["github", "stackoverflow"],
                     extractedAt: Date(),
                     sampleSize: 2500,
-                    extractor: "pcp-cli@1.0.0"
+                    extractor: "idiomark-cli@1.0.0"
                 ),
                 personality: Personality(
                     voice: Voice(
@@ -239,17 +239,17 @@ class SDKManager: ObservableObject {
                 )
             ),
 
-            PCPFile(
-                pcp: "1.0.0",
+            IdiomarkFile(
+                idiomark: "1.0.0",
                 id: "creative-writer",
                 created: Date().addingTimeInterval(-86400 * 3),
                 updated: Date(),
-                metadata: PCPMetadata(
-                    entity: PCPEntity(type: .human, name: "Creative Writer"),
+                metadata: IdiomarkMetadata(
+                    entity: IdiomarkEntity(type: .human, name: "Creative Writer"),
                     sources: ["medium", "substack"],
                     extractedAt: Date(),
                     sampleSize: 800,
-                    extractor: "pcp-cli@1.0.0"
+                    extractor: "idiomark-cli@1.0.0"
                 ),
                 personality: Personality(
                     voice: Voice(

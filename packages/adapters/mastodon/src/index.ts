@@ -1,8 +1,8 @@
 /**
- * Mastodon Adapter for PCP
+ * Mastodon Adapter for Idiomark
  *
  * Fetches user data, toots, replies, boosts, and favorites from Mastodon
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {
@@ -370,7 +370,7 @@ export class MastodonAdapter implements PlatformAdapter {
 
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.auth.accessToken}`,
-      'User-Agent': 'pcp-protocol-mastodon-adapter/1.0',
+      'User-Agent': 'idiomark-mastodon-adapter/1.0',
       'Accept': 'application/json'
     }
 

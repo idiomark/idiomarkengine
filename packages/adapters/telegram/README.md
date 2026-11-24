@@ -1,6 +1,6 @@
-# @pcp/adapter-telegram
+# @idiomark/adapter-telegram
 
-Telegram adapter for PCP extraction.
+Telegram adapter for Idiomark extraction.
 
 ## Features
 
@@ -25,7 +25,7 @@ Get your bot token from [@BotFather](https://t.me/botfather) on Telegram.
 ## Usage
 
 ```typescript
-import { TelegramAdapter, createTelegramAdapter } from '@pcp/adapter-telegram'
+import { TelegramAdapter, createTelegramAdapter } from '@idiomark/adapter-telegram'
 
 // Using the class directly
 const adapter = new TelegramAdapter({
@@ -57,7 +57,7 @@ const editedMessages = await adapter.fetchEditedMessages({
   limit: 50
 })
 
-// Get structured output for PCP analysis
+// Get structured output for Idiomark analysis
 const output = await adapter.getStructuredOutput({
   limit: 100,
   includeChannelPosts: true,

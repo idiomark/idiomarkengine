@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-tumblr",
   "version": "1.0.0",
-  "description": "Tumblr adapter for PCP Protocol",
+  "description": "Tumblr adapter for Idiomark",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -21,22 +21,22 @@
     "prepublishOnly": "pnpm run build"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "tumblr",
     "personality",
     "adapter"
   ],
-  "author": "PCP Team",
+  "author": "Idiomark Team",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "url": "https://github.com/idiomark/idiomarkengine.git",
     "directory": "packages/adapters/tumblr"
   },
   "bugs": {
-    "url": "https://github.com/pcp-protocol/pcp-protocol/issues"
+    "url": "https://github.com/idiomark/idiomarkengine/issues"
   },
-  "homepage": "https://github.com/pcp-protocol/pcp-protocol#readme",
+  "homepage": "https://github.com/idiomark/idiomarkengine#readme",
   "dependencies": {
     "@idiomark/core": "^0.1.1"
   },

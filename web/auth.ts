@@ -1,7 +1,7 @@
 /**
  * Authentication Configuration
  *
- * Client-side authentication configuration for the PCP web application.
+ * Client-side authentication configuration for the Idiomark web application.
  * Works with the self-hosted Fastify JWT-based authentication API.
  */
 
@@ -23,9 +23,9 @@ export const authConfig = {
     // Session duration in milliseconds (7 days)
     maxAge: 7 * 24 * 60 * 60 * 1000,
     // Key for storing session token in localStorage
-    storageKey: 'pcp_session_token',
+    storageKey: 'idiomark_session_token',
     // Key for storing user data in localStorage
-    userStorageKey: 'pcp_user',
+    userStorageKey: 'idiomark_user',
   },
 
   // Cookie names (must match backend)

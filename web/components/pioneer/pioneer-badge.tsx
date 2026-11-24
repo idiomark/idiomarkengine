@@ -70,7 +70,7 @@ export function PioneerBadge({ badge }: PioneerBadgeProps) {
         bg-card border border-border text-foreground text-xs px-3 py-2 rounded
         opacity-0 group-hover:opacity-100 transition-opacity
         whitespace-nowrap pointer-events-none z-50 shadow-xl">
-        {badge.firstBuilder ? `🔥 First Builder - 2x points! (${badge.points} total)` : `${badge.points} PCP Score`}
+        {badge.firstBuilder ? `🔥 First Builder - 2x points! (${badge.points} total)` : `${badge.points} Idiomark Score`}
       </div>
     </div>
   )

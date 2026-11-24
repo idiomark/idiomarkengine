@@ -1,9 +1,9 @@
 /**
  * Consent Token Tests
  *
- * Tests for PCP-MCL consent token generation and validation.
+ * Tests for Idiomark-MCL consent token generation and validation.
  * Consent tokens are JWT-like with ES256 signatures that grant
- * time-limited access to specific PCP sections.
+ * time-limited access to specific Idiomark sections.
  */
 import { describe, it, expect, beforeEach } from 'vitest'
 import { generateKeyPair, exportJWK, importJWK, JWK, KeyLike } from 'jose'
@@ -33,14 +33,14 @@ describe('Consent Token', () => {
         expiresAfterSeconds: 14400 // 4 hours
       }
 
-      const token = await generateToken(template, 'test-pcp-id', testPrivateKey)
+      const token = await generateToken(template, 'test-idiomark-id', testPrivateKey)
 
       expect(token).toBeDefined()
       expect(typeof token).toBe('string')
       expect(token.split('.').length).toBe(3) // JWT format: header.payload.signature
     })
 
-    it('should include pcp_id in token payload', async () => {
+    it('should include idiomark_id in token payload', async () => {
       const template: TokenTemplate = {
         name: 'Shopping',
         sections: [1, 7],
@@ -50,11 +50,11 @@ describe('Consent Token', () => {
 
       const token = await generateToken(template, 'user-12345', testPrivateKey)
 
-      // Decode payload to verify pcp_id
+      // Decode payload to verify idiomark_id
       const parts = token.split('.')
       const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf-8'))
 
-      expect(payload.pcp_id).toBe('user-12345')
+      expect(payload.idiomark_id).toBe('user-12345')
     })
 
     it('should include sections in permissions', async () => {
@@ -105,14 +105,14 @@ describe('Consent Token', () => {
         expiresAfterSeconds: 14400
       }
 
-      const token = await generateToken(template, 'test-pcp-id', testPrivateKey)
-      const result = await validateToken(token, 'test-pcp-id', testPublicKey)
+      const token = await generateToken(template, 'test-idiomark-id', testPrivateKey)
+      const result = await validateToken(token, 'test-idiomark-id', testPublicKey)
 
       expect(result.valid).toBe(true)
-      expect(result.payload?.pcp_id).toBe('test-pcp-id')
+      expect(result.payload?.idiomark_id).toBe('test-idiomark-id')
     })
 
-    it('should reject token with wrong pcp_id', async () => {
+    it('should reject token with wrong idiomark_id', async () => {
       const template: TokenTemplate = {
         name: 'Dining Out',
         sections: [1, 7, 13],
@@ -124,7 +124,7 @@ describe('Consent Token', () => {
       const result = await validateToken(token, 'wrong-id', testPublicKey)
 
       expect(result.valid).toBe(false)
-      expect(result.error).toContain('PCP ID mismatch')
+      expect(result.error).toContain('Idiomark ID mismatch')
     })
 
     it('should reject forged token', async () => {
@@ -135,10 +135,10 @@ describe('Consent Token', () => {
         expiresAfterSeconds: 14400
       }
 
-      const token = await generateToken(template, 'test-pcp-id', testPrivateKey)
+      const token = await generateToken(template, 'test-idiomark-id', testPrivateKey)
       const forgedToken = `${token}.forged`
 
-      const result = await validateToken(forgedToken, 'test-pcp-id', testPublicKey)
+      const result = await validateToken(forgedToken, 'test-idiomark-id', testPublicKey)
       expect(result.valid).toBe(false)
     })
 
@@ -151,11 +151,11 @@ describe('Consent Token', () => {
       }
 
       // Generate with one key
-      const token = await generateToken(template, 'test-pcp-id', testPrivateKey)
+      const token = await generateToken(template, 'test-idiomark-id', testPrivateKey)
 
       // Validate with a different key
       const differentKeyPair = await generateKeyPair('ES256')
-      const result = await validateToken(token, 'test-pcp-id', differentKeyPair.publicKey)
+      const result = await validateToken(token, 'test-idiomark-id', differentKeyPair.publicKey)
 
       expect(result.valid).toBe(false)
     })
@@ -169,8 +169,8 @@ describe('Consent Token', () => {
       }
 
       // Create token that's already expired
-      const token = await generateToken(template, 'test-pcp-id', testPrivateKey)
-      const result = await validateToken(token, 'test-pcp-id', testPublicKey)
+      const token = await generateToken(template, 'test-idiomark-id', testPrivateKey)
+      const result = await validateToken(token, 'test-idiomark-id', testPublicKey)
 
       expect(result.valid).toBe(false)
       expect(result.error).toContain('expired')
@@ -189,7 +189,7 @@ describe('Consent Token', () => {
 
       expect(result.valid).toBe(true)
       expect(result.payload).toBeDefined()
-      expect(result.payload?.pcp_id).toBe('shopper-123')
+      expect(result.payload?.idiomark_id).toBe('shopper-123')
       expect(result.payload?.permissions.sections_allowed).toEqual([1, 7])
       expect(result.payload?.permissions.purpose).toBe('retail_recommendations')
     })

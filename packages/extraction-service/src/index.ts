@@ -1,5 +1,5 @@
 /**
- * PCP Extraction Service
+ * Idiomark Extraction Service
  *
  * A unified extraction layer that sits between doors (api-fun, api-core, etc.)
  * and the shared adapter infrastructure.
@@ -7,7 +7,7 @@
  * This service:
  * 1. Imports adapters directly (no dynamic loading complexity)
  * 2. Provides a simple API for extraction from any combination of platforms
- * 3. Normalizes output to PCP v1.0 format
+ * 3. Normalizes output to Idiomark v1.0 format
  */
 
 // Direct imports of real adapters
@@ -61,8 +61,8 @@ export interface ExtractionOptions {
 }
 
 export interface ExtractionResult {
-  /** Generated PCP v1.0 file */
-  pcp: IdiomarkFile
+  /** Generated Idiomark v1.0 file */
+  idiomark: IdiomarkFile
 
   /** Metadata about the extraction */
   metadata: {
@@ -75,7 +75,7 @@ export interface ExtractionResult {
 }
 
 export interface IdiomarkFile {
-  pcp: '1.0.0'
+  idiomark: '1.0.0'
   id: string
   created: string
   updated: string
@@ -150,7 +150,7 @@ export class ExtractionService {
         const adapter = factory(auth[platform])
 
         // Fetch raw content
-        console.log(`[PCP] Fetching from ${platform} for user ${username}...`)
+        console.log(`[Idiomark] Fetching from ${platform} for user ${username}...`)
         const rawContent = await adapter.fetchData({
           limit: options.limit || 100,
           startDate,
@@ -163,22 +163,22 @@ export class ExtractionService {
         allContent.push(...normalized)
         sources.push(platform)
 
-        console.log(`[PCP] Got ${rawContent.length} items from ${platform}`)
+        console.log(`[Idiomark] Got ${rawContent.length} items from ${platform}`)
 
       } catch (error) {
         errors.push({
           platform,
           error: error instanceof Error ? error.message : String(error)
         })
-        console.error(`[PCP] Error from ${platform}:`, error)
+        console.error(`[Idiomark] Error from ${platform}:`, error)
       }
     }
 
-    // Generate PCP file from collected content
-    const pcp = this.generatePCP(username, allContent, sources, startDate, endDate)
+    // Generate Idiomark file from collected content
+    const idiomark = this.generateIdiomark(username, allContent, sources, startDate, endDate)
 
     return {
-      pcp,
+      idiomark,
       metadata: {
         platforms: sources,
         totalItems: allContent.length,
@@ -193,9 +193,9 @@ export class ExtractionService {
   }
 
   /**
-   * Generate a PCP v1.0 file from normalized content
+   * Generate a Idiomark v1.0 file from normalized content
    */
-  private generatePCP(
+  private generateIdiomark(
     username: string,
     content: any[],
     sources: string[],
@@ -205,8 +205,8 @@ export class ExtractionService {
     const personality = this.analyzeContent(content)
 
     return {
-      pcp: '1.0.0',
-      id: `pcp_${username.toLowerCase()}_${Date.now()}`,
+      idiomark: '1.0.0',
+      id: `idiomark_${username.toLowerCase()}_${Date.now()}`,
       created: new Date().toISOString(),
       updated: new Date().toISOString(),
       metadata: {

@@ -1,11 +1,11 @@
-# PCP Versioning Quick Reference
+# Idiomark Versioning Quick Reference
 
 ## TL;DR
 
 **One core protocol. Multiple optional extensions. Industry-standard approach.**
 
 ```
-PCP Protocol = Core Spec (v1.0) + Optional Extensions (PEPs)
+Idiomark = Core Spec (v1.0) + Optional Extensions (PEPs)
 ```
 
 ## What You Need to Know
@@ -13,7 +13,7 @@ PCP Protocol = Core Spec (v1.0) + Optional Extensions (PEPs)
 ### For Users
 
 **Q: Which version should I use?**  
-**A:** Use **PCP v1.0** (current stable). Add PEPs as needed for your use case.
+**A:** Use **Idiomark v1.0** (current stable). Add PEPs as needed for your use case.
 
 **Q: What are PEPs?**  
 **A:** Optional extensions for specific domains (development, healthcare, analytics).
@@ -23,7 +23,7 @@ PCP Protocol = Core Spec (v1.0) + Optional Extensions (PEPs)
 
 ### For Developers
 
-**Q: How do I implement PCP?**  
+**Q: How do I implement Idiomark?**  
 **A:** Start with core v1.0. Add PEP support by parsing `extensions.<pep-name>`.
 
 **Q: What if I don't support a PEP?**  
@@ -45,24 +45,24 @@ PCP Protocol = Core Spec (v1.0) + Optional Extensions (PEPs)
 
 | PEP   | Name    | Status | Use Case                |
 | ----- | ------- | ------ | ----------------------- |
-| **0** | PCP-Fun | Final  | Viral personality tool  |
-| **1** | PCPD    | Active | Developer profiles      |
-| **2** | PCPH    | Draft  | Healthcare applications |
-| **3** | PCPA    | Draft  | Analytics platforms     |
+| **0** | Idiomark-Fun | Final  | Viral personality tool  |
+| **1** | IdiomarkD    | Active | Developer profiles      |
+| **2** | IdiomarkH    | Draft  | Healthcare applications |
+| **3** | IdiomarkA    | Draft  | Analytics platforms     |
 
 ## Example: Using PEPs
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "personality": {
     /* core fields */
   },
   "extensions": {
-    "pcpd": {
+    "idiomarkd": {
       /* dev-specific traits */
     },
-    "pcpa": {
+    "idiomarka": {
       /* analytics metadata */
     }
   }
@@ -71,11 +71,11 @@ PCP Protocol = Core Spec (v1.0) + Optional Extensions (PEPs)
 
 ## Version Compatibility
 
-- **PCP v0.0** → Superseded (use v1.0)
-- **PCP v1.0** → **Current stable** ⭐
-- **PCP v2.0** → Future vision (draft)
+- **Idiomark v0.0** → Superseded (use v1.0)
+- **Idiomark v1.0** → **Current stable** ⭐
+- **Idiomark v2.0** → Future vision (draft)
 
-All PEPs require **PCP v1.0+**
+All PEPs require **Idiomark v1.0+**
 
 ## Status Definitions
 
@@ -89,8 +89,8 @@ All PEPs require **PCP v1.0+**
 ## Need Help?
 
 - 📖 [Full Documentation](./docs-site/docs/)
-- 🐛 [GitHub Issues](https://github.com/pcp-protocol/pcp-protocol/issues)
-- 💬 [Discussions](https://github.com/pcp-protocol/pcp-protocol/discussions)
+- 🐛 [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
+- 💬 [Discussions](https://github.com/idiomark/idiomarkengine/discussions)
 
 ---
 

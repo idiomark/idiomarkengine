@@ -1,5 +1,5 @@
 /**
- * Tor Hidden Service for PCP Sync Server
+ * Tor Hidden Service for Idiomark Sync Server
  *
  * Creates a .onion address for the sync server, hiding the server's
  * real IP address and preventing relay-level IP surveillance.
@@ -190,7 +190,7 @@ export class TorController extends EventEmitter {
     await this.ensureTorRunning()
 
     // Create hidden service directory if specified
-    const serviceDir = hiddenServiceDir || `/var/lib/tor/pcp-sync-${localPort}`
+    const serviceDir = hiddenServiceDir || `/var/lib/tor/idiomark-sync-${localPort}`
 
     // Use tor control protocol to create hidden service
     // This is done via ADD_ONION command
@@ -290,7 +290,7 @@ export class TorController extends EventEmitter {
 // ============================================================================
 
 /**
- * Wraps the PCP Sync Server as a Tor hidden service
+ * Wraps the Idiomark Sync Server as a Tor hidden service
  *
  * @example
  * ```typescript

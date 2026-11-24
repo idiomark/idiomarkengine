@@ -1,6 +1,6 @@
 # Roblox Adapter
 
-PCP adapter for extracting personality data from Roblox user profiles, games, and activity.
+Idiomark adapter for extracting personality data from Roblox user profiles, games, and activity.
 
 ## Features
 
@@ -13,13 +13,13 @@ PCP adapter for extracting personality data from Roblox user profiles, games, an
 ## Installation
 
 ```bash
-npm install @pcp/adapter-roblox
+npm install @idiomark/adapter-roblox
 ```
 
 ## Usage
 
 ```typescript
-import { createRobloxAdapter, fetchRobloxUser } from '@pcp/adapter-roblox'
+import { createRobloxAdapter, fetchRobloxUser } from '@idiomark/adapter-roblox'
 
 // Basic usage
 const adapter = createRobloxAdapter(process.env.ROBLOX_COOKIE)
@@ -39,10 +39,10 @@ console.log(output.personalitySignals)
 
 ```bash
 # Extract from Roblox profile
-pcp extract --roblox --cookie .ROBLOSECURITY=xxx -o personality.json
+idiomark extract --roblox --cookie .ROBLOSECURITY=xxx -o personality.json
 
 # With options
-pcp extract --roblox \
+idiomark extract --roblox \
   --cookie .ROBLOSECURITY=xxx \
   --include-games \
   --include-friends \

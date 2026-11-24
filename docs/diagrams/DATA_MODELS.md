@@ -1,4 +1,4 @@
-# PCP Protocol - Data Models & Type System
+# Idiomark - Data Models & Type System
 
 Complete visualization of data structures, types, and their relationships throughout the system.
 
@@ -14,11 +14,11 @@ graph TB
         Behavioral["types-behavioral.ts<br/>(Behavioral Types)"]
         V2["types-v2.ts<br/>(V2 Types)"]
         MCL["types-mcl.ts<br/>(MCL Types)"]
-        PCPF["types-pcpf.ts<br/>(PCP Framework)"]
-        PCPG["types-pcpg.ts<br/>(PCP Global)"]
+        IdiomarkF["types-idiomarkf.ts<br/>(Idiomark Framework)"]
+        IdiomarkG["types-idiomarkg.ts<br/>(Idiomark Global)"]
         Robot["types-robot.ts<br/>(Robot Types)"]
         Dev["types-dev.ts<br/>(Developer Types)"]
-        PCPFJobs["types-pcpf-jobs.ts<br/>(Job Types)"]
+        IdiomarkFJobs["types-idiomarkf-jobs.ts<br/>(Job Types)"]
     end
 
     subgraph Shared["Shared Types"]
@@ -29,11 +29,11 @@ graph TB
     Base --> Activity
     Base --> Behavioral
     Base --> V2
-    Activity --> PCPF
-    Activity --> PCPG
+    Activity --> IdiomarkF
+    Activity --> IdiomarkG
     Behavioral --> Robot
     Dev --> MCL
-    PCPF --> PCPFJobs
+    IdiomarkF --> IdiomarkFJobs
 
     CoreTypes -.->|exported to| Shared
 
@@ -45,11 +45,11 @@ graph TB
 
 ---
 
-## 2. PCP File Structure
+## 2. Idiomark File Structure
 
 ```mermaid
 graph TB
-    subgraph IdiomarkFile["PCP File (.pcp)"]
+    subgraph IdiomarkFile["Idiomark File (.idiomark)"]
         Header["Header"]
         HeaderID["id: UUID"]
         HeaderVersion["version: string"]
@@ -585,4 +585,4 @@ sequenceDiagram
 
 ---
 
-*Generated for PCP Protocol data models and type system visualization*
+*Generated for Idiomark data models and type system visualization*

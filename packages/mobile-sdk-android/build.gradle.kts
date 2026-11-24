@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "xyz.pcp.sdk"
+    namespace = "xyz.idiomark.sdk"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.pcp.sdk"
+        applicationId = "com.idiomark.sdk"
         minSdk = 26
         targetSdk = 35
     versionCode = 1
@@ -34,7 +34,7 @@ dependencies {
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines:1.9.0")
 
-    // PCP dependencies
+    // Idiomark dependencies
     api(project(":storage"))
     api(project(":sync"))
     api(project(":inference"))

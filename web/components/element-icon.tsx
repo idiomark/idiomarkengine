@@ -52,7 +52,7 @@ export const ELEMENT_CONFIGS: Record<ElementSymbol, ElementConfig> = {
   },
   D: {
     symbol: 'D',
-    name: 'PCPD',
+    name: 'IdiomarkD',
     number: 5,
     color: '#00FF41',
     bg: '#0D1117',
@@ -87,7 +87,7 @@ export const ELEMENT_CONFIGS: Record<ElementSymbol, ElementConfig> = {
   },
   Gg: {
     symbol: 'Gg',
-    name: 'PCPG',
+    name: 'IdiomarkG',
     number: 8,
     color: '#8B5CF6',
     bg: '#0F0A14',
@@ -97,7 +97,7 @@ export const ELEMENT_CONFIGS: Record<ElementSymbol, ElementConfig> = {
   },
   V: {
     symbol: 'V',
-    name: 'PCPV',
+    name: 'IdiomarkV',
     number: 9,
     color: '#FF8C00',
     bg: '#0F0A05',
@@ -106,7 +106,7 @@ export const ELEMENT_CONFIGS: Record<ElementSymbol, ElementConfig> = {
   },
   Ff: {
     symbol: 'Ff',
-    name: 'PCPF',
+    name: 'IdiomarkF',
     number: 10,
     color: '#FFFFFF',
     bg: '#080808',

@@ -1,8 +1,8 @@
 /**
- * Instagram Adapter for PCP
+ * Instagram Adapter for Idiomark
  *
  * Fetches user data from Instagram including posts, stories, comments, and reels
- * using the Instagram Graph API for personality analysis via the PCP protocol.
+ * using the Instagram Graph API for personality analysis via the Idiomark protocol.
  *
  * API Documentation: https://developers.facebook.com/docs/instagram-api/
  */
@@ -658,7 +658,7 @@ export class InstagramAdapter implements PlatformAdapter {
     }
 
     const headers: Record<string, string> = {
-      'User-Agent': 'pcp-protocol-instagram-adapter/1.0'
+      'User-Agent': 'idiomark-instagram-adapter/1.0'
     }
 
     try {

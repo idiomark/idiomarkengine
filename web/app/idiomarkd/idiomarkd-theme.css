@@ -1,0 +1,339 @@
+/**
+ * IdiomarkD Theme System
+ * "Terminal / Hacker" Aesthetic
+ *
+ * Developer-focused design with terminal green on black.
+ * Matrix vibes. For devs who live in the command line.
+ */
+
+/* === Custom Fonts === */
+@import url('https://fonts.bunny.net/css?family=jetbrains-mono:300,400,500,600,700|ibm-plex-mono:400,500,600&display=swap');
+
+/* === CSS Variables - Terminal Palette === */
+:root {
+  /* Primary - Terminal Green */
+  --idiomarkd-primary: #00FF41;
+  --idiomarkd-primary-hover: #33FF66;
+  --idiomarkd-primary-dim: #00CC33;
+  --idiomarkd-bg: #0D1117;
+  --idiomarkd-bg-subtle: #161B22;
+  --idiomarkd-surface: #0A0F12;
+
+  /* Secondary */
+  --idiomarkd-border: #30363D;
+  --idiomarkd-accent: #C9A86C;
+  --idiomarkd-gold: #C9A86C;
+
+  /* Terminal ANSI Colors */
+  --idiomarkd-red: #FF7B72;
+  --idiomarkd-yellow: #D29922;
+  --idiomarkd-blue: #58A6FF;
+  --idiomarkd-magenta: #BC8CFF;
+  --idiomarkd-cyan: #39C5CF;
+
+  /* Text */
+  --idiomarkd-text: #F0F6FC;
+  --idiomarkd-text-muted: #8B949E;
+  --idiomarkd-text-ghost: #484F58;
+
+  /* Fonts */
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+
+  /* Gradients */
+  --gradient-terminal: linear-gradient(135deg, var(--idiomarkd-primary), var(--idiomarkd-cyan));
+  --gradient-depth: linear-gradient(180deg, var(--idiomarkd-bg) 0%, var(--idiomarkd-bg-subtle) 100%);
+
+  /* Glows */
+  --glow-primary: 0 0 10px #00FF41, 0 0 20px rgba(0, 255, 65, 0.3);
+  --glow-subtle: 0 0 5px rgba(0, 255, 65, 0.2);
+  --glow-text: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+
+/* === Base Page === */
+.idiomarkd-page {
+  min-height: 100vh;
+  background: var(--idiomarkd-bg);
+  color: var(--idiomarkd-text);
+  font-family: var(--font-mono);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* === Scanline Background === */
+.idiomarkd-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.03;
+  background-image:
+    linear-gradient(var(--idiomarkd-primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--idiomarkd-primary) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* === Glow Effect === */
+.idiomarkd-glow {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 600px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at center top, rgba(0, 255, 65, 0.06) 0%, transparent 70%);
+}
+
+/* === Element Badge === */
+.idiomarkd-element {
+  background: var(--idiomarkd-bg);
+  border: 2px solid var(--idiomarkd-primary);
+  position: relative;
+  box-shadow: var(--glow-primary);
+}
+
+.idiomarkd-element::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid var(--idiomarkd-primary);
+  border-left: 2px solid var(--idiomarkd-primary);
+  filter: drop-shadow(0 0 2px var(--idiomarkd-primary));
+}
+
+.idiomarkd-element::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid var(--idiomarkd-primary);
+  border-right: 2px solid var(--idiomarkd-primary);
+  filter: drop-shadow(0 0 2px var(--idiomarkd-primary));
+}
+
+/* === Typography === */
+.idiomarkd-title {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--idiomarkd-primary);
+  text-shadow: var(--glow-text);
+}
+
+.idiomarkd-mono {
+  font-family: var(--font-mono);
+}
+
+/* === Cards === */
+.idiomarkd-card {
+  background: var(--idiomarkd-bg-subtle);
+  border: 1px solid var(--idiomarkd-border);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.idiomarkd-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--idiomarkd-primary);
+  opacity: 0.5;
+}
+
+.idiomarkd-card:hover {
+  border-color: rgba(0, 255, 65, 0.4);
+}
+
+/* === Buttons === */
+.idiomarkd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--idiomarkd-primary);
+  border: none;
+  color: var(--idiomarkd-bg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.idiomarkd-button:hover {
+  background: var(--idiomarkd-primary-hover);
+  box-shadow: var(--glow-primary);
+  transform: translateY(-1px);
+}
+
+.idiomarkd-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.idiomarkd-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: transparent;
+  border: 1px solid var(--idiomarkd-primary);
+  color: var(--idiomarkd-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.idiomarkd-button-secondary:hover {
+  background: rgba(0, 255, 65, 0.1);
+  box-shadow: var(--glow-subtle);
+}
+
+/* === Input === */
+.idiomarkd-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--idiomarkd-text);
+  background: var(--idiomarkd-surface);
+  border: 1px solid var(--idiomarkd-border);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.idiomarkd-input::placeholder {
+  color: var(--idiomarkd-text-ghost);
+}
+
+.idiomarkd-input:focus {
+  border-color: var(--idiomarkd-primary);
+  box-shadow: 0 0 0 2px rgba(0, 255, 65, 0.15);
+}
+
+/* === Code Block === */
+.idiomarkd-code {
+  background: var(--idiomarkd-surface);
+  border: 1px solid var(--idiomarkd-border);
+  border-left: 2px solid var(--idiomarkd-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--idiomarkd-text-muted);
+  overflow-x: auto;
+}
+
+/* === Confidence Bar === */
+.idiomarkd-confidence {
+  height: 4px;
+  background: var(--idiomarkd-surface);
+  overflow: hidden;
+}
+
+.idiomarkd-confidence__fill {
+  height: 100%;
+  background: var(--idiomarkd-primary);
+  transition: width 0.5s ease;
+  box-shadow: 0 0 6px var(--idiomarkd-primary);
+}
+
+/* === Tags === */
+.idiomarkd-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  color: var(--idiomarkd-primary);
+  background: rgba(0, 255, 65, 0.05);
+}
+
+/* === Animations === */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--idiomarkd-primary), 0 0 20px rgba(0, 255, 65, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--idiomarkd-primary), 0 0 30px rgba(0, 255, 65, 0.4);
+  }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.idiomarkd-animate-pulse {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.idiomarkd-animate-scan::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--idiomarkd-primary), transparent);
+  animation: scan 2s linear infinite;
+}
+
+.idiomarkd-cursor::after {
+  content: '█';
+  animation: cursor-blink 1s step-end infinite;
+  color: var(--idiomarkd-primary);
+}
+
+/* === Scrollbar === */
+.idiomarkd-page ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.idiomarkd-page ::-webkit-scrollbar-track {
+  background: var(--idiomarkd-bg);
+}
+
+.idiomarkd-page ::-webkit-scrollbar-thumb {
+  background: var(--idiomarkd-surface);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+}
+
+.idiomarkd-page ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 65, 0.3);
+}
+
+/* === Selection === */
+.idiomarkd-page ::selection {
+  background: rgba(0, 255, 65, 0.3);
+  color: var(--idiomarkd-text);
+}

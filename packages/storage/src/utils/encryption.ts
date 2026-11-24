@@ -1,7 +1,7 @@
 /**
- * PCP Storage - Encryption Utilities
+ * Idiomark Storage - Encryption Utilities
  *
- * Client-side encryption for PCP files backed by the Web Crypto API.
+ * Client-side encryption for Idiomark files backed by the Web Crypto API.
  *
  * Key material is managed under caller-chosen key IDs and exchanged as
  * JWK (JSON Web Key), so keys can be persisted and re-imported.
@@ -67,7 +67,7 @@ export interface EncryptedPayload {
 }
 
 /**
- * Encrypted payload for a PCP file (JSON-serialized before encryption)
+ * Encrypted payload for a Idiomark file (JSON-serialized before encryption)
  */
 export interface EncryptedFilePayload {
   /**
@@ -110,7 +110,7 @@ export interface DecryptResult {
 }
 
 /**
- * Result of decrypting an encrypted PCP file
+ * Result of decrypting an encrypted Idiomark file
  */
 export interface FileDecryptResult<T = Record<string, unknown>> {
   /**
@@ -119,7 +119,7 @@ export interface FileDecryptResult<T = Record<string, unknown>> {
   success: boolean
 
   /**
-   * Decrypted PCP file (on success)
+   * Decrypted Idiomark file (on success)
    */
   data?: T
 
@@ -134,7 +134,7 @@ export interface FileDecryptResult<T = Record<string, unknown>> {
 // ============================================================================
 
 /**
- * Client-side encryption manager for PCP files
+ * Client-side encryption manager for Idiomark files
  */
 export class EncryptionManager {
   private readonly config: EncryptionConfig
@@ -376,7 +376,7 @@ export class EncryptionManager {
   }
 
   /**
-   * Encrypt a PCP file (JSON-serialized, pretty-printed)
+   * Encrypt a Idiomark file (JSON-serialized, pretty-printed)
    */
   async encryptFile(
     fileContent: unknown,
@@ -394,7 +394,7 @@ export class EncryptionManager {
   }
 
   /**
-   * Decrypt a PCP file encrypted with {@link encryptFile}.
+   * Decrypt a Idiomark file encrypted with {@link encryptFile}.
    *
    * GCM authentication verifies the ciphertext before it is parsed, so a
    * tampered payload fails with an integrity error rather than yielding

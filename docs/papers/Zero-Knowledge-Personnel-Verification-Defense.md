@@ -15,7 +15,7 @@ The United States Department of Defense faces a data liability crisis. For two d
 
 **The problem is architectural:** Centralized databases are single points of failure that persist forever.
 
-PCP (Personal Context Protocol) solves this through **ephemeral, user-controlled identity verification**. Using zero-knowledge proofs (ZKPs), Verifiable Credentials (VCs), and decentralized identifiers (DIDs), PCP enables:
+Idiomark (Personal Context Protocol) solves this through **ephemeral, user-controlled identity verification**. Using zero-knowledge proofs (ZKPs), Verifiable Credentials (VCs), and decentralized identifiers (DIDs), Idiomark enables:
 
 - **Verification without storage:** Prove clearance level without holding personnel data
 - **Ephemeral data:** Credentials self-destruct after use or mission end
@@ -28,7 +28,7 @@ This is not speculative technology. The cryptographic primitives are production-
 - **DARPA's VAPR program** proved electronics can self-destruct on command [6]
 - **Governments worldwide** are adopting SSI: Argentina's QuarkID, Germany's IDunion, Bhutan's national ID [7]
 
-**PCP is VAPR for data.** We're applying DARPA's "only exist when needed" principle to the one asset that matters most: personnel identity.
+**Idiomark is VAPR for data.** We're applying DARPA's "only exist when needed" principle to the one asset that matters most: personnel identity.
 
 ---
 
@@ -36,7 +36,7 @@ This is not speculative technology. The cryptographic primitives are production-
 
 1. [The Problem: Data That Kills](#1-the-problem-data-that-kills)
 2. [Current Approaches and Their Failures](#2-current-approaches-and-their-failures)
-3. [PCP Architecture](#3-pcp-architecture)
+3. [Idiomark Architecture](#3-idiomark-architecture)
 4. [Cryptographic Foundation](#4-cryptographic-foundation)
 5. [Use Cases](#5-use-cases)
 6. [Implementation Roadmap](#6-implementation-roadmap)
@@ -108,7 +108,7 @@ Defense contractors face an accelerating regulatory burden:
 - **AMTEC Corporation (2025):** Interlock ransomware exposed contracts with Raytheon, Thales, SpaceX. Supply chain PII published on dark web. [8]
 - **MAG Aerospace (2025):** "Limited electronic storage personal information" accessed. $1.4B revenue contractor, 1,400+ employees affected. [8]
 
-**The paradox:** Contractors must hold CUI to operate, but holding CUI makes them targets. PCP resolves this by enabling verification **without custody**.
+**The paradox:** Contractors must hold CUI to operate, but holding CUI makes them targets. Idiomark resolves this by enabling verification **without custody**.
 
 ---
 
@@ -161,15 +161,15 @@ The DoD Zero Trust Strategy (November 2022) represents progress but is incomplet
 | **Visibility** | Logging, monitoring, analytics | Logs create new attack surface |
 | **Automation** | SOAR, automated response | Automated based on persistent data |
 
-**The missing pillar:** Zero Trust assumes data exists and must be protected. PCP asks why the data exists at all.
+**The missing pillar:** Zero Trust assumes data exists and must be protected. Idiomark asks why the data exists at all.
 
 ---
 
-## 3. PCP Architecture
+## 3. Idiomark Architecture
 
 ### 3.1 Design Philosophy
 
-PCP is built on three core principles:
+Idiomark is built on three core principles:
 
 1. **Data Minimization by Default**
    - Collect only what is needed for the immediate transaction
@@ -190,7 +190,7 @@ PCP is built on three core principles:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│                         PCP Architecture                                 │
+│                         Idiomark Architecture                                 │
 ├──────────────────────────────────────────────────────────────────────────┤
 │                                                                           │
 │  ┌──────────────┐                                                         │
@@ -229,7 +229,7 @@ PCP is built on three core principles:
 
 ### 3.3 Key Properties
 
-| Property | Traditional Approach | PCP Approach |
+| Property | Traditional Approach | Idiomark Approach |
 |----------|---------------------|--------------|
 | **Data Storage** | Centralized database | User-held wallet |
 | **Verification** | Database query | ZK proof verification |
@@ -249,7 +249,7 @@ PCP is built on three core principles:
 5. Log persists for 1+ year (audit requirement)
 ```
 
-**PCP approach:**
+**Idiomark approach:**
 ```
 1. John Doe's wallet generates ZK proof: "I hold a valid Secret clearance VC"
 2. Contractor's system verifies proof locally (cryptographic signature check)
@@ -258,7 +258,7 @@ PCP is built on three core principles:
 5. Proof self-destructs after use (ephemeral)
 ```
 
-**The difference:** In the PCP approach, the contractor never learns *which* clearance was checked (only that it was valid), never stores the result, and never creates a correlation record.
+**The difference:** In the Idiomark approach, the contractor never learns *which* clearance was checked (only that it was valid), never stores the result, and never creates a correlation record.
 
 ---
 
@@ -266,7 +266,7 @@ PCP is built on three core principles:
 
 ### 4.1 Verifiable Credentials (VCs)
 
-PCP uses W3C Verifiable Credentials, an open standard for digital certificates:
+Idiomark uses W3C Verifiable Credentials, an open standard for digital certificates:
 
 ```json
 {
@@ -299,7 +299,7 @@ PCP uses W3C Verifiable Credentials, an open standard for digital certificates:
 
 ### 4.2 Zero-Knowledge Proofs
 
-PCP uses zero-knowledge proofs to enable verification without revealing unnecessary information:
+Idiomark uses zero-knowledge proofs to enable verification without revealing unnecessary information:
 
 **Example:** Prove you have Secret clearance without revealing:
 - Your name
@@ -374,7 +374,7 @@ For scenarios requiring unlinkable verification (e.g., "Is this person cleared?"
 3. If breached, contractor is liable for data exposure
 ```
 
-**PCP approach:**
+**Idiomark approach:**
 ```
 1. Personnel present ZK proof of clearance
 2. Contractor verifies proof locally (no database query)
@@ -399,7 +399,7 @@ For scenarios requiring unlinkable verification (e.g., "Is this person cleared?"
 3. If server breached: enemy sees all movement patterns
 ```
 
-**PCP approach:**
+**Idiomark approach:**
 ```
 1. Squad members share location directly (peer-to-peer)
 2. Command sees aggregate status: "Unit at 40% strength"
@@ -425,7 +425,7 @@ For scenarios requiring unlinkable verification (e.g., "Is this person cleared?"
 3. Creates surveillance risk for personnel
 ```
 
-**PCP approach:**
+**Idiomark approach:**
 ```
 1. Participants present ZK proof: "I was present during Mission X"
 2. Verifier checks proof (cryptographic, not database query)
@@ -446,7 +446,7 @@ For scenarios requiring unlinkable verification (e.g., "Is this person cleared?"
 3. Enemy can exploit information for targeting
 ```
 
-**PCP approach:**
+**Idiomark approach:**
 ```
 1. Personnel holds encrypted VC on device
 2. Rescue challenge: "Prove you are US military without revealing WHO"
@@ -544,22 +544,22 @@ For scenarios requiring unlinkable verification (e.g., "Is this person cleared?"
 
 ### 7.1 Data Minimization is Federal Policy
 
-PCP's data minimization approach is not a radical departure—it is compliance with 50 years of federal policy:
+Idiomark's data minimization approach is not a radical departure—it is compliance with 50 years of federal policy:
 
-| Policy | Requirement | PCP Compliance |
+| Policy | Requirement | Idiomark Compliance |
 |--------|-------------|----------------|
 | **Privacy Act of 1974** | Collect only relevant and necessary data | ✅ Collects zero data (proofs reveal nothing unnecessary) |
 | **FIPPs** (Fair Information Practice Principles) | Data minimization is core principle | ✅ Designed around minimal disclosure |
 | **OMB Circular A-130** | Limit creation, collection, use of PII | ✅ No PII collected or stored |
 | **Executive Order 14117** (Feb 2024) | Restrict access to bulk sensitive personal data | ✅ Eliminates bulk data entirely |
 
-**Positioning:** PCP is not asking DoD to adopt new principles. We're providing the technology to *implement* existing policy.
+**Positioning:** Idiomark is not asking DoD to adopt new principles. We're providing the technology to *implement* existing policy.
 
 ### 7.2 CUI Compliance Simplification
 
-For defense contractors, PCP eliminates entire classes of CUI compliance burden:
+For defense contractors, Idiomark eliminates entire classes of CUI compliance burden:
 
-| CUI Requirement | With Traditional Approach | With PCP |
+| CUI Requirement | With Traditional Approach | With Idiomark |
 |-----------------|--------------------------|----------|
 | **NIST 800-171 implementation** | Required (110 controls) | Not applicable (no data held) |
 | **DFARS 252.204-7012 compliance** | Required | Simplified (verification only) |
@@ -571,14 +571,14 @@ For defense contractors, PCP eliminates entire classes of CUI compliance burden:
 
 ### 7.3 Zero Trust Strategy Alignment
 
-PCP completes the DoD Zero Trust Strategy by addressing the **Data** pillar:
+Idiomark completes the DoD Zero Trust Strategy by addressing the **Data** pillar:
 
 > **DoD Zero Trust Strategy, Data Pillar:**
 > "Data-centric security measures including data classification, labeling, and protection."
 
-**PCP contribution:** The ultimate data protection is *data that doesn't exist*.
+**Idiomark contribution:** The ultimate data protection is *data that doesn't exist*.
 
-| Zero Trust Pillar | DoD Implementation | PCP Enhancement |
+| Zero Trust Pillar | DoD Implementation | Idiomark Enhancement |
 |-------------------|--------------------|-----------------|
 | User | MFA, CAC/PIV | ZK proofs replace physical tokens |
 | Device | EDR, certificates | Self-sovereign device identity |
@@ -594,7 +594,7 @@ PCP completes the DoD Zero Trust Strategy by addressing the **Data** pillar:
 
 ### 8.1 Current Zero Trust Implementations
 
-| Solution | Strength | Gap vs. PCP |
+| Solution | Strength | Gap vs. Idiomark |
 |----------|----------|-------------|
 | **Thunderdome** (Booz Allen) | $1.86B contract, 80% CONUS coverage | Centralized architecture, persistent data |
 | **Flank Speed** (Navy) | Microsoft 365-based, 60/61 Advanced | Cloud-hosted, data-at-rest |
@@ -614,7 +614,7 @@ PCP completes the DoD Zero Trust Strategy by addressing the **Data** pillar:
 | **Meta ACS** | 100,000+ RPS WhatsApp telemetry | Telemetry-specific, not general-purpose |
 | **Apple PAT** | iOS 16+ native | Apple ecosystem only, no selective disclosure |
 
-**PCP differentiation:** Defense-specific, full selective disclosure, consent-managed policies.
+**Idiomark differentiation:** Defense-specific, full selective disclosure, consent-managed policies.
 
 ### 8.3 Self-Sovereign Identity Implementations
 
@@ -625,7 +625,7 @@ PCP completes the DoD Zero Trust Strategy by addressing the **Data** pillar:
 | **Bhutan National ID** | 2021, active | Hyperledger Indy-based |
 | **eIDAS 2024** (EU) | Active | SSI-compatible by law |
 
-**Insight:** Governments worldwide are already adopting DID/VC standards. PCP is defense-specialization, not reinvention.
+**Insight:** Governments worldwide are already adopting DID/VC standards. Idiomark is defense-specialization, not reinvention.
 
 ---
 
@@ -635,13 +635,13 @@ The United States has spent 20 years building databases that get people killed. 
 
 **Data that exists can be compromised. Data that doesn't exist can't be leaked.**
 
-PCP provides a path to verify clearances, coordinate squads, and authenticate personnel—without building the persistent databases that create liability and risk.
+Idiomark provides a path to verify clearances, coordinate squads, and authenticate personnel—without building the persistent databases that create liability and risk.
 
 ### Key Takeaways
 
 1. **The technology is production-hardened:** Privacy Pass (IETF RFC), Meta ACS (100K+ RPS), Apple PAT (iOS 16+) prove anonymous credentials work at scale.
 
-2. **The precedents exist:** DARPA's VAPR program proved electronics should self-destruct. PCP applies the same principle to data.
+2. **The precedents exist:** DARPA's VAPR program proved electronics should self-destruct. Idiomark applies the same principle to data.
 
 3. **The policy is aligned:** Data minimization has been federal policy for 50 years (Privacy Act 1974). We're just providing the implementation.
 
@@ -748,7 +748,7 @@ We're proposing a **3-6 month prototype** to demonstrate:
 
 **Document Version:** 1.0.0
 **Last Updated:** 2026-02-21
-**Authors:** PCP Protocol Team
+**Authors:** Idiomark Team
 **License:** MIT
 **Classification:** Unclassified//For Public Release
 

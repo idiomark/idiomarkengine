@@ -59,15 +59,15 @@ export const mockPioneerContributors: PioneerContributor[] = [
     }
   },
   {
-    username: 'pcp_builder',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=pcp_builder',
-    githubUrl: 'https://github.com/pcp-builder',
+    username: 'idiomark_builder',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=idiomark_builder',
+    githubUrl: 'https://github.com/idiomark-builder',
     totalScore: 3500,
     rank: 2,
     earlyAdopter: true,
     badges: [
       {
-        id: 'tiktok-pcp_builder',
+        id: 'tiktok-idiomark_builder',
         platform: 'tiktok',
         tier: 'diamond',
         title: PLATFORM_TITLES.tiktok,
@@ -76,7 +76,7 @@ export const mockPioneerContributors: PioneerContributor[] = [
         earnedAt: new Date('2024-01-20')
       },
       {
-        id: 'stackoverflow-pcp_builder',
+        id: 'stackoverflow-idiomark_builder',
         platform: 'stackoverflow',
         tier: 'gold',
         title: PLATFORM_TITLES.stackoverflow,
@@ -84,7 +84,7 @@ export const mockPioneerContributors: PioneerContributor[] = [
         earnedAt: new Date('2024-02-01')
       },
       {
-        id: 'twitch-pcp_builder',
+        id: 'twitch-idiomark_builder',
         platform: 'twitch',
         tier: 'gold',
         title: PLATFORM_TITLES.twitch,
@@ -92,7 +92,7 @@ export const mockPioneerContributors: PioneerContributor[] = [
         earnedAt: new Date('2024-02-08')
       },
       {
-        id: 'mastodon-pcp_builder',
+        id: 'mastodon-idiomark_builder',
         platform: 'mastodon',
         tier: 'silver',
         title: PLATFORM_TITLES.mastodon,
@@ -248,7 +248,7 @@ export const mockFirstBuilders: Record<string, string> = {
   reddit: 'an0n',
   discord: 'an0n',
   youtube: 'an0n',
-  tiktok: 'pcp_builder',
+  tiktok: 'idiomark_builder',
   bluesky: 'code_warrior'
 }
 

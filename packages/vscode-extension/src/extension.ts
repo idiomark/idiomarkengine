@@ -1,7 +1,7 @@
 /**
- * PCPD VS Code Extension
+ * IdiomarkD VS Code Extension
  *
- * Enables loading and applying PCPD (PCP for Developers) profiles in VS Code
+ * Enables loading and applying IdiomarkD (Idiomark for Developers) profiles in VS Code
  */
 
 import * as vscode from 'vscode'
@@ -15,7 +15,7 @@ import {
 /**
  * Extension state management
  */
-class PCPDStateManager {
+class IdiomarkDStateManager {
   private context: vscode.ExtensionContext
   private activeProfile: DevBehavior | null = null
   private statusBarItem: vscode.StatusBarItem
@@ -30,7 +30,7 @@ class PCPDStateManager {
   }
 
   /**
-   * Load a PCPD profile
+   * Load a IdiomarkD profile
    */
   async loadProfile(filePath?: string): Promise<DevBehavior | null> {
     if (!filePath) {
@@ -39,10 +39,10 @@ class PCPDStateManager {
         canSelectFiles: true,
         canSelectFolders: false,
         filters: {
-          'PCPD Files': ['json', 'pcpd.json']
+          'IdiomarkD Files': ['json', 'idiomarkd.json']
         },
-        openLabel: 'Select PCPD Profile',
-        title: 'Load PCPD Profile'
+        openLabel: 'Select IdiomarkD Profile',
+        title: 'Load IdiomarkD Profile'
       })
 
       if (!fileUri) {
@@ -62,16 +62,16 @@ class PCPDStateManager {
       // Parse JSON
       const profileData = JSON.parse(fileContent)
 
-      // Validate it's a PCPD file
+      // Validate it's a IdiomarkD file
       if (profileData.profile_type !== 'developer') {
-        throw new Error('Not a PCPD (developer) profile')
+        throw new Error('Not a IdiomarkD (developer) profile')
       }
 
       // Store active profile
       this.activeProfile = profileData as DevBehavior
 
       // Update configuration
-      await vscode.workspace.getConfiguration('pcpd').update(
+      await vscode.workspace.getConfiguration('idiomarkd').update(
         'activeProfile',
         filePath
       )
@@ -79,13 +79,13 @@ class PCPDStateManager {
       this.updateStatusBar()
 
       vscode.window.showInformationMessage(
-        `PCPD Profile loaded: ${profileData.metadata?.identity?.name || 'Unknown Developer'}`
+        `IdiomarkD Profile loaded: ${profileData.metadata?.identity?.name || 'Unknown Developer'}`
       )
 
       return this.activeProfile
     } catch (error) {
       vscode.window.showErrorMessage(
-        `Failed to load PCPD profile: ${(error as Error).message}`
+        `Failed to load IdiomarkD profile: ${(error as Error).message}`
       )
       return null
     }
@@ -96,7 +96,7 @@ class PCPDStateManager {
    */
   async applyProfile(): Promise<boolean> {
     if (!this.activeProfile) {
-      vscode.window.showWarningMessage('No active PCPD profile to apply')
+      vscode.window.showWarningMessage('No active IdiomarkD profile to apply')
       return false
     }
 
@@ -139,7 +139,7 @@ class PCPDStateManager {
       return true
     } catch (error) {
       vscode.window.showErrorMessage(
-        `Failed to apply PCPD profile: ${(error as Error).message}`
+        `Failed to apply IdiomarkD profile: ${(error as Error).message}`
       )
       return false
     }
@@ -150,7 +150,7 @@ class PCPDStateManager {
    */
   showActiveProfile(): void {
     if (!this.activeProfile) {
-      vscode.window.showInformationMessage('No active PCPD profile')
+      vscode.window.showInformationMessage('No active IdiomarkD profile')
       return
     }
 
@@ -158,11 +158,11 @@ class PCPDStateManager {
 
     // Build profile info
     const info = `
-## PCPD Profile
+## IdiomarkD Profile
 
 **Developer:** ${profile.metadata?.identity?.name || 'Unknown'}
 
-**Version:** ${profile.pcp}
+**Version:** ${profile.idiomark}
 
 ### Cognitive Style
 - **Problem Solving:** ${profile.behavioral.cognitive_style.problem_solving}
@@ -212,29 +212,29 @@ class PCPDStateManager {
   clearProfile(): void {
     this.activeProfile = null
 
-    vscode.workspace.getConfiguration('pcpd').update('activeProfile', '')
+    vscode.workspace.getConfiguration('idiomarkd').update('activeProfile', '')
 
     this.updateStatusBar()
 
-    vscode.window.showInformationMessage('PCPD profile cleared')
+    vscode.window.showInformationMessage('IdiomarkD profile cleared')
   }
 
   /**
    * Update status bar
    */
   private updateStatusBar(): void {
-    const config = vscode.workspace.getConfiguration('pcpd')
+    const config = vscode.workspace.getConfiguration('idiomarkd')
     const showStatusBar = config.get<boolean>('showStatusBar', true)
 
     if (showStatusBar) {
       if (this.activeProfile) {
         const name = this.activeProfile.metadata?.identity?.name || 'Developer'
         this.statusBarItem.text = `$(account) ${name}`
-        this.statusBarItem.tooltip = `PCPD: ${name}`
+        this.statusBarItem.tooltip = `IdiomarkD: ${name}`
         this.statusBarItem.show()
       } else {
         this.statusBarItem.text = '$(circle-outline) No Profile'
-        this.statusBarItem.tooltip = 'No PCPD profile loaded'
+        this.statusBarItem.tooltip = 'No IdiomarkD profile loaded'
         this.statusBarItem.show()
       }
     } else {
@@ -283,7 +283,7 @@ class PCPDStateManager {
     return `// ${code}`
     }
 
-    return `// Generated comment based on PCPD profile`
+    return `// Generated comment based on IdiomarkD profile`
   }
 }
 
@@ -291,35 +291,35 @@ class PCPDStateManager {
  * Extension activation
  */
 export function activate(context: vscode.ExtensionContext): void {
-  const manager = new PCPDStateManager(context)
+  const manager = new IdiomarkDStateManager(context)
 
   // Register commands
   context.subscriptions.push(
-    vscode.commands.registerCommand('pcpd.loadProfile', () => {
+    vscode.commands.registerCommand('idiomarkd.loadProfile', () => {
       manager.loadProfile()
     })
   )
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('pcpd.applyProfile', () => {
+    vscode.commands.registerCommand('idiomarkd.applyProfile', () => {
       manager.applyProfile()
     })
   )
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('pcpd.showActiveProfile', () => {
+    vscode.commands.registerCommand('idiomarkd.showActiveProfile', () => {
       manager.showActiveProfile()
     })
   )
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('pcpd.clearProfile', () => {
+    vscode.commands.registerCommand('idiomarkd.clearProfile', () => {
       manager.clearProfile()
     })
   )
 
   // Load profile from configuration if set
-  const config = vscode.workspace.getConfiguration('pcpd')
+  const config = vscode.workspace.getConfiguration('idiomarkd')
   const activeProfile = config.get<string>('activeProfile')
 
   if (activeProfile) {

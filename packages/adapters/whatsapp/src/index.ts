@@ -1,5 +1,5 @@
 /**
- * WhatsApp Adapter for PCP
+ * WhatsApp Adapter for Idiomark
  *
  * Extracts personality-relevant data from WhatsApp chat exports.
  *
@@ -70,7 +70,7 @@ export interface WhatsAppAdapterOutput {
 }
 
 /**
- * WhatsApp Adapter for PCP Protocol
+ * WhatsApp Adapter for Idiomark
  *
  * Supports multiple data input methods:
  * - Email chat export (.txt files)
@@ -179,7 +179,7 @@ export class WhatsAppAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize raw WhatsApp content to standard PCP format
+   * Normalize raw WhatsApp content to standard Idiomark format
    */
   normalize(raw: RawContent): NormalizedContent {
     const item = raw as unknown as {
@@ -193,20 +193,20 @@ export class WhatsAppAdapter implements PlatformAdapter {
       metadata?: unknown
     }
 
-    // Determine content type for PCP
-    let pcpType: 'post' | 'comment' | 'reply'
+    // Determine content type for Idiomark
+    let idiomarkType: 'post' | 'comment' | 'reply'
     if (item.type === 'profile') {
-      pcpType = 'post'
+      idiomarkType = 'post'
     } else if (item.metadata?.isQuoted || item.metadata?.isReply) {
-      pcpType = 'reply'
+      idiomarkType = 'reply'
     } else {
-      pcpType = 'post'
+      idiomarkType = 'post'
     }
 
     return {
       id: item.id,
       platform: this.name,
-      type: pcpType,
+      type: idiomarkType,
       text: item.text,
       timestamp: new Date(item.timestamp).toISOString(),
       author: item.author,

@@ -16,7 +16,7 @@ const ELEMENT_DESCRIPTIONS: Record<ElementSymbol, string> = {
   D: 'Developer',
   Ep: 'PEPs',
   M: 'Machine Learning',
-  Gg: 'Gaming → /pcpg',
+  Gg: 'Gaming → /idiomarkg',
   V: 'Voting',
   Ff: 'Forms & Sign-up',
   L: 'Life',
@@ -28,9 +28,9 @@ const ELEMENT_LINKS: Partial<Record<ElementSymbol, string>> = {
   P: '/core',
   Fu: '/fun',
   Lx: '/labs',
-  D: '/pcpd',
-  Gg: '/pcpg',
-  Ep: 'https://peps.pcp.sh',
+  D: '/idiomarkd',
+  Gg: '/idiomarkg',
+  Ep: 'https://peps.docs.idiomark.org',
 }
 
 // Wrapper component with tooltip and scale effect
@@ -159,7 +159,7 @@ export default function ProtocolTablePage() {
               ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
             `}
           >
-            The standardized elements that compose the PCP Protocol ecosystem.
+            The standardized elements that compose the Idiomark ecosystem.
             Each element serves a distinct purpose in the architecture.
           </p>
         </header>
@@ -222,7 +222,7 @@ export default function ProtocolTablePage() {
                 { symbol: 'D' as ElementSymbol, name: 'Developer', desc: 'Tools' },
                 { symbol: 'Lx' as ElementSymbol, name: 'Labs', desc: 'R&D' },
                 { symbol: 'M' as ElementSymbol, name: 'Intelligence', desc: 'ML/AI' },
-                { symbol: 'Gg' as ElementSymbol, name: 'PCPG', desc: 'Gaming' },
+                { symbol: 'Gg' as ElementSymbol, name: 'IdiomarkG', desc: 'Gaming' },
                 { symbol: 'V' as ElementSymbol, name: 'Voting', desc: 'Governance' },
                 { symbol: 'Ff' as ElementSymbol, name: 'Forms', desc: 'Sign-up' },
                 { symbol: 'S' as ElementSymbol, name: 'Store', desc: 'Commerce' },

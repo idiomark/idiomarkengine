@@ -1,7 +1,7 @@
 // ============================================================================
-// Marketplace Types - Trading PCP Personalities
+// Marketplace Types - Trading Idiomark Personalities
 // ============================================================================
-// Badge-gated marketplace where higher PCP Score = better trading access
+// Badge-gated marketplace where higher Idiomark Score = better trading access
 // Following Zuck/Elin philosophy: fun, status-driven, future-upside
 
 import type { Contributor } from './contributor-types';
@@ -10,7 +10,7 @@ import type { Contributor } from './contributor-types';
 // Personality Asset Types
 // ============================================================================
 
-export type PersonalityFormat = 'pcp' | 'json' | 'binary';
+export type PersonalityFormat = 'idiomark' | 'json' | 'binary';
 export type PersonalityVersion = '1.0' | '2.0' | 'latest';
 
 export type ListingStatus = 'active' | 'pending' | 'sold' | 'withdrawn' | 'escrow';
@@ -47,7 +47,7 @@ export interface PersonalityListing {
   freshness: Date;                // When personality was last updated
 
   // Valuation
-  basePrice: number;              // Base price in PCP Score
+  basePrice: number;              // Base price in Idiomark Score
   currentBid?: number;            // Highest bid (if auction)
   buyoutPrice?: number;           // Instant buyout price
   rarity: Rarity;                 // Calculated from data quality, sources, uniqueness
@@ -64,7 +64,7 @@ export interface PersonalityListing {
   bidCount: number;
 
   // Verification
-  verified: boolean;              // Verified as authentic by PCP team
+  verified: boolean;              // Verified as authentic by Idiomark team
   verificationScore?: number;     // 0-100 quality score
 }
 
@@ -83,7 +83,7 @@ export type MarketplaceTier = 'bronze' | 'silver' | 'gold' | 'diamond' | 'legend
 
 export interface MarketplacePermissions {
   tier: MarketplaceTier;
-  minScore: number;              // Minimum PCP Score required
+  minScore: number;              // Minimum Idiomark Score required
 
   // Listing Permissions
   maxListings: number;            // Max active listings at once
@@ -92,7 +92,7 @@ export interface MarketplacePermissions {
   listingFeePercent: number;      // Fee charged when listing
 
   // Trading Permissions
-  maxBidAmount: number;          // Max PCP Score per single bid
+  maxBidAmount: number;          // Max Idiomark Score per single bid
   totalBidLimit: number;         // Max total bids outstanding
   canUseEscrow: boolean;         // Access to escrow service
   canBuyPremium: boolean;        // Can buy legendary/mythic items
@@ -202,7 +202,7 @@ export interface Bid {
   listingId: string;
   bidder: string;               // GitHub username
   bidderId: string;             // Contributor ID
-  amount: number;               // PCP Score bid
+  amount: number;               // Idiomark Score bid
   placedAt: Date;
   status: 'active' | 'outbid' | 'won' | 'refunded';
   autoBid: boolean;             // Auto-bid up to max
@@ -214,7 +214,7 @@ export interface Transaction {
   listingId: string;
   from: string;                 // Seller ID
   to: string;                   // Buyer ID
-  amount: number;               // Final PCP Score transferred
+  amount: number;               // Final Idiomark Score transferred
   fee: number;                  // Platform fee
   netAmount: number;            // Amount seller receives
   status: 'pending' | 'completed' | 'failed' | 'refunded';
@@ -228,7 +228,7 @@ export interface Transaction {
 // ============================================================================
 
 export interface MarketplaceStats {
-  totalVolume: number;           // Total PCP Score traded
+  totalVolume: number;           // Total Idiomark Score traded
   totalProfiles: number;         // Active listings
   totalTransactions: number;     // Completed trades
   avgPrice: number;             // Average personality price

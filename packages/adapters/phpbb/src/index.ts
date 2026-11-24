@@ -1,5 +1,5 @@
 /**
- * phpBB Adapter for PCP
+ * phpBB Adapter for Idiomark
  *
  * Fetches posts from phpBB forums via scraping (no native API)
  */
@@ -72,7 +72,7 @@ export class PhpbbAdapter implements PlatformAdapter {
     const profileUrl = `${this.auth.forumUrl}/search.php?keywords=&terms=all&author=${this.auth.username}&sc=1&sf=all&sr=posts&sk=t&sd=d&st=0&ch=300&t=0&submit=Search`
 
     const response = await fetch(profileUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; PCP-Protocol/1.0)' }
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Idiomark/1.0)' }
     })
 
     if (!response.ok) {

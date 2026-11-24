@@ -1,7 +1,7 @@
 /**
  * Personality Profile Schema
  *
- * This defines the structure for all personality profiles in the PCP system.
+ * This defines the structure for all personality profiles in the Idiomark system.
  * Each profile represents an archetypal personality that can be extracted
  * and used to influence AI behavior.
  */

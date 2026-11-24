@@ -1,7 +1,7 @@
 /**
- * PCP Storage - Cloudflare R2 Adapter
+ * Idiomark Storage - Cloudflare R2 Adapter
  *
- * Cloudflare R2 storage adapter for PCP files (S3-compatible)
+ * Cloudflare R2 storage adapter for Idiomark files (S3-compatible)
  */
 
 import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3'
@@ -40,7 +40,7 @@ export interface R2AdapterConfig extends BaseAdapterConfig {
   bucket: string
 
   /**
-   * Key prefix for all PCP files
+   * Key prefix for all Idiomark files
    */
   prefix?: string
 
@@ -60,7 +60,7 @@ export interface R2AdapterConfig extends BaseAdapterConfig {
 // ============================================================================
 
 /**
- * Cloudflare R2 storage adapter for PCP files
+ * Cloudflare R2 storage adapter for Idiomark files
  */
 export class R2Adapter extends BaseAdapter {
   readonly name = 'cloudflare' as const
@@ -77,7 +77,7 @@ export class R2Adapter extends BaseAdapter {
 
     this.config = config
     this.bucket = config.bucket
-    this.prefix = config.prefix || 'pcp/'
+    this.prefix = config.prefix || 'idiomark/'
 
     // Initialize S3-compatible client for R2
     const endpoint = config.endpoint || 'https://r2.cloudflarestorage.com'
@@ -99,7 +99,7 @@ export class R2Adapter extends BaseAdapter {
   // ========================================================================
 
   /**
-   * Read a PCP file by ID
+   * Read a Idiomark file by ID
    */
   async read(id: string): Promise<IdiomarkFile | null> {
     try {
@@ -124,14 +124,14 @@ export class R2Adapter extends BaseAdapter {
         return null
       }
 
-      const pcpFile = JSON.parse(body) as IdiomarkFile
+      const idiomarkFile = JSON.parse(body) as IdiomarkFile
 
       // Cache the result
-      this.setCached(id, pcpFile)
+      this.setCached(id, idiomarkFile)
 
       this.emit('file:read', { id, size: body.length })
 
-      return pcpFile
+      return idiomarkFile
     } catch (error) {
       this.emit('file:read:error', { id, error })
       throw new Error(`Failed to read file ${id}: ${(error as Error).message}`)
@@ -139,7 +139,7 @@ export class R2Adapter extends BaseAdapter {
   }
 
   /**
-   * Write/create a PCP file
+   * Write/create a Idiomark file
    */
   async write(file: IdiomarkFile, options?: StorageOptions): Promise<StorageResult> {
     try {
@@ -154,7 +154,7 @@ export class R2Adapter extends BaseAdapter {
         Body: content,
         ContentType: 'application/json',
         Metadata: {
-          'pcp-version': file.idiomark || '1.0.0',
+          'idiomark-version': file.idiomark || '1.0.0',
           'created-at': file.created || new Date().toISOString(),
           'updated-at': file.updated || new Date().toISOString()
         },
@@ -190,7 +190,7 @@ export class R2Adapter extends BaseAdapter {
   }
 
   /**
-   * Delete a PCP file by ID
+   * Delete a Idiomark file by ID
    */
   async delete(id: string): Promise<boolean> {
     try {
@@ -221,7 +221,7 @@ export class R2Adapter extends BaseAdapter {
   }
 
   /**
-   * List PCP files with optional filtering
+   * List Idiomark files with optional filtering
    */
   async list(options?: { limit?: number; offset?: number; sort?: 'updated' | 'created' | 'name' }): Promise<IdiomarkFile[]> {
     try {
@@ -255,8 +255,8 @@ export class R2Adapter extends BaseAdapter {
           const body = await objResult.Body?.transformToString()
 
           if (body) {
-            const pcpFile = JSON.parse(body) as IdiomarkFile
-            files.push(pcpFile)
+            const idiomarkFile = JSON.parse(body) as IdiomarkFile
+            files.push(idiomarkFile)
           }
         } catch {
           // Skip invalid objects
@@ -406,15 +406,15 @@ export class R2Adapter extends BaseAdapter {
    * Generate unique file ID
    */
   private generateFileId(): string {
-    return `pcp_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
+    return `idiomark_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
   }
 
   /**
    * Get R2 key for a file ID
    */
   private getKey(id: string): string {
-    // Remove 'pcp_' prefix if already present
-    const cleanId = id.replace(/^pcp_/, '')
+    // Remove 'idiomark_' prefix if already present
+    const cleanId = id.replace(/^idiomark_/, '')
     return `${this.prefix}${cleanId}.json`
   }
 }
@@ -440,8 +440,8 @@ export function createR2AdapterFromEnv(): R2Adapter {
       accessKeyId: process.env.R2_ACCESS_KEY_ID || process.env.CLOUDFLARE_ACCESS_KEY_ID || '',
       secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || process.env.CLOUDFLARE_SECRET_ACCESS_KEY || ''
     },
-    bucket: process.env.R2_BUCKET || 'pcp-files',
-    prefix: process.env.R2_PREFIX || 'pcp/',
+    bucket: process.env.R2_BUCKET || 'idiomark-files',
+    prefix: process.env.R2_PREFIX || 'idiomark/',
     endpoint: process.env.R2_ENDPOINT,
     retry: {
       maxAttempts: 3,

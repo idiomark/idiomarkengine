@@ -1,8 +1,8 @@
-# PCP Protocol - Testing Guide
+# Idiomark - Testing Guide
 
 ## Overview
 
-This document describes the testing setup for the PCP Protocol backend infrastructure packages.
+This document describes the testing setup for the Idiomark backend infrastructure packages.
 
 ## Test Framework
 

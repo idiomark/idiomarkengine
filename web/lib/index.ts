@@ -7,8 +7,8 @@
 // API client
 export * from './api'
 
-// PCP types and utilities
-export * from './pcp'
+// Idiomark types and utilities
+export * from './idiomark'
 
 // Fun authentication (optional auth with guest mode)
 export { useFunAuth, getFunAuthUser } from './fun-auth'

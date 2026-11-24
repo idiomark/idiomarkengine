@@ -70,7 +70,7 @@ Detailed requirements for each certification level.
 
 **Requirements:**
 - Gold certification
-- Maintained by PCP Protocol core team
+- Maintained by Idiomark core team
 
 **Additional criteria:**
 - Reference implementation status

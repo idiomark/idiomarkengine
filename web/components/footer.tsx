@@ -31,7 +31,7 @@ export function Footer() {
           <div className="relative w-8 h-8 opacity-40 group-hover:opacity-70 transition-opacity duration-300">
             <Image
               src="/brand/logos/logo-p-no-bg.png"
-              alt="PCP"
+              alt="Idiomark"
               fill
               className="object-contain"
             />

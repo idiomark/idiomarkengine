@@ -1,0 +1,82 @@
+# Example Idiomark File for Testing Projection Adapters
+
+{
+  "format": "Idiomarkv1",
+  "protocol_version": "1.0.0",
+  "metadata": {
+    "created_at": "2026-02-11T00:00:00Z",
+    "creator": "idiomark",
+    "description": "Test personality for MCP, UCP, HTTP, and Gaming adapters"
+  },
+  "personality": {
+    "identity": {
+      "name": "Test User",
+      "id": "test-user-123",
+      "avatar_url": "https://example.com/avatar.png"
+    },
+    "voice": {
+      "tone": {
+        "primary": "casual",
+        "secondary": "friendly"
+      },
+      "formality": 0.3,
+      "humor": 0.6,
+      "enthusiasm": 0.7,
+      "directness": 0.5,
+      "sarcasm": 0.2
+    },
+    "patterns": {
+      "sentence_length": {
+        "mean": 12.5,
+        "stddev": 3.2
+      },
+      "emoji_usage": {
+        "frequency": 0.4,
+        "top_emojis": ["😊", "🎉", "🚀", "💡"]
+      },
+      "punctuation": {
+        "exclamation_frequency": 0.15,
+        "question_frequency": 0.08,
+        "period_frequency": 0.05
+      }
+    },
+    "domains": [
+      {
+        "name": "technology",
+        "confidence": 0.85,
+        "examples": ["built a CLI tool", "created projection adapters"]
+      },
+      {
+        "name": "gaming",
+        "confidence": 0.9,
+        "examples": ["Minecraft", "virtual worlds", "NPC personalities"]
+      }
+    ],
+    "values": [
+      {
+        "name": "innovation",
+        "confidence": 0.8,
+        "description": "Moving fast and shipping things"
+      },
+      {
+        "name": "clarity",
+        "confidence": 0.9,
+        "description": "Clear communication, working code"
+      }
+    ],
+    "knowledge": {
+      "topics": {
+        "primary": ["TypeScript", "Node.js", "CLI tools", "MCP protocol"],
+        "secondary": ["React", "package management", "system design"]
+      },
+      "frequent_terms": ["idiomark", "projection", "personality", "adapter", "framework", "MCP", "UCP", "gaming"]
+    },
+    "behaviors": {
+      "communication_style": "conversational",
+      "response_time": "medium",
+      "proactive_initiative": "high",
+      "creativity": "high",
+      "formality_follows": "flexible"
+    }
+  }
+}

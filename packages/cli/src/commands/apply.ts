@@ -1,12 +1,12 @@
 /**
- * Apply Command for PCP CLI
+ * Apply Command for Idiomark CLI
  *
- * Applies PCP personalities to external systems (MCP, UCP, HTTP)
+ * Applies Idiomark personalities to external systems (MCP, UCP, HTTP)
  *
  * Usage:
- *   pcp apply me.pcp --mcp-server anthropic
- *   pcp apply me.pcp --ucp-merchant my-shop
- *   pcp apply me.pcp --http-port 3000
+ *   idiomark apply me.idiomark --mcp-server anthropic
+ *   idiomark apply me.idiomark --ucp-merchant my-shop
+ *   idiomark apply me.idiomark --http-port 3000
  */
 
 import chalk from 'chalk'
@@ -26,7 +26,7 @@ import type {
 // ============================================================
 
 export interface ApplyOptions {
-  /** PCP file to apply */
+  /** Idiomark file to apply */
   file: string
   /** Start MCP server with personality */
   mcpServer?: string
@@ -53,21 +53,21 @@ export interface ApplyOptions {
 // ============================================================
 
 export async function apply(options: ApplyOptions): Promise<void> {
-  const spinner = ora('Loading PCP file...').start()
+  const spinner = ora('Loading Idiomark file...').start()
 
   try {
-    // Load PCP file
-    const pcpPath = path.resolve(options.file)
+    // Load Idiomark file
+    const idiomarkPath = path.resolve(options.file)
     // Skip validation for now - schema needs to match test file format
-    const result = await loadIdiomarkFile(pcpPath, { validate: false, throwOnNotFound: true })
+    const result = await loadIdiomarkFile(idiomarkPath, { validate: false, throwOnNotFound: true })
 
     if (!result) {
-      spinner.fail('PCP file not found')
+      spinner.fail('Idiomark file not found')
       process.exit(1)
     }
 
     const personality = result.file
-    spinner.succeed(chalk.green('PCP file loaded'))
+    spinner.succeed(chalk.green('Idiomark file loaded'))
 
     // Route to appropriate adapter
     if (options.mcpServer) {

@@ -1,7 +1,7 @@
 /**
- * PCP Versioning - Main Export
+ * Idiomark Versioning - Main Export
  *
- * Git-based version control for PCP files with diff, merge, and rollback
+ * Git-based version control for Idiomark files with diff, merge, and rollback
  */
 
 // ============================================================================
@@ -17,8 +17,8 @@ export type {
   // Core types
   Commit,
   CommitAuthor,
-  PCPFileState,
-  PCPFileContent,
+  IdiomarkFileState,
+  IdiomarkFileContent,
   MetadataChange,
   PersonalityChange,
   DomainChange,

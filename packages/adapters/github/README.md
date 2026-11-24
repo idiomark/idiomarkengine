@@ -1,11 +1,11 @@
-# @pcp/adapter-github
+# @idiomark/adapter-github
 
-GitHub adapter for the PCP (Personality Compression Protocol) system. This adapter extracts personality-relevant data from GitHub profiles, including commits, issues, pull requests, comments, and discussions.
+GitHub adapter for the Idiomark (Personality Compression Protocol) system. This adapter extracts personality-relevant data from GitHub profiles, including commits, issues, pull requests, comments, and discussions.
 
 ## Installation
 
 ```bash
-npm install @pcp/adapter-github
+npm install @idiomark/adapter-github
 ```
 
 ## Authentication
@@ -21,7 +21,7 @@ You'll need a GitHub Personal Access Token to use this adapter. Create one at: h
 ### Basic Usage
 
 ```typescript
-import { GitHubAdapter } from '@pcp/adapter-github'
+import { GitHubAdapter } from '@idiomark/adapter-github'
 
 const adapter = new GitHubAdapter({
   token: 'your-github-token-here'
@@ -42,7 +42,7 @@ console.log(`Extracted ${rawContent.length} items from: ${metadata.sources.join(
 ### Advanced Usage
 
 ```typescript
-import { GitHubAdapter } from '@pcp/adapter-github'
+import { GitHubAdapter } from '@idiomark/adapter-github'
 
 const adapter = new GitHubAdapter({
   token: 'your-github-token-here',
@@ -58,7 +58,7 @@ const content = await adapter.fetchData({
   includeReactions: true   // Include reaction data
 })
 
-// Normalize content to standard PCP format
+// Normalize content to standard Idiomark format
 const normalized = content.map(item => adapter.normalize(item))
 ```
 
@@ -224,8 +224,8 @@ interface GitHubAdapterOutput {
 ### Extract Full Personality Profile
 
 ```typescript
-import { GitHubAdapter } from '@pcp/adapter-github'
-import { PCPExtractor } from '@pcp/core'
+import { GitHubAdapter } from '@idiomark/adapter-github'
+import { IdiomarkExtractor } from '@idiomark/core'
 
 async function extractGitHubPersonality(username: string, token: string) {
   const adapter = new GitHubAdapter({ token, username })
@@ -240,9 +240,9 @@ async function extractGitHubPersonality(username: string, token: string) {
     includeReplies: true
   })
 
-  // Use PCP extractor to analyze
-  const extractor = new PCPExtractor()
-  const pcp = await extractor.extract(rawContent, {
+  // Use Idiomark extractor to analyze
+  const extractor = new IdiomarkExtractor()
+  const idiomark = await extractor.extract(rawContent, {
     entity: {
       name: username,
       type: 'human',
@@ -252,7 +252,7 @@ async function extractGitHubPersonality(username: string, token: string) {
     timeframe: metadata.timeframe
   })
 
-  return pcp
+  return idiomark
 }
 ```
 
@@ -281,7 +281,7 @@ async function compareDevelopers(usernames: string[], token: string) {
 
 ## Contributing
 
-Contributions are welcome! Please see the main PCP repository for guidelines.
+Contributions are welcome! Please see the main Idiomark repository for guidelines.
 
 ## License
 
@@ -289,5 +289,5 @@ MIT
 
 ## Links
 
-- [PCP Protocol](https://github.com/your-org/pcp-protocol)
+- [Idiomark](https://github.com/your-org/idiomark)
 - [GitHub REST API Documentation](https://docs.github.com/en/rest)

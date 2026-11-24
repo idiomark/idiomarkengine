@@ -5,8 +5,8 @@ import { join } from 'path'
 import { CheckCircle2, Shield, Award, Users, FileCheck, Zap } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'PCP Certification Program | Protocol Compliance',
-  description: 'Official PCP Protocol certification for client implementations. Verify compliance, display badges, and join the ecosystem.',
+  title: 'Idiomark Certification Program | Protocol Compliance',
+  description: 'Official Idiomark certification for client implementations. Verify compliance, display badges, and join the ecosystem.',
 }
 
 interface RegistryEntry {
@@ -69,10 +69,10 @@ export default async function CertificationPage() {
             <span className="text-sm font-medium text-primary">Official Certification Program</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-            PCP Protocol Certification
+            Idiomark Certification
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-            Verify your implementation meets PCP standards. Display certification badges. Build trust with users.
+            Verify your implementation meets Idiomark standards. Display certification badges. Build trust with users.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
@@ -202,7 +202,7 @@ export default async function CertificationPage() {
                   <div className="mt-4 pt-4 border-t border-border/40">
                     <img
                       src={`/api/badges/${impl.id}`}
-                      alt={`PCP Certified ${impl.certification.level}`}
+                      alt={`Idiomark Certified ${impl.certification.level}`}
                       className="h-10"
                     />
                   </div>
@@ -227,7 +227,7 @@ export default async function CertificationPage() {
 
           <div className="space-y-6">
             {[
-              { step: '1', title: 'Implement the Protocol', desc: 'Build a PCP client that parses, validates, and serializes PCP files.' },
+              { step: '1', title: 'Implement the Protocol', desc: 'Build a Idiomark client that parses, validates, and serializes Idiomark files.' },
               { step: '2', title: 'Run Conformance Tests', desc: 'Clone the repo and run the test suite against your implementation.' },
               { step: '3', title: 'Submit Your Results', desc: 'Open a PR with your test results and implementation details.' },
               { step: '4', title: 'Display Your Badge', desc: 'Once approved, add your certification badge to your README.' }
@@ -250,8 +250,8 @@ export default async function CertificationPage() {
               Quick Start
             </h3>
             <pre className="text-sm bg-background p-4 rounded-lg overflow-x-auto">
-              <code>{`git clone https://github.com/pcp-protocol/pcp-protocol.git
-cd pcp-protocol/conformance/runners/typescript
+              <code>{`git clone https://github.com/idiomark/idiomarkengine.git
+cd idiomark/conformance/runners/typescript
 pnpm install
 pnpm test`}</code>
             </pre>
@@ -259,7 +259,7 @@ pnpm test`}</code>
 
           <div className="mt-8 text-center">
             <Link
-              href="https://github.com/pcp-protocol/pcp-protocol/blob/main/certification/README.md"
+              href="https://github.com/idiomark/idiomarkengine/blob/main/certification/README.md"
               target="_blank"
               rel="noopener"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors"

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PCP Adapter Validation Script
+ * Idiomark Adapter Validation Script
  *
  * Validates that an adapter meets all quality standards before PR submission.
  *
@@ -377,7 +377,7 @@ const [, , adapterName] = process.argv
 
 if (!adapterName) {
   console.log(`
-PCP Adapter Validator
+Idiomark Adapter Validator
 
 Usage: pnpm tsx scripts/validate-adapter.ts <adapter-name>
 

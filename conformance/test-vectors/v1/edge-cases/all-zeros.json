@@ -1,12 +1,12 @@
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/edge-cases/all-zeros",
   "version": "1.0.0",
   "description": "Edge case: All numeric fields at minimum value (0)",
   "category": "edge-case",
   "input": {
-    "pcp": "1.0.0",
-    "id": "pcp_test_all_zeros",
+    "idiomark": "1.0.0",
+    "id": "idiomark_test_all_zeros",
     "created": "2026-01-01T00:00:00Z",
     "updated": "2026-01-01T00:00:00Z",
     "metadata": {

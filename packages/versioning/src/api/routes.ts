@@ -1,5 +1,5 @@
 /**
- * PCP Versioning - API Routes
+ * Idiomark Versioning - API Routes
  *
  * Express/Next.js API routes for version operations
  */
@@ -17,7 +17,7 @@ import type { HistoryOptions, DiffFormat, MergeStrategy } from '../types.js'
 // ============================================================================
 
 /**
- * Get version history for a PCP file
+ * Get version history for a Idiomark file
  */
 export async function getHistory(req: Request | NextRequest, res: Response | NextResponse): Promise<void> {
   try {
@@ -187,7 +187,7 @@ export async function merge(req: Request | NextRequest, res: Response | NextResp
         fileId,
         targetCommit.file.content!,
         `Merge ${source} into ${target}`,
-        { name: 'System', email: 'system@pcp.protocol' }
+        { name: 'System', email: 'system@idiomark.protocol' }
       )
 
       sendSuccess(res, {
@@ -239,7 +239,7 @@ export async function rollback(req: Request | NextRequest, res: Response | NextR
         fileId,
         result.content,
         `Rollback to ${target}${description ? ': ' + description : ''}`,
-        { name: 'System', email: 'system@pcp.protocol' }
+        { name: 'System', email: 'system@idiomark.protocol' }
       )
 
       sendSuccess(res, {

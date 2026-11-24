@@ -1,6 +1,6 @@
-# PCP Protocol Architecture Diagrams
+# Idiomark Architecture Diagrams
 
-Complete visual documentation of the PCP Protocol repository architecture.
+Complete visual documentation of the Idiomark repository architecture.
 
 ## 📊 Diagram Index
 
@@ -52,7 +52,7 @@ Service architecture, deployment topology, and infrastructure.
 Complete type system, data models, and their relationships.
 
 - **Core Type Hierarchy** - Type system organization
-- **PCP File Structure** - PCP file format specification
+- **Idiomark File Structure** - Idiomark file format specification
 - **Profile Data Models** - Class diagrams for core entities
 - **Personality Block Structure** - Personality block format
 - **Activity Type Taxonomy** - All activity types organized
@@ -78,7 +78,7 @@ Complete type system, data models, and their relationships.
 | Add a new PEP | ARCHITECTURE_DIAGRAMS.md → Web App Routes & PEPs |
 | Create an adapter | ARCHITECTURE_DIAGRAMS.md → Adapters System |
 | Deploy the app | SERVICE_ARCHITECTURE.md → Deployment Architecture |
-| Understand PCP files | DATA_MODELS.md → PCP File Structure |
+| Understand Idiomark files | DATA_MODELS.md → Idiomark File Structure |
 | Build a feature | ARCHITECTURE_DIAGRAMS.md → Component Dependency Graph |
 | Debug auth issues | SERVICE_ARCHITECTURE.md → OAuth Integration Flow |
 | API integration | SERVICE_ARCHITECTURE.md → API Route Structure |

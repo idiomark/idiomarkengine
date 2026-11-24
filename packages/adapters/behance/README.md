@@ -1,6 +1,6 @@
-# @pcp/adapter-behance
+# @idiomark/adapter-behance
 
-Behance adapter for PCP extraction using web scraping.
+Behance adapter for Idiomark extraction using web scraping.
 
 ## Important Note
 
@@ -28,7 +28,7 @@ Use responsibly and be aware that scraping may violate Behance's Terms of Servic
 Behance adapter uses username-based authentication (public profiles only).
 
 ```typescript
-import { BehanceAdapter } from '@pcp/adapter-behance'
+import { BehanceAdapter } from '@idiomark/adapter-behance'
 
 const adapter = new BehanceAdapter({
   username: 'behance_username'
@@ -50,7 +50,7 @@ Since Behance has no official API, the adapter implements conservative rate limi
 ## Usage
 
 ```typescript
-import { BehanceAdapter } from '@pcp/adapter-behance'
+import { BehanceAdapter } from '@idiomark/adapter-behance'
 
 const adapter = new BehanceAdapter({
   username: 'creative_user'
@@ -185,7 +185,7 @@ Web scraping may violate Behance's Terms of Service. This adapter is provided fo
 ## Example: Full Workflow
 
 ```typescript
-import { BehanceAdapter } from '@pcp/adapter-behance'
+import { BehanceAdapter } from '@idiomark/adapter-behance'
 
 async function analyzeBehanceUser(username: string) {
   const adapter = new BehanceAdapter(
@@ -273,10 +273,10 @@ When modifying this adapter:
 
 - [Behance](https://www.behance.net/)
 - [Adobe Behance Terms](https://www.behance.net/terms)
-- [PCP Protocol Docs](../../docs/)
+- [Idiomark Docs](../../docs/)
 
 ## Related Adapters
 
-- `@pcp/adapter-dribbble` - Similar creative platform
-- `@pcp/adapter-github` - For developer portfolios
-- `@pcp/adapter-linkedin` - For professional profiles
+- `@idiomark/adapter-dribbble` - Similar creative platform
+- `@idiomark/adapter-github` - For developer portfolios
+- `@idiomark/adapter-linkedin` - For professional profiles

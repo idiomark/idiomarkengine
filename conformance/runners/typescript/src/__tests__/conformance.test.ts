@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest'
-import { runConformance, validatePcp, formatReport } from '../index.js'
+import { runConformance, validateIdiomark, formatReport } from '../index.js'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url))
-// From src/__tests__ we need to go up 5 levels to reach pcp-protocol root
+// From src/__tests__ we need to go up 5 levels to reach idiomark root
 const basePath = path.resolve(currentDir, '..', '..', '..', '..', '..')
 
-describe('PCP Conformance Suite', () => {
+describe('Idiomark Conformance Suite', () => {
   it('should run all V1 test vectors', async () => {
     const result = await runConformance({
       basePath,
@@ -23,28 +23,28 @@ describe('PCP Conformance Suite', () => {
   }, 30000)
 
   it('should validate minimal.json', async () => {
-    const schemaPath = path.join(basePath, 'spec', 'v1', 'pcp.schema.json')
+    const schemaPath = path.join(basePath, 'spec', 'v1', 'idiomark.schema.json')
     const vectorPath = path.join(basePath, 'conformance', 'test-vectors', 'v1', 'minimal.json')
 
     const fs = await import('fs/promises')
     const content = await fs.readFile(vectorPath, 'utf-8')
     const vector = JSON.parse(content)
 
-    const result = await validatePcp(vector.input as Record<string, unknown>, schemaPath)
+    const result = await validateIdiomark(vector.input as Record<string, unknown>, schemaPath)
 
     expect(result.valid).toBe(true)
     expect(result.errors).toHaveLength(0)
   })
 
   it('should reject missing-id.json', async () => {
-    const schemaPath = path.join(basePath, 'spec', 'v1', 'pcp.schema.json')
+    const schemaPath = path.join(basePath, 'spec', 'v1', 'idiomark.schema.json')
     const vectorPath = path.join(basePath, 'conformance', 'test-vectors', 'v1', 'invalid', 'missing-id.json')
 
     const fs = await import('fs/promises')
     const content = await fs.readFile(vectorPath, 'utf-8')
     const vector = JSON.parse(content)
 
-    const result = await validatePcp(vector.input as Record<string, unknown>, schemaPath)
+    const result = await validateIdiomark(vector.input as Record<string, unknown>, schemaPath)
 
     expect(result.valid).toBe(false)
     expect(result.errors.length).toBeGreaterThan(0)

@@ -354,7 +354,7 @@ export default function StoragePage() {
             Archival <span className="text-primary italic">Storage</span>
           </h1>
           <p className="font-display text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Manage your PCP files — upload, view, edit, delete, and sync your digital personality archives
+            Manage your Idiomark files — upload, view, edit, delete, and sync your digital personality archives
           </p>
         </div>
 
@@ -455,9 +455,9 @@ export default function StoragePage() {
             <div className="w-20 h-20 mx-auto mb-6 archive-border rounded-full flex items-center justify-center bg-card/50">
               <Upload className="w-10 h-10 text-primary" />
             </div>
-            <h3 className="font-display text-2xl font-light mb-2">Upload PCP File</h3>
+            <h3 className="font-display text-2xl font-light mb-2">Upload Idiomark File</h3>
             <p className="font-mono-display text-sm text-muted-foreground mb-6">
-              Drag & drop your .pcp file here, or click to browse
+              Drag & drop your .idiomark file here, or click to browse
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button
@@ -494,7 +494,7 @@ export default function StoragePage() {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".pcp,.json"
+              accept=".idiomark,.json"
               className="hidden"
               onChange={(e) => handleFileUpload(e.target.files)}
             />
@@ -603,7 +603,7 @@ export default function StoragePage() {
             <FolderOpen className="w-16 h-16 mx-auto mb-6 text-muted-foreground" />
             <h3 className="font-display text-2xl font-light mb-4">No Files Found</h3>
             <p className="font-mono-display text-sm text-muted-foreground mb-8">
-              {searchQuery ? 'Try adjusting your search query' : 'Upload your first PCP file to get started'}
+              {searchQuery ? 'Try adjusting your search query' : 'Upload your first Idiomark file to get started'}
             </p>
             {!searchQuery && (
               <Button
@@ -876,8 +876,8 @@ export default function StoragePage() {
 // Mock data for development
 const mockFiles: IdiomarkFile[] = [
   {
-    id: 'pcp-abc123',
-    name: 'my-personality.pcp',
+    id: 'idiomark-abc123',
+    name: 'my-personality.idiomark',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
     size: 256000,
@@ -886,8 +886,8 @@ const mockFiles: IdiomarkFile[] = [
     status: 'valid',
   },
   {
-    id: 'pcp-def456',
-    name: 'digital-twin.pcp',
+    id: 'idiomark-def456',
+    name: 'digital-twin.idiomark',
     createdAt: '2024-01-10T14:20:00Z',
     updatedAt: '2024-01-10T14:20:00Z',
     size: 512000,
@@ -896,8 +896,8 @@ const mockFiles: IdiomarkFile[] = [
     status: 'valid',
   },
   {
-    id: 'pcp-ghi789',
-    name: 'ai-profile.pcp',
+    id: 'idiomark-ghi789',
+    name: 'ai-profile.idiomark',
     createdAt: '2024-01-05T08:45:00Z',
     updatedAt: '2024-01-05T08:45:00Z',
     size: 128000,

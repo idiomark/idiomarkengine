@@ -1,16 +1,16 @@
 /**
- * PCP Config Command
+ * Idiomark Config Command
  *
- * View and edit PCP CLI configuration
+ * View and edit Idiomark CLI configuration
  *
  * Usage:
- *   pcp config                  Show all config
- *   pcp config --list           List all config values
- *   pcp config --path           Show config file path
- *   pcp config --get <key>      Get a specific value
- *   pcp config --set <k> <v>    Set a value
- *   pcp config --delete <key>   Delete a value
- *   pcp config --reset          Reset to defaults
+ *   idiomark config                  Show all config
+ *   idiomark config --list           List all config values
+ *   idiomark config --path           Show config file path
+ *   idiomark config --get <key>      Get a specific value
+ *   idiomark config --set <k> <v>    Set a value
+ *   idiomark config --delete <key>   Delete a value
+ *   idiomark config --reset          Reset to defaults
  */
 
 import chalk from 'chalk'
@@ -194,7 +194,7 @@ async function showConfig(list: boolean = false): Promise<void> {
   const configPath = getConfigPath()
   const config = loadConfig()
 
-  console.log(chalk.cyan('\nPCP CLI Configuration\n'))
+  console.log(chalk.cyan('\nIdiomark CLI Configuration\n'))
   console.log(chalk.gray('─'.repeat(50)))
 
   // Config file location
@@ -214,19 +214,19 @@ async function showConfig(list: boolean = false): Promise<void> {
   console.log(chalk.cyan('\nDefaults:\n'))
   console.log(`  ${chalk.white('provider:')}  ${config.defaults?.provider || 'anthropic'}`)
   console.log(`  ${chalk.white('model:')}     ${config.defaults?.model || 'claude-3-5-sonnet-latest'}`)
-  console.log(`  ${chalk.white('output:')}    ${config.defaults?.output || 'personality.pcp'}`)
+  console.log(`  ${chalk.white('output:')}    ${config.defaults?.output || 'personality.idiomark'}`)
 
   console.log(chalk.gray('\n' + '─'.repeat(50)))
   console.log(chalk.gray('\nCommands:'))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --set apiKey.anthropic <key>')}  Set Anthropic API key`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --set apiKey.openai <key>')}      Set OpenAI API key`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --set defaults.provider <name>')} Set default provider`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --set defaults.model <model>')}   Set default model`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --set defaults.output <file>')}   Set default output file`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --get <key>')}                   Get a value`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --delete <key>')}               Delete a value`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --reset')}                      Reset to defaults`))
-  console.log(chalk.gray(`  ${chalk.bold('pcp config --path')}                       Show config file path`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --set apiKey.anthropic <key>')}  Set Anthropic API key`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --set apiKey.openai <key>')}      Set OpenAI API key`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --set defaults.provider <name>')} Set default provider`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --set defaults.model <model>')}   Set default model`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --set defaults.output <file>')}   Set default output file`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --get <key>')}                   Get a value`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --delete <key>')}               Delete a value`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --reset')}                      Reset to defaults`))
+  console.log(chalk.gray(`  ${chalk.bold('idiomark config --path')}                       Show config file path`))
   console.log()
 
   // If not list mode, offer interactive configuration
@@ -305,7 +305,7 @@ async function showConfig(list: boolean = false): Promise<void> {
           type: 'input',
           name: 'output',
           message: 'Enter default output file:',
-          default: getDefault('output') || 'personality.pcp'
+          default: getDefault('output') || 'personality.idiomark'
         }
       ])
 

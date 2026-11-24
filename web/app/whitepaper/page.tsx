@@ -63,7 +63,7 @@ export default function WhitepaperPage() {
       <nav className="wp-nav">
         <Link href="/" className="wp-nav-link">
           <ArrowLeft className="w-4 h-4" />
-          Back to PCP
+          Back to Idiomark
         </Link>
         <button onClick={handleDownloadPDF} className="wp-download-btn">
           <Download className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default function WhitepaperPage() {
         <nav className="wp-toc-nav">
           <a href="#abstract" className="wp-toc-link wp-toc-link--active">Abstract</a>
           <a href="#introduction" className="wp-toc-link">1. Introduction</a>
-          <a href="#protocol" className="wp-toc-link">2. The PCP Protocol</a>
+          <a href="#protocol" className="wp-toc-link">2. The Idiomark</a>
           <a href="#architecture" className="wp-toc-link">3. Architecture</a>
           <a href="#bitcoin-parallel" className="wp-toc-link">4. The Bitcoin Parallel</a>
           <a href="#use-cases" className="wp-toc-link">5. Use Cases</a>
@@ -97,7 +97,7 @@ export default function WhitepaperPage() {
         <header className="wp-header">
           <div className="wp-badge">INTERNAL DRAFT</div>
           <h1 className="wp-title">
-            PCP: The Universal Claim Registry
+            Idiomark: The Universal Claim Registry
           </h1>
           <p className="wp-subtitle">The Bitcoin for Identity</p>
           <div className="wp-meta">
@@ -114,7 +114,7 @@ export default function WhitepaperPage() {
           <h2 className="wp-section-title">Abstract</h2>
           <div className="wp-body">
             <p>
-              We present a protocol for trustless entity claim portability across digital systems. PCP (Portable Claims Protocol) enables any entity — human, organization, or artificial intelligence — to create, sign, and transport claims about themselves without platform dependency. The protocol combines cryptographic verification, federated storage, and per-claim consent to create a universal registry where entities control their own identity. We demonstrate that PCP solves the identity lock-in problem using the same trust-minimizing principles that made Bitcoin successful for value transfer, and show practical applications in AI personalization, cross-platform identity, and verifiable credentials.
+              We present a protocol for trustless entity claim portability across digital systems. Idiomark (Portable Claims Protocol) enables any entity — human, organization, or artificial intelligence — to create, sign, and transport claims about themselves without platform dependency. The protocol combines cryptographic verification, federated storage, and per-claim consent to create a universal registry where entities control their own identity. We demonstrate that Idiomark solves the identity lock-in problem using the same trust-minimizing principles that made Bitcoin successful for value transfer, and show practical applications in AI personalization, cross-platform identity, and verifiable credentials.
             </p>
           </div>
         </section>
@@ -167,17 +167,17 @@ export default function WhitepaperPage() {
             </ol>
           </div>
 
-          <h3 className="wp-subsection-title">1.3 The PCP Approach</h3>
+          <h3 className="wp-subsection-title">1.3 The Idiomark Approach</h3>
           <div className="wp-body">
             <p>
-              PCP introduces a simple primitive: a <strong>portable claim bundle</strong> that any entity can create, sign, and transport across any digital system. The protocol provides:
+              Idiomark introduces a simple primitive: a <strong>portable claim bundle</strong> that any entity can create, sign, and transport across any digital system. The protocol provides:
             </p>
             <ul>
               <li><strong>A standard format</strong> for representing claims about any entity</li>
               <li><strong>Cryptographic verification</strong> that proves claims originated from the entity</li>
               <li><strong>Federated storage</strong> so claims live where they make sense (personal, corporate, provider)</li>
               <li><strong>Per-claim consent</strong> so entities control who sees what</li>
-              <li><strong>A URI scheme</strong> (<code>pcp://</code>) for resolving any entity's claims</li>
+              <li><strong>A URI scheme</strong> (<code>idiomark://</code>) for resolving any entity's claims</li>
             </ul>
             <blockquote className="wp-blockquote">
               The result: a <strong>universal claim registry</strong> where identity is not stored in any one place but flows between systems as needed, controlled by the entity it describes.
@@ -185,9 +185,9 @@ export default function WhitepaperPage() {
           </div>
         </section>
 
-        {/* 2. The PCP Protocol */}
+        {/* 2. The Idiomark */}
         <section id="protocol" className="wp-section">
-          <h2 className="wp-section-title">2. The PCP Protocol</h2>
+          <h2 className="wp-section-title">2. The Idiomark</h2>
 
           <h3 className="wp-subsection-title">2.1 Core Primitive: The Portable Claim</h3>
           <div className="wp-body">
@@ -222,15 +222,15 @@ export default function WhitepaperPage() {
             </ul>
           </div>
 
-          <h3 className="wp-subsection-title">2.2 The .pcp File</h3>
+          <h3 className="wp-subsection-title">2.2 The .idiomark File</h3>
           <div className="wp-body">
-            <p>Claims are bundled into a <code>.pcp</code> file — a signed, versioned, portable container:</p>
+            <p>Claims are bundled into a <code>.idiomark</code> file — a signed, versioned, portable container:</p>
           </div>
           <div className="wp-diagram">
-            <pre>{`.pcp FILE STRUCTURE
+            <pre>{`.idiomark FILE STRUCTURE
 ├── HEADER
 │   ├── version: "2.0"
-│   ├── entity_id: "pcp://entity/usr_abc123"
+│   ├── entity_id: "idiomark://entity/usr_abc123"
 │   ├── created_at: "2025-02-22T12:00:00Z"
 │   └── signature: Ed25519
 ├── PEP-P SECTION
@@ -249,7 +249,7 @@ export default function WhitepaperPage() {
     └── public_key: ed25519_pubkey`}</pre>
           </div>
           <div className="wp-body">
-            <p>The <code>.pcp</code> file is:</p>
+            <p>The <code>.idiomark</code> file is:</p>
             <ul>
               <li><strong>Self-verifying</strong> — signatures prove integrity</li>
               <li><strong>Incremental</strong> — new versions don't invalidate old ones</li>
@@ -262,18 +262,18 @@ export default function WhitepaperPage() {
           <div className="wp-body">
             <p>Every entity has a globally unique address:</p>
             <div className="wp-code-block">
-              <code>pcp://entity/&lt;id&gt;</code> → Humans<br />
-              <code>pcp://org/&lt;id&gt;</code> → Organizations<br />
-              <code>pcp://agent/&lt;id&gt;</code> → AI agents
+              <code>idiomark://entity/&lt;id&gt;</code> → Humans<br />
+              <code>idiomark://org/&lt;id&gt;</code> → Organizations<br />
+              <code>idiomark://agent/&lt;id&gt;</code> → AI agents
             </div>
             <p>
-              The <strong>PCP Orchestrator</strong> resolves these addresses:
+              The <strong>Idiomark Orchestrator</strong> resolves these addresses:
             </p>
           </div>
           <div className="wp-diagram">
-            <pre>{`GET pcp://entity/usr_abc123
+            <pre>{`GET idiomark://entity/usr_abc123
 → Returns: Storage endpoint(s), DID document, consent policy
-→ Fetch: Signed .pcp file from storage
+→ Fetch: Signed .idiomark file from storage
 → Verify: Cryptographic signature
 → Filter: Apply consent policy (per-claim, per-requester)
 → Return: Only allowed claims to requester`}</pre>
@@ -291,7 +291,7 @@ export default function WhitepaperPage() {
 │   AI systems, apps, services query claims│
 ├─────────────────────────────────────────────┤
 │       ORCHESTRATION LAYER                   │
-│  pcp:// resolver, consent, federation       │
+│  idiomark:// resolver, consent, federation       │
 ├─────────────────────────────────────────────┤
 │          RUNTIME LAYER                      │
 │   Storage, sync, encryption, identity       │
@@ -306,9 +306,9 @@ export default function WhitepaperPage() {
 
           <h3 className="wp-subsection-title">3.2 Federated Storage</h3>
           <div className="wp-body">
-            <p>A <code>.pcp</code> file can live anywhere:</p>
+            <p>A <code>.idiomark</code> file can live anywhere:</p>
             <ul>
-              <li><strong>PERSONAL NODE:</strong> <code>pcp.cloud/usr_abc123</code> (user-controlled)</li>
+              <li><strong>PERSONAL NODE:</strong> <code>idiomark.cloud/usr_abc123</code> (user-controlled)</li>
               <li><strong>CORPORATE NODE:</strong> <code>node.acme-corp.com/identity</code> (employer-controlled)</li>
               <li><strong>HEALTHCARE NODE:</strong> <code>node.provider.health/abc123</code> (provider-controlled)</li>
               <li><strong>DECENTRALIZED:</strong> IPFS content-addressed storage</li>
@@ -349,7 +349,7 @@ PEP-H (Health):
               <thead>
                 <tr>
                   <th>Bitcoin Problem</th>
-                  <th>PCP Problem</th>
+                  <th>Idiomark Problem</th>
                 </tr>
               </thead>
               <tbody>
@@ -379,7 +379,7 @@ PEP-H (Health):
               <thead>
                 <tr>
                   <th>Bitcoin Solution</th>
-                  <th>PCP Solution</th>
+                  <th>Idiomark Solution</th>
                 </tr>
               </thead>
               <tbody>
@@ -410,9 +410,9 @@ PEP-H (Health):
           <h3 className="wp-subsection-title">4.3 Where Analogies Break Down</h3>
           <div className="wp-body">
             <p><strong>Bitcoin requires consensus.</strong> The entire network must agree on which transactions are valid. This requires mining, proof-of-work, and coordination.</p>
-            <p><strong>PCP does not require global consensus.</strong> Each <code>.pcp</code> file stands alone. Verification is local — anyone can verify a signature without coordinating with others. This makes PCP fundamentally simpler and more incremental to adopt.</p>
+            <p><strong>Idiomark does not require global consensus.</strong> Each <code>.idiomark</code> file stands alone. Verification is local — anyone can verify a signature without coordinating with others. This makes Idiomark fundamentally simpler and more incremental to adopt.</p>
             <p><strong>Bitcoin is fungible.</strong> 1 BTC = 1 BTC. All tokens are interchangeable.</p>
-            <p><strong>PCP is non-fungible.</strong> Each entity's claims are unique. Identity cannot be traded like currency.</p>
+            <p><strong>Idiomark is non-fungible.</strong> Each entity's claims are unique. Identity cannot be traded like currency.</p>
           </div>
         </section>
 
@@ -423,14 +423,14 @@ PEP-H (Health):
           <h3 className="wp-subsection-title">5.1 AI Personalization</h3>
           <div className="wp-body">
             <p><strong>Problem:</strong> AI systems have no persistent memory of user identity. Each conversation starts cold.</p>
-            <p><strong>PCP Solution:</strong></p>
+            <p><strong>Idiomark Solution:</strong></p>
           </div>
           <div className="wp-diagram">
-            <pre>{`USER: Here's my PCP address: pcp://entity/usr_abc123
+            <pre>{`USER: Here's my Idiomark address: idiomark://entity/usr_abc123
 
 AI SYSTEM:
-[Resolves pcp:// address]
-[Fetches signed .pcp file]
+[Resolves idiomark:// address]
+[Fetches signed .idiomark file]
 [Applies consent policy]
 [Injects allowed claims into context]
 
@@ -444,13 +444,13 @@ USER: [Conversation proceeds with full context, no repetition]`}</pre>
           <h3 className="wp-subsection-title">5.2 Cross-Platform Identity</h3>
           <div className="wp-body">
             <p><strong>Problem:</strong> Identity is fragmented. LinkedIn knows your work history. GitHub knows your code. Twitter knows your thoughts. No single system has the complete picture.</p>
-            <p><strong>PCP Solution:</strong> One <code>pcp://</code> address replaces resumes, portfolios, and profile linking. Share only relevant claims per context.</p>
+            <p><strong>Idiomark Solution:</strong> One <code>idiomark://</code> address replaces resumes, portfolios, and profile linking. Share only relevant claims per context.</p>
           </div>
 
           <h3 className="wp-subsection-title">5.3 Verifiable Credentials</h3>
           <div className="wp-body">
             <p><strong>Problem:</strong> Credentials (diplomas, certifications, clearances) are easily forged and difficult to verify.</p>
-            <p><strong>PCP Solution:</strong> Institutions issue signed claims. Employers verify instantly without contacting the issuer. Cryptographic proof prevents forgery.</p>
+            <p><strong>Idiomark Solution:</strong> Institutions issue signed claims. Employers verify instantly without contacting the issuer. Cryptographic proof prevents forgery.</p>
           </div>
         </section>
 
@@ -513,12 +513,12 @@ USER: [Conversation proceeds with full context, no repetition]`}</pre>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>PCP Spec v2</td><td>✅ Complete</td></tr>
-                <tr><td>.pcp file format</td><td>✅ Implemented</td></tr>
+                <tr><td>Idiomark Spec v2</td><td>✅ Complete</td></tr>
+                <tr><td>.idiomark file format</td><td>✅ Implemented</td></tr>
                 <tr><td>PEP-P (Personality)</td><td>✅ Complete</td></tr>
                 <tr><td>PEP-D (Developer)</td><td>✅ Complete</td></tr>
                 <tr><td>Adapters (59+)</td><td>✅ Built</td></tr>
-                <tr><td>Extractor CLI</td><td>✅ <code>pcp extract</code></td></tr>
+                <tr><td>Extractor CLI</td><td>✅ <code>idiomark extract</code></td></tr>
                 <tr><td>Analyzer</td><td>✅ NLP, LIWC, Big Five, AST</td></tr>
                 <tr><td>SDK</td><td>✅ <code>@idiomark/sdk</code></td></tr>
                 <tr><td>Cryptography</td><td>✅ Ed25519, AES-256, PQ wrapper</td></tr>
@@ -537,12 +537,12 @@ USER: [Conversation proceeds with full context, no repetition]`}</pre>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Q2 2025</td><td>pcp:// Resolver MVP</td><td>Resolve address → storage</td></tr>
+                <tr><td>Q2 2025</td><td>idiomark:// Resolver MVP</td><td>Resolve address → storage</td></tr>
                 <tr><td>Q2 2025</td><td>Consent Engine</td><td>Per-claim policy enforcement</td></tr>
                 <tr><td>Q3 2025</td><td>Federation Manager</td><td>Multi-node identity</td></tr>
                 <tr><td>Q3 2025</td><td>Freshness Monitor</td><td>Auto-refresh stale claims</td></tr>
                 <tr><td>Q4 2025</td><td>Orchestrator Release</td><td>Full Level 4 infrastructure</td></tr>
-                <tr><td>2026</td><td>PCP Cloud</td><td>Managed orchestration service</td></tr>
+                <tr><td>2026</td><td>Idiomark Cloud</td><td>Managed orchestration service</td></tr>
               </tbody>
             </table>
           </div>
@@ -556,10 +556,10 @@ USER: [Conversation proceeds with full context, no repetition]`}</pre>
               Identity is trapped in platform silos. AI systems have no persistent memory. Users control neither their data nor how it's used.
             </p>
             <p>
-              PCP introduces a new primitive: the <strong>portable claim</strong> — a signed, verifiable statement about any entity that can flow between systems without platform dependency.
+              Idiomark introduces a new primitive: the <strong>portable claim</strong> — a signed, verifiable statement about any entity that can flow between systems without platform dependency.
             </p>
             <p>
-              By combining cryptographic verification, federated storage, and granular consent, PCP creates a <strong>universal claim registry</strong> where:
+              By combining cryptographic verification, federated storage, and granular consent, Idiomark creates a <strong>universal claim registry</strong> where:
             </p>
             <ul>
               <li><strong>Entities control their own identity</strong> — not platforms, not providers</li>
@@ -568,7 +568,7 @@ USER: [Conversation proceeds with full context, no repetition]`}</pre>
               <li><strong>Adoption is incremental</strong> — useful for one person, scalable to billions</li>
             </ul>
             <blockquote className="wp-blockquote wp-blockquote--large">
-              PCP applies the same trust-minimizing principles that made Bitcoin successful for value transfer — but to identity. Where Bitcoin proved we can have money without banks, PCP proves we can have identity without platforms.
+              Idiomark applies the same trust-minimizing principles that made Bitcoin successful for value transfer — but to identity. Where Bitcoin proved we can have money without banks, Idiomark proves we can have identity without platforms.
             </blockquote>
             <p className="wp-highlight">
               <strong>The future of identity is not stored in any one place. It flows.</strong>
@@ -599,12 +599,12 @@ USER: [Conversation proceeds with full context, no repetition]`}</pre>
         <footer className="wp-footer">
           <div className="wp-footer-content">
             <div className="wp-footer-meta">
-              <p className="wp-footer-title">PCP Protocol</p>
+              <p className="wp-footer-title">Idiomark</p>
               <p>Universal Claim Registry</p>
               <p className="wp-footer-date">February 2025 • Version 1.0 • Internal Draft</p>
             </div>
             <div className="wp-footer-icons">
-              <a href="https://github.com/pcp-protocol" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/idiomark/idiomarkengine" target="_blank" rel="noopener noreferrer">
                 <Code className="w-5 h-5" />
               </a>
             </div>

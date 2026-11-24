@@ -1,5 +1,5 @@
 /**
- * PCP Storage API Routes
+ * Idiomark Storage API Routes
  *
  * Next.js API routes for storage operations
  * Wired to @idiomark/storage package
@@ -37,7 +37,7 @@ const validator = new StorageValidator()
 // Types
 // ============================================================================
 
-interface PCPFileWithMeta extends IdiomarkFile {
+interface IdiomarkFileWithMeta extends IdiomarkFile {
   createdAt?: string
   updatedAt?: string
 }
@@ -51,7 +51,7 @@ interface PCPFileWithMeta extends IdiomarkFile {
  */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   return NextResponse.json({
-    message: 'PCP Storage API',
+    message: 'Idiomark Storage API',
     endpoints: [
       'GET /api/storage/files',
       'GET /api/storage/files/:id',
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 }
 
 /**
- * GET /api/storage/files - List all PCP files
+ * GET /api/storage/files - List all Idiomark files
  */
 export async function GET_files(request: NextRequest): Promise<NextResponse> {
   try {
@@ -106,7 +106,7 @@ export async function GET_files(request: NextRequest): Promise<NextResponse> {
 }
 
 /**
- * GET /api/storage/files/:id - Get specific PCP file
+ * GET /api/storage/files/:id - Get specific Idiomark file
  */
 export async function GET_file(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {
@@ -134,7 +134,7 @@ export async function GET_file(request: NextRequest, { params }: { params: { id:
 }
 
 /**
- * POST /api/storage/files - Upload/create PCP file
+ * POST /api/storage/files - Upload/create Idiomark file
  */
 export async function POST_files(request: NextRequest): Promise<NextResponse> {
   try {
@@ -160,7 +160,7 @@ export async function POST_files(request: NextRequest): Promise<NextResponse> {
     }
 
     // Add timestamps if not present
-    const file: PCPFileWithMeta = {
+    const file: IdiomarkFileWithMeta = {
       ...body,
       createdAt: body.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString()
@@ -184,7 +184,7 @@ export async function POST_files(request: NextRequest): Promise<NextResponse> {
 }
 
 /**
- * PUT /api/storage/files/:id - Update PCP file
+ * PUT /api/storage/files/:id - Update Idiomark file
  */
 export async function PUT_file(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {
@@ -203,7 +203,7 @@ export async function PUT_file(request: NextRequest, { params }: { params: { id:
     }
 
     // Merge updates with existing file
-    const file: PCPFileWithMeta = {
+    const file: IdiomarkFileWithMeta = {
       ...existing,
       ...body,
       id: fileId, // Preserve original ID
@@ -227,7 +227,7 @@ export async function PUT_file(request: NextRequest, { params }: { params: { id:
 }
 
 /**
- * DELETE /api/storage/files/:id - Delete PCP file
+ * DELETE /api/storage/files/:id - Delete Idiomark file
  */
 export async function DELETE_file(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {

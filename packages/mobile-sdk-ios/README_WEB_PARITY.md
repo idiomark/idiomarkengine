@@ -1,10 +1,10 @@
-# PCP iOS App - Web-to-Native Transition
+# Idiomark iOS App - Web-to-Native Transition
 
-Complete iOS implementation matching the [PCP Web App](../../web/) with Digital Archeology design system.
+Complete iOS implementation matching the [Idiomark Web App](../../web/) with Digital Archeology design system.
 
 ## 📱 App Overview
 
-The iOS app brings the full PCP experience to iPhone with native performance and iOS-specific features.
+The iOS app brings the full Idiomark experience to iPhone with native performance and iOS-specific features.
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -45,18 +45,18 @@ The iOS app brings the full PCP experience to iPhone with native performance and
 ```
 packages/mobile-sdk-ios/
 ├── Sources/
-│   ├── PCPSDK.swift                    # Main SDK
+│   ├── IdiomarkSDK.swift                    # Main SDK
 │   ├── Storage/
 │   │   └── StorageClient.swift        # File operations
 │   ├── Sync/
-│   │   └── PCPSync.swift              # WebSocket sync
+│   │   └── IdiomarkSync.swift              # WebSocket sync
 │   └── Inference/
-│       └── PCPInference.swift         # AI responses
+│       └── IdiomarkInference.swift         # AI responses
 │
 ├── DesignSystem/
-│   ├── PCPTheme.swift                 # Digital Archeology colors
-│   ├── PCPComponents.swift            # UI components
-│   ├── PCPVisualizations.swift        # Charts & graphs
+│   ├── IdiomarkTheme.swift                 # Digital Archeology colors
+│   ├── IdiomarkComponents.swift            # UI components
+│   ├── IdiomarkVisualizations.swift        # Charts & graphs
 │   └── ExtractionWizard.swift         # Multi-step extraction
 │
 ├── Extensions/
@@ -77,7 +77,7 @@ packages/mobile-sdk-ios/
 ```swift
 // Primary gradient (Cyan #22d3ee → Blue #2563eb)
 LinearGradient(
-    colors: [PCPTheme.Colors.cyan, PCPTheme.Colors.blue],
+    colors: [IdiomarkTheme.Colors.cyan, IdiomarkTheme.Colors.blue],
     startPoint: .topLeading,
     endPoint: .bottomTrailing
 )
@@ -104,11 +104,11 @@ Font.system(size: 16, weight: .regular)
 
 | Component | Usage |
 |-----------|-------|
-| `PCPButton` | Primary/secondary/outline/ghost styles |
-| `PCPCard` | Card with gradient border |
-| `PCPInput` | Text field with focus state |
-| `PCPBadge` | Success/warning/amber styles |
-| `PCPAvatar` | Circular avatar with gradient |
+| `IdiomarkButton` | Primary/secondary/outline/ghost styles |
+| `IdiomarkCard` | Card with gradient border |
+| `IdiomarkInput` | Text field with focus state |
+| `IdiomarkBadge` | Success/warning/amber styles |
+| `IdiomarkAvatar` | Circular avatar with gradient |
 | `VoiceRadarChart` | Pentagon radar chart |
 | `DomainBarChart` | Horizontal expertise bars |
 | `ValuesWordCloud` | Tag cloud with FlowLayout |
@@ -163,17 +163,17 @@ Font.system(size: 16, weight: .regular)
 │                                             │
 │  Sample Size:  ◉100  ◉500  ◉1000      │
 │  Date Range:   ◉30d  ◉90d  ◉180d       │
-│  Filename:    [personality.pcp.json]    │
+│  Filename:    [personality.idiomark.json]    │
 │                                             │
 │  [SUMMARY]                                 │
 │  ┌─────────────────────────────┐       │
 │  │ Platforms: GitHub, X            │       │
 │  │ Sample: 500 posts                │       │
 │  │ Time: Last 90 days                │       │
-│  │ Output: personality.pcp.json      │       │
+│  │ Output: personality.idiomark.json      │       │
 │  └─────────────────────────────┘       │
 │                                             │
-│         [← BACK]  [EXTRACT.PCP]       │
+│         [← BACK]  [EXTRACT.Idiomark]       │
 └─────────────────────────────────────────────┘
 ```
 
@@ -297,7 +297,7 @@ Font.system(size: 16, weight: .regular)
 | `GET /api/platforms` | Load available platforms |
 | `POST /api/extract` | Start extraction job |
 | `GET /api/jobs/{id}` | Poll job status |
-| `POST /api/validate` | Validate PCP file |
+| `POST /api/validate` | Validate Idiomark file |
 
 ### OAuth Handling
 
@@ -341,12 +341,12 @@ TabView
 
 | URL Pattern | Action |
 |------------|--------|
-| `pcp://extract` | Start extraction wizard |
-| `pcp://results/{jobId}` | View personality results |
-| `pcp://chat/{personalityId}` | Open chat with personality |
-| `pcp://battle/{personalityId}` | Start personality battle |
-| `pcp://share/{personalityId}` | Share personality card |
-| `pcp://p/{personalityId}` | Load personality (App Clip) |
+| `idiomark://extract` | Start extraction wizard |
+| `idiomark://results/{jobId}` | View personality results |
+| `idiomark://chat/{personalityId}` | Open chat with personality |
+| `idiomark://battle/{personalityId}` | Start personality battle |
+| `idiomark://share/{personalityId}` | Share personality card |
+| `idiomark://p/{personalityId}` | Load personality (App Clip) |
 
 ---
 
@@ -366,7 +366,7 @@ TabView
 | Capability | Usage |
 |------------|-------|
 | Network | API calls, sync |
-| Photo Library | Import/export PCP files |
+| Photo Library | Import/export Idiomark files |
 | Camera | Scan personality QR codes |
 | Face ID | Unlock personality editing |
 | Widgets | Home screen extensions |
@@ -383,23 +383,23 @@ TabView
 ```swift
 // Package.swift
 Package(
-    name: "PCP",
+    name: "Idiomark",
     platforms: [
         .iOS(.v15),
         .macOS(.v12)
     ],
     products: [
-        .library(name: "PCPSDK", targets: ["PCPSDK"]),
-        .app(name: "PCP App")
+        .library(name: "IdiomarkSDK", targets: ["IdiomarkSDK"]),
+        .app(name: "Idiomark App")
     ],
     targets: [
         .target(
-            name: "PCPSDK",
+            name: "IdiomarkSDK",
             dependencies: []
         ),
         .target(
-            name: "PCPApp",
-            dependencies: ["PCPSDK"]
+            name: "IdiomarkApp",
+            dependencies: ["IdiomarkSDK"]
         )
     ]
 )

@@ -71,7 +71,7 @@ Defense contractors must verify clearances but don't want to hold CUI:
 
 ### Ephemeral, User-Controlled Identity Verification
 
-We propose **PCP (Personal Context Protocol)**: zero-knowledge personnel verification that enables:
+We propose **Idiomark (Personal Context Protocol)**: zero-knowledge personnel verification that enables:
 
 1. **Verification without storage** — Prove clearance without holding personnel data
 2. **Ephemeral credentials** — Self-destruct after use or mission end
@@ -82,7 +82,7 @@ We propose **PCP (Personal Context Protocol)**: zero-knowledge personnel verific
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│                         PCP Verification Flow                           │
+│                         Idiomark Verification Flow                           │
 ├──────────────────────────────────────────────────────────────────────────┤
 │                                                                           │
 │  Step 1: Issuance (One-time)                                             │
@@ -123,7 +123,7 @@ We propose **PCP (Personal Context Protocol)**: zero-knowledge personnel verific
 
 ### The Comparison
 
-| Traditional Approach | PCP Approach |
+| Traditional Approach | Idiomark Approach |
 |---------------------|--------------|
 | Database query: "Verify John Doe" | ZK proof: "I hold a valid Secret clearance" |
 | Centralized personnel database | User-held wallet (no database) |
@@ -155,7 +155,7 @@ This is not research code. The cryptographic primitives are deployed at scale:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                           PCP System Components                        │
+│                           Idiomark System Components                        │
 ├─────────────────────────────────────────────────────────────────────────┤
 │                                                                          │
 │  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    │
@@ -213,7 +213,7 @@ This is not research code. The cryptographic primitives are deployed at scale:
 
 ### Why This Isn't "Blockchain"
 
-PCP uses cryptographic signatures and decentralized identifiers, but **does not require a blockchain**:
+Idiomark uses cryptographic signatures and decentralized identifiers, but **does not require a blockchain**:
 
 - **VCs are signed documents** like PDFs, cryptographically verifiable without a ledger
 - **DIDs are resolved via HTTPS** (`did:web`) or stored locally (`did:key`)
@@ -297,7 +297,7 @@ Three converging factors make this the right time:
 | **Afghanistan Lessons Learned** | 2021-2024 | OPSEC failures still being analyzed |
 | **SSI Production Maturity** | 2021-2024 | Multiple national ID systems proven |
 
-**DoD is spending billions on Zero Trust, but the "Data" pillar assumes data persists.** PCP completes Zero Trust by making data ephemeral.
+**DoD is spending billions on Zero Trust, but the "Data" pillar assumes data persists.** Idiomark completes Zero Trust by making data ephemeral.
 
 ### The DARPA Precedent
 
@@ -305,7 +305,7 @@ DARPA's **VAPR program (Vanishing Programmable Resources)** spent $3.45M to prov
 
 > *"Electronics that only exist when needed — preventing enemies from recovering or reverse-engineering military technology."*
 
-**PCP is VAPR for data.** We're applying the same "only exist when needed" principle to personnel identity.
+**Idiomark is VAPR for data.** We're applying the same "only exist when needed" principle to personnel identity.
 
 ### Contractor Demand
 
@@ -322,7 +322,7 @@ DIU is the right vehicle because:
 
 1. **Speed:** CSO process responds in 30 days vs. 12-18 months traditional
 2. **OTA Authority:** Can bypass FAR for rapid prototyping
-3. **Commercial Focus:** PCP uses commercial standards (W3C, IETF) with commercial backing
+3. **Commercial Focus:** Idiomark uses commercial standards (W3C, IETF) with commercial backing
 4. **Prototype Culture:** DIU understands "build fast, fail fast, iterate"
 5. **Transition Path:** DIU has successfully transitioned 17 projects worth $1.3B (2022)
 
@@ -338,7 +338,7 @@ We're requesting **prototype funding** ($250K OTA or AFWERX Phase I) to build:
 
 **Success criteria:** Personnel can prove Secret clearance without revealing identity, without creating persistent records, and without creating CUI liability for verifiers.
 
-**Beyond prototype:** We envision PCP as a DoD-wide standard for personnel verification, eliminating the data liability that has killed our allies.
+**Beyond prototype:** We envision Idiomark as a DoD-wide standard for personnel verification, eliminating the data liability that has killed our allies.
 
 ---
 

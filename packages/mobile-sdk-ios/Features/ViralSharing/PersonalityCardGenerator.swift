@@ -18,7 +18,7 @@ class PersonalityCardGenerator: ObservableObject {
 
     /// Generate a shareable image card for a personality
     func generateCard(
-        personality: PCPFile,
+        personality: IdiomarkFile,
         style: CardStyle = .gradient
     ) async throws -> UIImage {
         let card = PersonalityCardView(
@@ -43,14 +43,14 @@ class PersonalityCardGenerator: ObservableObject {
         personalityName: String,
         size: CGFloat = 512
     ) -> UIImage {
-        let shareURL = "https://pcp.protocol/p/\(personalityId)"
+        let shareURL = "https://idiomark.protocol/p/\(personalityId)"
         return generateQRCode(from: shareURL, size: size, logo: personalityName)
     }
 
     /// Generate a comparison card between two personalities
     func generateComparisonCard(
-        personalityA: PCPFile,
-        personalityB: PCPFile
+        personalityA: IdiomarkFile,
+        personalityB: IdiomarkFile
     ) async throws -> UIImage {
         let card = PersonalityComparisonCard(
             personalityA: personalityA,
@@ -70,7 +70,7 @@ class PersonalityCardGenerator: ObservableObject {
 
     /// Generate personality badge/widget for websites
     func generateBadge(
-        personality: PCPFile,
+        personality: IdiomarkFile,
         size: BadgeSize = .medium
     ) async throws -> UIImage {
         let badge = PersonalityBadge(
@@ -164,7 +164,7 @@ class PersonalityCardGenerator: ObservableObject {
 // MARK: - Card Views
 
 struct PersonalityCardView: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     let style: CardStyle
 
     var body: some View {
@@ -182,7 +182,7 @@ struct PersonalityCardView: View {
                         .font(.system(size: 32))
                         .foregroundStyle(.white)
 
-                    Text("PCP")
+                    Text("Idiomark")
                         .font(.title)
                         .fontWeight(.heavy)
                         .foregroundStyle(.white)
@@ -249,7 +249,7 @@ struct PersonalityCardView: View {
                         }
 
                         Label {
-                            Text("PCP v\(personality.pcp)")
+                            Text("Idiomark v\(personality.idiomark)")
                         } icon: {
                             Image(systemName: "doc.fill")
                         }
@@ -257,7 +257,7 @@ struct PersonalityCardView: View {
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.9))
 
-                    Text("pcp.protocol")
+                    Text("idiomark.protocol")
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -328,8 +328,8 @@ struct PersonalityCardView: View {
 // MARK: - Comparison Card View
 
 struct PersonalityComparisonCard: View {
-    let personalityA: PCPFile
-    let personalityB: PCPFile
+    let personalityA: IdiomarkFile
+    let personalityB: IdiomarkFile
 
     var body: some View {
         VStack(spacing: 0) {
@@ -378,7 +378,7 @@ struct PersonalityComparisonCard: View {
                 Image(systemName: "qrcode")
                 Text("Scan to compare more")
                 Spacer()
-                Text("pcp.protocol")
+                Text("idiomark.protocol")
                     .foregroundStyle(.secondary)
             }
             .font(.caption)
@@ -390,7 +390,7 @@ struct PersonalityComparisonCard: View {
 }
 
 struct PersonalitySideCard: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     let side: Side
     let color: Color
 
@@ -452,7 +452,7 @@ struct StatRow: View {
 // MARK: - Badge View
 
 struct PersonalityBadge: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     let size: BadgeSize
 
     var body: some View {

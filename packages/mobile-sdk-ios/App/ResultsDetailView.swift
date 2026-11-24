@@ -1,6 +1,6 @@
 //
 //  ResultsDetailView.swift
-//  PCPApp
+//  IdiomarkApp
 //
 //  Personality results page with visualizations matching web app
 //
@@ -10,7 +10,7 @@ import SwiftUI
 // MARK: - Results Detail View
 
 struct ResultsDetailView: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     @State private var selectedTab: ResultTab = .overview
     @State private var isSharePresented = false
 
@@ -41,7 +41,7 @@ struct ResultsDetailView: View {
                 }
             }
         }
-        .background(PCPTheme.Colors.background)
+        .background(IdiomarkTheme.Colors.background)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -70,22 +70,22 @@ struct ResultsDetailView: View {
                         .font(.system(size: 36, weight: .bold))
                         .foregroundStyle(.white)
                 }
-                .shadow(color: PCPTheme.Shadow.lg.color, radius: PCPTheme.Shadow.lg.radius, y: PCPTheme.Shadow.lg.offset.height)
+                .shadow(color: IdiomarkTheme.Shadow.lg.color, radius: IdiomarkTheme.Shadow.lg.radius, y: IdiomarkTheme.Shadow.lg.offset.height)
 
             // Name and metadata
             VStack(spacing: 6) {
                 Text(personality.metadata?.entity?.name ?? "Unknown")
-                    .pcpH1()
+                    .idiomarkH1()
 
                 HStack(spacing: 8) {
-                    PCPBadge(text: personality.pcp)
-                    PCPBadge(text: personality.id.prefix(8).uppercased(), style: .amber)
+                    IdiomarkBadge(text: personality.idiomark)
+                    IdiomarkBadge(text: personality.id.prefix(8).uppercased(), style: .amber)
 
                     Text("•")
-                        .foregroundStyle(PCPTheme.Colors.textMuted)
+                        .foregroundStyle(IdiomarkTheme.Colors.textMuted)
 
                     Text(dateFormatter.string(from: personality.updated))
-                        .pcpSmall()
+                        .idiomarkSmall()
                 }
             }
 
@@ -93,15 +93,15 @@ struct ResultsDetailView: View {
             if let tone = personality.personality?.voice.tone.primary {
                 Text(tone.capitalized())
                     .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(PCPTheme.Colors.textSecondary)
+                    .foregroundStyle(IdiomarkTheme.Colors.textSecondary)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)
-                    .background(PCPTheme.Colors.backgroundSecondary)
+                    .background(IdiomarkTheme.Colors.backgroundSecondary)
                     .cornerRadius(8)
             }
         }
         .padding()
-        .pcpPaperTexture()
+        .idiomarkPaperTexture()
     }
 
     private var initials: String {
@@ -110,7 +110,7 @@ struct ResultsDetailView: View {
 
     private var personalityGradient: LinearGradient {
         LinearGradient(
-            colors: [PCPTheme.Colors.cyan, PCPTheme.Colors.blue],
+            colors: [IdiomarkTheme.Colors.cyan, IdiomarkTheme.Colors.blue],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
@@ -124,7 +124,7 @@ struct ResultsDetailView: View {
                 Button(action: { withAnimation { selectedTab = tab } }) {
                     Text(tab.label)
                         .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(selectedTab == tab ? .white : PCPTheme.Colors.textSecondary)
+                        .foregroundStyle(selectedTab == tab ? .white : IdiomarkTheme.Colors.textSecondary)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .background(tabColor)
@@ -135,17 +135,17 @@ struct ResultsDetailView: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .background(PCPTheme.Colors.backgroundSecondary)
+        .background(IdiomarkTheme.Colors.backgroundSecondary)
     }
 
     private var tabColor: Color {
         switch selectedTab {
-        case .overview: return PCPTheme.Colors.cyan
-        case .voice: return PCPTheme.Colors.emerald
-        case .patterns: return PCPTheme.Colors.blue
-        case .domains: return PCPTheme.Colors.amber
-        case .values: return PCPTheme.Colors.purple
-        case .knowledge: return PCPTheme.Colors.pink
+        case .overview: return IdiomarkTheme.Colors.cyan
+        case .voice: return IdiomarkTheme.Colors.emerald
+        case .patterns: return IdiomarkTheme.Colors.blue
+        case .domains: return IdiomarkTheme.Colors.amber
+        case .values: return IdiomarkTheme.Colors.purple
+        case .knowledge: return IdiomarkTheme.Colors.pink
         }
     }
 
@@ -169,13 +169,13 @@ struct ResultsDetailView: View {
             // Voice Details
             VStack(spacing: 16) {
                 Text("Voice Characteristics")
-                    .pcpH3()
+                    .idiomarkH3()
 
                 voiceDetailRow(label: "Primary Tone", value: personality.personality?.voice.tone.primary ?? "")
                 voiceDetailRow(label: "Confidence", value: "\(Int((personality.personality?.voice.confidence ?? 0) * 100))%")
                 voiceDetailRow(label: "Secondary", value: personality.personality?.voice.secondary ?? "")
             }
-            .pcpCard()
+            .idiomarkCard()
         }
     }
 
@@ -201,7 +201,7 @@ struct ResultsDetailView: View {
             // Punctuation
             VStack(spacing: 16) {
                 Text("Punctuation Patterns")
-                    .pcpH3()
+                    .idiomarkH3()
 
                 DomainBarChart(domains: [
                     Domain(name: "Exclamations", confidence: personality.personality?.patterns.punctuation.exclamationFrequency ?? 0),
@@ -209,14 +209,14 @@ struct ResultsDetailView: View {
                     Domain(name: "Ellipsis", confidence: ellipsisToConfidence(personality.personality?.patterns.punctuation.ellipsisUsage ?? .none))
                 ])
             }
-            .pcpCard()
+            .idiomarkCard()
         }
     }
 
     private var domainsTab: some View {
         VStack(spacing: 24) {
             Text("Domain Expertise")
-                .pcpH3()
+                .idiomarkH3()
 
             DomainBarChart(domains: personality.personality?.domains ?? [])
 
@@ -225,7 +225,7 @@ struct ResultsDetailView: View {
                 ForEach(personality.personality?.domains ?? []) { domain in
                     HStack {
                         Text(domain.name)
-                            .pcpBody()
+                            .idiomarkBody()
 
                         Spacer()
 
@@ -241,14 +241,14 @@ struct ResultsDetailView: View {
                     }
                 }
             }
-            .pcpCard()
+            .idiomarkCard()
         }
     }
 
     private var valuesTab: some View {
         VStack(spacing: 24) {
             Text("Core Values")
-                .pcpH3()
+                .idiomarkH3()
 
             ValuesWordCloud(values: personality.personality?.values ?? [])
         }
@@ -259,7 +259,7 @@ struct ResultsDetailView: View {
             // Topics
             VStack(spacing: 16) {
                 Text("Primary Topics")
-                    .pcpH3()
+                    .idiomarkH3()
 
                 FlowLayout(spacing: 12) {
                     ForEach(personality.personality?.knowledge.topics.primary ?? []) { topic in
@@ -273,7 +273,7 @@ struct ResultsDetailView: View {
                     }
                 }
             }
-            .pcpCard()
+            .idiomarkCard()
 
             // Knowledge Graph
             KnowledgeGraph(knowledge: personality.personality?.knowledge)
@@ -281,21 +281,21 @@ struct ResultsDetailView: View {
             // Frequent Terms
             VStack(spacing: 16) {
                 Text("Frequent Terms")
-                    .pcpH3()
+                    .idiomarkH3()
 
                 FlowLayout(spacing: 8) {
                     ForEach(personality.personality?.knowledge.frequentTerms.prefix(10) ?? []) { term in
                         Text(term)
                             .font(.system(size: 12, weight: .regular))
-                            .foregroundStyle(PCPTheme.Colors.textPrimary)
+                            .foregroundStyle(IdiomarkTheme.Colors.textPrimary)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
-                            .background(PCPTheme.Colors.backgroundSecondary)
+                            .background(IdiomarkTheme.Colors.backgroundSecondary)
                             .cornerRadius(6)
                     }
                 }
             }
-            .pcpCard()
+            .idiomarkCard()
         }
     }
 
@@ -304,7 +304,7 @@ struct ResultsDetailView: View {
     private var quickStatsSection: some View {
         VStack(spacing: 16) {
             Text("Quick Stats")
-                .pcpH3()
+                .idiomarkH3()
 
             HStack(spacing: 20) {
                 statBox(
@@ -334,15 +334,15 @@ struct ResultsDetailView: View {
     private var aboutSection: some View {
         VStack(spacing: 16) {
             Text("About This Personality")
-                .pcpH3()
+                .idiomarkH3()
 
             VStack(alignment: .leading, spacing: 12) {
                 infoRow(label: "Source", value: personality.metadata?.sources?.joined(separator: ", ") ?? "Unknown")
                 infoRow(label: "Extracted", value: dateFormatter.string(from: personality.metadata?.extractedAt ?? Date()))
                 infoRow(label: "Sample Size", value: "\(personality.metadata?.sampleSize ?? 0) posts")
-                infoRow(label: "Version", value: "PCP v\(personality.pcp)")
+                infoRow(label: "Version", value: "Idiomark v\(personality.idiomark)")
             }
-            .pcpCard()
+            .idiomarkCard()
         }
     }
 
@@ -350,14 +350,14 @@ struct ResultsDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: icon)
-                    .foregroundStyle(PCPTheme.Colors.cyan)
+                    .foregroundStyle(IdiomarkTheme.Colors.cyan)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .pcpBody()
+                        .idiomarkBody()
 
                     Text(description)
-                        .pcpSmall()
+                        .idiomarkSmall()
                 }
             }
 
@@ -368,7 +368,7 @@ struct ResultsDetailView: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
-                .background(PCPTheme.Colors.cyan)
+                .background(IdiomarkTheme.Colors.cyan)
                 .cornerRadius(8)
         }
     }
@@ -380,21 +380,21 @@ struct ResultsDetailView: View {
                 .foregroundStyle(color)
 
             Text(label)
-                .pcpSmall()
+                .idiomarkSmall()
 
             Text(value)
-                .pcpH2()
+                .idiomarkH2()
         }
         .frame(maxWidth: .infinity)
         .padding()
-        .background(PCPTheme.Colors.card)
-        .cornerRadius(PCPTheme.CornerRadius.lg)
+        .background(IdiomarkTheme.Colors.card)
+        .cornerRadius(IdiomarkTheme.CornerRadius.lg)
     }
 
     private func infoRow(label: String, value: String) -> some View {
         HStack {
             Text(label)
-                .foregroundStyle(PCPTheme.Colors.textSecondary)
+                .foregroundStyle(IdiomarkTheme.Colors.textSecondary)
 
             Spacer()
 
@@ -416,10 +416,10 @@ struct ResultsDetailView: View {
 
     private func domainColor(for confidence: Double) -> Color {
         switch confidence {
-        case 0.8...: return PCPTheme.Colors.emerald
-        case 0.6..<0.8: return PCPTheme.Colors.cyan
-        case 0.4..<0.6: return PCPTheme.Colors.blue
-        default: return PCPTheme.Colors.amber
+        case 0.8...: return IdiomarkTheme.Colors.emerald
+        case 0.6..<0.8: return IdiomarkTheme.Colors.cyan
+        case 0.4..<0.6: return IdiomarkTheme.Colors.blue
+        default: return IdiomarkTheme.Colors.amber
         }
     }
 
@@ -459,17 +459,17 @@ enum ResultTab: String, CaseIterable {
 // MARK: - Share Sheet
 
 struct ShareSheet: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     @Environment(\.dismiss) var dismiss
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
                 Text("Share Personality")
-                    .pcpH1()
+                    .idiomarkH1()
 
                 Text(personality.metadata?.entity?.name ?? "Unknown")
-                    .pcpBody()
+                    .idiomarkBody()
 
                 // Share options
                 VStack(spacing: 12) {
@@ -502,7 +502,7 @@ struct ShareSheet: View {
             Spacer()
         }
         .padding()
-        .background(PCPTheme.Colors.background)
+        .background(IdiomarkTheme.Colors.background)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done") {
@@ -523,7 +523,7 @@ struct ShareOption: View {
             HStack(spacing: 16) {
                 Image(systemName: icon)
                     .font(.system(size: 24))
-                    .foregroundStyle(PCPTheme.Colors.cyan)
+                    .foregroundStyle(IdiomarkTheme.Colors.cyan)
                     .frame(width: 32)
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -533,7 +533,7 @@ struct ShareOption: View {
 
                     Text(description)
                         .font(.system(size: 13))
-                        .foregroundStyle(PCPTheme.Colors.textMuted)
+                        .foregroundStyle(IdiomarkTheme.Colors.textMuted)
                         .lineLimit(2)
                 }
 
@@ -541,11 +541,11 @@ struct ShareOption: View {
 
                 Image(systemName: "chevron.right")
                     .font(.system(size: 14))
-                    .foregroundStyle(PCPTheme.Colors.textMuted)
+                    .foregroundStyle(IdiomarkTheme.Colors.textMuted)
             }
         }
         .padding(16)
-        .background(PCPTheme.Colors.backgroundSecondary)
+        .background(IdiomarkTheme.Colors.backgroundSecondary)
         .cornerRadius(12)
     }
     .buttonStyle(.plain)
@@ -556,13 +556,13 @@ struct ShareOption: View {
 
 #Preview {
     // Sample personality for preview
-    let samplePersonality = PCPFile(
-        pcp: "1.0.0",
+    let samplePersonality = IdiomarkFile(
+        idiomark: "1.0.0",
         id: "preview",
         created: Date(),
         updated: Date(),
-        metadata: PCPMetadata(
-            entity: PCPEntity(type: .human, name: "Sample Developer"),
+        metadata: IdiomarkMetadata(
+            entity: IdiomarkEntity(type: .human, name: "Sample Developer"),
             sources: ["github"],
             extractedAt: Date(),
             sampleSize: 1500

@@ -1,8 +1,8 @@
 /**
- * PCP Protocol - RDS PostgreSQL Configuration
+ * Idiomark - RDS PostgreSQL Configuration
  *
  * This file defines the Amazon RDS PostgreSQL database configuration for
- * the PCP Protocol. The setup includes:
+ * the Idiomark. The setup includes:
  * - PostgreSQL 15.x (latest stable)
  * - Encryption at rest using KMS
  * - Automated backups and point-in-time recovery
@@ -35,7 +35,7 @@ resource "aws_db_parameter_group" "main" {
   family = "postgres15"
   name   = "${local.resource_prefix}-postgres15"
 
-  description = "Custom PostgreSQL 15 parameter group for PCP Protocol"
+  description = "Custom PostgreSQL 15 parameter group for Idiomark"
 
   # Performance optimizations
   parameter {

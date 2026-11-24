@@ -22,7 +22,7 @@ export default function CloudLayout({
 
   const handleLogout = () => {
     // TODO: Call logout API and clear session
-    console.log('[PCP Cloud] Logging out...')
+    console.log('[Idiomark Cloud] Logging out...')
     // Redirect to home
     window.location.href = '/'
   }
@@ -39,8 +39,8 @@ export default function CloudLayout({
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
               <Image
-                src="/pcp-cloud-logo.png"
-                alt="PCP Cloud"
+                src="/idiomark-cloud-logo.png"
+                alt="Idiomark Cloud"
                 width={24}
                 height={24}
                 className="opacity-80 group-hover:opacity-100 transition-opacity"

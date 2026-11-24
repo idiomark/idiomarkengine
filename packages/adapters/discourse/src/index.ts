@@ -1,5 +1,5 @@
 /**
- * Discourse Adapter for PCP
+ * Discourse Adapter for Idiomark
  *
  * Fetches posts and comments from Discourse forums via API
  */

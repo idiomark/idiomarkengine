@@ -104,7 +104,7 @@ export default function GoldPaperPage() {
       <nav className="gold-nav">
         <Link href="/" className="gold-nav-link">
           <ArrowLeft />
-          Back to PCP
+          Back to Idiomark
         </Link>
       </nav>
 
@@ -113,7 +113,7 @@ export default function GoldPaperPage() {
         {/* Header */}
         <header className="gold-header gold-animate">
           <h1 className="gold-title">
-            PCP
+            Idiomark
             <span className="gold-title-accent">Gold Paper</span>
           </h1>
           <div className="gold-meta">
@@ -149,15 +149,15 @@ export default function GoldPaperPage() {
           </div>
         </section>
 
-        {/* Why PCP */}
+        {/* Why Idiomark */}
         <section className="gold-section">
           <div className="gold-section-header">
             <div className="gold-section-number" data-number="02">02</div>
-            <h2 className="gold-section-title">Why PCP</h2>
+            <h2 className="gold-section-title">Why Idiomark</h2>
           </div>
           <div className="gold-body">
             <p>
-              <span className="gold-highlight">PCP doesn't create a new identity. It captures the one that already exists.</span>
+              <span className="gold-highlight">Idiomark doesn't create a new identity. It captures the one that already exists.</span>
             </p>
             <p>
               The Personality Characterization Protocol extracts your communication patterns
@@ -165,7 +165,7 @@ export default function GoldPaperPage() {
               and gives you <strong>ownership</strong> over your digital personality.
             </p>
             <blockquote className="gold-quote">
-              PCP is the <strong>gold standard</strong> for digital personality —
+              Idiomark is the <strong>gold standard</strong> for digital personality —
               the definitive format for capturing, representing, and porting human communication
               across platforms and AI systems.
             </blockquote>
@@ -204,7 +204,7 @@ export default function GoldPaperPage() {
 
           <div className="gold-body">
             <p style={{ marginTop: 'var(--space-lg)' }}>
-              PCP introduces <span className="gold-highlight">cryptographic personality signatures</span> —
+              Idiomark introduces <span className="gold-highlight">cryptographic personality signatures</span> —
               a way to attest that content came from your unique personality profile.
             </p>
             <p>
@@ -224,7 +224,7 @@ export default function GoldPaperPage() {
               for the synthetic era.
             </blockquote>
             <p style={{ marginTop: 'var(--space-lg)' }}>
-              PCP is the <strong>authenticity layer</strong> for the age of AI.
+              Idiomark is the <strong>authenticity layer</strong> for the age of AI.
             </p>
           </div>
         </section>
@@ -237,8 +237,8 @@ export default function GoldPaperPage() {
           </div>
           <div className="gold-body">
             <p className="gold-drop-cap">
-              <strong>PCP-Fun</strong> becomes a <strong>community project</strong> (MIT license, stateless, fun-focused)
-              while <strong>PCP Cloud</strong> remains <strong>commercial</strong> (stateful, accounts, sync).
+              <strong>Idiomark-Fun</strong> becomes a <strong>community project</strong> (MIT license, stateless, fun-focused)
+              while <strong>Idiomark Cloud</strong> remains <strong>commercial</strong> (stateful, accounts, sync).
               Both live in the same monorepo and share the core extraction infrastructure.
             </p>
             <p>
@@ -257,7 +257,7 @@ export default function GoldPaperPage() {
           </div>
           <div className="gold-body">
             <p>
-              The PCP ecosystem is built on three distinct pillars, each serving a different audience
+              The Idiomark ecosystem is built on three distinct pillars, each serving a different audience
               with different needs. Together they form a complete picture of portable identity.
             </p>
           </div>
@@ -268,7 +268,7 @@ export default function GoldPaperPage() {
               <div className="gold-pillar-icon">
                 <Shield className="w-8 h-8" />
               </div>
-              <h3 className="gold-pillar-title">PCP Protocol</h3>
+              <h3 className="gold-pillar-title">Idiomark</h3>
               <p className="gold-pillar-subtitle">Core v1 — The Foundation</p>
               <ul className="gold-pillar-list">
                 <li>Serious & Stable</li>
@@ -283,7 +283,7 @@ export default function GoldPaperPage() {
               <div className="gold-pillar-icon">
                 <Gamepad2 className="w-8 h-8" />
               </div>
-              <h3 className="gold-pillar-title">PCP Fun</h3>
+              <h3 className="gold-pillar-title">Idiomark Fun</h3>
               <p className="gold-pillar-subtitle">Community — The Hook</p>
               <ul className="gold-pillar-list">
                 <li>Playful & Viral</li>
@@ -298,7 +298,7 @@ export default function GoldPaperPage() {
               <div className="gold-pillar-icon">
                 <Cloud className="w-8 h-8" />
               </div>
-              <h3 className="gold-pillar-title">PCP Cloud</h3>
+              <h3 className="gold-pillar-title">Idiomark Cloud</h3>
               <p className="gold-pillar-subtitle">Commercial — The Product</p>
               <ul className="gold-pillar-list">
                 <li>Practical & Reliable</li>
@@ -365,7 +365,7 @@ export default function GoldPaperPage() {
           </div>
 
           <blockquote className="gold-quote">
-            User visits Fun, extracts personality, generates PCP file with cryptographic identity,
+            User visits Fun, extracts personality, generates Idiomark file with cryptographic identity,
             clicks Save to Cloud, and Cloud recognizes them instantly. The key is the account.
           </blockquote>
 
@@ -419,7 +419,7 @@ export default function GoldPaperPage() {
 
           <div className="gold-body">
             <p>
-              <strong>Future: PCP Foundation</strong> — when community matures (50+ active contributors),
+              <strong>Future: Idiomark Foundation</strong> — when community matures (50+ active contributors),
               form a non-profit. Transfer protocol + fun governance. Cloud remains commercial.
               Earn trust first, formalize later.
             </p>
@@ -492,7 +492,7 @@ export default function GoldPaperPage() {
             <tbody>
               <tr>
                 <td>2026-02-17</td>
-                <td>PCP-Fun becomes community project, MIT license</td>
+                <td>Idiomark-Fun becomes community project, MIT license</td>
               </tr>
               <tr>
                 <td>2026-02-17</td>
@@ -539,7 +539,7 @@ export default function GoldPaperPage() {
             </p>
             <p>
               <strong>Brand advantage.</strong> Original implementation = reference implementation.
-              When people think PCP, they think this project.
+              When people think Idiomark, they think this project.
             </p>
             <p>
               <strong>Cloud is the business.</strong> Fun is marketing. Cloud is revenue.
@@ -556,8 +556,8 @@ export default function GoldPaperPage() {
           </div>
           <div className="gold-body">
             <p>
-              The PCP Protocol is formally specified through <span className="gold-highlight">PCIPs</span> —
-              PCP Implementation Proposals. These documents define everything from the core protocol
+              The Idiomark is formally specified through <span className="gold-highlight">PCIPs</span> —
+              Idiomark Implementation Proposals. These documents define everything from the core protocol
               to file formats, security model, and extensions.
             </p>
           </div>
@@ -584,7 +584,7 @@ export default function GoldPaperPage() {
               <tr>
                 <td><strong>PCIP-2</strong></td>
                 <td>File Format</td>
-                <td>.pcp JSON structure, validation, versioning</td>
+                <td>.idiomark JSON structure, validation, versioning</td>
               </tr>
               <tr>
                 <td><strong>PCIP-3</strong></td>
@@ -601,7 +601,7 @@ export default function GoldPaperPage() {
               Domains (expertise), Values (beliefs), and Knowledge (entities).
             </p>
             <p>
-              <strong>File Format (PCIP-2)</strong> specifies the portable .pcp container —
+              <strong>File Format (PCIP-2)</strong> specifies the portable .idiomark container —
               a JSON file you own, can audit, and control access to.
             </p>
             <p>
@@ -612,14 +612,14 @@ export default function GoldPaperPage() {
 
           <div className="gold-body" style={{ marginTop: 'var(--space-lg)' }}>
             <p className="gold-highlight" style={{ textAlign: 'center' }}>
-              View all specifications at: <code>github.com/pcp-protocol/specs</code>
+              View all specifications at: <code>github.com/idiomark/idiomarkengine/specs</code>
             </p>
           </div>
         </section>
 
         {/* Footer */}
         <footer className="gold-footer gold-section">
-          <p className="gold-footer-text">PCP Protocol Team</p>
+          <p className="gold-footer-text">Idiomark Team</p>
           <p className="gold-footer-text" style={{ marginTop: 'var(--space-xs)' }}>February 2026</p>
           <div className="gold-barcode">5901234123457</div>
         </footer>

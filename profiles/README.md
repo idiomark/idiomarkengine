@@ -1,8 +1,8 @@
-# PCP Community Profile Archive
+# Idiomark Community Profile Archive
 
 > **500 personalities. One protocol. Endless fun.**
 
-This is a community-maintained archive of personality profiles in PCP v1.0 format. All profiles are based on public domain figures, public domain characters, or fictional characters with no copyright restrictions.
+This is a community-maintained archive of personality profiles in Idiomark v1.0 format. All profiles are based on public domain figures, public domain characters, or fictional characters with no copyright restrictions.
 
 ---
 
@@ -29,28 +29,28 @@ profiles/
 │
 ├── legends/                     # Historical figures
 │   ├── scientists/
-│   │   ├── einstein.pcp.json
-│   │   ├── tesla.pcp.json
+│   │   ├── einstein.idiomark.json
+│   │   ├── tesla.idiomark.json
 │   │   └── ...
 │   ├── writers/
-│   │   ├── shakespeare.pcp.json
-│   │   ├── twain.pcp.json
+│   │   ├── shakespeare.idiomark.json
+│   │   ├── twain.idiomark.json
 │   │   └── ...
 │   └── ...
 │
 ├── toons/                       # Public domain cartoons
-│   ├── steamboat-mickey.pcp.json
-│   ├── felix-cat.pcp.json
+│   ├── steamboat-mickey.idiomark.json
+│   ├── felix-cat.idiomark.json
 │   └── ...
 │
 ├── fictional/                   # Literary characters
-│   ├── sherlock-holmes.pcp.json
-│   ├── dracula.pcp.json
+│   ├── sherlock-holmes.idiomark.json
+│   ├── dracula.idiomark.json
 │   └── ...
 │
 ├── mythology/                   # Gods and heroes
-│   ├── zeus.pcp.json
-│   ├── loki.pcp.json
+│   ├── zeus.idiomark.json
+│   ├── loki.idiomark.json
 │   └── ...
 │
 └── _pending/                    # Research queue
@@ -62,12 +62,12 @@ profiles/
 
 ## Profile Format
 
-All profiles follow PCP v1.0 specification:
+All profiles follow Idiomark v1.0 specification:
 
 ```json
 {
-  "pcp": "1.0.0",
-  "id": "pcp_einstein",
+  "idiomark": "1.0.0",
+  "id": "idiomark_einstein",
   "name": "Albert Einstein",
   "source": {
     "type": "historical",
@@ -112,7 +112,7 @@ Currently seeding initial profiles. Community contributions welcome after launch
 - **Public domain only** - Pre-1950 deaths or explicitly public domain
 - **Sourced** - Include references for personality traits
 - **Fun layer** - Add roasts, facts, and spiciness
-- **PCP v1.0 format** - Follow the spec
+- **Idiomark v1.0 format** - Follow the spec
 
 ---
 
@@ -133,5 +133,5 @@ MIT - Free to use, modify, and distribute.
 
 ---
 
-**Maintained by:** PCP Protocol Team (until community forms)
+**Maintained by:** Idiomark Team (until community forms)
 **Created:** 2026-02-17

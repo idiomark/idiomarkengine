@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Adapter Commands for PCP CLI
+ * Adapter Commands for Idiomark CLI
  *
  * Provides commands for creating, validating, testing, and managing adapters
  */
@@ -106,7 +106,7 @@ export async function createAdapter(name: string, options: Partial<CreateOptions
         baseUrl: options.baseUrl || '',
         docs: options.docs || '',
         output: options.output || path.join(process.cwd(), 'packages', 'adapters', name),
-        description: options.description || `${name} adapter for PCP Protocol`,
+        description: options.description || `${name} adapter for Idiomark`,
         interactive: false
       }
     }
@@ -153,7 +153,7 @@ export async function createAdapter(name: string, options: Partial<CreateOptions
     console.log('  2. npm install')
     console.log('  3. Implement the adapter methods in src/index.ts')
     console.log('  4. npm run build')
-    console.log(`  5. pcp adapter validate ${name}`)
+    console.log(`  5. idiomark adapter validate ${name}`)
 
   } catch (error) {
     spinner.fail('Failed to create adapter')
@@ -206,7 +206,7 @@ async function promptForAdapterDetails(name: string): Promise<CreateOptions> {
       type: 'input',
       name: 'description',
       message: 'Enter adapter description:',
-      default: `${name} adapter for PCP Protocol`
+      default: `${name} adapter for Idiomark`
     },
     {
       type: 'input',
@@ -333,7 +333,7 @@ export async function listAdapters(): Promise<void> {
     } catch {
       spinner.fail('Adapters directory not found')
       console.error(chalk.red(`Expected adapters at: ${adaptersPath}`))
-      console.error(chalk.gray('Make sure you are running the CLI from within the pcp-protocol monorepo'))
+      console.error(chalk.gray('Make sure you are running the CLI from within the idiomark monorepo'))
       process.exit(1)
     }
 
@@ -352,7 +352,7 @@ export async function listAdapters(): Promise<void> {
 
     if (adapters.length === 0) {
       console.log(chalk.yellow('No adapters found'))
-      console.log(chalk.gray(`Create one with: pcp adapter create <name>`))
+      console.log(chalk.gray(`Create one with: idiomark adapter create <name>`))
       return
     }
 
@@ -530,12 +530,12 @@ async function getAdapterInfo(adapterPath: string): Promise<AdapterInfo | null> 
 
     return {
       name,
-      template: packageJson.pcp?.template || 'unknown',
-      auth: packageJson.pcp?.auth || 'none',
-      baseUrl: packageJson.pcp?.baseUrl,
-      docs: packageJson.pcp?.docs,
+      template: packageJson.idiomark?.template || 'unknown',
+      auth: packageJson.idiomark?.auth || 'none',
+      baseUrl: packageJson.idiomark?.baseUrl,
+      docs: packageJson.idiomark?.docs,
       description,
-      status: packageJson.pcp?.status || 'experimental'
+      status: packageJson.idiomark?.status || 'experimental'
     }
   } catch {
     return null

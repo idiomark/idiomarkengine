@@ -1,14 +1,14 @@
 //
-//  PCPDemoApp.swift
-//  PCP Demo App
+//  IdiomarkDemoApp.swift
+//  Idiomark Demo App
 //
-//  A SwiftUI demo showcasing PCP SDK functionality
+//  A SwiftUI demo showcasing Idiomark SDK functionality
 //
 
 import SwiftUI
 
 @main
-struct PCPDemoApp: App {
+struct IdiomarkDemoApp: App {
     @StateObject private var sdkManager = SDKManager.shared
 
     var body: some Scene {

@@ -1,5 +1,5 @@
 /**
- * PCP Teams - Permission Engine
+ * Idiomark Teams - Permission Engine
  *
  * Role-Based Access Control (RBAC) implementation
  */
@@ -335,12 +335,12 @@ export class PermissionChecker {
     // Owner has all permissions
     return [
       {
-        resource: 'pcp:files',
+        resource: 'idiomark:files',
         action: 'admin',
         condition: null
       },
       {
-        resource: 'pcp:profiles',
+        resource: 'idiomark:profiles',
         action: 'admin',
         condition: null
       },
@@ -496,8 +496,8 @@ export const RolePresets = {
    */
   readonly(): Permission[] {
     return [
-      { resource: 'pcp:files', action: 'read', condition: null },
-      { resource: 'pcp:profiles', action: 'read', condition: null }
+      { resource: 'idiomark:files', action: 'read', condition: null },
+      { resource: 'idiomark:profiles', action: 'read', condition: null }
     ]
   },
 
@@ -506,9 +506,9 @@ export const RolePresets = {
    */
   editor(): Permission[] {
     return [
-      { resource: 'pcp:files', action: 'read', condition: null },
-      { resource: 'pcp:files', action: 'write', condition: null },
-      { resource: 'pcp:profiles', action: 'read', condition: null }
+      { resource: 'idiomark:files', action: 'read', condition: null },
+      { resource: 'idiomark:files', action: 'write', condition: null },
+      { resource: 'idiomark:profiles', action: 'read', condition: null }
     ]
   },
 
@@ -517,10 +517,10 @@ export const RolePresets = {
    */
   contributor(): Permission[] {
     return [
-      { resource: 'pcp:files', action: 'read', condition: null },
-      { resource: 'pcp:files', action: 'write', condition: null },
-      { resource: 'pcp:files', action: 'share', condition: null },
-      { resource: 'pcp:profiles', action: 'read', condition: null }
+      { resource: 'idiomark:files', action: 'read', condition: null },
+      { resource: 'idiomark:files', action: 'write', condition: null },
+      { resource: 'idiomark:files', action: 'share', condition: null },
+      { resource: 'idiomark:profiles', action: 'read', condition: null }
     ]
   },
 
@@ -529,8 +529,8 @@ export const RolePresets = {
    */
   manager(): Permission[] {
     return [
-      { resource: 'pcp:files', action: 'admin', condition: null },
-      { resource: 'pcp:profiles', action: 'admin', condition: null },
+      { resource: 'idiomark:files', action: 'admin', condition: null },
+      { resource: 'idiomark:profiles', action: 'admin', condition: null },
       { resource: 'team:members', action: 'read', condition: null },
       { resource: 'team:members', action: 'write', condition: null },
       { resource: 'team:settings', action: 'read', condition: null },
@@ -543,8 +543,8 @@ export const RolePresets = {
    */
   admin(): Permission[] {
     return [
-      { resource: 'pcp:files', action: 'admin', condition: null },
-      { resource: 'pcp:profiles', action: 'admin', condition: null },
+      { resource: 'idiomark:files', action: 'admin', condition: null },
+      { resource: 'idiomark:profiles', action: 'admin', condition: null },
       { resource: 'team:members', action: 'admin', condition: null },
       { resource: 'team:settings', action: 'admin', condition: null },
       { resource: 'audit:logs', action: 'read', condition: null }

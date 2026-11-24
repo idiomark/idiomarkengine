@@ -1,5 +1,5 @@
 // Bounty System Types
-// Unified with Pioneer/Contributor system - Bounties earn PCP Score, not cash
+// Unified with Pioneer/Contributor system - Bounties earn Idiomark Score, not cash
 
 import type { Contributor as PioneerContributor, BadgeTier } from './contributor-types';
 
@@ -60,7 +60,7 @@ export interface Bounty {
   displayName: string;
   category: Category;
   priority: Priority;
-  points: number;              // PCP Score earned (replaces amount/currency)
+  points: number;              // Idiomark Score earned (replaces amount/currency)
   tier: BadgeTier;             // Diamond/Gold/Silver/Bronze tier
   status: Status;
   difficulty: Difficulty;
@@ -105,7 +105,7 @@ export interface Submission {
   testCoverage: number;
   screenshots: string[];
   notes: string;
-  pointsEarned: number;       // PCP Score earned (replaces payout)
+  pointsEarned: number;       // Idiomark Score earned (replaces payout)
   status: 'pending' | 'under_review' | 'approved' | 'rejected';
   submittedAt: Date;
   reviewedAt?: Date;
@@ -116,7 +116,7 @@ export interface MyBounties {
   claimed: Claim[];
   submitted: Submission[];
   completed: Submission[];
-  totalPoints: number;        // Total PCP Score earned (replaces totalEarned)
+  totalPoints: number;        // Total Idiomark Score earned (replaces totalEarned)
 }
 
 export interface BountyFilters {
@@ -138,7 +138,7 @@ export interface ActivityItem {
   bountyId: string;
   bountyName: string;
   description: string;
-  pointsEarned?: number;      // PCP Score for completions
+  pointsEarned?: number;      // Idiomark Score for completions
   timestamp: Date;
 }
 
@@ -151,8 +151,8 @@ export interface LeaderboardEntry {
 }
 
 export interface BountyStats {
-  totalPointsPool: number;    // Total PCP Score available (replaces totalPool)
-  pointsRemaining: number;    // Unclaimed PCP Score (replaces poolRemaining)
+  totalPointsPool: number;    // Total Idiomark Score available (replaces totalPool)
+  pointsRemaining: number;    // Unclaimed Idiomark Score (replaces poolRemaining)
   activeBounties: number;
   completedAdapters: number;
   totalContributors: number;

@@ -1,5 +1,5 @@
 /**
- * PCP Identity API Routes
+ * Idiomark Identity API Routes
  *
  * Next.js API routes for identity verification operations
  * Wired to @idiomark/identity package
@@ -26,7 +26,7 @@ import {
  */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   return NextResponse.json({
-    message: 'PCP Identity API',
+    message: 'Idiomark Identity API',
     endpoints: [
       'POST /api/identity/generate',
       'POST /api/identity/proof',
@@ -107,7 +107,7 @@ async function handleProof(request: NextRequest): Promise<NextResponse> {
       type: proofType,
       publicInputs: body.publicInputs || body.inputs || {},
       privateInputs: body.privateInputs || {},
-      verifier: body.verifier || 'pcp-protocol',
+      verifier: body.verifier || 'idiomark',
       expiresAt: body.expiresAt ? new Date(body.expiresAt) : undefined
     })
 
@@ -231,7 +231,7 @@ export async function POST_proof(request: NextRequest): Promise<NextResponse> {
       type: proofType,
       publicInputs: body.publicInputs || body.inputs || {},
       privateInputs: body.privateInputs || {},
-      verifier: body.verifier || 'pcp-protocol',
+      verifier: body.verifier || 'idiomark',
       expiresAt: body.expiresAt ? new Date(body.expiresAt) : undefined
     })
 
@@ -300,7 +300,7 @@ export async function POST_verify(request: NextRequest): Promise<NextResponse> {
 }
 
 /**
- * GET /api/identity/claims/:id - Get claims for PCP file
+ * GET /api/identity/claims/:id - Get claims for Idiomark file
  */
 export async function GET_claims(request: NextRequest, { params }: { params: { id: string } }): Promise<NextResponse> {
   try {

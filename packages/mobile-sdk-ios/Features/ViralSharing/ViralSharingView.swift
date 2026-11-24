@@ -11,13 +11,13 @@ import UIKit
 // MARK: - Viral Sharing View
 
 struct ViralSharingView: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     @State private var shareMode: ShareMode = .card
     @State private var generatedImage: UIImage?
     @State private var isGenerating = false
     @State private var showShareSheet = false
     @State private var showComparisonPicker = false
-    @State private var comparisonPersonality: PCPFile?
+    @State private var comparisonPersonality: IdiomarkFile?
 
     var body: some View {
         ScrollView {
@@ -207,7 +207,7 @@ struct ViralSharingView: View {
     }
 
     private func copyPersonalityLink() {
-        let link = "https://pcp.protocol/p/\(personality.id)"
+        let link = "https://idiomark.protocol/p/\(personality.id)"
         UIPasteboard.general.string = link
 
         // Show brief confirmation
@@ -266,10 +266,10 @@ struct ViralTip: View {
 // MARK: - Comparison Picker
 
 struct ComparisonPickerView: View {
-    let currentPersonality: PCPFile
-    let onSelect: (PCPFile) -> Void
+    let currentPersonality: IdiomarkFile
+    let onSelect: (IdiomarkFile) -> Void
     @Environment(\.dismiss) var dismiss
-    @State private var personalities: [PCPFile] = []
+    @State private var personalities: [IdiomarkFile] = []
 
     var body: some View {
         NavigationStack {
@@ -346,7 +346,7 @@ class TwitterShareActivity: UIActivity {
     }
 
     override var activityType: UIActivity.ActivityType? {
-        UIActivity.ActivityType("com.pcp.twitter-share")
+        UIActivity.ActivityType("com.idiomark.twitter-share")
     }
 
     override func canPerform(withActivityItems activityItems: [Any]) -> Bool {
@@ -357,8 +357,8 @@ class TwitterShareActivity: UIActivity {
         // Build X/Twitter share URL with pre-filled content
         var components = URLComponents(string: "https://twitter.com/intent/tweet")
         components?.queryItems = [
-            URLQueryItem(name: "text", value: "Check out my AI personality on PCP! 🧠 #AI #PCP"),
-            URLQueryItem(name: "url", value: "https://pcp.protocol")
+            URLQueryItem(name: "text", value: "Check out my AI personality on Idiomark! 🧠 #AI #Idiomark"),
+            URLQueryItem(name: "url", value: "https://idiomark.protocol")
         ]
 
         if let url = components?.url {
@@ -386,18 +386,18 @@ enum ShareMode {
 
 // MARK: - Sample Data Extension
 
-extension PCPFile {
-    static let sample = PCPFile(
-        pcp: "1.0.0",
+extension IdiomarkFile {
+    static let sample = IdiomarkFile(
+        idiomark: "1.0.0",
         id: "sample-personality",
         created: Date(),
         updated: Date(),
-        metadata: PCPMetadata(
-            entity: PCPEntity(type: .human, name: "Sample Personality"),
+        metadata: IdiomarkMetadata(
+            entity: IdiomarkEntity(type: .human, name: "Sample Personality"),
             sources: ["github"],
             extractedAt: Date(),
             sampleSize: 1000,
-            extractor: "pcp-cli@1.0.0"
+            extractor: "idiomark-cli@1.0.0"
         ),
         personality: Personality(
             voice: Voice(

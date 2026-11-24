@@ -1,10 +1,10 @@
-# PCP Protocol Specification
+# Idiomark Specification
 
-Language-agnostic specification for the **Personality Characterization Protocol (PCP)**.
+Language-agnostic specification for the **Personality Characterization Protocol (Idiomark)**.
 
 ## Overview
 
-PCP is a protocol for capturing, storing, and consuming human personality traits for AI generation. This directory contains the authoritative schema definitions that enable independent implementations in any programming language.
+Idiomark is a protocol for capturing, storing, and consuming human personality traits for AI generation. This directory contains the authoritative schema definitions that enable independent implementations in any programming language.
 
 ## Versions
 
@@ -23,21 +23,21 @@ All schemas are provided in **JSON Schema (Draft-07)** format:
 
 ## Quick Start
 
-### Validate a PCP File
+### Validate a Idiomark File
 
 ```bash
 # Using ajv-cli (Node.js)
-npx ajv-cli validate -s spec/v1/pcp.schema.json -d my-profile.pcp
+npx ajv-cli validate -s spec/v1/idiomark.schema.json -d my-profile.idiomark
 
 # Using jsonschema (Python)
 pip install jsonschema
-jsonschema -i my-profile.pcp spec/v1/pcp.schema.json
+jsonschema -i my-profile.idiomark spec/v1/idiomark.schema.json
 ```
 
 ### Implement a Client
 
 1. Load the schema for your target version
-2. Validate PCP files against the schema
+2. Validate Idiomark files against the schema
 3. Implement the core types in your language
 4. Run the [conformance test suite](../conformance/) to verify compliance
 
@@ -46,22 +46,22 @@ jsonschema -i my-profile.pcp spec/v1/pcp.schema.json
 ```
 spec/
 ├── v1/
-│   ├── pcp.schema.json    # V1 (stable) schema
+│   ├── idiomark.schema.json    # V1 (stable) schema
 │   └── README.md
 ├── v2/
-│   ├── pcp-v2.schema.json # V2 (experimental) schema
+│   ├── idiomark-v2.schema.json # V2 (experimental) schema
 │   └── README.md
 └── README.md              # This file
 ```
 
 ## Core Types
 
-### PCPFile (Root)
+### IdiomarkFile (Root)
 
 ```json
 {
-  "pcp": "1.0.0",
-  "id": "pcp_unique_identifier",
+  "idiomark": "1.0.0",
+  "id": "idiomark_unique_identifier",
   "created": "2026-01-01T00:00:00Z",
   "updated": "2026-01-01T00:00:00Z",
   "metadata": { ... },

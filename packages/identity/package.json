@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/identity",
   "version": "1.0.0",
-  "description": "PCP Identity Verification Service - ZK proofs and claims system",
+  "description": "Idiomark Identity Verification Service - ZK proofs and claims system",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -59,12 +59,12 @@
     "dist"
   ],
   "keywords": [
-    "pcp",
+    "idiomark",
     "identity",
     "verification",
     "zk-proof",
     "zero-knowledge"
   ],
-  "author": "PCP Protocol",
+  "author": "Idiomark",
   "license": "MIT"
 }

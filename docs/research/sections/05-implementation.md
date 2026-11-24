@@ -1,12 +1,12 @@
 # §5 Implementation
 
-This section describes our implementation of PCP over Tor, including code structure, cryptographic libraries, integration with Tor hidden services, ORAM configuration, and deployment architecture.
+This section describes our implementation of Idiomark over Tor, including code structure, cryptographic libraries, integration with Tor hidden services, ORAM configuration, and deployment architecture.
 
 ---
 
 ## 5.1 Implementation Overview
 
-PCP over Tor is implemented as a **modular TypeScript/Node.js codebase** with the following components:
+Idiomark over Tor is implemented as a **modular TypeScript/Node.js codebase** with the following components:
 
 ```
 packages/
@@ -477,7 +477,7 @@ export class EncryptedPositionMap {
 
 ### Hidden Service Configuration
 
-Each PCP service (issuer, verifier, orchestrator) is deployed as a **Tor v3 hidden service**:
+Each Idiomark service (issuer, verifier, orchestrator) is deployed as a **Tor v3 hidden service**:
 
 ```ini
 # tor/torrc
@@ -500,9 +500,9 @@ HiddenServicePort 80 orchestrator:3002
 ```
 
 Each service generates a **v3 onion address** (56 characters, ed25519 public key):
-- `issuer.pcp.onion` (example)
-- `verifier.pcp.onion`
-- `orchestrator.pcp.onion`
+- `issuer.idiomark.onion` (example)
+- `verifier.idiomark.onion`
+- `orchestrator.idiomark.onion`
 
 ### Client-Side Tor Connection
 
@@ -529,12 +529,12 @@ export class TorClient {
       agent: this.agent,
       headers: {
         ...options.headers,
-        'User-Agent': 'PCP/1.0'
+        'User-Agent': 'Idiomark/1.0'
       }
     });
   }
 
-  // Connect to PCP orchestrator
+  // Connect to Idiomark orchestrator
   async connectToOrchestrator(onionAddress: string): Promise<OrchestratorClient> {
     const url = `http://${onionAddress}`;
     return new OrchestratorClient(url, this.agent);
@@ -548,15 +548,15 @@ To prevent **cross-service correlation**, the client uses **Tor circuit isolatio
 
 ```typescript
 // Use different circuits for different services
-const issuerClient = await tor.connect('http://issuer.pcp.onion', {
+const issuerClient = await tor.connect('http://issuer.idiomark.onion', {
   isolation: 'service'  // Isolate by destination
 });
 
-const verifierClient = await tor.connect('http://verifier.pcp.onion', {
+const verifierClient = await tor.connect('http://verifier.idiomark.onion', {
   isolation: 'service'
 });
 
-const orchestratorClient = await tor.connect('http://orchestrator.pcp.onion', {
+const orchestratorClient = await tor.connect('http://orchestrator.idiomark.onion', {
   isolation: 'service'
 });
 
@@ -663,7 +663,7 @@ services:
     environment:
       - TOR_SOCKS_PORT=9050
       - ORCHESTRATOR_PORT=3002
-      - DATABASE_URL=postgresql://postgres:password@postgres:5432/pcp
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/idiomark
 
   redis:
     image: redis:7-alpine
@@ -672,7 +672,7 @@ services:
     image: postgres:15-alpine
     environment:
       - POSTGRES_PASSWORD=password
-      - POSTGRES_DB=pcp
+      - POSTGRES_DB=idiomark
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
@@ -711,7 +711,7 @@ spec:
         - name: tor-data
           mountPath: /var/lib/tor
       - name: orchestrator
-        image: pcp-orchestrator:latest
+        image: idiomark-orchestrator:latest
         ports:
         - containerPort: 3002
         env:
@@ -860,7 +860,7 @@ describe('VOPRF', () => {
 ```typescript
 // tests/e2e.test.ts
 
-describe('PCP over Tor E2E', () => {
+describe('Idiomark over Tor E2E', () => {
   it('should complete full issuance and verification flow', async () => {
     // 1. Start services
     const issuer = await startIssuerService();
@@ -878,7 +878,7 @@ describe('PCP over Tor E2E', () => {
 
     // 4. Client: present token to verifier via Tor
     const verifierClient = await torClient.connectToVerifier(verifier.onionAddress);
-    const presentation = presentToken(token, getCurrentEpoch(), 'verifier.pcp.onion');
+    const presentation = presentToken(token, getCurrentEpoch(), 'verifier.idiomark.onion');
     const result = await verifierClient.verifyToken(presentation);
 
     expect(result.valid).toBe(true);

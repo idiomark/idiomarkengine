@@ -2,7 +2,7 @@
  * MCP Projection Adapter Generator
  *
  * Generates an MCP (Model Context Protocol) server adapter
- * for exposing PCP personalities as tools/resources to Claude Desktop
+ * for exposing Idiomark personalities as tools/resources to Claude Desktop
  */
 
 import type { ProjectionCreateOptions } from '../../commands/projection-adapter'
@@ -35,7 +35,7 @@ function generateIndexFile(name: string, className: string, transport: string, p
   return `/**
  * ${className} MCP Server
  *
- * Exposes PCP personality as MCP tools and resources
+ * Exposes Idiomark personality as MCP tools and resources
  * Transport: ${transport}
  */
 
@@ -108,7 +108,7 @@ export async function start${className}Server(options: ${className}ServerOptions
 
 // CLI entry point
 if (require.main === module) {
-  const personalityPath = process.argv[2] || 'personality.pcp'
+  const personalityPath = process.argv[2] || 'personality.idiomark'
   start${className}Server({
     personality: personalityPath
   }).catch(console.error)
@@ -206,33 +206,33 @@ export function getCustomResources(personality: IdiomarkFile): MCPResource[] {
 
   return [
     {
-      uri: 'pcp:///personality/full',
+      uri: 'idiomark:///personality/full',
       name: 'Full Personality',
-      description: 'Complete PCP personality file',
+      description: 'Complete Idiomark personality file',
       mimeType: 'application/json'
     },
     {
-      uri: 'pcp:///personality/voice',
+      uri: 'idiomark:///personality/voice',
       name: 'Voice Profile',
       description: 'Voice characteristics including tone, formality, and communication style',
       mimeType: 'application/json'
     },
     {
-      uri: 'pcp:///personality/values',
+      uri: 'idiomark:///personality/values',
       name: 'Core Values',
       description: 'Values and principles that guide personality responses',
       mimeType: 'application/json'
     },
     {
-      uri: 'pcp:///personality/domains',
+      uri: 'idiomark:///personality/domains',
       name: 'Domain Knowledge',
       description: 'Areas of expertise and domain knowledge',
       mimeType: 'application/json'
     },
     {
-      uri: 'pcp:///metadata',
+      uri: 'idiomark:///metadata',
       name: 'Metadata',
-      description: 'PCP file metadata (version, source, created date)',
+      description: 'Idiomark file metadata (version, source, created date)',
       mimeType: 'application/json'
     }
   ]
@@ -295,7 +295,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions, tra
   return JSON.stringify({
     name: `@idiomark/projection-adapter-${name}`,
     version: '1.0.0',
-    description: options.description || `${name} MCP projection adapter for PCP Protocol`,
+    description: options.description || `${name} MCP projection adapter for Idiomark`,
     type: 'module',
     main: './dist/index.js',
     types: './dist/index.d.ts',
@@ -324,7 +324,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions, tra
       typescript: '^5.7.3',
       vitest: '^3.0.7'
     },
-    pcp: {
+    idiomark: {
       type: 'mcp',
       transport,
       port,
@@ -376,11 +376,11 @@ export default defineConfig({
 function generateReadme(name: string, className: string, transport: string, port: number, description?: string): string {
   return `# @idiomark/projection-adapter-${name}
 
-${description || `${name} MCP projection adapter for PCP Protocol`}
+${description || `${name} MCP projection adapter for Idiomark`}
 
 ## Overview
 
-This is an MCP (Model Context Protocol) server that exposes a PCP personality as tools and resources for Claude Desktop and other MCP-compatible clients.
+This is an MCP (Model Context Protocol) server that exposes a Idiomark personality as tools and resources for Claude Desktop and other MCP-compatible clients.
 
 ### Transport: ${transport === 'stdio' ? 'Stdio (Claude Desktop)' : `HTTP (port ${port})`}
 
@@ -410,7 +410,7 @@ Add to your Claude Desktop config (\`claude_desktop_config.json\`):
   "mcpServers": {
     "${name}": {
       "command": "node",
-      "args": ["${process.cwd().replace(/\\/g, '/')}/packages/projection-adapters/${name}/dist/index.js", "./path/to/personality.pcp"]
+      "args": ["${process.cwd().replace(/\\/g, '/')}/packages/projection-adapters/${name}/dist/index.js", "./path/to/personality.idiomark"]
     }
   }
 }
@@ -419,7 +419,7 @@ Add to your Claude Desktop config (\`claude_desktop_config.json\`):
 ### Standalone HTTP Server
 
 \`\`\`bash
-npm start -- ./path/to/personality.pcp
+npm start -- ./path/to/personality.idiomark
 \`\`\`
 
 Server will start on port ${port}.
@@ -427,7 +427,7 @@ Server will start on port ${port}.
 ### Testing with MCP Inspector
 
 \`\`\`bash
-npx @modelcontextprotocol/inspector node dist/index.js ./path/to/personality.pcp
+npx @modelcontextprotocol/inspector node dist/index.js ./path/to/personality.idiomark
 \`\`\`
 
 ## Configuration

@@ -1,6 +1,6 @@
-# PCP Protocol Certification Program
+# Idiomark Certification Program
 
-> Official certification for PCP Protocol client implementations
+> Official certification for Idiomark client implementations
 
 ## Table of Contents
 
@@ -18,17 +18,17 @@
 
 ## Overview
 
-The PCP Protocol Certification Program ensures that independent implementations correctly implement the protocol specification. Certified clients are:
+The Idiomark Certification Program ensures that independent implementations correctly implement the protocol specification. Certified clients are:
 
 - Listed in our public registry
 - Able to display official certification badges
 - Trusted by users as protocol-compliant
-- Part of the PCP ecosystem
+- Part of the Idiomark ecosystem
 
 ### Who Should Get Certified?
 
-- **Library authors** building PCP clients in any language
-- **Platform integrators** embedding PCP support
+- **Library authors** building Idiomark clients in any language
+- **Platform integrators** embedding Idiomark support
 - **Enterprise teams** requiring verified compliance
 - **Open source projects** wanting to demonstrate quality
 
@@ -39,7 +39,7 @@ The PCP Protocol Certification Program ensures that independent implementations 
 ### Trust
 
 Users can be confident that your implementation:
-- Correctly parses all PCP file formats
+- Correctly parses all Idiomark file formats
 - Validates against the official schema
 - Handles edge cases properly
 - Maintains compatibility
@@ -48,7 +48,7 @@ Users can be confident that your implementation:
 
 Certified implementations are:
 - Listed in the official registry
-- Discoverable by PCP users
+- Discoverable by Idiomark users
 - Linked from documentation
 - Promoted in community channels
 
@@ -69,7 +69,7 @@ Join the ecosystem:
 | **Bronze** | V1 valid + invalid vectors | 100% | 🥉 |
 | **Silver** | Bronze + edge case vectors | 100% | 🥈 |
 | **Gold** | Silver + V2 all vectors | 100% | 🥇 |
-| **Official** | Maintained by PCP Protocol team | 100% | ⭐ |
+| **Official** | Maintained by Idiomark team | 100% | ⭐ |
 
 ### Bronze (Basic)
 
@@ -116,7 +116,7 @@ Join the ecosystem:
 
 **Requirements:**
 - Gold certification
-- Maintained by PCP Protocol core team
+- Maintained by Idiomark core team
 - Passing security review
 - Breaking change guarantees
 
@@ -127,17 +127,17 @@ Join the ecosystem:
 ### 1. Prepare Your Implementation
 
 Ensure your client can:
-- Parse PCP JSON files
+- Parse Idiomark JSON files
 - Validate against JSON Schema
-- Serialize valid PCP files
+- Serialize valid Idiomark files
 - Handle errors gracefully
 
 ### 2. Run Conformance Tests
 
 ```bash
 # Clone the repository
-git clone https://github.com/pcp-protocol/pcp-protocol.git
-cd pcp-protocol
+git clone https://github.com/idiomark/idiomarkengine.git
+cd idiomark
 
 # Install and run tests
 cd conformance/runners/typescript
@@ -209,8 +209,8 @@ Example `test-results.json`:
   "id": "your-client-id",
   "name": "Your Client Name",
   "language": "python",
-  "repository": "https://github.com/you/pcp-python",
-  "package": "pcp-client",
+  "repository": "https://github.com/you/idiomark-python",
+  "package": "idiomark-client",
   "certification": {
     "level": "silver",
     "version": "1.0.0",
@@ -269,7 +269,7 @@ Once approved:
 
 | Implementation | Language | Level | Version | Repository |
 |---------------|----------|-------|---------|------------|
-| @idiomark/core | TypeScript | Official | 1.0.0 | [GitHub](https://github.com/pcp-protocol/pcp-protocol) |
+| @idiomark/core | TypeScript | Official | 1.0.0 | [GitHub](https://github.com/idiomark/idiomarkengine) |
 
 ### Community Implementations
 
@@ -284,7 +284,7 @@ See [registry.json](./registry.json) for the complete list.
 Once certified, add a badge:
 
 ```markdown
-[![PCP Certified](https://pcp.protocol/badges/certified-silver.svg)](https://pcp.protocol/certification)
+[![Idiomark Certified](https://idiomark.protocol/badges/certified-silver.svg)](https://idiomark.protocol/certification)
 ```
 
 ### Available Badges
@@ -300,7 +300,7 @@ Once certified, add a badge:
 
 ```
 ┌──────────────────────────────┐
-│  ✓ PCP Certified - Silver    │
+│  ✓ Idiomark Certified - Silver    │
 │  Version 1.0.0               │
 └──────────────────────────────┘
 ```
@@ -319,7 +319,7 @@ When updating your implementation:
 
 ### Protocol Updates
 
-When PCP Protocol updates:
+When Idiomark updates:
 
 | Update Type | Action Required |
 |-------------|----------------|
@@ -393,9 +393,9 @@ No. Certification is free for all implementations.
 
 ## Contact
 
-- **Issues**: [GitHub Issues](https://github.com/pcp-protocol/pcp-protocol/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/pcp-protocol/pcp-protocol/discussions)
-- **Security**: security@pcp.protocol
+- **Issues**: [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/idiomark/idiomarkengine/discussions)
+- **Security**: security@idiomark.protocol
 
 ---
 

@@ -1,5 +1,5 @@
 /* ========================================
-   PCP Browser Extension Injector - Popup Styles
+   Idiomark Browser Extension Injector - Popup Styles
    ======================================== */
 
 /* === Theme Variables === */
@@ -16,7 +16,7 @@
   --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-medium: 0 2px 8px rgba(0, 0, 0, 0.12);
 
-  /* Brand Colors - PCP Protocol */
+  /* Brand Colors - Idiomark */
   --accent-primary: #C9A86C;
   --accent-secondary: #4A9B7F;
   --accent-hover: #B89456;

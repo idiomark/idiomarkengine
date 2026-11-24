@@ -1,11 +1,11 @@
-# @pcp/adapter-codewars
+# @idiomark/adapter-codewars
 
-Codewars adapter for PCP extraction. Fetches completed challenges and user stats.
+Codewars adapter for Idiomark extraction. Fetches completed challenges and user stats.
 
 ## Usage
 
 ```typescript
-import { CodewarsAdapter } from '@pcp/adapter-codewars'
+import { CodewarsAdapter } from '@idiomark/adapter-codewars'
 
 const adapter = new CodewarsAdapter({
   username: 'username'

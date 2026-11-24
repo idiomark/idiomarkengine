@@ -258,7 +258,7 @@ export default function TeamsPage() {
                 </div>
               </div>
               <p className="font-display text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                Create teams, invite collaborators, and share PCP profiles with your research group.
+                Create teams, invite collaborators, and share Idiomark profiles with your research group.
               </p>
             </div>
 
@@ -608,7 +608,7 @@ export default function TeamsPage() {
               </div>
               <h3 className="font-display text-lg font-light mb-2">Collaborative Research</h3>
               <p className="font-mono-display text-xs text-muted-foreground leading-relaxed">
-                Share PCP profiles with your team and build collaborative personality models.
+                Share Idiomark profiles with your team and build collaborative personality models.
               </p>
             </div>
 

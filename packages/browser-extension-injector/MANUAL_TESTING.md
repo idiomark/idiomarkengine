@@ -1,6 +1,6 @@
-# PCP Browser Extension Injector - Manual Testing Guide
+# Idiomark Browser Extension Injector - Manual Testing Guide
 
-This guide provides step-by-step instructions for manually testing the PCP Browser Extension Injector.
+This guide provides step-by-step instructions for manually testing the Idiomark Browser Extension Injector.
 
 ## Table of Contents
 
@@ -31,10 +31,10 @@ This guide provides step-by-step instructions for manually testing the PCP Brows
 4. **Load the unpacked extension:**
    - Click "Load unpacked"
    - Select the `dist/` directory in `packages/browser-extension-injector/`
-   - The extension should appear in the list with the PCP icon
+   - The extension should appear in the list with the Idiomark icon
 
 5. **Verify installation:**
-   - Check that "PCP Injector" appears in your extensions list
+   - Check that "Idiomark Injector" appears in your extensions list
    - Click the extension icon in the toolbar - popup should open
    - Check the browser console for any errors (F12 → Console)
 
@@ -78,10 +78,10 @@ Verify that the extension correctly detects the active AI platform.
 ## Profile Management Testing
 
 ### Test Objective
-Verify that users can import, view, select, and delete PCP profiles.
+Verify that users can import, view, select, and delete Idiomark profiles.
 
 ### Test Prerequisites
-Use the sample profile at `public/sample-profile.pcp.json` or create a custom PCP profile.
+Use the sample profile at `public/sample-profile.idiomark.json` or create a custom Idiomark profile.
 
 ### Test Steps
 
@@ -89,7 +89,7 @@ Use the sample profile at `public/sample-profile.pcp.json` or create a custom PC
 
 1. Click the extension icon to open the popup
 2. Click the "Import" button
-3. Select a valid `.json`, `.pcp`, or `.idiomark` file
+3. Select a valid `.json`, `.idiomark`, or `.idiomark` file
 4. Verify:
    - The profile appears in the profile list
    - The profile name and description are displayed
@@ -243,7 +243,7 @@ After injection:
 #### 2. Invalid Profile File
 
 **Steps:**
-1. Create a JSON file with invalid PCP schema
+1. Create a JSON file with invalid Idiomark schema
 2. Try to import
 3. **Expected:** Error message about invalid format
 
@@ -280,7 +280,7 @@ After injection:
 
 1. **Background Script:**
    - Go to `chrome://extensions/`
-   - Find "PCP Injector"
+   - Find "Idiomark Injector"
    - Click "Service worker" link to open background script console
 
 2. **Popup:**
@@ -291,7 +291,7 @@ After injection:
 3. **Content Script:**
    - Navigate to a supported platform
    - Open DevTools (F12)
-   - Check the Console tab for `[PCP Injector]` messages
+   - Check the Console tab for `[Idiomark Injector]` messages
 
 ### Common Issues
 
@@ -301,16 +301,16 @@ After injection:
 | Icons not showing | Verify PNG files exist in `public/icons/` |
 | Injection not working | Check content script loaded in DevTools |
 | Platform detection failing | Check URL patterns in `src/types/platform.ts` |
-| Profile import failing | Validate JSON schema matches `PCPProfile` type |
+| Profile import failing | Validate JSON schema matches `IdiomarkProfile` type |
 
 ### Console Log Prefixes
 
 All extension logs are prefixed for easy filtering:
-- `[PCP Injector]` - General extension logs
-- `[PCP Injector] Background` - Background service worker
-- `[PCP Injector] ChatGPT` - ChatGPT content script
-- `[PCP Injector] Claude` - Claude content script
-- `[PCP Injector] Gemini` - Gemini content script
+- `[Idiomark Injector]` - General extension logs
+- `[Idiomark Injector] Background` - Background service worker
+- `[Idiomark Injector] ChatGPT` - ChatGPT content script
+- `[Idiomark Injector] Claude` - Claude content script
+- `[Idiomark Injector] Gemini` - Gemini content script
 
 ## Test Checklist
 
@@ -319,7 +319,7 @@ Use this checklist to verify all functionality:
 - [ ] Extension loads without errors
 - [ ] Popup opens correctly
 - [ ] Platform detection works for all supported platforms
-- [ ] Can import a valid PCP profile
+- [ ] Can import a valid Idiomark profile
 - [ ] Invalid profiles are rejected
 - [ ] Can select and deselect profiles
 - [ ] Active profile persists across sessions

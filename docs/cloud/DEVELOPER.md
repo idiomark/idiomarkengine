@@ -1,6 +1,6 @@
-# PCP Cloud - Developer Guide
+# Idiomark Cloud - Developer Guide
 
-Technical documentation for extending and maintaining PCP Cloud.
+Technical documentation for extending and maintaining Idiomark Cloud.
 
 ## Architecture Overview
 

@@ -26,7 +26,7 @@ import Link from 'next/link'
 const paper = {
   title: "Personality Unlearning: The Last Missing Piece of AI Privacy",
   subtitle: "A Foundational Paper for the Trustless Identity Layer",
-  author: "PCP Protocol Founder",
+  author: "Idiomark Founder",
   date: "February 2025",
   version: "0.1",
   status: "Draft",
@@ -38,7 +38,7 @@ const abstract = `As artificial intelligence systems increasingly learn from our
 
 Yet current privacy frameworks, designed for structured databases, are fundamentally unequipped to handle the "right to be forgotten" in neural networks. This paper introduces personality unlearning: the technical and legal framework for removing behavioral and biometric personality data from trained AI models.
 
-We present the PCP (Personal Control Protocol) architecture, a trustless identity layer that enables personality as sovereign, portable data while implementing a multi-tiered unlearning system ranging from immediate data deletion to certified model-level forgetting. We introduce the Forgettability Score—a metric for quantifying deletion thoroughness—and propose that the future of AI privacy belongs to systems that can prove they forgot...`
+We present the Idiomark (Personal Control Protocol) architecture, a trustless identity layer that enables personality as sovereign, portable data while implementing a multi-tiered unlearning system ranging from immediate data deletion to certified model-level forgetting. We introduce the Forgettability Score—a metric for quantifying deletion thoroughness—and propose that the future of AI privacy belongs to systems that can prove they forgot...`
 
 // Key concepts
 const concepts = [
@@ -135,17 +135,17 @@ export default function ResearchPaperPage() {
   const [emailInput, setEmailInput] = useState('')
   const [abstractExpanded, setAbstractExpanded] = useState(false)
 
-  const bibtex = `@article{pcp2025personality,
+  const bibtex = `@article{idiomark2025personality,
   title={Personality Unlearning: The Last Missing Piece of AI Privacy},
-  author={PCP Protocol Founder},
-  journal={PCP Research Papers},
+  author={Idiomark Founder},
+  journal={Idiomark Research Papers},
   year={2025},
   month={February},
   volume={1},
   number={1},
   pages={1--45},
-  url={https://pcp.protocol/research/personality-unlearning},
-  doi={10.1234/pcp.2025.001}
+  url={https://idiomark.protocol/research/personality-unlearning},
+  doi={10.1234/idiomark.2025.001}
 }`
 
   return (
@@ -421,7 +421,7 @@ export default function ResearchPaperPage() {
                     {paper.author}
                   </p>
                   <p className="text-sm text-foreground/60 mb-4">
-                    Founder, PCP Protocol
+                    Founder, Idiomark
                   </p>
                   <p className="text-sm text-muted-foreground/80 italic">
                     "Building the trustless identification layer of the universe. One forgotten personality at a time."
@@ -431,7 +431,7 @@ export default function ResearchPaperPage() {
                 {/* Social links */}
                 <div className="flex items-center gap-3">
                   <a
-                    href="https://github.com/pcp-protocol"
+                    href="https://github.com/idiomark/idiomarkengine"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full border border-border/30 flex items-center justify-center text-foreground/60 hover:text-primary hover:border-primary/50 transition-colors"
@@ -439,7 +439,7 @@ export default function ResearchPaperPage() {
                     <Github className="w-4 h-4" strokeWidth={1.5} />
                   </a>
                   <a
-                    href="https://twitter.com/pcp_protocol"
+                    href="https://twitter.com/idiomark_protocol"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full border border-border/30 flex items-center justify-center text-foreground/60 hover:text-primary hover:border-primary/50 transition-colors"
@@ -460,7 +460,7 @@ export default function ResearchPaperPage() {
               Stay <span className="text-primary">Updated</span>
             </h2>
             <p className="text-foreground/60 mb-8">
-              Get notified of paper updates, related research, and PCP protocol developments.
+              Get notified of paper updates, related research, and Idiomark protocol developments.
             </p>
 
             <form
@@ -501,7 +501,7 @@ export default function ResearchPaperPage() {
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
             >
               <ArrowRight className="w-4 h-4 rotate-180" strokeWidth={2} />
-              Back to PCP Protocol
+              Back to Idiomark
             </Link>
           </div>
         </section>

@@ -1,5 +1,5 @@
 // Simple PNG icon generator for development
-// Creates basic square PNG icons with PCP colors
+// Creates basic square PNG icons with Idiomark colors
 
 const sizes = [16, 32, 48, 128];
 

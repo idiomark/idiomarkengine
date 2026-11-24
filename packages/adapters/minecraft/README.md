@@ -1,6 +1,6 @@
 # Minecraft Adapter
 
-PCP adapter for extracting personality data from Minecraft server logs and player interactions.
+Idiomark adapter for extracting personality data from Minecraft server logs and player interactions.
 
 ## Features
 
@@ -14,13 +14,13 @@ PCP adapter for extracting personality data from Minecraft server logs and playe
 ## Installation
 
 ```bash
-npm install @pcp/adapter-minecraft
+npm install @idiomark/adapter-minecraft
 ```
 
 ## Usage
 
 ```typescript
-import { createMinecraftAdapter, fetchMinecraftLogs } from '@pcp/adapter-minecraft'
+import { createMinecraftAdapter, fetchMinecraftLogs } from '@idiomark/adapter-minecraft'
 
 // Basic usage
 const adapter = createMinecraftAdapter('./logs/latest.log', {
@@ -42,10 +42,10 @@ console.log(output.personalitySignals)
 
 ```bash
 # Extract from server logs
-pcp extract --minecraft --log-path ./logs/latest.log -o personality.json
+idiomark extract --minecraft --log-path ./logs/latest.log -o personality.json
 
 # With options
-pcp extract --minecraft \
+idiomark extract --minecraft \
   --log-path ./logs/latest.log \
   --player-filter PlayerName \
   --limit 1000 \

@@ -1,13 +1,13 @@
-# PCPD Cursor Integration
+# IdiomarkD Cursor Integration
 
-Inject PCPD (PCP for Developers) profiles into Cursor AI context for code generation matching developer style.
+Inject IdiomarkD (Idiomark for Developers) profiles into Cursor AI context for code generation matching developer style.
 
 ## Features
 
-- **Profile Loading**: Load PCPD profiles from file or environment variable
+- **Profile Loading**: Load IdiomarkD profiles from file or environment variable
 - **Prompt Injection**: Generate system prompts matching developer behavioral preferences
 - **Environment Detection**: Automatic Cursor environment detection
-- **Profile Validation**: Verify PCPD file structure before loading
+- **Profile Validation**: Verify IdiomarkD file structure before loading
 - **Active Profile Management**: Get current active profile
 
 ## Installation
@@ -21,23 +21,23 @@ npm install
 
 ### Environment Variable
 
-Set `PCPD_PROFILE` environment variable to your PCPD profile path:
+Set `IDIOMARKD_PROFILE` environment variable to your IdiomarkD profile path:
 
 ```bash
-export PCPD_PROFILE=/path/to/your/profile.pcpd.json
+export IDIOMARKD_PROFILE=/path/to/your/profile.idiomarkd.json
 cursor .
 ```
 
 ### Programmatic Usage
 
 ```typescript
-import { initCursorIntegration, createCursorIntegration } from '@pcp/cursor-integration'
+import { initCursorIntegration, createCursorIntegration } from '@idiomark/cursor-integration'
 
 // Initialize with environment-based profile
 const result = await initCursorIntegration()
 
 if (result.success) {
-  console.log('PCPD loaded successfully')
+  console.log('IdiomarkD loaded successfully')
 
   // Get active profile
   const integration = createCursorIntegration()
@@ -52,7 +52,7 @@ if (result.success) {
 
 ## Profile Structure
 
-PCPD profiles must have `profile_type: "developer"` and include:
+IdiomarkD profiles must have `profile_type: "developer"` and include:
 
 - **Behavioral Layer**: Cognitive style, code structure, naming, error handling, testing, code review
 - **AI Personality Layer** (optional): Voice, code generation, interaction preferences
@@ -79,7 +79,7 @@ The integration generates a system prompt that includes:
 
 ```json
 {
-  "pcp": "1.1.0",
+  "idiomark": "1.1.0",
   "profile_type": "developer",
   "metadata": {
     "identity": {

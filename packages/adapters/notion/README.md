@@ -1,6 +1,6 @@
-# @pcp/adapter-notion
+# @idiomark/adapter-notion
 
-Notion adapter for PCP (Personality Compute Protocol) extraction.
+Notion adapter for Idiomark (Personality Compute Protocol) extraction.
 
 ## Features
 
@@ -26,7 +26,7 @@ Notion adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 authentication with Notion API.
 
 ```typescript
-import { NotionAdapter } from '@pcp/adapter-notion'
+import { NotionAdapter } from '@idiomark/adapter-notion'
 
 const adapter = new NotionAdapter({
   accessToken: 'your-access-token'
@@ -120,4 +120,4 @@ MIT
 ## Links
 
 - [Notion API Documentation](https://developers.notion.com/)
-- [PCP Protocol Documentation](https://docs.pcp-protocol.dev)
+- [Idiomark Documentation](https://docs.idiomark.org)

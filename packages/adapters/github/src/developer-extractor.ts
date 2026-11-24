@@ -1,8 +1,8 @@
 /**
- * PCPD Developer Extractor for GitHub Adapter
+ * IdiomarkD Developer Extractor for GitHub Adapter
  *
  * Extends GitHub adapter to fetch code samples for behavioral analysis
- * for PCPD (PCP for Developers) profiles.
+ * for IdiomarkD (Idiomark for Developers) profiles.
  */
 
 import type { CodeSample } from '@idiomark/core'
@@ -612,7 +612,7 @@ export class DeveloperExtractor {
   ): Promise<{ ok: boolean; data?: T; status: number }> {
     const headers: Record<string, string> = {
       'Accept': 'application/vnd.github.v3+json',
-      'User-Agent': 'pcp-protocol-github-developer-extractor'
+      'User-Agent': 'idiomark-github-developer-extractor'
     }
 
     if (this.auth.token) {

@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-tiktok",
   "version": "1.0.0",
-  "description": "TikTok adapter for PCP extraction using web scraping",
+  "description": "TikTok adapter for Idiomark extraction using web scraping",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

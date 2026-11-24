@@ -1,8 +1,8 @@
 /**
- * Strava Adapter for PCP
+ * Strava Adapter for Idiomark
  *
  * Fetches user data, activities, routes, comments, and stats from Strava
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {

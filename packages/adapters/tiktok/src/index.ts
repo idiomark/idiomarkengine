@@ -1,8 +1,8 @@
 /**
- * TikTok Adapter for PCP
+ * TikTok Adapter for Idiomark
  *
  * Fetches videos, comments, likes, and profile info from TikTok using web scraping.
- * Extracts personality signals for PCP analysis.
+ * Extracts personality signals for Idiomark analysis.
  *
  * Note: TikTok does not provide a public API. This adapter uses web scraping
  * with proper headers and rate limiting to extract data from TikTok's web interface.
@@ -419,7 +419,7 @@ export class TikTokAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: TikTokFetchOptions = {}): Promise<TikTokAdapterOutput> {
     const content = await this.fetchData(options)

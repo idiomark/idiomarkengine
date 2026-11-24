@@ -1,8 +1,8 @@
 /**
- * Outlook/Microsoft 365 Adapter for PCP
+ * Outlook/Microsoft 365 Adapter for Idiomark
  *
  * Fetches emails, calendar events, contacts, and tasks from Microsoft 365
- * using Microsoft Graph API for personality analysis via the PCP protocol.
+ * using Microsoft Graph API for personality analysis via the Idiomark protocol.
  *
  * Microsoft Graph API Documentation: https://docs.microsoft.com/graph/api/
  * Authentication: OAuth 2.0 access token

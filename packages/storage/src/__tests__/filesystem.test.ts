@@ -1,5 +1,5 @@
 /**
- * PCP Storage Package - Filesystem Adapter Tests
+ * Idiomark Storage Package - Filesystem Adapter Tests
  *
  * Exercises the FilesystemAdapter against os.tmpdir()-based directories
  * (created and cleaned up per test).
@@ -17,7 +17,7 @@ import type { IdiomarkFile } from '../types'
 // ============================================================================
 
 // Fully valid IdiomarkFile per @idiomark/core's type contract
-function makePCPFile(id: string): IdiomarkFile {
+function makeIdiomarkFile(id: string): IdiomarkFile {
   return {
     id,
     idiomark: '1.0.0',
@@ -51,7 +51,7 @@ function makePCPFile(id: string): IdiomarkFile {
       domains: [{ name: 'technology', confidence: 0.9 }],
       values: [{ name: 'honesty', sentiment: 'positive', confidence: 0.9 }],
       knowledge: {
-        frequent_terms: ['pcp'],
+        frequent_terms: ['idiomark'],
         mentions: {},
         topics: { primary: ['protocols'] }
       }
@@ -68,7 +68,7 @@ describe('FilesystemAdapter', () => {
   let rootDir: string
 
   beforeEach(() => {
-    rootDir = mkdtempSync(join(tmpdir(), 'pcp-fs-adapter-'))
+    rootDir = mkdtempSync(join(tmpdir(), 'idiomark-fs-adapter-'))
     adapter = new FilesystemAdapter({ rootDir })
   })
 
@@ -78,7 +78,7 @@ describe('FilesystemAdapter', () => {
 
   describe('basic operations', () => {
     it('should write a file successfully', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
       const result = await adapter.write(file)
 
       // StorageResult contract (types.ts): { id, version, etag, createdAt, updatedAt }
@@ -91,14 +91,14 @@ describe('FilesystemAdapter', () => {
     })
 
     it('should write a file to disk as <id>.json', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
       await adapter.write(file)
 
-      expect(existsSync(join(rootDir, 'pcp_fs_test_123.json'))).toBe(true)
+      expect(existsSync(join(rootDir, 'idiomark_fs_test_123.json'))).toBe(true)
     })
 
     it('should round-trip write -> read', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
       await adapter.write(file)
 
       const read = await adapter.read(file.id)
@@ -109,12 +109,12 @@ describe('FilesystemAdapter', () => {
       expect(read?.personality.voice.tone.primary).toBe(file.personality.voice.tone.primary)
     })
 
-    it('should reject writing a file without id or pcp version', async () => {
-      const invalid = makePCPFile('pcp_fs_test_123')
+    it('should reject writing a file without id or idiomark version', async () => {
+      const invalid = makeIdiomarkFile('idiomark_fs_test_123')
       delete (invalid as Partial<IdiomarkFile>).idiomark
 
       await expect(adapter.write(invalid as IdiomarkFile)).rejects.toThrow(
-        'Invalid PCP file: missing id or pcp version'
+        'Invalid Idiomark file: missing id or idiomark version'
       )
     })
 
@@ -124,22 +124,22 @@ describe('FilesystemAdapter', () => {
       expect(file).toBeNull()
     })
 
-    it('should throw for a stored file with invalid PCP structure', async () => {
-      // Valid JSON, but not a PCP file
+    it('should throw for a stored file with invalid Idiomark structure', async () => {
+      // Valid JSON, but not a Idiomark file
       writeFileSync(join(rootDir, 'bad.json'), JSON.stringify({ foo: 'bar' }))
 
-      await expect(adapter.read('bad')).rejects.toThrow('Invalid PCP file structure')
+      await expect(adapter.read('bad')).rejects.toThrow('Invalid Idiomark file structure')
     })
 
     it('should delete a file successfully', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
       await adapter.write(file)
 
       const deleted = await adapter.delete(file.id)
 
       expect(deleted).toBe(true)
       expect(await adapter.exists(file.id)).toBe(false)
-      expect(existsSync(join(rootDir, 'pcp_fs_test_123.json'))).toBe(false)
+      expect(existsSync(join(rootDir, 'idiomark_fs_test_123.json'))).toBe(false)
     })
 
     it('should return false when deleting a non-existent file', async () => {
@@ -149,7 +149,7 @@ describe('FilesystemAdapter', () => {
     })
 
     it('should check file existence', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
 
       expect(await adapter.exists(file.id)).toBe(false)
 
@@ -161,7 +161,7 @@ describe('FilesystemAdapter', () => {
 
   describe('overwrite', () => {
     it('should overwrite an existing file with new content', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
       const first = await adapter.write(file)
 
       const updated = {
@@ -170,7 +170,7 @@ describe('FilesystemAdapter', () => {
           ...file.personality,
           knowledge: {
             ...file.personality.knowledge,
-            frequent_terms: ['pcp', 'updated']
+            frequent_terms: ['idiomark', 'updated']
           }
         }
       }
@@ -180,15 +180,15 @@ describe('FilesystemAdapter', () => {
       expect(second.etag).not.toBe(first.etag)
 
       const read = await adapter.read(file.id)
-      expect(read?.personality.knowledge.frequent_terms).toEqual(['pcp', 'updated'])
+      expect(read?.personality.knowledge.frequent_terms).toEqual(['idiomark', 'updated'])
     })
   })
 
   describe('list operations', () => {
     beforeEach(async () => {
-      await adapter.write(makePCPFile('pcp_fs_test_a'))
-      await adapter.write(makePCPFile('pcp_fs_test_b'))
-      await adapter.write(makePCPFile('pcp_fs_test_c'))
+      await adapter.write(makeIdiomarkFile('idiomark_fs_test_a'))
+      await adapter.write(makeIdiomarkFile('idiomark_fs_test_b'))
+      await adapter.write(makeIdiomarkFile('idiomark_fs_test_c'))
     })
 
     it('should list all files', async () => {
@@ -212,11 +212,11 @@ describe('FilesystemAdapter', () => {
     it('should sort by name ascending', async () => {
       const files = await adapter.list({ sortBy: 'name', sortOrder: 'asc' })
 
-      expect(files.map(f => f.id)).toEqual(['pcp_fs_test_a', 'pcp_fs_test_b', 'pcp_fs_test_c'])
+      expect(files.map(f => f.id)).toEqual(['idiomark_fs_test_a', 'idiomark_fs_test_b', 'idiomark_fs_test_c'])
     })
 
     it('should skip files that fail to parse', async () => {
-      // Valid JSON, but not a PCP file — must be skipped, not listed
+      // Valid JSON, but not a Idiomark file — must be skipped, not listed
       writeFileSync(join(rootDir, 'bad.json'), JSON.stringify({ foo: 'bar' }))
 
       const files = await adapter.list()
@@ -227,7 +227,7 @@ describe('FilesystemAdapter', () => {
 
   describe('etag and versions', () => {
     it('should return an etag for an existing file', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
       await adapter.write(file)
 
       const etag = await adapter.getETag(file.id)
@@ -243,7 +243,7 @@ describe('FilesystemAdapter', () => {
     })
 
     it('should return a single version for an existing file', async () => {
-      const file = makePCPFile('pcp_fs_test_123')
+      const file = makeIdiomarkFile('idiomark_fs_test_123')
       await adapter.write(file)
 
       const versions = await adapter.getVersions(file.id)
@@ -265,7 +265,7 @@ describe('FilesystemAdapter', () => {
 
   describe('health check', () => {
     it('should return healthy status with capacity for an existing root', async () => {
-      await adapter.write(makePCPFile('pcp_fs_test_123'))
+      await adapter.write(makeIdiomarkFile('idiomark_fs_test_123'))
 
       const health = await adapter.healthCheck()
 
@@ -289,7 +289,7 @@ describe('FilesystemAdapter', () => {
 
   describe('configuration', () => {
     it('should create the root directory when createDir is set', () => {
-      const nested = join(rootDir, 'nested', 'pcp')
+      const nested = join(rootDir, 'nested', 'idiomark')
       const created = new FilesystemAdapter({ rootDir: nested, createDir: true })
 
       expect(existsSync(nested)).toBe(true)
@@ -297,7 +297,7 @@ describe('FilesystemAdapter', () => {
       expect(created.type).toBe('local')
     })
 
-    it('should default the root directory to $HOME/.pcp', async () => {
+    it('should default the root directory to $HOME/.idiomark', async () => {
       const prevHome = process.env.HOME
       const prevUserProfile = process.env.USERPROFILE
       process.env.HOME = rootDir
@@ -305,9 +305,9 @@ describe('FilesystemAdapter', () => {
 
       try {
         const defaultAdapter = new FilesystemAdapter()
-        await defaultAdapter.write(makePCPFile('pcp_fs_default'))
+        await defaultAdapter.write(makeIdiomarkFile('idiomark_fs_default'))
 
-        expect(existsSync(join(rootDir, '.pcp', 'pcp_fs_default.json'))).toBe(true)
+        expect(existsSync(join(rootDir, '.idiomark', 'idiomark_fs_default.json'))).toBe(true)
       } finally {
         if (prevHome === undefined) delete process.env.HOME
         else process.env.HOME = prevHome

@@ -1,5 +1,5 @@
 /**
- * PCP Cabinet SDK Client
+ * Idiomark Cabinet SDK Client
  *
  * The main client for interacting with the Cabinet API.
  *
@@ -73,7 +73,7 @@ export class Cabinet {
 
   constructor(options: CabinetSDKOptions) {
     this.apiKey = options.apiKey
-    this.baseUrl = options.baseUrl ?? 'https://api.cabinet.pcpprotocol.com/v1'
+    this.baseUrl = options.baseUrl ?? 'https://api.cabinet.idiomarkprotocol.com/v1'
     this.timeout = options.timeout ?? 30000
     this.fetchFn = options.fetch ?? fetch
 

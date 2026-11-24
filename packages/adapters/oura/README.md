@@ -1,6 +1,6 @@
-# @pcp/adapter-oura
+# @idiomark/adapter-oura
 
-Oura Ring adapter for PCP (Personality Compute Protocol) extraction.
+Oura Ring adapter for Idiomark (Personality Compute Protocol) extraction.
 
 ## Features
 
@@ -29,7 +29,7 @@ Oura Ring adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 personal access token authentication with Oura API v3.
 
 ```typescript
-import { OuraAdapter } from '@pcp/adapter-oura'
+import { OuraAdapter } from '@idiomark/adapter-oura'
 
 const adapter = new OuraAdapter({
   accessToken: 'your-access-token'
@@ -112,4 +112,4 @@ MIT
 ## Links
 
 - [Oura API Documentation](https://cloud.ouraring.com/docs/authentication)
-- [PCP Protocol Documentation](https://docs.pcp-protocol.dev)
+- [Idiomark Documentation](https://docs.idiomark.org)

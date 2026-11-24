@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/versioning",
   "version": "1.0.0",
-  "description": "PCP Version History - Git-based file versioning with rollback",
+  "description": "Idiomark Version History - Git-based file versioning with rollback",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -60,12 +60,12 @@
     "dist"
   ],
   "keywords": [
-    "pcp",
+    "idiomark",
     "versioning",
     "git",
     "history",
     "rollback"
   ],
-  "author": "PCP Protocol",
+  "author": "Idiomark",
   "license": "MIT"
 }

@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-fitbit",
   "version": "1.0.0",
-  "description": "Fitbit adapter for PCP extraction",
+  "description": "Fitbit adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

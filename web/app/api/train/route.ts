@@ -2,7 +2,7 @@
  * POST /api/train
  *
  * Personality training endpoint that analyzes conversation messages
- * and returns updated PCP personality data with scientifically-backed traits.
+ * and returns updated Idiomark personality data with scientifically-backed traits.
  *
  * Based on research:
  * - Big Five (OCEAN) traits with linguistic markers
@@ -22,7 +22,7 @@ interface TrainMessage {
 
 interface TrainRequest {
   messages: TrainMessage[]
-  existingPersonality?: any // PCP personality object
+  existingPersonality?: any // Idiomark personality object
 }
 
 interface TrainResponse {

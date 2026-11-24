@@ -90,8 +90,8 @@ export default function SyncPage() {
       type: 'push',
       user: 'dev_master',
       timestamp: new Date(Date.now() - 120000).toISOString(),
-      description: 'pushed changes to personality-profile.pcp',
-      fileId: 'personality-profile.pcp'
+      description: 'pushed changes to personality-profile.idiomark',
+      fileId: 'personality-profile.idiomark'
     },
     {
       id: '3',
@@ -176,7 +176,7 @@ export default function SyncPage() {
         const descriptions: Record<ActivityItem['type'], string> = {
           join: 'joined the collaboration session',
           leave: 'left the collaboration session',
-          push: 'pushed changes to profile.pcp',
+          push: 'pushed changes to profile.idiomark',
           pull: 'pulled latest changes',
           presence_change: 'updated their presence status'
         }
@@ -187,7 +187,7 @@ export default function SyncPage() {
           user: users[Math.floor(Math.random() * users.length)],
           timestamp: new Date().toISOString(),
           description: descriptions[type],
-          fileId: (type === 'push' || type === 'pull') ? 'profile.pcp' : undefined
+          fileId: (type === 'push' || type === 'pull') ? 'profile.idiomark' : undefined
         }
 
         setActivities(prev => [newActivity, ...prev].slice(0, 20))
@@ -230,7 +230,7 @@ export default function SyncPage() {
       user: 'you',
       timestamp: new Date().toISOString(),
       description: 'pushed local changes to server',
-      fileId: 'local-profile.pcp'
+      fileId: 'local-profile.idiomark'
     }
     setActivities(prev => [newActivity, ...prev])
     setIsPushing(false)
@@ -374,7 +374,7 @@ export default function SyncPage() {
           </div>
 
           <p className="font-display text-lg text-muted-foreground max-w-2xl">
-            Real-time sync, presence awareness, and collaborative features for your PCP workflow.
+            Real-time sync, presence awareness, and collaborative features for your Idiomark workflow.
             Connect with the community and keep your profiles synchronized.
           </p>
         </section>

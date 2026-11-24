@@ -17,7 +17,7 @@ struct ExtractionWizardView: View {
     @State private var handles: [String: String] = [:]
     @State private var sampleSize: Int = 1000
     @State private var dateRange: Int = 90
-    @State private var filename = "personality.pcp"
+    @State private var filename = "personality.idiomark"
     @State private var isProcessing = false
     @State private var progress: Double = 0
 
@@ -51,7 +51,7 @@ struct ExtractionWizardView: View {
             .navigationBarHidden(true)
             .background(Color.clear)
         }
-        .background(PCPTheme.Colors.background)
+        .background(IdiomarkTheme.Colors.background)
         .task {
             await loadPlatforms()
         }
@@ -65,11 +65,11 @@ struct ExtractionWizardView: View {
                 HStack(spacing: 8) {
                     Text("EXTRACT")
                         .font(.system(size: 20, weight: .black))
-                        .foregroundStyle(PCPTheme.Colors.amber)
+                        .foregroundStyle(IdiomarkTheme.Colors.amber)
 
                     Text("MODULE")
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(PCPTheme.Colors.amber.opacity(0.7))
+                        .foregroundStyle(IdiomarkTheme.Colors.amber.opacity(0.7))
                 }
 
                 Text("Extract Your Digital Self")
@@ -90,13 +90,13 @@ struct ExtractionWizardView: View {
             Color.clear
 
             Circle()
-                .fill(PCPTheme.Colors.cyan.opacity(0.15))
+                .fill(IdiomarkTheme.Colors.cyan.opacity(0.15))
                 .frame(width: 200, height: 200)
                 .blur(radius: 80)
                 .position(x: -50, y: -100)
 
             Circle()
-                .fill(PCPTheme.Colors.amber.opacity(0.1))
+                .fill(IdiomarkTheme.Colors.amber.opacity(0.1))
                 .frame(width: 250, height: 250)
                 .blur(radius: 100)
                 .position(x: 150, y: 200)
@@ -125,11 +125,11 @@ struct ExtractionWizardView: View {
         VStack(spacing: 20) {
             Text("[ SELECT DATA SOURCES ]")
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(PCPTheme.Colors.amber)
+                .foregroundStyle(IdiomarkTheme.Colors.amber)
                 .tracking(2)
 
             Text("Choose platforms to extract personality from")
-                .pcpH3()
+                .idiomarkH3()
 
             LazyVGrid(columns: [
                 GridItem(.adaptive(minimum: 150, maximum: .infinity), spacing: 12),
@@ -161,19 +161,19 @@ struct ExtractionWizardView: View {
         VStack(spacing: 20) {
             Text("[ AUTHENTICATE PLATFORMS ]")
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(PCPTheme.Colors.amber)
+                .foregroundStyle(IdiomarkTheme.Colors.amber)
                 .tracking(2)
 
             VStack(spacing: 16) {
                 Text("Enter credentials for selected platforms")
-                    .pcpH3()
+                    .idiomarkH3()
 
                 Text("⚠️ Most platforms require OAuth. Bot tokens must be invited to your servers.")
                     .font(.system(size: 13))
-                    .foregroundStyle(PCPTheme.Colors.amber)
+                    .foregroundStyle(IdiomarkTheme.Colors.amber)
                     .multilineTextAlignment(.center)
                     .padding()
-                    .background(PCPTheme.Colors.amber.opacity(0.1))
+                    .background(IdiomarkTheme.Colors.amber.opacity(0.1))
                     .cornerRadius(8)
             }
 
@@ -196,7 +196,7 @@ struct ExtractionWizardView: View {
         VStack(spacing: 24) {
             Text("[ CONFIGURE EXTRACTION ]")
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(PCPTheme.Colors.amber)
+                .foregroundStyle(IdiomarkTheme.Colors.amber)
                 .tracking(2)
 
             // Sample Size
@@ -221,7 +221,7 @@ struct ExtractionWizardView: View {
             optionSection(
                 icon: "doc.fill",
                 title: "Output Filename",
-                description: "PCP FILE WILL BE SAVED AS"
+                description: "Idiomark FILE WILL BE SAVED AS"
             ) {
                 FilenameInput(filename: $filename)
             }
@@ -237,7 +237,7 @@ struct ExtractionWizardView: View {
         VStack(spacing: 32) {
             Text("[ EXTRACTING PERSONALITY ]")
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(PCPTheme.Colors.amber)
+                .foregroundStyle(IdiomarkTheme.Colors.amber)
                 .tracking(2)
 
             Spacer()
@@ -245,11 +245,11 @@ struct ExtractionWizardView: View {
             VStack(spacing: 24) {
                 ZStack {
                     Circle()
-                        .stroke(PCPTheme.Colors.border, lineWidth: 4)
+                        .stroke(IdiomarkTheme.Colors.border, lineWidth: 4)
                         .frame(width: 120, height: 120)
 
                     Circle()
-                        .fill(PCPTheme.Colors.primaryGradient)
+                        .fill(IdiomarkTheme.Colors.primaryGradient)
                         .frame(width: 120, height: 120)
                         .overlay {
                             Image(systemName: "brain.head.profile")
@@ -271,7 +271,7 @@ struct ExtractionWizardView: View {
                     if isProcessing {
                         Text("\(Int(progress))%")
                             .font(.system(size: 36, weight: .black))
-                            .foregroundStyle(PCPTheme.Colors.amber)
+                            .foregroundStyle(IdiomarkTheme.Colors.amber)
                             .monospacedDigit()
                     }
                 }
@@ -290,7 +290,7 @@ struct ExtractionWizardView: View {
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(.white)
                 }
-                .pcpPrimaryButton()
+                .idiomarkPrimaryButton()
                 .padding(.horizontal, 40)
             }
         }
@@ -303,7 +303,7 @@ struct ExtractionWizardView: View {
             Button(action: goBack) {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 20, weight: .semibold))
-                    .foregroundStyle(step == .platforms ? PCPTheme.Colors.textMuted : .white)
+                    .foregroundStyle(step == .platforms ? IdiomarkTheme.Colors.textMuted : .white)
             }
             .disabled(step == .platforms)
             .padding(.leading, 24)
@@ -320,7 +320,7 @@ struct ExtractionWizardView: View {
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
             }
-            .pcpPrimaryButton()
+            .idiomarkPrimaryButton()
             .padding(.trailing, 24)
             .disabled(!canGoForward)
         }
@@ -334,7 +334,7 @@ struct ExtractionWizardView: View {
         HStack(spacing: 8) {
             ForEach([WizardStep.platforms, .handles, .options, .processing], id: \.self) { stepValue in
                 Circle()
-                    .fill(stepValue == step ? PCPTheme.Colors.amber : Color.white.opacity(0.2))
+                    .fill(stepValue == step ? IdiomarkTheme.Colors.amber : Color.white.opacity(0.2))
                     .frame(width: 8, height: 8)
             }
         }
@@ -350,7 +350,7 @@ struct ExtractionWizardView: View {
             HStack(spacing: 12) {
                 Image(systemName: icon)
                     .font(.system(size: 24))
-                    .foregroundStyle(PCPTheme.Colors.cyan)
+                    .foregroundStyle(IdiomarkTheme.Colors.cyan)
                     .frame(width: 40)
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -360,14 +360,14 @@ struct ExtractionWizardView: View {
 
                     Text(description)
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(PCPTheme.Colors.textMuted)
+                        .foregroundStyle(IdiomarkTheme.Colors.textMuted)
                         .tracking(1.5)
                 }
 
                 Spacer()
             }
             .padding(16)
-            .background(PCPTheme.Colors.card)
+            .background(IdiomarkTheme.Colors.card)
             .cornerRadius(12)
 
             content
@@ -378,7 +378,7 @@ struct ExtractionWizardView: View {
         VStack(spacing: 12) {
             Text("[ EXTRACTION SUMMARY ]")
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(PCPTheme.Colors.amber)
+                .foregroundStyle(IdiomarkTheme.Colors.amber)
                 .tracking(2)
 
             VStack(spacing: 8) {
@@ -388,7 +388,7 @@ struct ExtractionWizardView: View {
                 summaryRow(label: "Output File", value: filename)
             }
             .padding()
-            .background(PCPTheme.Colors.backgroundSecondary)
+            .background(IdiomarkTheme.Colors.backgroundSecondary)
             .cornerRadius(12)
         }
     }
@@ -396,7 +396,7 @@ struct ExtractionWizardView: View {
     private func summaryRow(label: String, value: String) -> some View {
         HStack {
             Text(label)
-                .foregroundStyle(PCPTheme.Colors.textSecondary)
+                .foregroundStyle(IdiomarkTheme.Colors.textSecondary)
             Spacer()
             Text(value)
                 .foregroundStyle(.white)
@@ -417,11 +417,11 @@ struct ExtractionWizardView: View {
         VStack(spacing: 6) {
             Image(systemName: icon)
                 .font(.system(size: 20))
-                .foregroundStyle(isActive ? PCPTheme.Colors.amber : PCPTheme.Colors.textMuted)
+                .foregroundStyle(isActive ? IdiomarkTheme.Colors.amber : IdiomarkTheme.Colors.textMuted)
 
             Text(title)
                 .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(isActive ? PCPTheme.Colors.amber.opacity(0.8) : PCPTheme.Colors.textMuted)
+                .foregroundStyle(isActive ? IdiomarkTheme.Colors.amber.opacity(0.8) : IdiomarkTheme.Colors.textMuted)
         }
     }
 
@@ -522,8 +522,8 @@ struct PlatformCard: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 12)
-                .fill(isSelected ? PCPTheme.Colors.cyan.opacity(0.2) : Color.clear)
-                .stroke(isSelected ? PCPTheme.Colors.cyan : PCPTheme.Colors.border, lineWidth: isSelected ? 2 : 1)
+                .fill(isSelected ? IdiomarkTheme.Colors.cyan.opacity(0.2) : Color.clear)
+                .stroke(isSelected ? IdiomarkTheme.Colors.cyan : IdiomarkTheme.Colors.border, lineWidth: isSelected ? 2 : 1)
 
             VStack(spacing: 12) {
                 ZStack {
@@ -542,12 +542,12 @@ struct PlatformCard: View {
 
                 Text(platform.category.uppercased())
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(isSelected ? PCPTheme.Colors.cyan : PCPTheme.Colors.textMuted))
+                    .foregroundStyle(isSelected ? IdiomarkTheme.Colors.cyan : IdiomarkTheme.Colors.textMuted))
 
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 20))
-                        .foregroundStyle(PCPTheme.Colors.cyan)
+                        .foregroundStyle(IdiomarkTheme.Colors.cyan)
                 }
             }
             .padding(16)
@@ -590,10 +590,10 @@ struct HandleInputRow: View {
                 .foregroundStyle(.white)
 
             TextField("Handle", text: .constant(handle))
-                .pcpTextInputStyle()
+                .idiomarkTextInputStyle()
         }
         .padding(.vertical, 12)
-        .background(PCPTheme.Colors.backgroundSecondary)
+        .background(IdiomarkTheme.Colors.backgroundSecondary)
         .cornerRadius(12)
     }
 
@@ -626,15 +626,15 @@ struct SampleSizePicker: View {
                     VStack(spacing: 4) {
                         Text("\(option.0)")
                             .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(selected == option.0 ? .white : PCPTheme.Colors.textPrimary)
+                            .foregroundStyle(selected == option.0 ? .white : IdiomarkTheme.Colors.textPrimary)
 
                         Text(option.1)
                             .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(selected == option.0 ? PCPTheme.Colors.amber.opacity(0.8) : PCPTheme.Colors.textMuted)
+                            .foregroundStyle(selected == option.0 ? IdiomarkTheme.Colors.amber.opacity(0.8) : IdiomarkTheme.Colors.textMuted)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
-                    .background(selected == option.0 ? PCPTheme.Colors.cyan : Color.clear)
+                    .background(selected == option.0 ? IdiomarkTheme.Colors.cyan : Color.clear)
                     .cornerRadius(12)
                 }
                 .buttonStyle(.plain)
@@ -662,15 +662,15 @@ struct DateRangePicker: View {
                     VStack(spacing: 4) {
                         Text(option.1)
                             .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(selected == option.0 ? .white : PCPTheme.Colors.textPrimary)
+                            .foregroundStyle(selected == option.0 ? .white : IdiomarkTheme.Colors.textPrimary)
 
                         Text("\(option.0) Days")
                             .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(selected == option.0 ? PCPTheme.Colors.amber.opacity(0.8) : PCPTheme.Colors.textMuted)
+                            .foregroundStyle(selected == option.0 ? IdiomarkTheme.Colors.amber.opacity(0.8) : IdiomarkTheme.Colors.textMuted)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
-                    .background(selected == option.0 ? PCPTheme.Colors.cyan : Color.clear)
+                    .background(selected == option.0 ? IdiomarkTheme.Colors.cyan : Color.clear)
                     .cornerRadius(12)
                 }
                 .buttonStyle(.plain)
@@ -690,7 +690,7 @@ struct FilenameInput: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(PCPTheme.Colors.backgroundSecondary)
+            .background(IdiomarkTheme.Colors.backgroundSecondary)
             .cornerRadius(12)
     }
 }

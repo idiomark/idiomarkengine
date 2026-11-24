@@ -5,7 +5,7 @@ global:
   evaluation_interval: 15s
   external_labels:
     environment: 'test'
-    cluster: 'pcp-test'
+    cluster: 'idiomark-test'
 
 scrape_configs:
   # Prometheus itself
@@ -13,7 +13,7 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
-  # PCP Orchestrator
+  # Idiomark Orchestrator
   - job_name: 'orchestrator'
     static_configs:
       - targets: ['orchestrator:3001']

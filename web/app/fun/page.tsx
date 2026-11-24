@@ -145,7 +145,7 @@ function CollectionRoomContent() {
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `${profile.id}.${format === 'pcp' ? 'pcp.json' : format}`
+      a.download = `${profile.id}.${format === 'idiomark' ? 'idiomark.json' : format}`
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
@@ -218,8 +218,8 @@ function CollectionRoomContent() {
           <Link href="/fun-landing" className="group flex items-center gap-3">
             <div className="relative w-10 h-10">
               <Image
-                src="/brand/logos/pcp.bl.gld.png"
-                alt="PCP"
+                src="/brand/logos/idiomark.bl.gld.png"
+                alt="Idiomark"
                 fill
                 className="object-contain"
                 priority
@@ -359,7 +359,7 @@ function CollectionRoomContent() {
               </p>
             </div>
             <div className="flex items-center gap-6 text-xs text-[#8B8578]">
-              <Link href="/" className="hover:text-[#C9A86C] transition-colors">PCP Protocol</Link>
+              <Link href="/" className="hover:text-[#C9A86C] transition-colors">Idiomark</Link>
               <Link href="/fun-landing" className="hover:text-[#C9A86C] transition-colors">Gallery</Link>
               <Link href="/elements" className="hover:text-[#C9A86C] transition-colors">Ecosystem</Link>
             </div>

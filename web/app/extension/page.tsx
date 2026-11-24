@@ -125,7 +125,7 @@ export default function ExtensionPage() {
           </h1>
 
           <p className="text-muted-foreground max-w-xl mb-8 leading-relaxed">
-            The PCP browser extension injects your personality profile into ChatGPT,
+            The Idiomark browser extension injects your personality profile into ChatGPT,
             Claude, and Perplexity. Every AI you talk to instantly understands how
             you communicate.
           </p>
@@ -139,7 +139,7 @@ export default function ExtensionPage() {
               Install Extension
             </Link>
             <Link
-              href="https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/browser-extension"
+              href="https://github.com/idiomark/idiomarkengine/tree/main/packages/browser-extension"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:border-primary/50 font-mono text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -210,7 +210,7 @@ export default function ExtensionPage() {
                 <Step
                   number={1}
                   title="Load Your Profile"
-                  description="The extension reads your PCP profile from your PCP Cloud account or local file."
+                  description="The extension reads your Idiomark profile from your Idiomark Cloud account or local file."
                 />
                 <Step
                   number={2}
@@ -288,7 +288,7 @@ communication style.`}
               <FeatureHighlight
                 icon={<Zap className="w-4 h-4" strokeWidth={1.5} />}
                 title="Instant Updates"
-                description="Change your profile in PCP Cloud and the extension syncs automatically."
+                description="Change your profile in Idiomark Cloud and the extension syncs automatically."
               />
             </div>
           </div>
@@ -345,8 +345,8 @@ communication style.`}
                   <div className="p-3 bg-muted/20 border border-border/30">
                     <div className="text-muted-foreground/60 mb-2"># Clone and build</div>
                     <code className="block">git clone https://github.com</code>
-                    <code className="block">  /pcp-protocol/pcp-protocol.git</code>
-                    <code className="block mt-2">cd pcp-protocol</code>
+                    <code className="block">  /idiomark/idiomark.git</code>
+                    <code className="block mt-2">cd idiomark</code>
                     <code className="block">pnpm install</code>
                     <code className="block">pnpm -F @idiomark/browser-extension build</code>
                   </div>

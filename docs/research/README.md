@@ -1,6 +1,6 @@
-# PCP Research Index
+# Idiomark Research Index
 
-> Research specific to PCP Protocol project.
+> Research specific to Idiomark project.
 
 **Last Updated:** 2026-02-22
 
@@ -13,18 +13,18 @@
 | Personality Unlearning (Full Paper) | `personality-unlearning-full-paper.md` | In progress |
 | Personality Unlearning (Blog Post) | `personality-unlearning-blog-post.md` | Draft |
 | Personality Unlearning (Outline) | `personality-unlearning-paper-outline.md` | Detailed outline |
-| PCP Fluid Identity Thesis | `pcp-fluid-identity-thesis.md` | Concept paper |
-| PCP One Pager | `pcp-one-pager.md` | Summary |
+| Idiomark Fluid Identity Thesis | `idiomark-fluid-identity-thesis.md` | Concept paper |
+| Idiomark One Pager | `idiomark-one-pager.md` | Summary |
 | Paper Outline Template | `paper-outline.md` | Template |
 
-## PCP over Tor Research
+## Idiomark over Tor Research
 
 | File | Description |
 |------|-------------|
-| `pcp-over-tor.bib` | Bibliography |
-| `pcp-over-tor.csv` | Source data |
-| `pcp-over-tor-collection.json` | Research collection |
-| `pcp-over-tor-bibliography.md` | Formatted bibliography |
+| `idiomark-over-tor.bib` | Bibliography |
+| `idiomark-over-tor.csv` | Source data |
+| `idiomark-over-tor-collection.json` | Research collection |
+| `idiomark-over-tor-bibliography.md` | Formatted bibliography |
 
 ---
 
@@ -32,7 +32,7 @@
 
 **All research across all projects:** `claude.code.xyz/RESEARCH-INDEX.md`
 
-**All PCP documents (191 docs):** `../../CONTENT-INDEX.md`
+**All Idiomark documents (191 docs):** `../../CONTENT-INDEX.md`
 
 **Internal docs:** `../docs-internal/` (includes ADR, plans, brainstorming)
 
@@ -45,4 +45,4 @@
 3. Consider adding summary to `anything.xyz/30_KNOWLEDGE/Research/` for mobile access
 
 ---
-#pcp #research
+#idiomark #research

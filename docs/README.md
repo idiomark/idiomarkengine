@@ -1,6 +1,6 @@
-# PCP Protocol Documentation
+# Idiomark Documentation
 
-Welcome to the PCP (Portable Credentials Protocol) documentation. This index provides a complete guide to all documentation, design docs, research, and implementation plans.
+Welcome to the Idiomark (Portable Credentials Protocol) documentation. This index provides a complete guide to all documentation, design docs, research, and implementation plans.
 
 ---
 
@@ -22,7 +22,7 @@ Welcome to the PCP (Portable Credentials Protocol) documentation. This index pro
 ```
 docs/
 ├── README.md                          # This file - documentation index
-├── cli-reference.md                   # PCP CLI command reference
+├── cli-reference.md                   # Idiomark CLI command reference
 ├── plans/                            # Design and implementation plans
 │   ├── README.md                     # Plans overview
 │   ├── 2026-02-19-crystal-protocol.md
@@ -32,8 +32,8 @@ docs/
 ├── research/                         # Academic research and papers
 │   ├── sections/                     # Paper sections (§1-§9)
 │   ├── appendices/                   # Paper appendices (A-D)
-│   ├── pcp-over-tor.bib              # Bibliography
-│   └── pcp-over-tor.csv              # Research collection
+│   ├── idiomark-over-tor.bib              # Bibliography
+│   └── idiomark-over-tor.csv              # Research collection
 ├── papers/                           # Published papers
 │   ├── Contractor-One-Paper-*.md
 │   ├── DIU-CSO-*.md
@@ -42,9 +42,9 @@ docs/
 ├── internal/                         # Internal documentation
 │   ├── research/
 │   └── brainstorm/
-├── whitepaper/                       # PCP whitepaper
-├── pcpd/                            # PCP Daemon documentation
-├── pcpg/                            # PCP Governance documentation
+├── whitepaper/                       # Idiomark whitepaper
+├── idiomarkd/                            # Idiomark Daemon documentation
+├── idiomarkg/                            # Idiomark Governance documentation
 ├── auth/                            # Authentication docs
 ├── cloud/                           # Cloud deployment docs
 ├── security/                        # Security documentation
@@ -57,7 +57,7 @@ docs/
 
 ### 1. Crystal Protocol (Economic Layer)
 
-The Crystal Protocol is a "Proof of Contribution" economic layer for the PCP ecosystem.
+The Crystal Protocol is a "Proof of Contribution" economic layer for the Idiomark ecosystem.
 
 | Document | Description | Status |
 |----------|-------------|--------|
@@ -99,9 +99,9 @@ Interactive demo page showcasing:
 
 ### 2. Research Papers
 
-#### PCP over Tor
+#### Idiomark over Tor
 
-**Title**: "PCP over Tor: Privacy-Preserving Identity Verification Through Anonymous Credentials, Network Privacy, Access Pattern Privacy, and Content Privacy"
+**Title**: "Idiomark over Tor: Privacy-Preserving Identity Verification Through Anonymous Credentials, Network Privacy, Access Pattern Privacy, and Content Privacy"
 
 | Section | File | Description | Status |
 |---------|------|-------------|--------|
@@ -132,7 +132,7 @@ Interactive demo page showcasing:
 
 ### 3. CLI Tools
 
-The PCP CLI provides command-line tools for managing PCP files and personalities.
+The Idiomark CLI provides command-line tools for managing Idiomark files and personalities.
 
 | Document | Description | Status |
 |----------|-------------|--------|
@@ -141,12 +141,12 @@ The PCP CLI provides command-line tools for managing PCP files and personalities
 | [CLI Superpowers](plans/2026-02-21-cli-superpowers.md) | Implementation plan | ✅ Complete |
 
 **Available Commands**:
-- `pcp init` - Initialize a new PCP file
-- `pcp validate` - Validate PCP file structure
-- `pcp merge` - Merge multiple PCP files
-- `pcp diff` - Compare PCP files
-- `pcp doctor` - Health check for PCP files
-- `pcp extract` - Extract personality from text
+- `idiomark init` - Initialize a new Idiomark file
+- `idiomark validate` - Validate Idiomark file structure
+- `idiomark merge` - Merge multiple Idiomark files
+- `idiomark diff` - Compare Idiomark files
+- `idiomark doctor` - Health check for Idiomark files
+- `idiomark extract` - Extract personality from text
 
 ---
 
@@ -192,7 +192,7 @@ Visual documentation for:
 - ✅ Design documentation
 
 ### Research
-- ✅ Complete PCP over Tor paper (§1-§9)
+- ✅ Complete Idiomark over Tor paper (§1-§9)
 - ✅ 3 contractor verification papers
 - ✅ Research collection (39 papers)
 
@@ -214,8 +214,8 @@ Visual documentation for:
 ### For Researchers
 
 1. **Start with the paper sections** ([`docs/research/sections/`](research/sections/))
-2. **Review the bibliography** ([`pcp-over-tor.bib`](research/pcp-over-tor.bib))
-3. **Explore the research collection** ([`pcp-over-tor.csv`](research/pcp-over-tor.csv))
+2. **Review the bibliography** ([`idiomark-over-tor.bib`](research/idiomark-over-tor.bib))
+3. **Explore the research collection** ([`idiomark-over-tor.csv`](research/idiomark-over-tor.csv))
 
 ### For Contributors
 
@@ -249,4 +249,4 @@ When adding new documentation:
 
 **Last Updated**: 2026-02-21
 
-**Maintained By**: PCP Protocol Team
+**Maintained By**: Idiomark Team

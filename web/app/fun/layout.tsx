@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Fun - PCP Protocol',
+  title: 'Fun - Idiomark',
   description: 'Vibe code personalities from public data. Build. Play. Export anywhere.',
   icons: {
     icon: '/brand/fu-logo.svg',

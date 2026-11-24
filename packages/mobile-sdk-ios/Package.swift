@@ -4,7 +4,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "PCP",
+    name: "Idiomark",
     platforms: [
         .iOS(.v15),
         .macOS(.v12)
@@ -12,13 +12,13 @@ let package = Package(
     products: [
         // SDK Library
         .library(
-            name: "PCPSDK",
-            targets: ["PCPSDK"]
+            name: "IdiomarkSDK",
+            targets: ["IdiomarkSDK"]
         ),
         // App (for development/testing)
         .executable(
-            name: "PCPApp",
-            targets: ["PCPApp"]
+            name: "IdiomarkApp",
+            targets: ["IdiomarkApp"]
         )
     ],
     dependencies: [
@@ -31,7 +31,7 @@ let package = Package(
     targets: [
         // Core SDK
         .target(
-            name: "PCPSDK",
+            name: "IdiomarkSDK",
             dependencies: [],
             path: "Sources",
             resources: [.process("Resources")]
@@ -39,41 +39,41 @@ let package = Package(
         // Design System (depends on SDK for types)
         .target(
             name: "DesignSystem",
-            dependencies: ["PCPSDK"],
+            dependencies: ["IdiomarkSDK"],
             path: "DesignSystem"
         ),
         // Demo App
         .target(
-            name: "PCPApp",
-            dependencies: ["PCPSDK", "DesignSystem"],
+            name: "IdiomarkApp",
+            dependencies: ["IdiomarkSDK", "DesignSystem"],
             path: "App"
         ),
         // Extensions
         .target(
-            name: "PCPWidget",
-            dependencies: ["PCPSDK", "DesignSystem"],
+            name: "IdiomarkWidget",
+            dependencies: ["IdiomarkSDK", "DesignSystem"],
             path: "Extensions/Widget"
         ),
         .target(
-            name: "PCPLiveActivity",
-            dependencies: ["PCPSDK", "DesignSystem"],
+            name: "IdiomarkLiveActivity",
+            dependencies: ["IdiomarkSDK", "DesignSystem"],
             path: "Extensions/LiveActivity"
         ),
         .target(
-            name: "PCPAppClip",
-            dependencies: ["PCPSDK", "DesignSystem"],
+            name: "IdiomarkAppClip",
+            dependencies: ["IdiomarkSDK", "DesignSystem"],
             path: "Extensions/AppClip"
         ),
         // Features
         .target(
             name: "ViralSharing",
-            dependencies: ["PCPSDK", "DesignSystem"],
+            dependencies: ["IdiomarkSDK", "DesignSystem"],
             path: "Features/ViralSharing"
         ),
         // Tests
         .testTarget(
-            name: "PCPSDKTests",
-            dependencies: ["PCPSDK"],
+            name: "IdiomarkSDKTests",
+            dependencies: ["IdiomarkSDK"],
             path: "Tests"
         )
     ]

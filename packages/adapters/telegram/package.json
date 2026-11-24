@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-telegram",
   "version": "1.0.0",
-  "description": "Telegram adapter for PCP extraction",
+  "description": "Telegram adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

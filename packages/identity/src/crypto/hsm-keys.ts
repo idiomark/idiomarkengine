@@ -1,5 +1,5 @@
 /**
- * PCP Identity - HSM-backed Key Management
+ * Idiomark Identity - HSM-backed Key Management
  *
  * Provides cryptographic operations backed by Hardware Security Modules.
  * Use this for production deployments requiring FIPS compliance or
@@ -59,7 +59,7 @@ export interface HSMConfig {
 // ============================================================================
 
 /**
- * HSM-backed identity provider for PCP Protocol
+ * HSM-backed identity provider for Idiomark
  *
  * @example
  * ```typescript
@@ -203,10 +203,10 @@ export class HSMIdentityProvider {
   }
 
   /**
-   * Sign a PCP file (canonicalized JSON)
+   * Sign a Idiomark file (canonicalized JSON)
    */
-  async signPCPFile(pcpFile: unknown, key: HSMKeyPair): Promise<HSMSigningResult> {
-    const canonical = canonicalizeJSON(pcpFile)
+  async signIdiomarkFile(idiomarkFile: unknown, key: HSMKeyPair): Promise<HSMSigningResult> {
+    const canonical = canonicalizeJSON(idiomarkFile)
     return this.sign(key, canonical)
   }
 
@@ -269,7 +269,7 @@ export class HSMIdentityProvider {
   generateDID(publicKeyHex: string): string {
     const publicKeyBytes = hexToBytes(publicKeyHex)
     const keyId = bytesToHex(sha256(publicKeyBytes)).substring(0, 16)
-    return `did:pcp:${keyId}`
+    return `did:idiomark:${keyId}`
   }
 
   /**
@@ -294,9 +294,9 @@ export class HSMIdentityProvider {
       assertionMethod: [keyId],
       service: [
         {
-          id: `${key.did}#pcp-identity`,
-          type: 'PCPIdentityService',
-          serviceEndpoint: `https://api.pcp.protocol/identity/${key.keyRef.id.substring(0, 8)}`
+          id: `${key.did}#idiomark-identity`,
+          type: 'IdiomarkIdentityService',
+          serviceEndpoint: `https://api.idiomark.protocol/identity/${key.keyRef.id.substring(0, 8)}`
         }
       ]
     }

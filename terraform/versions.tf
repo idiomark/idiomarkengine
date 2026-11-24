@@ -1,7 +1,7 @@
 /**
- * PCP Protocol - Terraform Provider Versions
+ * Idiomark - Terraform Provider Versions
  *
- * This file defines the required provider versions for the PCP Protocol
+ * This file defines the required provider versions for the Idiomark
  * infrastructure. We use strict version constraints to ensure reproducible
  * deployments across environments.
  *
@@ -55,11 +55,11 @@ terraform {
   # Backend configuration for state management
   # Uncomment and configure for production:
   # backend "s3" {
-  #   bucket         = "pcp-protocol-terraform-state"
+  #   bucket         = "idiomark-terraform-state"
   #   key            = "terraform.tfstate"
   #   region         = "us-east-1"
   #   encrypt        = true
-  #   dynamodb_table = "pcp-protocol-terraform-locks"
+  #   dynamodb_table = "idiomark-terraform-locks"
   # }
 }
 

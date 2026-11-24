@@ -1,8 +1,8 @@
 /**
- * PCP Protocol - AWS KMS Configuration
+ * Idiomark - AWS KMS Configuration
  *
  * This file defines the AWS Key Management Service (KMS) configuration for
- * the PCP Protocol. KMS provides HSM-backed encryption for:
+ * the Idiomark. KMS provides HSM-backed encryption for:
  * - S3 bucket encryption (profile data at rest)
  * - RDS encryption (database at rest)
  * - ECS secrets encryption (environment variables)
@@ -11,7 +11,7 @@
  * Key Hierarchy:
  * ┌─────────────────────────────────────────────────────────────┐
  * │                    Primary KMS Key                          │
- * │              (pcp-protocol-primary-key)                     │
+ * │              (idiomark-primary-key)                     │
  * │                     ┌───────┐                               │
  * │                     │  KMS  │                               │
  * │                     │  Key  │                               │
@@ -35,9 +35,9 @@ resource "random_id" "kms" {
   byte_length = 4
 }
 
-# Primary KMS key for all PCP Protocol encryption
+# Primary KMS key for all Idiomark encryption
 resource "aws_kms_key" "primary" {
-  description             = "Primary encryption key for PCP Protocol - ${var.environment}"
+  description             = "Primary encryption key for Idiomark - ${var.environment}"
   deletion_window_in_days = var.kms_key_deletion_window
   enable_key_rotation     = true
   is_enabled              = true
@@ -147,7 +147,7 @@ resource "aws_kms_alias" "primary" {
 
 # Dedicated key for S3 profile data encryption
 resource "aws_kms_key" "s3_profiles" {
-  description             = "Encryption key for PCP Profile storage - ${var.environment}"
+  description             = "Encryption key for Idiomark Profile storage - ${var.environment}"
   deletion_window_in_days = var.kms_key_deletion_window
   enable_key_rotation     = true
 
@@ -327,7 +327,7 @@ resource "random_password" "rds" {
 # Store RDS credentials in Secrets Manager
 resource "aws_secretsmanager_secret" "rds_credentials" {
   name                    = "${local.resource_prefix}/rds-credentials"
-  description             = "RDS PostgreSQL credentials for PCP Protocol"
+  description             = "RDS PostgreSQL credentials for Idiomark"
   kms_key_id              = aws_kms_key.secrets.key_id
   recovery_window_in_days = local.is_production ? 30 : 7
 
@@ -355,7 +355,7 @@ resource "random_password" "jwt_secret" {
 
 resource "aws_secretsmanager_secret" "jwt" {
   name                    = "${local.resource_prefix}/jwt-secret"
-  description             = "JWT signing secret for PCP API"
+  description             = "JWT signing secret for Idiomark API"
   kms_key_id              = aws_kms_key.secrets.key_id
   recovery_window_in_days = local.is_production ? 30 : 7
 

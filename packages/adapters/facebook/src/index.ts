@@ -1,5 +1,5 @@
 /**
- * Facebook Adapter for PCP
+ * Facebook Adapter for Idiomark
  *
  * Fetches content from Facebook via Graph API
  */

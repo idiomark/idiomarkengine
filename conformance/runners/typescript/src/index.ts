@@ -1,13 +1,13 @@
 /**
- * PCP Conformance Test Runner
- * Reference implementation for validating PCP Protocol implementations
+ * Idiomark Conformance Test Runner
+ * Reference implementation for validating Idiomark implementations
  */
 
 import path from 'path'
 import { fileURLToPath } from 'url'
 import fs from 'fs'
 import type { ValidationResult, ValidationError } from './validator.js'
-import { validatePcp, detectVersion, getSchemaPath } from './validator.js'
+import { validateIdiomark, detectVersion, getSchemaPath } from './validator.js'
 import { loadVectors, type TestVector, type LoadOptions } from './loader.js'
 import {
   formatReport,
@@ -22,7 +22,7 @@ export type { TestVector, LoadOptions }
 export type { TestResult, RunResult, ReportOptions }
 
 // Re-export functions
-export { validatePcp, detectVersion, getSchemaPath }
+export { validateIdiomark, detectVersion, getSchemaPath }
 export { loadVectors }
 export { formatReport }
 
@@ -72,7 +72,7 @@ export async function runConformance(options: RunOptions = {}): Promise<RunResul
       const schemaPath = getSchemaPath(version || '1', basePath)
 
       // Validate
-      const result = await validatePcp(vector.input as Record<string, unknown>, schemaPath)
+      const result = await validateIdiomark(vector.input as Record<string, unknown>, schemaPath)
       const duration = Date.now() - testStart
 
       // Check if result matches expected
@@ -140,7 +140,7 @@ export async function runConformance(options: RunOptions = {}): Promise<RunResul
 }
 
 /**
- * Find the base path for the PCP Protocol repository
+ * Find the base path for the Idiomark repository
  */
 function findBasePath(): string {
   // When running from the package, go up to find the repo root
@@ -148,7 +148,7 @@ function findBasePath(): string {
   const possibleBase = path.resolve(currentDir, '..', '..', '..', '..')
 
   // Check if we're in the repo structure
-  if (fs.existsSync(path.join(possibleBase, 'spec', 'v1', 'pcp.schema.json'))) {
+  if (fs.existsSync(path.join(possibleBase, 'spec', 'v1', 'idiomark.schema.json'))) {
     return possibleBase
   }
 
@@ -157,7 +157,7 @@ function findBasePath(): string {
 }
 
 /**
- * Validate a single PCP file
+ * Validate a single Idiomark file
  */
 export async function validateFile(
   filePath: string,
@@ -171,5 +171,5 @@ export async function validateFile(
   const version = detectVersion(data)
   const schemaPath = getSchemaPath(version || '1', base)
 
-  return validatePcp(data, schemaPath)
+  return validateIdiomark(data, schemaPath)
 }

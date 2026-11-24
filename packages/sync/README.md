@@ -1,6 +1,6 @@
-# @pcp/sync
+# @idiomark/sync
 
-Real-time synchronization service using WebSockets for PCP files.
+Real-time synchronization service using WebSockets for Idiomark files.
 
 ## Features
 
@@ -14,7 +14,7 @@ Real-time synchronization service using WebSockets for PCP files.
 ## Installation
 
 ```bash
-pnpm add @pcp/sync
+pnpm add @idiomark/sync
 ```
 
 ## Quick Start
@@ -22,7 +22,7 @@ pnpm add @pcp/sync
 ### Server
 
 ```typescript
-import { SyncServer } from '@pcp/sync'
+import { SyncServer } from '@idiomark/sync'
 
 const server = new SyncServer({
   port: 8080,
@@ -48,10 +48,10 @@ server.on('file:created', (data) => {
 ### Client
 
 ```typescript
-import { SyncClient } from '@pcp/sync'
+import { SyncClient } from '@idiomark/sync'
 
 const client = new SyncClient({
-  url: 'wss://api.pcp.protocol/sync',
+  url: 'wss://api.idiomark.protocol/sync',
   token: userToken,
   reconnect: true,
   heartbeatInterval: 30000
@@ -61,7 +61,7 @@ const client = new SyncClient({
 await client.connect()
 
 // Subscribe to file updates
-await client.subscribe('pcp:file-id')
+await client.subscribe('idiomark:file-id')
 
 // Listen for events
 client.on('file:updated', (data) => {
@@ -79,7 +79,7 @@ client.on('sync:completed', (data) => {
 Manage bidirectional sync between local and remote state.
 
 ```typescript
-import { SyncOrchestrator } from '@pcp/sync'
+import { SyncOrchestrator } from '@idiomark/sync'
 
 const orchestrator = new SyncOrchestrator(storage, {
   maxRetries: 3,
@@ -106,7 +106,7 @@ console.log(state.status) // 'synced' | 'behind' | 'ahead' | 'conflict'
 Efficient diff detection and verification for large file sets.
 
 ```typescript
-import { MerkleTreeBuilder } from '@pcp/sync'
+import { MerkleTreeBuilder } from '@idiomark/sync'
 
 const builder = new MerkleTreeBuilder()
 
@@ -136,7 +136,7 @@ console.log(isValid) // true
 Flow control for managing high-throughput scenarios.
 
 ```typescript
-import { BackpressureHandler } from '@pcp/sync'
+import { BackpressureHandler } from '@idiomark/sync'
 
 const handler = new BackpressureHandler({
   maxQueueSize: 100,
@@ -167,7 +167,7 @@ console.log(stats)
 Queue operations while offline and retry on reconnect.
 
 ```typescript
-import { OfflineQueue } from '@pcp/sync'
+import { OfflineQueue } from '@idiomark/sync'
 
 const queue = new OfflineQueue()
 await queue.initialize()
@@ -208,14 +208,14 @@ console.log(stats)
 Validate WebSocket messages with Zod schemas.
 
 ```typescript
-import { SyncProtocolValidator } from '@pcp/sync'
+import { SyncProtocolValidator } from '@idiomark/sync'
 
 const validator = new SyncProtocolValidator()
 
 // Validate client event
 const clientResult = validator.validateClientEvent({
   type: 'subscribe',
-  channels: ['pcp:file1', 'presence:user1'],
+  channels: ['idiomark:file1', 'presence:user1'],
   timestamp: Date.now()
 })
 
@@ -227,7 +227,7 @@ if (!clientResult.valid) {
 const serverResult = validator.validateServerEvent({
   type: 'file:updated',
   fileId: 'file1',
-  file: { /* PCPFile */ },
+  file: { /* IdiomarkFile */ },
   timestamp: Date.now()
 })
 ```
@@ -240,7 +240,7 @@ const serverResult = validator.validateServerEvent({
 // Subscribe to channels
 {
   type: 'subscribe',
-  channels: ['pcp:file-id', 'presence:user-id'],
+  channels: ['idiomark:file-id', 'presence:user-id'],
   timestamp: 1234567890
 }
 
@@ -267,7 +267,7 @@ const serverResult = validator.validateServerEvent({
 {
   type: 'file:created',
   payload: {
-    file: { /* PCPFile */ },
+    file: { /* IdiomarkFile */ },
     change: 'created'
   },
   timestamp: 1234567890
@@ -277,7 +277,7 @@ const serverResult = validator.validateServerEvent({
 {
   type: 'file:updated',
   payload: {
-    file: { /* PCPFile */ },
+    file: { /* IdiomarkFile */ },
     change: 'updated'
   },
   timestamp: 1234567890
@@ -287,7 +287,7 @@ const serverResult = validator.validateServerEvent({
 {
   type: 'sync:push',
   payload: {
-    files: [{ /* PCPFile */ }],
+    files: [{ /* IdiomarkFile */ }],
     deleted: ['file-id'],
     diff: {
       changes: [
@@ -315,7 +315,7 @@ const serverResult = validator.validateServerEvent({
 
 | Channel Pattern | Description | Example |
 |----------------|-------------|---------|
-| `pcp:{fileId}` | Updates for a specific file | `pcp:user_123` |
+| `idiomark:{fileId}` | Updates for a specific file | `idiomark:user_123` |
 | `user:{userId}` | Updates for all user's files | `user:alice` |
 | `presence:{userId}` | User presence updates | `presence:bob` |
 | `sync:global` | Global sync events | `sync:global` |

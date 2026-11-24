@@ -1,6 +1,6 @@
-# @pcp/adapter-slack
+# @idiomark/adapter-slack
 
-Slack adapter for PCP extraction - Complete implementation with Web API integration.
+Slack adapter for Idiomark extraction - Complete implementation with Web API integration.
 
 ## Features
 
@@ -47,7 +47,7 @@ Implements Slack's tier-based rate limiting:
 ## Usage
 
 ```typescript
-import { SlackAdapter } from '@pcp/adapter-slack'
+import { SlackAdapter } from '@idiomark/adapter-slack'
 
 const adapter = new SlackAdapter({
   botToken: process.env.SLACK_BOT_TOKEN

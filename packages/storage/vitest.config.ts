@@ -1,5 +1,5 @@
 /**
- * PCP Storage Package - Vitest Configuration
+ * Idiomark Storage Package - Vitest Configuration
  */
 
 import { defineConfig } from 'vitest/config'

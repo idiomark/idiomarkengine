@@ -51,7 +51,7 @@ const historicalPrecedent = [
   { industry: 'Social', incumbent: 'Facebook walled garden', solution: 'ActivityPub', outcome: 'Growing alternative' },
   { industry: 'Messaging', incumbent: 'Carrier lock-in', solution: 'WhatsApp/Signal', outcome: 'Carriers lost' },
   { industry: 'Maps', incumbent: 'Garmin/TomTom paid', solution: 'Google/OSM free', outcome: 'Paid died' },
-  { industry: 'AI Personality', incumbent: 'OpenAI/Character.AI', solution: 'PCP', outcome: '???' },
+  { industry: 'AI Personality', incumbent: 'OpenAI/Character.AI', solution: 'Idiomark', outcome: '???' },
 ]
 
 export default function StrategyPage() {
@@ -73,7 +73,7 @@ export default function StrategyPage() {
               <span className="font-mono text-xs text-muted-foreground/50">2026-02-18</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-display font-light text-foreground mb-6">
-              Why PCP Wins
+              Why Idiomark Wins
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
               Incumbents can&apos;t build this. Only an independent protocol can be the identity layer.
@@ -166,7 +166,7 @@ export default function StrategyPage() {
               </div>
               <div className="mt-6 pt-6 border-t border-amber-600/20">
                 <p className="text-sm text-muted-foreground">
-                  <span className="text-foreground font-medium">With PCP:</span> User exports personality → finds alternative → relationship continues.
+                  <span className="text-foreground font-medium">With Idiomark:</span> User exports personality → finds alternative → relationship continues.
                 </p>
               </div>
             </div>
@@ -238,7 +238,7 @@ export default function StrategyPage() {
                 Every AI personality company is building walled gardens. They can&apos;t build bridges — it would undermine their business.
               </p>
               <p className="text-lg text-muted-foreground mt-4">
-                PCP is the only organization that can and will build the identity layer for AI.
+                Idiomark is the only organization that can and will build the identity layer for AI.
               </p>
             </div>
           </section>

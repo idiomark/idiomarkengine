@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-vrchat",
   "version": "1.0.0",
-  "description": "VRChat adapter for PCP - extracts personality from profiles, worlds, and chat",
+  "description": "VRChat adapter for Idiomark - extracts personality from profiles, worlds, and chat",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -30,7 +30,7 @@
     "eslint": "^9.18.0"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "adapter",
     "vrchat",
     "vr",
@@ -38,11 +38,11 @@
     "personality",
     "extraction"
   ],
-  "author": "PCP Team",
+  "author": "Idiomark Team",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "url": "https://github.com/idiomark/idiomarkengine.git",
     "directory": "packages/adapters/vrchat"
   }
 }

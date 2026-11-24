@@ -231,7 +231,7 @@ export class AnonymousSessionManager {
    */
   private hashIP(ip: string): string {
     return createHash('sha256')
-      .update(ip + process.env.IP_HASH_SALT || 'pcp-default-salt')
+      .update(ip + process.env.IP_HASH_SALT || 'idiomark-default-salt')
       .digest('hex')
       .substring(0, 16)
   }

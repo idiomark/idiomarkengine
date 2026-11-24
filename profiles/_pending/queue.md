@@ -1,4 +1,4 @@
-# PCP Profile Research Queue
+# Idiomark Profile Research Queue
 
 > Target: 500 profiles by launch
 > Current: 1/500 (0.2%)

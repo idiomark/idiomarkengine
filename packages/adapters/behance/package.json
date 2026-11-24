@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-behance",
   "version": "1.0.0",
-  "description": "Behance adapter for PCP extraction using web scraping",
+  "description": "Behance adapter for Idiomark extraction using web scraping",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

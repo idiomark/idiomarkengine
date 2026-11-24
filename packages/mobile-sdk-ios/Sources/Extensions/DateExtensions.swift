@@ -1,5 +1,5 @@
 /**
- * Date Extensions for PCP SDK
+ * Date Extensions for Idiomark SDK
  *
  * Utility extensions for date processing and formatting
  */

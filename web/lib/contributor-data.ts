@@ -1,5 +1,5 @@
 // ============================================================================
-// Unified PCP Pioneer Data System
+// Unified Idiomark Pioneer Data System
 // ============================================================================
 // Single source of truth for all contributor/badge/scoring data
 //
@@ -436,7 +436,7 @@ function getMockRegistry(): RegistryData {
         name: 'GitHub',
         author: 'an0n',
         status: 'stable',
-        repository: 'https://github.com/pcp-protocol/pcp-protocol',
+        repository: 'https://github.com/idiomark/idiomarkengine',
         createdAt: '2024-01-15T00:00:00Z',
       },
       {
@@ -451,7 +451,7 @@ function getMockRegistry(): RegistryData {
         id: 'reddit',
         platform: 'reddit',
         name: 'Reddit',
-        author: 'pcp_builder',
+        author: 'idiomark_builder',
         status: 'beta',
         createdAt: '2024-01-20T00:00:00Z',
       },

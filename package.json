@@ -5,7 +5,7 @@
   "private": true,
   "workspaces": [
     "packages/*",
-    "packages/pcpd-api",
+    "packages/idiomarkd-api",
     "packages/community-forum/*"
   ],
   "scripts": {
@@ -18,10 +18,10 @@
     "clean": "turbo run clean && rm -rf node_modules",
     "cli": "node packages/cli/dist/index.js",
     "link": "pnpm --filter @idiomark/cli link --global",
-    "pcp": "node packages/cli/dist/index.js"
+    "idiomark": "node packages/cli/dist/index.js"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "personality",
     "ai",
     "protocol",
@@ -29,7 +29,7 @@
     "llm",
     "prompt-engineering"
   ],
-  "author": "PCP Protocol Contributors",
+  "author": "Idiomark Contributors",
   "license": "BUSL-1.1",
   "packageManager": "pnpm@10.17.0",
   "devDependencies": {
@@ -48,12 +48,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcp-protocol/pcp-protocol.git"
+    "url": "https://github.com/idiomark/idiomarkengine.git"
   },
   "bugs": {
-    "url": "https://github.com/pcp-protocol/pcp-protocol/issues"
+    "url": "https://github.com/idiomark/idiomarkengine/issues"
   },
-  "homepage": "https://pcp.protocol",
+  "homepage": "https://idiomark.protocol",
   "pnpm": {
     "overrides": {
       "shell-quote": ">=1.8.4",

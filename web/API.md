@@ -1,6 +1,6 @@
-# PCP Web API Documentation
+# Idiomark Web API Documentation
 
-This document describes the API endpoints for the PCP web application.
+This document describes the API endpoints for the Idiomark web application.
 
 ## Base URL
 
@@ -12,14 +12,14 @@ http://localhost:3000/api
 
 ### 1. POST /api/extract
 
-Main extraction endpoint for generating PCP personality profiles.
+Main extraction endpoint for generating Idiomark personality profiles.
 
 **Request Body:**
 ```json
 {
   "platforms": string[],    // Required: ["twitter", "github", "reddit"]
   "sampleSize": number,     // Required: 10-10000
-  "filename": string        // Required: Output filename (will add .pcp if missing)
+  "filename": string        // Required: Output filename (will add .idiomark if missing)
 }
 ```
 
@@ -61,7 +61,7 @@ Job status polling endpoint. Returns the current status of an extraction job.
   "status": "processing" | "completed" | "failed",
   "platforms": ["twitter", "github"],
   "sampleSize": 1000,
-  "filename": "my-personality.pcp",
+  "filename": "my-personality.idiomark",
   "createdAt": "2025-02-10T14:30:00.000Z",
   "result": { ... },    // Only included when status is "completed"
   "error": "message"    // Only included when status is "failed"
@@ -145,9 +145,9 @@ OAuth callback endpoints are not yet implemented. These will need to be created 
 - `GET /api/oauth/twitter/callback`
 - `GET /api/oauth/github/callback`
 
-### PCP Core Package
+### Idiomark Core Package
 
-The API imports from `@pcp/core` workspace package. The `PCPExtractor` class handles the actual personality extraction logic.
+The API imports from `@idiomark/core` workspace package. The `IdiomarkExtractor` class handles the actual personality extraction logic.
 
 ### TODO
 

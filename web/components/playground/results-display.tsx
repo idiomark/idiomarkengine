@@ -17,32 +17,32 @@ import { cn } from '@/lib/utils'
 import { getGuestSession, updateGuestSession } from '@/lib/guest-session'
 
 export interface ResultsDisplayProps {
-  pcpData?: any
+  idiomarkData?: any
   className?: string
 }
 
 type ResultSection = 'voice' | 'values' | 'patterns' | 'style'
 
-export function ResultsDisplay({ pcpData, className }: ResultsDisplayProps) {
+export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps) {
   const [expandedSections, setExpandedSections] = useState<Set<ResultSection>>(
     new Set(['voice'])
   )
   const [analysisResults, setAnalysisResults] = useState<any>(null)
 
   useEffect(() => {
-    // Load results from guest session if pcpData is provided
-    if (pcpData) {
+    // Load results from guest session if idiomarkData is provided
+    if (idiomarkData) {
       const session = getGuestSession()
       if (session?.results) {
         setAnalysisResults(session.results)
       } else {
-        // If no cached results, extract them from the PCP data
-        const results = extractResultsFromPCP(pcpData)
+        // If no cached results, extract them from the Idiomark data
+        const results = extractResultsFromIdiomark(idiomarkData)
         setAnalysisResults(results)
         void updateGuestSession({ results })
       }
     }
-  }, [pcpData])
+  }, [idiomarkData])
 
   const toggleSection = (section: ResultSection) => {
     const newExpanded = new Set(expandedSections)
@@ -54,8 +54,8 @@ export function ResultsDisplay({ pcpData, className }: ResultsDisplayProps) {
     setExpandedSections(newExpanded)
   }
 
-  // Helper function to extract results from PCP data
-  const extractResultsFromPCP = (data: any) => {
+  // Helper function to extract results from Idiomark data
+  const extractResultsFromIdiomark = (data: any) => {
     // Extract from personality section if available
     const personality = data?.personality || {}
 
@@ -98,7 +98,7 @@ export function ResultsDisplay({ pcpData, className }: ResultsDisplayProps) {
     return 'Formal'
   }
 
-  if (!pcpData) {
+  if (!idiomarkData) {
     return (
       <div className={cn('space-y-4', className)}>
         <div className="flex items-center gap-3 mb-6">
@@ -108,7 +108,7 @@ export function ResultsDisplay({ pcpData, className }: ResultsDisplayProps) {
           <div>
             <h2 className="font-display text-2xl font-light">Personality Analysis</h2>
             <p className="font-mono-display text-xs text-muted-foreground">
-              Upload a PCP file to view analysis
+              Upload a Idiomark file to view analysis
             </p>
           </div>
         </div>
@@ -119,14 +119,14 @@ export function ResultsDisplay({ pcpData, className }: ResultsDisplayProps) {
             No personality data loaded
           </p>
           <p className="font-mono-display text-xs text-muted-foreground mt-2">
-            Upload your .pcp file to see analysis results
+            Upload your .idiomark file to see analysis results
           </p>
         </div>
       </div>
     )
   }
 
-  const results = analysisResults || extractResultsFromPCP(pcpData)
+  const results = analysisResults || extractResultsFromIdiomark(idiomarkData)
 
   return (
     <div className={cn('space-y-4', className)}>
@@ -386,24 +386,24 @@ export function ResultsDisplay({ pcpData, className }: ResultsDisplayProps) {
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono-display text-sm">
           <div>
-            <p className="text-muted-foreground mb-1">PCP Version</p>
-            <p className="text-primary">{pcpData?.pcp || 'N/A'}</p>
+            <p className="text-muted-foreground mb-1">Idiomark Version</p>
+            <p className="text-primary">{idiomarkData?.idiomark || 'N/A'}</p>
           </div>
           <div>
             <p className="text-muted-foreground mb-1">ID</p>
-            <p className="text-primary">{pcpData?.id?.substring(0, 8)}...</p>
+            <p className="text-primary">{idiomarkData?.id?.substring(0, 8)}...</p>
           </div>
           <div>
             <p className="text-muted-foreground mb-1">Sources</p>
             <p className="text-primary">
-              {pcpData?.metadata?.sources?.length || 0} platform{pcpData?.metadata?.sources?.length !== 1 ? 's' : ''}
+              {idiomarkData?.metadata?.sources?.length || 0} platform{idiomarkData?.metadata?.sources?.length !== 1 ? 's' : ''}
             </p>
           </div>
           <div>
             <p className="text-muted-foreground mb-1">Extracted</p>
             <p className="text-primary">
-              {pcpData?.metadata?.extraction?.extractedAt
-                ? new Date(pcpData.metadata.extraction.extractedAt).toLocaleDateString()
+              {idiomarkData?.metadata?.extraction?.extractedAt
+                ? new Date(idiomarkData.metadata.extraction.extractedAt).toLocaleDateString()
                 : 'N/A'}
             </p>
           </div>

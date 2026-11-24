@@ -1,8 +1,8 @@
 /**
- * Snapchat Adapter for PCP
+ * Snapchat Adapter for Idiomark
  *
  * Processes Snapchat data from Memories export
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -279,7 +279,7 @@ export class SnapchatAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: SnapchatFetchOptions = {}): Promise<SnapchatAdapterOutput> {
     const content = await this.fetchData(options)

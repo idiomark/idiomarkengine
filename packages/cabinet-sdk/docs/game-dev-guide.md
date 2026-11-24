@@ -7,13 +7,13 @@ This guide covers how to use Cabinet SDK in game development workflows for NPCs,
 ### 1. Install SDK
 
 ```bash
-npm install @pcp/cabinet-sdk
+npm install @idiomark/cabinet-sdk
 ```
 
 ### 2. Get a Specimen
 
 ```typescript
-import { Cabinet } from '@pcp/cabinet-sdk'
+import { Cabinet } from '@idiomark/cabinet-sdk'
 
 const cabinet = new Cabinet({ apiKey: process.env.CABINET_API_KEY })
 
@@ -327,7 +327,7 @@ For AI-driven NPCs that generate dynamic responses:
 
 ```typescript
 // Server-side (Node.js)
-import { Cabinet } from '@pcp/cabinet-sdk'
+import { Cabinet } from '@idiomark/cabinet-sdk'
 
 const cabinet = new Cabinet({ apiKey: process.env.CABINET_API_KEY })
 
@@ -436,7 +436,7 @@ const applyTraits = (specimen) => {
 
 ## Next Steps
 
-1. **Browse categories** at [cabinet.pcpprotocol.com](https://cabinet.pcpprotocol.com)
+1. **Browse categories** at [cabinet.idiomarkprotocol.com](https://cabinet.idiomarkprotocol.com)
 2. **Download a sample pack** to test integration
 3. **Join Discord** for game dev support
 4. **Request custom packs** for your specific needs

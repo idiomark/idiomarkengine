@@ -207,7 +207,7 @@ export default async function Image() {
               letterSpacing: '2px',
             }}
           >
-            PCP PROTOCOL
+            Idiomark PROTOCOL
           </div>
           <div
             style={{

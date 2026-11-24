@@ -2,13 +2,13 @@
 
 ## Overview
 
-The PCP Marketplace is a badge-gated trading platform where users buy and sell PCP personalities. Access to marketplace features is determined by the user's contribution level (PCP Score and badges earned from building adapters).
+The Idiomark Marketplace is a badge-gated trading platform where users buy and sell Idiomark personalities. Access to marketplace features is determined by the user's contribution level (Idiomark Score and badges earned from building adapters).
 
 ## The Flywheel
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                    THE PCP FLYWHEEL                                 │
+│                    THE Idiomark FLYWHEEL                                 │
 ├─────────────────────────────────────────────────────────────────────────┤
 │                                                                   │
 │  ┌─────────┐    ┌──────────┐    ┌────────────┐            │
@@ -39,7 +39,7 @@ The PCP Marketplace is a badge-gated trading platform where users buy and sell P
 
 **Legendary Tier** is reserved for:
 - Early Adopters (first 50 contributors)
-- Top 10 contributors by PCP Score
+- Top 10 contributors by Idiomark Score
 - Special achievements
 
 ## Personality Rarity
@@ -85,7 +85,7 @@ Rarity is calculated from:
 - `web/lib/marketplace-types.ts` - All marketplace type definitions
 - `web/lib/marketplace-data.ts` - Data layer and API functions
 - `web/lib/contributor-types.ts` - Shared contributor/badge types
-- `web/lib/bounty-types.ts` - PCP Score and bounty types
+- `web/lib/bounty-types.ts` - Idiomark Score and bounty types
 
 ### Pages
 - `web/app/marketplace/page.tsx` - Main marketplace page

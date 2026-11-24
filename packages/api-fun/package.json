@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/fun-api",
   "version": "0.1.0",
-  "description": "PCP-Fun: Community personality extraction API with fun layer (roasts, facts, spiciness)",
+  "description": "Idiomark-Fun: Community personality extraction API with fun layer (roasts, facts, spiciness)",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -22,7 +22,7 @@
     "typescript": "^5.7.3"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "personality",
     "extraction",
     "fun",
@@ -31,7 +31,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcp-protocol/pcp-protocol",
+    "url": "https://github.com/idiomark/idiomarkengine",
     "directory": "packages/api-fun"
   }
 }

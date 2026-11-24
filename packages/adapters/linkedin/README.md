@@ -1,6 +1,6 @@
-# @pcp/adapter-linkedin
+# @idiomark/adapter-linkedin
 
-LinkedIn adapter for PCP extraction.
+LinkedIn adapter for Idiomark extraction.
 
 ## Features
 
@@ -22,7 +22,7 @@ Uses OAuth 2.0 with access token.
 ## Usage
 
 ```typescript
-import { LinkedInAdapter } from '@pcp/adapter-linkedin'
+import { LinkedInAdapter } from '@idiomark/adapter-linkedin'
 
 const adapter = new LinkedInAdapter({
   accessToken: 'your_access_token'

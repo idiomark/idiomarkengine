@@ -1,5 +1,5 @@
 /**
- * PCP Identity Types
+ * Idiomark Identity Types
  *
  * Zero-knowledge proof types, claim definitions, and verification interfaces
  */
@@ -27,8 +27,8 @@ export type ClaimType =
   | 'platform:ownership'    // Own a platform account
   | 'platform:verified'     // Verified by platform
   | 'identity:created'      // Identity creation timestamp
-  | 'pcp:authorship'       // Authored a PCP file
-  | 'pcp:delegation'       // Delegated authority
+  | 'idiomark:authorship'       // Authored a Idiomark file
+  | 'idiomark:delegation'       // Delegated authority
   | 'credential:issued'     // Issued credential
 
 /**
@@ -104,7 +104,7 @@ export interface IdentityClaim {
   /** Claim type */
   type: ClaimType
 
-  /** Subject (PCP file ID or DID) */
+  /** Subject (Idiomark file ID or DID) */
   subject: string
 
   /** Issuer (platform or identity service DID) */
@@ -139,8 +139,8 @@ export type ClaimData =
   | PlatformOwnershipData
   | PlatformVerifiedData
   | IdentityCreatedData
-  | PCPAuthorshipData
-  | PCPDelegationData
+  | IdiomarkAuthorshipData
+  | IdiomarkDelegationData
   | CredentialIssuedData
 
 /**
@@ -195,11 +195,11 @@ export interface IdentityCreatedData {
 }
 
 /**
- * PCP authorship claim data
+ * Idiomark authorship claim data
  */
-export interface PCPAuthorshipData {
-  /** PCP file ID */
-  pcpFileId: string
+export interface IdiomarkAuthorshipData {
+  /** Idiomark file ID */
+  idiomarkFileId: string
 
   /** Authorship signature */
   authorshipSignature: string
@@ -212,9 +212,9 @@ export interface PCPAuthorshipData {
 }
 
 /**
- * PCP delegation claim data
+ * Idiomark delegation claim data
  */
-export interface PCPDelegationData {
+export interface IdiomarkDelegationData {
   /** Delegated authority (DID) */
   delegate: string
 
@@ -270,14 +270,14 @@ export const IdentityCreatedDataSchema = z.object({
   metadata: z.record(z.unknown()).optional()
 })
 
-export const PCPAuthorshipDataSchema = z.object({
-  pcpFileId: z.string().uuid(),
+export const IdiomarkAuthorshipDataSchema = z.object({
+  idiomarkFileId: z.string().uuid(),
   authorshipSignature: z.string(),
   contentHash: z.string(),
   createdAt: z.date()
 })
 
-export const PCPDelegationDataSchema = z.object({
+export const IdiomarkDelegationDataSchema = z.object({
   delegate: z.string(),
   permissions: z.array(z.string()),
   scope: z.enum(['read', 'write', 'admin', 'all']),
@@ -293,7 +293,7 @@ export const CredentialIssuedDataSchema = z.object({
 
 export const IdentityClaimSchema = z.object({
   id: z.string().uuid(),
-  type: z.enum(['platform:ownership', 'platform:verified', 'identity:created', 'pcp:authorship', 'pcp:delegation', 'credential:issued']),
+  type: z.enum(['platform:ownership', 'platform:verified', 'identity:created', 'idiomark:authorship', 'idiomark:delegation', 'credential:issued']),
   subject: z.string(),
   issuer: z.string(),
   issuedAt: z.date(),
@@ -302,8 +302,8 @@ export const IdentityClaimSchema = z.object({
     PlatformOwnershipDataSchema,
     PlatformVerifiedDataSchema,
     IdentityCreatedDataSchema,
-    PCPAuthorshipDataSchema,
-    PCPDelegationDataSchema,
+    IdiomarkAuthorshipDataSchema,
+    IdiomarkDelegationDataSchema,
     CredentialIssuedDataSchema
   ]),
   proof: ZKProofSchema,

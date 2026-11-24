@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { SlideNavButton } from './slide-nav-button';
 
 export const metadata: Metadata = {
-  title: 'PCP Competitive Positioning',
-  description: 'How PCP compares to other identity and reputation systems',
+  title: 'Idiomark Competitive Positioning',
+  description: 'How Idiomark compares to other identity and reputation systems',
 };
 
 const slides = [
@@ -42,12 +42,12 @@ const slides = [
   },
   {
     id: 3,
-    title: 'The PCP Solution',
+    title: 'The Idiomark Solution',
     subtitle: 'Personality Portability Protocol',
     steps: [
       { title: 'EXTRACT', desc: 'Analyze your digital footprint (GitHub, Twitter, etc.)' },
-      { title: 'PROFILE', desc: 'Generate .pcp file with your personality: Voice, Patterns, Expertise, Values' },
-      { title: 'CONSUME', desc: 'AI systems use your .pcp file to respond in YOUR voice' },
+      { title: 'PROFILE', desc: 'Generate .idiomark file with your personality: Voice, Patterns, Expertise, Values' },
+      { title: 'CONSUME', desc: 'AI systems use your .idiomark file to respond in YOUR voice' },
     ],
     result: 'AI that sounds like you, writes like you, thinks like you',
   },
@@ -59,7 +59,7 @@ const slides = [
       'State-controlled identity systems (China SCS, Aadhaar)',
       'User-controlled identity systems (Sovrin, EU Wallet, BrightID)',
       'Everyone else focuses on: Identity, Personhood, Reputation',
-      'PCP focuses on: PERSONALITY (the unoccupied space)',
+      'Idiomark focuses on: PERSONALITY (the unoccupied space)',
       'First-mover in personality for AI',
       'No direct competitors',
       'Complementary to existing identity systems',
@@ -79,7 +79,7 @@ const slides = [
       ['Data type', 'Biometric, behavioral', 'Personality patterns'],
       ['Privacy', 'Surveillance', 'ZK proofs, selective disclosure'],
     ],
-    tableHeaders: ['Dimension', 'Traditional "Social Credit"', 'PCP'],
+    tableHeaders: ['Dimension', 'Traditional "Social Credit"', 'Idiomark'],
     tagline: "We're not building social credit. We're building personality portability for AI.",
   },
   {
@@ -92,7 +92,7 @@ const slides = [
       ['Sovrin', 'Credentials', 'Global', 'High', 'None', 'Verified claims'],
       ['Gitcoin Passport', 'Activity', '500K+', 'Medium', 'None', 'Platform activity'],
       ['BrightID', 'Personhood', '200K+', 'Medium', 'None', 'You\'re human'],
-      ['PCP', 'Personality', 'TBD', 'High', 'None', 'What you\'re like'],
+      ['Idiomark', 'Personality', 'TBD', 'High', 'None', 'What you\'re like'],
     ],
     tableHeaders: ['System', 'Focus', 'Users', 'Privacy', 'Hardware', 'What It Proves'],
     highlights: ['No hardware required', 'Privacy-first architecture', 'AI-native from day one', 'Works with all identity systems (complementary)'],
@@ -121,29 +121,29 @@ const slides = [
       {
         name: '❌ AADHAAR (1.3B users)',
         issues: ['Centralized database = massive breach risk', 'Biometric data = permanent privacy risk', 'Mandatory = exclusion errors'],
-        solution: 'PCP: Decentralized, changeable, voluntary',
+        solution: 'Idiomark: Decentralized, changeable, voluntary',
       },
       {
         name: '❌ WORLDCOIN (5M+ users)',
         issues: ['Biometrics = regulatory nightmare', 'Orb hardware = deployment bottleneck', 'Exploiting developing regions'],
-        solution: 'PCP: No biometrics, no hardware, global equality',
+        solution: 'Idiomark: No biometrics, no hardware, global equality',
       },
       {
         name: '❌ SESAME CREDIT (700M users)',
         issues: ['Black box algorithm = user distrust', 'Friendship penalty = social coercion', 'Walled garden = lock-in'],
-        solution: 'PCP: Open source, no social scoring, portable',
+        solution: 'Idiomark: Open source, no social scoring, portable',
       },
       {
         name: '✅ EU WALLET (450M target)',
         issues: ['Selective disclosure = user control', 'GDPR compliance = regulatory safe', 'Granular consent = user agency'],
-        solution: 'PCP: Adopts all these principles',
+        solution: 'Idiomark: Adopts all these principles',
       },
     ],
     advantages: [
       'Zero-knowledge proofs (prove without revealing)',
       'Selective disclosure (share only what\'s needed)',
       'Tor support (anonymous routing)',
-      'User-controlled .pcp files (you own your data)',
+      'User-controlled .idiomark files (you own your data)',
     ],
   },
   {
@@ -152,11 +152,11 @@ const slides = [
     subtitle: 'The Personality Layer Architecture',
     stack: [
       { level: 'IDENTITY LAYER', items: ['Gov ID', 'Sovrin', 'WorldID', 'BrightID'] },
-      { level: 'PCP LAYER', desc: '"Who you are + what you\'re like"' },
+      { level: 'Idiomark LAYER', desc: '"Who you are + what you\'re like"' },
       { level: 'APPLICATIONS', items: ['AI chatbots', 'Writing assistants', 'Games', 'Creative tools'] },
     ],
     partnerships: [
-      { name: 'Sovrin', desc: 'DID compatibility for PCP profiles' },
+      { name: 'Sovrin', desc: 'DID compatibility for Idiomark profiles' },
       { name: 'Gitcoin', desc: 'Personality as a verification stamp' },
       { name: 'BrightID', desc: 'Social verification for personality extraction' },
       { name: 'Worldcoin', desc: 'Verified human + verified personality' },
@@ -167,9 +167,9 @@ const slides = [
     title: 'Business Model',
     subtitle: 'Multiple Revenue Streams',
     streams: [
-      { name: 'ENTERPRISE LICENSES', desc: 'Companies use PCP to customize AI for their brand' },
-      { name: 'CREATOR ECONOMY', desc: 'Creators monetize their personality via PCP' },
-      { name: 'DEVELOPER TOOLS', desc: 'APIs for integrating PCP into applications' },
+      { name: 'ENTERPRISE LICENSES', desc: 'Companies use Idiomark to customize AI for their brand' },
+      { name: 'CREATOR ECONOMY', desc: 'Creators monetize their personality via Idiomark' },
+      { name: 'DEVELOPER TOOLS', desc: 'APIs for integrating Idiomark into applications' },
       { name: 'PERSONALITY MARKETPLACE', desc: 'Buy/sell personality profiles (with consent)' },
       { name: 'VERIFICATION SERVICES', desc: 'Verify authenticity of personality claims' },
     ],
@@ -179,14 +179,14 @@ const slides = [
     title: 'Technical Advantages',
     subtitle: 'Why Our Technology Wins',
     features: [
-      { feature: 'No hardware', pcp: '✅', competitors: 'Worldcoin (Orb), Aadhaar (scanners)' },
-      { feature: 'No blockchain dependency', pcp: '✅', competitors: 'Sovrin, Gitcoin, BrightID' },
-      { feature: 'Changeable data', pcp: '✅', competitors: 'Biometrics (permanent)' },
-      { feature: 'Transparent', pcp: '✅', competitors: 'Sesame (black box)' },
-      { feature: 'Privacy-first', pcp: '✅', competitors: 'Most systems' },
-      { feature: 'AI-native', pcp: '✅', competitors: 'None' },
-      { feature: 'Cross-platform', pcp: '✅', competitors: 'Most limited' },
-      { feature: 'User-controlled', pcp: '✅', competitors: 'Government/corporate' },
+      { feature: 'No hardware', idiomark: '✅', competitors: 'Worldcoin (Orb), Aadhaar (scanners)' },
+      { feature: 'No blockchain dependency', idiomark: '✅', competitors: 'Sovrin, Gitcoin, BrightID' },
+      { feature: 'Changeable data', idiomark: '✅', competitors: 'Biometrics (permanent)' },
+      { feature: 'Transparent', idiomark: '✅', competitors: 'Sesame (black box)' },
+      { feature: 'Privacy-first', idiomark: '✅', competitors: 'Most systems' },
+      { feature: 'AI-native', idiomark: '✅', competitors: 'None' },
+      { feature: 'Cross-platform', idiomark: '✅', competitors: 'Most limited' },
+      { feature: 'User-controlled', idiomark: '✅', competitors: 'Government/corporate' },
     ],
   },
   {
@@ -255,9 +255,9 @@ const slides = [
     id: 16,
     title: 'Contact',
     subtitle: "Let's Talk",
-    description: 'Get involved with PCP development',
+    description: 'Get involved with Idiomark development',
     links: [
-      { name: 'GitHub', url: 'https://github.com/anthropics/pcp-protocol', desc: 'Source code' },
+      { name: 'GitHub', url: 'https://github.com/anthropics/idiomark', desc: 'Source code' },
       { name: 'Documentation', url: '/docs', desc: 'Full documentation' },
       { name: 'Research', url: '/docs-internal/research', desc: '8+ competitive system deep dives' },
     ],
@@ -284,9 +284,9 @@ export default function CompetitivePositioningPage() {
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-transparent">
-              PCP Competitive Positioning
+              Idiomark Competitive Positioning
             </h1>
-            <p className="text-slate-400 text-sm mt-1">How PCP compares to other identity and reputation systems</p>
+            <p className="text-slate-400 text-sm mt-1">How Idiomark compares to other identity and reputation systems</p>
           </div>
           <div className="flex gap-2">
             <a
@@ -296,7 +296,7 @@ export default function CompetitivePositioningPage() {
               Documentation
             </a>
             <a
-              href="https://github.com/anthropics/pcp-protocol"
+              href="https://github.com/anthropics/idiomark"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 transition-colors text-sm font-medium"
@@ -319,7 +319,7 @@ export default function CompetitivePositioningPage() {
           <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 rounded-xl p-6">
             <div className="text-4xl font-bold text-green-400 mb-2">✓</div>
             <div className="text-slate-300 font-medium">Unoccupied Space</div>
-            <p className="text-slate-500 text-sm mt-2">PCP is the first system focused on personality portability for AI</p>
+            <p className="text-slate-500 text-sm mt-2">Idiomark is the first system focused on personality portability for AI</p>
           </div>
           <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 rounded-xl p-6">
             <div className="text-4xl font-bold text-blue-400 mb-2">$200B+</div>
@@ -517,7 +517,7 @@ export default function CompetitivePositioningPage() {
                 {/* Advantages */}
                 {slide.advantages && (
                   <div>
-                    <h4 className="text-white font-semibold mb-3">PCP'S PRIVACY ADVANTAGES:</h4>
+                    <h4 className="text-white font-semibold mb-3">Idiomark'S PRIVACY ADVANTAGES:</h4>
                     <ul className="space-y-2">
                       {slide.advantages.map((adv, i) => (
                         <li key={i} className="text-slate-300 flex items-start gap-2">
@@ -578,7 +578,7 @@ export default function CompetitivePositioningPage() {
                     {slide.features.map((feature, i) => (
                       <div key={i} className="flex items-start justify-between gap-4 py-2 border-b border-slate-800">
                         <span className="text-slate-300">{feature.feature}</span>
-                        <span className="text-green-400 font-medium">{feature.pcp}</span>
+                        <span className="text-green-400 font-medium">{feature.idiomark}</span>
                         <span className="text-slate-500 text-sm">{feature.competitors}</span>
                       </div>
                     ))}
@@ -728,7 +728,7 @@ export default function CompetitivePositioningPage() {
       {/* Footer */}
       <footer className="border-t border-slate-800 mt-20">
         <div className="max-w-5xl mx-auto px-6 py-8 text-center text-slate-500 text-sm">
-          <p>PCP Protocol — Competitive Positioning Research</p>
+          <p>Idiomark — Competitive Positioning Research</p>
           <p className="mt-2">Based on analysis of 8+ major identity and reputation systems</p>
         </div>
       </footer>

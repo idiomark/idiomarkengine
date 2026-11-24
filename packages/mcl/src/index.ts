@@ -1,9 +1,9 @@
 /**
- * PCP Machine Consumer Loop (MCL) Module
+ * Idiomark Machine Consumer Loop (MCL) Module
  *
  * This module provides consent token generation and validation for
  * the Machine Consumer Loop, enabling privacy-preserving interactions
- * between AI systems and PCP personality profiles.
+ * between AI systems and Idiomark personality profiles.
  *
  * @module @idiomark/mcl
  */

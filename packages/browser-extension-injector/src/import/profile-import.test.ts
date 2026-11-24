@@ -2,11 +2,11 @@
 
 import { describe, it, expect } from 'vitest'
 import { parseProfileFile } from './profile-import'
-import { pcpToCustomInstructions } from '../converters/custom-instructions'
+import { idiomarkToCustomInstructions } from '../converters/custom-instructions'
 
-// Minimal native PCP profile (as produced by profile exports)
-const pcpProfile = {
-  format: 'pcp',
+// Minimal native Idiomark profile (as produced by profile exports)
+const idiomarkProfile = {
+  format: 'idiomark',
   protocol_version: '1.0.0',
   metadata: {
     created_at: '2026-01-01T00:00:00Z',
@@ -72,16 +72,16 @@ const idiomarkProfile = {
 }
 
 describe('parseProfileFile', () => {
-  it('parses a native PCP profile unchanged in identity fields', () => {
-    const profile = parseProfileFile(JSON.stringify(pcpProfile))
-    expect(profile.format).toBe('pcp')
+  it('parses a native Idiomark profile unchanged in identity fields', () => {
+    const profile = parseProfileFile(JSON.stringify(idiomarkProfile))
+    expect(profile.format).toBe('idiomark')
     expect(profile.identity?.id).toBe('test-001')
     expect(profile.identity?.name).toBe('Test Profile')
     expect(profile.metadata.created_at).toBe('2026-01-01T00:00:00Z')
     expect(profile.personality.voice.tone.primary).toBe('friendly')
   })
 
-  it('parses an .idiomark persona file into PCP format', () => {
+  it('parses an .idiomark persona file into Idiomark format', () => {
     const profile = parseProfileFile(JSON.stringify(idiomarkProfile))
     expect(profile.format).toBe('idiomark')
     expect(profile.protocol_version).toBe('1.0.0')
@@ -109,12 +109,12 @@ describe('parseProfileFile', () => {
     expect(() => parseProfileFile('[1,2,3]')).toThrow('JSON object')
   })
 
-  it('fills defaults for a PCP file missing optional fields', () => {
+  it('fills defaults for a Idiomark file missing optional fields', () => {
     const minimal = {
       personality: {}
     }
     const profile = parseProfileFile(JSON.stringify(minimal))
-    expect(profile.format).toBe('pcp')
+    expect(profile.format).toBe('idiomark')
     expect(profile.identity?.id).toBe(profile.metadata.created_at)
     expect(profile.identity?.name).toBe('Imported Profile')
     expect(profile.personality.voice.tone.primary).toBe('neutral')
@@ -136,16 +136,16 @@ describe('parseProfileFile', () => {
 
   it('produces output the custom-instructions converter can consume', () => {
     // This is the demo path: parse -> convert must not throw for either format
-    const fromPcp = parseProfileFile(JSON.stringify(pcpProfile))
-    expect(typeof pcpToCustomInstructions(fromPcp, 'claude')).toBe('string')
+    const fromIdiomark = parseProfileFile(JSON.stringify(idiomarkProfile))
+    expect(typeof idiomarkToCustomInstructions(fromIdiomark, 'claude')).toBe('string')
 
     const fromIdiomark = parseProfileFile(JSON.stringify(idiomarkProfile))
-    expect(typeof pcpToCustomInstructions(fromIdiomark, 'claude')).toBe('string')
+    expect(typeof idiomarkToCustomInstructions(fromIdiomark, 'claude')).toBe('string')
   })
 
   it('produces split ChatGPT fields from an idiomark file', () => {
     const fromIdiomark = parseProfileFile(JSON.stringify(idiomarkProfile))
-    const [aboutYou, howToRespond] = pcpToCustomInstructions(fromIdiomark, 'chatgpt', true) as string[]
+    const [aboutYou, howToRespond] = idiomarkToCustomInstructions(fromIdiomark, 'chatgpt', true) as string[]
     expect(aboutYou.length).toBeLessThanOrEqual(1500)
     expect(howToRespond.length).toBeLessThanOrEqual(1500)
     expect(aboutYou).toContain('javascript')

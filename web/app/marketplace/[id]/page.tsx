@@ -340,7 +340,7 @@ export default function ProfileDetailPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-display text-lg font-bold text-foreground">{trade.price.toFixed(2)} PCP</p>
+                      <p className="font-display text-lg font-bold text-foreground">{trade.price.toFixed(2)} Idiomark</p>
                       <p className="font-mono-display text-xs text-muted-foreground">{trade.timestamp}</p>
                     </div>
                   </div>
@@ -358,7 +358,7 @@ export default function ProfileDetailPage() {
               </h3>
               <div className="flex items-baseline gap-2 mb-6">
                 <span className="font-display text-5xl font-bold text-primary">{profile.price.toFixed(2)}</span>
-                <span className="font-mono-display text-sm text-muted-foreground">PCP</span>
+                <span className="font-mono-display text-sm text-muted-foreground">Idiomark</span>
               </div>
 
               <div className="flex items-center justify-between mb-6 p-4 bg-secondary/30 archive-border">
@@ -371,7 +371,7 @@ export default function ProfileDetailPage() {
                 </div>
                 <div className="text-right">
                   <p className="font-catalog text-xs text-muted-foreground">24H_VOLUME</p>
-                  <p className="font-display text-lg font-bold text-foreground">{profile.volume24h} PCP</p>
+                  <p className="font-display text-lg font-bold text-foreground">{profile.volume24h} Idiomark</p>
                 </div>
               </div>
 
@@ -393,7 +393,7 @@ export default function ProfileDetailPage() {
                 PLACE_A_BID
               </h3>
               <div className="mb-4">
-                <label htmlFor="bid-amount" className="font-catalog text-xs text-muted-foreground mb-2 block">BID_AMOUNT (PCP)</label>
+                <label htmlFor="bid-amount" className="font-catalog text-xs text-muted-foreground mb-2 block">BID_AMOUNT (Idiomark)</label>
                 <div className="relative">
                   <input
                     id="bid-amount"
@@ -404,7 +404,7 @@ export default function ProfileDetailPage() {
                     onChange={(e) => setBidAmount(e.target.value)}
                     className="w-full px-4 py-3 bg-background archive-border font-display text-lg text-foreground focus:border-primary focus:outline-none"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 font-mono-display text-sm text-muted-foreground">PCP</span>
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 font-mono-display text-sm text-muted-foreground">Idiomark</span>
                 </div>
               </div>
 
@@ -424,11 +424,11 @@ export default function ProfileDetailPage() {
               <div className="p-4 bg-secondary/30 archive-border mb-6 space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="font-mono-display text-muted-foreground">SERVICE_FEE (2.5%)</span>
-                  <span className="font-mono-display text-foreground">{(parseFloat(bidAmount) * 0.025).toFixed(4)} PCP</span>
+                  <span className="font-mono-display text-foreground">{(parseFloat(bidAmount) * 0.025).toFixed(4)} Idiomark</span>
                 </div>
                 <div className="flex justify-between text-sm pt-2 border-t border-border/50">
                   <span className="font-mono-display text-muted-foreground">TOTAL</span>
-                  <span className="font-display font-bold text-foreground">{(parseFloat(bidAmount) * 1.025).toFixed(4)} PCP</span>
+                  <span className="font-display font-bold text-foreground">{(parseFloat(bidAmount) * 1.025).toFixed(4)} Idiomark</span>
                 </div>
               </div>
 
@@ -449,11 +449,11 @@ export default function ProfileDetailPage() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="font-mono-display text-xs text-muted-foreground">LAST_SALE</span>
-                  <span className="font-display text-sm text-foreground">{profile.lastSale.toFixed(2)} PCP</span>
+                  <span className="font-display text-sm text-foreground">{profile.lastSale.toFixed(2)} Idiomark</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="font-mono-display text-xs text-muted-foreground">TOTAL_VOLUME</span>
-                  <span className="font-display text-sm text-foreground">{profile.totalVolume} PCP</span>
+                  <span className="font-display text-sm text-foreground">{profile.totalVolume} Idiomark</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="font-mono-display text-xs text-muted-foreground">7D_CHANGE</span>
@@ -478,7 +478,7 @@ export default function ProfileDetailPage() {
               </div>
               <div>
                 <p className="font-display font-bold text-primary">VERIFIED_ARTIFACT</p>
-                <p className="font-mono-display text-xs text-muted-foreground">VALIDATED_BY_PCP_PROTOCOL</p>
+                <p className="font-mono-display text-xs text-muted-foreground">VALIDATED_BY_IDIOMARK_PROTOCOL</p>
               </div>
             </div>
           </div>

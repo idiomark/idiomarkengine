@@ -176,7 +176,7 @@ async function main() {
 
   if (!adapterName) {
     console.log(`
-🧪 PCP Adapter Test Harness
+🧪 Idiomark Adapter Test Harness
 
 Usage:
   GITHUB_TOKEN=ghp_xxx npx tsx scripts/test-adapters/test-adapter.ts github

@@ -1,5 +1,5 @@
 /**
- * Medium Adapter for PCP
+ * Medium Adapter for Idiomark
  *
  * Fetches user data from Medium using RSS feeds and web scraping.
  * Medium has limited public API access, so this adapter uses:
@@ -341,7 +341,7 @@ export class MediumAdapter implements PlatformAdapter {
       const rssUrl = `${this.baseURL}/feed/${username}`
       const response = await fetch(rssUrl, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; PCP-Protocol-Medium-Adapter/1.0)',
+          'User-Agent': 'Mozilla/5.0 (compatible; Idiomark-Medium-Adapter/1.0)',
           'Accept': 'application/rss+xml, application/xml, text/xml'
         }
       })
@@ -412,7 +412,7 @@ export class MediumAdapter implements PlatformAdapter {
       const profileUrl = `${this.baseURL}/@${username}`
       const response = await fetch(profileUrl, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; PCP-Protocol-Medium-Adapter/1.0)'
+          'User-Agent': 'Mozilla/5.0 (compatible; Idiomark-Medium-Adapter/1.0)'
         }
       })
 
@@ -447,7 +447,7 @@ export class MediumAdapter implements PlatformAdapter {
       const response = await fetch(`${this.apiURL}/users/@${this.auth.username}/comments`, {
         headers: {
           'Authorization': `Bearer ${this.auth.accessToken}`,
-          'User-Agent': 'PCP-Protocol-Medium-Adapter/1.0'
+          'User-Agent': 'Idiomark-Medium-Adapter/1.0'
         }
       })
 
@@ -488,7 +488,7 @@ export class MediumAdapter implements PlatformAdapter {
       const response = await fetch(`${this.apiURL}/users/@${this.auth.username}/highlights`, {
         headers: {
           'Authorization': `Bearer ${this.auth.accessToken}`,
-          'User-Agent': 'PCP-Protocol-Medium-Adapter/1.0'
+          'User-Agent': 'Idiomark-Medium-Adapter/1.0'
         }
       })
 
@@ -521,7 +521,7 @@ export class MediumAdapter implements PlatformAdapter {
       const response = await fetch(`${this.apiURL}/users/@${this.auth.username}/series`, {
         headers: {
           'Authorization': `Bearer ${this.auth.accessToken}`,
-          'User-Agent': 'PCP-Protocol-Medium-Adapter/1.0'
+          'User-Agent': 'Idiomark-Medium-Adapter/1.0'
         }
       })
 
@@ -659,7 +659,7 @@ export class MediumAdapter implements PlatformAdapter {
   }
 
   /**
-   * Extract structured output for PCP analysis
+   * Extract structured output for Idiomark analysis
    */
   async getStructuredOutput(options: MediumFetchOptions = {}): Promise<MediumAdapterOutput> {
     const content = await this.fetchData(options)
@@ -765,7 +765,7 @@ export class MediumAdapter implements PlatformAdapter {
       const response = await fetch(`${this.apiURL}/me`, {
         headers: {
           'Authorization': `Bearer ${this.auth.accessToken}`,
-          'User-Agent': 'PCP-Protocol-Medium-Adapter/1.0'
+          'User-Agent': 'Idiomark-Medium-Adapter/1.0'
         }
       })
 

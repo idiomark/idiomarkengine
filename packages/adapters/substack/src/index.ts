@@ -1,5 +1,5 @@
 /**
- * Substack Adapter for PCP
+ * Substack Adapter for Idiomark
  *
  * Fetches content from Substack newsletters via RSS feeds
  */

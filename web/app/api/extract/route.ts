@@ -1,7 +1,7 @@
 /**
  * POST /api/extract
  *
- * Main extraction endpoint for generating PCP personality profiles.
+ * Main extraction endpoint for generating Idiomark personality profiles.
  * Accepts platform selection, sample size, and filename options.
  * Returns a job ID for polling status.
  */
@@ -85,8 +85,8 @@ function validateFilename(filename: string): { valid: boolean; error?: string; f
     return { valid: false, error: 'Filename contains invalid characters' }
   }
 
-  // Ensure .pcp extension or add it
-  const finalFilename = filename.endsWith('.pcp') ? filename : `${filename}.pcp`
+  // Ensure .idiomark extension or add it
+  const finalFilename = filename.endsWith('.idiomark') ? filename : `${filename}.idiomark`
 
   return { valid: true, filename: finalFilename }
 }

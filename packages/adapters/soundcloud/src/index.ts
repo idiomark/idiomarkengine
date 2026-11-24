@@ -1,8 +1,8 @@
 /**
- * SoundCloud Adapter for PCP
+ * SoundCloud Adapter for Idiomark
  *
  * Fetches tracks, comments, and likes from SoundCloud
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {

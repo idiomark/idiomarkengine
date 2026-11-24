@@ -1,21 +1,21 @@
-# @pcp/fun-api
+# @idiomark/fun-api
 
-> **PCP-Fun** - Community personality extraction API with fun layer
+> **Idiomark-Fun** - Community personality extraction API with fun layer
 
 **Community Project** | **MIT License** | **Stateless**
 
 ---
 
-## What is PCP-Fun?
+## What is Idiomark-Fun?
 
-PCP-Fun is a **stateless personality extraction service** that generates fun, shareable personality profiles from public data. It's the playful on-ramp to the PCP ecosystem.
+Idiomark-Fun is a **stateless personality extraction service** that generates fun, shareable personality profiles from public data. It's the playful on-ramp to the Idiomark ecosystem.
 
 ### Key Features
 
-- **Real extraction** from GitHub, Twitter (uses `@pcp/extraction-service`)
+- **Real extraction** from GitHub, Twitter (uses `@idiomark/extraction-service`)
 - **Fun layer**: roasts, facts, spiciness scores
 - **Stateless**: no database, no accounts, no tracking
-- **Multi-format export**: Silly Tavern cards, PCP files, system prompts
+- **Multi-format export**: Silly Tavern cards, Idiomark files, system prompts
 
 ### Characteristics
 
@@ -67,7 +67,7 @@ Export personality in various formats.
 // Request
 {
   "personality": { ... },
-  "format": "tavern" | "pcp" | "prompt" | "markdown"
+  "format": "tavern" | "idiomark" | "prompt" | "markdown"
 }
 
 // Response
@@ -123,15 +123,15 @@ See [CONTRIBUTING](../../CONTRIBUTING.md) for details.
 
 ---
 
-## Relationship to PCP Cloud
+## Relationship to Idiomark Cloud
 
-PCP-Fun is the **free, fun, stateless** entry point. Users can:
+Idiomark-Fun is the **free, fun, stateless** entry point. Users can:
 
 1. Extract their personality (for fun)
-2. Download the PCP file
-3. Optionally "Save to Cloud" (goes to PCP Cloud)
+2. Download the Idiomark file
+3. Optionally "Save to Cloud" (goes to Idiomark Cloud)
 
-PCP Cloud is a separate **commercial service** that adds:
+Idiomark Cloud is a separate **commercial service** that adds:
 - Persistent storage
 - Multi-device sync
 - Account management

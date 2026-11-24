@@ -122,7 +122,7 @@ function getAdapterIcon(adapter: AdapterConfig, className?: string) {
 export function SignupForm({
   adapters = defaultAdapters,
   onAdapterClick,
-  title = 'Create Your PCP Cloud Account',
+  title = 'Create Your Idiomark Cloud Account',
   subtitle = 'Sign up using any supported adapter. Your personality profile will be linked to your chosen identity provider.',
   footerText = 'No password required. Your connected account IS your identity.',
   className = '',
@@ -136,7 +136,7 @@ export function SignupForm({
       onAdapterClick(adapterId)
     } else {
       // Default behavior - log to console
-      console.log(`[PCP Cloud] Initiating ${adapterId} OAuth flow...`)
+      console.log(`[Idiomark Cloud] Initiating ${adapterId} OAuth flow...`)
       setTimeout(() => {
         setLoadingAdapter(null)
       }, 1500)
@@ -149,7 +149,7 @@ export function SignupForm({
       <div className="text-center mb-8">
         <h1 className="cloud-title text-3xl mb-2">
           {title.split(' ').map((word, i) =>
-            word.toLowerCase().includes('cloud') || word.toLowerCase().includes('pcp')
+            word.toLowerCase().includes('cloud') || word.toLowerCase().includes('idiomark')
               ? <span key={i} className="text-[var(--cloud-primary)]">{word} </span>
               : <span key={i}>{word} </span>
           )}

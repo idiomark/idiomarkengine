@@ -1,7 +1,7 @@
 /**
- * PCP Storage - Validation Utilities
+ * Idiomark Storage - Validation Utilities
  *
- * Validation schemas and utilities for PCP storage
+ * Validation schemas and utilities for Idiomark storage
  */
 
 import { z } from 'zod'
@@ -25,18 +25,18 @@ export const StorageOptionsSchema = z.object({
 }).strict()
 
 /**
- * PCP file ID validation
+ * Idiomark file ID validation
  */
 export const FileIdSchema = z.string()
   .min(1)
   .max(256)
-  .regex(/^pcp_[a-zA-Z0-9_]+$/)
+  .regex(/^idiomark_[a-zA-Z0-9_]+$/)
   .or(z.string().uuid())
 
 /**
- * PCP file content validation
+ * Idiomark file content validation
  */
-export const PCPFileSchema = z.object({
+export const IdiomarkFileSchema = z.object({
   idiomark: z.string().regex(/^\d+\.\d+\.\d+$/),
   id: z.string().min(1).max(256),
   created: z.string().datetime(),
@@ -115,7 +115,7 @@ export const MemoryConfigSchema = z.object({
 /**
  * Validation result
  */
-export interface ValidationResult<T = z.infer<typeof PCPFileSchema>> {
+export interface ValidationResult<T = z.infer<typeof IdiomarkFileSchema>> {
   success: boolean
   data?: T
   errors?: ValidationError[]
@@ -185,11 +185,11 @@ export class StorageValidator {
   }
 
   /**
-   * Validate PCP file content
+   * Validate Idiomark file content
    */
-  validateIdiomarkFile(file: unknown): ValidationResult<z.infer<typeof PCPFileSchema>> {
+  validateIdiomarkFile(file: unknown): ValidationResult<z.infer<typeof IdiomarkFileSchema>> {
     try {
-      const valid = PCPFileSchema.parse(file)
+      const valid = IdiomarkFileSchema.parse(file)
 
       return {
         success: true,
@@ -200,8 +200,8 @@ export class StorageValidator {
         success: false,
         errors: [{
           field: 'file',
-          message: (error as z.ZodError).message || 'Invalid PCP file',
-          code: 'INVALID_PCP_FILE'
+          message: (error as z.ZodError).message || 'Invalid Idiomark file',
+          code: 'INVALID_IDIOMARK_FILE'
         }]
       }
     }

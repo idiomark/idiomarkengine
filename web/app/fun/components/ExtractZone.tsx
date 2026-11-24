@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import type { PersonalityProfile } from '@/lib/personalities/schema'
 
-export type ExportFormat = 'tavern' | 'pcp' | 'prompt' | 'markdown'
+export type ExportFormat = 'tavern' | 'idiomark' | 'prompt' | 'markdown'
 
 interface ExtractZoneProps {
   profile: PersonalityProfile | null
@@ -45,7 +45,7 @@ export function ExtractZone({ profile, onExport, copiedFormat }: ExtractZoneProp
   // Export format buttons config
   const exportFormats: Array<{ format: ExportFormat; label: string; icon: React.ReactNode }> = [
     { format: 'tavern', label: 'SillyTavern', icon: <MessageSquare className="w-3.5 h-3.5" /> },
-    { format: 'pcp', label: 'PCP', icon: <FileJson className="w-3.5 h-3.5" /> },
+    { format: 'idiomark', label: 'Idiomark', icon: <FileJson className="w-3.5 h-3.5" /> },
     { format: 'prompt', label: 'System Prompt', icon: <FileText className="w-3.5 h-3.5" /> },
     { format: 'markdown', label: 'Markdown', icon: <Download className="w-3.5 h-3.5" /> },
   ]

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PCP Demo</string>
+    <string name="app_name">Idiomark Demo</string>
     <string name="profiles_title">Profiles</string>
     <string name="injector_title">Personality Injector</string>
     <string name="settings_title">Settings</string>

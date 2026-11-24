@@ -1,4 +1,4 @@
-# PCP DNS Resolver — Development Environment
+# Idiomark DNS Resolver — Development Environment
 # For local development without Docker
 
 version: '3.9'
@@ -9,7 +9,7 @@ services:
   # ============================================================================
   pdns:
     image: powerdns/pdns-auth-48:latest
-    container_name: pcp-dns-dev
+    container_name: idiomark-dns-dev
     ports:
       - "53:53/tcp"
       - "53:53/udp"
@@ -25,14 +25,14 @@ services:
       - pdns-dev-data:/var/lib/powerdns
       - ./config/pdns:/etc/powerdns
     networks:
-      - pcp-dev-network
+      - idiomark-dev-network
 
   # ============================================================================
   # MinIO — Storage only
   # ============================================================================
   minio:
     image: minio/minio:latest
-    container_name: pcp-storage-dev
+    container_name: idiomark-storage-dev
     ports:
       - "9000:9000"
       - "9001:9001"
@@ -43,10 +43,10 @@ services:
     volumes:
       - minio-dev-data:/data
     networks:
-      - pcp-dev-network
+      - idiomark-dev-network
 
 networks:
-  pcp-dev-network:
+  idiomark-dev-network:
     driver: bridge
 
 volumes:

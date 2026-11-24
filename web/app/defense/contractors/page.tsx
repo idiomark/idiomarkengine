@@ -48,12 +48,12 @@ const recentBreaches = [
 ]
 
 const comparisonData = [
-  { metric: "CUI held", traditional: "Yes (all personnel)", pcp: "No" },
-  { metric: "Database breach risk", traditional: "Total exposure", pcp: "Nothing to steal" },
-  { metric: "NIST 800-171 scope", traditional: "110 controls", pcp: "Reduced" },
-  { metric: "CMMC certification level", traditional: "Level 2+", pcp: "Level 1" },
-  { metric: "Query logging", traditional: "Required (audit)", pcp: "None needed" },
-  { metric: "72-hour patch window", traditional: "Applies to CUI", pcp: "Doesn't apply" }
+  { metric: "CUI held", traditional: "Yes (all personnel)", idiomark: "No" },
+  { metric: "Database breach risk", traditional: "Total exposure", idiomark: "Nothing to steal" },
+  { metric: "NIST 800-171 scope", traditional: "110 controls", idiomark: "Reduced" },
+  { metric: "CMMC certification level", traditional: "Level 2+", idiomark: "Level 1" },
+  { metric: "Query logging", traditional: "Required (audit)", idiomark: "None needed" },
+  { metric: "72-hour patch window", traditional: "Applies to CUI", idiomark: "Doesn't apply" }
 ]
 
 const pilotDetails = [
@@ -155,13 +155,13 @@ export default function ContractorsPage() {
               <div className="grid grid-cols-3 bg-muted/50 px-6 py-4 font-semibold">
                 <div>Metric</div>
                 <div>Traditional</div>
-                <div className="text-primary">With PCP</div>
+                <div className="text-primary">With Idiomark</div>
               </div>
               {comparisonData.map((row, i) => (
                 <div key={i} className="grid grid-cols-3 px-6 py-4 border-t border-border">
                   <div className="font-medium">{row.metric}</div>
                   <div className="text-muted-foreground">{row.traditional}</div>
-                  <div className="text-primary font-medium">{row.pcp}</div>
+                  <div className="text-primary font-medium">{row.idiomark}</div>
                 </div>
               ))}
             </div>
@@ -172,7 +172,7 @@ export default function ContractorsPage() {
             <div>
               <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
                 <Shield className="w-5 h-5 text-primary" />
-                How PCP Works
+                How Idiomark Works
               </h3>
               <div className="space-y-4">
                 {[
@@ -221,7 +221,7 @@ export default function ContractorsPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-4">Pilot Partnership Program</h2>
           <p className="text-xl text-muted-foreground text-center mb-12">
-            We're looking for pilot partners to implement PCP for clearance verification.
+            We're looking for pilot partners to implement Idiomark for clearance verification.
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -277,7 +277,7 @@ export default function ContractorsPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="mailto:defense@example.com?subject=PCP%20Pilot%20Program%20Inquiry"
+              href="mailto:defense@example.com?subject=Idiomark%20Pilot%20Program%20Inquiry"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
             >
               <Mail className="w-4 h-4" />

@@ -175,8 +175,8 @@ export default function FunLandingPage() {
           <Link href="/" className="group flex items-center gap-3">
             <div className="relative w-10 h-10">
               <Image
-                src="/brand/logos/pcp.bl.gld.png"
-                alt="PCP"
+                src="/brand/logos/idiomark.bl.gld.png"
+                alt="Idiomark"
                 fill
                 className="object-contain"
                 priority
@@ -365,14 +365,14 @@ export default function FunLandingPage() {
                 </h3>
                 <p className="text-[#8B8578] leading-relaxed mb-8">
                   Every personality exports to industry-standard formats. Import into
-                  SillyTavern, use as system prompts, or preserve in the PCP protocol.
+                  SillyTavern, use as system prompts, or preserve in the Idiomark protocol.
                   Your conversations, your tools, your choice.
                 </p>
 
                 <div className="space-y-4">
                   {[
                     { name: 'SillyTavern', desc: 'AI roleplay character cards', format: 'chara_card_v2' },
-                    { name: '.pcp.json', desc: 'Protocol-native format', format: 'PCP v1.0' },
+                    { name: '.idiomark.json', desc: 'Protocol-native format', format: 'Idiomark v1.0' },
                     { name: 'System Prompts', desc: 'Cursor, VS Code, any LLM', format: 'Plain text' },
                   ].map((item) => (
                     <div
@@ -781,7 +781,7 @@ function TavernCardPreview({ profile }: { profile: any }) {
     "description": "${profile.tagline}",
     "personality": "${profile.profile.voice.tone}",
     "extensions": {
-      "pcp": { "version": "1.0.0" }
+      "idiomark": { "version": "1.0.0" }
     }
   }
 }`}</pre>

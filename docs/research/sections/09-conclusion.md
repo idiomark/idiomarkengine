@@ -1,6 +1,6 @@
 # §9 Conclusion
 
-This paper presents PCP over Tor, a privacy-preserving identity verification system that combines anonymous credentials, network privacy, access pattern privacy, and content privacy into a unified protocol. We demonstrate that complete identity verification privacy is achievable with competitive performance.
+This paper presents Idiomark over Tor, a privacy-preserving identity verification system that combines anonymous credentials, network privacy, access pattern privacy, and content privacy into a unified protocol. We demonstrate that complete identity verification privacy is achievable with competitive performance.
 
 ---
 
@@ -43,7 +43,7 @@ P(de-anonymization) = ε_Tor × ε_VOPRF × (1/Z) × ε_policy
 
 ### **Contribution 3: Production Feasibility Analysis**
 
-We demonstrate that PCP over Tor is **production-feasible** through:
+We demonstrate that Idiomark over Tor is **production-feasible** through:
 
 - **Performance analysis:** 154ms warm start latency, 50K QPS throughput
 - **Scalability analysis:** Near-linear scaling to 100 nodes (4.5M QPS)
@@ -79,9 +79,9 @@ We identify **open research questions** for future work:
 
 ### 9.2.1 Technical Impact
 
-PCP over Tor advances the state of the art in:
+Idiomark over Tor advances the state of the art in:
 
-| Area | Prior Work | PCP over Tor |
+| Area | Prior Work | Idiomark over Tor |
 |------|------------|--------------|
 | **Credential privacy** | Single-layer (VOPRF) | Four-layer composition |
 | **Access privacy** | General ORAM | ORAM for identity claims |
@@ -91,7 +91,7 @@ PCP over Tor advances the state of the art in:
 
 ### 9.2.2 Societal Impact
 
-PCP over Tor has the potential to:
+Idiomark over Tor has the potential to:
 
 - **Reduce data breaches:** No central identity databases to breach
 - **Increase user control:** Granular consent policies put users in control
@@ -100,7 +100,7 @@ PCP over Tor has the potential to:
 
 ### 9.2.3 Regulatory Alignment
 
-PCP over Tor aligns with **privacy-by-design** principles:
+Idiomark over Tor aligns with **privacy-by-design** principles:
 
 | Regulation | Principle | Alignment |
 |------------|-----------|------------|
@@ -147,7 +147,7 @@ Our analytical performance model provides estimates, but **real-world deployment
 
 ## 9.4 Limitations
 
-PCP over Tor has several limitations:
+Idiomark over Tor has several limitations:
 
 1. **Latency overhead:** 154ms warm start, 2200ms cold start (vs 20ms for clearnet)
 2. **Storage overhead:** 1MB per user, 5.2TB for 10M users (vs minimal for centralized)
@@ -155,7 +155,7 @@ PCP over Tor has several limitations:
 4. **Regulatory uncertainty:** Encrypt-at-rest conflicts with lawful access in some jurisdictions
 5. **Adoption barriers:** Users, verifiers, and issuers must all adopt the system
 
-**Despite these limitations, PCP over Tor provides the most comprehensive privacy protection of any identity verification system to date.**
+**Despite these limitations, Idiomark over Tor provides the most comprehensive privacy protection of any identity verification system to date.**
 
 ---
 
@@ -163,7 +163,7 @@ PCP over Tor has several limitations:
 
 We outline three directions for future research:
 
-### Direction 1: Post-Quantum PCP over Tor
+### Direction 1: Post-Quantum Idiomark over Tor
 
 **Problem:** Current VOPRF construction (DDH in ristretto255) is vulnerable to quantum attacks.
 
@@ -172,7 +172,7 @@ We outline three directions for future research:
 - Hash-based OPRFs (e.g., based on cryptographic hash functions)
 - Hybrid construction (classical + post-quantum for transitional security)
 
-**Expected impact:** Extend PCP over Tor's security to the post-quantum era (10-20 years).
+**Expected impact:** Extend Idiomark over Tor's security to the post-quantum era (10-20 years).
 
 ### Direction 2: Decentralized Issuer Model
 
@@ -202,7 +202,7 @@ We outline three directions for future research:
 
 The **identity verification paradox** — proving who you are without revealing who you are — has long seemed like an impossible contradiction. Traditional identity systems force users to choose between **convenience** (clearnet verification) and **privacy** (no verification at all).
 
-PCP over Tor demonstrates that this is a **false dichotomy**. By composing four independently-studied privacy technologies (Tor, VOPRF, ORAM, consent engine), we achieve complete identity verification privacy with competitive performance.
+Idiomark over Tor demonstrates that this is a **false dichotomy**. By composing four independently-studied privacy technologies (Tor, VOPRF, ORAM, consent engine), we achieve complete identity verification privacy with competitive performance.
 
 But this is more than a technical achievement. It represents a **philosophical shift** in how we think about identity in the digital age.
 
@@ -210,7 +210,7 @@ But this is more than a technical achievement. It represents a **philosophical s
 
 Current identity systems are built on a fundamental premise: **identity must be centralized to be useful**. Governments issue ID cards. Tech companies provide "single sign-on" services. Financial institutions maintain KYC databases. Each centralization event creates a honeypot — a target for data breaches, surveillance, and abuse.
 
-PCP over Tor challenges this premise. We show that identity can be:
+Idiomark over Tor challenges this premise. We show that identity can be:
 
 - **Portable:** Move your credentials across platforms without re-verification
 - **Selective:** Disclose only what each verifier requires
@@ -224,13 +224,13 @@ PCP over Tor challenges this premise. We show that identity can be:
 
 The current web is built on **surveillance capitalism**: users trade personal data for access to services. This transaction is often opaque, irreversible, and exploitative. Users do not know what data is collected, how it is used, or who it is sold to.
 
-PCP over Tor inverts this model. Instead of **data extraction**, we enable **selective disclosure**. Instead of **surveillance**, we enable **consent**. Users decide — per-request, per-claim, per-verifier — what information to share.
+Idiomark over Tor inverts this model. Instead of **data extraction**, we enable **selective disclosure**. Instead of **surveillance**, we enable **consent**. Users decide — per-request, per-claim, per-verifier — what information to share.
 
 This is not just a technical improvement. It is a **reclaiming of digital autonomy**.
 
 ### 9.6.3 A Path Forward
 
-PCP over Tor is not a finished product. It is a research prototype — a proof of concept that complete identity verification privacy is achievable. But the path forward is clear:
+Idiomark over Tor is not a finished product. It is a research prototype — a proof of concept that complete identity verification privacy is achievable. But the path forward is clear:
 
 1. **Standardize:** Work with IETF, W3C, and standards bodies to codify the protocol
 2. **Implement:** Build production-ready implementations in multiple languages
@@ -238,7 +238,7 @@ PCP over Tor is not a finished product. It is a research prototype — a proof o
 4. **Iterate:** Incorporate feedback, improve performance, extend functionality
 5. **Adopt:** Partner with issuers (governments, universities) and verifiers (employers, services)
 
-**The future of identity is portable, user-controlled, and privacy-preserving.** PCP over Tor provides a path toward that future.
+**The future of identity is portable, user-controlled, and privacy-preserving.** Idiomark over Tor provides a path toward that future.
 
 ---
 
@@ -246,7 +246,7 @@ PCP over Tor is not a finished product. It is a research prototype — a proof o
 
 ### 9.7.1 For Cryptography Research
 
-PCP over Tor demonstrates the value of **cryptographic composition**. Rather than inventing new primitives, we combine existing ones (VOPRF, ORAM, Tor) in novel ways. This compositional approach has broader applicability:
+Idiomark over Tor demonstrates the value of **cryptographic composition**. Rather than inventing new primitives, we combine existing ones (VOPRF, ORAM, Tor) in novel ways. This compositional approach has broader applicability:
 
 - **Privacy-preserving payments:** Combine ORAM with confidential transactions
 - **Private messaging:** Combine PIR with end-to-end encryption
@@ -256,7 +256,7 @@ PCP over Tor demonstrates the value of **cryptographic composition**. Rather tha
 
 ### 9.7.2 For Policy and Regulation
 
-PCP over Tor provides a technical foundation for **rights-respecting identity regulation**. Current regulations (GDPR, CCPA, eIDAS) emphasize privacy but lack technical specifications for compliance. PCP over Tor demonstrates how privacy principles can be **architected into systems by design**, not bolted on as an afterthought.
+Idiomark over Tor provides a technical foundation for **rights-respecting identity regulation**. Current regulations (GDPR, CCPA, eIDAS) emphasize privacy but lack technical specifications for compliance. Idiomark over Tor demonstrates how privacy principles can be **architected into systems by design**, not bolted on as an afterthought.
 
 Regulators should:
 - **Incentivize privacy-by-design** certifications for identity systems
@@ -273,7 +273,7 @@ The ability to verify identity without compromising privacy is essential for **d
 - **Whistleblowers** can authenticate disclosures without exposure
 - **Marginalized communities** can access services without discrimination
 
-PCP over Tor is not just about privacy. It is about **protecting the vulnerable** and **enabling free expression**.
+Idiomark over Tor is not just about privacy. It is about **protecting the vulnerable** and **enabling free expression**.
 
 ---
 
@@ -281,11 +281,11 @@ PCP over Tor is not just about privacy. It is about **protecting the vulnerable*
 
 The identity verification landscape is at a crossroads. One path leads to **greater centralization, surveillance, and control**. The other leads to **decentralization, privacy, and user autonomy**.
 
-PCP over Tor illuminates the second path. But we cannot walk it alone.
+Idiomark over Tor illuminates the second path. But we cannot walk it alone.
 
 **To researchers:** Build on this work. Extend the protocol. Improve the performance. Prove stronger security theorems.
 
-**To engineers:** Implement PCP over Tor. Audit the code. Find bugs. Fix them. Deploy it.
+**To engineers:** Implement Idiomark over Tor. Audit the code. Find bugs. Fix them. Deploy it.
 
 **To issuers:** Issue privacy-preserving credentials. Give users control. Be a privacy leader, not a laggard.
 
@@ -318,8 +318,8 @@ This work builds on decades of research in anonymous credentials, privacy networ
 - The **PETS Symposium** and **USENIX Security** communities for rigorous feedback on early versions of this work
 - The **International Association for Cryptologic Research (IACR)** for fostering collaboration
 
-**To the PCP Protocol contributors:**
-- The **PCP Protocol development team** for implementing the concepts described in this paper
+**To the Idiomark contributors:**
+- The **Idiomark development team** for implementing the concepts described in this paper
 - The **open-source community** for auditing, testing, and improving the codebase
 
 ### Funding and Support
@@ -393,7 +393,7 @@ See: `docs/research/appendices/`
 
 **End of §9: Conclusion**
 
-The complete PCP over Tor research paper is structured as follows:
+The complete Idiomark over Tor research paper is structured as follows:
 
 | Section | File | Content |
 |---------|------|---------|

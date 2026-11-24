@@ -386,7 +386,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-001',
     personalityId: 'dev-001',
     personalityName: 'Full-Stack Developer',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'GitHub', username: 'octocat', weight: 0.5, lastSync: new Date('2024-01-15') },
@@ -415,7 +415,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-002',
     personalityId: 'dev-002',
     personalityName: 'Rust Systems Engineer',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'GitHub', username: 'rustacean', weight: 0.6, lastSync: new Date('2024-01-14') },
@@ -440,7 +440,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-003',
     personalityId: 'dev-003',
     personalityName: 'ML Research Engineer',
-    format: 'pcp',
+    format: 'idiomark',
     version: 'latest',
     sources: [
       { platform: 'GitHub', username: 'mlhacker', weight: 0.4, lastSync: new Date('2024-01-13') },
@@ -466,7 +466,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-004',
     personalityId: 'dev-004',
     personalityName: 'React UI Specialist',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'GitHub', username: 'frontendninja', weight: 0.5, lastSync: new Date('2024-01-16') },
@@ -496,7 +496,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-005',
     personalityId: 'social-001',
     personalityName: 'Community Builder',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'Twitter', username: 'socialguru', weight: 0.4, lastSync: new Date('2024-01-15') },
@@ -525,7 +525,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-006',
     personalityId: 'social-002',
     personalityName: 'Tech Influencer',
-    format: 'pcp',
+    format: 'idiomark',
     version: '1.0',
     sources: [
       { platform: 'Twitter', username: 'influencer_x', weight: 0.7, lastSync: new Date('2024-01-14') },
@@ -579,7 +579,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-008',
     personalityId: 'finance-001',
     personalityName: 'DeFi Analyst',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'Twitter', username: 'cryptowhale', weight: 0.4, lastSync: new Date('2024-01-15') },
@@ -633,7 +633,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-010',
     personalityId: 'finance-003',
     personalityName: 'Traditional Finance Analyst',
-    format: 'pcp',
+    format: 'idiomark',
     version: '1.0',
     sources: [
       { platform: 'LinkedIn', username: 'tradfi_expert', weight: 0.5, lastSync: new Date('2024-01-13') },
@@ -662,7 +662,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-011',
     personalityId: 'design-001',
     personalityName: 'Senior UX Designer',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'Figma', username: 'uxmaster', weight: 0.4, lastSync: new Date('2024-01-15') },
@@ -691,7 +691,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-012',
     personalityId: 'design-002',
     personalityName: 'Brand Identity Designer',
-    format: 'pcp',
+    format: 'idiomark',
     version: 'latest',
     sources: [
       { platform: 'Behance', username: 'brandartist', weight: 0.5, lastSync: new Date('2024-01-14') },
@@ -742,7 +742,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-014',
     personalityId: 'design-004',
     personalityName: '3D Environment Artist',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'ArtStation', username: '3dartist_jane', weight: 0.5, lastSync: new Date('2024-01-15') },
@@ -772,7 +772,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-015',
     personalityId: 'media-001',
     personalityName: 'Tech Podcast Host',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'Spotify', username: 'podcastpro', weight: 0.4, lastSync: new Date('2024-01-15') },
@@ -801,7 +801,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-016',
     personalityId: 'media-002',
     personalityName: 'YouTube Tech Reviewer',
-    format: 'pcp',
+    format: 'idiomark',
     version: 'latest',
     sources: [
       { platform: 'YouTube', username: 'youtuber_tech', weight: 0.7, lastSync: new Date('2024-01-14') },
@@ -881,7 +881,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-019',
     personalityId: 'gaming-001',
     personalityName: 'Esports Champion',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'Twitch', username: 'pro_gamer_x', weight: 0.4, lastSync: new Date('2024-01-15') },
@@ -910,7 +910,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-020',
     personalityId: 'gaming-002',
     personalityName: 'Speedrun Strategist',
-    format: 'pcp',
+    format: 'idiomark',
     version: 'latest',
     sources: [
       { platform: 'Twitch', username: 'speedrunner99', weight: 0.5, lastSync: new Date('2024-01-14') },
@@ -936,7 +936,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-021',
     personalityId: 'gaming-003',
     personalityName: 'Indie Game Developer',
-    format: 'pcp',
+    format: 'idiomark',
     version: '2.0',
     sources: [
       { platform: 'GitHub', username: 'gamedev_mike', weight: 0.5, lastSync: new Date('2024-01-13') },
@@ -991,7 +991,7 @@ export const mockListings: PersonalityListing[] = [
     sellerId: 'gh-023',
     personalityId: 'dev-005',
     personalityName: 'Junior Developer',
-    format: 'pcp',
+    format: 'idiomark',
     version: '1.0',
     sources: [
       { platform: 'GitHub', username: 'newbie_coder', weight: 0.7, lastSync: new Date('2024-01-14') },
@@ -1067,14 +1067,14 @@ export function canPlaceBid(
   if (perms.maxBidAmount !== -1 && amount > perms.maxBidAmount) {
     return {
       can: false,
-      reason: `Bid exceeds maximum (${perms.maxBidAmount} PCP). Upgrade your tier to bid higher.`,
+      reason: `Bid exceeds maximum (${perms.maxBidAmount} Idiomark). Upgrade your tier to bid higher.`,
     };
   }
 
   if (perms.totalBidLimit !== -1 && currentBidsTotal + amount > perms.totalBidLimit) {
     return {
       can: false,
-      reason: `Total bids would exceed limit (${perms.totalBidLimit} PCP).`,
+      reason: `Total bids would exceed limit (${perms.totalBidLimit} Idiomark).`,
     };
   }
 

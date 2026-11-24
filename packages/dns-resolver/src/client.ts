@@ -1,14 +1,14 @@
 /**
- * PCP DNS Resolver Client
+ * Idiomark DNS Resolver Client
  *
- * Resolves pcp:// addresses via DNS infrastructure
+ * Resolves idiomark:// addresses via DNS infrastructure
  */
 
 import { parseDNSRecord, toResolutionResult, verifySignature } from './dns-parser.js'
 import { evaluateConsent, filterClaims, createDefaultPolicy } from './consent.js'
 import type {
   ResolveOptions,
-  PCPResolution,
+  IdiomarkResolution,
   ConsentPolicy,
   StorageEndpoint
 } from './types.js'
@@ -22,26 +22,26 @@ class MockDNSResolver {
   constructor() {
     // Initialize with test records
     this.records.set(
-      '_pcp._tcp.usr_abc123.pcp.cloud',
-      '"v=pcp1;id=did:pcp:usr_abc123;s3=s3://pcp-cloud/usr_abc123_v7.pcp;ipfs=bafybeihdwdcefgh4q6d5vkxsjcxqy2d7pnx2jr4nndpdzsvu4n2zhwi6dhy;consent=https://consent.pcp.cloud/usr_abc123;ver=v7;sig=a7f3c8b2d4e1f9a6c3e5b7d8a2f1c4e9b6d3a7f2c8b4e1d9f6a3c7e5b8d2f4a9c"'
+      '_idiomark._tcp.usr_abc123.idiomark.cloud',
+      '"v=idiomark1;id=did:idiomark:usr_abc123;s3=s3://idiomark-cloud/usr_abc123_v7.idiomark;ipfs=bafybeihdwdcefgh4q6d5vkxsjcxqy2d7pnx2jr4nndpdzsvu4n2zhwi6dhy;consent=https://consent.idiomark.cloud/usr_abc123;ver=v7;sig=a7f3c8b2d4e1f9a6c3e5b7d8a2f1c4e9b6d3a7f2c8b4e1d9f6a3c7e5b8d2f4a9c"'
     )
 
     this.records.set(
-      '_pcp._tcp.jane_developer.pcp.cloud',
-      '"v=pcp1;id=did:pcp:jane_developer;s3=s3://pcp-cloud/jane_developer_v3.pcp;consent=https://consent.pcp.cloud/jane_developer;ver=v3;sig=xyz123"'
+      '_idiomark._tcp.jane_developer.idiomark.cloud',
+      '"v=idiomark1;id=did:idiomark:jane_developer;s3=s3://idiomark-cloud/jane_developer_v3.idiomark;consent=https://consent.idiomark.cloud/jane_developer;ver=v3;sig=xyz123"'
     )
 
     this.records.set(
-      '_pcp._tcp.test_user.pcp.cloud',
-      '"v=pcp1;id=did:pcp:test_user;s3=s3://pcp-cloud/test_user_v1.pcp;consent=https://consent.pcp.cloud/test_user;ver=v1;sig=testsig"'
+      '_idiomark._tcp.test_user.idiomark.cloud',
+      '"v=idiomark1;id=did:idiomark:test_user;s3=s3://idiomark-cloud/test_user_v1.idiomark;consent=https://consent.idiomark.cloud/test_user;ver=v1;sig=testsig"'
     )
   }
 
   /**
-   * Query DNS for a PCP record
+   * Query DNS for a Idiomark record
    */
-  async query(entityId: string, domain = 'pcp.cloud'): Promise<string> {
-    const fqdn = `_pcp._tcp.${entityId}.${domain}`
+  async query(entityId: string, domain = 'idiomark.cloud'): Promise<string> {
+    const fqdn = `_idiomark._tcp.${entityId}.${domain}`
     const record = this.records.get(fqdn)
 
     if (!record) {
@@ -55,19 +55,19 @@ class MockDNSResolver {
    * Add a test record
    */
   addRecord(entityId: string, record: string): void {
-    this.records.set(`_pcp._tcp.${entityId}.pcp.cloud`, record)
+    this.records.set(`_idiomark._tcp.${entityId}.idiomark.cloud`, record)
   }
 }
 
 /**
- * Mock PCP file storage for POC
+ * Mock Idiomark file storage for POC
  */
-class MockPCPStorage {
+class MockIdiomarkStorage {
   private files = new Map<string, Record<string, unknown>>()
 
   constructor() {
-    // Initialize with test PCP files
-    this.files.set('usr_abc123_v7.pcp', {
+    // Initialize with test Idiomark files
+    this.files.set('usr_abc123_v7.idiomark', {
       entity: { id: 'usr_abc123', version: 'v7' },
       claims: {
         pep_p: {
@@ -97,7 +97,7 @@ class MockPCPStorage {
       generated_at: '2026-02-21T00:00:00Z'
     })
 
-    this.files.set('jane_developer_v3.pcp', {
+    this.files.set('jane_developer_v3.idiomark', {
       entity: { id: 'jane_developer', version: 'v3' },
       claims: {
         pep_p: {
@@ -112,7 +112,7 @@ class MockPCPStorage {
       generated_at: '2026-02-20T00:00:00Z'
     })
 
-    this.files.set('test_user_v1.pcp', {
+    this.files.set('test_user_v1.idiomark', {
       entity: { id: 'test_user', version: 'v1' },
       claims: {
         pep_p: {
@@ -125,20 +125,20 @@ class MockPCPStorage {
   }
 
   /**
-   * Fetch a PCP file from storage
+   * Fetch a Idiomark file from storage
    */
   async fetch(filename: string): Promise<Record<string, unknown>> {
     const file = this.files.get(filename)
 
     if (!file) {
-      throw new Error(`PCP file not found: ${filename}`)
+      throw new Error(`Idiomark file not found: ${filename}`)
     }
 
     return file
   }
 
   /**
-   * Add a test PCP file
+   * Add a test Idiomark file
    */
   addFile(filename: string, content: Record<string, unknown>): void {
     this.files.set(filename, content)
@@ -182,24 +182,24 @@ class MockConsentStore {
 
 // Global instances for POC
 const dnsResolver = new MockDNSResolver()
-const pcpStorage = new MockPCPStorage()
+const idiomarkStorage = new MockIdiomarkStorage()
 const consentStore = new MockConsentStore()
 
 /**
- * Resolve a pcp:// address to claims
+ * Resolve a idiomark:// address to claims
  *
  * @example
  * ```ts
- * const result = await resolvePCP('usr_abc123', {
+ * const result = await resolveIdiomark('usr_abc123', {
  *   requester: 'claude.ai',
  *   purpose: 'creative_writing_ai'
  * })
  * ```
  */
-export async function resolvePCP(
+export async function resolveIdiomark(
   entityId: string,
   options: ResolveOptions
-): Promise<PCPResolution> {
+): Promise<IdiomarkResolution> {
   const { requester, purpose, emergency = false, fetchClaims = true } = options
 
   // Step 1: DNS resolution
@@ -224,14 +224,14 @@ export async function resolvePCP(
   let claims
   if (fetchClaims && consent.allowed) {
     // Fetch from primary endpoint
-    const filename = `${entityId}_${resolution.version}.pcp`
-    const pcpFile = await pcpStorage.fetch(filename)
+    const filename = `${entityId}_${resolution.version}.idiomark`
+    const idiomarkFile = await idiomarkStorage.fetch(filename)
 
     claims = {
       entityId,
       version: resolution.version,
-      claims: filterClaims(pcpFile.claims as Record<string, unknown>, consent),
-      omittedFields: calculateOmittedFields(pcpFile.claims as Record<string, unknown>, consent),
+      claims: filterClaims(idiomarkFile.claims as Record<string, unknown>, consent),
+      omittedFields: calculateOmittedFields(idiomarkFile.claims as Record<string, unknown>, consent),
       filteredAt: new Date().toISOString()
     }
   }
@@ -270,6 +270,6 @@ function calculateOmittedFields(
  */
 export const __test__ = {
   dnsResolver,
-  pcpStorage,
+  idiomarkStorage,
   consentStore
 }

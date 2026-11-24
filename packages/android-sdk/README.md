@@ -1,15 +1,15 @@
-# PCP Android SDK
+# Idiomark Android SDK
 
-Native Android SDK for the Personality Characterization Protocol (PCP).
+Native Android SDK for the Personality Characterization Protocol (Idiomark).
 
 ## Overview
 
-The PCP Android SDK allows Android apps to:
+The Idiomark Android SDK allows Android apps to:
 
-- Load PCP profiles from local storage or cloud API
-- Parse and validate PCP file format
+- Load Idiomark profiles from local storage or cloud API
+- Parse and validate Idiomark file format
 - Inject personality into any text input
-- Sync profiles with PCP Cloud for cross-device access
+- Sync profiles with Idiomark Cloud for cross-device access
 - Provide personality injection as an Android library/SDK
 
 ## Features
@@ -24,33 +24,33 @@ The PCP Android SDK allows Android apps to:
 ## Project Structure
 
 ```
-PCPAndroidSDK/
+IdiomarkAndroidSDK/
 ├── build.gradle.kts
 ├── settings.gradle.kts
-├── pcp-sdk/
+├── idiomark-sdk/
 │   ├── build.gradle.kts
-│   └── src/main/java/pcp/sdk/
-│       ├── PCPProfile.kt                    # Data models
+│   └── src/main/java/idiomark/sdk/
+│       ├── IdiomarkProfile.kt                    # Data models
 │       ├── Personality.kt                   # Personality types
 │       ├── PersonalityV2.kt                 # V2 experimental types
 │       ├── ValidationResult.kt              # Validation types
-│       ├── PCPProfileManager.kt             # Profile CRUD
-│       ├── PCPCloudSync.kt                  # Cloud API client
-│       ├── PCPInjector.kt                   # Text injection
+│       ├── IdiomarkProfileManager.kt             # Profile CRUD
+│       ├── IdiomarkCloudSync.kt                  # Cloud API client
+│       ├── IdiomarkInjector.kt                   # Text injection
 │       ├── security/
-│       │   ├── PCPEncryption.kt             # Crypto wrapper
-│       │   └── PCPKeyManager.kt             # Secure storage
+│       │   ├── IdiomarkEncryption.kt             # Crypto wrapper
+│       │   └── IdiomarkKeyManager.kt             # Secure storage
 │       ├── internal/
-│       │   ├── PCPCloudApiService.kt        # API interface
-│       │   ├── PCPCloudApiServiceImpl.kt    # API implementation
-│       │   └── PCPWorkManager.kt            # Background sync
+│       │   ├── IdiomarkCloudApiService.kt        # API interface
+│       │   ├── IdiomarkCloudApiServiceImpl.kt    # API implementation
+│       │   └── IdiomarkWorkManager.kt            # Background sync
 │       └── database/
-│           ├── PCPEntity.kt                 # Room entity
-│           ├── PCPDao.kt                    # Room DAO
-│           ├── PCPDatabase.kt               # Room database
+│           ├── IdiomarkEntity.kt                 # Room entity
+│           ├── IdiomarkDao.kt                    # Room DAO
+│           ├── IdiomarkDatabase.kt               # Room database
 │           └── Converters.kt                # Type converters
 ├── app/
-│   └── src/main/java/pcp/demo/
+│   └── src/main/java/idiomark/demo/
 │       ├── MainActivity.kt                  # Demo app entry
 │       └── ui/
 │           ├── screens/                     # Demo screens
@@ -75,7 +75,7 @@ Add the SDK to your project:
 
 ```gradle
 dependencies {
-    implementation(project(":pcp-sdk"))
+    implementation(project(":idiomark-sdk"))
 }
 ```
 
@@ -89,7 +89,7 @@ class MyApplication : Application() {
         super.onCreate()
 
         // Initialize the profile manager
-        PCPProfileManager.getInstance(this)
+        IdiomarkProfileManager.getInstance(this)
     }
 }
 ```
@@ -97,16 +97,16 @@ class MyApplication : Application() {
 ### Load a Profile
 
 ```kotlin
-val profileManager = PCPProfileManager.getInstance(context)
+val profileManager = IdiomarkProfileManager.getInstance(context)
 
 // Load from JSON file
-val profile = profileManager.addProfileFromFile("/path/to/profile.pcp")
+val profile = profileManager.addProfileFromFile("/path/to/profile.idiomark")
 ```
 
 ### Inject Personality
 
 ```kotlin
-val injector = PCPInjector.getInstance()
+val injector = IdiomarkInjector.getInstance()
 
 val config = InjectionConfig(
     injectEmoji = true,
@@ -124,12 +124,12 @@ val result = injector.inject(
 ### Cloud Sync
 
 ```kotlin
-val cloudConfig = PCPCloudConfig(
-    baseUrl = "https://api.pcp.example.com",
+val cloudConfig = IdiomarkCloudConfig(
+    baseUrl = "https://api.idiomark.example.com",
     enableAutoSync = true
 )
 
-val cloudSync = PCPCloudSync.getInstance(context, cloudConfig)
+val cloudSync = IdiomarkCloudSync.getInstance(context, cloudConfig)
 
 // Authenticate
 cloudSync.authenticate(AuthCredentials.ApiKey("your-api-key"))
@@ -148,7 +148,7 @@ cloudSync.sync().collect { progress ->
 
 The SDK includes full data model support for:
 
-- `PCPFile` - Main profile structure
+- `IdiomarkFile` - Main profile structure
 - `Personality` - Core personality traits (V1)
 - `PersonalityV2` - Experimental traits
 - `Voice` - Tone and communication style
@@ -169,4 +169,4 @@ The included demo app showcases:
 
 ## License
 
-This SDK is part of the PCP Protocol project.
+This SDK is part of the Idiomark project.

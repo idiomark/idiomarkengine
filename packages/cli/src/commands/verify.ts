@@ -1,7 +1,7 @@
 /**
  * Verify Command - Package Integrity Verification
  *
- * Verifies that installed PCP packages match the officially published
+ * Verifies that installed Idiomark packages match the officially published
  * cryptographic fingerprints. This ensures supply chain security by
  * confirming no tampering occurred between publication and installation.
  *
@@ -16,13 +16,13 @@
  *
  * ```bash
  * # Verify a specific package
- * pcp verify @idiomark/core
+ * idiomark verify @idiomark/core
  *
  * # Verify with verbose output
- * pcp verify @idiomark/core --verbose
+ * idiomark verify @idiomark/core --verbose
  *
  * # Verify using local manifest (for development)
- * pcp verify @idiomark/core --local
+ * idiomark verify @idiomark/core --local
  * ```
  *
  * ## Exit Codes
@@ -132,7 +132,7 @@ async function hashDirectory(dirPath: string): Promise<Record<string, string>> {
 // ============================================================================
 
 async function fetchPublishedManifest(): Promise<BuildManifest | null> {
-  const manifestUrl = 'https://github.com/pcp-protocol/pcp/releases/latest/download/build-manifest.json'
+  const manifestUrl = 'https://github.com/idiomark/idiomarkengine/releases/latest/download/build-manifest.json'
 
   try {
     const response = await fetch(manifestUrl)

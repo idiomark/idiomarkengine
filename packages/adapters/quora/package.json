@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-quora",
   "version": "1.0.0",
-  "description": "Quora adapter for PCP extraction",
+  "description": "Quora adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

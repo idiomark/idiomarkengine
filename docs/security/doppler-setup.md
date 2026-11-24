@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide covers Phase 2 of the PCP Protocol secrets management strategy: migrating from `.env` files to Doppler for centralized secrets management.
+This guide covers Phase 2 of the Idiomark secrets management strategy: migrating from `.env` files to Doppler for centralized secrets management.
 
 **Prerequisites completed:**
 - Phase 1: Gitleaks pre-commit hooks (see `~/.claude/projects/C--Users-jrnew/secrets-management.md`)
@@ -50,11 +50,11 @@ This opens a browser window. Complete the OAuth flow to authenticate.
 
 ### Create Doppler Project
 
-1. In the Doppler dashboard, create a new project named `pcp-protocol`
+1. In the Doppler dashboard, create a new project named `idiomark`
 2. Or use the CLI:
 
 ```powershell
-doppler projects create pcp-protocol
+doppler projects create idiomark
 ```
 
 ### Configure Environments
@@ -63,15 +63,15 @@ Create three environments to match your deployment stages:
 
 ```powershell
 # Create environments (if not auto-created)
-doppler environments create dev --project pcp-protocol
-doppler environments create staging --project pcp-protocol
-doppler environments create production --project pcp-protocol
+doppler environments create dev --project idiomark
+doppler environments create staging --project idiomark
+doppler environments create production --project idiomark
 ```
 
 ### Environment Structure
 
 ```
-pcp-protocol/
+idiomark/
 ├── dev/           # Local development, feature branches
 ├── staging/       # Pre-production testing
 └── production/    # Live environment
@@ -89,41 +89,41 @@ From `packages/api/.env.example`, these secrets need to be configured:
 
 ```powershell
 # Set secrets one by one
-doppler secrets set PORT=3000 --project pcp-protocol --config dev
-doppler secrets set HOST=0.0.0.0 --project pcp-protocol --config dev
-doppler secrets set NODE_ENV=development --project pcp-protocol --config dev
-doppler secrets set LOG_LEVEL=debug --project pcp-protocol --config dev
+doppler secrets set PORT=3000 --project idiomark --config dev
+doppler secrets set HOST=0.0.0.0 --project idiomark --config dev
+doppler secrets set NODE_ENV=development --project idiomark --config dev
+doppler secrets set LOG_LEVEL=debug --project idiomark --config dev
 
 # Authentication secrets
-doppler secrets set JWT_SECRET=dev-jwt-secret-32-chars-minimum --project pcp-protocol --config dev
-doppler secrets set COOKIE_SECRET=dev-cookie-secret-32-chars --project pcp-protocol --config dev
-doppler secrets set SERVICE_SECRET=dev-service-secret-64-chars-hex --project pcp-protocol --config dev
-doppler secrets set ENCRYPTION_KEY=64-character-hex-string --project pcp-protocol --config dev
+doppler secrets set JWT_SECRET=dev-jwt-secret-32-chars-minimum --project idiomark --config dev
+doppler secrets set COOKIE_SECRET=dev-cookie-secret-32-chars --project idiomark --config dev
+doppler secrets set SERVICE_SECRET=dev-service-secret-64-chars-hex --project idiomark --config dev
+doppler secrets set ENCRYPTION_KEY=64-character-hex-string --project idiomark --config dev
 
 # Database (use your actual dev credentials)
-doppler secrets set DATABASE_URL=postgres://postgres:postgres@localhost:5432/pcp_cloud --project pcp-protocol --config dev
-doppler secrets set POSTGRES_HOST=localhost --project pcp-protocol --config dev
-doppler secrets set POSTGRES_PORT=5432 --project pcp-protocol --config dev
-doppler secrets set POSTGRES_USER=postgres --project pcp-protocol --config dev
-doppler secrets set POSTGRES_PASSWORD=postgres --project pcp-protocol --config dev
-doppler secrets set POSTGRES_DB=pcp_cloud --project pcp-protocol --config dev
+doppler secrets set DATABASE_URL=postgres://postgres:postgres@localhost:5432/idiomark_cloud --project idiomark --config dev
+doppler secrets set POSTGRES_HOST=localhost --project idiomark --config dev
+doppler secrets set POSTGRES_PORT=5432 --project idiomark --config dev
+doppler secrets set POSTGRES_USER=postgres --project idiomark --config dev
+doppler secrets set POSTGRES_PASSWORD=postgres --project idiomark --config dev
+doppler secrets set POSTGRES_DB=idiomark_cloud --project idiomark --config dev
 
 # Redis
-doppler secrets set REDIS_HOST=localhost --project pcp-protocol --config dev
-doppler secrets set REDIS_PORT=6379 --project pcp-protocol --config dev
-doppler secrets set REDIS_ENABLED=false --project pcp-protocol --config dev
+doppler secrets set REDIS_HOST=localhost --project idiomark --config dev
+doppler secrets set REDIS_PORT=6379 --project idiomark --config dev
+doppler secrets set REDIS_ENABLED=false --project idiomark --config dev
 
 # OAuth Providers (use your actual dev credentials)
-doppler secrets set GITHUB_CLIENT_ID=your-dev-github-client-id --project pcp-protocol --config dev
-doppler secrets set GITHUB_CLIENT_SECRET=your-dev-github-client-secret --project pcp-protocol --config dev
-doppler secrets set GOOGLE_CLIENT_ID=your-dev-google-client-id --project pcp-protocol --config dev
-doppler secrets set GOOGLE_CLIENT_SECRET=your-dev-google-client-secret --project pcp-protocol --config dev
-doppler secrets set DISCORD_CLIENT_ID=your-dev-discord-client-id --project pcp-protocol --config dev
-doppler secrets set DISCORD_CLIENT_SECRET=your-dev-discord-client-secret --project pcp-protocol --config dev
+doppler secrets set GITHUB_CLIENT_ID=your-dev-github-client-id --project idiomark --config dev
+doppler secrets set GITHUB_CLIENT_SECRET=your-dev-github-client-secret --project idiomark --config dev
+doppler secrets set GOOGLE_CLIENT_ID=your-dev-google-client-id --project idiomark --config dev
+doppler secrets set GOOGLE_CLIENT_SECRET=your-dev-google-client-secret --project idiomark --config dev
+doppler secrets set DISCORD_CLIENT_ID=your-dev-discord-client-id --project idiomark --config dev
+doppler secrets set DISCORD_CLIENT_SECRET=your-dev-discord-client-secret --project idiomark --config dev
 
 # CORS
-doppler secrets set FRONTEND_URL=http://localhost:3001 --project pcp-protocol --config dev
-doppler secrets set ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001 --project pcp-protocol --config dev
+doppler secrets set FRONTEND_URL=http://localhost:3001 --project idiomark --config dev
+doppler secrets set ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001 --project idiomark --config dev
 ```
 
 #### Batch Import from .env File
@@ -132,10 +132,10 @@ If you have an existing `.env` file:
 
 ```powershell
 # Navigate to packages/api directory
-cd E:\dev\projects\pcp-protocol\packages\api
+cd E:\dev\projects\idiomark\packages\api
 
 # Import all secrets at once
-doppler secrets upload .env --project pcp-protocol --config dev
+doppler secrets upload .env --project idiomark --config dev
 ```
 
 ### Production Environment (`production`)
@@ -150,12 +150,12 @@ $serviceSecret = -join (1..64 | ForEach-Object { '{0:x}' -f (Get-Random -Max 16)
 $encryptionKey = -join (1..64 | ForEach-Object { '{0:x}' -f (Get-Random -Max 16) })
 
 # Set production secrets (use actual values, not these variables)
-doppler secrets set JWT_SECRET=<secure-64-char-string> --project pcp-protocol --config production
-doppler secrets set COOKIE_SECRET=<secure-64-char-string> --project pcp-protocol --config production
-doppler secrets set SERVICE_SECRET=<64-char-hex> --project pcp-protocol --config production
-doppler secrets set ENCRYPTION_KEY=<64-char-hex> --project pcp-protocol --config production
-doppler secrets set NODE_ENV=production --project pcp-protocol --config production
-doppler secrets set LOG_LEVEL=warn --project pcp-protocol --config production
+doppler secrets set JWT_SECRET=<secure-64-char-string> --project idiomark --config production
+doppler secrets set COOKIE_SECRET=<secure-64-char-string> --project idiomark --config production
+doppler secrets set SERVICE_SECRET=<64-char-hex> --project idiomark --config production
+doppler secrets set ENCRYPTION_KEY=<64-char-hex> --project idiomark --config production
+doppler secrets set NODE_ENV=production --project idiomark --config production
+doppler secrets set LOG_LEVEL=warn --project idiomark --config production
 ```
 
 ---
@@ -169,19 +169,19 @@ For GitHub Actions, create service tokens for each environment:
 ```powershell
 # Development token (for PR builds, feature tests)
 doppler tokens create github-actions-dev \
-  --project pcp-protocol \
+  --project idiomark \
   --config dev \
   --plain
 
 # Staging token (for staging deployments)
 doppler tokens create github-actions-staging \
-  --project pcp-protocol \
+  --project idiomark \
   --config staging \
   --plain
 
 # Production token (for production deployments)
 doppler tokens create github-actions-prod \
-  --project pcp-protocol \
+  --project idiomark \
   --config production \
   --plain \
   --max-age 2592000  # 30 days, use shorter for production
@@ -191,7 +191,7 @@ doppler tokens create github-actions-prod \
 
 Add these tokens to your GitHub repository secrets:
 
-1. Go to: `https://github.com/pcp-protocol/pcp-protocol/settings/secrets/actions`
+1. Go to: `https://github.com/idiomark/idiomarkengine/settings/secrets/actions`
 2. Add the following repository secrets:
 
 | Secret Name | Description |
@@ -294,14 +294,14 @@ Create a `doppler.yaml` file in the repository root:
 ```yaml
 # doppler.yaml
 setup:
-  project: pcp-protocol
+  project: idiomark
   config: dev
 ```
 
 Link the project:
 
 ```powershell
-cd E:\dev\projects\pcp-protocol
+cd E:\dev\projects\idiomark
 doppler setup
 ```
 
@@ -338,7 +338,7 @@ For monorepo packages with different secret requirements:
 
 ```powershell
 # Run API with API-specific secrets
-cd E:\dev\projects\pcp-protocol\packages\api
+cd E:\dev\projects\idiomark\packages\api
 doppler run -- pnpm dev
 
 # Run from root with filter
@@ -421,13 +421,13 @@ Add scripts for different environments:
 ```powershell
 # Grant developer access to dev environment only
 doppler projects users add developer@example.com \
-  --project pcp-protocol \
+  --project idiomark \
   --role developer \
   --configs dev
 
 # Grant admin access to all environments
 doppler projects users add admin@example.com \
-  --project pcp-protocol \
+  --project idiomark \
   --role admin \
   --configs dev,staging,production
 ```
@@ -506,10 +506,10 @@ Enable and review audit logs (Pro plan and above):
 
 ```powershell
 # View recent activity
-doppler activity --project pcp-protocol
+doppler activity --project idiomark
 
 # Export audit log
-doppler activity --project pcp-protocol --format json > audit-log.json
+doppler activity --project idiomark --format json > audit-log.json
 ```
 
 ### Token Scoping
@@ -519,13 +519,13 @@ Use minimal scope for service tokens:
 ```powershell
 # Read-only token for monitoring/observability
 doppler tokens create observability \
-  --project pcp-protocol \
+  --project idiomark \
   --config production \
   --access read
 
 # Scoped to specific secrets only (Enterprise feature)
 doppler tokens create ci-builder \
-  --project pcp-protocol \
+  --project idiomark \
   --config staging \
   --secrets "DATABASE_URL,REDIS_HOST,REDIS_PORT"
 ```
@@ -545,7 +545,7 @@ For production environments, restrict access by IP:
 ### Pre-Migration
 
 - [ ] All team members have Doppler accounts
-- [ ] Doppler project created (`pcp-protocol`)
+- [ ] Doppler project created (`idiomark`)
 - [ ] Environments configured (dev, staging, production)
 - [ ] Service tokens created and stored in GitHub Secrets
 - [ ] Local CLI installed and authenticated
@@ -575,7 +575,7 @@ After successful migration:
 
 ```powershell
 # Remove .env files (they should be in .gitignore already)
-Remove-Item E:\dev\projects\pcp-protocol\packages\api\.env -ErrorAction SilentlyContinue
+Remove-Item E:\dev\projects\idiomark\packages\api\.env -ErrorAction SilentlyContinue
 
 # Keep .env.example for documentation
 # Update .env.example to reflect current secrets structure
@@ -604,7 +604,7 @@ doppler run --token dp.st.xxxx -- pnpm dev
 doppler configure
 
 # Set the correct project/config
-doppler setup --project pcp-protocol --config dev
+doppler setup --project idiomark --config dev
 ```
 
 #### Secrets not loading
@@ -621,7 +621,7 @@ doppler configure
 
 ```powershell
 # Run from repository root
-cd E:\dev\projects\pcp-protocol
+cd E:\dev\projects\idiomark
 doppler run -- pnpm --filter @idiomark/api dev
 ```
 

@@ -103,7 +103,7 @@ async function getProfilesCount(): Promise<number> {
   try {
     // In production, this would query the storage service or database
     // For now, return mock data
-    // Could potentially count .pcp files in storage
+    // Could potentially count .idiomark files in storage
 
     // Try marketplace stats as a proxy
     const response = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/marketplace/stats`)

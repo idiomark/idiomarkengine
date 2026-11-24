@@ -3,7 +3,7 @@
 /**
  * Activity Feed Component
  *
- * Displays recent activity from the PCP Protocol community.
+ * Displays recent activity from the Idiomark community.
  * Used in the developer hub and community pages.
  */
 
@@ -24,7 +24,7 @@ import { Button } from '@/components/ui/button'
 
 export interface ActivityEvent {
   id: string
-  type: 'bounty_claimed' | 'pcp_created' | 'pep_proposed' | 'hall_of_fame' | 'forum_post' | 'adapter_built' | 'contribution'
+  type: 'bounty_claimed' | 'idiomark_created' | 'pep_proposed' | 'hall_of_fame' | 'forum_post' | 'adapter_built' | 'contribution'
   userId: string
   username: string
   title: string
@@ -63,7 +63,7 @@ export function ActivityFeed({
     switch (type) {
       case 'bounty_claimed':
         return <Trophy className="w-4 h-4 text-accent" />
-      case 'pcp_created':
+      case 'idiomark_created':
         return <Sparkles className="w-4 h-4 text-primary" />
       case 'pep_proposed':
         return <GitBranch className="w-4 h-4 text-blue-400" />
@@ -84,7 +84,7 @@ export function ActivityFeed({
     switch (type) {
       case 'bounty_claimed':
         return 'Bounty Completed'
-      case 'pcp_created':
+      case 'idiomark_created':
         return 'Profile Created'
       case 'pep_proposed':
         return 'PEP Proposed'

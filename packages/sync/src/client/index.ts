@@ -1,7 +1,7 @@
 /**
- * PCP Sync - WebSocket Client
+ * Idiomark Sync - WebSocket Client
  *
- * Client library for real-time PCP file synchronization
+ * Client library for real-time Idiomark file synchronization
  * Handles: reconnection, offline queue, heartbeat
  */
 

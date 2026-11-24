@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-instagram",
   "version": "1.0.0",
-  "description": "Instagram adapter for PCP extraction",
+  "description": "Instagram adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "scripts": {
     "dev": "tsup --watch",

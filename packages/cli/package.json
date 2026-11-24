@@ -2,9 +2,9 @@
   "name": "@idiomark/cli",
   "version": "1.0.0",
   "type": "module",
-  "description": "PCP Protocol CLI - Extract, validate, and serve personality blueprints",
+  "description": "Idiomark CLI - Extract, validate, and serve personality blueprints",
   "bin": {
-    "pcp": "./dist/index.js"
+    "idiomark": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

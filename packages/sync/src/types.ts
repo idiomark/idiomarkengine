@@ -1,5 +1,5 @@
 /**
- * PCP Sync - Real-time synchronization types
+ * Idiomark Sync - Real-time synchronization types
  *
  * Provides WebSocket-based real-time sync for:
  * - Browser extensions (profile updates)
@@ -136,7 +136,7 @@ export interface SyncPullRequest {
   since?: string
 
   /**
-   * Specific PCP file ID to sync
+   * Specific Idiomark file ID to sync
    */
   fileId?: string
 }
@@ -187,7 +187,7 @@ export type ServerMessagePayload =
  */
 export interface FileChangeEvent {
   /**
-   * The PCP file that changed
+   * The Idiomark file that changed
    */
   file: IdiomarkFile
 
@@ -517,7 +517,7 @@ export interface SyncClientConfig {
  * Channel name patterns
  */
 export type ChannelName =
-  | `pcp:${string}`  // Individual PCP file
+  | `idiomark:${string}`  // Individual Idiomark file
   | `user:${string}`  // All files for a user
   | `presence:${string}`  // Presence status
   | 'sync:global'  // Global sync events

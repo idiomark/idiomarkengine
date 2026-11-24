@@ -1,7 +1,7 @@
 /**
- * PCP Teams - Resource Sharing
+ * Idiomark Teams - Resource Sharing
  *
- * Share PCP files and other resources within teams
+ * Share Idiomark files and other resources within teams
  */
 
 import { v4 as uuidv4 } from 'uuid'
@@ -374,7 +374,7 @@ export class ResourceManager {
       eventType: 'resource:accessed',
       actor: userId,
       action: 'access_resource',
-      resourceType: 'pcp:files',
+      resourceType: 'idiomark:files',
       resourceId,
       timestamp: new Date(),
       success,
@@ -533,8 +533,8 @@ export class ResourceManager {
 
     const byType: Record<ResourceType, number> = {
       '*': 0,
-      'pcp:files': 0,
-      'pcp:profiles': 0,
+      'idiomark:files': 0,
+      'idiomark:profiles': 0,
       'team:members': 0,
       'billing:info': 0,
       'team:settings': 0,

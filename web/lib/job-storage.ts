@@ -1,5 +1,5 @@
 /**
- * In-memory job storage for PCP extraction jobs
+ * In-memory job storage for Idiomark extraction jobs
  *
  * TODO: Replace with database persistence (Redis, PostgreSQL, etc.)
  */
@@ -8,7 +8,7 @@ import { IdiomarkFile } from '@idiomark/core'
 
 export type JobStatus = 'processing' | 'completed' | 'failed'
 
-export interface PCPJob {
+export interface IdiomarkJob {
   id: string
   status: JobStatus
   platforms: string[]
@@ -20,11 +20,11 @@ export interface PCPJob {
 }
 
 class JobStorage {
-  private jobs: Map<string, PCPJob> = new Map()
+  private jobs: Map<string, IdiomarkJob> = new Map()
 
-  createJob(job: Omit<PCPJob, 'id' | 'createdAt' | 'status'>): PCPJob {
+  createJob(job: Omit<IdiomarkJob, 'id' | 'createdAt' | 'status'>): IdiomarkJob {
     const id = this.generateId()
-    const newJob: PCPJob = {
+    const newJob: IdiomarkJob = {
       ...job,
       id,
       status: 'processing',
@@ -34,11 +34,11 @@ class JobStorage {
     return newJob
   }
 
-  get(id: string): PCPJob | undefined {
+  get(id: string): IdiomarkJob | undefined {
     return this.jobs.get(id)
   }
 
-  update(id: string, updates: Partial<PCPJob>): PCPJob | undefined {
+  update(id: string, updates: Partial<IdiomarkJob>): IdiomarkJob | undefined {
     const job = this.jobs.get(id)
     if (!job) return undefined
 
@@ -51,7 +51,7 @@ class JobStorage {
     return this.jobs.delete(id)
   }
 
-  list(): PCPJob[] {
+  list(): IdiomarkJob[] {
     return Array.from(this.jobs.values())
   }
 

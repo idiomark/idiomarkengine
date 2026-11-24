@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 interface ActivityFeedItem {
   id: string
-  type: 'bounty_claimed' | 'pcp_created' | 'pep_proposed' | 'hall_of_fame' | 'forum_post'
+  type: 'bounty_claimed' | 'idiomark_created' | 'pep_proposed' | 'hall_of_fame' | 'forum_post'
   user: string
   title: string
   points: number
@@ -19,7 +19,7 @@ interface ActivityFeedItem {
 // Fallback mock data
 const mockActivity: ActivityFeedItem[] = [
   { id: '1', type: 'bounty_claimed', user: 'devuser', title: 'Completed bounty #42 - Discord Adapter', points: 50, time: '5 min ago' },
-  { id: '2', type: 'pcp_created', user: 'alice', title: 'Created a .pcp profile from Twitter', points: 10, time: '12 min ago' },
+  { id: '2', type: 'idiomark_created', user: 'alice', title: 'Created a .idiomark profile from Twitter', points: 10, time: '12 min ago' },
   { id: '3', type: 'pep_proposed', user: 'bob', title: 'PEP-007: "Binary Format V2" proposed', points: 25, time: '1 hr ago' },
   { id: '4', type: 'hall_of_fame', user: 'charlie', title: 'Added to Hall of Fame', points: 100, time: '2 hrs ago' },
   { id: '5', type: 'forum_post', user: 'diana', title: '"Best practices for gaming profiles?"', points: 5, time: '3 hrs ago' },
@@ -61,7 +61,7 @@ function mapActivityType(type: string): ActivityFeedItem['type'] {
     case 'badge_earned':
       return 'bounty_claimed'
     case 'adapter_submitted':
-      return 'pcp_created'
+      return 'idiomark_created'
     case 'quality_rating':
       return 'pep_proposed'
     default:

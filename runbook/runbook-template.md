@@ -96,7 +96,7 @@ jq --version           # JSON processor
 
 ```bash
 # Set up environment (copy to your shell)
-export AWS_PROFILE=pcp-prod
+export AWS_PROFILE=idiomark-prod
 export AWS_REGION=us-east-1
 export DATABASE_URL=[FROM SECRETS MANAGER]
 export LOG_LEVEL=debug
@@ -235,7 +235,7 @@ aws cloudwatch get-metric-statistics \
 
 ```bash
 # Verify service is healthy
-curl -s https://api.pcpprotocol.com/health | jq
+curl -s https://api.idiomarkprotocol.com/health | jq
 
 # Check error rates
 [command]
@@ -256,7 +256,7 @@ curl -s https://api.pcpprotocol.com/health | jq
 echo "Checking service health..."
 
 # API Health
-curl -sf https://api.pcpprotocol.com/health || echo "API UNHEALTHY"
+curl -sf https://api.idiomarkprotocol.com/health || echo "API UNHEALTHY"
 
 # Database Connectivity
 psql $DATABASE_URL -c "SELECT 1;" || echo "DATABASE UNREACHABLE"
@@ -265,7 +265,7 @@ psql $DATABASE_URL -c "SELECT 1;" || echo "DATABASE UNREACHABLE"
 redis-cli ping || echo "REDIS UNREACHABLE"
 
 # Recent Errors
-ERROR_COUNT=$(aws logs tail /aws/lambda/pcp-api --since 5m 2>/dev/null | grep -i error | wc -l)
+ERROR_COUNT=$(aws logs tail /aws/lambda/idiomark-api --since 5m 2>/dev/null | grep -i error | wc -l)
 if [ $ERROR_COUNT -gt 10 ]; then
   echo "HIGH ERROR COUNT: $ERROR_COUNT"
 fi

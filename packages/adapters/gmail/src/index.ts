@@ -1,8 +1,8 @@
 /**
- * Gmail Adapter for PCP
+ * Gmail Adapter for Idiomark
  *
  * Fetches emails, threads, drafts, and labels from Gmail
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  *
  * Gmail API Documentation: https://developers.google.com/gmail/api/guides/
  */

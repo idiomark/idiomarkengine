@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/cabinet-sdk",
   "version": "0.1.0",
-  "description": "PCP Cabinet SDK - Personality-as-a-Service for games, chat apps, and AI products",
+  "description": "Idiomark Cabinet SDK - Personality-as-a-Service for games, chat apps, and AI products",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -30,7 +30,7 @@
     "lint:fix": "biome check --write src/"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "personality",
     "ai",
     "npc",
@@ -38,11 +38,11 @@
     "chat",
     "sdk"
   ],
-  "author": "PCP Protocol",
+  "author": "Idiomark",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcpprotocol/pcp-protocol",
+    "url": "https://github.com/idiomarkprotocol/idiomark",
     "directory": "packages/cabinet-sdk"
   },
   "devDependencies": {

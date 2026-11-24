@@ -1,12 +1,12 @@
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/edge-cases/unicode",
   "version": "1.0.0",
   "description": "Edge case: Unicode characters in text fields",
   "category": "edge-case",
   "input": {
-    "pcp": "1.0.0",
-    "id": "pcp_test_unicode",
+    "idiomark": "1.0.0",
+    "id": "idiomark_test_unicode",
     "created": "2026-01-01T00:00:00Z",
     "updated": "2026-01-01T00:00:00Z",
     "metadata": {

@@ -5,7 +5,7 @@ import { Eye, FileJson, Download, Quote, Sparkles, ChevronDown, ChevronUp, Mic }
 import { cn } from '@/lib/utils'
 import type { PersonalityProfile } from '@/lib/personalities/schema'
 
-export type ExportFormat = 'json' | 'pcp' | 'md'
+export type ExportFormat = 'json' | 'idiomark' | 'md'
 
 export interface ExtractZoneProps {
   extractProfile: PersonalityProfile | null
@@ -151,11 +151,11 @@ export function ExtractZone({
               <div className="space-y-2 mt-4">
                 <button
                   type="button"
-                  onClick={() => onExport(extractProfile, 'pcp')}
+                  onClick={() => onExport(extractProfile, 'idiomark')}
                   className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#C9A86C] text-[#0A0A0C] text-xs font-mono uppercase tracking-wider hover:bg-[#D4B87A] transition-colors"
                 >
                   <FileJson className="w-4 h-4" />
-                  Download .pcp.json
+                  Download .idiomark.json
                 </button>
 
                 <button

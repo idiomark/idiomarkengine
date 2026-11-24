@@ -112,7 +112,7 @@ export function ContributorBadge({ contributor, showRank, rank, compact = false 
         </p>
       </div>
 
-      {/* Stats - using PCP Score instead of USD */}
+      {/* Stats - using Idiomark Score instead of USD */}
       <div className="flex items-center gap-6 text-right">
         <div>
           <p className="font-display text-xl font-bold">{contributor.badgeCount}</p>
@@ -120,7 +120,7 @@ export function ContributorBadge({ contributor, showRank, rank, compact = false 
         </div>
         <div>
           <p className="font-display text-xl font-bold text-accent">{contributor.totalScore.toLocaleString()}</p>
-          <p className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">PCP SCORE</p>
+          <p className="font-mono-display text-xs uppercase tracking-wider text-muted-foreground">Idiomark SCORE</p>
         </div>
       </div>
     </div>

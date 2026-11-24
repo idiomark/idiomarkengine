@@ -1,13 +1,13 @@
-# PCPD Copilot Integration
+# IdiomarkD Copilot Integration
 
-Attempt to inject PCPD (PCP for Developers) profiles into GitHub Copilot context.
+Attempt to inject IdiomarkD (Idiomark for Developers) profiles into GitHub Copilot context.
 
 ## Features
 
-- **Profile Loading**: Load PCPD profiles from file
+- **Profile Loading**: Load IdiomarkD profiles from file
 - **Configuration Injection**: Inject developer preferences via VS Code settings
 - **Environment Detection**: Automatic Copilot environment detection
-- **Profile Validation**: Verify PCPD file structure before loading
+- **Profile Validation**: Verify IdiomarkD file structure before loading
 - **Workarounds**: Document limitations and possible workarounds
 
 ## Installation
@@ -23,11 +23,11 @@ npm run build
 ### Programmatic
 
 ```typescript
-import { createCopilotIntegration, COPILOT_LIMITATIONS } from '@pcp/copilot-integration'
+import { createCopilotIntegration, COPILOT_LIMITATIONS } from '@idiomark/copilot-integration'
 
 // Initialize integration
 const integration = createCopilotIntegration({
-  profilePath: '/path/to/profile.pcpd.json',
+  profilePath: '/path/to/profile.idiomarkd.json',
   debug: true
 })
 
@@ -52,7 +52,7 @@ console.log('Known limitations:', COPILOT_LIMITATIONS)
 
 ### Current Approach
 
-The integration attempts to inject PCPD context via:
+The integration attempts to inject IdiomarkD context via:
 
 1. **Workspace Configuration**: Updates `github.copilot.inlineSuggest.count`
 2. **Configuration Comments**: Adds special comments to code for Copilot to recognize
@@ -69,7 +69,7 @@ Success is measured by:
 
 Since Copilot's API is limited, consider:
 
-1. **Custom Snippets**: Generate VS Code snippets from PCPD for insertion
+1. **Custom Snippets**: Generate VS Code snippets from IdiomarkD for insertion
 2. **Code Comments**: Add behavioral hints as comments in code
 3. **Manual Configuration**: Set Copilot settings manually based on profile
 
@@ -77,7 +77,7 @@ Since Copilot's API is limited, consider:
 
 The following would require Copilot API access or official partnerships:
 
-1. **Direct Context Injection**: Add PCPD context to Copilot's prompt
+1. **Direct Context Injection**: Add IdiomarkD context to Copilot's prompt
 2. **Model Fine-tuning**: Train models on specific developer profiles
 3. **Enterprise API**: Use Copilot Enterprise with custom context features
 
@@ -96,11 +96,11 @@ npm test
 
 ## Profile Structure
 
-PCPD profiles must have `profile_type: "developer"` and include:
+IdiomarkD profiles must have `profile_type: "developer"` and include:
 
 ```json
 {
-  "pcp": "1.1.0",
+  "idiomark": "1.1.0",
   "profile_type": "developer",
   "metadata": {
     "identity": {

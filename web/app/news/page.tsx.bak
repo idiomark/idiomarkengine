@@ -45,10 +45,10 @@ export default function BlogPage() {
           </div>
           <h1 className="font-display text-5xl md:text-6xl font-bold mb-4">
             Latest from<br />
-            <span className="bg-foreground text-background px-2">PCP Protocol</span>
+            <span className="bg-foreground text-background px-2">Idiomark</span>
           </h1>
           <p className="font-display text-xl text-muted-foreground max-w-2xl">
-            Updates, announcements, and insights from the PCP Protocol team
+            Updates, announcements, and insights from the Idiomark team
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export default function BlogPage() {
             <span className="font-mono-display text-sm uppercase">Trending Topics</span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {['PCP Protocol', 'Adapters', 'Security', 'Bounties', 'Roadmap', 'Community'].map(tag => (
+            {['Idiomark', 'Adapters', 'Security', 'Bounties', 'Roadmap', 'Community'].map(tag => (
               <button
                 key={tag}
                 type="button"
@@ -208,7 +208,7 @@ export default function BlogPage() {
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-3xl font-bold mb-3">Stay Updated</h2>
             <p className="font-display text-lg text-background/80 mb-8 max-w-lg mx-auto">
-              Get the latest PCP Protocol news, announcements, and updates delivered to your inbox.
+              Get the latest Idiomark news, announcements, and updates delivered to your inbox.
             </p>
             <div className="flex gap-3 max-w-md mx-auto">
               <input
@@ -227,9 +227,9 @@ export default function BlogPage() {
         <div className="mt-16 pt-8 border-t-2 border-foreground">
           <div className="grid md:grid-cols-3 gap-8">
             <div>
-              <h3 className="font-display text-lg font-semibold mb-3">PCP Protocol News</h3>
+              <h3 className="font-display text-lg font-semibold mb-3">Idiomark News</h3>
               <p className="font-mono-display text-xs text-muted-foreground leading-relaxed">
-                Official news and updates from the PCP Protocol team. Covering product launches, features, community highlights, and technical developments.
+                Official news and updates from the Idiomark team. Covering product launches, features, community highlights, and technical developments.
               </p>
             </div>
             <div>
@@ -247,7 +247,7 @@ export default function BlogPage() {
           </div>
           <div className="mt-8 pt-8 border-t-2 border-foreground/10 text-center">
             <p className="font-mono-display text-xs text-muted-foreground">
-              PCP Protocol • News & Updates • Last updated February 2026
+              Idiomark • News & Updates • Last updated February 2026
             </p>
           </div>
         </div>

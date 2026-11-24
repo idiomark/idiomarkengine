@@ -1,16 +1,16 @@
 // src/background/background.ts
 
 import { StorageManager } from './storage'
-import type { PCPProfile } from '../types/profile'
+import type { IdiomarkProfile } from '../types/profile'
 import { detectPlatform } from '../detectors/platform-detector'
 
 /**
- * PCP Browser Extension Injector - Background Service Worker
+ * Idiomark Browser Extension Injector - Background Service Worker
  *
  * Manages extension lifecycle, storage, and message handling for profile injection.
  */
 
-console.log('[PCP Injector] Background service worker loaded')
+console.log('[Idiomark Injector] Background service worker loaded')
 
 // Global storage manager instance
 const storage = new StorageManager()
@@ -18,16 +18,16 @@ const storage = new StorageManager()
 /**
  * Message type constant for content script injection
  */
-export const INJECT_MESSAGE_TYPE = 'PCP_INJECT' as const
+export const INJECT_MESSAGE_TYPE = 'IDIOMARK_INJECT' as const
 
 /**
- * Extract a unique profile ID from a PCP profile
+ * Extract a unique profile ID from a Idiomark profile
  * Uses identity.id if available, otherwise falls back to metadata.created_at
  *
  * @param profile - The profile to extract ID from
  * @returns The profile's unique identifier
  */
-function getProfileId(profile: PCPProfile): string {
+function getProfileId(profile: IdiomarkProfile): string {
   return profile.identity?.id || profile.metadata.created_at
 }
 
@@ -61,7 +61,7 @@ export interface GetProfilesMessage extends Message {
  */
 export interface AddProfileMessage extends Message {
   type: 'ADD_PROFILE'
-  profile: PCPProfile
+  profile: IdiomarkProfile
 }
 
 /**
@@ -120,7 +120,7 @@ export interface MessageResponse {
  * Response for GET_PROFILES
  */
 export interface GetProfilesResponse {
-  profiles: PCPProfile[]
+  profiles: IdiomarkProfile[]
 }
 
 /**
@@ -148,7 +148,7 @@ export interface SetActiveProfileResponse {
  * Response for GET_ACTIVE_PROFILE
  */
 export interface GetActiveProfileResponse {
-  profile: PCPProfile | null
+  profile: IdiomarkProfile | null
 }
 
 /**
@@ -162,9 +162,9 @@ export interface InjectIntoTabResponse {
 /**
  * Message sent to content script for injection
  */
-export interface PCPInjectMessage {
+export interface IdiomarkInjectMessage {
   type: typeof INJECT_MESSAGE_TYPE
-  profile: PCPProfile
+  profile: IdiomarkProfile
 }
 
 /**
@@ -173,10 +173,10 @@ export interface PCPInjectMessage {
  */
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason === 'install') {
-    console.log('[PCP Injector] Extension installed')
+    console.log('[Idiomark Injector] Extension installed')
     await storage.initialize()
   } else if (details.reason === 'update') {
-    console.log(`[PCP Injector] Extension updated to version ${chrome.runtime.getManifest().version}`)
+    console.log(`[Idiomark Injector] Extension updated to version ${chrome.runtime.getManifest().version}`)
     // Ensure storage has all required fields after update
     await storage.initialize()
   }
@@ -259,7 +259,7 @@ chrome.runtime.onMessage.addListener(
         sendResponse(response)
       } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred'
-        console.error('[PCP Injector] Error handling message:', errorMessage)
+        console.error('[Idiomark Injector] Error handling message:', errorMessage)
         sendResponse({
           success: false,
           error: errorMessage
@@ -282,7 +282,7 @@ chrome.runtime.onMessage.addListener(
  */
 async function injectIntoTab(tabId: number, profileId?: string): Promise<InjectIntoTabResponse> {
   // Get the profile to inject
-  let profile: PCPProfile | null
+  let profile: IdiomarkProfile | null
 
   if (profileId) {
     // Get specific profile
@@ -322,7 +322,7 @@ async function injectIntoTab(tabId: number, profileId?: string): Promise<InjectI
     await chrome.tabs.sendMessage(tabId, {
       type: INJECT_MESSAGE_TYPE,
       profile
-    } satisfies PCPInjectMessage)
+    } satisfies IdiomarkInjectMessage)
 
     return {
       injected: true,
@@ -340,7 +340,7 @@ async function injectIntoTab(tabId: number, profileId?: string): Promise<InjectI
  * Currently placeholder for potential hotkey functionality
  */
 chrome.commands.onCommand.addListener(async (command) => {
-  console.log('[PCP Injector] Command received:', command)
+  console.log('[Idiomark Injector] Command received:', command)
 
   // Future: Implement quick inject via hotkey
   // if (command === 'quick-inject') {
@@ -380,10 +380,10 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
 
   // Auto-inject if enabled and on a supported platform
   try {
-    console.log(`[PCP Injector] Auto-injecting into ${platform} for tab ${tabId}`)
+    console.log(`[Idiomark Injector] Auto-injecting into ${platform} for tab ${tabId}`)
     await injectIntoTab(tabId)
   } catch (error) {
-    console.error('[PCP Injector] Auto-inject failed:', error)
+    console.error('[Idiomark Injector] Auto-inject failed:', error)
   }
 })
 

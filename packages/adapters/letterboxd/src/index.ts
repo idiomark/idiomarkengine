@@ -1,5 +1,5 @@
 /**
- * Letterboxd Adapter for PCP
+ * Letterboxd Adapter for Idiomark
  *
  * Fetches film reviews and watchlist from Letterboxd via web scraping
  */

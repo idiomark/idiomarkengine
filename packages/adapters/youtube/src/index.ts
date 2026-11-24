@@ -1,8 +1,8 @@
 /**
- * YouTube Adapter for PCP
+ * YouTube Adapter for Idiomark
  *
  * Fetches user data, videos, comments, descriptions, playlists, and channel info from YouTube
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {

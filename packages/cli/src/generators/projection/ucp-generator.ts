@@ -2,7 +2,7 @@
  * UCP Projection Adapter Generator
  *
  * Generates a UCP (Universal Commerce Protocol) adapter
- * for infusing PCP personalities into e-commerce experiences
+ * for infusing Idiomark personalities into e-commerce experiences
  */
 
 import type { ProjectionCreateOptions } from '../../commands/projection-adapter'
@@ -33,7 +33,7 @@ function generateIndexFile(name: string, className: string): string {
   return `/**
  * ${className} UCP Adapter
  *
- * Applies PCP personality to Universal Commerce Protocol interactions
+ * Applies Idiomark personality to Universal Commerce Protocol interactions
  */
 
 import { UCPAdapter } from '@idiomark/projectors'
@@ -99,7 +99,7 @@ export async function start${className}UCPServer(options: ${className}UCPOptions
 
 // CLI entry point
 if (require.main === module) {
-  const personalityPath = process.argv[2] || 'personality.pcp'
+  const personalityPath = process.argv[2] || 'personality.idiomark'
   start${className}UCPServer({
     personality: personalityPath
   }).catch(console.error)
@@ -111,7 +111,7 @@ function generateProfileFile(name: string, className: string): string {
   return `/**
  * UCP Profile Generator for ${className}
  *
- * Converts PCP personality to UCP merchant profile
+ * Converts Idiomark personality to UCP merchant profile
  */
 
 import type { UCPProfile } from '@idiomark/projectors'
@@ -123,7 +123,7 @@ export interface ProfileOptions {
 }
 
 /**
- * Generate UCP profile from PCP personality
+ * Generate UCP profile from Idiomark personality
  */
 export function generateUCPProfile(
   personality: IdiomarkFile,
@@ -132,7 +132,7 @@ export function generateUCPProfile(
   const { personality: pers } = personality
   const { voice, values, domains, knowledge } = pers || {}
 
-  // Map PCP voice to UCP interaction style
+  // Map Idiomark voice to UCP interaction style
   const interactionStyle = {
     tone: voice?.tone?.primary || 'neutral',
     formality: voice?.formality || 0.5,
@@ -141,7 +141,7 @@ export function generateUCPProfile(
     enthusiasm: voice?.enthusiasm || 0.5
   }
 
-  // Map PCP values to recommendation strategy
+  // Map Idiomark values to recommendation strategy
   const recommendationStrategy = {
     values_alignment: values?.map(v => v.name) || [],
     domain_preferences: domains?.map(d => d.name) || [],
@@ -316,7 +316,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions): st
   return JSON.stringify({
     name: `@idiomark/projection-adapter-${name}`,
     version: '1.0.0',
-    description: options.description || `${name} UCP projection adapter for PCP Protocol`,
+    description: options.description || `${name} UCP projection adapter for Idiomark`,
     type: 'module',
     main: './dist/index.js',
     types: './dist/index.d.ts',
@@ -345,7 +345,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions): st
       typescript: '^5.7.3',
       vitest: '^3.0.7'
     },
-    pcp: {
+    idiomark: {
       type: 'ucp',
       status: 'experimental'
     },
@@ -395,15 +395,15 @@ export default defineConfig({
 function generateReadme(name: string, className: string, description?: string): string {
   return `# @idiomark/projection-adapter-${name}
 
-${description || `${name} UCP projection adapter for PCP Protocol`}
+${description || `${name} UCP projection adapter for Idiomark`}
 
 ## Overview
 
-This adapter applies a PCP personality to Universal Commerce Protocol (UCP) interactions, creating personality-infused shopping experiences.
+This adapter applies a Idiomark personality to Universal Commerce Protocol (UCP) interactions, creating personality-infused shopping experiences.
 
 ## Features
 
-- **Personality-driven interaction style**: Tone, formality, and enthusiasm mapped from PCP
+- **Personality-driven interaction style**: Tone, formality, and enthusiasm mapped from Idiomark
 - **Value-based product recommendations**: Products aligned with personality values
 - **Custom response templates**: Greetings, farewells, and error messages infused with personality
 - **Domain expertise filtering**: Recommendations weighted by personality domains
@@ -422,7 +422,7 @@ import { create${className}UCPAdapter } from '@idiomark/projection-adapter-${nam
 import { readFileSync } from 'fs'
 
 // Load personality
-const personality = JSON.parse(readFileSync('./personality.pcp', 'utf-8'))
+const personality = JSON.parse(readFileSync('./personality.idiomark', 'utf-8'))
 
 // Create adapter
 const adapter = await create${className}UCPAdapter({
@@ -437,7 +437,7 @@ await adapter.serve({ port: 8080 })
 
 ## Configuration
 
-The adapter maps PCP personality attributes to UCP concepts:
+The adapter maps Idiomark personality attributes to UCP concepts:
 
 - **Voice** → Interaction style (tone, formality, directness)
 - **Values** → Product recommendation alignment

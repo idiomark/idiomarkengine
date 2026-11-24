@@ -1,6 +1,6 @@
 // src/converters/character-card.ts
 
-import type { PCPProfile, VoiceProfile, PatternProfile, KnowledgeProfile } from '../types/profile'
+import type { IdiomarkProfile, VoiceProfile, PatternProfile, KnowledgeProfile } from '../types/profile'
 
 /**
  * Character.AI Character Card V2 format.
@@ -17,7 +17,7 @@ export interface CharacterCard {
     mes_example: string
     tags: string[]
     extensions: {
-      pcp_profile: PCPProfile
+      idiomark_profile: IdiomarkProfile
     }
   }
 }
@@ -31,15 +31,15 @@ const DIRECTNESS_LOW_THRESHOLD = 0.4
 const ENTHUSIASTIC_GREETING_THRESHOLD = 0.7
 
 /**
- * Convert a PCP profile to Character.AI Character Card V2 format.
+ * Convert a Idiomark profile to Character.AI Character Card V2 format.
  *
- * @param profile - The PCP profile to convert
+ * @param profile - The Idiomark profile to convert
  * @returns A Character Card V2 object
  * @throws {Error} If profile.personality is null or undefined
  */
-export function pcpToCharacterCard(profile: PCPProfile): CharacterCard {
+export function idiomarkToCharacterCard(profile: IdiomarkProfile): CharacterCard {
   if (!profile.personality) {
-    throw new Error('PCP profile must have a personality object')
+    throw new Error('Idiomark profile must have a personality object')
   }
 
   const { personality, identity, metadata } = profile
@@ -57,7 +57,7 @@ export function pcpToCharacterCard(profile: PCPProfile): CharacterCard {
       mes_example: generateExampleDialogues(personality.voice, personality.patterns, personality.knowledge),
       tags: generateTags(personality),
       extensions: {
-        pcp_profile: profile
+        idiomark_profile: profile
       }
     }
   }
@@ -66,7 +66,7 @@ export function pcpToCharacterCard(profile: PCPProfile): CharacterCard {
 /**
  * Generate personality description from personality profile.
  */
-function generatePersonalityDescription(personality: PCPProfile['personality']): string {
+function generatePersonalityDescription(personality: IdiomarkProfile['personality']): string {
   const { voice, patterns, domains, values } = personality
   const parts: string[] = []
 
@@ -122,7 +122,7 @@ function generatePersonalityDescription(personality: PCPProfile['personality']):
 /**
  * Generate scenario description based on domains and personality.
  */
-function generateScenario(personality: PCPProfile['personality']): string {
+function generateScenario(personality: IdiomarkProfile['personality']): string {
   const { domains, voice } = personality
 
   if (!domains || domains.length === 0) {
@@ -254,7 +254,7 @@ function generateResponseForTone(tone: string, context: string, topic?: string):
 /**
  * Generate tags from domains and knowledge topics.
  */
-function generateTags(personality: PCPProfile['personality']): string[] {
+function generateTags(personality: IdiomarkProfile['personality']): string[] {
   const tags: string[] = []
 
   // Add domain names

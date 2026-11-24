@@ -1,6 +1,6 @@
-# @pcp/adapter-bluesky
+# @idiomark/adapter-bluesky
 
-Bluesky adapter for PCP (Personality Compression Protocol). Extracts user personality data from Bluesky using AT Protocol including posts, likes, and follows.
+Bluesky adapter for Idiomark (Personality Compression Protocol). Extracts user personality data from Bluesky using AT Protocol including posts, likes, and follows.
 
 ## Features
 
@@ -14,7 +14,7 @@ Bluesky adapter for PCP (Personality Compression Protocol). Extracts user person
 Uses AT Protocol OAuth/JWT authentication.
 
 ```typescript
-import { BlueskyAdapter } from '@pcp/adapter-bluesky'
+import { BlueskyAdapter } from '@idiomark/adapter-bluesky'
 
 const adapter = new BlueskyAdapter({
   accessJwt: 'your_access_jwt',

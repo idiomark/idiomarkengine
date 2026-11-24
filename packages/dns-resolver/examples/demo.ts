@@ -1,18 +1,18 @@
 /**
- * PCP DNS Resolver Demo
+ * Idiomark DNS Resolver Demo
  *
  * Run with: npx tsx examples/demo.ts
  */
 
-import { resolvePCP } from '../src/client.js'
+import { resolveIdiomark } from '../src/client.js'
 
 async function main() {
-  console.log('🔍 PCP DNS Resolver — Demo\n')
+  console.log('🔍 Idiomark DNS Resolver — Demo\n')
 
   // Example 1: AI writing assistant requesting personality data
   console.log('📝 Example 1: AI Writing Assistant')
   console.log('─'.repeat(50))
-  const result1 = await resolvePCP('usr_abc123', {
+  const result1 = await resolveIdiomark('usr_abc123', {
     requester: 'claude.ai',
     purpose: 'creative_writing_ai'
   })
@@ -28,7 +28,7 @@ async function main() {
   // Example 2: HR tool attempting to access personality data
   console.log('\n\n👔 Example 2: HR Tool (Denied)')
   console.log('─'.repeat(50))
-  const result2 = await resolvePCP('usr_abc123', {
+  const result2 = await resolveIdiomark('usr_abc123', {
     requester: 'hr.tool.com',
     purpose: 'hr_and_hiring'
   })
@@ -40,7 +40,7 @@ async function main() {
   // Example 3: Emergency override
   console.log('\n\n🚨 Example 3: Emergency Services')
   console.log('─'.repeat(50))
-  const result3 = await resolvePCP('usr_abc123', {
+  const result3 = await resolveIdiomark('usr_abc123', {
     requester: 'emergency.services',
     purpose: 'emergency',
     emergency: true
@@ -55,7 +55,7 @@ async function main() {
   console.log('\n\n⚡ Example 4: Performance Metrics')
   console.log('─'.repeat(50))
   const start = Date.now()
-  await resolvePCP('usr_abc123', {
+  await resolveIdiomark('usr_abc123', {
     requester: 'claude.ai',
     purpose: 'creative_writing_ai',
     fetchClaims: false // Just DNS + consent
@@ -63,7 +63,7 @@ async function main() {
   const dnsOnly = Date.now() - start
 
   const start2 = Date.now()
-  await resolvePCP('usr_abc123', {
+  await resolveIdiomark('usr_abc123', {
     requester: 'claude.ai',
     purpose: 'creative_writing_ai',
     fetchClaims: true

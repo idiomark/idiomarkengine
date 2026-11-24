@@ -15,7 +15,7 @@ import {
   Loader2,
   FileText
 } from 'lucide-react'
-import { validatePCP, type ValidationResult } from '@/lib/api'
+import { validateIdiomark, type ValidationResult } from '@/lib/api'
 
 type UploadState = 'idle' | 'uploading' | 'validating' | 'success' | 'error'
 
@@ -43,7 +43,7 @@ export default function ValidatePage() {
     reader.readAsText(selectedFile)
 
     try {
-      const result = await validatePCP(selectedFile)
+      const result = await validateIdiomark(selectedFile)
       setValidation(result)
       setState(result.valid ? 'success' : 'error')
     } catch (err) {
@@ -56,9 +56,9 @@ export default function ValidatePage() {
   }
 
   const handleFile = useCallback((selectedFile: File) => {
-    // Check if it's a .pcp file
-    if (!selectedFile.name.endsWith('.pcp') && !selectedFile.name.endsWith('.json')) {
-      alert('Please select a .pcp or .json file')
+    // Check if it's a .idiomark file
+    if (!selectedFile.name.endsWith('.idiomark') && !selectedFile.name.endsWith('.json')) {
+      alert('Please select a .idiomark or .json file')
       return
     }
 
@@ -102,8 +102,8 @@ export default function ValidatePage() {
 
   const handleDownloadExample = () => {
     const example = {
-      pcp: '1.0.0',
-      id: 'pcp_example_valid',
+      idiomark: '1.0.0',
+      id: 'idiomark_example_valid',
       created: new Date().toISOString(),
       updated: new Date().toISOString(),
       metadata: {
@@ -175,7 +175,7 @@ export default function ValidatePage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'example-valid.pcp'
+    a.download = 'example-valid.idiomark'
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -208,10 +208,10 @@ export default function ValidatePage() {
           </div>
           <h1 className="font-display text-5xl md:text-6xl font-light mb-4 text-center">
             Validate Your<br />
-            <span className="text-primary italic">PCP File</span>
+            <span className="text-primary italic">Idiomark File</span>
           </h1>
           <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-center">
-            Upload your .pcp file to verify it conforms to the PCP v1.0.0 specification
+            Upload your .idiomark file to verify it conforms to the Idiomark v1.0.0 specification
           </p>
         </div>
 
@@ -248,10 +248,10 @@ export default function ValidatePage() {
 
               <input
                 type="file"
-                accept=".pcp,.json"
+                accept=".idiomark,.json"
                 onChange={handleChange}
-                aria-label="Upload PCP file"
-                title="Upload PCP file"
+                aria-label="Upload Idiomark file"
+                title="Upload Idiomark file"
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
               />
 
@@ -282,7 +282,7 @@ export default function ValidatePage() {
                       <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/30 transition-all duration-300 group-hover:bg-primary/20 group-hover:border-primary/50">
                         <FileText className="w-10 h-10 text-primary" />
                       </div>
-                      <span className="font-catalog text-xs text-muted-foreground block">.PCP FILE</span>
+                      <span className="font-catalog text-xs text-muted-foreground block">.Idiomark FILE</span>
                     </div>
                   </div>
                 </div>
@@ -307,7 +307,7 @@ export default function ValidatePage() {
                 </div>
 
                 <Badge className="bg-primary/10 text-primary archive-border font-mono-display text-xs border-primary/30">
-                  SUPPORTS .PCP AND .JSON FILES
+                  SUPPORTS .Idiomark AND .JSON FILES
                 </Badge>
               </div>
             </div>
@@ -370,10 +370,10 @@ export default function ValidatePage() {
                 </div>
 
                 <h3 className="font-display text-2xl md:text-3xl font-light mb-3">
-                  Validating your <span className="text-primary italic">.pcp file</span>
+                  Validating your <span className="text-primary italic">.idiomark file</span>
                 </h3>
                 <p className="font-mono-display text-sm text-muted-foreground">
-                  Checking against PCP v1.0.0 specification
+                  Checking against Idiomark v1.0.0 specification
                 </p>
               </div>
             </div>
@@ -391,10 +391,10 @@ export default function ValidatePage() {
                 </div>
                 <div>
                   <h3 className="font-display text-2xl font-light mb-1">
-                    Valid PCP File
+                    Valid Idiomark File
                   </h3>
                   <p className="font-mono-display text-sm">
-                    Your file conforms to PCP {validation.version || '1.0.0'} specification
+                    Your file conforms to Idiomark {validation.version || '1.0.0'} specification
                   </p>
                 </div>
               </div>
@@ -422,7 +422,7 @@ export default function ValidatePage() {
                   </div>
                   {validation.version && (
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">PCP Version</span>
+                      <span className="text-muted-foreground">Idiomark Version</span>
                       <Badge className="bg-primary/10 text-primary archive-border font-mono-display text-xs border-primary/30">
                         {validation.version}
                       </Badge>
@@ -518,10 +518,10 @@ export default function ValidatePage() {
                 </div>
                 <div>
                   <h3 className="font-display text-2xl font-light mb-1 text-destructive">
-                    Invalid PCP File
+                    Invalid Idiomark File
                   </h3>
                   <p className="font-mono-display text-sm text-muted-foreground">
-                    Your file does not conform to PCP specification
+                    Your file does not conform to Idiomark specification
                   </p>
                 </div>
               </div>

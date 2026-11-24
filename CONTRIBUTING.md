@@ -1,6 +1,6 @@
-# Contributing to PCP Protocol
+# Contributing to Idiomark
 
-Thanks for your interest in contributing! PCP is an open protocol, and we welcome contributions from the community.
+Thanks for your interest in contributing! Idiomark is an open protocol, and we welcome contributions from the community.
 
 ## Ways to Contribute
 
@@ -25,7 +25,7 @@ Want to build an adapter? Check out:
 ## Quick Start
 
 1. Fork the repository
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/pcp-protocol.git`
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/idiomark.git`
 3. Install dependencies: `pnpm install`
 4. Make your changes
 5. Submit a pull request
@@ -56,14 +56,14 @@ pnpm build
 ### Project Structure
 
 ```
-pcp-protocol/
+idiomark/
 ├── packages/
 │   ├── cli/          # Command-line interface
 │   ├── core/         # Core extraction/validation logic
 │   ├── sdk/          # Developer SDK
 │   └── adapters/     # Platform adapters (Twitter, GitHub, etc.)
 ├── docs/             # Protocol specification
-├── examples/         # Example .pcp files
+├── examples/         # Example .idiomark files
 └── turbo.json        # Monorepo config
 ```
 
@@ -99,7 +99,7 @@ test: add tests for IdiomarkExtractor
 
 When reporting issues, please include:
 
-- PCP version
+- Idiomark version
 - Node.js version
 - Operating system
 - Steps to reproduce

@@ -1,12 +1,12 @@
-# PCP iOS SDK
+# Idiomark iOS SDK
 
-The native iOS SDK for the Personality Characterization Protocol (PCP). This SDK allows mobile apps to load PCP profiles, parse and validate the PCP file format, inject personality into text, and sync profiles with the PCP Cloud for cross-device access.
+The native iOS SDK for the Personality Characterization Protocol (Idiomark). This SDK allows mobile apps to load Idiomark profiles, parse and validate the Idiomark file format, inject personality into text, and sync profiles with the Idiomark Cloud for cross-device access.
 
 ## Features
 
-- **PCP Profile Model** - Complete Swift structs matching the PCP file schema
+- **Idiomark Profile Model** - Complete Swift structs matching the Idiomark file schema
 - **Profile Manager** - CRUD operations for local profile management
-- **Cloud Sync Client** - HTTP client for PCP Cloud API integration
+- **Cloud Sync Client** - HTTP client for Idiomark Cloud API integration
 - **Personality Injector** - Text processing to inject personality into any text
 - **Encryption Service** - AES-GCM encryption using CryptoKit for secure storage
 - **Keychain Integration** - Secure credential and token storage
@@ -23,12 +23,12 @@ The native iOS SDK for the Personality Characterization Protocol (PCP). This SDK
 
 ### Swift Package Manager
 
-Add the PCP SDK to your project via Swift Package Manager:
+Add the Idiomark SDK to your project via Swift Package Manager:
 
 ```swift
 dependencies: [
     .package(
-        url: "https://github.com/pcp-protocol/mobile-sdk-ios.git",
+        url: "https://github.com/idiomark/idiomarkengine/mobile-sdk-ios.git",
         from: "1.0.0"
     )
 ]
@@ -37,7 +37,7 @@ dependencies: [
 ### Manual Installation
 
 1. Clone the repository
-2. Drag the `PCPSDK` folder into your Xcode project
+2. Drag the `IdiomarkSDK` folder into your Xcode project
 3. Make sure "Copy items if needed" is checked
 4. Add the framework to your target
 
@@ -47,11 +47,11 @@ dependencies: [
 
 ```swift
 import SwiftUI
-import PCPSDK
+import IdiomarkSDK
 
 @main
 struct YourApp: App {
-    @StateObject private var sdk = PCPSDK.shared
+    @StateObject private var sdk = IdiomarkSDK.shared
 
     var body: some Scene {
         WindowGroup {
@@ -67,13 +67,13 @@ struct YourApp: App {
 ### 2. Create a Profile
 
 ```swift
-let profile = PCPProfile(
-    pcp: "1.0.0",
+let profile = IdiomarkProfile(
+    idiomark: "1.0.0",
     id: UUID().uuidString,
     created: Date(),
     updated: Date(),
-    metadata: PCPMetadata(
-        entity: PCPEntity(
+    metadata: IdiomarkMetadata(
+        entity: IdiomarkEntity(
             name: "John Doe",
             type: .human,
             sources: ["twitter", "github"]
@@ -87,7 +87,7 @@ let profile = PCPProfile(
 
 ```swift
 // Initialize the profile manager
-let profileManager = PCPProfileManager()
+let profileManager = IdiomarkProfileManager()
 
 // Save a profile
 try await profileManager.saveProfile(profile)
@@ -109,7 +109,7 @@ guard let profile = profileManager.getActiveProfile(),
 }
 
 // Create injector
-let injector = PCPInjector(personality: personality)
+let injector = IdiomarkInjector(personality: personality)
 
 // Inject personality into text
 let input = "Hello, how are you?"
@@ -123,7 +123,7 @@ let response = injector.generateResponse(to: input)
 
 ```swift
 // Initialize cloud sync
-let cloudSync = PCPCloudSync()
+let cloudSync = IdiomarkCloudSync()
 
 // Authenticate
 try await cloudSync.authenticate(email: "user@example.com", password: "password")
@@ -139,7 +139,7 @@ let cloudProfiles = try await profileManager.fetchFromCloud()
 
 ```swift
 // Initialize encryption service
-let encryption = PCPEncryptionService()
+let encryption = IdiomarkEncryptionService()
 
 // Encrypt a profile
 let encryptedProfile = try await encryption.encryptProfile(profile)
@@ -152,39 +152,39 @@ let decryptedProfile = try await encryption.decryptProfile(encryptedProfile)
 
 The SDK is organized into the following modules:
 
-### Core Models (`PCPProfile.swift`)
+### Core Models (`IdiomarkProfile.swift`)
 
-- `PCPProfile` - Main profile structure
+- `IdiomarkProfile` - Main profile structure
 - `Personality` - Core personality traits
 - `Voice` - Voice characteristics
 - `Patterns` - Communication patterns
 - `Domain`, `Value`, `Knowledge` - Supporting models
 
-### Profile Manager (`PCPProfileManager.swift`)
+### Profile Manager (`IdiomarkProfileManager.swift`)
 
-- `PCPProfileManager` - CRUD operations for profiles
-- `PCPProfileStorage` - Local file-based storage
+- `IdiomarkProfileManager` - CRUD operations for profiles
+- `IdiomarkProfileStorage` - Local file-based storage
 
-### Cloud Sync (`PCPCloudSync.swift`)
+### Cloud Sync (`IdiomarkCloudSync.swift`)
 
-- `PCPCloudSync` - REST API client
+- `IdiomarkCloudSync` - REST API client
 - Authentication and token management
 - Profile synchronization
 
-### Personality Injector (`PCPInjector.swift`)
+### Personality Injector (`IdiomarkInjector.swift`)
 
-- `PCPInjector` - Text transformation engine
+- `IdiomarkInjector` - Text transformation engine
 - Tone adjustment
 - Emoji and punctuation injection
 
-### Encryption (`PCPEncryption.swift`)
+### Encryption (`IdiomarkEncryption.swift`)
 
-- `PCPEncryptionService` - AES-GCM encryption
-- `PCPKeyManager` - Secure key management
+- `IdiomarkEncryptionService` - AES-GCM encryption
+- `IdiomarkKeyManager` - Secure key management
 
-### Keychain (`PCPKeychain.swift`)
+### Keychain (`IdiomarkKeychain.swift`)
 
-- `PCPKeychainService` - iOS Keychain wrapper
+- `IdiomarkKeychainService` - iOS Keychain wrapper
 - Biometric authentication support
 - Token storage
 
@@ -199,7 +199,7 @@ The SDK is organized into the following modules:
 ### Profile Validation
 
 ```swift
-let profile = PCPProfile(...)
+let profile = IdiomarkProfile(...)
 
 // Check if valid
 if profile.isValid {
@@ -241,14 +241,14 @@ let jsonData = try await profileManager.exportProfile(id: profile.id)
 ### Personality Injection with Custom Config
 
 ```swift
-let config = PCPInjectorConfig(
+let config = IdiomarkInjectorConfig(
     strength: 0.8,
     enableEmoji: true,
     enablePunctuation: true,
     enableCapitalization: true
 )
 
-let injector = PCPInjector(
+let injector = IdiomarkInjector(
     personality: personality,
     config: config
 )
@@ -259,7 +259,7 @@ let result = injector.inject(into: input)
 ### Encryption with Password Derivation
 
 ```swift
-let encryption = PCPEncryptionService()
+let encryption = IdiomarkEncryptionService()
 
 // Derive key from password
 let (key, salt) = try encryption.deriveKey(
@@ -274,7 +274,7 @@ UserDefaults.standard.set(salt, forKey: "encryption_salt")
 ### Keychain Operations
 
 ```swift
-let keychain = PCPKeychainService.default
+let keychain = IdiomarkKeychainService.default
 
 // Store auth token
 try keychain.storeAuthToken("your-token-here")
@@ -301,7 +301,7 @@ The SDK uses specific error types for each module:
 
 ```swift
 // Profile errors
-enum PCPProfileError: Error {
+enum IdiomarkProfileError: Error {
     case profileNotFound(String)
     case validationFailed([String])
     case saveFailed(String)
@@ -309,7 +309,7 @@ enum PCPProfileError: Error {
 }
 
 // Cloud sync errors
-enum PCPCloudError: Error {
+enum IdiomarkCloudError: Error {
     case authenticationFailed(String)
     case profileNotFound(String)
     case httpError(statusCode: Int)
@@ -317,7 +317,7 @@ enum PCPCloudError: Error {
 }
 
 // Encryption errors
-enum PCPEncryptionError: Error {
+enum IdiomarkEncryptionError: Error {
     case keyNotAvailable
     case decryptionFailed(String)
     // ...
@@ -378,9 +378,9 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Support
 
-- Documentation: [https://docs.pcp.protocol](https://docs.pcp.protocol)
-- Issues: [https://github.com/pcp-protocol/mobile-sdk-ios/issues](https://github.com/pcp-protocol/mobile-sdk-ios/issues)
-- Discord: [https://discord.gg/pcp](https://discord.gg/pcp)
+- Documentation: [https://docs.idiomark.protocol](https://docs.idiomark.protocol)
+- Issues: [https://github.com/idiomark/idiomarkengine/mobile-sdk-ios/issues](https://github.com/idiomark/idiomarkengine/mobile-sdk-ios/issues)
+- Discord: [https://discord.gg/idiomark](https://discord.gg/idiomark)
 
 ## Roadmap
 
@@ -396,7 +396,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ### 1.0.0 (Current)
 
 - Initial release
-- Core profile model matching PCP 1.0.0 spec
+- Core profile model matching Idiomark 1.0.0 spec
 - Profile manager with local storage
 - Cloud sync client
 - Personality injector
@@ -407,4 +407,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-Made with ❤️ by the PCP Protocol team
+Made with ❤️ by the Idiomark team

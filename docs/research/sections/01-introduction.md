@@ -64,7 +64,7 @@ No existing system provides **complete privacy** for identity verification. Each
 
 ## 1.3 Our Contributions
 
-We present **PCP over Tor**, the first system for **verifiable identity verification with complete privacy**. Our system integrates four independent privacy layers into a unified architecture:
+We present **Idiomark over Tor**, the first system for **verifiable identity verification with complete privacy**. Our system integrates four independent privacy layers into a unified architecture:
 
 **1. First systematic design of VOPRF credentials over Tor hidden services.** We demonstrate how anonymous credentials can be issued and redeemed via Tor .onion services. Our two-phase protocol allows flexible issuance (clearnet or Tor) while ensuring anonymous use over Tor. This builds on Privacy Pass [Davidson et al. 2018] and Meta ACS [Meta 2022] but extends them to operate entirely within Tor's threat model.
 
@@ -72,7 +72,7 @@ We present **PCP over Tor**, the first system for **verifiable identity verifica
 
 **3. Composable threat model for multi-layer privacy.** We define four independent privacy properties (network unlinkability, credential unlinkability, access unlinkability, and content privacy) and prove that their composition provides strong guarantees. Our model shows that the overall de-anonymization probability equals the product of breach probabilities for each layer—each independently negligible.
 
-**4. Performance characterization showing production feasibility.** We demonstrate that PCP over Tor achieves practical latency (67-168ms per query) through analysis and prototype evaluation. Our design leverages production-proven building blocks: VOPRF issuance scales to 100,000+ requests/second [Meta 2022], ORAM access completes in 1-3ms [Sasy et al. 2018], and Tor integration is deployed at scale [Cloudflare 2017].
+**4. Performance characterization showing production feasibility.** We demonstrate that Idiomark over Tor achieves practical latency (67-168ms per query) through analysis and prototype evaluation. Our design leverages production-proven building blocks: VOPRF issuance scales to 100,000+ requests/second [Meta 2022], ORAM access completes in 1-3ms [Sasy et al. 2018], and Tor integration is deployed at scale [Cloudflare 2017].
 
 **5. Open source implementation of complete system architecture.** We provide reference implementations for the VOPRF credential protocol, ORAM-based claim storage, consent engine policies, and Tor hidden service deployment. This enables the research community to verify, extend, and build upon our work.
 
@@ -86,7 +86,7 @@ The remainder of this paper is organized as follows:
 
 **§3 Threat Model and Assumptions** defines our system actors, attacker capabilities, and security properties. We formalize four privacy properties and prove their composition.
 
-**§4 System Design** presents the PCP over Tor architecture, including the two-phase credential protocol (issuance and use), ORAM-based claim storage, consent engine policies, and privacy layer composition.
+**§4 System Design** presents the Idiomark over Tor architecture, including the two-phase credential protocol (issuance and use), ORAM-based claim storage, consent engine policies, and privacy layer composition.
 
 **§5 Implementation** describes our prototype, including code structure, cryptographic libraries, and deployment configuration.
 

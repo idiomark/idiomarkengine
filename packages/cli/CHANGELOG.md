@@ -1,12 +1,12 @@
-# @pcp/cli Changelog
+# @idiomark/cli Changelog
 
 ## [1.0.0-alpha.0] - 2026-02-15
 
 ### Added
 
 #### New Commands
-- **`pcp init`** - Interactive PCP file creation with prompts for entity name, type, and output filename
-- **`pcp config`** - Configuration management with subcommands:
+- **`idiomark init`** - Interactive Idiomark file creation with prompts for entity name, type, and output filename
+- **`idiomark config`** - Configuration management with subcommands:
   - `--list` - List all config values
   - `--get <key>` - Get specific value
   - `--set <key> <value>` - Set a value
@@ -15,26 +15,26 @@
   - `--path` - Show config file location
 
 #### Configuration System
-- Config file at `~/.pcprc` (JSON format)
-- Support for `PCP_CONFIG_PATH` environment variable
+- Config file at `~/.idiomarkrc` (JSON format)
+- Support for `IDIOMARK_CONFIG_PATH` environment variable
 - API key management for Anthropic and OpenAI
 - Default provider/model settings
 - Automatic config file creation with defaults
 
 #### Adapter Management
 - Fixed adapter path resolution - works from any directory
-- `pcp adapter list` now shows all 59 platform adapters
-- `pcp adapter info <name>` shows adapter details
-- `pcp adapter create` for creating new adapters
-- `pcp adapter validate` for validating adapters
-- `pcp adapter test` for testing adapters
+- `idiomark adapter list` now shows all 59 platform adapters
+- `idiomark adapter info <name>` shows adapter details
+- `idiomark adapter create` for creating new adapters
+- `idiomark adapter validate` for validating adapters
+- `idiomark adapter test` for testing adapters
 
 ### Fixed
-- Type declaration syntax errors in `@pcp/core`:
+- Type declaration syntax errors in `@idiomark/core`:
   - `types-dev.ts` - Added missing interface wrapper
-  - `optimizer-pcpd.ts` - Fixed object literal syntax
-  - `security-pcpd.ts` - Fixed type annotations
-  - `migration-pcpd.test.ts` - Added missing comma
+  - `optimizer-idiomarkd.ts` - Fixed object literal syntax
+  - `security-idiomarkd.ts` - Fixed type annotations
+  - `migration-idiomarkd.test.ts` - Added missing comma
 - Template literal syntax in `prompts-dev.ts`
 - Validate command syntax error with template literals
 
@@ -42,20 +42,20 @@
 
 | Command | Description | Status |
 |---------|-------------|--------|
-| `pcp --version` | Show version | ✅ |
-| `pcp extract` | Extract personality from platforms | ✅ |
-| `pcp init` | Create new PCP file | ✅ NEW |
-| `pcp extract:developer` | Extract PCPD profile | ✅ |
-| `pcp validate` | Validate PCP file | ✅ |
-| `pcp serve` | Start inference server | ✅ |
-| `pcp info` | Display file info | ✅ |
-| `pcp chat` | Interactive chat | ✅ |
-| `pcp respond` | Single response | ✅ |
-| `pcp apply` | Apply to MCP/UCP/HTTP | ✅ |
-| `pcp config` | Manage configuration | ✅ NEW |
-| `pcp adapter` | Adapter management | ✅ FIXED |
-| `pcp adapter list` | List 59 adapters | ✅ FIXED |
-| `pcp projection-adapter` | Projection adapters | ✅ |
+| `idiomark --version` | Show version | ✅ |
+| `idiomark extract` | Extract personality from platforms | ✅ |
+| `idiomark init` | Create new Idiomark file | ✅ NEW |
+| `idiomark extract:developer` | Extract IdiomarkD profile | ✅ |
+| `idiomark validate` | Validate Idiomark file | ✅ |
+| `idiomark serve` | Start inference server | ✅ |
+| `idiomark info` | Display file info | ✅ |
+| `idiomark chat` | Interactive chat | ✅ |
+| `idiomark respond` | Single response | ✅ |
+| `idiomark apply` | Apply to MCP/UCP/HTTP | ✅ |
+| `idiomark config` | Manage configuration | ✅ NEW |
+| `idiomark adapter` | Adapter management | ✅ FIXED |
+| `idiomark adapter list` | List 59 adapters | ✅ FIXED |
+| `idiomark projection-adapter` | Projection adapters | ✅ |
 
 ### Build Status
 - ESM Build: ✅ SUCCESS (288 KB)
@@ -74,7 +74,7 @@ askfm, behance, bitbucket, bluesky, codeberg, codewars, devto, discord, discours
   "defaults": {
     "provider": "anthropic",
     "model": "claude-3-5-sonnet-latest",
-    "output": "personality.pcp"
+    "output": "personality.idiomark"
   }
 }
 ```
@@ -85,10 +85,10 @@ askfm, behance, bitbucket, bluesky, codeberg, codewars, devto, discord, discours
 - `chat`/`respond` require API keys (can be set via config or env)
 
 ### Next Steps (Future)
-- [ ] Publish to npm as `@pcp/cli@1.0.0-alpha.0`
+- [ ] Publish to npm as `@idiomark/cli@1.0.0-alpha.0`
 - [ ] Add shell completion (bash/zsh/fish)
-- [ ] Add `pcp compare` command
-- [ ] Add `pcp merge` command
+- [ ] Add `idiomark compare` command
+- [ ] Add `idiomark merge` command
 - [ ] Mock mode for `extract` without OAuth
 - [ ] Fix remaining DTS build errors
 
@@ -98,8 +98,8 @@ askfm, behance, bitbucket, bluesky, codeberg, codewars, devto, discord, discours
 
 ### 2026-02-15 Session
 - Fixed CLI build (syntax errors in validate.ts, prompts-dev.ts)
-- Added `pcp init` command via agent
-- Added `pcp config` command via agent
+- Added `idiomark init` command via agent
+- Added `idiomark config` command via agent
 - Fixed adapter path resolution via agent
 - Fixed type declaration syntax errors via agent
 - Total: 4 parallel agents deployed

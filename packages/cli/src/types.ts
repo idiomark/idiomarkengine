@@ -6,9 +6,9 @@
 export type APIProvider = 'anthropic' | 'openai' | 'openai-compatible'
 
 /**
- * PCP CLI Configuration structure
+ * Idiomark CLI Configuration structure
  */
-export interface PCPConfig {
+export interface IdiomarkConfig {
   apiKey: {
     anthropic?: string
     openai?: string
@@ -90,7 +90,7 @@ export interface ApplyOptions {
 }
 
 export interface ProjectionApplyOptions {
-  /** Path to PCP personality file */
+  /** Path to Idiomark personality file */
   personality?: string
   /** Extract personality from this platform (twitter, github, reddit, etc.) */
   extractFrom?: string

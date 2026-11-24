@@ -1,4 +1,4 @@
-// PCP Pioneer Badge & Reward System Types
+// Idiomark Pioneer Badge & Reward System Types
 // Zuck/Elin style - fun, status-driven, future-upside
 
 export type BadgeTier = 'diamond' | 'gold' | 'silver'

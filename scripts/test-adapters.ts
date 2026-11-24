@@ -1,5 +1,5 @@
 /**
- * PCP Adapter Test Runner
+ * Idiomark Adapter Test Runner
  *
  * Tests all adapters in the registry for:
  * 1. Module loading (can the adapter be imported?)
@@ -44,7 +44,7 @@ try {
 const adapterNames = registry.adapters.map((a: any) => a.name)
 
 console.log(`\n${'='.repeat(60)}`)
-console.log(`PCP Adapter Test Runner`)
+console.log(`Idiomark Adapter Test Runner`)
 console.log(`Testing ${adapterNames.length} adapters from registry`)
 console.log(`${'='.repeat(60)}\n`)
 

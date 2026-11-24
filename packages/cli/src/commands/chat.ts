@@ -1,7 +1,7 @@
 /**
- * PCP Chat Command
+ * Idiomark Chat Command
  *
- * Interactive chat with a personality from a PCP file
+ * Interactive chat with a personality from a Idiomark file
  */
 
 import chalk from 'chalk'
@@ -14,12 +14,12 @@ import { getApiKey, getDefault } from '../config'
 export async function chat(options: ChatOptions) {
   const { file, provider, model, verbose, stream } = options
 
-  console.log(chalk.cyan('\n🎭 PCP Chat\n'))
+  console.log(chalk.cyan('\n🎭 Idiomark Chat\n'))
 
   const spinner = ora('Loading personality...').start()
 
   try {
-    // Load PCP file
+    // Load Idiomark file
     const loadResult = await loadIdiomarkFile(file, {
       validate: true,
       throwOnNotFound: true
@@ -28,10 +28,10 @@ export async function chat(options: ChatOptions) {
     if (!loadResult) {
       // Defensive: the loader only returns null when throwOnNotFound is false,
       // but its declared return type is LoadResult | null.
-      spinner.fail(chalk.red('Failed to load PCP file'))
-      console.error(chalk.red(`PCP file not found: ${file}`))
-      console.log(chalk.gray(`\n💡 PCP file not found at: ${chalk.bold(file)}`))
-      console.log(chalk.gray(`   Create one with: ${chalk.bold('pcp extract --twitter -o ' + file)}\n`))
+      spinner.fail(chalk.red('Failed to load Idiomark file'))
+      console.error(chalk.red(`Idiomark file not found: ${file}`))
+      console.log(chalk.gray(`\n💡 Idiomark file not found at: ${chalk.bold(file)}`))
+      console.log(chalk.gray(`   Create one with: ${chalk.bold('idiomark extract --twitter -o ' + file)}\n`))
       return
     }
 
@@ -47,7 +47,7 @@ export async function chat(options: ChatOptions) {
     if (!apiKey) {
       spinner.fail(chalk.red(`No API key found for provider: ${effectiveProvider}`))
       console.log(chalk.gray('\nSet an API key with:'))
-      console.log(chalk.gray(`  pcp config --set apiKey.${effectiveProvider} <your-key>`))
+      console.log(chalk.gray(`  idiomark config --set apiKey.${effectiveProvider} <your-key>`))
       console.log(chalk.gray('\nOr set environment variable:'))
       console.log(chalk.gray(`  ${effectiveProvider.toUpperCase()}_API_KEY=<your-key>`))
       process.exit(1)
@@ -140,12 +140,12 @@ export async function chat(options: ChatOptions) {
     chatLoop()
 
   } catch (error: any) {
-    spinner.fail(chalk.red('Failed to load PCP file'))
+    spinner.fail(chalk.red('Failed to load Idiomark file'))
     console.error(chalk.red(error.message || error))
 
     if (error.code === 'ENOENT') {
-      console.log(chalk.gray(`\n💡 PCP file not found at: ${chalk.bold(file)}`))
-      console.log(chalk.gray(`   Create one with: ${chalk.bold('pcp extract --twitter -o ' + file)}\n`))
+      console.log(chalk.gray(`\n💡 Idiomark file not found at: ${chalk.bold(file)}`))
+      console.log(chalk.gray(`   Create one with: ${chalk.bold('idiomark extract --twitter -o ' + file)}\n`))
     }
   }
 }
@@ -176,7 +176,7 @@ export async function respond(options: ChatOptions & { message: string }) {
     if (!apiKey) {
       spinner.fail(chalk.red(`No API key found for provider: ${effectiveProvider}`))
       console.log(chalk.gray('\nSet an API key with:'))
-      console.log(chalk.gray(`  pcp config --set apiKey.${effectiveProvider} <your-key>`))
+      console.log(chalk.gray(`  idiomark config --set apiKey.${effectiveProvider} <your-key>`))
       console.log(chalk.gray('\nOr set environment variable:'))
       console.log(chalk.gray(`  ${effectiveProvider.toUpperCase()}_API_KEY=<your-key>`))
       process.exit(1)

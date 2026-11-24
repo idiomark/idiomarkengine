@@ -1,5 +1,5 @@
 /**
- * PCP Identity Crypto - Key Management
+ * Idiomark Identity Crypto - Key Management
  *
  * Key generation, signing, and verification using ed25519 and secp256k1
  */
@@ -51,7 +51,7 @@ export async function generateKeyPair(options: KeyGenerationOptions = {}): Promi
 }
 
 /**
- * Generate ed25519 key pair (preferred for PCP)
+ * Generate ed25519 key pair (preferred for Idiomark)
  */
 function generateEd25519KeyPair(): KeyPair {
   const privateKey = randomBytes(32)
@@ -166,15 +166,15 @@ export async function sign(
 }
 
 /**
- * Sign a PCP file (canonicalized JSON)
+ * Sign a Idiomark file (canonicalized JSON)
  */
-export async function signPCPFile(
-  pcpFile: unknown,
+export async function signIdiomarkFile(
+  idiomarkFile: unknown,
   privateKeyHex: string,
   keyType: KeyType = 'ed25519'
 ): Promise<SigningResult> {
-  // Canonicalize the PCP file (sorted keys, no whitespace)
-  const canonical = canonicalizeJSON(pcpFile)
+  // Canonicalize the Idiomark file (sorted keys, no whitespace)
+  const canonical = canonicalizeJSON(idiomarkFile)
   return sign(canonical, privateKeyHex, keyType)
 }
 
@@ -227,15 +227,15 @@ export async function verify(
 }
 
 /**
- * Verify a PCP file signature
+ * Verify a Idiomark file signature
  */
-export async function verifyPCPFile(
-  pcpFile: unknown,
+export async function verifyIdiomarkFile(
+  idiomarkFile: unknown,
   signatureHex: string,
   publicKeyHex: string,
   keyType: KeyType = 'ed25519'
 ): Promise<boolean> {
-  const canonical = canonicalizeJSON(pcpFile)
+  const canonical = canonicalizeJSON(idiomarkFile)
   return verify(canonical, signatureHex, publicKeyHex, keyType)
 }
 
@@ -260,12 +260,12 @@ export async function verifyClaim(
 /**
  * Generate a DID from a public key
  *
- * Format: did:pcp:{keyId}
+ * Format: did:idiomark:{keyId}
  */
 export function generateDID(publicKeyHex: string): string {
   const publicKeyBytes = hexToBytes(publicKeyHex)
   const keyId = bytesToHex(sha256(publicKeyBytes)).substring(0, 16)
-  return `did:pcp:${keyId}`
+  return `did:idiomark:${keyId}`
 }
 
 /**
@@ -289,9 +289,9 @@ export function createDIDDocument(keyPair: KeyPair): DIDDocument {
     assertionMethod: [keyId],
     service: [
       {
-        id: `${did}#pcp-identity`,
-        type: 'PCPIdentityService',
-        serviceEndpoint: `https://api.pcp.protocol/identity/${keyPair.keyId}`
+        id: `${did}#idiomark-identity`,
+        type: 'IdiomarkIdentityService',
+        serviceEndpoint: `https://api.idiomark.protocol/identity/${keyPair.keyId}`
       }
     ]
   }
@@ -303,7 +303,7 @@ export function createDIDDocument(keyPair: KeyPair): DIDDocument {
  * In production, this would query a DID resolver or blockchain
  */
 export async function resolveDID(did: string): Promise<DIDDocument | null> {
-  const keyId = did.replace('did:pcp:', '')
+  const keyId = did.replace('did:idiomark:', '')
 
   // In production, fetch from storage or blockchain
   // For now, return a mock document

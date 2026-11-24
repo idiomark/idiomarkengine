@@ -152,7 +152,7 @@ export default async function Image() {
           </div>
         </div>
 
-        {/* PCP Protocol branding */}
+        {/* Idiomark branding */}
         <div
           style={{
             position: 'absolute',
@@ -170,7 +170,7 @@ export default async function Image() {
               fontWeight: 500,
             }}
           >
-            PCP PROTOCOL
+            Idiomark PROTOCOL
           </div>
           <div
             style={{

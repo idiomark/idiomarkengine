@@ -1,4 +1,4 @@
-# DNS-PCP Record Format Specification
+# DNS-Idiomark Record Format Specification
 
 **Version:** 1.0
 **Status:** Draft
@@ -8,18 +8,18 @@
 
 ## Overview
 
-This specification defines the DNS record format for resolving `pcp://` addresses via DNS infrastructure.
+This specification defines the DNS record format for resolving `idiomark://` addresses via DNS infrastructure.
 
 ## Record Type
 
 - **Type:** TXT (Text Record)
-- **Naming:** `_pcp._tcp.<entity-id>.<domain>`
+- **Naming:** `_idiomark._tcp.<entity-id>.<domain>`
 - **TTL:** 300 seconds (5 minutes) recommended
 
 ## Record Structure
 
 ```
-v=pcp1; \
+v=idiomark1; \
 id=<did-identifier>; \
 s3=<s3-endpoint>; \
 ipfs=<ipfs-cid>; \
@@ -32,12 +32,12 @@ sig=<ed25519-signature>
 
 | Field | Required | Description | Example |
 |-------|----------|-------------|---------|
-| `v` | Yes | Protocol version | `pcp1` |
-| `id` | Yes | DID identifier | `did:pcp:usr_abc123` |
-| `s3` | No | Primary S3 endpoint | `s3://pcp-cloud/usr_abc123_v7.pcp` |
+| `v` | Yes | Protocol version | `idiomark1` |
+| `id` | Yes | DID identifier | `did:idiomark:usr_abc123` |
+| `s3` | No | Primary S3 endpoint | `s3://idiomark-cloud/usr_abc123_v7.idiomark` |
 | `ipfs` | No | Backup IPFS CID | `bafybeihdwdcefgh...` |
-| `consent` | Yes | Consent policy URL | `https://consent.pcp.cloud/usr_abc123` |
-| `ver` | Yes | PCP file version | `v7` |
+| `consent` | Yes | Consent policy URL | `https://consent.idiomark.cloud/usr_abc123` |
+| `ver` | Yes | Idiomark file version | `v7` |
 | `sig` | Yes | Ed25519 signature | `a7f3c...2e9b` |
 
 ## Signature
@@ -53,21 +53,21 @@ SIGNATURE = Ed25519_Sign(PRIVATE_KEY, SIGNATURE_INPUT)
 
 ```dns
 ; BIND format
-_pcp._tcp.usr_abc123.pcp.cloud. 300 IN TXT \
-  "v=pcp1;id=did:pcp:usr_abc123;s3=s3://pcp-cloud/usr_abc123_v7.pcp;ipfs=bafybeihdwdcefgh4q6d5vkxsjcxqy2d7pnx2jr4nndpdzsvu4n2zhwi6dhy;consent=https://consent.pcp.cloud/usr_abc123;ver=v7;sig=a7f3c8b2d4e1f9a6c3e5b7d8a2f1c4e9b6d3a7f2c8b4e1d9f6a3c7e5b8d2f4a9c"
+_idiomark._tcp.usr_abc123.idiomark.cloud. 300 IN TXT \
+  "v=idiomark1;id=did:idiomark:usr_abc123;s3=s3://idiomark-cloud/usr_abc123_v7.idiomark;ipfs=bafybeihdwdcefgh4q6d5vkxsjcxqy2d7pnx2jr4nndpdzsvu4n2zhwi6dhy;consent=https://consent.idiomark.cloud/usr_abc123;ver=v7;sig=a7f3c8b2d4e1f9a6c3e5b7d8a2f1c4e9b6d3a7f2c8b4e1d9f6a3c7e5b8d2f4a9c"
 
 ; Zone file example
-$ORIGIN pcp.cloud.
-_pcp._tcp.usr_abc123 300 TXT "v=pcp1;id=did:pcp:usr_abc123;s3=..."
+$ORIGIN idiomark.cloud.
+_idiomark._tcp.usr_abc123 300 TXT "v=idiomark1;id=did:idiomark:usr_abc123;s3=..."
 ```
 
 ## Resolution Flow
 
 ```
-1. Query: _pcp._tcp.usr_abc123.pcp.cloud IN TXT
+1. Query: _idiomark._tcp.usr_abc123.idiomark.cloud IN TXT
 2. Response: TXT record with endpoints and metadata
 3. Validate: Verify signature against known public key
-4. Fetch: Retrieve .pcp file from primary endpoint (S3)
+4. Fetch: Retrieve .idiomark file from primary endpoint (S3)
 5. Fallback: Try IPFS if S3 fails
 6. Consent: Apply consent policy from consent URL
 ```
@@ -77,7 +77,7 @@ _pcp._tcp.usr_abc123 300 TXT "v=pcp1;id=did:pcp:usr_abc123;s3=..."
 For secure resolution, DNSSEC should be used:
 
 ```
-_pcp._tcp.usr_abc123.pcp.cloud. 300 IN TXT "..." RRSIG DNSKEY 5 3 300 20260221000000 20260201000000 12345 pcp.cloud. AAABBBCCC...
+_idiomark._tcp.usr_abc123.idiomark.cloud. 300 IN TXT "..." RRSIG DNSKEY 5 3 300 20260221000000 20260201000000 12345 idiomark.cloud. AAABBBCCC...
 ```
 
 ## Caching Strategy
@@ -109,14 +109,14 @@ _pcp._tcp.usr_abc123.pcp.cloud. 300 IN TXT "..." RRSIG DNSKEY 5 3 300 2026022100
 
 ```
 ; Test record 1 - S3 only
-_pcp._tcp.test1.pcp.cloud. 300 IN TXT \
-  "v=pcp1;id=did:pcp:test1;s3=s3://test.pcp.cloud/test1.pcp;consent=https://consent.pcp.cloud/test1;ver=v1;sig=test123"
+_idiomark._tcp.test1.idiomark.cloud. 300 IN TXT \
+  "v=idiomark1;id=did:idiomark:test1;s3=s3://test.idiomark.cloud/test1.idiomark;consent=https://consent.idiomark.cloud/test1;ver=v1;sig=test123"
 
 ; Test record 2 - S3 + IPFS
-_pcp._tcp.test2.pcp.cloud. 300 IN TXT \
-  "v=pcp1;id=did:pcp:test2;s3=s3://test.pcp.cloud/test2.pcp;ipfs=bafybeig7c7d;consent=https://consent.pcp.cloud/test2;ver=v1;sig=test456"
+_idiomark._tcp.test2.idiomark.cloud. 300 IN TXT \
+  "v=idiomark1;id=did:idiomark:test2;s3=s3://test.idiomark.cloud/test2.idiomark;ipfs=bafybeig7c7d;consent=https://consent.idiomark.cloud/test2;ver=v1;sig=test456"
 
 ; Test record 3 - Invalid signature (for testing)
-_pcp._tcp.test3.pcp.cloud. 300 IN TXT \
-  "v=pcp1;id=did:pcp:test3;s3=s3://test.pcp.cloud/test3.pcp;consent=https://consent.pcp.cloud/test3;ver=v1;sig=badsig"
+_idiomark._tcp.test3.idiomark.cloud. 300 IN TXT \
+  "v=idiomark1;id=did:idiomark:test3;s3=s3://test.idiomark.cloud/test3.idiomark;consent=https://consent.idiomark.cloud/test3;ver=v1;sig=badsig"
 ```

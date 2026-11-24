@@ -2,7 +2,7 @@ import chalk from 'chalk'
 import { readFileSync } from 'fs'
 
 export async function info(file: string) {
-  console.log(chalk.cyan('\n📋 PCP File Info\n'))
+  console.log(chalk.cyan('\n📋 Idiomark File Info\n'))
 
   try {
     const content = readFileSync(file, 'utf-8')
@@ -11,7 +11,7 @@ export async function info(file: string) {
     // Metadata section
     console.log(chalk.cyan('📄 Metadata:'))
     console.log(chalk.gray('─'.repeat(40)))
-    console.log(`  ${chalk.white('Version:')}        ${data.pcp || 'Unknown'}`)
+    console.log(`  ${chalk.white('Version:')}        ${data.idiomark || 'Unknown'}`)
     console.log(`  ${chalk.white('ID:')}            ${data.id || 'Unknown'}`)
     console.log(`  ${chalk.white('Created:')}       ${data.created || 'Unknown'}`)
     console.log(`  ${chalk.white('Last Updated:')}  ${data.updated || 'Unknown'}`)

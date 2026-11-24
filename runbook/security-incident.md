@@ -1,4 +1,4 @@
-# PCP Protocol Security Incident Runbook
+# Idiomark Security Incident Runbook
 
 > **Last Updated:** 2026-02-19
 > **Owner:** [SECURITY-LEAD-PLACEHOLDER]
@@ -128,10 +128,10 @@ export INCIDENT_START=$(date -u +%Y%m%d_%H%M%S)
 # 2. Snapshot relevant logs
 aws logs create-export-task \
   --task-name "incident-$INCIDENT_START" \
-  --log-group-name "/aws/lambda/pcp-api" \
+  --log-group-name "/aws/lambda/idiomark-api" \
   --from $(date -d '1 hour ago' +%s)000 \
   --to $(date +%s)000 \
-  --destination "pcp-incident-logs" \
+  --destination "idiomark-incident-logs" \
   --destination-prefix "incident-$INCIDENT_START"
 
 # 3. Document everything
@@ -143,14 +143,14 @@ echo "# Security Incident Log - $INCIDENT_START" > incident-$INCIDENT_START.md
 
 ```bash
 # Identify affected resources
-aws s3 ls | grep pcp
+aws s3 ls | grep idiomark
 aws rds describe-db-instances --query 'DBInstances[*].DBInstanceIdentifier'
 
 # If S3 bucket exposed - IMMEDIATELY restrict
 aws s3api put-bucket-acl --bucket [BUCKET-NAME] --acl private
 
 # If database exposed - restrict security groups
-aws ec2 describe-security-groups --group-names pcp-db-access > sg-backup-$INCIDENT_START.json
+aws ec2 describe-security-groups --group-names idiomark-db-access > sg-backup-$INCIDENT_START.json
 # Then modify to restrict access via console or:
 # aws ec2 revoke-security-group-ingress --group-id sg-xxxxx --protocol tcp --port 5432 --source-group sg-yyyyy
 
@@ -173,7 +173,7 @@ aws iam delete-access-key --user-name [USERNAME] --access-key-id [COMPROMISED_KE
 # Database password
 psql $DATABASE_URL -c "ALTER USER [USERNAME] WITH PASSWORD '[NEW_PASSWORD]';"
 # Update in Secrets Manager / Parameter Store
-aws secretsmanager put-secret-value --secret-id pcp/db-password --secret-string '{"password":"[NEW_PASSWORD]"}'
+aws secretsmanager put-secret-value --secret-id idiomark/db-password --secret-string '{"password":"[NEW_PASSWORD]"}'
 
 # API keys - regenerate
 # This requires application-specific commands
@@ -198,7 +198,7 @@ aws kms put-key-policy --key-id [KEY_ID] --policy-name default --policy file://c
 aws kms schedule-key-deletion --key-id [COMPROMISED_KEY_ID] --pending-window-in-days 7
 
 # 2. Create new key
-aws kms create-key --description "PCP OAuth Tokens - Post Incident $INCIDENT_START" --tags '[{"TagKey":"Incident","TagValue":"KEY_ROTATION"}]'
+aws kms create-key --description "Idiomark OAuth Tokens - Post Incident $INCIDENT_START" --tags '[{"TagKey":"Incident","TagValue":"KEY_ROTATION"}]'
 
 # 3. Re-encrypt all data with new key
 # This is application-specific and requires significant planning
@@ -244,7 +244,7 @@ aws iam put-role-policy --role-name [ROLE_NAME] --policy-name DenyAll --policy-d
 3. **Enable enhanced logging**
    ```bash
    # Enable CloudTrail if not already
-   aws cloudtrail start-logging --name pcp-cloudtrail
+   aws cloudtrail start-logging --name idiomark-cloudtrail
 
    # Enable VPC Flow Logs
    aws ec2 create-flow-logs --resource-type VPC --resource-ids [VPC_ID] --traffic-type ALL --log-group-name /aws/vpc/flow-logs
@@ -274,14 +274,14 @@ aws cloudtrail lookup-events \
   > $EVIDENCE_DIR/logs/cloudtrail-$INCIDENT_START.json
 
 # 2. Application logs
-aws logs tail /aws/lambda/pcp-api --since 24h > $EVIDENCE_DIR/logs/api-$INCIDENT_START.log
-aws logs tail /aws/lambda/pcp-extract --since 24h > $EVIDENCE_DIR/logs/extract-$INCIDENT_START.log
+aws logs tail /aws/lambda/idiomark-api --since 24h > $EVIDENCE_DIR/logs/api-$INCIDENT_START.log
+aws logs tail /aws/lambda/idiomark-extract --since 24h > $EVIDENCE_DIR/logs/extract-$INCIDENT_START.log
 
 # 3. Database audit logs
 psql $DATABASE_URL -c "SELECT * FROM pg_catalog.pg_audit_log WHERE timestamp > NOW() - INTERVAL '24 hours';" > $EVIDENCE_DIR/logs/pg-audit-$INCIDENT_START.log
 
 # 4. RDS snapshots
-aws rds create-db-snapshot --db-instance-identifier pcp-prod --db-snapshot-identifier pcp-prod-incident-$INCIDENT_START
+aws rds create-db-snapshot --db-instance-identifier idiomark-prod --db-snapshot-identifier idiomark-prod-incident-$INCIDENT_START
 
 # 5. EBS snapshots (if EC2 involved)
 aws ec2 create-snapshot --volume-id [VOLUME_ID] --description "Incident $INCIDENT_START"
@@ -344,7 +344,7 @@ Document for each piece of evidence:
 NOTIFICATION OF PERSONAL DATA BREACH
 
 To: [Supervisory Authority]
-From: PCP Protocol
+From: Idiomark
 Date: [DATE]
 Reference: [INCIDENT-ID]
 
@@ -398,7 +398,7 @@ Phone: [PHONE]
 ### Customer Notification Template
 
 ```
-Subject: Important Security Notice from PCP Protocol
+Subject: Important Security Notice from Idiomark
 
 Dear [Customer Name],
 
@@ -426,7 +426,7 @@ We recommend you take the following precautions:
 
 FOR MORE INFORMATION
 If you have questions, please contact us at:
-- Email: security@pcpprotocol.com
+- Email: security@idiomarkprotocol.com
 - Phone: [PHONE]
 - Reference: [INCIDENT-ID]
 
@@ -435,17 +435,17 @@ We deeply regret any concern or inconvenience this may cause you.
 Sincerely,
 [NAME]
 [TITLE]
-PCP Protocol
+Idiomark
 ```
 
 ### Public Statement Template (Press/Blog)
 
 ```
-TITLE: Security Incident at PCP Protocol
+TITLE: Security Incident at Idiomark
 
 DATE: [DATE]
 
-On [DATE], PCP Protocol discovered a security incident involving [brief description without technical details that could help attackers].
+On [DATE], Idiomark discovered a security incident involving [brief description without technical details that could help attackers].
 
 Upon discovery, we took immediate action to:
 - [High-level action 1]
@@ -457,7 +457,7 @@ For affected users, we recommend [key recommendations].
 
 We take the security of our users' data extremely seriously and are committed to [commitment statement].
 
-Customers with questions can contact us at security@pcpprotocol.com.
+Customers with questions can contact us at security@idiomarkprotocol.com.
 
 We will provide updates as our investigation continues.
 
@@ -537,12 +537,12 @@ This is the most complex recovery scenario. Plan carefully.
 ```bash
 # Create new KMS key
 NEW_KEY_ID=$(aws kms create-key \
-  --description "PCP OAuth Tokens v2 - Post Incident $INCIDENT_START" \
+  --description "Idiomark OAuth Tokens v2 - Post Incident $INCIDENT_START" \
   --query 'KeyMetadata.KeyId' \
   --output text)
 
 # Create alias
-aws kms create-alias --alias-name alias/pcp-oauth-tokens-v2 --target-key-id $NEW_KEY_ID
+aws kms create-alias --alias-name alias/idiomark-oauth-tokens-v2 --target-key-id $NEW_KEY_ID
 ```
 
 **Phase 2: Re-encryption Strategy**

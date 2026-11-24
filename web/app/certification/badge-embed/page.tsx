@@ -12,17 +12,17 @@ const LEVELS = [
 
 export default function BadgeEmbedPage() {
   const [level, setLevel] = useState('silver')
-  const [implementationId, setImplementationId] = useState('my-pcp-client')
+  const [implementationId, setImplementationId] = useState('my-idiomark-client')
   const [copied, setCopied] = useState<'markdown' | 'html' | null>(null)
 
   const selectedLevel = LEVELS.find(l => l.value === level)
 
-  const badgeUrl = `https://pcp.protocol/api/badges/${implementationId}`
-  const verificationUrl = `https://pcp.protocol/certification/${implementationId}`
+  const badgeUrl = `https://idiomark.protocol/api/badges/${implementationId}`
+  const verificationUrl = `https://idiomark.protocol/certification/${implementationId}`
 
-  const markdown = `[![PCP Certified](${badgeUrl})](${verificationUrl})`
+  const markdown = `[![Idiomark Certified](${badgeUrl})](${verificationUrl})`
   const html = `<a href="${verificationUrl}" target="_blank" rel="noopener">
-  <img src="${badgeUrl}" alt="PCP Certified ${level}" />
+  <img src="${badgeUrl}" alt="Idiomark Certified ${level}" />
 </a>`
 
   const copyToClipboard = (text: string, type: 'markdown' | 'html') => {
@@ -42,7 +42,7 @@ export default function BadgeEmbedPage() {
           </div>
           <h1 className="text-4xl font-bold mb-4">Get Your Certification Badge</h1>
           <p className="text-xl text-muted-foreground">
-            Generate embed code for your PCP certification badge
+            Generate embed code for your Idiomark certification badge
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function BadgeEmbedPage() {
                 value={implementationId}
                 onChange={(e) => setImplementationId(e.target.value)}
                 className="w-full px-4 py-2 bg-muted border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
-                placeholder="my-pcp-client"
+                placeholder="my-idiomark-client"
               />
               <p className="text-xs text-muted-foreground mt-1">
                 This is your unique identifier in the certification registry
@@ -92,7 +92,7 @@ export default function BadgeEmbedPage() {
           <div className="flex items-center justify-center p-8 bg-background rounded-lg border border-border/40">
             <img
               src={`/api/badges/${implementationId}`}
-              alt={`PCP Certified ${level}`}
+              alt={`Idiomark Certified ${level}`}
               className="h-14"
               onError={(e) => {
                 const target = e.target as HTMLImageElement
@@ -177,7 +177,7 @@ export default function BadgeEmbedPage() {
               <a
                 key={lvl.value}
                 href={`/badges/certified-${lvl.value}.svg`}
-                download={`pcp-certified-${lvl.value}.svg`}
+                download={`idiomark-certified-${lvl.value}.svg`}
                 className="px-4 py-2 bg-muted hover:bg-muted/80 rounded-lg text-sm font-medium transition-colors"
               >
                 {lvl.label} SVG
@@ -190,7 +190,7 @@ export default function BadgeEmbedPage() {
         <div className="mt-8 p-6 bg-primary/5 rounded-xl border border-primary/20">
           <h3 className="font-semibold mb-3">Before You Can Use Your Badge</h3>
           <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-            <li>Implement the PCP Protocol in your language/framework</li>
+            <li>Implement the Idiomark in your language/framework</li>
             <li>Run the official conformance test suite</li>
             <li>Submit your implementation for certification</li>
             <li>Once approved, your implementation will be added to the registry</li>
@@ -198,7 +198,7 @@ export default function BadgeEmbedPage() {
           </ol>
           <div className="mt-4">
             <a
-              href="https://github.com/pcp-protocol/pcp-protocol/blob/main/certification/README.md"
+              href="https://github.com/idiomark/idiomarkengine/blob/main/certification/README.md"
               target="_blank"
               rel="noopener"
               className="text-sm text-primary hover:underline"

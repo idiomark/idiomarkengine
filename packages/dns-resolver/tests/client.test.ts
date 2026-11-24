@@ -3,19 +3,19 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest'
-import { resolvePCP, __test__ } from '../src/client.js'
+import { resolveIdiomark, __test__ } from '../src/client.js'
 
 describe('Client Integration', () => {
   beforeEach(() => {
     // Reset test state
-    const { dnsResolver, pcpStorage, consentStore } = __test__
+    const { dnsResolver, idiomarkStorage, consentStore } = __test__
 
     dnsResolver.addRecord(
       'integration_test',
-      '"v=pcp1;id=did:pcp:integration_test;s3=s3://pcp-cloud/integration_test_v1.pcp;consent=https://consent.pcp.cloud/integration_test;ver=v1;sig=integration"'
+      '"v=idiomark1;id=did:idiomark:integration_test;s3=s3://idiomark-cloud/integration_test_v1.idiomark;consent=https://consent.idiomark.cloud/integration_test;ver=v1;sig=integration"'
     )
 
-    pcpStorage.addFile('integration_test_v1.pcp', {
+    idiomarkStorage.addFile('integration_test_v1.idiomark', {
       entity: { id: 'integration_test', version: 'v1' },
       claims: {
         pep_p: {
@@ -27,23 +27,23 @@ describe('Client Integration', () => {
     })
   })
 
-  describe('resolvePCP', () => {
-    it('should resolve a PCP address and return filtered claims', async () => {
-      const result = await resolvePCP('usr_abc123', {
+  describe('resolveIdiomark', () => {
+    it('should resolve a Idiomark address and return filtered claims', async () => {
+      const result = await resolveIdiomark('usr_abc123', {
         requester: 'claude.ai',
         purpose: 'creative_writing_ai',
         fetchClaims: true
       })
 
       expect(result.resolution.entityId).toBe('usr_abc123')
-      expect(result.resolution.did).toBe('did:pcp:usr_abc123')
+      expect(result.resolution.did).toBe('did:idiomark:usr_abc123')
       expect(result.consent.allowed).toBe(true)
       expect(result.claims).toBeDefined()
       expect(result.claims?.claims).toHaveProperty('pep_p')
     })
 
     it('should deny access for blacklisted requester', async () => {
-      const result = await resolvePCP('usr_abc123', {
+      const result = await resolveIdiomark('usr_abc123', {
         requester: 'ad.network.io',
         purpose: 'advertising',
         fetchClaims: true
@@ -54,7 +54,7 @@ describe('Client Integration', () => {
     })
 
     it('should return partial claims based on consent', async () => {
-      const result = await resolvePCP('usr_abc123', {
+      const result = await resolveIdiomark('usr_abc123', {
         requester: 'some.app',
         purpose: 'personal_assistant',
         fetchClaims: true
@@ -71,7 +71,7 @@ describe('Client Integration', () => {
     })
 
     it('should handle emergency override', async () => {
-      const result = await resolvePCP('usr_abc123', {
+      const result = await resolveIdiomark('usr_abc123', {
         requester: 'emergency.services',
         purpose: 'emergency',
         emergency: true,
@@ -83,7 +83,7 @@ describe('Client Integration', () => {
     })
 
     it('should not fetch claims when fetchClaims=false', async () => {
-      const result = await resolvePCP('usr_abc123', {
+      const result = await resolveIdiomark('usr_abc123', {
         requester: 'claude.ai',
         purpose: 'creative_writing_ai',
         fetchClaims: false
@@ -96,7 +96,7 @@ describe('Client Integration', () => {
 
     it('should throw error for unknown entity', async () => {
       await expect(
-        resolvePCP('unknown_entity', {
+        resolveIdiomark('unknown_entity', {
           requester: 'test.app',
           purpose: 'test'
         })
@@ -106,7 +106,7 @@ describe('Client Integration', () => {
 
   describe('end-to-end flow', () => {
     it('should complete full resolution flow', async () => {
-      const result = await resolvePCP('usr_abc123', {
+      const result = await resolveIdiomark('usr_abc123', {
         requester: 'claude.ai',
         purpose: 'creative_writing_ai'
       })

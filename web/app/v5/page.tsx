@@ -12,14 +12,14 @@ function HighlightedJSON() {
     <pre className="font-mono text-[10px] p-3 overflow-x-auto leading-relaxed">
       <span className="text-muted-foreground/50">{"{"}</span>
       {'\n  '}
-      <span className="text-accent">"pcp"</span>
+      <span className="text-accent">"idiomark"</span>
       <span className="text-muted-foreground/70">: </span>
       <span className="text-primary">"1.0.0"</span>
       <span className="text-muted-foreground/70">,</span>
       {'\n  '}
       <span className="text-accent">"id"</span>
       <span className="text-muted-foreground/70">: </span>
-      <span className="text-primary">"pcp_entity_001"</span>
+      <span className="text-primary">"idiomark_entity_001"</span>
       <span className="text-muted-foreground/70">,</span>
       {'\n  '}
       <span className="text-accent">"signature"</span>
@@ -111,12 +111,12 @@ export default function V5HomePage() {
 
           {/* CTA + Code */}
           <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10 mb-20 md:mb-24">
-            {/* Get PCP button */}
+            {/* Get Idiomark button */}
             <Link
               href="/download"
               className="group flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-black font-mono text-sm font-medium tracking-wide hover:shadow-[0_0_20px_rgba(201,168,108,0.4)] hover:scale-[1.02] transition-all duration-300"
             >
-              <span>Get PCP</span>
+              <span>Get Idiomark</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" strokeWidth={2} />
             </Link>
 
@@ -126,7 +126,7 @@ export default function V5HomePage() {
                 <div className="flex items-center justify-between px-3 py-2 border-b border-border/50 bg-muted/30">
                   <div className="flex items-center gap-2">
                     <FileJson className="w-3 h-3 text-primary" strokeWidth={1.5} />
-                    <span className="font-mono text-[10px] text-muted-foreground">profile.pcp.json</span>
+                    <span className="font-mono text-[10px] text-muted-foreground">profile.idiomark.json</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500/60 animate-pulse" />

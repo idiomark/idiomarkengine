@@ -1,6 +1,6 @@
-# @pcp/adapter-fitbit
+# @idiomark/adapter-fitbit
 
-Fitbit adapter for PCP (Personality Compute Protocol) extraction.
+Fitbit adapter for Idiomark (Personality Compute Protocol) extraction.
 
 ## Features
 
@@ -29,7 +29,7 @@ Fitbit adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 authentication with Fitbit Web API.
 
 ```typescript
-import { FitbitAdapter } from '@pcp/adapter-fitbit'
+import { FitbitAdapter } from '@idiomark/adapter-fitbit'
 
 const adapter = new FitbitAdapter({
   accessToken: 'your-access-token'
@@ -112,4 +112,4 @@ MIT
 ## Links
 
 - [Fitbit API Documentation](https://dev.fitbit.com/build/reference/web-api/)
-- [PCP Protocol Documentation](https://docs.pcp-protocol.dev)
+- [Idiomark Documentation](https://docs.idiomark.org)

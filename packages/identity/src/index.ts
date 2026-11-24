@@ -1,5 +1,5 @@
 /**
- * PCP Identity Package
+ * Idiomark Identity Package
  *
  * Zero-knowledge proof-based identity verification system
  * Main entry point
@@ -25,8 +25,8 @@ export type {
   PlatformOwnershipData,
   PlatformVerifiedData,
   IdentityCreatedData,
-  PCPAuthorshipData,
-  PCPDelegationData,
+  IdiomarkAuthorshipData,
+  IdiomarkDelegationData,
   CredentialIssuedData,
 
   // Verification
@@ -57,12 +57,12 @@ export {
 
   // Signing
   sign,
-  signPCPFile,
+  signIdiomarkFile,
   signClaim,
 
   // Verification
   verify,
-  verifyPCPFile,
+  verifyIdiomarkFile,
   verifyClaim,
 
   // DID
@@ -82,7 +82,7 @@ export {
   // Proof generation
   generateProof,
   generatePlatformOwnershipProof,
-  generatePCPAuthorshipProof,
+  generateIdiomarkAuthorshipProof,
   generateVerifiedProof,
 
   // Proof verification

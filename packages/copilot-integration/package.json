@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/copilot-integration",
   "version": "0.1.0",
-  "description": "PCPD integration for GitHub Copilot",
+  "description": "IdiomarkD integration for GitHub Copilot",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "license": "MIT",

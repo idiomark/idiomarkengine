@@ -19,11 +19,11 @@
 Main SDK client class.
 
 ```typescript
-import { Cabinet } from '@pcp/cabinet-sdk'
+import { Cabinet } from '@idiomark/cabinet-sdk'
 
 const cabinet = new Cabinet({
   apiKey: 'your-api-key',
-  baseUrl: 'https://api.cabinet.pcpprotocol.com/v1', // optional
+  baseUrl: 'https://api.cabinet.idiomarkprotocol.com/v1', // optional
   timeout: 30000, // optional
 })
 ```
@@ -33,7 +33,7 @@ const cabinet = new Cabinet({
 | Option | Type | Required | Default | Description |
 |--------|------|----------|---------|-------------|
 | `apiKey` | `string` | Yes | - | API key for authentication |
-| `baseUrl` | `string` | No | `https://api.cabinet.pcpprotocol.com/v1` | API base URL |
+| `baseUrl` | `string` | No | `https://api.cabinet.idiomarkprotocol.com/v1` | API base URL |
 | `timeout` | `number` | No | `30000` | Request timeout in ms |
 | `fetch` | `typeof fetch` | No | `globalThis.fetch` | Custom fetch for edge runtimes |
 
@@ -461,7 +461,7 @@ interface GameDevProfile {
 ### CabinetSDKError
 
 ```typescript
-import { CabinetSDKError } from '@pcp/cabinet-sdk'
+import { CabinetSDKError } from '@idiomark/cabinet-sdk'
 
 try {
   const specimen = await cabinet.specimens.get('invalid-id')

@@ -1,14 +1,14 @@
 /**
- * PCP Versioning - Rollback & Snapshot Management
+ * Idiomark Versioning - Rollback & Snapshot Management
  *
- * Create and manage rollback snapshots for PCP files
+ * Create and manage rollback snapshots for Idiomark files
  */
 
 import { v4 as uuidv4 } from 'uuid'
 import { join } from 'path'
 import type {
   RollbackSnapshot,
-  PCPFileContent,
+  IdiomarkFileContent,
   Commit
 } from '../types.js'
 
@@ -17,13 +17,13 @@ import type {
 // ============================================================================
 
 /**
- * Snapshot manager for PCP file rollback
+ * Snapshot manager for Idiomark file rollback
  */
 export class SnapshotManager {
   private readonly snapshotsPath: string
   private readonly snapshots: Map<string, RollbackSnapshot> = new Map()
 
-  constructor(snapshotsPath: string = './pcp-snapshots') {
+  constructor(snapshotsPath: string = './idiomark-snapshots') {
     this.snapshotsPath = snapshotsPath
   }
 
@@ -60,7 +60,7 @@ export class SnapshotManager {
    */
   async createSnapshotFromContent(
     fileId: string,
-    content: PCPFileContent,
+    content: IdiomarkFileContent,
     description?: string,
     createdBy?: string
   ): Promise<RollbackSnapshot> {
@@ -158,7 +158,7 @@ export class SnapshotManager {
   /**
    * Restore from a snapshot
    */
-  async restoreSnapshot(snapshotId: string): Promise<PCPFileContent | null> {
+  async restoreSnapshot(snapshotId: string): Promise<IdiomarkFileContent | null> {
     const snapshot = await this.getSnapshot(snapshotId)
 
     if (!snapshot) {
@@ -174,7 +174,7 @@ export class SnapshotManager {
    */
   async createAutoSnapshot(
     fileId: string,
-    content: PCPFileContent,
+    content: IdiomarkFileContent,
     reason: 'pre-update' | 'pre-merge' | 'pre-delete' | 'conflict'
   ): Promise<RollbackSnapshot> {
     const description = this.generateAutoDescription(reason)
@@ -273,9 +273,9 @@ export class SnapshotManager {
     }
   }
 
-  private createEmptyContent(): PCPFileContent {
+  private createEmptyContent(): IdiomarkFileContent {
     return {
-      pcp: '1.0.0',
+      idiomark: '1.0.0',
       created: new Date().toISOString(),
       updated: new Date().toISOString(),
       metadata: {},
@@ -349,7 +349,7 @@ export class SnapshotManager {
 // ============================================================================
 
 /**
- * Rollback manager for PCP files
+ * Rollback manager for Idiomark files
  */
 export class RollbackManager {
   private readonly snapshotManager: SnapshotManager
@@ -476,7 +476,7 @@ export class RollbackManager {
  */
 export interface RollbackResult {
   success: boolean
-  content: PCPFileContent | null
+  content: IdiomarkFileContent | null
   snapshotId: string | null
   rolledBackTo?: Date
   error?: string

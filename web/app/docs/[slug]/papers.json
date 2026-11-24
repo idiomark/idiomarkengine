@@ -19,9 +19,9 @@
     "file": "Contractor-One-Pager-Verify-Without-Holding.md",
     "description": "Single-page sales document"
   },
-  "pcp-fun": {
-    "title": "PCP Fun White Paper",
-    "file": "PCP-Fun-V0-WhitePaper.md",
-    "description": "PCP Fun product overview"
+  "idiomark-fun": {
+    "title": "Idiomark Fun White Paper",
+    "file": "Idiomark-Fun-V0-WhitePaper.md",
+    "description": "Idiomark Fun product overview"
   }
 }

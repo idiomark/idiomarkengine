@@ -1,5 +1,5 @@
 /**
- * PCP Storage - Diff Generator
+ * Idiomark Storage - Diff Generator
  *
  * JSON diff generation for sync conflict detection
  */
@@ -38,7 +38,7 @@ export interface DiffGeneratorOptions {
 
 export class DiffGenerator {
   /**
-   * Generate diff between two PCP files
+   * Generate diff between two Idiomark files
    */
   async generateDiff(
     from: IdiomarkFile,

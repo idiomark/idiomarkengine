@@ -1,7 +1,7 @@
 /**
- * PCPD Cursor Integration
+ * IdiomarkD Cursor Integration
  *
- * Injects PCPD (PCP for Developers) profiles into Cursor AI context
+ * Injects IdiomarkD (Idiomark for Developers) profiles into Cursor AI context
  * for code generation matching developer style.
  */
 
@@ -13,7 +13,7 @@ import { join } from 'path'
  * Cursor configuration options
  */
 export interface CursorIntegrationOptions {
-  /** Path to PCPD profile file */
+  /** Path to IdiomarkD profile file */
   profilePath?: string
   /** Enable debug logging */
   debug?: boolean
@@ -96,14 +96,14 @@ class CursorIntegrationManager {
 
     const profile = this.activeProfile
 
-    // Build system prompt from PCPD profile
+    // Build system prompt from IdiomarkD profile
     const promptParts = [
       'You are an AI coding assistant with access to the developer\\'s behavioral profile.',
       'Generate code that matches their preferences and style.',
       '',
       '## Developer Profile',
       `**Name:** ${profile.metadata?.identity?.name || 'Unknown Developer'}`,
-      `**Version:** ${profile.pcp}`,
+      `**Version:** ${profile.idiomark}`,
       '',
       '## Behavioral Preferences',
       '',
@@ -177,25 +177,25 @@ class CursorIntegrationManager {
   }
 
   /**
-   * Load PCPD profile from file
+   * Load IdiomarkD profile from file
    */
   private loadProfile(filePath: string): { success: boolean; profile?: DevBehavior; error?: string } {
     try {
       const content = readFileSync(filePath, 'utf-8')
       const profile = JSON.parse(content)
 
-      // Validate PCPD structure
-      if (!profile.pcp || profile.profile_type !== 'developer') {
+      // Validate IdiomarkD structure
+      if (!profile.idiomark || profile.profile_type !== 'developer') {
         return {
           success: false,
-          error: 'Invalid PCPD file: must have profile_type "developer"'
+          error: 'Invalid IdiomarkD file: must have profile_type "developer"'
         }
       }
 
       if (!profile.behavioral) {
         return {
           success: false,
-          error: 'Invalid PCPD file: missing behavioral layer'
+          error: 'Invalid IdiomarkD file: missing behavioral layer'
         }
       }
 
@@ -252,13 +252,13 @@ export function createCursorIntegration(options?: CursorIntegrationOptions): Cur
  * Helper to initialize with environment-based profile path
  */
 export async function initCursorIntegration(): Promise<CursorIntegrationResult> {
-  // Check for PCPD_PROFILE environment variable
-  const profilePath = process.env.PCPD_PROFILE || process.env.PCP_PROFILE_PATH
+  // Check for IDIOMARKD_PROFILE environment variable
+  const profilePath = process.env.IDIOMARKD_PROFILE || process.env.IDIOMARK_PROFILE_PATH
 
   if (!profilePath) {
     return {
       success: true,
-      error: 'Set PCPD_PROFILE environment variable to profile path'
+      error: 'Set IDIOMARKD_PROFILE environment variable to profile path'
     }
   }
 

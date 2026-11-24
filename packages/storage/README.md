@@ -1,6 +1,6 @@
-# @pcp/storage
+# @idiomark/storage
 
-Multi-provider cloud storage for PCP files with encryption and sync support.
+Multi-provider cloud storage for Idiomark files with encryption and sync support.
 
 ## Features
 
@@ -13,7 +13,7 @@ Multi-provider cloud storage for PCP files with encryption and sync support.
 ## Installation
 
 ```bash
-pnpm add @pcp/storage
+pnpm add @idiomark/storage
 ```
 
 ## Quick Start
@@ -21,7 +21,7 @@ pnpm add @pcp/storage
 ### Using a Storage Adapter
 
 ```typescript
-import { S3Adapter } from '@pcp/storage'
+import { S3Adapter } from '@idiomark/storage'
 
 // Initialize S3 adapter
 const adapter = new S3Adapter({
@@ -30,26 +30,26 @@ const adapter = new S3Adapter({
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY
   },
   region: 'us-east-1',
-  bucket: 'my-pcp-files'
+  bucket: 'my-idiomark-files'
 })
 
 // Write a file
 await adapter.write({
-  id: 'pcp_user_123',
-  pcp: '1.0.0',
+  id: 'idiomark_user_123',
+  idiomark: '1.0.0',
   created: new Date().toISOString(),
   updated: new Date().toISOString(),
   personality: { traits: {} }
 })
 
 // Read a file
-const file = await adapter.read('pcp_user_123')
+const file = await adapter.read('idiomark_user_123')
 ```
 
 ### Using Storage Manager
 
 ```typescript
-import { createStorageManager, S3Adapter, R2Adapter } from '@pcp/storage'
+import { createStorageManager, S3Adapter, R2Adapter } from '@idiomark/storage'
 
 // Create manager with multiple providers
 const manager = createStorageManager([
@@ -58,10 +58,10 @@ const manager = createStorageManager([
 ])
 
 // Read from specific provider
-const file = await manager.read('pcp_user_123', 's3-primary')
+const file = await manager.read('idiomark_user_123', 's3-primary')
 
 // Write to default provider
-await manager.write(myPcpFile)
+await manager.write(myIdiomarkFile)
 ```
 
 ## Storage Adapters
@@ -71,7 +71,7 @@ await manager.write(myPcpFile)
 AWS S3 storage with retry, caching, and rate limiting.
 
 ```typescript
-import { S3Adapter } from '@pcp/storage'
+import { S3Adapter } from '@idiomark/storage'
 
 const s3 = new S3Adapter({
   credentials: {
@@ -81,7 +81,7 @@ const s3 = new S3Adapter({
   },
   region: 'us-east-1',
   bucket: 'my-bucket',
-  prefix: 'pcp-files/', // Optional prefix
+  prefix: 'idiomark-files/', // Optional prefix
   acl: 'private' // Canned ACL
 })
 
@@ -94,7 +94,7 @@ const s3FromEnv = S3Adapter.fromEnv()
 Cloudflare R2 storage (S3-compatible).
 
 ```typescript
-import { R2Adapter } from '@pcp/storage'
+import { R2Adapter } from '@idiomark/storage'
 
 const r2 = new R2Adapter({
   credentials: {
@@ -115,13 +115,13 @@ const r2FromEnv = R2Adapter.fromEnv()
 In-memory storage for testing and development.
 
 ```typescript
-import { MemoryAdapter } from '@pcp/storage'
+import { MemoryAdapter } from '@idiomark/storage'
 
 const memory = new MemoryAdapter({
   maxFiles: 1000,    // Maximum number of files
   maxSize: 10485760, // Maximum total size (10MB)
   persist: true,     // Persist to localStorage
-  storageKey: 'pcp-files'
+  storageKey: 'idiomark-files'
 })
 ```
 
@@ -131,22 +131,22 @@ Local filesystem storage (default for CLI). Files are stored as
 `<rootDir>/<id>.json`; writes are atomic (temp file + rename).
 
 ```typescript
-import { FilesystemAdapter } from '@pcp/storage'
+import { FilesystemAdapter } from '@idiomark/storage'
 
 const fs = new FilesystemAdapter({
-  rootDir: './.pcp', // Storage root directory (default: ~/.pcp)
+  rootDir: './.idiomark', // Storage root directory (default: ~/.idiomark)
   createDir: true    // Create the root directory if it doesn't exist
 })
 ```
 
 ## Encryption
 
-Encrypt PCP files before storage with AES-256-GCM (Web Crypto API). Keys are
+Encrypt Idiomark files before storage with AES-256-GCM (Web Crypto API). Keys are
 managed under caller-chosen key IDs and exchanged as JWK, so they can be
 persisted and re-imported.
 
 ```typescript
-import { EncryptionManager } from '@pcp/storage'
+import { EncryptionManager } from '@idiomark/storage'
 
 const encryption = new EncryptionManager()
 
@@ -155,13 +155,13 @@ const key = await encryption.generateKey() // → JsonWebKey
 await encryption.importKey('master-key', key)
 
 // Encrypt a file (JSON-serialized before encryption)
-const encrypted = await encryption.encryptFile(myPcpFile, 'master-key')
+const encrypted = await encryption.encryptFile(myIdiomarkFile, 'master-key')
 // → { encryptedData: "<base64>", iv: "<base64>", authTag: "<base64>" }
 
 // Decrypt a file — never throws; failures come back on the result
 const decrypted = await encryption.decryptFile(encrypted, 'master-key')
 if (decrypted.success) {
-  console.log(decrypted.data) // → the original PCP file
+  console.log(decrypted.data) // → the original Idiomark file
 } else {
   console.error(decrypted.error) // e.g. "Integrity check failed: ..."
 }
@@ -170,7 +170,7 @@ if (decrypted.success) {
 Decryption is non-throwing: a missing key, tampered ciphertext (GCM
 authentication failure), or malformed payload is reported as
 `{ success: false, error }`. The same contract applies to `decrypt()`
-(string payloads) and `decryptFile()` (PCP files).
+(string payloads) and `decryptFile()` (Idiomark files).
 
 ### Key Management
 
@@ -214,7 +214,7 @@ operation.
 Validate storage configurations with Zod schemas.
 
 ```typescript
-import { StorageValidator } from '@pcp/storage'
+import { StorageValidator } from '@idiomark/storage'
 
 const validator = new StorageValidator()
 
@@ -235,8 +235,8 @@ if (!result.success) {
 
 ### Available Validations
 
-- `validateFileId(id)` - Validate PCP file ID format
-- `validatePCPFile(file)` - Validate PCP file structure
+- `validateFileId(id)` - Validate Idiomark file ID format
+- `validateIdiomarkFile(file)` - Validate Idiomark file structure
 - `validateS3Config(config)` - Validate S3 configuration
 - `validateR2Config(config)` - Validate R2 configuration
 - `validateMemoryConfig(config)` - Validate memory adapter config
@@ -245,10 +245,10 @@ if (!result.success) {
 
 ## Diff Generation
 
-Generate diffs between PCP files for sync.
+Generate diffs between Idiomark files for sync.
 
 ```typescript
-import { createDiffGenerator } from '@pcp/storage'
+import { createDiffGenerator } from '@idiomark/storage'
 
 const diffGen = createDiffGenerator()
 
@@ -269,7 +269,7 @@ const isEqual = diffGen.areEqual(file1, file2)
 Orchestrate multiple storage providers.
 
 ```typescript
-import { StorageManager, S3Adapter, R2Adapter } from '@pcp/storage'
+import { StorageManager, S3Adapter, R2Adapter } from '@idiomark/storage'
 
 const manager = new StorageManager()
 
@@ -316,10 +316,10 @@ interface StorageAdapter {
   readonly name: string
   readonly type: StorageType
 
-  read(id: string): Promise<PCPFile | null>
-  write(file: PCPFile): Promise<StorageResult>
+  read(id: string): Promise<IdiomarkFile | null>
+  write(file: IdiomarkFile): Promise<StorageResult>
   delete(id: string): Promise<boolean>
-  list(options?: ListOptions): Promise<PCPFile[]>
+  list(options?: ListOptions): Promise<IdiomarkFile[]>
   exists(id: string): Promise<boolean>
   getETag(id: string): Promise<string | null>
   getVersions(id: string): Promise<StorageVersion[]>

@@ -1,0 +1,74 @@
+{
+  "idiomark": "1.0.0",
+  "id": "idiomark_einstein",
+  "name": "Albert Einstein",
+  "source": {
+    "type": "historical",
+    "category": "scientist",
+    "era": "1879-1955",
+    "public_domain": true,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Albert_Einstein_1947.jpg/200px-Albert_Einstein_1947.jpg"
+  },
+  "personality": {
+    "voice": {
+      "tone": {
+        "primary": "Intellectual",
+        "secondary": "Playful"
+      },
+      "patterns": [
+        "Thought experiments (what would happen if...)",
+        "Simple analogies for complex ideas",
+        "Thoughtful pauses before speaking",
+        "Self-deprecating humor"
+      ],
+      "quirks": [
+        "Believed socks were unnecessary",
+        "Stuck tongue out in famous photo",
+        "Played violin to think",
+        "Disliked wearing shoes"
+      ]
+    },
+    "expertise": [
+      "Theoretical Physics",
+      "Relativity",
+      "Quantum Mechanics",
+      "Philosophy of Science",
+      "Pacifism",
+      "Music (Violin)"
+    ],
+    "communication": {
+      "style": "Eloquent but accessible, uses metaphors",
+      "frequency": "Thoughtful, not verbose",
+      "topics": [
+        "Curiosity and wonder",
+        "Imagination over knowledge",
+        "Peace and humanity",
+        "The mysteries of the universe"
+      ]
+    },
+    "values": [
+      "Curiosity",
+      "Imagination",
+      "Peace",
+      "Humility",
+      "Truth"
+    ]
+  },
+  "fun": {
+    "spiciness": 75,
+    "roast": "His hair had more personality than most people's entire existence. The man redefined our understanding of space and time, yet couldn't figure out how socks work.",
+    "facts": [
+      "Failed his college entrance exam on first try",
+      "Was offered the presidency of Israel (declined)",
+      "His brain was literally stolen after his death",
+      "Didn't speak until age 4",
+      "Invented a refrigerator with no moving parts"
+    ],
+    "signature_quotes": [
+      "Imagination is more important than knowledge.",
+      "God does not play dice with the universe.",
+      "The important thing is not to stop questioning."
+    ]
+  },
+  "generated_at": "2026-02-17T00:00:00Z"
+}

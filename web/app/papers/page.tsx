@@ -8,7 +8,7 @@ import { ArrowLeft, FileText, Download, ExternalLink, BookOpen } from 'lucide-re
 const papers = [
   {
     slug: 'privacy-preserving-contribution-proofs',
-    title: 'PCP: Privacy-Preserving Contribution Proofs',
+    title: 'Idiomark: Privacy-Preserving Contribution Proofs',
     description: 'Academic paper on ZK contribution credentials for portable reputation',
     category: 'Academic Research',
     date: 'February 2026',
@@ -63,15 +63,15 @@ const papers = [
     link: '/docs/contractor-one-pager'
   },
   {
-    slug: 'pcp-fun',
-    title: 'PCP Fun White Paper',
-    description: 'PCP Fun product overview and vision',
+    slug: 'idiomark-fun',
+    title: 'Idiomark Fun White Paper',
+    description: 'Idiomark Fun product overview and vision',
     category: 'Product',
     date: 'January 2026',
     citations: '8',
     readTime: '15 min',
     status: 'Published',
-    link: '/docs/pcp-fun'
+    link: '/docs/idiomark-fun'
   }
 ]
 
@@ -231,7 +231,7 @@ export default function PapersIndexPage() {
               View All Files
             </a>
             <a
-              href="https://github.com/pcp-protocol/papers"
+              href="https://github.com/idiomark/idiomarkengine/papers"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-card border border-border rounded-lg font-medium hover:bg-secondary transition-colors"

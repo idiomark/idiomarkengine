@@ -10,7 +10,7 @@ interface TraitDiff {
 }
 
 export async function diff(file1: string, file2: string): Promise<void> {
-  const spinner = ora('Loading PCP files...').start()
+  const spinner = ora('Loading Idiomark files...').start()
 
   try {
     const data1 = JSON.parse(readFileSync(file1, 'utf-8'))

@@ -1,5 +1,5 @@
 /**
- * WordPress Adapter for PCP
+ * WordPress Adapter for Idiomark
  *
  * Fetches content from WordPress sites via REST API
  */

@@ -1,12 +1,12 @@
-# PCP Implementation Proposals (PCIPs)
+# Idiomark Implementation Proposals (PCIPs)
 
-**PCP: The gold standard for digital personality.**
+**Idiomark: The gold standard for digital personality.**
 
-PCIPs describe standards for the PCP Protocol platform, including core protocol specifications, file formats, personality model dimensions, and extensions.
+PCIPs describe standards for the Idiomark platform, including core protocol specifications, file formats, personality model dimensions, and extensions.
 
 ## What is a PCIP?
 
-PCIP stands for **PCP Implementation Proposal**. A PCIP is a design document providing information to the PCP community, or describing a new feature for PCP or its processes or environment.
+PCIP stands for **Idiomark Implementation Proposal**. A PCIP is a design document providing information to the Idiomark community, or describing a new feature for Idiomark or its processes or environment.
 
 ## PCIP Types
 
@@ -16,7 +16,7 @@ PCIP stands for **PCP Implementation Proposal**. A PCIP is a design document pro
 | **Profile** | Personality model changes |
 | **Adapter** | Platform extraction adapters |
 | **Integration** | AI/LLM integrations |
-| **Domain** | PCPD, PCPG, PCPF extensions |
+| **Domain** | IdiomarkD, IdiomarkG, IdiomarkF extensions |
 | **Meta** | Process changes |
 
 ## PCIP Categories

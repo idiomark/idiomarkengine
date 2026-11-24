@@ -1,4 +1,4 @@
-# PCP Web Dashboard - Visual Summary
+# Idiomark Web Dashboard - Visual Summary
 
 ## Page Descriptions
 
@@ -9,7 +9,7 @@
 - **Demo Button**: "Try Demo Profile" with sparkle icon
 - **Generator Card**: Single panel showing selected platforms, sample size dropdown, filename input
 - **Features Grid**: Three cards highlighting "Fast Extraction", "Privacy First", "Open Standard"
-- **Code Preview**: Dark code block showing sample PCP JSON structure
+- **Code Preview**: Dark code block showing sample Idiomark JSON structure
 
 **Color Scheme:**
 - Background: Slate gradient (slate-950 to slate-900)
@@ -83,7 +83,7 @@
 - Confidence percentage shown
 
 **Metadata Footer:**
-- Small text showing ID, Sample Size, Sources, PCP Version
+- Small text showing ID, Sample Size, Sources, Idiomark Version
 
 ### 4. Validate Page (`/validate`)
 **Visual Layout:**
@@ -91,14 +91,14 @@
 **Upload State:**
 - Large dashed border drop zone
 - FileUp icon centered
-- "Drop your .pcp file here" text
+- "Drop your .idiomark file here" text
 - Badge showing supported formats
 - Hover state: Cyan border with subtle background
 
 **Validating State:**
 - Large spinning loader
 - "Validating your file..." text
-- Subtext about checking against PCP v1.0.0
+- Subtext about checking against Idiomark v1.0.0
 
 **Success State:**
 - Green banner with checkmark
@@ -121,7 +121,7 @@
 - Active state: Cyan background with cyan text
 - Hover state: Slate background with white text
 
-### PCP Card (Compact Summary)
+### Idiomark Card (Compact Summary)
 - Title with entity name and version badge
 - Description with sample size and sources
 - Four sections with icon headers:
@@ -163,7 +163,7 @@
 - Hover tooltip showing node details
 - Legend below graph
 
-### PCP Preview (JSON Tree)
+### Idiomark Preview (JSON Tree)
 - Monospace font, dark background
 - Collapsible tree structure
 - Color-coded values (green=string, cyan=number, etc.)

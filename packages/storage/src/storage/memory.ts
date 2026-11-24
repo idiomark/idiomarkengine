@@ -1,7 +1,7 @@
 /**
- * PCP Storage - Memory Adapter
+ * Idiomark Storage - Memory Adapter
  *
- * In-memory storage adapter for PCP files (for testing and development)
+ * In-memory storage adapter for Idiomark files (for testing and development)
  */
 
 import type {
@@ -49,7 +49,7 @@ export interface MemoryAdapterConfig extends BaseAdapterConfig {
 // ============================================================================
 
 /**
- * In-memory storage adapter for PCP files
+ * In-memory storage adapter for Idiomark files
  */
 export class MemoryAdapter extends BaseAdapter {
   readonly name = 'memory' as const
@@ -85,7 +85,7 @@ export class MemoryAdapter extends BaseAdapter {
   // ========================================================================
 
   /**
-   * Read a PCP file by ID
+   * Read a Idiomark file by ID
    */
   async read(id: string): Promise<IdiomarkFile | null> {
     try {
@@ -115,7 +115,7 @@ export class MemoryAdapter extends BaseAdapter {
   }
 
   /**
-   * Write/create a PCP file
+   * Write/create a Idiomark file
    */
   async write(file: IdiomarkFile, options?: StorageOptions): Promise<StorageResult> {
     try {
@@ -170,7 +170,7 @@ export class MemoryAdapter extends BaseAdapter {
   }
 
   /**
-   * Delete a PCP file by ID
+   * Delete a Idiomark file by ID
    */
   async delete(id: string): Promise<boolean> {
     try {
@@ -206,7 +206,7 @@ export class MemoryAdapter extends BaseAdapter {
   }
 
   /**
-   * List PCP files with optional filtering
+   * List Idiomark files with optional filtering
    */
   async list(options?: { limit?: number; offset?: number; sort?: 'updated' | 'created' | 'name' }): Promise<IdiomarkFile[]> {
     try {
@@ -357,7 +357,7 @@ export class MemoryAdapter extends BaseAdapter {
       versions: Array.from(this.versions.entries())
     }
 
-    const key = this.config.storageKey || 'pcp-storage'
+    const key = this.config.storageKey || 'idiomark-storage'
 
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(key, JSON.stringify(data))
@@ -367,7 +367,7 @@ export class MemoryAdapter extends BaseAdapter {
       const os = require('os')
 
       const tmpDir = os.tmpdir()
-      const filePath = path.join(tmpDir, `pcp-storage-${Date.now()}.json`)
+      const filePath = path.join(tmpDir, `idiomark-storage-${Date.now()}.json`)
 
       fs.writeFileSync(filePath, JSON.stringify(data))
     }
@@ -379,7 +379,7 @@ export class MemoryAdapter extends BaseAdapter {
   private loadFromPersistence(): void {
     if (!this.config.persist) return
 
-    const key = this.config.storageKey || 'pcp-storage'
+    const key = this.config.storageKey || 'idiomark-storage'
 
     if (typeof localStorage !== 'undefined') {
       const stored = localStorage.getItem(key)
@@ -409,7 +409,7 @@ export class MemoryAdapter extends BaseAdapter {
       const glob = require('glob') as any
 
       const tmpDir = os.tmpdir()
-      const pattern = path.join(tmpDir, 'pcp-storage-*.json')
+      const pattern = path.join(tmpDir, 'idiomark-storage-*.json')
 
       const matches = glob.sync(pattern)
 
@@ -450,7 +450,7 @@ export class MemoryAdapter extends BaseAdapter {
    * Clear persistence
    */
   private clearPersistence(): void {
-    const key = this.config.storageKey || 'pcp-storage'
+    const key = this.config.storageKey || 'idiomark-storage'
 
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(key)
@@ -461,7 +461,7 @@ export class MemoryAdapter extends BaseAdapter {
       const glob = require('glob') as any
 
       const tmpDir = os.tmpdir()
-      const pattern = path.join(tmpDir, 'pcp-storage-*.json')
+      const pattern = path.join(tmpDir, 'idiomark-storage-*.json')
 
       const matches = glob.sync(pattern)
 
@@ -483,7 +483,7 @@ export class MemoryAdapter extends BaseAdapter {
    * Generate unique file ID
    */
   private generateFileId(): string {
-    return `pcp_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
+    return `idiomark_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
   }
 
   /**

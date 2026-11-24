@@ -1,8 +1,8 @@
 /**
- * Behance Adapter for PCP
+ * Behance Adapter for Idiomark
  *
  * Fetches user data, projects, comments, and collections from Behance
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  *
  * NOTE: Behance does not have a public API. This adapter uses web scraping
  * to extract personality-relevant signals from public profiles.

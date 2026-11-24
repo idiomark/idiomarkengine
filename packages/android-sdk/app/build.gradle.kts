@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "pcp.demo"
+    namespace = "idiomark.demo"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "pcp.demo"
+        applicationId = "idiomark.demo"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
@@ -55,8 +55,8 @@ android {
 }
 
 dependencies {
-    // PCP SDK (local dependency)
-    implementation(project(":pcp-sdk"))
+    // Idiomark SDK (local dependency)
+    implementation(project(":idiomark-sdk"))
 
     // AndroidX Core
     implementation("androidx.core:core-ktx:1.12.0")

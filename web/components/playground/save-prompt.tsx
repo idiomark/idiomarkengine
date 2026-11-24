@@ -32,7 +32,7 @@ export function SavePrompt({ className }: SavePromptProps) {
     setGuestSession(session)
 
     // Only show if there are results or uploaded data
-    const hasContent = session?.results || session?.pcpData
+    const hasContent = session?.results || session?.idiomarkData
 
     if (hasContent && !isDismissed) {
       // Delay showing the prompt slightly
@@ -48,15 +48,15 @@ export function SavePrompt({ className }: SavePromptProps) {
 
   const handleDownload = () => {
     const session = getGuestSession()
-    if (session?.pcpData) {
-      // Create and download the PCP file
-      const blob = new Blob([JSON.stringify(session.pcpData, null, 2)], {
+    if (session?.idiomarkData) {
+      // Create and download the Idiomark file
+      const blob = new Blob([JSON.stringify(session.idiomarkData, null, 2)], {
         type: 'application/json'
       })
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = session.uploadedFileName || 'personality.pcp'
+      a.download = session.uploadedFileName || 'personality.idiomark'
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
@@ -66,7 +66,7 @@ export function SavePrompt({ className }: SavePromptProps) {
 
   // Don't render if no content or dismissed
   if (!isVisible || isDismissed) return null
-  if (!guestSession?.results && !guestSession?.pcpData) return null
+  if (!guestSession?.results && !guestSession?.idiomarkData) return null
 
   return (
     <div className={cn('relative', className)}>
@@ -134,7 +134,7 @@ export function SavePrompt({ className }: SavePromptProps) {
               className="font-mono-display text-sm px-6 py-3 archive-border hover-lift"
             >
               <Download className="w-4 h-4 mr-2" />
-              Download .PCP
+              Download .Idiomark
             </Button>
           </div>
 

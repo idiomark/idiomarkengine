@@ -1,5 +1,5 @@
 /**
- * PCP Cabinet SDK
+ * Idiomark Cabinet SDK
  *
  * Personality-as-a-Service SDK for games, chat apps, and AI products.
  *

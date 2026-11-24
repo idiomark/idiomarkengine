@@ -1,6 +1,6 @@
 // src/types/profile.ts
 
-export interface PCPProfile {
+export interface IdiomarkProfile {
   format: string
   protocol_version: string
   metadata: {

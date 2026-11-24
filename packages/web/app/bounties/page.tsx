@@ -1,5 +1,5 @@
 /**
- * PCP Bounty Dashboard - Home
+ * Idiomark Bounty Dashboard - Home
  *
  * Gamified bounty system for adapter contributions
  */
@@ -37,7 +37,7 @@ export default function BountiesPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                PCP Bounties
+                Idiomark Bounties
               </div>
               <Badge variant="outline" className="text-cyan-400 border-cyan-400/30">
                 v1.0.0

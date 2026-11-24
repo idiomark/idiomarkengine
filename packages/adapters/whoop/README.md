@@ -1,6 +1,6 @@
-# @pcp/adapter-whoop
+# @idiomark/adapter-whoop
 
-Whoop adapter for PCP (Personality Compute Protocol) extraction.
+Whoop adapter for Idiomark (Personality Compute Protocol) extraction.
 
 ## Features
 
@@ -26,7 +26,7 @@ Whoop adapter for PCP (Personality Compute Protocol) extraction.
 This adapter uses OAuth2 authentication with Whoop API.
 
 ```typescript
-import { WhoopAdapter } from '@pcp/adapter-whoop'
+import { WhoopAdapter } from '@idiomark/adapter-whoop'
 
 const adapter = new WhoopAdapter({
   accessToken: 'your-access-token'
@@ -106,4 +106,4 @@ MIT
 ## Links
 
 - [Whoop API Documentation](https://developer.whoop.com/)
-- [PCP Protocol Documentation](https://docs.pcp-protocol.dev)
+- [Idiomark Documentation](https://docs.idiomark.org)

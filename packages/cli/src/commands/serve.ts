@@ -7,12 +7,12 @@ import type { ServeOptions } from '../types'
 export async function serve(file: string, options: ServeOptions) {
   const { port, model } = options
 
-  console.log(chalk.cyan('\n🚀 PCP Inference Server\n'))
+  console.log(chalk.cyan('\n🚀 Idiomark Inference Server\n'))
 
   const spinner = ora('Loading personality blueprint...').start()
 
   try {
-    // Load the PCP file
+    // Load the Idiomark file
     const content = readFileSync(file, 'utf-8')
     const data = JSON.parse(content)
 

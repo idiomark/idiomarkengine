@@ -1,5 +1,5 @@
 /**
- * PCP Storage Package - Unit Tests
+ * Idiomark Storage Package - Unit Tests
  *
  * Tests for storage adapters and utilities
  */
@@ -17,7 +17,7 @@ import type { IdiomarkFile } from '../types'
 // ============================================================================
 
 const mockIdiomarkFile = {
-  id: 'pcp_test_123',
+  id: 'idiomark_test_123',
   idiomark: '1.0.0',
   created: new Date().toISOString(),
   updated: new Date().toISOString(),
@@ -87,8 +87,8 @@ describe('MemoryAdapter', () => {
   describe('list operations', () => {
     beforeEach(async () => {
       await adapter.write(mockIdiomarkFile)
-      await adapter.write({ ...mockIdiomarkFile, id: 'pcp_test_456' })
-      await adapter.write({ ...mockIdiomarkFile, id: 'pcp_test_789' })
+      await adapter.write({ ...mockIdiomarkFile, id: 'idiomark_test_456' })
+      await adapter.write({ ...mockIdiomarkFile, id: 'idiomark_test_789' })
     })
 
     it('should list all files', async () => {
@@ -117,10 +117,10 @@ describe('MemoryAdapter', () => {
       const smallAdapter = new MemoryAdapter({ maxFiles: 2 })
 
       await smallAdapter.write(mockIdiomarkFile)
-      await smallAdapter.write({ ...mockIdiomarkFile, id: 'pcp_2' })
+      await smallAdapter.write({ ...mockIdiomarkFile, id: 'idiomark_2' })
 
       await expect(
-        smallAdapter.write({ ...mockIdiomarkFile, id: 'pcp_3' })
+        smallAdapter.write({ ...mockIdiomarkFile, id: 'idiomark_3' })
       ).rejects.toThrow('Maximum file limit reached')
     })
 
@@ -227,7 +227,7 @@ describe('EncryptionManager', () => {
   })
 
   describe('file encryption', () => {
-    it('should encrypt and decrypt PCP files', async () => {
+    it('should encrypt and decrypt Idiomark files', async () => {
       const encrypted = await manager.encryptFile(mockIdiomarkFile, testKeyId)
 
       expect(encrypted.encryptedData).toBeDefined()
@@ -266,11 +266,11 @@ describe('StorageValidator', () => {
   })
 
   describe('file ID validation', () => {
-    it('should validate correct PCP file ID', () => {
-      const result = validator.validateFileId('pcp_test_user_123')
+    it('should validate correct Idiomark file ID', () => {
+      const result = validator.validateFileId('idiomark_test_user_123')
 
       expect(result.success).toBe(true)
-      expect(result.data).toBe('pcp_test_user_123')
+      expect(result.data).toBe('idiomark_test_user_123')
     })
 
     it('should validate UUID file ID', () => {
@@ -294,8 +294,8 @@ describe('StorageValidator', () => {
     })
   })
 
-  describe('PCP file validation', () => {
-    it('should validate correct PCP file', () => {
+  describe('Idiomark file validation', () => {
+    it('should validate correct Idiomark file', () => {
       const result = validator.validateIdiomarkFile(mockIdiomarkFile)
 
       expect(result.success).toBe(true)
@@ -310,7 +310,7 @@ describe('StorageValidator', () => {
       expect(result.errors?.length).toBeGreaterThan(0)
     })
 
-    it('should reject invalid PCP version', () => {
+    it('should reject invalid Idiomark version', () => {
       const invalidFile = { ...mockIdiomarkFile, idiomark: 'invalid' }
       const result = validator.validateIdiomarkFile(invalidFile)
 

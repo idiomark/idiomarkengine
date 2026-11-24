@@ -44,7 +44,7 @@ const openRoles = [
     department: 'Engineering',
     location: 'Remote',
     type: 'Full-time',
-    description: 'Build beautiful, performant interfaces for the PCP ecosystem.',
+    description: 'Build beautiful, performant interfaces for the Idiomark ecosystem.',
     tags: ['React', 'Next.js', 'TypeScript'],
   },
 ]
@@ -200,7 +200,7 @@ export default function CareersPage() {
                     </div>
                   </div>
                   <Link
-                    href={`mailto:careers@pcp.sh?subject=Application: ${role.title}`}
+                    href={`mailto:careers@docs.idiomark.org?subject=Application: ${role.title}`}
                     className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground font-mono text-xs rounded-full hover:bg-primary/90 transition-colors whitespace-nowrap"
                   >
                     Apply
@@ -260,11 +260,11 @@ export default function CareersPage() {
             Don't see a role that fits? Reach out anyway.
           </p>
           <a
-            href="mailto:careers@pcp.sh"
+            href="mailto:careers@docs.idiomark.org"
             className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-mono text-sm rounded-full hover:bg-primary/90 transition-colors"
           >
             <Briefcase className="w-4 h-4" />
-            careers@pcp.sh
+            careers@docs.idiomark.org
           </a>
         </div>
       </main>

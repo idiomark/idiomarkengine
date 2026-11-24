@@ -1,6 +1,6 @@
 # Fortnite Adapter
 
-PCP adapter for extracting personality data from Fortnite player statistics and match history.
+Idiomark adapter for extracting personality data from Fortnite player statistics and match history.
 
 ## Features
 
@@ -14,13 +14,13 @@ PCP adapter for extracting personality data from Fortnite player statistics and 
 ## Installation
 
 ```bash
-npm install @pcp/adapter-fortnite
+npm install @idiomark/adapter-fortnite
 ```
 
 ## Usage
 
 ```typescript
-import { createFortniteAdapter, fetchFortniteStats } from '@pcp/adapter-fortnite'
+import { createFortniteAdapter, fetchFortniteStats } from '@idiomark/adapter-fortnite'
 
 // Basic usage
 const adapter = createFortniteAdapter(
@@ -45,13 +45,13 @@ console.log(output.personalitySignals)
 
 ```bash
 # Extract from Fortnite profile
-pcp extract --fortnite \
+idiomark extract --fortnite \
   --api-key xxx \
   --account-name player_username \
   -o personality.json
 
 # With options
-pcp extract --fortnite \
+idiomark extract --fortnite \
   --api-key xxx \
   --account-name player_username \
   --platform epic \

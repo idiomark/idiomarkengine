@@ -17,8 +17,8 @@ import { useAuth } from '@/app/providers/auth-provider'
 import { getGuestSession, setGuestSession } from '@/lib/guest-session'
 
 export interface SaveButtonProps {
-  /** PCP data to save */
-  pcpData: any
+  /** Idiomark data to save */
+  idiomarkData: any
   /** Optional filename for download */
   filename?: string
   /** Additional button classes */
@@ -37,8 +37,8 @@ type SaveState = 'idle' | 'saving' | 'success' | 'error'
 type SaveMethod = 'cloud' | 'download'
 
 export function SaveButton({
-  pcpData,
-  filename = 'personality.pcp.json',
+  idiomarkData,
+  filename = 'personality.idiomark.json',
   className,
   variant = 'default',
   size = 'default',
@@ -78,7 +78,7 @@ export function SaveButton({
         // Save to encrypted cloud storage
         await saveToCloud()
       } else if (method === 'download') {
-        // Download as PCP file
+        // Download as Idiomark file
         downloadAsFile()
       } else {
         // Guest trying to save to cloud - redirect to signup
@@ -102,13 +102,13 @@ export function SaveButton({
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('pcp_session_token')}`,
+        'Authorization': `Bearer ${localStorage.getItem('idiomark_session_token')}`,
       },
       credentials: 'include',
       body: JSON.stringify({
-        name: filename.replace('.pcp.json', ''),
-        pcp_version: pcpData.pcp || '1.0.0',
-        personality: pcpData.personality || pcpData,
+        name: filename.replace('.idiomark.json', ''),
+        idiomark_version: idiomarkData.idiomark || '1.0.0',
+        personality: idiomarkData.personality || idiomarkData,
         is_public: false,
       }),
     })
@@ -122,7 +122,7 @@ export function SaveButton({
   }
 
   const downloadAsFile = () => {
-    const blob = new Blob([JSON.stringify(pcpData, null, 2)], {
+    const blob = new Blob([JSON.stringify(idiomarkData, null, 2)], {
       type: 'application/json',
     })
     const url = URL.createObjectURL(blob)
@@ -198,7 +198,7 @@ export function SaveButton({
           {isAuthenticated ? (
             <>
               <Download className="w-4 h-4" />
-              {saveState === 'idle' && 'Download .PCP'}
+              {saveState === 'idle' && 'Download .Idiomark'}
             </>
           ) : (
             <>
@@ -235,7 +235,7 @@ export function SaveButton({
           <span>
             {isAuthenticated
               ? 'Profile saved to encrypted cloud storage. Access it anytime from your account.'
-              : 'Profile downloaded. Keep this .pcp file safe — it contains your digital personality.'}
+              : 'Profile downloaded. Keep this .idiomark file safe — it contains your digital personality.'}
           </span>
         </div>
       )}
@@ -244,7 +244,7 @@ export function SaveButton({
       {guestSession && !isAuthenticated && (
         <div className="text-xs text-muted-foreground mt-1">
           Guest session: {guestSession.id?.slice(0, 8)}...
-          {guestSession.pcpData && ' • Has PCP data'}
+          {guestSession.idiomarkData && ' • Has Idiomark data'}
           {guestSession.results && ' • Has results'}
         </div>
       )}

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/minimal",
   "version": "1.0.0",
-  "description": "Minimal valid V1 PCP file with only required fields",
+  "description": "Minimal valid V1 Idiomark file with only required fields",
   "category": "valid",
   "input": {
-    "pcp": "1.0.0",
-    "id": "pcp_test_minimal",
+    "idiomark": "1.0.0",
+    "id": "idiomark_test_minimal",
     "created": "2026-01-01T00:00:00Z",
     "updated": "2026-01-01T00:00:00Z",
     "metadata": {
@@ -64,7 +64,7 @@
     "valid": true,
     "version": "1.0.0",
     "normalized": {
-      "id": "pcp_test_minimal",
+      "id": "idiomark_test_minimal",
       "entityType": "human",
       "sourceCount": 1
     }

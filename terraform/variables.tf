@@ -1,7 +1,7 @@
 /**
- * PCP Protocol - Terraform Input Variables
+ * Idiomark - Terraform Input Variables
  *
- * This file defines all input variables for the PCP Protocol infrastructure.
+ * This file defines all input variables for the Idiomark infrastructure.
  * Variables are organized by category and include validation rules,
  * default values, and detailed descriptions.
  */
@@ -13,7 +13,7 @@
 variable "project_name" {
   description = "Name of the project, used for resource naming and tagging"
   type        = string
-  default     = "pcp-protocol"
+  default     = "idiomark"
 
   validation {
     condition     = can(regex("^[a-z][a-z0-9-]{2,28}[a-z0-9]$", var.project_name))
@@ -35,7 +35,7 @@ variable "environment" {
 variable "owner" {
   description = "Team or individual responsible for the infrastructure"
   type        = string
-  default     = "pcp-team"
+  default     = "idiomark-team"
 }
 
 variable "cost_center" {
@@ -160,13 +160,13 @@ variable "rds_max_allocated_storage" {
 variable "rds_database_name" {
   description = "Name of the PostgreSQL database"
   type        = string
-  default     = "pcp_cloud"
+  default     = "idiomark_cloud"
 }
 
 variable "rds_username" {
   description = "Master username for PostgreSQL"
   type        = string
-  default     = "pcp_admin"
+  default     = "idiomark_admin"
   sensitive   = true
 }
 
@@ -233,9 +233,9 @@ variable "ecs_api_max_count" {
 # =============================================================================
 
 variable "s3_profile_bucket_prefix" {
-  description = "Prefix for the S3 bucket storing PCP profiles"
+  description = "Prefix for the S3 bucket storing Idiomark profiles"
   type        = string
-  default     = "pcp-profiles"
+  default     = "idiomark-profiles"
 }
 
 variable "s3_enable_versioning" {

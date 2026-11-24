@@ -7,8 +7,8 @@
 // Navigation
 export { Navigation } from './navigation'
 
-// PCP Components
-export * from './pcp'
+// Idiomark Components
+export * from './idiomark'
 
 // UI Components
 export * from './ui'

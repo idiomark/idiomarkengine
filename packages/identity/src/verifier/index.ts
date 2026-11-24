@@ -1,5 +1,5 @@
 /**
- * PCP Identity Verification API
+ * Idiomark Identity Verification API
  *
  * Verify identity claims and compute trust scores
  */
@@ -82,7 +82,7 @@ export class IdentityVerifier {
         valid: false,
         trustLevel: 'none',
         verifiedAt: new Date(),
-        verifier: 'pcp-identity-verifier',
+        verifier: 'idiomark-identity-verifier',
         error: `Claim is revoked: ${claim.revocationReason || 'no reason provided'}`
       }
     }
@@ -95,7 +95,7 @@ export class IdentityVerifier {
         valid: false,
         trustLevel: 'none',
         verifiedAt: new Date(),
-        verifier: 'pcp-identity-verifier',
+        verifier: 'idiomark-identity-verifier',
         error: 'Claim has expired'
       }
     }
@@ -108,7 +108,7 @@ export class IdentityVerifier {
         valid: false,
         trustLevel: 'none',
         verifiedAt: new Date(),
-        verifier: 'pcp-identity-verifier',
+        verifier: 'idiomark-identity-verifier',
         error: 'Invalid proof'
       }
     }
@@ -143,7 +143,7 @@ export class IdentityVerifier {
       valid: warnings.length === 0,
       trustLevel,
       verifiedAt: new Date(),
-      verifier: 'pcp-identity-verifier',
+      verifier: 'idiomark-identity-verifier',
       warnings: warnings.length > 0 ? warnings : undefined,
       metadata: {
         checks,
@@ -166,7 +166,7 @@ export class IdentityVerifier {
   }
 
   /**
-   * Verify all claims for a subject (DID or PCP file ID)
+   * Verify all claims for a subject (DID or Idiomark file ID)
    */
   async verifySubjectClaims(subject: string, claims: IdentityClaim[]): Promise<VerificationResult> {
     const subjectClaims = claims.filter(c => c.subject === subject)
@@ -176,7 +176,7 @@ export class IdentityVerifier {
         valid: false,
         trustLevel: 'none',
         verifiedAt: new Date(),
-        verifier: 'pcp-identity-verifier',
+        verifier: 'idiomark-identity-verifier',
         error: 'No claims found for subject'
       }
     }
@@ -195,7 +195,7 @@ export class IdentityVerifier {
       valid: allValid,
       trustLevel,
       verifiedAt: new Date(),
-      verifier: 'pcp-identity-verifier',
+      verifier: 'idiomark-identity-verifier',
       warnings: hasWarnings ? ['Some claims have warnings'] : undefined
     }
   }

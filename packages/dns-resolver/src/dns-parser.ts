@@ -1,20 +1,20 @@
 /**
- * Parse and validate DNS-PCP TXT records
+ * Parse and validate DNS-Idiomark TXT records
  */
 
-import type { PCPDNSRecord, ResolutionResult, StorageEndpoint } from './types.js'
+import type { IdiomarkDNSRecord, ResolutionResult, StorageEndpoint } from './types.js'
 
 /**
- * Parse a DNS TXT record into a PCPDNSRecord object
+ * Parse a DNS TXT record into a IdiomarkDNSRecord object
  */
-export function parseDNSRecord(txtRecord: string): PCPDNSRecord {
+export function parseDNSRecord(txtRecord: string): IdiomarkDNSRecord {
   // Remove quotes if present
   const cleaned = txtRecord.replace(/^"|"$/g, '').trim()
 
   // Split by semicolon
   const parts = cleaned.split(';')
 
-  const record: Partial<PCPDNSRecord> = {}
+  const record: Partial<IdiomarkDNSRecord> = {}
 
   for (const part of parts) {
     const [key, ...valueParts] = part.split('=')
@@ -49,16 +49,16 @@ export function parseDNSRecord(txtRecord: string): PCPDNSRecord {
 
   // Validate required fields
   if (!record.version || !record.id || !record.consent || !record.signature) {
-    throw new Error('Invalid DNS-PCP record: missing required fields')
+    throw new Error('Invalid DNS-Idiomark record: missing required fields')
   }
 
-  return record as PCPDNSRecord
+  return record as IdiomarkDNSRecord
 }
 
 /**
  * Build storage endpoints from DNS record
  */
-export function buildEndpoints(record: PCPDNSRecord): StorageEndpoint[] {
+export function buildEndpoints(record: IdiomarkDNSRecord): StorageEndpoint[] {
   const endpoints: StorageEndpoint[] = []
 
   if (record.s3) {
@@ -85,7 +85,7 @@ export function buildEndpoints(record: PCPDNSRecord): StorageEndpoint[] {
  */
 export function toResolutionResult(
   entityId: string,
-  record: PCPDNSRecord,
+  record: IdiomarkDNSRecord,
   signatureValid: boolean
 ): ResolutionResult {
   return {
@@ -102,7 +102,7 @@ export function toResolutionResult(
  * Verify Ed25519 signature (simplified - production should use actual crypto)
  */
 export function verifySignature(
-  record: PCPDNSRecord,
+  record: IdiomarkDNSRecord,
   publicKey: string
 ): boolean {
   // In production, use actual Ed25519 verification
@@ -117,14 +117,14 @@ export function verifySignature(
 /**
  * Create signature input for signing
  */
-export function createSignatureInput(record: Omit<PCPDNSRecord, 'signature'>): string {
+export function createSignatureInput(record: Omit<IdiomarkDNSRecord, 'signature'>): string {
   return `${record.version}${record.id}${record.s3 || ''}${record.ipfs || ''}${record.consent}${record.version}`
 }
 
 /**
- * Create DNS TXT record from PCPDNSRecord
+ * Create DNS TXT record from IdiomarkDNSRecord
  */
-export function createDNSRecord(record: Omit<PCPDNSRecord, 'signature'> & { signature?: string }): string {
+export function createDNSRecord(record: Omit<IdiomarkDNSRecord, 'signature'> & { signature?: string }): string {
   const parts = [
     `v=${record.version}`,
     `id=${record.id}`,

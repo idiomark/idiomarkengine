@@ -1,21 +1,21 @@
-# @pcp/teams
+# @idiomark/teams
 
-Team collaboration and access control for PCP files.
+Team collaboration and access control for Idiomark files.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/teams
+pnpm add @idiomark/teams
 ```
 
 ## Overview
 
-`@pcp/teams` provides enterprise features for managing PCP files across organizations:
+`@idiomark/teams` provides enterprise features for managing Idiomark files across organizations:
 
 - **Team Management** - Create and manage teams with tier-based limits
 - **Role-Based Access Control (RBAC)** - Granular permissions management
 - **Member Management** - Add/remove members with role assignments
-- **Resource Sharing** - Share PCP files with teams and roles
+- **Resource Sharing** - Share Idiomark files with teams and roles
 - **Invitation System** - Token-based team invitations
 - **Audit Logging** - Full audit trail of all operations
 
@@ -27,7 +27,7 @@ import {
   MemberManager,
   ResourceManager,
   PermissionChecker
-} from '@pcp/teams'
+} from '@idiomark/teams'
 
 // Create a team
 const teamManager = new TeamManager(store, auditLogger)
@@ -43,9 +43,9 @@ await memberManager.addMember(team.id, 'user-id', {
   email: 'user@example.com'
 })
 
-// Share PCP file with team
+// Share Idiomark file with team
 const resourceManager = new ResourceManager(store, auditLogger)
-await resourceManager.shareResource(team.id, 'pcp:files', 'file-id', 'My Personality', {
+await resourceManager.shareResource(team.id, 'idiomark:files', 'file-id', 'My Personality', {
   scope: 'roles',
   allowedRoles: ['admin', 'member']
 })
@@ -55,7 +55,7 @@ const checker = new PermissionChecker()
 const result = await checker.check({
   userId: 'user-id',
   teamId: team.id,
-  resource: 'pcp:files',
+  resource: 'idiomark:files',
   action: 'read'
 }, context)
 console.log(result.result)  // 'allowed' | 'denied'
@@ -106,8 +106,8 @@ const role: Role = {
   description: 'Can edit but not delete',
   isSystemRole: false,
   permissions: [
-    { resource: 'pcp:files', action: 'read', condition: null },
-    { resource: 'pcp:files', action: 'write', condition: null }
+    { resource: 'idiomark:files', action: 'read', condition: null },
+    { resource: 'idiomark:files', action: 'write', condition: null }
   ],
   createdAt: new Date(),
   priority: 60
@@ -118,8 +118,8 @@ const role: Role = {
 
 | Resource | Actions |
 |----------|---------|
-| `pcp:files` | read, write, delete, share, admin |
-| `pcp:profiles` | read, write, delete, share, admin |
+| `idiomark:files` | read, write, delete, share, admin |
+| `idiomark:profiles` | read, write, delete, share, admin |
 | `team:members` | read, write, delete, admin |
 | `billing:info` | read, admin |
 | `team:settings` | read, write, admin |
@@ -129,13 +129,13 @@ const role: Role = {
 
 ```typescript
 // Owner condition
-{ resource: 'pcp:files', action: 'delete', condition: { type: 'owner', value: true } }
+{ resource: 'idiomark:files', action: 'delete', condition: { type: 'owner', value: true } }
 
 // Creator condition
-{ resource: 'pcp:files', action: 'write', condition: { type: 'creator', value: true } }
+{ resource: 'idiomark:files', action: 'write', condition: { type: 'creator', value: true } }
 
 // Custom condition
-{ resource: 'pcp:files', action: 'read', condition: { type: 'custom', value: { tag: 'public' } } }
+{ resource: 'idiomark:files', action: 'read', condition: { type: 'custom', value: { tag: 'public' } } }
 ```
 
 ## Resource Sharing
@@ -144,7 +144,7 @@ const role: Role = {
 
 ```typescript
 // Everyone in team can access
-await resourceManager.shareResource(teamId, 'pcp:files', fileId, name, {
+await resourceManager.shareResource(teamId, 'idiomark:files', fileId, name, {
   scope: 'team'
 })
 ```
@@ -153,7 +153,7 @@ await resourceManager.shareResource(teamId, 'pcp:files', fileId, name, {
 
 ```typescript
 // Only specific roles can access
-await resourceManager.shareResource(teamId, 'pcp:files', fileId, name, {
+await resourceManager.shareResource(teamId, 'idiomark:files', fileId, name, {
   scope: 'roles',
   allowedRoles: ['admin', 'editor']
 })
@@ -163,7 +163,7 @@ await resourceManager.shareResource(teamId, 'pcp:files', fileId, name, {
 
 ```typescript
 // Only specific users can access
-await resourceManager.shareResource(teamId, 'pcp:files', fileId, name, {
+await resourceManager.shareResource(teamId, 'idiomark:files', fileId, name, {
   scope: 'specific',
   allowedUsers: ['user-id-1', 'user-id-2']
 })
@@ -173,7 +173,7 @@ await resourceManager.shareResource(teamId, 'pcp:files', fileId, name, {
 
 ```typescript
 // Deny access to specific users (hard deny)
-await resourceManager.shareResource(teamId, 'pcp:files', fileId, name, {
+await resourceManager.shareResource(teamId, 'idiomark:files', fileId, name, {
   scope: 'team',
   deniedUsers: ['blocked-user-id']
 })

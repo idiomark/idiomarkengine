@@ -11,15 +11,15 @@ import { cn } from '@/lib/utils'
 // Generate BibTeX citation
 function generateBibTeX(paper: ResearchPaper): string {
   const year = paper.published.includes('2026') ? '2026' : '2025'
-  const authorKey = paper.authors[0].split(' ').pop()?.toLowerCase() || 'pcp'
+  const authorKey = paper.authors[0].split(' ').pop()?.toLowerCase() || 'idiomark'
   const citationKey = `${authorKey}${year}${paper.id}`
 
   return `@article{${citationKey},
   title={${paper.title}},
   author={${paper.authors.join(' and ')}},
-  journal={PCP Protocol Documentation},
+  journal={Idiomark Documentation},
   year={${year}},
-  url={${paper.url.startsWith('http') ? paper.url : `https://pcp.sh${paper.url}`}},
+  url={${paper.url.startsWith('http') ? paper.url : `https://docs.idiomark.org${paper.url}`}},
   pages={${paper.pages || 'n/a'}}
 }`
 }

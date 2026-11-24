@@ -3,7 +3,7 @@
     "allow": [
       "Bash(netstat:*)",
       "Bash(NODE_OPTIONS=\"--import tsx/esm\" timeout 15 pnpm exec tsx:*)",
-      "Bash(\"e:/dev/projects/pcp-protocol/web/app/crystals/page.tsx\":*)"
+      "Bash(\"e:/dev/projects/idiomark/web/app/crystals/page.tsx\":*)"
     ],
     "additionalDirectories": [
       "C:\\Users\\jrnew\\.claude\\skills"

@@ -28,7 +28,7 @@ export async function generateForumAdapter(
 
 function generateForumIndex(name: string, className: string, options: CreateOptions): string {
   return `/**
- * ${toPascalCase(name)} Forum Adapter for PCP
+ * ${toPascalCase(name)} Forum Adapter for Idiomark
  *
  * Fetches user posts and threads from ${name} forum for personality analysis
  */
@@ -489,7 +489,7 @@ export class ForumClient {
 
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      'User-Agent': 'pcp-protocol-${name}-forum-adapter/1.0.0',
+      'User-Agent': 'idiomark-${name}-forum-adapter/1.0.0',
 ${authHeaders}
     }
 
@@ -672,7 +672,7 @@ function generateForumPackageJson(name: string, options: CreateOptions): string 
   return JSON.stringify({
     name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
-    description: `${name} forum adapter for PCP Protocol`,
+    description: `${name} forum adapter for Idiomark`,
     main: './dist/index.mjs',
     types: './dist/index.d.mts',
     exports: {
@@ -697,7 +697,7 @@ function generateForumPackageJson(name: string, options: CreateOptions): string 
       typescript: '^5.7.3',
       vitest: '^3.0.7'
     },
-    pcp: {
+    idiomark: {
       type: options.template,
       auth: options.auth,
       baseUrl: options.baseUrl,
@@ -743,7 +743,7 @@ export default defineConfig({
 function generateForumReadme(name: string, options: CreateOptions): string {
   return `# @idiomark/adapter-${name} (Forum)
 
-${options.description || `${name} forum adapter for PCP Protocol`}
+${options.description || `${name} forum adapter for Idiomark`}
 
 ## Features
 

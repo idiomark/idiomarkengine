@@ -1,13 +1,13 @@
 # Certification Process
 
-Step-by-step guide to getting your PCP client certified.
+Step-by-step guide to getting your Idiomark client certified.
 
 ## Prerequisites
 
 Before submitting for certification:
 
 1. **Implement the protocol**
-   - Load and parse PCP JSON files
+   - Load and parse Idiomark JSON files
    - Validate against JSON Schema
    - Handle all required fields
    - Handle optional fields gracefully
@@ -15,8 +15,8 @@ Before submitting for certification:
 2. **Run local tests**
    ```bash
    # Clone the conformance suite
-   git clone https://github.com/pcp-protocol/pcp-protocol.git
-   cd pcp-protocol/conformance/runners/typescript
+   git clone https://github.com/idiomark/idiomarkengine.git
+   cd idiomark/conformance/runners/typescript
 
    # Install and run
    pnpm install
@@ -42,7 +42,7 @@ your-client-submission/
 
 ### Step 2: Open a Pull Request
 
-1. Fork the [pcp-protocol repository](https://github.com/pcp-protocol/pcp-protocol)
+1. Fork the [idiomark repository](https://github.com/idiomark/idiomarkengine)
 2. Add your implementation to `certification/submissions/`
 3. Update `certification/registry.json` with your entry
 4. Open a PR with the title: `Certification: [Your Client Name]`
@@ -75,8 +75,8 @@ Once approved:
   "id": "your-client-id",
   "name": "Your Client Name",
   "language": "python",
-  "repository": "https://github.com/you/pcp-python",
-  "package": "pcp-client",
+  "repository": "https://github.com/you/idiomark-python",
+  "package": "idiomark-client",
   "certification": {
     "level": "silver",
     "version": "1.0.0",

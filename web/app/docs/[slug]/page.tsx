@@ -25,13 +25,13 @@ const papers: Record<string, { title: string; file: string; description: string 
     file: 'Contractor-One-Pager-Verify-Without-Holding.md',
     description: 'Single-page sales document'
   },
-  'pcp-fun': {
-    title: 'PCP Fun White Paper',
-    file: 'PCP-Fun-V0-WhitePaper.md',
-    description: 'PCP Fun product overview'
+  'idiomark-fun': {
+    title: 'Idiomark Fun White Paper',
+    file: 'Idiomark-Fun-V0-WhitePaper.md',
+    description: 'Idiomark Fun product overview'
   },
   'privacy-preserving-contribution-proofs': {
-    title: 'PCP: Privacy-Preserving Contribution Proofs',
+    title: 'Idiomark: Privacy-Preserving Contribution Proofs',
     file: 'Privacy-Preserving-Contribution-Proofs.md',
     description: 'Academic paper on ZK contribution credentials for portable reputation'
   }

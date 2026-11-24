@@ -1,11 +1,11 @@
-# PCP Examples
+# Idiomark Examples
 
-This directory contains example PCP files and usage demonstrations.
+This directory contains example Idiomark files and usage demonstrations.
 
 ## Demo File
 
-### [demo.pcp](./demo.pcp)
-A complete example PCP personality profile demonstrating all features:
+### [demo.idiomark](./demo.idiomark)
+A complete example Idiomark personality profile demonstrating all features:
 
 - **Voice Profile**: Casual tone, 87% confidence
 - **Personality Dimensions**: Formality 25%, Humor 75%, Sarcasm 55%, Enthusiasm 82%, Directness 65%
@@ -17,13 +17,13 @@ A complete example PCP personality profile demonstrating all features:
 
 ```bash
 # Validate the demo file
-pcp validate examples/demo.pcp
+idiomark validate examples/demo.idiomark
 
 # Display detailed information
-pcp info examples/demo.pcp
+idiomark info examples/demo.idiomark
 
 # Use with inference server
-pcp serve examples/demo.pcp --port 3000
+idiomark serve examples/demo.idiomark --port 3000
 ```
 
 ## Example Workflows
@@ -35,19 +35,19 @@ See [docs/EXAMPLES.md](../docs/EXAMPLES.md) for:
 - Platform-specific extraction
 - Advanced use cases
 
-## Creating Your Own PCP File
+## Creating Your Own Idiomark File
 
 ```bash
 # Extract from Twitter (requires OAuth)
-pcp extract --twitter -o my-profile.pcp
+idiomark extract --twitter -o my-profile.idiomark
 
 # Extract from multiple platforms
-pcp extract --twitter --github --reddit -o my-profile.pcp
+idiomark extract --twitter --github --reddit -o my-profile.idiomark
 
 # Validate before using
-pcp validate my-profile.pcp
+idiomark validate my-profile.idiomark
 ```
 
 ## File Format Reference
 
-See [docs/FORMAT.md](../docs/FORMAT.md) for complete .pcp file specification.
+See [docs/FORMAT.md](../docs/FORMAT.md) for complete .idiomark file specification.

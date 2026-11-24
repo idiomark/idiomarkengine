@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  PCP Demo App
+//  Idiomark Demo App
 //
 //  Main view with tab navigation
 //
@@ -73,7 +73,7 @@ struct PersonalitiesView: View {
 }
 
 struct PersonalityRowView: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
 
     var body: some View {
         HStack(spacing: 12) {
@@ -143,7 +143,7 @@ struct PersonalityRowView: View {
 // MARK: - Personality Profile View
 
 struct PersonalityProfileView: View {
-    let personality: PCPFile
+    let personality: IdiomarkFile
     @EnvironmentObject var sdkManager: SDKManager
 
     var body: some View {
@@ -436,7 +436,7 @@ struct ChatMessage: Identifiable, Equatable {
     let isUser: Bool
     let text: String
     let timestamp: Date
-    let personality: PCPFile?
+    let personality: IdiomarkFile?
 
     static func == (lhs: ChatMessage, rhs: ChatMessage) -> Bool {
         lhs.id == rhs.id

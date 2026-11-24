@@ -1,4 +1,4 @@
-# Steam Adapter for PCP Protocol
+# Steam Adapter for Idiomark
 
 Fetches game library, achievements, reviews, and profile data from Steam Web API for personality analysis.
 
@@ -22,7 +22,7 @@ Requires a **Steam Web API Key**:
 3. Use the key with this adapter
 
 ```typescript
-import { createSteamAdapter } from '@pcp/adapter-steam'
+import { createSteamAdapter } from '@idiomark/adapter-steam'
 
 const adapter = createSteamAdapter('YOUR_API_KEY', {
   steamId: '76561198000000000', // Optional

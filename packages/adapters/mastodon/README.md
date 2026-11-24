@@ -1,6 +1,6 @@
-# @pcp/adapter-mastodon
+# @idiomark/adapter-mastodon
 
-Mastodon adapter for PCP (Personality Compression Protocol). Extracts user personality data from Mastodon and the Fediverse including toots, replies, boosts, and favorites.
+Mastodon adapter for Idiomark (Personality Compression Protocol). Extracts user personality data from Mastodon and the Fediverse including toots, replies, boosts, and favorites.
 
 ## Features
 
@@ -15,7 +15,7 @@ Mastodon adapter for PCP (Personality Compression Protocol). Extracts user perso
 Uses OAuth 2.0 Bearer token authentication.
 
 ```typescript
-import { MastodonAdapter } from '@pcp/adapter-mastodon'
+import { MastodonAdapter } from '@idiomark/adapter-mastodon'
 
 const adapter = new MastodonAdapter({
   accessToken: 'your_access_token',

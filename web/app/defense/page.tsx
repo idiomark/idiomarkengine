@@ -153,7 +153,7 @@ export default function DefensePage() {
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">Ephemeral Identity Verification</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              PCP (Personal Context Protocol) enables zero-knowledge personnel verification.
+              Idiomark (Personal Context Protocol) enables zero-knowledge personnel verification.
             </p>
           </div>
 
@@ -182,7 +182,7 @@ export default function DefensePage() {
                 </ul>
               </div>
               <div className="p-8">
-                <h3 className="text-lg font-semibold text-primary mb-6">PCP Approach</h3>
+                <h3 className="text-lg font-semibold text-primary mb-6">Idiomark Approach</h3>
                 <ul className="space-y-3">
                   {["User-held credentials", "No correlation possible", "Nothing to steal", "No CUI held = no burden"].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
@@ -223,7 +223,7 @@ export default function DefensePage() {
       <section className="px-6 py-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Where PCP Changes Everything</h2>
+            <h2 className="text-3xl font-bold mb-4">Where Idiomark Changes Everything</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">

@@ -45,7 +45,7 @@ function VersionsContent() {
   const fileIdParam = searchParams.get('file')
   const [mounted, setMounted] = useState(false)
   const [viewMode, setViewMode] = useState<ViewMode>('commits')
-  const [selectedFile, setSelectedFile] = useState<string>(fileIdParam || 'personality.pcp')
+  const [selectedFile, setSelectedFile] = useState<string>(fileIdParam || 'personality.idiomark')
   const [isLoading, setIsLoading] = useState(false)
 
   // Data state

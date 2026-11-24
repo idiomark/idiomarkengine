@@ -17,13 +17,13 @@ import {
   Brain,
   Loader2
 } from "lucide-react"
-import { VoiceRadarChart } from "@/components/pcp/voice-radar-chart"
-import { ValuesWordCloud } from "@/components/pcp/values-word-cloud"
-import { DomainBarChart } from "@/components/pcp/domain-bar-chart"
+import { VoiceRadarChart } from "@/components/idiomark/voice-radar-chart"
+import { ValuesWordCloud } from "@/components/idiomark/values-word-cloud"
+import { DomainBarChart } from "@/components/idiomark/domain-bar-chart"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 
-// Types matching the PCP schema
+// Types matching the Idiomark schema
 interface Voice {
   tone: {
     primary: string
@@ -96,7 +96,7 @@ interface Personality {
 }
 
 interface IdiomarkFile {
-  pcp: string
+  idiomark: string
   id: string
   created: string
   updated: string
@@ -136,7 +136,7 @@ export default function ResultsPage() {
   const jobId = params.jobId as string
 
   const [jobStatus, setJobStatus] = useState<'processing' | 'completed' | 'failed'>('processing')
-  const [pcpFile, setPcpFile] = useState<IdiomarkFile | null>(null)
+  const [idiomarkFile, setIdiomarkFile] = useState<IdiomarkFile | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
 
@@ -152,7 +152,7 @@ export default function ResultsPage() {
         setJobStatus(data.status)
 
         if (data.status === 'completed' && data.result) {
-          setPcpFile(data.result)
+          setIdiomarkFile(data.result)
         } else if (data.status === 'failed') {
           setError(data.error || 'Job failed')
         }
@@ -172,12 +172,12 @@ export default function ResultsPage() {
   }, [jobId, jobStatus])
 
   const handleDownload = () => {
-    if (!pcpFile) return
-    const blob = new Blob([JSON.stringify(pcpFile, null, 2)], { type: 'application/json' })
+    if (!idiomarkFile) return
+    const blob = new Blob([JSON.stringify(idiomarkFile, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `${pcpFile.id}.pcp`
+    a.download = `${idiomarkFile.id}.idiomark`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -185,8 +185,8 @@ export default function ResultsPage() {
   }
 
   const handleCopy = async () => {
-    if (!pcpFile) return
-    await navigator.clipboard.writeText(JSON.stringify(pcpFile, null, 2))
+    if (!idiomarkFile) return
+    await navigator.clipboard.writeText(JSON.stringify(idiomarkFile, null, 2))
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -274,7 +274,7 @@ export default function ResultsPage() {
   }
 
   // No data state
-  if (!pcpFile) {
+  if (!idiomarkFile) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="archive-border-thick bg-card/50 p-12 text-center aged-paper">
@@ -318,7 +318,7 @@ export default function ResultsPage() {
                    <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-mono-display text-[9px] tracking-wider rounded-none uppercase">
                      Extraction Complete
                    </Badge>
-                   <span className="font-mono-display text-[9px] text-muted-foreground ml-1">ID: {pcpFile.id}</span>
+                   <span className="font-mono-display text-[9px] text-muted-foreground ml-1">ID: {idiomarkFile.id}</span>
                 </div>
                 <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
                   Profile <span className="text-primary italic">Generated</span>
@@ -333,7 +333,7 @@ export default function ResultsPage() {
                 className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-6 py-3 archive-border emboss-raised hover-lift"
               >
                 <Download className="w-4 h-4 mr-2" />
-                DOWNLOAD .PCP
+                DOWNLOAD .Idiomark
               </Button>
               <Button
                 onClick={handleShare}
@@ -365,17 +365,17 @@ export default function ResultsPage() {
                 <div>
                   <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase tracking-wider">Primary Tone</p>
                   <p className="font-display text-3xl text-foreground capitalize">
-                    {pcpFile.personality.voice.tone.primary}
+                    {idiomarkFile.personality.voice.tone.primary}
                   </p>
-                  {pcpFile.personality.voice.tone.secondary && (
+                  {idiomarkFile.personality.voice.tone.secondary && (
                     <p className="font-mono-display text-xs text-primary mt-1">
-                      + {pcpFile.personality.voice.tone.secondary} undertones
+                      + {idiomarkFile.personality.voice.tone.secondary} undertones
                     </p>
                   )}
                 </div>
                 <div className="text-right">
                   <div className="font-display text-4xl text-primary">
-                    {Math.round(pcpFile.personality.voice.tone.confidence * 100)}%
+                    {Math.round(idiomarkFile.personality.voice.tone.confidence * 100)}%
                   </div>
                   <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Confidence</p>
                 </div>
@@ -384,11 +384,11 @@ export default function ResultsPage() {
               {/* Voice Attributes */}
               <div className="space-y-5">
                 {[
-                  { label: 'Formality', value: pcpFile.personality.voice.formality },
-                  { label: 'Humor', value: pcpFile.personality.voice.humor },
-                  { label: 'Sarcasm', value: pcpFile.personality.voice.sarcasm },
-                  { label: 'Enthusiasm', value: pcpFile.personality.voice.enthusiasm },
-                  { label: 'Directness', value: pcpFile.personality.voice.directness }
+                  { label: 'Formality', value: idiomarkFile.personality.voice.formality },
+                  { label: 'Humor', value: idiomarkFile.personality.voice.humor },
+                  { label: 'Sarcasm', value: idiomarkFile.personality.voice.sarcasm },
+                  { label: 'Enthusiasm', value: idiomarkFile.personality.voice.enthusiasm },
+                  { label: 'Directness', value: idiomarkFile.personality.voice.directness }
                 ].map((attr) => (
                   <div key={attr.label}>
                     <div className="flex justify-between mb-2 font-mono-display text-xs tracking-wider">
@@ -421,17 +421,17 @@ export default function ResultsPage() {
               <div className="mb-8">
                 <div className="flex gap-4 mb-4">
                   <Badge variant="outline" className="rounded-none border-primary/20 text-primary font-mono-display text-xs uppercase bg-primary/5">
-                    Frequency: {pcpFile.personality.patterns.emoji_usage.frequency}
+                    Frequency: {idiomarkFile.personality.patterns.emoji_usage.frequency}
                   </Badge>
-                  {pcpFile.personality.patterns.emoji_usage.position && (
+                  {idiomarkFile.personality.patterns.emoji_usage.position && (
                     <Badge variant="outline" className="rounded-none border-border text-muted-foreground font-mono-display text-xs uppercase">
-                      Position: {pcpFile.personality.patterns.emoji_usage.position}
+                      Position: {idiomarkFile.personality.patterns.emoji_usage.position}
                     </Badge>
                   )}
                 </div>
 
                 <div className="flex flex-wrap gap-3">
-                  {pcpFile.personality.patterns.emoji_usage.top_emojis.map((emoji, index) => (
+                  {idiomarkFile.personality.patterns.emoji_usage.top_emojis.map((emoji, index) => (
                     <div
                       key={index}
                       className="w-14 h-14 bg-card archive-border flex items-center justify-center text-2xl hover:bg-accent/10 transition-colors cursor-default"
@@ -449,13 +449,13 @@ export default function ResultsPage() {
                   <div>
                     <p className="text-xs text-muted-foreground font-mono-display mb-1">EXCLAMATIONS</p>
                     <p className="font-display text-2xl text-foreground">
-                      {Math.round(pcpFile.personality.patterns.punctuation.exclamation_frequency * 100)}%
+                      {Math.round(idiomarkFile.personality.patterns.punctuation.exclamation_frequency * 100)}%
                     </p>
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground font-mono-display mb-1">QUESTIONS</p>
                     <p className="font-display text-2xl text-foreground">
-                      {Math.round(pcpFile.personality.patterns.punctuation.question_frequency * 100)}%
+                      {Math.round(idiomarkFile.personality.patterns.punctuation.question_frequency * 100)}%
                     </p>
                   </div>
                 </div>
@@ -476,13 +476,13 @@ export default function ResultsPage() {
                 <div>
                   <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase">Avg. Sentence</p>
                   <p className="font-display text-2xl text-foreground">
-                    {pcpFile.personality.patterns.sentence_length.mean.toFixed(1)} <span className="text-sm text-muted-foreground">words</span>
+                    {idiomarkFile.personality.patterns.sentence_length.mean.toFixed(1)} <span className="text-sm text-muted-foreground">words</span>
                   </p>
                 </div>
                 <div>
                   <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase">All Caps</p>
                   <p className="font-display text-2xl text-foreground">
-                    {pcpFile.personality.patterns.capitalization ? Math.round(pcpFile.personality.patterns.capitalization.all_caps_frequency * 100) : 0}%
+                    {idiomarkFile.personality.patterns.capitalization ? Math.round(idiomarkFile.personality.patterns.capitalization.all_caps_frequency * 100) : 0}%
                   </p>
                 </div>
               </div>
@@ -502,7 +502,7 @@ export default function ResultsPage() {
               </div>
             </div>
             <div className="py-2">
-              <DomainBarChart data={pcpFile.personality.domains} />
+              <DomainBarChart data={idiomarkFile.personality.domains} />
             </div>
           </div>
 
@@ -517,7 +517,7 @@ export default function ResultsPage() {
             </div>
             <div className="py-2">
               <div className="flex flex-wrap gap-2">
-                {pcpFile.personality.values.map((value) => (
+                {idiomarkFile.personality.values.map((value) => (
                   <div
                     key={value.name}
                     className={cn(
@@ -567,11 +567,11 @@ export default function ResultsPage() {
             <div className="py-4">
               <VoiceRadarChart
                 metrics={[
-                  { name: 'Formal', value: pcpFile.personality.voice.formality, label: 'FORMAL' },
-                  { name: 'Humor', value: pcpFile.personality.voice.humor, label: 'HUMOR' },
-                  { name: 'Sarcasm', value: pcpFile.personality.voice.sarcasm, label: 'SARCASM' },
-                  { name: 'Enthusiasm', value: pcpFile.personality.voice.enthusiasm, label: 'ENTHUSIASM' },
-                  { name: 'Directness', value: pcpFile.personality.voice.directness, label: 'DIRECT' }
+                  { name: 'Formal', value: idiomarkFile.personality.voice.formality, label: 'FORMAL' },
+                  { name: 'Humor', value: idiomarkFile.personality.voice.humor, label: 'HUMOR' },
+                  { name: 'Sarcasm', value: idiomarkFile.personality.voice.sarcasm, label: 'SARCASM' },
+                  { name: 'Enthusiasm', value: idiomarkFile.personality.voice.enthusiasm, label: 'ENTHUSIASM' },
+                  { name: 'Directness', value: idiomarkFile.personality.voice.directness, label: 'DIRECT' }
                 ]}
                 size={300}
               />
@@ -588,7 +588,7 @@ export default function ResultsPage() {
               </div>
             </div>
             <div className="py-4">
-              <ValuesWordCloud values={pcpFile.personality.values} />
+              <ValuesWordCloud values={idiomarkFile.personality.values} />
             </div>
           </div>
         </div>
@@ -598,19 +598,19 @@ export default function ResultsPage() {
           <div className="flex flex-wrap gap-8 text-xs font-mono-display text-muted-foreground uppercase tracking-wider justify-center md:justify-start">
             <div>
               <span className="opacity-50 mr-2">SESSION ID:</span>
-              <span className="text-foreground">{pcpFile.id}</span>
+              <span className="text-foreground">{idiomarkFile.id}</span>
             </div>
             <div>
               <span className="opacity-50 mr-2">SAMPLE SIZE:</span>
-              <span className="text-foreground">{pcpFile.metadata.extraction.sample_size.toLocaleString()} ITEMS</span>
+              <span className="text-foreground">{idiomarkFile.metadata.extraction.sample_size.toLocaleString()} ITEMS</span>
             </div>
             <div>
               <span className="opacity-50 mr-2">VERSION:</span>
-              <span className="text-foreground">{pcpFile.pcp}</span>
+              <span className="text-foreground">{idiomarkFile.idiomark}</span>
             </div>
             <div>
               <span className="opacity-50 mr-2">GENERATED:</span>
-              <span className="text-foreground">{new Date(pcpFile.created).toLocaleDateString()}</span>
+              <span className="text-foreground">{new Date(idiomarkFile.created).toLocaleDateString()}</span>
             </div>
           </div>
         </div>

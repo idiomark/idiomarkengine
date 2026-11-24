@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-xenforo",
   "version": "1.0.0",
-  "description": "XenForo adapter for PCP extraction",
+  "description": "XenForo adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

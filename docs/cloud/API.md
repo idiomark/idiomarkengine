@@ -1,4 +1,4 @@
-# PCP Cloud - API Integration
+# Idiomark Cloud - API Integration
 
 How the frontend connects to backend APIs.
 
@@ -115,7 +115,7 @@ Content-Type: application/json
 **Response:**
 ```json
 {
-  "challenge": "pcp-challenge-1234567890-abc-xyz"
+  "challenge": "idiomark-challenge-1234567890-abc-xyz"
 }
 ```
 

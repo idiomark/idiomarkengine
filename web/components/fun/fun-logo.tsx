@@ -77,7 +77,7 @@ export function FunLogo({ size = 'md', showLabel = false, className }: FunLogoPr
       {showLabel && (
         <div className="flex flex-col">
           <span className="font-mono text-[10px] text-[var(--text-ghost)] uppercase tracking-widest">
-            PCP Protocol
+            Idiomark
           </span>
           <span className="font-bold text-[var(--text-essence)]" style={{ fontFamily: "'Syne', sans-serif" }}>
             Fun

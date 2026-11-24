@@ -1,6 +1,6 @@
 ---
 title: 'Adapter Request: {PLATFORM_NAME}'
-description: 'Request a new platform adapter for PCP'
+description: 'Request a new platform adapter for Idiomark'
 labels: ['adapter-request', 'enhancement']
 body:
   - type: markdown
@@ -8,7 +8,7 @@ body:
       value: |
         # Adapter Request Template
 
-        Thanks for your interest in expanding the PCP ecosystem! Please fill out this form to request a new adapter.
+        Thanks for your interest in expanding the Idiomark ecosystem! Please fill out this form to request a new adapter.
 
   - type: input
     id: platform_name

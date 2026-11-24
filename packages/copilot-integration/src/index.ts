@@ -1,7 +1,7 @@
 /**
- * PCPD Copilot Integration
+ * IdiomarkD Copilot Integration
  *
- * Attempts to inject PCPD profiles into GitHub Copilot context.
+ * Attempts to inject IdiomarkD profiles into GitHub Copilot context.
  * Note: Copilot's public API has limited customization options.
  */
 
@@ -12,7 +12,7 @@ import { readFileSync } from 'fs'
  * Copilot integration options
  */
 export interface CopilotIntegrationOptions {
-  /** Path to PCPD profile file */
+  /** Path to IdiomarkD profile file */
   profilePath?: string
   /** Enable debug logging */
   debug?: boolean
@@ -94,14 +94,14 @@ class CopilotIntegrationManager {
   }
 
   /**
-   * Inject PCPD via VS Code configuration
+   * Inject IdiomarkD via VS Code configuration
    */
   private injectViaConfiguration(): CopilotIntegrationResult {
     try {
       // Access VS Code API
       const vscode = require('vscode')
 
-      // Update workspace configuration to include PCPD context
+      // Update workspace configuration to include IdiomarkD context
       const profile = this.activeProfile
 
       if (!profile) {
@@ -122,7 +122,7 @@ class CopilotIntegrationManager {
       )
 
       if (this.options.debug) {
-        console.log('[PCPD Copilot] Configuration updated with profile context')
+        console.log('[IdiomarkD Copilot] Configuration updated with profile context')
       }
 
       return {
@@ -132,7 +132,7 @@ class CopilotIntegrationManager {
       }
     } catch (error) {
       if (this.options.debug) {
-        console.error('[PCPD Copilot] Failed to inject via configuration:', error)
+        console.error('[IdiomarkD Copilot] Failed to inject via configuration:', error)
       }
 
       return {
@@ -148,7 +148,7 @@ class CopilotIntegrationManager {
    */
   private generateConfigComment(profile: DevBehavior): string {
     const parts = [
-      '// @pcpd-config',
+      '// @idiomarkd-config',
       `// Developer: ${profile.metadata?.identity?.name || 'Unknown'}`,
       `// Problem Solving: ${profile.behavioral.cognitive_style.problem_solving}`,
       `// Learning: ${profile.behavioral.cognitive_style.learning_style}`,
@@ -160,25 +160,25 @@ class CopilotIntegrationManager {
   }
 
   /**
-   * Load PCPD profile from file
+   * Load IdiomarkD profile from file
    */
   private loadProfile(filePath: string): { success: boolean; profile?: DevBehavior; error?: string } {
     try {
       const content = readFileSync(filePath, 'utf-8')
       const profile = JSON.parse(content)
 
-      // Validate PCPD structure
-      if (!profile.pcp || profile.profile_type !== 'developer') {
+      // Validate IdiomarkD structure
+      if (!profile.idiomark || profile.profile_type !== 'developer') {
         return {
           success: false,
-          error: 'Invalid PCPD file: must have profile_type "developer"'
+          error: 'Invalid IdiomarkD file: must have profile_type "developer"'
         }
       }
 
       if (!profile.behavioral) {
         return {
           success: false,
-          error: 'Invalid PCPD file: missing behavioral layer'
+          error: 'Invalid IdiomarkD file: missing behavioral layer'
         }
       }
 
@@ -247,11 +247,11 @@ export const COPILOT_LIMITATIONS = {
  */
 export const COPILOT_WORKAROUNDS = {
   /** Use configuration files to set defaults */
-  CONFIG_FILES: 'Add .vscode/settings.json to repository with PCPD preferences',
+  CONFIG_FILES: 'Add .vscode/settings.json to repository with IdiomarkD preferences',
 
   /** Add comments to code for Copilot to recognize */
-  COMMENT_HINTS: 'Add special comments like @pcpd-config for Copilot to detect patterns',
+  COMMENT_HINTS: 'Add special comments like @idiomarkd-config for Copilot to detect patterns',
 
   /** Create custom snippets matching developer style */
-  CUSTOM_SNIPPETS: 'Generate VS Code snippets from PCPD for insertion'
+  CUSTOM_SNIPPETS: 'Generate VS Code snippets from IdiomarkD for insertion'
 };

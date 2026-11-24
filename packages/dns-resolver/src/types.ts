@@ -1,11 +1,11 @@
 /**
- * DNS-PCP Record Types
+ * DNS-Idiomark Record Types
  */
 
 /**
- * Parsed DNS-PCP TXT record
+ * Parsed DNS-Idiomark TXT record
  */
-export interface PCPDNSRecord {
+export interface IdiomarkDNSRecord {
   /** Protocol version */
   version: string
   /** DID identifier */
@@ -16,7 +16,7 @@ export interface PCPDNSRecord {
   ipfs?: string
   /** Consent policy URL */
   consent: string
-  /** PCP file version */
+  /** Idiomark file version */
   version: string
   /** Ed25519 signature */
   signature: string
@@ -43,7 +43,7 @@ export interface ResolutionResult {
   endpoints: StorageEndpoint[]
   /** Consent policy URL */
   consentUrl: string
-  /** PCP file version */
+  /** Idiomark file version */
   version: string
   /** Signature verification result */
   signatureValid: boolean
@@ -135,7 +135,7 @@ export interface ConsentResult {
 export interface FilteredClaims {
   /** Entity ID */
   entityId: string
-  /** Version of PCP file */
+  /** Version of Idiomark file */
   version: string
   /** Filtered claims by PEP */
   claims: Record<string, unknown>
@@ -164,7 +164,7 @@ export interface ResolveOptions {
 /**
  * Full resolution result with claims
  */
-export interface PCPResolution {
+export interface IdiomarkResolution {
   /** Resolution result */
   resolution: ResolutionResult
   /** Consent evaluation result */

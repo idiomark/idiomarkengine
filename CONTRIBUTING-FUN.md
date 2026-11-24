@@ -1,17 +1,17 @@
-# Contributing to PCP-Fun
+# Contributing to Idiomark-Fun
 
-First off, thank you for considering contributing to PCP-Fun! It's people like you that make this project great.
+First off, thank you for considering contributing to Idiomark-Fun! It's people like you that make this project great.
 
 ---
 
-## What is PCP-Fun?
+## What is Idiomark-Fun?
 
-PCP-Fun is the **community layer** of the PCP Protocol ecosystem. It provides:
+Idiomark-Fun is the **community layer** of the Idiomark ecosystem. It provides:
 - Public personality extraction from GitHub, Twitter, Reddit, etc.
 - Fun personality "roasts" and facts
-- A playground for experimenting with PCP files
+- A playground for experimenting with Idiomark files
 
-**Key difference from PCP Cloud:** PCP-Fun is stateless, free, and MIT-licensed. No accounts, no data storage, just fun.
+**Key difference from Idiomark Cloud:** Idiomark-Fun is stateless, free, and MIT-licensed. No accounts, no data storage, just fun.
 
 ---
 
@@ -19,7 +19,7 @@ PCP-Fun is the **community layer** of the PCP Protocol ecosystem. It provides:
 
 ### 🐛 Report Bugs
 
-Found a bug? [Open an issue](https://github.com/pcp-protocol/pcp/issues/new?labels=bug,fun&template=bug_report.md) with:
+Found a bug? [Open an issue](https://github.com/idiomark/idiomarkengine/issues/new?labels=bug,fun&template=bug_report.md) with:
 - What you expected to happen
 - What actually happened
 - Steps to reproduce
@@ -27,7 +27,7 @@ Found a bug? [Open an issue](https://github.com/pcp-protocol/pcp/issues/new?labe
 
 ### 💡 Suggest Features
 
-Have an idea? [Start a discussion](https://github.com/pcp-protocol/pcp/discussions) first. We love:
+Have an idea? [Start a discussion](https://github.com/idiomark/idiomarkengine/discussions) first. We love:
 - New platform adapters (Discord, Twitch, etc.)
 - Fun layer improvements (better roasts, more facts)
 - Accessibility improvements
@@ -54,14 +54,14 @@ Have an idea? [Start a discussion](https://github.com/pcp-protocol/pcp/discussio
 
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/pcp.git
-cd pcp
+git clone https://github.com/YOUR_USERNAME/idiomark.git
+cd idiomark
 
 # Install dependencies
 pnpm install
 
 # Start the fun API
-pnpm -F @pcp/api-fun dev
+pnpm -F @idiomark/api-fun dev
 
 # Start the web playground
 pnpm -F web dev
@@ -193,13 +193,13 @@ const funFacts = [
 pnpm test
 
 # Run tests for a specific package
-pnpm -F @pcp/api-fun test
+pnpm -F @idiomark/api-fun test
 
 # Run tests in watch mode
-pnpm -F @pcp/api-fun test -- --watch
+pnpm -F @idiomark/api-fun test -- --watch
 
 # Generate coverage report
-pnpm -F @pcp/api-fun test -- --coverage
+pnpm -F @idiomark/api-fun test -- --coverage
 ```
 
 ### Test Structure
@@ -256,13 +256,13 @@ packages/adapters/github/
 
 ### Enforcement
 
-Report issues to conduct@pcp.protocol. All reports will be reviewed and investigated.
+Report issues to conduct@idiomark.protocol. All reports will be reviewed and investigated.
 
 ---
 
 ## Data Covenant
 
-By contributing to PCP-Fun, you agree to the [Data Covenant](DATA_COVENANT.md):
+By contributing to Idiomark-Fun, you agree to the [Data Covenant](DATA_COVENANT.md):
 
 - No cross-session correlation
 - Algorithm transparency
@@ -273,9 +273,9 @@ By contributing to PCP-Fun, you agree to the [Data Covenant](DATA_COVENANT.md):
 
 ## Questions?
 
-- 💬 [GitHub Discussions](https://github.com/pcp-protocol/pcp/discussions)
-- 🐛 [Issue Tracker](https://github.com/pcp-protocol/pcp/issues)
-- 📧 Email: fun@pcp.protocol
+- 💬 [GitHub Discussions](https://github.com/idiomark/idiomarkengine/discussions)
+- 🐛 [Issue Tracker](https://github.com/idiomark/idiomarkengine/issues)
+- 📧 Email: fun@idiomark.protocol
 
 ---
 

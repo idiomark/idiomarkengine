@@ -17,7 +17,7 @@ describe('Cabinet SDK', () => {
     it('should use default baseUrl if not provided', () => {
       const cabinet = new Cabinet({ apiKey: 'test-key' })
       // @ts-expect-error - accessing private for test
-      expect(cabinet['baseUrl']).toBe('https://api.cabinet.pcpprotocol.com/v1')
+      expect(cabinet['baseUrl']).toBe('https://api.cabinet.idiomarkprotocol.com/v1')
     })
 
     it('should use custom baseUrl if provided', () => {

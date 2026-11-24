@@ -1,8 +1,8 @@
 /**
- * Telegram Adapter for PCP
+ * Telegram Adapter for Idiomark
  *
  * Fetches messages, edits, forwarded content, and channel posts from Telegram Bot API
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  *
  * Telegram API Documentation: https://core.telegram.org/bots/api
  * Rate Limits: 30 messages/second overall (higher for groups)
@@ -1166,7 +1166,7 @@ export class TelegramAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: TelegramFetchOptions = {}): Promise<TelegramAdapterOutput> {
     const content = await this.fetchData(options)
@@ -1248,7 +1248,7 @@ export class TelegramAdapter implements PlatformAdapter {
       const response = await fetch(url.toString(), {
         method: 'GET',
         headers: {
-          'User-Agent': 'pcp-protocol-telegram-adapter/1.0'
+          'User-Agent': 'idiomark-telegram-adapter/1.0'
         }
       })
 

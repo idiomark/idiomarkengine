@@ -1,7 +1,7 @@
 /**
- * PCP Sync Package
+ * Idiomark Sync Package
  *
- * Real-time synchronization service for PCP files via WebSocket
+ * Real-time synchronization service for Idiomark files via WebSocket
  */
 
 // ============================================================================

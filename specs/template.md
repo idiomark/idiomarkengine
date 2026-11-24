@@ -4,7 +4,7 @@ title: "[Title of the PCIP]"
 status: Draft
 type: Standards Track
 created: "YYYY-MM-DD"
-requires: "PCP v1.0+"
+requires: "Idiomark v1.0+"
 ---
 
 # Abstract
@@ -31,7 +31,7 @@ The technical specification. Include:
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "personality": {
     // Core fields
   },
@@ -55,13 +55,13 @@ The technical specification. Include:
 Explain design decisions:
 - Why this approach over alternatives?
 - What tradeoffs were considered?
-- How does this fit with PCP's philosophy?
+- How does this fit with Idiomark's philosophy?
 
 # Backwards Compatibility
 
 - Is this a breaking change?
 - Can old tools ignore this extension gracefully?
-- Do existing PCP files need migration?
+- Do existing Idiomark files need migration?
 
 # Reference Implementation
 

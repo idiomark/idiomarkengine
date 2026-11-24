@@ -1,21 +1,21 @@
 // src/popup/popup.ts
 
-import type { PCPProfile } from '../types/profile'
+import type { IdiomarkProfile } from '../types/profile'
 import type { Platform } from '../types/platform'
 import { PLATFORM_CONFIGS } from '../types/platform'
 import { detectPlatform } from '../detectors/platform-detector'
-import { pcpToCustomInstructions } from '../converters/custom-instructions'
+import { idiomarkToCustomInstructions } from '../converters/custom-instructions'
 import { parseProfileFile } from '../import/profile-import'
 import type { ExtensionMessage, MessageResponse, GetProfilesResponse, GetActiveProfileResponse, InjectIntoTabResponse } from '../background/background'
 
 /**
- * PCP Browser Extension Injector - Popup Controller
+ * Idiomark Browser Extension Injector - Popup Controller
  *
  * Manages the extension popup UI, including profile selection,
  * platform detection, and profile injection.
  */
 
-interface ProfileWithId extends PCPProfile {
+interface ProfileWithId extends IdiomarkProfile {
   _id: string
 }
 
@@ -168,7 +168,7 @@ class PopupController {
 
       if (response.success && response.data) {
         const { profiles } = response.data as GetProfilesResponse
-        this.profiles = profiles.map((profile: PCPProfile) => ({
+        this.profiles = profiles.map((profile: IdiomarkProfile) => ({
           ...profile,
           _id: profile.identity?.id || profile.metadata.created_at
         }))
@@ -477,7 +477,7 @@ class PopupController {
 
     try {
       const text = await file.text()
-      // Accepts native PCP profiles and .idiomark persona files
+      // Accepts native Idiomark profiles and .idiomark persona files
       const profile = parseProfileFile(text)
 
       // Add profile
@@ -519,7 +519,7 @@ class PopupController {
 
     try {
       // Convert to custom instructions
-      const prompt = pcpToCustomInstructions(profile, this.currentPlatform)
+      const prompt = idiomarkToCustomInstructions(profile, this.currentPlatform)
 
       const text = typeof prompt === 'string' ? prompt : prompt.join('\n\n---\n\n')
 
@@ -552,7 +552,7 @@ class PopupController {
 
       const a = document.createElement('a')
       a.href = url
-      a.download = `${profile.identity?.name || 'profile'}.pcp.json`
+      a.download = `${profile.identity?.name || 'profile'}.idiomark.json`
       a.click()
 
       URL.revokeObjectURL(url)
@@ -622,7 +622,7 @@ class PopupController {
    * Log a message to the console
    */
   private log(...args: unknown[]): void {
-    console.log('[PCP Popup]', ...args)
+    console.log('[Idiomark Popup]', ...args)
   }
 }
 
@@ -630,7 +630,7 @@ class PopupController {
 document.addEventListener('DOMContentLoaded', () => {
   const controller = new PopupController()
   controller.init().catch((error) => {
-    console.error('[PCP Popup] Failed to initialize:', error)
+    console.error('[Idiomark Popup] Failed to initialize:', error)
   })
 })
 

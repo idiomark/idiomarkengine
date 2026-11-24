@@ -1,11 +1,11 @@
-# @pcp/adapter-tripadvisor
+# @idiomark/adapter-tripadvisor
 
-TripAdvisor adapter for PCP extraction. Fetches travel reviews via web scraping.
+TripAdvisor adapter for Idiomark extraction. Fetches travel reviews via web scraping.
 
 ## Usage
 
 ```typescript
-import { TripadvisorAdapter } from '@pcp/adapter-tripadvisor'
+import { TripadvisorAdapter } from '@idiomark/adapter-tripadvisor'
 
 const adapter = new TripadvisorAdapter({
   username: 'username'

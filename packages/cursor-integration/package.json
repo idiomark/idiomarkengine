@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/cursor-integration",
   "version": "0.1.0",
-  "description": "PCPD integration for Cursor AI editor",
+  "description": "IdiomarkD integration for Cursor AI editor",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "license": "MIT",

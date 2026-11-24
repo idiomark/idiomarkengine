@@ -1,5 +1,5 @@
 /**
- * PCP Sync Package - Vitest Configuration
+ * Idiomark Sync Package - Vitest Configuration
  */
 
 import { defineConfig } from 'vitest/config'

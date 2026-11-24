@@ -13,7 +13,7 @@ import type { ExtractDeveloperOptions } from '../types'
 export async function extractDeveloper(options: ExtractDeveloperOptions) {
   const {
     github,
-    output = 'profile.pcpd.json',
+    output = 'profile.idiomarkd.json',
     sampleSize = 100,
     extensions = ['.ts', '.tsx', '.js', '.jsx'],
     includeTests = true,
@@ -22,11 +22,11 @@ export async function extractDeveloper(options: ExtractDeveloperOptions) {
     username
   } = options
 
-  console.log(chalk.cyan('\n✓ PCPD Developer Behavior Extractor\n'))
+  console.log(chalk.cyan('\n✓ IdiomarkD Developer Behavior Extractor\n'))
 
   if (!github) {
     console.error(chalk.red('❌ Error: --github is required for developer extraction'))
-    console.error(chalk.gray('   Example: pcp extract:developer --github\n'))
+    console.error(chalk.gray('   Example: idiomark extract:developer --github\n'))
     process.exit(1)
   }
 
@@ -82,7 +82,7 @@ export async function extractDeveloper(options: ExtractDeveloperOptions) {
     }
 
     if (extractionResult.samples.length === 0) {
-      console.warn(chalk.yellow('\n⚠️  No code samples found. Cannot generate PCPD profile.\n'))
+      console.warn(chalk.yellow('\n⚠️  No code samples found. Cannot generate IdiomarkD profile.\n'))
       process.exit(0)
     }
 
@@ -159,16 +159,16 @@ export async function extractDeveloper(options: ExtractDeveloperOptions) {
     console.log(`  ${chalk.white('Overall:')}             ${chalk.cyan(String(analysisResult.confidence.overall))}`)
     console.log(chalk.gray('─'.repeat(40)))
 
-    // Step 3: Generate PCPD file
-    spinner.text = 'Generating PCPD file...'
+    // Step 3: Generate IdiomarkD file
+    spinner.text = 'Generating IdiomarkD file...'
     spinner.start()
 
     // Generate unique ID
-    const id = `pcpd-${username || 'unknown'}-${Date.now()}`
+    const id = `idiomarkd-${username || 'unknown'}-${Date.now()}`
 
-    // Create PCPD file
-    const pcpdFile = {
-      pcp: '1.1.0',
+    // Create IdiomarkD file
+    const idiomarkdFile = {
+      idiomark: '1.1.0',
       profile_type: 'developer' as const,
       id,
       metadata: {
@@ -207,11 +207,11 @@ export async function extractDeveloper(options: ExtractDeveloperOptions) {
       }
     }
 
-    // Write PCPD file
+    // Write IdiomarkD file
     const outputPath = join(process.cwd(), output)
-    await writeFile(outputPath, JSON.stringify(pcpdFile, null, 2), 'utf-8')
+    await writeFile(outputPath, JSON.stringify(idiomarkdFile, null, 2), 'utf-8')
 
-    spinner.succeed(chalk.green(`\n✅ PCPD file saved to ${output}`))
+    spinner.succeed(chalk.green(`\n✅ IdiomarkD file saved to ${output}`))
 
     console.log(chalk.cyan('\n📋 Summary:'))
     console.log(chalk.gray('─'.repeat(40)))
@@ -220,7 +220,7 @@ export async function extractDeveloper(options: ExtractDeveloperOptions) {
     console.log(`  ${chalk.white('Output File:')}    ${chalk.cyan(output)}`)
     console.log(`  ${chalk.white('Confidence:')}     ${chalk.cyan(String(analysisResult.confidence.overall))}`)
     console.log(chalk.gray('─'.repeat(40)))
-    console.log(chalk.gray(`\n💡 Tip: Use ${chalk.cyan('`pcp validate ' + output + '`')} to verify your PCPD profile\n`))
+    console.log(chalk.gray(`\n💡 Tip: Use ${chalk.cyan('`idiomark validate ' + output + '`')} to verify your IdiomarkD profile\n`))
 
   } catch (error) {
     spinner.fail(chalk.red('\n❌ Extraction failed\n'))

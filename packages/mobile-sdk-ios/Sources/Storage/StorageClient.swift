@@ -1,7 +1,7 @@
 /**
- * PCP Storage Client for iOS
+ * Idiomark Storage Client for iOS
  *
- * HTTP client for interacting with @pcp/storage API
+ * HTTP client for interacting with @idiomark/storage API
  * Provides file CRUD operations with caching and retry
  */
 
@@ -57,7 +57,7 @@ struct StorageClientConfig {
 /**
  * Main storage client class
  */
-class PCPStorage {
+class IdiomarkStorage {
     /**
      * Configuration
      */
@@ -78,7 +78,7 @@ class PCPStorage {
     /**
      * Initialize storage client
      */
-    init(config: PCPConfig) {
+    init(config: IdiomarkConfig) {
         self.config = StorageClientConfig(
             baseURL: config.baseURL,
             apiKey: config.apiKey,
@@ -99,9 +99,9 @@ class PCPStorage {
     // MARK: - File Operations
 
     /**
-     * List all PCP files
+     * List all Idiomark files
      */
-    func list(limit: Int = 100, offset: Int = 0) async throws -> [PCPFileListItem] {
+    func list(limit: Int = 100, offset: Int = 0) async throws -> [IdiomarkFileListItem] {
         var components = URLComponents(string: config.baseURL + "/files")
         components?.queryItems = [
             URLQueryItem(name: "limit", value: String(limit)),
@@ -109,7 +109,7 @@ class PCPStorage {
         ]
 
         guard let url = components?.url else {
-            throw PCPStorageError.invalidURL
+            throw IdiomarkStorageError.invalidURL
         }
 
         var request = URLRequest(url: url)
@@ -121,11 +121,11 @@ class PCPStorage {
     }
 
     /**
-     * Get a specific PCP file by ID
+     * Get a specific Idiomark file by ID
      */
-    func get(id: String) async throws -> PCPFile {
+    func get(id: String) async throws -> IdiomarkFile {
         guard let url = URL(string: config.baseURL + "/files/\(id)") else {
-            throw PCPStorageError.invalidURL
+            throw IdiomarkStorageError.invalidURL
         }
 
         var request = URLRequest(url: url)
@@ -137,11 +137,11 @@ class PCPStorage {
     }
 
     /**
-     * Create a new PCP file
+     * Create a new Idiomark file
      */
-    func create(file: PCPFile) async throws -> PCPFile {
+    func create(file: IdiomarkFile) async throws -> IdiomarkFile {
         guard let url = URL(string: config.baseURL + "/files") else {
-            throw PCPStorageError.invalidURL
+            throw IdiomarkStorageError.invalidURL
         }
 
         var request = URLRequest(url: url)
@@ -158,11 +158,11 @@ class PCPStorage {
     }
 
     /**
-     * Update an existing PCP file
+     * Update an existing Idiomark file
      */
-    func update(id: String, file: PCPFile) async throws -> PCPFile {
+    func update(id: String, file: IdiomarkFile) async throws -> IdiomarkFile {
         guard let url = URL(string: config.baseURL + "/files/\(id)") else {
-            throw PCPStorageError.invalidURL
+            throw IdiomarkStorageError.invalidURL
         }
 
         var request = URLRequest(url: url)
@@ -179,11 +179,11 @@ class PCPStorage {
     }
 
     /**
-     * Delete a PCP file by ID
+     * Delete a Idiomark file by ID
      */
     func delete(id: String) async throws -> Bool {
         guard let url = URL(string: config.baseURL + "/files/\(id)") else {
-            throw PCPStorageError.invalidURL
+            throw IdiomarkStorageError.invalidURL
         }
 
         var request = URLRequest(url: url)
@@ -199,7 +199,7 @@ class PCPStorage {
      */
     func exists(id: String) async throws -> Bool {
         guard let url = URL(string: config.baseURL + "/files/\(id)") else {
-            throw PCPStorageError.invalidURL
+            throw IdiomarkStorageError.invalidURL
         }
 
         var request = URLRequest(url: url)
@@ -214,29 +214,29 @@ class PCPStorage {
     // MARK: - Local Storage Operations
 
     /**
-     * Read a PCP file from local storage
+     * Read a Idiomark file from local storage
      */
-    func read(id: String) async throws -> PCPFile {
+    func read(id: String) async throws -> IdiomarkFile {
         guard let storagePath = getStoragePath() else {
-            throw PCPStorageError.storagePathNotAvailable
+            throw IdiomarkStorageError.storagePathNotAvailable
         }
 
         let fileURL = storagePath.appendingPathComponent("\(id).json")
 
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
-            throw PCPError.fileNotFound(id)
+            throw IdiomarkError.fileNotFound(id)
         }
 
         let data = try Data(contentsOf: fileURL)
-        return try JSONDecoder().decode(PCPFile.self, from: data)
+        return try JSONDecoder().decode(IdiomarkFile.self, from: data)
     }
 
     /**
-     * Write a PCP file to local storage
+     * Write a Idiomark file to local storage
      */
-    func write(file: PCPFile) async throws -> SaveResult {
+    func write(file: IdiomarkFile) async throws -> SaveResult {
         guard let storagePath = getStoragePath() else {
-            throw PCPStorageError.storagePathNotAvailable
+            throw IdiomarkStorageError.storagePathNotAvailable
         }
 
         // Create directory if it doesn't exist
@@ -255,7 +255,7 @@ class PCPStorage {
 
         return SaveResult(
             id: file.id,
-            version: file.pcp,
+            version: file.idiomark,
             etag: UUID().uuidString,
             createdAt: file.created,
             updatedAt: file.updated
@@ -292,19 +292,19 @@ class PCPStorage {
                 let (data, response) = try await session.data(for: request)
 
                 guard let httpResponse = response as? HTTPURLResponse else {
-                    throw PCPStorageError.invalidResponse
+                    throw IdiomarkStorageError.invalidResponse
                 }
 
                 // Check status code
                 if validateSuccessStatus {
                     // Don't retry client errors (4xx)
                     if (400...499).contains(httpResponse.statusCode) {
-                        throw PCPStorageError.httpError(statusCode: httpResponse.statusCode)
+                        throw IdiomarkStorageError.httpError(statusCode: httpResponse.statusCode)
                     }
 
                     // Throw error for server errors (5xx) to trigger retry
                     if !(200...299).contains(httpResponse.statusCode) {
-                        throw PCPStorageError.httpError(statusCode: httpResponse.statusCode)
+                        throw IdiomarkStorageError.httpError(statusCode: httpResponse.statusCode)
                     }
                 }
 
@@ -315,7 +315,7 @@ class PCPStorage {
                 lastError = error
 
                 // Don't retry if it's a client error
-                if case .httpError(let code) = error as? PCPStorageError,
+                if case .httpError(let code) = error as? IdiomarkStorageError,
                    (400...499).contains(code) {
                     throw error
                 }
@@ -324,13 +324,13 @@ class PCPStorage {
                 if attempt < config.maxRetries - 1 {
                     // Exponential backoff: 2^attempt seconds (capped at 30s)
                     let delay = min(pow(2.0, Double(attempt)), 30.0)
-                    print("[PCPStorage] Retry \(attempt + 1)/\(config.maxRetries) after \(delay)s delay")
+                    print("[IdiomarkStorage] Retry \(attempt + 1)/\(config.maxRetries) after \(delay)s delay")
                     try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
                 }
             }
         }
 
-        throw lastError ?? PCPStorageError.invalidResponse
+        throw lastError ?? IdiomarkStorageError.invalidResponse
     }
 
     /**
@@ -347,7 +347,7 @@ class PCPStorage {
                 let (data, response) = try await session.data(for: request)
 
                 guard let httpResponse = response as? HTTPURLResponse else {
-                    throw PCPStorageError.invalidResponse
+                    throw IdiomarkStorageError.invalidResponse
                 }
 
                 // Check if status code matches
@@ -357,17 +357,17 @@ class PCPStorage {
 
                 // Don't retry client errors (4xx)
                 if (400...499).contains(httpResponse.statusCode) {
-                    throw PCPStorageError.httpError(statusCode: httpResponse.statusCode)
+                    throw IdiomarkStorageError.httpError(statusCode: httpResponse.statusCode)
                 }
 
                 // Server error - will retry
-                throw PCPStorageError.httpError(statusCode: httpResponse.statusCode)
+                throw IdiomarkStorageError.httpError(statusCode: httpResponse.statusCode)
 
             } catch {
                 lastError = error
 
                 // Don't retry if it's a client error
-                if case .httpError(let code) = error as? PCPStorageError,
+                if case .httpError(let code) = error as? IdiomarkStorageError,
                    (400...499).contains(code) {
                     throw error
                 }
@@ -375,13 +375,13 @@ class PCPStorage {
                 // Don't retry on the last attempt
                 if attempt < config.maxRetries - 1 {
                     let delay = min(pow(2.0, Double(attempt)), 30.0)
-                    print("[PCPStorage] Retry \(attempt + 1)/\(config.maxRetries) after \(delay)s delay")
+                    print("[IdiomarkStorage] Retry \(attempt + 1)/\(config.maxRetries) after \(delay)s delay")
                     try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
                 }
             }
         }
 
-        throw lastError ?? PCPStorageError.invalidResponse
+        throw lastError ?? IdiomarkStorageError.invalidResponse
     }
 
     /**
@@ -389,7 +389,7 @@ class PCPStorage {
      */
     private func getStoragePath() -> URL? {
         let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
-        return paths.first?.appendingPathComponent("pcp")
+        return paths.first?.appendingPathComponent("idiomark")
     }
 }
 
@@ -401,7 +401,7 @@ class PCPStorage {
  * List files response
  */
 private struct ListResponse: Codable {
-    var files: [PCPFileListItem]
+    var files: [IdiomarkFileListItem]
     var total: Int
 }
 
@@ -409,25 +409,25 @@ private struct ListResponse: Codable {
  * File response wrapper
  */
 private struct FileResponse: Codable {
-    var file: PCPFile
+    var file: IdiomarkFile
 }
 
 /**
  * Create file request wrapper
  */
 private struct CreateFileRequest: Codable {
-    var file: PCPFile
+    var file: IdiomarkFile
 }
 
 /**
- * PCP file list item
+ * Idiomark file list item
  */
-public struct PCPFileListItem: Codable {
+public struct IdiomarkFileListItem: Codable {
     public var id: String
-    public var pcp: String
+    public var idiomark: String
     public var created: Date
     public var updated: Date
-    public var entity: PCPEntity?
+    public var entity: IdiomarkEntity?
 }
 
 // ============================================================================
@@ -437,7 +437,7 @@ public struct PCPFileListItem: Codable {
 /**
  * Storage client errors
  */
-enum PCPStorageError: Error, LocalizedError {
+enum IdiomarkStorageError: Error, LocalizedError {
     case invalidURL
     case invalidResponse
     case httpError(statusCode: Int)

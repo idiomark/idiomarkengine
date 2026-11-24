@@ -70,16 +70,16 @@ export async function merge(files: string[], options: MergeOptions): Promise<voi
     const primaryFreq = emojiFreqs.find(f => f) || 'moderate'
     mergedPersonality.patterns.emoji_usage = { frequency: primaryFreq }
 
-    // Create merged PCP file
+    // Create merged Idiomark file
     const primary = personalities[0]
     const merged = {
-      pcp: primary.pcp || '1.0.0',
+      idiomark: primary.idiomark || '1.0.0',
       id: uuidv4(),
       created: new Date().toISOString(),
       updated: new Date().toISOString(),
       metadata: {
         entity: {
-          name: `Merged (${files.map(f => f.replace('.pcp', '')).join(' + ')})`,
+          name: `Merged (${files.map(f => f.replace('.idiomark', '')).join(' + ')})`,
           type: 'merged',
           sources: personalities.flatMap(p => p.metadata?.entity?.sources || [])
         },
@@ -93,7 +93,7 @@ export async function merge(files: string[], options: MergeOptions): Promise<voi
     }
 
     // Write output
-    const outputFile = options.output || 'merged.pcp'
+    const outputFile = options.output || 'merged.idiomark'
     writeFileSync(outputFile, JSON.stringify(merged, null, 2))
 
     console.log(chalk.gray(`\nOutput: ${chalk.cyan(outputFile)}\n`))

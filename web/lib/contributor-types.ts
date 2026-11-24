@@ -1,9 +1,9 @@
 // ============================================================================
-// Unified PCP Pioneer System
+// Unified Idiomark Pioneer System
 // ============================================================================
 // Merges Bounty System + Pioneer Hall of Fame into ONE gamified system
 //
-// Core Concept: Build an adapter → Complete a bounty → Earn badges + PCP Score
+// Core Concept: Build an adapter → Complete a bounty → Earn badges + Idiomark Score
 // ============================================================================
 
 export type BadgeTier = 'diamond' | 'gold' | 'silver' | 'bronze'
@@ -117,7 +117,7 @@ export interface Contributor {
   githubUrl: string             // GitHub profile URL
 
   // Scoring
-  totalScore: number            // Total PCP Score (all badges summed)
+  totalScore: number            // Total Idiomark Score (all badges summed)
   rank: number                  // Global ranking
 
   // Badges (adapter completions)

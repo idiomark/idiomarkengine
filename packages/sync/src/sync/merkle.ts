@@ -1,9 +1,9 @@
 /**
- * PCP Sync - Merkle Tree
+ * Idiomark Sync - Merkle Tree
  *
  * Merkle tree implementation for efficient diff detection.
  *
- * Leaves are keyed by leaf ID (e.g. a PCP file ID) so inclusion proofs can
+ * Leaves are keyed by leaf ID (e.g. a Idiomark file ID) so inclusion proofs can
  * be requested per file. The tree is padded to the next power of two by
  * duplicating the last leaf, which keeps every node paired and makes proofs
  * uniform in length (depth = ceil(log2(leafCount))).
@@ -237,7 +237,7 @@ export class MerkleTree {
 // ============================================================================
 
 /**
- * Merkle tree builder for PCP files
+ * Merkle tree builder for Idiomark files
  */
 export class MerkleTreeBuilder {
   private readonly leaves: Array<{ leafId: string; hash: string }> = []
@@ -245,7 +245,7 @@ export class MerkleTreeBuilder {
   /**
    * Add a leaf to the tree
    *
-   * @param leafId Identifier of the item (e.g. PCP file ID)
+   * @param leafId Identifier of the item (e.g. Idiomark file ID)
    * @param content Content to hash into the leaf
    */
   addLeaf(leafId: string, content: string): void {

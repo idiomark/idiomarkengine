@@ -25,7 +25,7 @@ function GitHubIcon({ className }: { className?: string }) {
 
 const features = [
   { label: 'Personality-based matchmaking', desc: 'Find people who think like you' },
-  { label: 'Topic channels', desc: 'Aligned with PCP domains' },
+  { label: 'Topic channels', desc: 'Aligned with Idiomark domains' },
   { label: 'Reputation system', desc: 'Earn achievements for contributions' },
   { label: 'Real-time chat', desc: 'WebSocket-powered discussions' },
 ]
@@ -93,7 +93,7 @@ export default function CommunityPage() {
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
-              The PCP Community Forum is in development.
+              The Idiomark Community Forum is in development.
               Connect with us on GitHub for updates and discussions.
             </p>
 
@@ -105,7 +105,7 @@ export default function CommunityPage() {
               )}
             >
               <a
-                href="https://github.com/pcp-protocol/pcp-protocol/discussions"
+                href="https://github.com/idiomark/idiomarkengine/discussions"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider hover:bg-accent transition-colors"

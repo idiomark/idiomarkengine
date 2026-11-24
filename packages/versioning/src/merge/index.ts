@@ -1,14 +1,14 @@
 /**
- * PCP Versioning - 3-Way Merge Engine
+ * Idiomark Versioning - 3-Way Merge Engine
  *
- * Merge PCP file changes with conflict detection
+ * Merge Idiomark file changes with conflict detection
  */
 
 import type {
   MergeResult,
   MergeStrategy,
   MergeConflict,
-  PCPFileContent,
+  IdiomarkFileContent,
   Commit
 } from '../types.js'
 
@@ -17,16 +17,16 @@ import type {
 // ============================================================================
 
 /**
- * Three-way merge engine for PCP files
+ * Three-way merge engine for Idiomark files
  */
 export class MergeEngine {
   /**
    * Perform a three-way merge
    */
   async merge(
-    base: PCPFileContent,
-    ours: PCPFileContent,
-    theirs: PCPFileContent,
+    base: IdiomarkFileContent,
+    ours: IdiomarkFileContent,
+    theirs: IdiomarkFileContent,
     strategy: MergeStrategy = 'auto'
   ): Promise<MergeResult> {
     const conflicts: MergeConflict[] = []
@@ -98,9 +98,9 @@ export class MergeEngine {
    * Detect conflicts between two versions
    */
   async detectConflicts(
-    ours: PCPFileContent,
-    theirs: PCPFileContent,
-    base?: PCPFileContent
+    ours: IdiomarkFileContent,
+    theirs: IdiomarkFileContent,
+    base?: IdiomarkFileContent
   ): Promise<MergeConflict[]> {
     const conflicts: MergeConflict[] = []
     const baseContent = base || this.createEmptyBase()
@@ -506,9 +506,9 @@ export class MergeEngine {
     }
   }
 
-  private createEmptyBase(): PCPFileContent {
+  private createEmptyBase(): IdiomarkFileContent {
     return {
-      pcp: '1.0.0',
+      idiomark: '1.0.0',
       created: new Date().toISOString(),
       updated: new Date().toISOString(),
       metadata: {},
@@ -525,10 +525,10 @@ export class MergeEngine {
  * Helper to build merge results with resolved content
  */
 export class MergeResultBuilder {
-  private resolvedContent: PCPFileContent
+  private resolvedContent: IdiomarkFileContent
   private appliedResolutions: Map<string, 'ours' | 'theirs' | 'custom'> = new Map()
 
-  constructor(baseContent: PCPFileContent) {
+  constructor(baseContent: IdiomarkFileContent) {
     this.resolvedContent = JSON.parse(JSON.stringify(baseContent))
   }
 
@@ -565,7 +565,7 @@ export class MergeResultBuilder {
   /**
    * Get the resolved content
    */
-  getResolvedContent(): PCPFileContent {
+  getResolvedContent(): IdiomarkFileContent {
     return this.resolvedContent
   }
 
@@ -612,6 +612,6 @@ export function createMergeEngine(): MergeEngine {
 /**
  * Create a merge result builder
  */
-export function createMergeResultBuilder(baseContent: PCPFileContent): MergeResultBuilder {
+export function createMergeResultBuilder(baseContent: IdiomarkFileContent): MergeResultBuilder {
   return new MergeResultBuilder(baseContent)
 }

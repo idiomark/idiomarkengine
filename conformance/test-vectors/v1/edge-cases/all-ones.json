@@ -1,12 +1,12 @@
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/edge-cases/all-ones",
   "version": "1.0.0",
   "description": "Edge case: All numeric fields at maximum value (1)",
   "category": "edge-case",
   "input": {
-    "pcp": "1.0.0",
-    "id": "pcp_test_all_ones",
+    "idiomark": "1.0.0",
+    "id": "idiomark_test_all_ones",
     "created": "2026-01-01T00:00:00Z",
     "updated": "2026-01-01T00:00:00Z",
     "metadata": {

@@ -5,7 +5,7 @@
   <!-- Inner darker background for contrast -->
   <rect x="4" y="4" width="120" height="120" rx="24" fill="#0A0C0F" fill-opacity="0.9"/>
 
-  <!-- PCP Logo - "V" shape representing voice/personality -->
+  <!-- Idiomark Logo - "V" shape representing voice/personality -->
   <path d="M40 45L64 95L88 45" stroke="#C9A86C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 
   <!-- Small accent dots representing particles/data -->

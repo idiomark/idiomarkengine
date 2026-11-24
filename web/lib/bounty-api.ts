@@ -139,7 +139,7 @@ export class BountyAPI {
       testCoverage: data.testCoverage,
       screenshots: data.screenshots,
       notes: data.notes,
-      pointsEarned, // PCP Score earned for completing this bounty
+      pointsEarned, // Idiomark Score earned for completing this bounty
       status: 'pending',
       submittedAt: new Date(),
     };

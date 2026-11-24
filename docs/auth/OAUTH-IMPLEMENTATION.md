@@ -5,7 +5,7 @@
 
 ## Overview
 
-Implemented GitHub OAuth authentication for the PCP Protocol ecosystem, enabling ONE login across all services (Forum, Bounties, Hall of Fame, Enterprise, PCP Fun).
+Implemented GitHub OAuth authentication for the Idiomark ecosystem, enabling ONE login across all services (Forum, Bounties, Hall of Fame, Enterprise, Idiomark Fun).
 
 ## Architecture
 

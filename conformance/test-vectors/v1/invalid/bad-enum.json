@@ -1,12 +1,12 @@
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/invalid/bad-enum",
   "version": "1.0.0",
   "description": "Invalid: Invalid enum value for entity type",
   "category": "invalid",
   "input": {
-    "pcp": "1.0.0",
-    "id": "pcp_test_bad_enum",
+    "idiomark": "1.0.0",
+    "id": "idiomark_test_bad_enum",
     "created": "2026-01-01T00:00:00Z",
     "updated": "2026-01-01T00:00:00Z",
     "metadata": {

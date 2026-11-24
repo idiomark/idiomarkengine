@@ -1,7 +1,7 @@
 /**
- * PCP Storage - Core storage interfaces and types
+ * Idiomark Storage - Core storage interfaces and types
  *
- * Provides abstract storage layer for PCP files with support for:
+ * Provides abstract storage layer for Idiomark files with support for:
  * - Local filesystem storage
  * - AWS S3 cloud storage
  * - Cloudflare R2 storage
@@ -236,7 +236,7 @@ export interface PendingChange {
   type: 'create' | 'update' | 'delete'
 
   /**
-   * The PCP file to sync
+   * The Idiomark file to sync
    */
   file: IdiomarkFile
 
@@ -266,12 +266,12 @@ export interface SyncConflict {
   remoteVersion: StorageVersion
 
   /**
-   * Local PCP file
+   * Local Idiomark file
    */
   localFile: IdiomarkFile
 
   /**
-   * Remote PCP file
+   * Remote Idiomark file
    */
   remoteFile: IdiomarkFile
 
@@ -310,30 +310,30 @@ export interface StorageAdapter {
   // ========================================================================
 
   /**
-   * Read a PCP file by ID
+   * Read a Idiomark file by ID
    * @param id - File identifier
-   * @returns The PCP file or null if not found
+   * @returns The Idiomark file or null if not found
    */
   read(id: string): Promise<IdiomarkFile | null>
 
   /**
-   * Write/create a PCP file
-   * @param file - The PCP file to write
+   * Write/create a Idiomark file
+   * @param file - The Idiomark file to write
    * @returns Storage result with ID, version, ETag
    */
   write(file: IdiomarkFile): Promise<StorageResult>
 
   /**
-   * Delete a PCP file by ID
+   * Delete a Idiomark file by ID
    * @param id - File identifier
    * @returns true if deleted, false otherwise
    */
   delete(id: string): Promise<boolean>
 
   /**
-   * List PCP files with optional filtering
+   * List Idiomark files with optional filtering
    * @param options - List options (limit, offset, sort, filter)
-   * @returns Array of PCP files
+   * @returns Array of Idiomark files
    */
   list(options?: ListOptions): Promise<IdiomarkFile[]>
 

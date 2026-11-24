@@ -1,5 +1,5 @@
 /**
- * String Extensions for PCP SDK
+ * String Extensions for Idiomark SDK
  *
  * Utility extensions for string processing and validation
  */
@@ -76,10 +76,10 @@ public extension String {
             .lowercased()
     }
 
-    // MARK: - PCP Specific
+    // MARK: - Idiomark Specific
 
-    /// Escape string for PCP file format
-    var pcpEscaped: String {
+    /// Escape string for Idiomark file format
+    var idiomarkEscaped: String {
         var result = self
         result = result.replacingOccurrences(of: "\\", with: "\\\\")
         result = result.replacingOccurrences(of: "\"", with: "\\\"")
@@ -89,8 +89,8 @@ public extension String {
         return result
     }
 
-    /// Unescape string from PCP file format
-    var pcpUnescaped: String {
+    /// Unescape string from Idiomark file format
+    var idiomarkUnescaped: String {
         var result = self
         result = result.replacingOccurrences(of: "\\\\", with: "\\")
         result = result.replacingOccurrences(of: "\\\"", with: "\"")

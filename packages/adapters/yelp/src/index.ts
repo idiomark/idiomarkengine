@@ -1,5 +1,5 @@
 /**
- * Yelp Adapter for PCP
+ * Yelp Adapter for Idiomark
  *
  * Fetches reviews from Yelp via API
  */

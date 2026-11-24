@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-discord",
   "version": "1.0.0",
-  "description": "Discord adapter for PCP extraction",
+  "description": "Discord adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

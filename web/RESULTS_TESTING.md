@@ -1,12 +1,12 @@
 # Results Page Testing Guide
 
-The PCP results visualization page has been created at `app/results/[jobId]/page.tsx`.
+The Idiomark results visualization page has been created at `app/results/[jobId]/page.tsx`.
 
 ## Features
 
 ### Header Section
 - Success message with entity name
-- Download .pcp file button
+- Download .idiomark file button
 - Copy to clipboard button
 - Share link button
 
@@ -44,7 +44,7 @@ The PCP results visualization page has been created at `app/results/[jobId]/page
 - Profile ID
 - Sample size
 - Data sources
-- PCP version
+- Idiomark version
 
 ## Testing
 
@@ -72,13 +72,13 @@ import { jobStorage } from '@/lib/job-storage'
 const job = jobStorage.create({
   platforms: ['github', 'twitter'],
   sampleSize: 1000,
-  filename: 'profile.pcp'
+  filename: 'profile.idiomark'
 })
 
-// Later, mark as completed with a PCP file
+// Later, mark as completed with a Idiomark file
 jobStorage.update(job.id, {
   status: 'completed',
-  result: pcpFile
+  result: idiomarkFile
 })
 ```
 
@@ -105,7 +105,7 @@ The page expects the following response format from `/api/jobs/[jobId]`:
 ```typescript
 {
   status: 'processing' | 'completed' | 'failed',
-  result?: PCPFile,  // When completed
+  result?: IdiomarkFile,  // When completed
   error?: string,    // When failed
   platforms?: string[],
   sampleSize?: number,

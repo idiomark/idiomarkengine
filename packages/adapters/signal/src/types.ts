@@ -233,11 +233,11 @@ export interface SignalEditState {
 }
 
 // ============================================
-// Normalized Types for PCP
+// Normalized Types for Idiomark
 // ============================================
 
 /**
- * Normalized message content for PCP analysis
+ * Normalized message content for Idiomark analysis
  */
 export interface SignalMessage {
   id: string
@@ -268,7 +268,7 @@ export interface SignalMessage {
 }
 
 /**
- * Normalized conversation for PCP analysis
+ * Normalized conversation for Idiomark analysis
  */
 export interface SignalConversation {
   id: string
@@ -288,7 +288,7 @@ export interface SignalConversation {
 }
 
 /**
- * Normalized contact for PCP analysis
+ * Normalized contact for Idiomark analysis
  */
 export interface SignalContact {
   id: string

@@ -44,7 +44,7 @@ export default function BlogPage() {
       <main className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
         {/* Header with Logo */}
         <div className="mb-8 animate-entry">
-          {/* PCP Logo */}
+          {/* Idiomark Logo */}
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="relative">
               <div className="w-16 h-16 bg-primary/10 archive-border-thick flex items-center justify-center">
@@ -56,7 +56,7 @@ export default function BlogPage() {
             </div>
           </div>
           <h1 className="font-display text-4xl md:text-5xl font-light text-center mb-2">
-            Latest from <span className="text-primary italic">PCP Protocol</span>
+            Latest from <span className="text-primary italic">Idiomark</span>
           </h1>
         </div>
 
@@ -103,7 +103,7 @@ export default function BlogPage() {
             <span className="font-mono-display text-sm uppercase text-primary tracking-wider">Trending Topics</span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {['PCP Protocol', 'Adapters', 'Security', 'Bounties', 'Roadmap', 'Community'].map(tag => (
+            {['Idiomark', 'Adapters', 'Security', 'Bounties', 'Roadmap', 'Community'].map(tag => (
               <button
                 key={tag}
                 type="button"
@@ -252,7 +252,7 @@ export default function BlogPage() {
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="font-display text-3xl font-light mb-3">Stay Updated</h2>
             <p className="font-display text-lg text-muted-foreground mb-8 max-w-lg mx-auto">
-              Get the latest PCP Protocol news, announcements, and updates delivered to your inbox.
+              Get the latest Idiomark news, announcements, and updates delivered to your inbox.
             </p>
             <div className="flex gap-3 max-w-md mx-auto">
               <input
@@ -273,9 +273,9 @@ export default function BlogPage() {
         <div className="mt-16 pt-8">
           <div className="grid md:grid-cols-3 gap-8">
             <div>
-              <h3 className="font-display text-lg font-light mb-3">PCP Protocol News</h3>
+              <h3 className="font-display text-lg font-light mb-3">Idiomark News</h3>
               <p className="font-mono-display text-xs text-muted-foreground leading-relaxed">
-                Official news and updates from the PCP Protocol team. Covering product launches, features, community highlights, and technical developments.
+                Official news and updates from the Idiomark team. Covering product launches, features, community highlights, and technical developments.
               </p>
             </div>
             <div>
@@ -293,7 +293,7 @@ export default function BlogPage() {
           </div>
           <div className="mt-8 pt-8 border-t border-primary/20 text-center">
             <p className="font-mono-display text-xs text-muted-foreground">
-              PCP Protocol • News & Updates • Last updated February 2026
+              Idiomark • News & Updates • Last updated February 2026
             </p>
           </div>
         </div>

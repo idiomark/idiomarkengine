@@ -1,6 +1,6 @@
-# @pcp/adapter-flickr
+# @idiomark/adapter-flickr
 
-Flickr adapter for PCP extraction.
+Flickr adapter for Idiomark extraction.
 
 ## Features
 
@@ -23,7 +23,7 @@ Uses OAuth 1.0a with key.
 ## Usage
 
 ```typescript
-import { FlickrAdapter } from '@pcp/adapter-flickr'
+import { FlickrAdapter } from '@idiomark/adapter-flickr'
 
 const adapter = new FlickrAdapter({
   apiKey: 'your_api_key'

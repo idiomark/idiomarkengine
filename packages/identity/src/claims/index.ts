@@ -1,5 +1,5 @@
 /**
- * PCP Identity Claims System
+ * Idiomark Identity Claims System
  *
  * Create, issue, and manage identity claims with ZK proofs
  */
@@ -8,7 +8,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { sign, verify, generateKeyPair, generateDID } from '../crypto/keys.js'
 import {
   generatePlatformOwnershipProof,
-  generatePCPAuthorshipProof,
+  generateIdiomarkAuthorshipProof,
   generateVerifiedProof,
   verifyProof
 } from '../crypto/proofs.js'
@@ -19,8 +19,8 @@ import type {
   PlatformOwnershipData,
   PlatformVerifiedData,
   IdentityCreatedData,
-  PCPAuthorshipData,
-  PCPDelegationData,
+  IdiomarkAuthorshipData,
+  IdiomarkDelegationData,
   CredentialIssuedData
 } from '../types.js'
 
@@ -117,18 +117,18 @@ export class ClaimManager {
   }
 
   /**
-   * Issue PCP authorship claim
+   * Issue Idiomark authorship claim
    */
-  async issuePCPAuthorshipClaim(
+  async issueIdiomarkAuthorshipClaim(
     subject: string,
-    data: PCPAuthorshipData
+    data: IdiomarkAuthorshipData
   ): Promise<IdentityClaim> {
     // Generate ZK proof of authorship
-    const proof = await generatePCPAuthorshipProof(data, this.privateKey)
+    const proof = await generateIdiomarkAuthorshipProof(data, this.privateKey)
 
     // Create claim
     const claim = await this.createClaim(
-      'pcp:authorship',
+      'idiomark:authorship',
       subject,
       data,
       proof
@@ -138,15 +138,15 @@ export class ClaimManager {
   }
 
   /**
-   * Issue PCP delegation claim
+   * Issue Idiomark delegation claim
    */
-  async issuePCPDelegationClaim(
+  async issueIdiomarkDelegationClaim(
     subject: string,
-    data: PCPDelegationData
+    data: IdiomarkDelegationData
   ): Promise<IdentityClaim> {
     // Create claim
     const claim = await this.createClaim(
-      'pcp:delegation',
+      'idiomark:delegation',
       subject,
       data,
       {
@@ -303,7 +303,7 @@ export class ClaimBuilder {
   }
 
   /**
-   * Set subject (DID or PCP file ID)
+   * Set subject (DID or Idiomark file ID)
    */
   subject(subject: string): ClaimBuilder {
     this.claim.subject = subject

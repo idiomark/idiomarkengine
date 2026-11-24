@@ -1,6 +1,6 @@
-# PCP: Privacy-Preserving Contribution Proofs for Portable, Verifiable Reputation Credentials
+# Idiomark: Privacy-Preserving Contribution Proofs for Portable, Verifiable Reputation Credentials
 
-**Author**: PCP Protocol Team
+**Author**: Idiomark Team
 **Date**: February 2026
 **Category**: Cryptography / Privacy / Verifiable Credentials
 **Status**: Draft
@@ -9,7 +9,7 @@
 
 ## Abstract
 
-We present PCP (Portable Personality & Credential Protocol), a system for privacy-preserving contribution proofs that enables verifiable reputation credentials without revealing the underlying contributions. Our protocol allows individuals to prove "I contributed to project X" without revealing which specific contribution, using zero-knowledge proofs over Merkle trees of commitment hashes.
+We present Idiomark (Portable Personality & Credential Protocol), a system for privacy-preserving contribution proofs that enables verifiable reputation credentials without revealing the underlying contributions. Our protocol allows individuals to prove "I contributed to project X" without revealing which specific contribution, using zero-knowledge proofs over Merkle trees of commitment hashes.
 
 The resulting credentials are portable across platforms, interoperable with W3C Verifiable Credentials, and significantly reduce compliance burdens associated with traditional verification (HIPAA, SOC2, FedRAMP). We demonstrate applications across six domains: defense personnel verification, freelance contracting, DAO governance, employment verification, education credentialing, and medical licensing.
 
@@ -35,7 +35,7 @@ Traditional verification methods require data access by the verifier. This creat
 
 ### 1.2 Our Contribution
 
-We introduce **Privacy-Preserving Contribution Proofs (PCP)**—a cryptographic protocol enabling verification of contributions without revealing the contribution itself.
+We introduce **Privacy-Preserving Contribution Proofs (Idiomark)**—a cryptographic protocol enabling verification of contributions without revealing the contribution itself.
 
 **Key contributions**:
 
@@ -112,7 +112,7 @@ The **W3C Verifiable Credentials Data Model** [Sporny et al., 2022] standardizes
 │  (Individual)  │───→│  (Employer, Platform, etc.)   │
 └────────────────┘    └──────────────────────────────┘
          │                          │
-         │ Presents PCP + ZK proof  │ Verifies
+         │ Presents Idiomark + ZK proof  │ Verifies
 ```
 
 ### 4.2 Protocol Specification
@@ -137,7 +137,7 @@ The **W3C Verifiable Credentials Data Model** [Sporny et al., 2022] standardizes
 ```json
 {
   "@context": ["https://www.w3.org/2018/credentials/v1",
-               "https://pcp.foundation/contexts/v1"],
+               "https://idiomark.foundation/contexts/v1"],
   "type": ["VerifiableCredential", "ContributionCredential"],
   "issuer": "did:web:organization.com",
   "issuanceDate": "2026-02-21T12:00:00Z",
@@ -174,11 +174,11 @@ Verifier receives: `(acc, π)`
 ```jsonld
 {
   "@context": {
-    "ContributionCredential": "pcp:ContributionCredential",
-    "merkleRoot": "pcp:merkleRoot",
-    "zkProof": "pcp:zkProof",
-    "proofType": "pcp:proofType",
-    "proofValue": "pcp:proofValue"
+    "ContributionCredential": "idiomark:ContributionCredential",
+    "merkleRoot": "idiomark:merkleRoot",
+    "zkProof": "idiomark:zkProof",
+    "proofType": "idiomark:proofType",
+    "proofValue": "idiomark:proofValue"
   }
 }
 ```
@@ -191,14 +191,14 @@ Verifier receives: `(acc, π)`
 
 **Problem**: DISS verification reveals clearance timing (operational security), requires FedRAMP Moderate ($250K-$1M).
 
-**PCP Solution**:
+**Idiomark Solution**:
 
 1. DoD maintains Merkle trees of cleared personnel
 2. Roots published publicly
 3. Personnel prove "I have Secret clearance" via ZK proof
 4. No DISS access required
 
-| Requirement | Traditional | PCP-Based |
+| Requirement | Traditional | Idiomark-Based |
 |-------------|-------------|-----------|
 | CUI Access | Required | None |
 | FedRAMP Impact | Moderate (325 controls) | Low (50 controls) |
@@ -208,7 +208,7 @@ Verifier receives: `(acc, π)`
 
 **Problem**: Freelancers cannot show work without exposing clients.
 
-**PCP Solution**:
+**Idiomark Solution**:
 
 1. Platforms (Upwork) maintain Merkle trees of completed contracts
 2. Freelancers prove "I completed >= 5 React projects"
@@ -218,7 +218,7 @@ Verifier receives: `(acc, π)`
 
 **Problem**: Sybil attacks, plutocratic token voting.
 
-**PCP Solution**:
+**Idiomark Solution**:
 
 1. GitHub integration records contributions to Merkle tree
 2. Root published on-chain
@@ -229,7 +229,7 @@ Verifier receives: `(acc, π)`
 
 **Problem**: Background checks slow (2-10 days), expensive ($20-$100), privacy-invasive.
 
-**PCP Solution**:
+**Idiomark Solution**:
 
 1. Employers maintain Merkle trees of employees
 2. Prove "I worked at TechCorp >= 1 year"
@@ -239,7 +239,7 @@ Verifier receives: `(acc, π)`
 
 **Problem**: Degree verification slow, exposes GPA/class rank.
 
-**PCP Solution**:
+**Idiomark Solution**:
 
 1. Universities publish Merkle roots of graduates
 2. Prove "I hold BS in CS from MIT"
@@ -249,7 +249,7 @@ Verifier receives: `(acc, π)`
 
 **Problem**: 4-6 weeks, $500-$2000, HIPAA issues (PHI access).
 
-**PCP Solution**:
+**Idiomark Solution**:
 
 1. State boards publish Merkle roots of licensed physicians
 2. Verify "I have active medical license"
@@ -261,7 +261,7 @@ Verifier receives: `(acc, π)`
 
 ### 6.1 Regulatory Benefits
 
-| Framework | Traditional | PCP-Based |
+| Framework | Traditional | Idiomark-Based |
 |-----------|-------------|-----------|
 | **HIPAA** | Covered (PHI access) | NOT covered |
 | **SOC2** | 50+ controls | 10 controls |
@@ -276,13 +276,13 @@ Under **ESIGN Act** and **UETA**, electronic signatures are legally binding. Cas
 - _Specht v. Netscape_, 306 F.3d 17 (2d Cir. 2002): Digital signatures enforceable
 - _Cloud Corp. v. Hasbro_, 858 F. Supp. 2d 1266 (S.D. Fla. 2012): Clickwrap enforceable
 
-**PCP Implications**: PCP credentials with digital signatures are legally binding.
+**Idiomark Implications**: Idiomark credentials with digital signatures are legally binding.
 
 ### 6.3 Issuer Liability
 
 - _Randi W. v. LIJMC_, 2012: Hospital liable for negligent credential verification
 
-**PCP Mitigation**: Public Merkle roots provide audit trail, KYC procedures, terms of service.
+**Idiomark Mitigation**: Public Merkle roots provide audit trail, KYC procedures, terms of service.
 
 ### 6.4 Evidentiary Admissibility
 
@@ -291,7 +291,7 @@ Under **FRE 901** (authentication) and **FRE 702** (expert testimony):
 - _United States v. Jones_, 2007 WL 486936: Digital signatures admissible
 - _Lorraine v. Markel_, 241 F.R.D. 534: Digital evidence authenticated
 
-**PCP Analysis**: ZK proofs admissible with expert testimony on Bulletproofs and Merkle trees.
+**Idiomark Analysis**: ZK proofs admissible with expert testimony on Bulletproofs and Merkle trees.
 
 ---
 
@@ -300,7 +300,7 @@ Under **FRE 901** (authentication) and **FRE 702** (expert testimony):
 ### 7.1 Technology Stack
 
 ```
-Application:   PCP Wallet Web App
+Application:   Idiomark Wallet Web App
 Credential:     W3C VC Libraries (didvc-ts)
 Crypto:         Bulletproofs (bulletproof-js / Rust)
 Data:           Merkle Trees (merkletreejs)
@@ -360,7 +360,7 @@ Identity:       DIDs (did:key, did:web)
 
 ## 9. Conclusion
 
-We presented PCP, a protocol for privacy-preserving contribution proofs using zero-knowledge proofs over Merkle trees. Our system enables verifiable credentials without revealing underlying contributions, addressing the privacy-verification tradeoff across multiple domains.
+We presented Idiomark, a protocol for privacy-preserving contribution proofs using zero-knowledge proofs over Merkle trees. Our system enables verifiable credentials without revealing underlying contributions, addressing the privacy-verification tradeoff across multiple domains.
 
 **Key Takeaways**:
 
@@ -370,9 +370,9 @@ We presented PCP, a protocol for privacy-preserving contribution proofs using ze
 - **Economic**: 90%+ reduction in verification costs
 - **Social**: Privacy-preserving reputation protects all parties
 
-By composing with W3C Verifiable Credentials, PCP achieves interoperability with existing identity infrastructure while enabling novel privacy-preserving applications. The compliance benefits make PCP particularly valuable for regulated industries.
+By composing with W3C Verifiable Credentials, Idiomark achieves interoperability with existing identity infrastructure while enabling novel privacy-preserving applications. The compliance benefits make Idiomark particularly valuable for regulated industries.
 
-As privacy regulations expand globally and AI makes impersonation easier, systems like PCP that embody privacy-by-design will become essential infrastructure for the digital economy.
+As privacy regulations expand globally and AI makes impersonation easier, systems like Idiomark that embody privacy-by-design will become essential infrastructure for the digital economy.
 
 ---
 
@@ -430,4 +430,4 @@ As privacy regulations expand globally and AI makes impersonation easier, system
 
 ---
 
-© 2026 PCP Protocol Foundation. Licensed under MIT.
+© 2026 Idiomark Foundation. Licensed under MIT.

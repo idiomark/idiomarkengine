@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             Our Core Principle: You Own Your Data
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            PCP Protocol is an <strong>open source standard</strong> for digital personality portability.
+            Idiomark is an <strong>open source standard</strong> for digital personality portability.
             Unlike typical services, our goal is to help you <strong>extract and control your own data</strong> —
             not to collect, store, or monetize it.
           </p>
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
                 <h3 className="font-semibold mb-2">Temporary Processing Data</h3>
                 <p className="text-muted-foreground text-sm">
                   When you use our extraction tool, we temporarily receive your OAuth tokens and platform data.
-                  This data is <strong>processed in-memory</strong> and deleted immediately after your .pcp file is generated.
+                  This data is <strong>processed in-memory</strong> and deleted immediately after your .idiomark file is generated.
                   We do not store your personality profile.
                 </p>
               </div>
@@ -155,20 +155,20 @@ export default function PrivacyPage() {
             </div>
           </section>
 
-          {/* Section 4: Your .pcp File */}
+          {/* Section 4: Your .idiomark File */}
           <section>
             <h2 className="font-display text-2xl font-light mb-4">
-              Your .pcp File = Your Property
+              Your .idiomark File = Your Property
             </h2>
             <p className="text-muted-foreground mb-4">
-              The output of our extraction process is a <strong>.pcp file</strong> — a JSON document
+              The output of our extraction process is a <strong>.idiomark file</strong> — a JSON document
               containing your digital personality profile. This file:
             </p>
             <ul className="space-y-2 text-muted-foreground">
               <li>• Is downloaded to your device</li>
               <li>• Belongs to you exclusively</li>
               <li>• Can be deleted, modified, or shared at your discretion</li>
-              <li>• Works with any PCP-compatible tool (not just ours)</li>
+              <li>• Works with any Idiomark-compatible tool (not just ours)</li>
               <li>• Is never uploaded to our servers after generation</li>
             </ul>
           </section>
@@ -186,13 +186,13 @@ export default function PrivacyPage() {
 
             <p className="text-muted-foreground mb-6">
               If you don't want to trust our web service at all, you don't have to.
-              The PCP Protocol is open source. You can:
+              The Idiomark is open source. You can:
             </p>
 
             <div className="archive-border bg-card/30 p-6 space-y-4">
               <div>
                 <h3 className="font-mono-display text-sm text-primary mb-2">
-                  git clone https://github.com/pcp-protocol/pcp-protocol
+                  git clone https://github.com/idiomark/idiomarkengine
                 </h3>
                 <p className="text-muted-foreground text-sm">
                   Run the extraction pipeline locally on your own machine.
@@ -256,12 +256,12 @@ export default function PrivacyPage() {
               This project is open source. The best way to reach us is via GitHub:
             </p>
             <a
-              href="https://github.com/pcp-protocol/pcp-protocol/issues"
+              href="https://github.com/idiomark/idiomarkengine/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono-display text-sm text-primary hover:text-accent transition-colors"
             >
-              github.com/pcp-protocol/pcp-protocol/issues
+              github.com/idiomark/idiomarkengine/issues
             </a>
           </section>
         </div>

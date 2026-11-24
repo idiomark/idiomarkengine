@@ -1,5 +1,5 @@
 /**
- * PCP Sync Package - Unit Tests
+ * Idiomark Sync Package - Unit Tests
  *
  * Tests for sync orchestration, Merkle tree, protocol validation,
  * backpressure handler, and offline queue
@@ -355,7 +355,7 @@ describe('SyncProtocolValidator', () => {
     it('should validate valid subscribe event', () => {
       const event = {
         type: 'subscribe',
-        channels: ['pcp:file1', 'presence:user1'],
+        channels: ['idiomark:file1', 'presence:user1'],
         timestamp: Date.now()
       }
 

@@ -1,4 +1,4 @@
-name: PCP Certification Validation
+name: Idiomark Certification Validation
 
 on:
   pull_request:

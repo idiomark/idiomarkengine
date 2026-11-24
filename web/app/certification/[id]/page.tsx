@@ -60,14 +60,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   if (!entry) {
     return {
-      title: 'Certification Not Found | PCP Protocol',
+      title: 'Certification Not Found | Idiomark',
       description: 'This implementation is not certified or does not exist.'
     }
   }
 
   return {
-    title: `${entry.name} - PCP ${status === 'certified' ? 'Certified' : status} | PCP Protocol`,
-    description: `View certification details for ${entry.name}, a ${entry.certification.level}-level PCP Protocol implementation in ${entry.language}.`
+    title: `${entry.name} - Idiomark ${status === 'certified' ? 'Certified' : status} | Idiomark`,
+    description: `View certification details for ${entry.name}, a ${entry.certification.level}-level Idiomark implementation in ${entry.language}.`
   }
 }
 
@@ -89,7 +89,7 @@ const LEVEL_INFO = {
   },
   official: {
     name: 'Official',
-    description: 'Reference implementation maintained by the PCP Protocol core team with security review and breaking change guarantees.',
+    description: 'Reference implementation maintained by the Idiomark core team with security review and breaking change guarantees.',
     tests: '100% compliance'
   }
 }
@@ -132,14 +132,14 @@ export default async function CertificationVerificationPage({ params }: { params
                 )}
               </div>
               <p className="text-xl text-muted-foreground">
-                {entry.language} implementation of the PCP Protocol
+                {entry.language} implementation of the Idiomark
               </p>
             </div>
 
             <div className="flex-shrink-0">
               <img
                 src={`/api/badges/${entry.id}`}
-                alt={`PCP Certified ${entry.certification.level}`}
+                alt={`Idiomark Certified ${entry.certification.level}`}
                 className="h-14"
               />
             </div>
@@ -297,7 +297,7 @@ export default async function CertificationVerificationPage({ params }: { params
                   Add this to your README to display your certification:
                 </p>
                 <pre className="text-xs bg-muted p-3 rounded-lg overflow-x-auto">
-                  <code>{`[![PCP Certified](https://pcp.protocol/api/badges/${entry.id})](https://pcp.protocol/certification/${entry.id})`}</code>
+                  <code>{`[![Idiomark Certified](https://idiomark.protocol/api/badges/${entry.id})](https://idiomark.protocol/certification/${entry.id})`}</code>
                 </pre>
               </div>
 

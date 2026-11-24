@@ -3,7 +3,7 @@
 /**
  * Developer Hub Page (/dev)
  *
- * Minimal, refined developer hub for PCP Protocol.
+ * Minimal, refined developer hub for Idiomark.
  * Features: Hero, Activity Feed, Metrics, Contributor Spotlight.
  * Matches the "Digital Archaeology" aesthetic of the homepage.
  */
@@ -43,7 +43,7 @@ interface Metrics {
 
 interface ActivityItem {
   id: string
-  type: 'bounty_claimed' | 'pcp_created' | 'pep_proposed' | 'hall_of_fame' | 'forum_post'
+  type: 'bounty_claimed' | 'idiomark_created' | 'pep_proposed' | 'hall_of_fame' | 'forum_post'
   user: string
   title: string
   points: number
@@ -67,7 +67,7 @@ const fallbackMetrics: Metrics = {
 
 const fallbackActivity: ActivityItem[] = [
   { id: '1', type: 'bounty_claimed', user: 'devuser', title: 'Completed bounty #42 - Discord Adapter', points: 50, time: '5 min ago' },
-  { id: '2', type: 'pcp_created', user: 'alice', title: 'Created a .pcp profile from Twitter', points: 10, time: '12 min ago' },
+  { id: '2', type: 'idiomark_created', user: 'alice', title: 'Created a .idiomark profile from Twitter', points: 10, time: '12 min ago' },
   { id: '3', type: 'pep_proposed', user: 'bob', title: 'PEP-007: "Binary Format V2" proposed', points: 25, time: '1 hr ago' },
   { id: '4', type: 'hall_of_fame', user: 'charlie', title: 'Added to Hall of Fame', points: 100, time: '2 hrs ago' },
   { id: '5', type: 'forum_post', user: 'diana', title: '"Best practices for gaming profiles?"', points: 5, time: '3 hrs ago' },
@@ -135,7 +135,7 @@ export default function DevHubPage() {
   const getActivityIcon = (type: string) => {
     switch (type) {
       case 'bounty_claimed': return <Trophy className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
-      case 'pcp_created': return <Sparkles className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
+      case 'idiomark_created': return <Sparkles className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
       case 'pep_proposed': return <GitBranch className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
       case 'hall_of_fame': return <Star className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
       case 'forum_post': return <Activity className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
@@ -206,7 +206,7 @@ export default function DevHubPage() {
                 Start Learning
               </Link>
               <a
-                href="https://github.com/pcp-protocol"
+                href="https://github.com/idiomark/idiomarkengine"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 border border-border text-muted-foreground font-mono text-xs uppercase tracking-wider hover:border-primary/40 hover:text-foreground transition-colors"
@@ -348,19 +348,19 @@ export default function DevHubPage() {
               <h2 className="font-display text-2xl md:text-3xl font-light mb-2">
                 Start <span className="text-primary italic">building</span>
               </h2>
-              <p className="text-sm text-muted-foreground">Learn how to create, manage, and use PCP profiles</p>
+              <p className="text-sm text-muted-foreground">Learn how to create, manage, and use Idiomark profiles</p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-4">
               <LearnCard
-                title="Create Your First .pcp"
+                title="Create Your First .idiomark"
                 description="Generate your personality profile from social media."
                 duration="10 min"
-                href="/dev/learn/first-pcp"
+                href="/dev/learn/first-idiomark"
               />
               <LearnCard
                 title="Personality Dimensions"
-                description="Deep dive into the 5 core dimensions of a PCP profile."
+                description="Deep dive into the 5 core dimensions of a Idiomark profile."
                 duration="15 min"
                 href="/dev/learn/dimensions"
               />

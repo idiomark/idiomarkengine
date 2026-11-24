@@ -137,7 +137,7 @@ export function CertificationBadge({
         <div className="flex-1">
           <div className="flex items-center gap-2">
             <span className="text-lg">{config.badge}</span>
-            <span className="font-semibold">{implementationName || 'PCP Protocol'}</span>
+            <span className="font-semibold">{implementationName || 'Idiomark'}</span>
           </div>
           <div className="text-sm opacity-90">{config.label}</div>
           {version && <div className="text-xs opacity-70 mt-0.5">Version {version}</div>}
@@ -174,7 +174,7 @@ export async function getCertificationStatus(
 ): Promise<{ level: CertificationLevel; data?: any }> {
   try {
     const response = await fetch(
-      `https://pcp.protocol/api/certification/verify/${implementationId}`
+      `https://idiomark.protocol/api/certification/verify/${implementationId}`
     )
     if (response.ok) {
       const data = await response.json()

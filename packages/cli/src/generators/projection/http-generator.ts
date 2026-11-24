@@ -1,7 +1,7 @@
 /**
  * HTTP Server Projection Adapter Generator
  *
- * Generates a simple HTTP server that applies PCP personality
+ * Generates a simple HTTP server that applies Idiomark personality
  * to incoming requests (REST API with personality)
  */
 
@@ -33,7 +33,7 @@ function generateIndexFile(name: string, className: string, port: number): strin
   return `/**
  * ${className} HTTP Server
  *
- * Simple HTTP server that applies PCP personality to requests
+ * Simple HTTP server that applies Idiomark personality to requests
  */
 
 import { HTTPServerAdapter } from '@idiomark/projectors'
@@ -95,7 +95,7 @@ export async function start${className}Server(options: ${className}ServerOptions
 
 // CLI entry point
 if (require.main === module) {
-  const personalityPath = process.argv[2] || 'personality.pcp'
+  const personalityPath = process.argv[2] || 'personality.idiomark'
   start${className}Server({
     personality: personalityPath
   }).catch(console.error)
@@ -255,7 +255,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions, por
   return JSON.stringify({
     name: `@idiomark/projection-adapter-${name}`,
     version: '1.0.0',
-    description: options.description || `${name} HTTP projection adapter for PCP Protocol`,
+    description: options.description || `${name} HTTP projection adapter for Idiomark`,
     type: 'module',
     main: './dist/index.js',
     types: './dist/index.d.ts',
@@ -284,7 +284,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions, por
       typescript: '^5.7.3',
       vitest: '^3.0.7'
     },
-    pcp: {
+    idiomark: {
       type: 'http',
       port,
       status: 'experimental'
@@ -335,11 +335,11 @@ export default defineConfig({
 function generateReadme(name: string, className: string, port: number, description?: string): string {
   return `# @idiomark/projection-adapter-${name}
 
-${description || `${name} HTTP projection adapter for PCP Protocol`}
+${description || `${name} HTTP projection adapter for Idiomark`}
 
 ## Overview
 
-Simple HTTP server that applies a PCP personality to incoming requests. Perfect for quick testing and standalone personality services.
+Simple HTTP server that applies a Idiomark personality to incoming requests. Perfect for quick testing and standalone personality services.
 
 ## Features
 
@@ -364,7 +364,7 @@ npm run build
 ### Start Server
 
 \`\`\`bash
-npm start -- ./path/to/personality.pcp
+npm start -- ./path/to/personality.idiomark
 \`\`\`
 
 Server will start on http://localhost:${port}

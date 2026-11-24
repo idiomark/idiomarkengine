@@ -11,34 +11,34 @@ export interface InitOptions {
 }
 
 /**
- * Generate a unique ID for the PCP file
+ * Generate a unique ID for the Idiomark file
  */
 function generateId(name: string): string {
   const timestamp = Date.now().toString(36)
   const sanitized = name.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 20)
-  return `pcp_${sanitized}_${timestamp}`
+  return `idiomark_${sanitized}_${timestamp}`
 }
 
 /**
- * Create a minimal valid PCP v1.0.0 file
+ * Create a minimal valid Idiomark v1.0.0 file
  */
-function createMinimalPCP(name: string, entityType: 'human' | 'ai' | 'fictional'): IdiomarkFile {
+function createMinimalIdiomark(name: string, entityType: 'human' | 'ai' | 'fictional'): IdiomarkFile {
   const now = new Date().toISOString()
   const id = generateId(name)
 
-  // Map CLI entity types to PCP metadata types
-  // PCP supports: human, brand, bot, fictional
-  const pcpEntityType = entityType === 'ai' ? 'bot' : entityType
+  // Map CLI entity types to Idiomark metadata types
+  // Idiomark supports: human, brand, bot, fictional
+  const idiomarkEntityType = entityType === 'ai' ? 'bot' : entityType
 
   return {
-    pcp: '1.0.0',
+    idiomark: '1.0.0',
     id,
     created: now,
     updated: now,
     metadata: {
       entity: {
         name,
-        type: pcpEntityType as 'human' | 'brand' | 'bot' | 'fictional',
+        type: idiomarkEntityType as 'human' | 'brand' | 'bot' | 'fictional',
         sources: []
       },
       extraction: {
@@ -107,7 +107,7 @@ function sanitizeFilename(name: string): string {
 }
 
 export async function init(options: InitOptions = {}) {
-  console.log(chalk.cyan('\n✓ PCP Init - Create a new PCP file\n'))
+  console.log(chalk.cyan('\n✓ Idiomark Init - Create a new Idiomark file\n'))
 
   try {
     // Prompt for entity name
@@ -150,7 +150,7 @@ export async function init(options: InitOptions = {}) {
 
     // Generate default filename
     const sanitizedName = sanitizeFilename(nameAnswer.name)
-    const defaultFilename = `${sanitizedName}.pcp`
+    const defaultFilename = `${sanitizedName}.idiomark`
 
     // Prompt for output filename
     const outputAnswer = await inquirer.prompt<{
@@ -165,8 +165,8 @@ export async function init(options: InitOptions = {}) {
           if (!input || input.trim().length === 0) {
             return 'Output filename is required'
           }
-          if (!input.endsWith('.pcp')) {
-            return 'Filename must end with .pcp'
+          if (!input.endsWith('.idiomark')) {
+            return 'Filename must end with .idiomark'
           }
           return true
         }
@@ -194,26 +194,26 @@ export async function init(options: InitOptions = {}) {
       }
     }
 
-    // Create the PCP file
-    const pcpFile = createMinimalPCP(nameAnswer.name.trim(), typeAnswer.type)
+    // Create the Idiomark file
+    const idiomarkFile = createMinimalIdiomark(nameAnswer.name.trim(), typeAnswer.type)
 
     // Write the file
-    writeFileSync(outputPath, JSON.stringify(pcpFile, null, 2), 'utf-8')
+    writeFileSync(outputPath, JSON.stringify(idiomarkFile, null, 2), 'utf-8')
 
     // Success message
-    console.log(chalk.green('\n✅ PCP file created successfully!\n'))
+    console.log(chalk.green('\n✅ Idiomark file created successfully!\n'))
     console.log(chalk.cyan('📄 File Details:'))
     console.log(chalk.gray('─'.repeat(40)))
     console.log(`  ${chalk.white('Path:')}             ${chalk.cyan(outputPath)}`)
     console.log(`  ${chalk.white('Entity Name:')}      ${chalk.cyan(nameAnswer.name)}`)
     console.log(`  ${chalk.white('Entity Type:')}      ${chalk.cyan(typeAnswer.type)}`)
-    console.log(`  ${chalk.white('ID:')}               ${chalk.gray(pcpFile.id)}`)
-    console.log(`  ${chalk.white('Version:')}          ${chalk.gray(pcpFile.pcp)}`)
+    console.log(`  ${chalk.white('ID:')}               ${chalk.gray(idiomarkFile.id)}`)
+    console.log(`  ${chalk.white('Version:')}          ${chalk.gray(idiomarkFile.idiomark)}`)
     console.log(chalk.gray('─'.repeat(40)))
     console.log(chalk.gray('\n💡 Next steps:'))
     console.log(chalk.gray('   • Edit the file to add personality data'))
-    console.log(chalk.gray('   • Run "pcp validate" to check the file structure'))
-    console.log(chalk.gray('   • Run "pcp info" to view file details\n'))
+    console.log(chalk.gray('   • Run "idiomark validate" to check the file structure'))
+    console.log(chalk.gray('   • Run "idiomark info" to view file details\n'))
 
   } catch (error) {
     if ((error as any).name === 'ExitPromptError') {

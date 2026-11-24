@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-fortnite",
   "version": "1.0.0",
-  "description": "Fortnite adapter for PCP - extracts personality from player stats and matches",
+  "description": "Fortnite adapter for Idiomark - extracts personality from player stats and matches",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -30,7 +30,7 @@
     "eslint": "^9.18.0"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "adapter",
     "fortnite",
     "epic games",
@@ -38,11 +38,11 @@
     "personality",
     "extraction"
   ],
-  "author": "PCP Team",
+  "author": "Idiomark Team",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+    "url": "https://github.com/idiomark/idiomarkengine.git",
     "directory": "packages/adapters/fortnite"
   }
 }

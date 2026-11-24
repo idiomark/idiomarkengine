@@ -1,7 +1,7 @@
 /**
- * PCP Versioning Types
+ * Idiomark Versioning Types
  *
- * Git-based version control for PCP files
+ * Git-based version control for Idiomark files
  */
 
 import { z } from 'zod'
@@ -59,8 +59,8 @@ export interface Commit {
   /** Parent commit hashes */
   parents: string[]
 
-  /** PCP file state at this commit */
-  file: PCPFileState
+  /** Idiomark file state at this commit */
+  file: IdiomarkFileState
 
   /** Branch names pointing to this commit */
   branches: string[]
@@ -84,14 +84,14 @@ export interface CommitAuthor {
 }
 
 /**
- * PCP file state at a commit
+ * Idiomark file state at a commit
  */
-export interface PCPFileState {
+export interface IdiomarkFileState {
   /** File ID */
   id: string
 
   /** File content (optional for large files) */
-  content?: PCPFileContent
+  content?: IdiomarkFileContent
 
   /** Content hash for verification (optional when state is a summary, e.g. history listings) */
   contentHash?: string
@@ -107,11 +107,11 @@ export interface PCPFileState {
 }
 
 /**
- * PCP file content
+ * Idiomark file content
  */
-export interface PCPFileContent {
-  /** PCP protocol version */
-  pcp: string
+export interface IdiomarkFileContent {
+  /** Idiomark protocol version */
+  idiomark: string
 
   /** Creation timestamp */
   created: string
@@ -259,10 +259,10 @@ export interface FileChange {
   path: string
 
   /** Old content (for modifications/deletions) */
-  oldContent?: PCPFileContent
+  oldContent?: IdiomarkFileContent
 
   /** New content (for additions/modifications) */
-  newContent?: PCPFileContent
+  newContent?: IdiomarkFileContent
 
   /** Unified diff */
   unifiedDiff?: string
@@ -359,7 +359,7 @@ export interface RollbackSnapshot {
   createdBy: string
 
   /** File content at snapshot */
-  content: PCPFileContent
+  content: IdiomarkFileContent
 }
 
 /**

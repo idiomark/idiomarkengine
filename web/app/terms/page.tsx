@@ -27,7 +27,7 @@ export default function TermsPage() {
             Open Source, Open Standards
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            PCP Protocol is an <strong>open source project</strong> released under the MIT License.
+            Idiomark is an <strong>open source project</strong> released under the MIT License.
             These terms govern your use of our <strong>web service</strong> (this website).
             The protocol itself is free to use, modify, and distribute.
           </p>
@@ -63,7 +63,7 @@ export default function TermsPage() {
                   THE PROTOCOL
                 </h3>
                 <p className="text-muted-foreground text-sm mb-3">
-                  The PCP specification and code are licensed under the MIT License:
+                  The Idiomark specification and code are licensed under the MIT License:
                 </p>
                 <ul className="space-y-2 text-xs text-muted-foreground font-mono-display">
                   <li>✓ Free to use</li>
@@ -103,8 +103,8 @@ export default function TermsPage() {
             <ul className="space-y-2 text-muted-foreground">
               <li>• Extract your own digital personality data</li>
               <li>• Connect your own social accounts via OAuth</li>
-              <li>• Generate .pcp files for personal use</li>
-              <li>• View and download your .pcp files</li>
+              <li>• Generate .idiomark files for personal use</li>
+              <li>• View and download your .idiomark files</li>
               <li>• Self-host the protocol code (MIT License)</li>
             </ul>
           </section>
@@ -129,7 +129,7 @@ export default function TermsPage() {
                 "Attempt to extract other users' data (the design prevents this)",
                 "Reverse engineer our OAuth implementation for malicious purposes",
                 "Overwhelm our servers with automated requests (DDoS attacks)",
-                "Use extracted .pcp files to impersonate or harass others",
+                "Use extracted .idiomark files to impersonate or harass others",
                 "Violate any applicable laws or platform terms of service",
                 "Bypass rate limits or security measures"
               ].map((item, i) => (
@@ -152,16 +152,16 @@ export default function TermsPage() {
                 <h3 className="font-semibold mb-2">Your Data</h3>
                 <p className="text-muted-foreground text-sm">
                   You retain full ownership of all data extracted from your connected accounts.
-                  Your .pcp file is your property. We claim no ownership over your personality profile.
+                  Your .idiomark file is your property. We claim no ownership over your personality profile.
                 </p>
               </div>
 
               <div>
                 <h3 className="font-semibold mb-2">Your Responsibility</h3>
                 <p className="text-muted-foreground text-sm">
-                  You are responsible for how you use your .pcp file. Sharing it with AI services,
+                  You are responsible for how you use your .idiomark file. Sharing it with AI services,
                   posting it publicly, or using it for authentication are your choices. We are not
-                  responsible for how third parties handle your .pcp data.
+                  responsible for how third parties handle your .idiomark data.
                 </p>
               </div>
 
@@ -188,7 +188,7 @@ export default function TermsPage() {
               </p>
               <ul className="space-y-2 text-muted-foreground text-sm">
                 <li>• No warranty of uninterrupted or error-free operation</li>
-                <li>• No warranty that .pcp files will work with all AI services</li>
+                <li>• No warranty that .idiomark files will work with all AI services</li>
                 <li>• No warranty regarding data accuracy or completeness</li>
                 <li>• No warranty regarding security or privacy</li>
                 <li>• No warranty that the service will meet your requirements</li>
@@ -205,14 +205,14 @@ export default function TermsPage() {
               7. Liability Limitation
             </h2>
             <p className="text-muted-foreground mb-4">
-              To the maximum extent permitted by law, PCP Protocol and its contributors shall not be
+              To the maximum extent permitted by law, Idiomark and its contributors shall not be
               liable for:
             </p>
             <ul className="space-y-2 text-muted-foreground text-sm">
               <li>• Any indirect, incidental, special, or consequential damages</li>
               <li>• Loss of data, profits, or business opportunities</li>
               <li>• Data breaches from connected third-party platforms</li>
-              <li>• Misuse of your .pcp files by third parties</li>
+              <li>• Misuse of your .idiomark files by third parties</li>
               <li>• Platform account suspensions due to OAuth usage</li>
             </ul>
             <p className="text-muted-foreground mt-4 text-sm">
@@ -236,7 +236,7 @@ export default function TermsPage() {
             </ul>
             <p className="text-muted-foreground mt-4 text-sm">
               <strong>Remember:</strong> The protocol is open source. If we shut down this web service,
-              you can still self-host and generate .pcp files independently.
+              you can still self-host and generate .idiomark files independently.
             </p>
           </section>
 
@@ -246,7 +246,7 @@ export default function TermsPage() {
               9. Copyright & DMCA
             </h2>
             <p className="text-muted-foreground mb-4">
-              The PCP Protocol code and documentation are copyright © 2025-2026 PCP Protocol
+              The Idiomark code and documentation are copyright © 2025-2026 Idiomark
               contributors, licensed under MIT.
             </p>
             <p className="text-muted-foreground mb-4">
@@ -296,7 +296,7 @@ export default function TermsPage() {
 
             <div className="archive-border bg-card/30 p-6">
               <p className="text-muted-foreground text-sm mb-4">
-                The PCP Protocol codebase is licensed under the MIT License, which means:
+                The Idiomark codebase is licensed under the MIT License, which means:
               </p>
               <div className="bg-background p-4 rounded font-mono-display text-xs text-muted-foreground overflow-x-auto">
                 <pre>{`Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -310,12 +310,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND...`}</pre>
               <p className="text-muted-foreground text-sm mt-4">
                 Full license:{" "}
                 <a
-                  href="https://github.com/pcp-protocol/pcp-protocol/blob/main/LICENSE"
+                  href="https://github.com/idiomark/idiomarkengine/blob/main/LICENSE"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline"
                 >
-                  github.com/pcp-protocol/pcp-protocol/LICENSE
+                  github.com/idiomark/idiomarkengine/LICENSE
                 </a>
               </p>
             </div>
@@ -330,12 +330,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND...`}</pre>
               For non-urgent questions, please open an issue on GitHub:
             </p>
             <a
-              href="https://github.com/pcp-protocol/pcp-protocol/issues"
+              href="https://github.com/idiomark/idiomarkengine/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono-display text-sm text-primary hover:text-accent transition-colors"
             >
-              github.com/pcp-protocol/pcp-protocol/issues
+              github.com/idiomark/idiomarkengine/issues
             </a>
           </section>
         </div>

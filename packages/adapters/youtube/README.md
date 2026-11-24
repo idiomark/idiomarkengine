@@ -1,6 +1,6 @@
-# @pcp/adapter-youtube
+# @idiomark/adapter-youtube
 
-YouTube adapter for PCP (Personality Compression Protocol). Extracts user personality data from YouTube including videos, comments, descriptions, and channel info.
+YouTube adapter for Idiomark (Personality Compression Protocol). Extracts user personality data from YouTube including videos, comments, descriptions, and channel info.
 
 ## Features
 
@@ -14,7 +14,7 @@ YouTube adapter for PCP (Personality Compression Protocol). Extracts user person
 Uses API Key authentication.
 
 ```typescript
-import { YouTubeAdapter } from '@pcp/adapter-youtube'
+import { YouTubeAdapter } from '@idiomark/adapter-youtube'
 
 const adapter = new YouTubeAdapter({
   apiKey: 'your_api_key',

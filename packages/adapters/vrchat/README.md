@@ -1,6 +1,6 @@
 # VRChat Adapter
 
-PCP adapter for extracting personality data from VRChat user profiles, worlds, and social interactions.
+Idiomark adapter for extracting personality data from VRChat user profiles, worlds, and social interactions.
 
 ## Features
 
@@ -14,13 +14,13 @@ PCP adapter for extracting personality data from VRChat user profiles, worlds, a
 ## Installation
 
 ```bash
-npm install @pcp/adapter-vrchat
+npm install @idiomark/adapter-vrchat
 ```
 
 ## Usage
 
 ```typescript
-import { createVRChatAdapter, fetchVRChatUser } from '@pcp/adapter-vrchat'
+import { createVRChatAdapter, fetchVRChatUser } from '@idiomark/adapter-vrchat'
 
 // Basic usage
 const adapter = createVRChatAdapter(process.env.VRCHAT_AUTH_TOKEN)
@@ -40,10 +40,10 @@ console.log(output.personalitySignals)
 
 ```bash
 # Extract from VRChat profile
-pcp extract --vrchat --auth-token xxx -o personality.json
+idiomark extract --vrchat --auth-token xxx -o personality.json
 
 # With options
-pcp extract --vrchat \
+idiomark extract --vrchat \
   --auth-token xxx \
   --include-worlds \
   --include-friends \

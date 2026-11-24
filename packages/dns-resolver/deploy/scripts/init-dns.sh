@@ -5,9 +5,9 @@ set -e
 
 PDNS_API_URL="${PDNS_API_URL:-http://localhost:8081}"
 PDNS_API_KEY="${PDNS_API_KEY:-changeme}"
-DOMAIN="${DNS_DOMAIN:-pcp.cloud}"
+DOMAIN="${DNS_DOMAIN:-idiomark.cloud}"
 
-echo "🔧 Initializing PCP DNS records..."
+echo "🔧 Initializing Idiomark DNS records..."
 echo "   API: $PDNS_API_URL"
 echo "   Domain: $DOMAIN"
 echo ""
@@ -57,22 +57,22 @@ add_record "@" "NS" "ns2.$DOMAIN."
 add_record "ns1" "A" "127.0.0.1"
 add_record "ns2" "A" "127.0.0.1"
 
-# Add PCP TXT records
+# Add Idiomark TXT records
 echo ""
-echo "📝 Adding PCP TXT records..."
+echo "📝 Adding Idiomark TXT records..."
 
-add_record "_pcp._tcp.usr_abc123" "TXT" \
-  '"v=pcp1;id=did:pcp:usr_abc123;s3=http://minio:9000/pcp-cloud/usr_abc123_v7.pcp;ipfs=bafybeihdwdcefgh;consent=http://orchestrator:3001/consent/usr_abc123;ver=v7;sig=a7f3c8b2"'
+add_record "_idiomark._tcp.usr_abc123" "TXT" \
+  '"v=idiomark1;id=did:idiomark:usr_abc123;s3=http://minio:9000/idiomark-cloud/usr_abc123_v7.idiomark;ipfs=bafybeihdwdcefgh;consent=http://orchestrator:3001/consent/usr_abc123;ver=v7;sig=a7f3c8b2"'
 
-add_record "_pcp._tcp.jane_developer" "TXT" \
-  '"v=pcp1;id=did:pcp:jane_developer;s3=http://minio:9000/pcp-cloud/jane_developer_v3.pcp;consent=http://orchestrator:3001/consent/jane_developer;ver=v3;sig=xyz123"'
+add_record "_idiomark._tcp.jane_developer" "TXT" \
+  '"v=idiomark1;id=did:idiomark:jane_developer;s3=http://minio:9000/idiomark-cloud/jane_developer_v3.idiomark;consent=http://orchestrator:3001/consent/jane_developer;ver=v3;sig=xyz123"'
 
-add_record "_pcp._tcp.test_user" "TXT" \
-  '"v=pcp1;id=did:pcp:test_user;s3=http://minio:9000/pcp-cloud/test_user_v1.pcp;consent=http://orchestrator:3001/consent/test_user;ver=v1;sig=testsig"'
+add_record "_idiomark._tcp.test_user" "TXT" \
+  '"v=idiomark1;id=did:idiomark:test_user;s3=http://minio:9000/idiomark-cloud/test_user_v1.idiomark;consent=http://orchestrator:3001/consent/test_user;ver=v1;sig=testsig"'
 
 echo ""
 echo "✅ DNS initialization complete!"
 echo ""
 echo "🔍 Test with:"
-echo "   dig @localhost _pcp._tcp.usr_abc123.$DOMAIN TXT"
+echo "   dig @localhost _idiomark._tcp.usr_abc123.$DOMAIN TXT"
 echo ""

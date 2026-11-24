@@ -1,8 +1,8 @@
 /**
- * VRChat Adapter for PCP
+ * VRChat Adapter for Idiomark
  *
  * Fetches user data, chat history, and activity from VRChat API
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -320,7 +320,7 @@ export class VRChatAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize to PCP format
+   * Normalize to Idiomark format
    */
   normalize(raw: RawContent): NormalizedContent {
     const item = raw as any
@@ -410,7 +410,7 @@ export class VRChatAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: VRChatFetchOptions = {}): Promise<VRChatAdapterOutput> {
     const content = await this.fetchData(options)

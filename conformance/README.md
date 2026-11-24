@@ -1,10 +1,10 @@
-# PCP Conformance Test Suite
+# Idiomark Conformance Test Suite
 
-Validate that your PCP implementation conforms to the protocol specification.
+Validate that your Idiomark implementation conforms to the protocol specification.
 
 ## Overview
 
-This directory contains test vectors and runners for validating PCP Protocol implementations. Use these to ensure your client correctly parses and validates PCP files.
+This directory contains test vectors and runners for validating Idiomark implementations. Use these to ensure your client correctly parses and validates Idiomark files.
 
 ## Quick Start
 
@@ -17,7 +17,7 @@ pnpm install
 pnpm test
 
 # Validate a single file
-pnpx pcp-conformance validate path/to/file.pcp
+pnpx idiomark-conformance validate path/to/file.idiomark
 ```
 
 ## Directory Structure
@@ -26,7 +26,7 @@ pnpx pcp-conformance validate path/to/file.pcp
 conformance/
 ├── test-vectors/           # Test input/output pairs
 │   ├── v1/                 # V1 test vectors
-│   │   ├── minimal.json    # Minimal valid PCP
+│   │   ├── minimal.json    # Minimal valid Idiomark
 │   │   ├── complete.json   # All fields populated
 │   │   ├── edge-cases/     # Boundary conditions
 │   │   └── invalid/        # Expected validation failures
@@ -42,12 +42,12 @@ Each test vector is a JSON file with:
 
 ```json
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/minimal",
   "version": "1.0.0",
   "description": "Description of this test",
   "category": "valid | invalid | edge-case",
-  "input": { ... },          // The PCP content to test
+  "input": { ... },          // The Idiomark content to test
   "expected": {
     "valid": true,           // Should validation pass?
     "errors": [ ... ],       // Expected errors (if invalid)
@@ -70,10 +70,10 @@ Running the conformance suite is required for certification:
 
 ```bash
 # Run full suite
-pcp-conformance run
+idiomark-conformance run
 
 # Generate certification report
-pcp-conformance report --format json > results.json
+idiomark-conformance report --format json > results.json
 ```
 
 Pass rates required for certification:
@@ -88,7 +88,7 @@ Pass rates required for certification:
 
 To implement a conformance runner in your language:
 
-1. **Load schemas** from `spec/v1/pcp.schema.json`
+1. **Load schemas** from `spec/v1/idiomark.schema.json`
 2. **Load test vectors** from `conformance/test-vectors/`
 3. **Validate** each vector against the schema
 4. **Compare** results with expected outcomes
@@ -98,7 +98,7 @@ To implement a conformance runner in your language:
 
 ```typescript
 interface ConformanceRunner {
-  // Validate a single PCP file
+  // Validate a single Idiomark file
   validate(content: string): Promise<ValidationResult>
 
   // Run full conformance suite

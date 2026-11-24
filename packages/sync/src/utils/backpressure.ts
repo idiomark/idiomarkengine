@@ -1,5 +1,5 @@
 /**
- * PCP Sync - Backpressure Handler
+ * Idiomark Sync - Backpressure Handler
  *
  * Flow control for WebSocket sync messages
  */

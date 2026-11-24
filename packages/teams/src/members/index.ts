@@ -1,5 +1,5 @@
 /**
- * PCP Teams - Member Management
+ * Idiomark Teams - Member Management
  *
  * Add, remove, and manage team members
  */

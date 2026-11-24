@@ -125,35 +125,35 @@ async function validatePackageJson(
       })
     }
 
-    // Check pcp metadata
-    if (!packageJson.pcp) {
+    // Check idiomark metadata
+    if (!packageJson.idiomark) {
       errors.push({
-        field: 'package.json:pcp',
-        message: 'Missing pcp metadata in package.json',
-        code: 'MISSING_PCP_METADATA'
+        field: 'package.json:idiomark',
+        message: 'Missing idiomark metadata in package.json',
+        code: 'MISSING_IDIOMARK_METADATA'
       })
     } else {
-      if (!packageJson.pcp.type) {
+      if (!packageJson.idiomark.type) {
         errors.push({
-          field: 'package.json:pcp.type',
-          message: 'Missing pcp.type (should be rest, graphql, scrape, rss, email, or forum)',
+          field: 'package.json:idiomark.type',
+          message: 'Missing idiomark.type (should be rest, graphql, scrape, rss, email, or forum)',
           code: 'MISSING_ADAPTER_TYPE'
         })
       }
 
       const validTypes = ['rest', 'graphql', 'scrape', 'rss', 'email', 'forum']
-      if (packageJson.pcp.type && !validTypes.includes(packageJson.pcp.type)) {
+      if (packageJson.idiomark.type && !validTypes.includes(packageJson.idiomark.type)) {
         errors.push({
-          field: 'package.json:pcp.type',
+          field: 'package.json:idiomark.type',
           message: `Invalid adapter type. Must be one of: ${validTypes.join(', ')}`,
           code: 'INVALID_ADAPTER_TYPE'
         })
       }
 
       const validAuth = ['oauth2', 'bearer', 'apikey', 'none']
-      if (packageJson.pcp.auth && !validAuth.includes(packageJson.pcp.auth)) {
+      if (packageJson.idiomark.auth && !validAuth.includes(packageJson.idiomark.auth)) {
         errors.push({
-          field: 'package.json:pcp.auth',
+          field: 'package.json:idiomark.auth',
           message: `Invalid auth type. Must be one of: ${validAuth.join(', ')}`,
           code: 'INVALID_AUTH_TYPE'
         })

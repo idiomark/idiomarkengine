@@ -6,7 +6,7 @@
  * - Playful roast
  * - Fun facts
  *
- * This is the "Fun" in PCP-Fun. It takes real personality analysis
+ * This is the "Fun" in Idiomark-Fun. It takes real personality analysis
  * and makes it shareable and entertaining.
  */
 

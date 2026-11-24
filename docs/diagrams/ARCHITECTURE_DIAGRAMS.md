@@ -1,6 +1,6 @@
-# PCP Protocol - Complete Architecture Diagrams
+# Idiomark - Complete Architecture Diagrams
 
-Complete visual representation of the PCP Protocol repository architecture and component connections.
+Complete visual representation of the Idiomark repository architecture and component connections.
 
 ---
 
@@ -8,7 +8,7 @@ Complete visual representation of the PCP Protocol repository architecture and c
 
 ```mermaid
 graph TB
-    subgraph Root["pcp-protocol/"]
+    subgraph Root["idiomark/"]
         subgraph Web["web/ (Next.js Frontend)"]
             WApp["app/"]
             WComp["components/"]
@@ -90,9 +90,9 @@ graph TB
         end
 
         subgraph PEPs["Protocol Extension Projects"]
-            Fun["/fun (PCP-Fun)"]
-            PCPD["/pcpd (PCPD)"]
-            PCPH["/pcph (Future)"]
+            Fun["/fun (Idiomark-Fun)"]
+            IdiomarkD["/idiomarkd (IdiomarkD)"]
+            IdiomarkH["/idiomarkh (Future)"]
         end
 
         subgraph Community["Community"]
@@ -133,7 +133,7 @@ graph TB
         Nav["navigation.tsx"]
         Footer["footer.tsx"]
         FunComp["fun/"]
-        PCPDComp["pcpd/"]
+        IdiomarkDComp["idiomarkd/"]
     end
 
     Home --> Nav
@@ -457,7 +457,7 @@ sequenceDiagram
     Core-->>SDK: Raw data
 
     SDK->>Core: Analyzer.analyze()
-    Core-->>SDK: PCP Profile
+    Core-->>SDK: Idiomark Profile
 
     Web->>API: POST /profile
     API->>DB: Store encrypted profile
@@ -579,7 +579,7 @@ mindmap
       Spiciness Ratings
       Quotes
       Roasts
-    Value to PCP Fun
+    Value to Idiomark Fun
       Hook: Delightful Selection
       Sinker: Behavioral Data
       Shareability: Viral Content
@@ -600,7 +600,7 @@ mindmap
 
 ```mermaid
 graph TB
-    Root["pcp-protocol/"]
+    Root["idiomark/"]
 
     subgraph Config["Configuration"]
         PNPM["pnpm-workspace.yaml"]
@@ -663,4 +663,4 @@ graph TB
 
 ---
 
-*Generated for PCP Protocol repository architecture visualization*
+*Generated for Idiomark repository architecture visualization*

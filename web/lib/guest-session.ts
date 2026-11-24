@@ -23,7 +23,7 @@ export interface GuestSession {
   /** Ephemeral signing keys - unique per session */
   ephemeralKeys: EphemeralKeys
   createdAt: string
-  pcpData?: any
+  idiomarkData?: any
   results?: any
   uploadedFileName?: string
   funData?: any

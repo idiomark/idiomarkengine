@@ -1,5 +1,5 @@
 /**
- * PCP Protocol - ZK Proof Engine Types
+ * Idiomark - ZK Proof Engine Types
  *
  * Type definitions for zero-knowledge proof system
  *

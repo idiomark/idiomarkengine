@@ -2,11 +2,11 @@
  * DEPRECATED: This page is deprecated and no longer linked from navigation.
  *
  * The playground functionality has been split into:
- * - /fun - PCP-Fun (personality extraction and play)
- * - /pcpd - PCPD (code personality analysis)
- * - /train - Chat-based PCP creation
- * - /extract - Data extraction for PCP
- * - /validate - PCP validation
+ * - /fun - Idiomark-Fun (personality extraction and play)
+ * - /idiomarkd - IdiomarkD (code personality analysis)
+ * - /train - Chat-based Idiomark creation
+ * - /extract - Data extraction for Idiomark
+ * - /validate - Idiomark validation
  *
  * This file remains for backwards compatibility but should not be used.
  * See ARCHITECTURE.md for details on the PEP structure.
@@ -18,7 +18,7 @@ import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { PCPUploader, SavePrompt } from '@/components/playground'
+import { IdiomarkUploader, SavePrompt } from '@/components/playground'
 import { getGuestSession, createGuestSession } from '@/lib/guest-session'
 import { Archive, Sparkles, Github, Upload } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -47,7 +47,7 @@ const GithubGenerator = dynamic(() => import('@/components/playground/github-gen
 
 export default function PlaygroundPage() {
   const router = useRouter()
-  const [pcpData, setPcpData] = useState<any>(null)
+  const [idiomarkData, setIdiomarkData] = useState<any>(null)
   const [mounted, setMounted] = useState(false)
   const [inputMode, setInputMode] = useState<'upload' | 'generate'>('upload')
 
@@ -58,24 +58,24 @@ export default function PlaygroundPage() {
       const session = getGuestSession()
       if (!session) {
         await createGuestSession()
-      } else if (session.pcpData) {
+      } else if (session.idiomarkData) {
         // Restore session data
-        setPcpData(session.pcpData)
+        setIdiomarkData(session.idiomarkData)
       }
     }
     init()
   }, [])
 
   const handleFileLoaded = (data: any, fileName: string) => {
-    setPcpData(data)
+    setIdiomarkData(data)
   }
 
   const handleGeneratedData = (data: any) => {
-    setPcpData(data)
+    setIdiomarkData(data)
   }
 
   const handleError = (error: string) => {
-    console.error('PCP load error:', error)
+    console.error('Idiomark load error:', error)
     // Could add toast notification here
   }
 
@@ -100,7 +100,7 @@ export default function PlaygroundPage() {
           </h1>
 
           <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Upload your PCP file to explore your AI-generated personality profile.
+            Upload your Idiomark file to explore your AI-generated personality profile.
             No account required.
           </p>
 
@@ -135,7 +135,7 @@ export default function PlaygroundPage() {
                 </TabsList>
 
                 <TabsContent value="upload">
-                  <PCPUploader
+                  <IdiomarkUploader
                     onFileLoaded={handleFileLoaded}
                     onError={handleError}
                   />
@@ -157,7 +157,7 @@ export default function PlaygroundPage() {
               </Tabs>
 
               {/* Save Prompt */}
-              {pcpData && (
+              {idiomarkData && (
                 <div className="animate-entry animate-entry-3">
                   <SavePrompt />
                 </div>
@@ -173,14 +173,14 @@ export default function PlaygroundPage() {
                   <div className="h-32 bg-muted rounded" />
                 </div>
               }>
-                <ResultsDisplay pcpData={pcpData} />
+                <ResultsDisplay idiomarkData={idiomarkData} />
               </Suspense>
             </div>
           </div>
         )}
 
         {/* Empty State */}
-        {mounted && !pcpData && (
+        {mounted && !idiomarkData && (
           <div className="animate-entry animate-entry-2">
             <div className="archive-border-thick bg-card/50 p-12 aged-paper text-center relative overflow-hidden">
               {/* DNA Pattern Background */}
@@ -206,7 +206,7 @@ export default function PlaygroundPage() {
                 </h2>
 
                 <p className="font-mono-display text-sm text-muted-foreground max-w-md mx-auto mb-8">
-                  Upload your .pcp file or generate from GitHub to visualize your AI-generated
+                  Upload your .idiomark file or generate from GitHub to visualize your AI-generated
                   personality profile, communication patterns, and core values.
                 </p>
 
@@ -216,7 +216,7 @@ export default function PlaygroundPage() {
                     onClick={() => setInputMode('upload')}
                     className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-4 rounded-lg archive-border-thick emboss-raised hover-lift transition-all"
                   >
-                    Upload .PCP File
+                    Upload .Idiomark File
                   </button>
 
                   <button

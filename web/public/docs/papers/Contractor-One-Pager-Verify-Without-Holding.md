@@ -36,9 +36,9 @@ You hold CUI (Controlled Unclassified Information) because you have to.
 
 > *"If you're breached, there's nothing to steal."*
 
-**PCP (Personal Context Protocol)** enables zero-knowledge personnel verification:
+**Idiomark (Personal Context Protocol)** enables zero-knowledge personnel verification:
 
-| Traditional Approach | PCP Approach |
+| Traditional Approach | Idiomark Approach |
 |---------------------|--------------|
 | Maintain database of cleared personnel | **Personnel hold their own credentials** |
 | Query database to verify clearance | **Verify cryptographic proof locally** |
@@ -71,7 +71,7 @@ You hold CUI (Controlled Unclassified Information) because you have to.
 
 ## The Bottom Line
 
-| Metric | Traditional | With PCP |
+| Metric | Traditional | With Idiomark |
 |--------|-------------|----------|
 | **CUI held** | Yes (all cleared personnel) | **No** |
 | **Database breach risk** | Total exposure | **Nothing to steal** |
@@ -100,7 +100,7 @@ This isn't research code. These cryptographic primitives are deployed at scale:
 
 ## The Ask
 
-We're looking for **pilot partners** to implement PCP for clearance verification.
+We're looking for **pilot partners** to implement Idiomark for clearance verification.
 
 **What you get:**
 - Reduced CUI compliance scope

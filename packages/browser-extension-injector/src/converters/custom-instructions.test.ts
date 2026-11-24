@@ -1,14 +1,14 @@
 // src/converters/custom-instructions.test.ts
 
 import { describe, it, expect } from 'vitest'
-import { pcpToCustomInstructions } from './custom-instructions'
-import type { PCPProfile } from '../types/profile'
+import { idiomarkToCustomInstructions } from './custom-instructions'
+import type { IdiomarkProfile } from '../types/profile'
 import type { Platform } from '../types/platform'
 
-const mockProfile: PCPProfile = {
-  format: 'PCPv1',
+const mockProfile: IdiomarkProfile = {
+  format: 'Idiomarkv1',
   protocol_version: '1.0.0',
-  metadata: { created_at: '2026-02-20T00:00:00Z', creator: 'pcp-protocol' },
+  metadata: { created_at: '2026-02-20T00:00:00Z', creator: 'idiomark' },
   personality: {
     voice: {
       tone: { primary: 'casual', confidence: 0.8 },
@@ -33,14 +33,14 @@ const mockProfile: PCPProfile = {
     ],
     knowledge: {
       topics: { primary: ['TypeScript', 'Node.js'], secondary: ['React'] },
-      frequent_terms: ['pcp', 'adapter', 'framework']
+      frequent_terms: ['idiomark', 'adapter', 'framework']
     }
   }
 }
 
-describe('pcpToCustomInstructions', () => {
-  it('should convert PCP to ChatGPT format with expected content', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+describe('idiomarkToCustomInstructions', () => {
+  it('should convert Idiomark to ChatGPT format with expected content', () => {
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
 
     expect(typeof result).toBe('string')
 
@@ -53,7 +53,7 @@ describe('pcpToCustomInstructions', () => {
   })
 
   it('should split ChatGPT instructions into two fields when splitFields=true', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt', true)
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt', true)
 
     expect(Array.isArray(result)).toBe(true)
     expect(result).toHaveLength(2)
@@ -70,7 +70,7 @@ describe('pcpToCustomInstructions', () => {
   })
 
   it('should handle character limit for ChatGPT combined format', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt', false)
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt', false)
 
     expect(typeof result).toBe('string')
     // ChatGPT max is 1500 per field, 3000 combined
@@ -78,7 +78,7 @@ describe('pcpToCustomInstructions', () => {
   })
 
   it('should generate single field for Claude', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'claude')
+    const result = idiomarkToCustomInstructions(mockProfile, 'claude')
 
     expect(typeof result).toBe('string')
     expect(result).toContain('software')
@@ -87,14 +87,14 @@ describe('pcpToCustomInstructions', () => {
   })
 
   it('should generate single field for other platforms (Gemini)', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'gemini')
+    const result = idiomarkToCustomInstructions(mockProfile, 'gemini')
 
     expect(typeof result).toBe('string')
     expect(result).toContain('software')
   })
 
   it('should respect platform-specific character limits', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'gemini')
+    const result = idiomarkToCustomInstructions(mockProfile, 'gemini')
 
     expect(typeof result).toBe('string')
     // Gemini max is 2000
@@ -102,13 +102,13 @@ describe('pcpToCustomInstructions', () => {
   })
 
   it('should describe formality levels correctly', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
     // formality: 0.3 should be described as casual/conversational
     expect(result).toMatch(/casual|conversational|informal/i)
   })
 
   it('should build voice section from voice profile', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
 
     expect(result).toContain('casual')
     // Should include other voice characteristics
@@ -116,13 +116,13 @@ describe('pcpToCustomInstructions', () => {
   })
 
   it('should include domain examples when available', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
 
     expect(result).toContain('software')
   })
 
   it('should include primary and secondary topics', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
 
     expect(result).toContain('TypeScript')
     expect(result).toContain('Node.js')
@@ -130,15 +130,15 @@ describe('pcpToCustomInstructions', () => {
   })
 
   it('should include values in the instructions', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
 
     expect(result).toContain('innovation')
     expect(result).toContain('quality')
   })
 
   it('should handle minimal profile gracefully', () => {
-    const minimalProfile: PCPProfile = {
-      format: 'PCPv1',
+    const minimalProfile: IdiomarkProfile = {
+      format: 'Idiomarkv1',
       protocol_version: '1.0.0',
       metadata: { created_at: '2026-02-20T00:00:00Z', creator: 'test' },
       personality: {
@@ -164,27 +164,27 @@ describe('pcpToCustomInstructions', () => {
       }
     }
 
-    const result = pcpToCustomInstructions(minimalProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(minimalProfile, 'chatgpt')
     expect(typeof result).toBe('string')
     expect(result.length).toBeGreaterThan(0)
   })
 
   it('should handle emoji usage in instructions', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
 
     // Should mention emoji usage
     expect(result).toMatch(/emoji/i)
   })
 
   it('should include punctuation style guidance', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt')
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt')
 
     // Should mention punctuation usage
     expect(result).toMatch(/punctuation|exclamation|question/i)
   })
 
   it('should handle split fields for ChatGPT with character limits', () => {
-    const result = pcpToCustomInstructions(mockProfile, 'chatgpt', true)
+    const result = idiomarkToCustomInstructions(mockProfile, 'chatgpt', true)
 
     expect(Array.isArray(result)).toBe(true)
     const [aboutYou, howToRespond] = result

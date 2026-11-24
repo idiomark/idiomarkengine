@@ -1,12 +1,12 @@
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/invalid/bad-version",
   "version": "1.0.0",
   "description": "Invalid: Wrong version format (invalid version string)",
   "category": "invalid",
   "input": {
-    "pcp": "invalid-version",
-    "id": "pcp_test_bad_version",
+    "idiomark": "invalid-version",
+    "id": "idiomark_test_bad_version",
     "created": "2026-01-01T00:00:00Z",
     "updated": "2026-01-01T00:00:00Z",
     "metadata": {
@@ -64,7 +64,7 @@
     "valid": false,
     "errors": [
       {
-        "path": "/pcp",
+        "path": "/idiomark",
         "code": "PATTERN",
         "message": "String does not match pattern: ^1\\.\\d+\\.\\d+(-[a-zA-Z0-9]+)?$"
       }

@@ -1,5 +1,5 @@
 /**
- * PCP-Fun Extract Route
+ * Idiomark-Fun Extract Route
  *
  * Uses the real extraction service to extract personality from platforms.
  * NO MORE MOCKS. This is the real deal.
@@ -65,8 +65,8 @@ extractRouter.post('/extract', async (c) => {
       }, 500)
     }
 
-    // Extract personality from the PCP file
-    const personality = transformToFunFormat(result.pcp)
+    // Extract personality from the Idiomark file
+    const personality = transformToFunFormat(result.idiomark)
 
     // Generate fun layer (roast, facts, spiciness)
     const fun = generateFunLayer(personality)
@@ -122,13 +122,13 @@ function getAuthCredentials(platform: string): Record<string, any> {
 }
 
 /**
- * Transform PCP v1.0 format to the Fun API format
+ * Transform Idiomark v1.0 format to the Fun API format
  *
  * The Fun API has a specific format that the frontend expects.
- * This transforms the standard PCP format to that format.
+ * This transforms the standard Idiomark format to that format.
  */
-function transformToFunFormat(pcp: any): any {
-  const { personality } = pcp
+function transformToFunFormat(idiomark: any): any {
+  const { personality } = idiomark
 
   return {
     voice: {

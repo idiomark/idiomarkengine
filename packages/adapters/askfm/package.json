@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-askfm",
   "version": "1.0.0",
-  "description": "Ask.fm adapter for PCP extraction",
+  "description": "Ask.fm adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

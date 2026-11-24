@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-gmail",
   "version": "1.0.0",
-  "description": "Gmail adapter for PCP extraction",
+  "description": "Gmail adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

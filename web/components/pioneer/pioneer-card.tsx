@@ -81,7 +81,7 @@ export function PioneerCard({ contributor, showRank = false }: PioneerCardProps)
         {/* Score - Museum Label Style */}
         <div className="text-center mb-6 pb-4 border-b-2 border-border/50">
           <div className="font-catalog text-xs text-primary tracking-[0.2em] mb-2">
-            PCP_SCORE
+            IDIOMARK_SCORE
           </div>
           <p className="font-display text-4xl font-light text-primary">
             {contributor.totalScore.toLocaleString()}

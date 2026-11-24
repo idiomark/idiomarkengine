@@ -1,5 +1,5 @@
 /**
- * PCP Teams API Routes
+ * Idiomark Teams API Routes
  *
  * Next.js API routes for team collaboration operations
  * Wired to @idiomark/teams package

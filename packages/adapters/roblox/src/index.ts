@@ -1,8 +1,8 @@
 /**
- * Roblox Adapter for PCP
+ * Roblox Adapter for Idiomark
  *
  * Fetches user data, game history, and activity from Roblox API
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -306,7 +306,7 @@ export class RobloxAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize to PCP format
+   * Normalize to Idiomark format
    */
   normalize(raw: RawContent): NormalizedContent {
     const item = raw as any
@@ -422,7 +422,7 @@ export class RobloxAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: RobloxFetchOptions = {}): Promise<RobloxAdapterOutput> {
     const content = await this.fetchData(options)

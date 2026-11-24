@@ -1,4 +1,4 @@
-# Vercel Deployment Guide - PCP-Fun V0
+# Vercel Deployment Guide - Idiomark-Fun V0
 
 ## Prerequisites
 
@@ -17,13 +17,13 @@
 ### 1. Link Project to Vercel
 
 ```bash
-cd e:/dev/projects/pcp-protocol
+cd e:/dev/projects/idiomark
 vercel link
 ```
 
 This will prompt you to:
 - Create a new project or link to existing one
-- Set project name (e.g., `pcp-fun-v0`)
+- Set project name (e.g., `idiomark-fun-v0`)
 - Choose team (if applicable)
 
 ### 2. Deploy to Production

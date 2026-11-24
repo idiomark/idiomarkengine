@@ -1,6 +1,6 @@
-# PCP Adapter Testing Guide
+# Idiomark Adapter Testing Guide
 
-This guide explains how to test PCP adapters locally with your own credentials, **without exposing them to the web or production environment**.
+This guide explains how to test Idiomark adapters locally with your own credentials, **without exposing them to the web or production environment**.
 
 ## 🎯 Why Test Locally?
 
@@ -13,7 +13,7 @@ This guide explains how to test PCP adapters locally with your own credentials, 
 
 ```bash
 # 1. Navigate to the project root
-cd pcp-protocol
+cd idiomark
 
 # 2. Install dependencies (if needed)
 pnpm install
@@ -77,7 +77,7 @@ Tests **one adapter** with real platform API:
 2. Click "create app" or "create another app"
 3. Select "script" type
 4. Fill in:
-   - name: `pcp-test`
+   - name: `idiomark-test`
    - redirect uri: `http://localhost:8080`
 5. Note the client ID (under the app name) and secret
 6. Create/test:
@@ -259,7 +259,7 @@ npx tsx scripts/test-adapters/test-adapter.ts twitter
 ### "Adapter class not found"
 - Ensure the adapter package is installed
 - Check the adapter name is correct (lowercase)
-- Verify `@pcp/adapter-${name}` is in package.json
+- Verify `@idiomark/adapter-${name}` is in package.json
 
 ## 📊 Test Results
 
@@ -312,4 +312,4 @@ pnpm test:adapter twitter
 
 - Check adapter README: `packages/adapters/{name}/README.md`
 - Review adapter source: `packages/adapters/{name}/src/index.ts`
-- Open an issue: https://github.com/pcp-protocol/pcp-protocol/issues
+- Open an issue: https://github.com/idiomark/idiomarkengine/issues

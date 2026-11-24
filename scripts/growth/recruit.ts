@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PCP Contributor Recruitment Bot
+ * Idiomark Contributor Recruitment Bot
  *
  * Scans GitHub for users who interact with API-related repos
  * Identifies potential adapter contributors
@@ -59,7 +59,7 @@ export interface RecruitmentStats {
 // ============================================================================
 
 const RECRUITMENT_FILE = resolve(__dirname, '../../.growth-data/recruitment.json')
-const GITHUB_REPO = process.env.GITHUB_REPOSITORY || 'pcp-protocol/pcp-protocol'
+const GITHUB_REPO = process.env.GITHUB_REPOSITORY || 'idiomark/idiomark'
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
 
 // Platforms we need adapters for (from bounties.yaml)
@@ -291,7 +291,7 @@ function extractPlatformsFromRepo(repoName: string): string[] {
 }
 
 /**
- * Find potential contributors for PCP adapters
+ * Find potential contributors for Idiomark adapters
  */
 export async function findPotentialContributors(): Promise<PotentialContributor[]> {
   console.log('Searching for potential contributors...')
@@ -442,7 +442,7 @@ Hi @${contributor.github}!
 
 I noticed your work on ${topRepos} - really impressive stuff!
 
-We're building **PCP Protocol** (Personality Characterization Protocol) - an open standard for extracting AI personality from digital footprints. Think "OAuth for personality" - a way to standardize how we understand user behavior across platforms.
+We're building **Idiomark** (Personality Characterization Protocol) - an open standard for extracting AI personality from digital footprints. Think "OAuth for personality" - a way to standardize how we understand user behavior across platforms.
 
 Based on your experience with ${contributor.specialties.slice(0, 2).join(' and ')}, you'd be perfect for helping us build adapters for platforms like ${suggestedPlatforms}.
 
@@ -465,7 +465,7 @@ Want me to assign a specific platform to you? Just let me know which one interes
 Looking forward to working with you! 🚀
 
 ---
-*This message was sent by the PCP Growth Bot. You're receiving this because we found your API-related projects and thought you'd be a great fit for our ecosystem.*
+*This message was sent by the Idiomark Growth Bot. You're receiving this because we found your API-related projects and thought you'd be a great fit for our ecosystem.*
 `.trim()
 }
 
@@ -506,9 +506,9 @@ export async function recruitContributor(contributor: PotentialContributor): Pro
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        title: `Invitation: Contribute to PCP Protocol`,
+        title: `Invitation: Contribute to Idiomark`,
         body: message,
-        labels: ['invitation', 'pcp-protocol']
+        labels: ['invitation', 'idiomark']
       })
     })
 
@@ -657,7 +657,7 @@ async function main() {
 
     default:
       console.log(`
-PCP Contributor Recruitment Bot
+Idiomark Contributor Recruitment Bot
 
 Commands:
   find                  Find potential contributors from GitHub
@@ -667,7 +667,7 @@ Commands:
 
 Environment Variables:
   GITHUB_TOKEN          GitHub personal access token for API access
-  GITHUB_REPOSITORY     Repository name (default: pcp-protocol/pcp-protocol)
+  GITHUB_REPOSITORY     Repository name (default: idiomark/idiomark)
 
 Examples:
   pnpm tsx scripts/growth/recruit.ts find

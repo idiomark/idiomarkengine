@@ -1,5 +1,5 @@
 /**
- * PCP Sync API Routes
+ * Idiomark Sync API Routes
  *
  * Next.js API routes for sync operations
  * Wired to @idiomark/sync package
@@ -52,7 +52,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 
   return NextResponse.json({
-    message: 'PCP Sync API',
+    message: 'Idiomark Sync API',
     protocolVersion: SYNC_PROTOCOL_VERSION,
     endpoints: [
       'GET /api/sync?action=status',

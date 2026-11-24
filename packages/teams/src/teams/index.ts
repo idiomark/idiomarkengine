@@ -1,5 +1,5 @@
 /**
- * PCP Teams - Team Manager
+ * Idiomark Teams - Team Manager
  *
  * Team CRUD operations and management
  */

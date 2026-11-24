@@ -1,30 +1,30 @@
 # Cloudflare Worker Configuration
-name = "pcp-edge-consent"
+name = "idiomark-edge-consent"
 main = "dist/edge-worker.js"
 compatibility_date = "2024-01-01"
 
 # KV Namespaces (create with: wrangler kv:namespace create)
 [[kv_namespaces]]
-binding = "PCP_CONSENT"
+binding = "IDIOMARK_CONSENT"
 id = "your-kv-namespace-id-here"
 
 [[kv_namespaces]]
-binding = "PCP_CLAIMS"
+binding = "IDIOMARK_CLAIMS"
 id = "your-kv-namespace-id-here"
 
 # Environment variables
 [vars]
-PCP_ORIGIN = "https://orchestrate.pcp.cloud"
+IDIOMARK_ORIGIN = "https://orchestrate.idiomark.cloud"
 
 # Deployment configuration
 [env.production]
-name = "pcp-edge-consent-prod"
+name = "idiomark-edge-consent-prod"
 routes = [
-  { pattern = "https://edge.pcp.cloud/*", zone_name = "pcp.cloud" }
+  { pattern = "https://edge.idiomark.cloud/*", zone_name = "idiomark.cloud" }
 ]
 
 [env.staging]
-name = "pcp-edge-consent-staging"
+name = "idiomark-edge-consent-staging"
 routes = [
-  { pattern = "https://edge-staging.pcp.cloud/*", zone_name = "pcp.cloud" ]
+  { pattern = "https://edge-staging.idiomark.cloud/*", zone_name = "idiomark.cloud" ]
 ]

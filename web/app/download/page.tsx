@@ -92,7 +92,7 @@ export default function DownloadPage() {
               <span className="font-mono text-xs text-muted-foreground/50">MIT License</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-display font-light text-foreground mb-3">
-              Download PCP
+              Download Idiomark
             </h1>
             <p className="text-muted-foreground text-sm max-w-lg">
               Install the CLI to create, validate, and manage portable personality profiles.
@@ -127,17 +127,17 @@ export default function DownloadPage() {
               <DownloadCard
                 platform="Windows"
                 icon="⊞"
-                files={['pcp-cli-windows-x64.exe', 'pcp-cli-windows-arm64.exe']}
+                files={['idiomark-cli-windows-x64.exe', 'idiomark-cli-windows-arm64.exe']}
               />
               <DownloadCard
                 platform="macOS"
                 icon=""
-                files={['pcp-cli-darwin-x64', 'pcp-cli-darwin-arm64']}
+                files={['idiomark-cli-darwin-x64', 'idiomark-cli-darwin-arm64']}
               />
               <DownloadCard
                 platform="Linux"
                 icon="🐧"
-                files={['pcp-cli-linux-x64', 'pcp-cli-linux-arm64']}
+                files={['idiomark-cli-linux-x64', 'idiomark-cli-linux-arm64']}
               />
             </div>
           </section>
@@ -153,10 +153,10 @@ export default function DownloadPage() {
             <div className="border border-primary/20 bg-card/30 overflow-hidden">
               <div className="p-4 space-y-1 font-mono text-sm">
                 <div className="flex items-center justify-between">
-                  <code className="text-muted-foreground">git clone https://github.com/pcp-protocol/pcp-protocol.git</code>
-                  <CopyButton text="git clone https://github.com/pcp-protocol/pcp-protocol.git" />
+                  <code className="text-muted-foreground">git clone https://github.com/idiomark/idiomarkengine.git</code>
+                  <CopyButton text="git clone https://github.com/idiomark/idiomarkengine.git" />
                 </div>
-                <code className="text-muted-foreground/60">cd pcp-protocol/packages/cli</code>
+                <code className="text-muted-foreground/60">cd idiomark/packages/cli</code>
                 <code className="text-muted-foreground/60">npm install && npm run build</code>
               </div>
             </div>

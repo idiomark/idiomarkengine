@@ -1,8 +1,8 @@
 /**
- * Notion Adapter for PCP
+ * Notion Adapter for Idiomark
  *
  * Fetches pages, databases, blocks, and content from Notion
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {

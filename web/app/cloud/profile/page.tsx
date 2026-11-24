@@ -2,7 +2,7 @@
 
 /**
  * Cloud Profile Page
- * View and edit your PCP personality profile
+ * View and edit your Idiomark personality profile
  */
 
 import { useState, useEffect } from 'react'

@@ -8,7 +8,7 @@ created: "2026-02-18"
 
 # Abstract
 
-This PCIP defines the `.pcp` file format - the portable, user-owned container for personality data. The format is JSON-based, versioned, and designed for interoperability across platforms and AI systems.
+This PCIP defines the `.idiomark` file format - the portable, user-owned container for personality data. The format is JSON-based, versioned, and designed for interoperability across platforms and AI systems.
 
 # Motivation
 
@@ -22,11 +22,11 @@ A standardized file format enables:
 
 ## File Extension
 
-`.pcp` - PCP Personality File
+`.idiomark` - Idiomark Personality File
 
 ## MIME Type
 
-`application/vnd.pcp+json`
+`application/vnd.idiomark+json`
 
 ## Encoding
 
@@ -34,7 +34,7 @@ UTF-8 JSON
 
 ## Versioning
 
-Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
+Semantic versioning in the `idiomark` field: `"idiomark": "1.0.0"`
 
 ## File Structure
 
@@ -42,7 +42,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "personality": {}
 }
 ```
@@ -51,7 +51,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "identity": {
     "id": "string (optional)",
     "public_key": "string (npub1... or did:...)",
@@ -158,7 +158,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `pcp` | string | ✅ | Version string (semver) |
+| `idiomark` | string | ✅ | Version string (semver) |
 | `identity` | object | ❌ | Identity information |
 | `personality` | object | ✅ | Core personality data |
 | `metadata` | object | ❌ | Extraction metadata |
@@ -231,7 +231,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 ## Validation Rules
 
 ### Required Fields
-1. `pcp` version string must be valid semver
+1. `idiomark` version string must be valid semver
 2. `personality` object must exist (can be empty)
 
 ### Value Constraints
@@ -244,11 +244,11 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 ```json
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://pcp.sh/schemas/pcp-1.0.0.json",
+  "$id": "https://docs.idiomark.org/schemas/idiomark-1.0.0.json",
   "type": "object",
-  "required": ["pcp", "personality"],
+  "required": ["idiomark", "personality"],
   "properties": {
-    "pcp": {
+    "idiomark": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$"
     },
@@ -287,7 +287,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "personality": {
     "voice": {
       "formality": 0.5
@@ -300,9 +300,9 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "identity": {
-    "id": "did:pcp:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
+    "id": "did:idiomark:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",
     "public_key": "npub1abc123...",
     "created": "2026-02-18T00:00:00Z",
     "updated": "2026-02-18T12:00:00Z",
@@ -389,7 +389,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
       "end": "2026-02-18T00:00:00Z"
     },
     "extractor": {
-      "name": "pcp-cli",
+      "name": "idiomark-cli",
       "version": "1.0.0"
     }
   },
@@ -415,7 +415,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 
 ## Compression
 
-`.pcp` files MAY be gzip compressed (`.pcp.gz`) for storage or transfer.
+`.idiomark` files MAY be gzip compressed (`.idiomark.gz`) for storage or transfer.
 
 ## Backwards Compatibility
 
@@ -427,7 +427,7 @@ Semantic versioning in the `pcp` field: `"pcp": "1.0.0"`
 ### Writing
 - Implementations SHOULD write minimal required fields
 - Implementations SHOULD NOT write null values
-- Implementations MUST include `pcp` version
+- Implementations MUST include `idiomark` version
 
 ## Extension Mechanism
 
@@ -480,7 +480,7 @@ This is the initial specification. Future versions MUST:
 # Reference Implementation
 
 - Validator: `@idiomark/validator` (planned)
-- CLI: `pcp-cli validate` (planned)
+- CLI: `idiomark-cli validate` (planned)
 
 # Security Considerations
 
@@ -493,14 +493,14 @@ This is the initial specification. Future versions MUST:
 
 ## Valid Files
 
-1. Minimal file with only `pcp` and `personality`
+1. Minimal file with only `idiomark` and `personality`
 2. Complete file with all fields
 3. File with extensions
 4. File with signature
 
 ## Invalid Files
 
-1. Missing `pcp` field
+1. Missing `idiomark` field
 2. Missing `personality` field
 3. Invalid version format
 4. Voice values outside 0.0-1.0 range
@@ -516,4 +516,4 @@ This PCIP is licensed under MIT License.
 
 ---
 
-**Authors:** PCP Protocol Team
+**Authors:** Idiomark Team

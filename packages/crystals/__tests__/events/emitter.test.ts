@@ -108,7 +108,7 @@ describe('CrystalEventEmitter', () => {
       'bounty.completed',
       'contributor.pr_submitted',
       'contributor.pr_merged',
-      'pcp.created',
+      'idiomark.created',
       'cloud.adapter_connected'
     ]
 

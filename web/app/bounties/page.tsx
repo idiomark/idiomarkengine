@@ -111,7 +111,7 @@ export default function BountiesPage() {
               )}
             >
               Create adapters for your favorite platforms.
-              Get rewarded with PCP Score.
+              Get rewarded with Idiomark Score.
             </p>
           </div>
         </section>
@@ -280,7 +280,7 @@ export default function BountiesPage() {
         >
           <div className="max-w-4xl mx-auto px-6 py-10">
             <Link
-              href="https://github.com/pcp-protocol/pcp-protocol"
+              href="https://github.com/idiomark/idiomarkengine"
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 border border-border/50 hover:border-primary/30 transition-colors group"

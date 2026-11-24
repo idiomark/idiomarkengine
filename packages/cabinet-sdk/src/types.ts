@@ -1,5 +1,5 @@
 /**
- * PCP Cabinet SDK Types
+ * Idiomark Cabinet SDK Types
  *
  * TypeScript types for the Cabinet API and SDK.
  * These types mirror the OpenAPI schema and add SDK-specific convenience types.
@@ -225,7 +225,7 @@ export interface ExtractedSpecimen {
   domains: ExtractedDomain[]
   patterns: ExtractedPatterns
   matchedArchetypes?: MatchedArchetype[]
-  /** Base64-encoded .pcp file */
+  /** Base64-encoded .idiomark file */
   rawExport?: string
 }
 

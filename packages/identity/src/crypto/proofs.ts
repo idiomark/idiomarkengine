@@ -1,5 +1,5 @@
 /**
- * PCP Identity - Zero-Knowledge Proofs
+ * Idiomark Identity - Zero-Knowledge Proofs
  *
  * ZK proof generation and verification for privacy-preserving claims
  *
@@ -20,7 +20,7 @@ import type {
   ZKProofType,
   PlatformOwnershipData,
   PlatformVerifiedData,
-  PCPAuthorshipData
+  IdiomarkAuthorshipData
 } from '../types.js'
 
 // ============================================================================
@@ -343,7 +343,7 @@ async function verifyThresholdProof(proof: ZeroKnowledgeProof): Promise<boolean>
 /**
  * Generate platform ownership proof
  *
- * This creates a proof that ties a PCP identity to a platform account
+ * This creates a proof that ties a Idiomark identity to a platform account
  * without requiring the platform's private keys.
  */
 export async function generatePlatformOwnershipProof(
@@ -383,12 +383,12 @@ export async function generatePlatformOwnershipProof(
 }
 
 /**
- * Generate PCP authorship proof
+ * Generate Idiomark authorship proof
  *
- * Proves you authored a PCP file without revealing its contents
+ * Proves you authored a Idiomark file without revealing its contents
  */
-export async function generatePCPAuthorshipProof(
-  authorshipData: PCPAuthorshipData,
+export async function generateIdiomarkAuthorshipProof(
+  authorshipData: IdiomarkAuthorshipData,
   privateKey: string
 ): Promise<ZeroKnowledgeProof> {
   // Hash the content
@@ -400,7 +400,7 @@ export async function generatePCPAuthorshipProof(
   return {
     type: 'authorship',
     publicInputs: {
-      pcpFileId: authorshipData.pcpFileId,
+      idiomarkFileId: authorshipData.idiomarkFileId,
       contentHash,
       createdAt: authorshipData.createdAt
     },

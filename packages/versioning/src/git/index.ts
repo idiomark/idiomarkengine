@@ -1,7 +1,7 @@
 /**
- * PCP Versioning - Git Wrapper
+ * Idiomark Versioning - Git Wrapper
  *
- * Git-based version control operations for PCP files
+ * Git-based version control operations for Idiomark files
  */
 
 import { v4 as uuidv4 } from 'uuid'
@@ -14,7 +14,7 @@ import type {
   Diff,
   MergeResult,
   HistoryOptions,
-  PCPFileContent
+  IdiomarkFileContent
 } from '../types.js'
 
 const execAsync = promisify(exec)
@@ -24,9 +24,9 @@ const execAsync = promisify(exec)
 // ============================================================================
 
 /**
- * Git repository manager for PCP files
+ * Git repository manager for Idiomark files
  *
- * Each PCP file gets its own git repository for version tracking
+ * Each Idiomark file gets its own git repository for version tracking
  */
 export class GitRepository {
   private readonly repoPath: string
@@ -83,10 +83,10 @@ export class GitRepository {
   // ========================================================================
 
   /**
-   * Commit changes to a PCP file
+   * Commit changes to a Idiomark file
    */
   async commit(
-    fileContent: PCPFileContent,
+    fileContent: IdiomarkFileContent,
     message: string,
     author: CommitAuthor
   ): Promise<Commit> {
@@ -291,7 +291,7 @@ export class GitRepository {
   // Private Methods
   // ========================================================================
 
-  private async stageFile(content: PCPFileContent): Promise<void> {
+  private async stageFile(content: IdiomarkFileContent): Promise<void> {
     const filename = (content as any).id + '.json'
     const filepath = join(this.repoPath, filename)
 
@@ -391,7 +391,7 @@ export class GitRepository {
     }
   }
 
-  private hashContent(content: PCPFileContent): string {
+  private hashContent(content: IdiomarkFileContent): string {
     const str = JSON.stringify(content)
     return this.simpleHash(str)
   }
@@ -412,10 +412,10 @@ export class GitRepository {
 
   private configureRepo(): Promise<void> {
     // Configure git user
-    await execAsync('git config user.name "PCP Protocol"', {
+    await execAsync('git config user.name "Idiomark"', {
       cwd: this.repoPath
     })
-    await execAsync('git config user.email "pcp@protocol.dev"', {
+    await execAsync('git config user.email "idiomark@protocol.dev"', {
       cwd: this.repoPath
     })
 
@@ -454,12 +454,12 @@ export class GitRepository {
 // ============================================================================
 
 /**
- * Version control manager for PCP files
+ * Version control manager for Idiomark files
  */
 export class VersionControl {
   private readonly baseRepoPath: string
 
-  constructor(baseRepoPath: string = './pcp-repos') {
+  constructor(baseRepoPath: string = './idiomark-repos') {
     this.baseRepoPath = baseRepoPath
   }
 
@@ -492,11 +492,11 @@ export class VersionControl {
   }
 
   /**
-   * Commit a new version of a PCP file
+   * Commit a new version of a Idiomark file
    */
   async commitVersion(
     fileId: string,
-    content: PCPFileContent,
+    content: IdiomarkFileContent,
     message: string,
     author: CommitAuthor
   ): Promise<Commit> {
@@ -604,7 +604,7 @@ export interface GitStatus {
 export async function createVersionControl(
   basePath?: string
 ): Promise<VersionControl> {
-  const path = basePath || './pcp-repos'
+  const path = basePath || './idiomark-repos'
 
   // Ensure base directory exists
   await Bun.mkdir(path, { recursive: true })

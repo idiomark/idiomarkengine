@@ -1,4 +1,4 @@
-# PCP Cloud - Security Notes
+# Idiomark Cloud - Security Notes
 
 Security considerations and implemented protections.
 
@@ -144,7 +144,7 @@ All user inputs are validated:
 Found a vulnerability? Please report responsibly:
 
 1. **Do not** open a public issue
-2. Email: security@pcp.dev
+2. Email: security@idiomark.dev
 3. Include:
    - Description of vulnerability
    - Steps to reproduce

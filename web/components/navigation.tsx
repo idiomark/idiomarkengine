@@ -77,16 +77,16 @@ export function Navigation({ className }: NavigationProps) {
               <div className="relative w-10 h-10 md:w-12 md:h-12">
                 {isDark ? (
                   <Image
-                    src="/brand/logos/pcp.bl.gld.png"
-                    alt="PCP"
+                    src="/brand/logos/idiomark.bl.gld.png"
+                    alt="Idiomark"
                     fill
                     className="object-contain"
                     priority
                   />
                 ) : (
                   <Image
-                    src="/brand/logos/pcp.gld.blk.svg"
-                    alt="PCP"
+                    src="/brand/logos/idiomark.gld.blk.svg"
+                    alt="Idiomark"
                     fill
                     className="object-contain"
                     priority
@@ -303,7 +303,7 @@ export function Navigation({ className }: NavigationProps) {
                   )}
                 </button>
                 <a
-                  href="https://github.com/pcp-protocol/pcp-protocol"
+                  href="https://github.com/idiomark/idiomarkengine"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}

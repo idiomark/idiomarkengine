@@ -1,6 +1,6 @@
-# PCP Protocol Hall of Fame
+# Idiomark Hall of Fame
 
-This document honors the amazing contributors who have helped build the PCP ecosystem by creating adapters, improving documentation, and supporting the community.
+This document honors the amazing contributors who have helped build the Idiomark ecosystem by creating adapters, improving documentation, and supporting the community.
 
 ## Legend
 
@@ -8,7 +8,7 @@ This document honors the amazing contributors who have helped build the PCP ecos
 - 🥇 **Gold** - 3-4 adapters or $200-$499 in bounties
 - 🥈 **Silver** - 2 adapters or $100-$199 in bounties
 - 🥉 **Bronze** - 1 adapter or <$100 in bounties
-- ⭐ **Core Team** - PCP Protocol maintainers
+- ⭐ **Core Team** - Idiomark maintainers
 - 🔧 **Infrastructure** - Tools, CI/CD, or build systems
 - 📚 **Documentation** - Major documentation contributions
 - 🐛 **Bug Hunter** - Critical bug fixes
@@ -17,7 +17,7 @@ This document honors the amazing contributors who have helped build the PCP ecos
 
 ## Core Team ⭐
 
-These are the maintainers who keep PCP running.
+These are the maintainers who keep Idiomark running.
 
 | Contributor | GitHub | Role | Contributions |
 |-------------|--------|------|---------------|
@@ -121,7 +121,7 @@ Contributors who have built 1 adapter or earned <$100 in bounties.
 
 ## Completed Adapters
 
-These adapters have been successfully implemented and merged into PCP.
+These adapters have been successfully implemented and merged into Idiomark.
 
 | Adapter | Status | Author | PR | Bounty |
 |---------|--------|--------|-----|--------|
@@ -149,19 +149,19 @@ Contributors can display these badges on their GitHub profiles or websites:
 ### Adapter Builder
 
 ```
-[![PCP Adapter Builder](https://img.shields.io/badge/PCP-Adapter_Builder-blue)](https://github.com/pcp-protocol/pcp-protocol)
+[![Idiomark Adapter Builder](https://img.shields.io/badge/Idiomark-Adapter_Builder-blue)](https://github.com/idiomark/idiomarkengine)
 ```
 
 ### Adapter Champion
 
 ```
-[![PCP Champion](https://img.shields.io/badge/PCP-Champion-gold)](https://github.com/pcp-protocol/pcp-protocol)
+[![Idiomark Champion](https://img.shields.io/badge/Idiomark-Champion-gold)](https://github.com/idiomark/idiomarkengine)
 ```
 
 ### Bounty Hunter
 
 ```
-[![PCP Bounty Hunter](https://img.shields.io/badge/PCP-Bounty_Hunter-green)](https://github.com/pcp-protocol/pcp-protocol)
+[![Idiomark Bounty Hunter](https://img.shields.io/badge/Idiomark-Bounty_Hunter-green)](https://github.com/idiomark/idiomarkengine)
 ```
 
 ---
@@ -210,7 +210,7 @@ When your adapter is merged:
 
 ## Thank You
 
-Every contribution, no matter how small, helps make PCP better for everyone. Thank you to all our contributors!
+Every contribution, no matter how small, helps make Idiomark better for everyone. Thank you to all our contributors!
 
 ---
 

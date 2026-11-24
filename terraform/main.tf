@@ -1,7 +1,7 @@
 /**
- * PCP Protocol - Main Terraform Configuration
+ * Idiomark - Main Terraform Configuration
  *
- * This file contains the provider configuration for the PCP Protocol
+ * This file contains the provider configuration for the Idiomark
  * infrastructure. AWS is the primary cloud provider, with Azure Key Vault
  * as a secondary provider for HSM-backed cryptographic operations.
  *
@@ -126,7 +126,7 @@ data "aws_region" "current" {}
 # =============================================================================
 
 # Create Azure Resource Group for Key Vault
-resource "azurerm_resource_group" "pcp_keyvault" {
+resource "azurerm_resource_group" "idiomark_keyvault" {
   count = var.azure_enabled ? 1 : 0
 
   name     = "${local.resource_prefix}-keyvault-rg"
@@ -140,12 +140,12 @@ resource "azurerm_resource_group" "pcp_keyvault" {
 }
 
 # Azure Key Vault for HSM-backed cryptographic keys
-resource "azurerm_key_vault" "pcp_crypto" {
+resource "azurerm_key_vault" "idiomark_crypto" {
   count = var.azure_enabled ? 1 : 0
 
   name                          = "${replace(var.project_name, "-", "")}${var.environment}kv"
-  location                      = azurerm_resource_group.pcp_keyvault[0].location
-  resource_group_name           = azurerm_resource_group.pcp_keyvault[0].name
+  location                      = azurerm_resource_group.idiomark_keyvault[0].location
+  resource_group_name           = azurerm_resource_group.idiomark_keyvault[0].name
   tenant_id                     = var.azure_tenant_id
   sku_name                      = local.is_production ? "premium" : "standard"
   soft_delete_retention_days    = 90
@@ -171,7 +171,7 @@ resource "azurerm_key_vault" "pcp_crypto" {
 resource "azurerm_role_assignment" "keyvault_crypto_officer" {
   count = var.azure_enabled && var.azure_client_id != "" ? 1 : 0
 
-  scope                = azurerm_key_vault.pcp_crypto[0].id
+  scope                = azurerm_key_vault.idiomark_crypto[0].id
   role_definition_name = "Key Vault Crypto Officer"
   principal_id         = var.azure_client_id
 }
@@ -179,7 +179,7 @@ resource "azurerm_role_assignment" "keyvault_crypto_officer" {
 resource "azurerm_role_assignment" "keyvault_crypto_user" {
   count = var.azure_enabled && var.azure_client_id != "" ? 1 : 0
 
-  scope                = azurerm_key_vault.pcp_crypto[0].id
+  scope                = azurerm_key_vault.idiomark_crypto[0].id
   role_definition_name = "Key Vault Crypto User"
   principal_id         = var.azure_client_id
 }

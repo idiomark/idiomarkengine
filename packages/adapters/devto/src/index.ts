@@ -1,5 +1,5 @@
 /**
- * DEV.to Adapter for PCP
+ * DEV.to Adapter for Idiomark
  *
  * Fetches user data from DEV.to using the public API.
  * DEV.to has a well-documented public API that doesn't require
@@ -368,7 +368,7 @@ export class DevtoAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: DevtoFetchOptions = {}): Promise<DevtoAdapterOutput> {
     const content = await this.fetchData(options)

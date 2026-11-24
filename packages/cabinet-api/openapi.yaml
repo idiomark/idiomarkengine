@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: PCP Cabinet API
+  title: Idiomark Cabinet API
   description: |
-    Personality-as-a-Service API for the PCP Cabinet.
+    Personality-as-a-Service API for the Idiomark Cabinet.
 
     Access archetypal personalities, extract user personalities from digital footprints,
     and integrate personality systems into games, chat apps, and AI products.
@@ -17,14 +17,14 @@ info:
 
   version: 1.0.0
   contact:
-    name: PCP Protocol
-    url: https://pcpprotocol.com
+    name: Idiomark
+    url: https://idiomarkprotocol.com
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
 
 servers:
-  - url: https://api.cabinet.pcpprotocol.com/v1
+  - url: https://api.cabinet.idiomarkprotocol.com/v1
     description: Production
   - url: http://localhost:3001/v1
     description: Development
@@ -542,7 +542,7 @@ components:
         rawExport:
           type: string
           format: byte
-          description: Base64-encoded .pcp file
+          description: Base64-encoded .idiomark file
 
     # ============================================================================
     # CHAT TYPES

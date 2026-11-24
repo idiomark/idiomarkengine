@@ -13,7 +13,7 @@ describe('Feedback Loop', () => {
       const collector = new FeedbackCollector();
 
       const feedback = collector.collect({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         interaction_id: 'int-001',
         rating: 4,
@@ -33,7 +33,7 @@ describe('Feedback Loop', () => {
       const collector = new FeedbackCollector();
 
       const feedback = collector.collectImplicit({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         session_duration_seconds: 600,
         returned_within_24h: true,
@@ -49,7 +49,7 @@ describe('Feedback Loop', () => {
       const collector = new FeedbackCollector();
 
       const feedback = collector.collectImplicit({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         session_duration_seconds: 300, // 5 min
         returned_within_24h: true,
@@ -64,7 +64,7 @@ describe('Feedback Loop', () => {
       const collector = new FeedbackCollector();
 
       const feedback = collector.collectImplicit({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         session_duration_seconds: 10, // Very short
         task_completed: false,
@@ -81,7 +81,7 @@ describe('Feedback Loop', () => {
 
       const adjustments = adjuster.suggestAdjustments({
         feedback_id: 'fb-001',
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 2,
         aspects: {
@@ -100,7 +100,7 @@ describe('Feedback Loop', () => {
 
       const adjustments = adjuster.suggestAdjustments({
         feedback_id: 'fb-001',
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 5,
         aspects: {
@@ -118,7 +118,7 @@ describe('Feedback Loop', () => {
 
       const adjustments = adjuster.suggestAdjustments({
         feedback_id: 'fb-001',
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 1,
         aspects: {
@@ -137,7 +137,7 @@ describe('Feedback Loop', () => {
       // First feedback
       adjuster.suggestAdjustments({
         feedback_id: 'fb-001',
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 5,
         aspects: { speed: 'excellent' }
@@ -146,7 +146,7 @@ describe('Feedback Loop', () => {
       // Second consistent feedback
       const adjustments = adjuster.suggestAdjustments({
         feedback_id: 'fb-002',
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 4,
         aspects: { speed: 'good' }
@@ -163,7 +163,7 @@ describe('Feedback Loop', () => {
       const processor = new FeedbackProcessor();
 
       const result = await processor.process({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 3,
         aspects: {
@@ -183,7 +183,7 @@ describe('Feedback Loop', () => {
 
       // Process feedback
       await processor.process({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 1,
         would_recommend: false
@@ -201,13 +201,13 @@ describe('Feedback Loop', () => {
       const processor = new FeedbackProcessor();
 
       await processor.process({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 4
       });
 
       await processor.process({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-002',
         rating: 5
       });
@@ -222,9 +222,9 @@ describe('Feedback Loop', () => {
       const processor = new FeedbackProcessor();
 
       const feedbackBatch = [
-        { human_pcp_id: 'human-001', robot_id: 'robot-001', rating: 4 },
-        { human_pcp_id: 'human-001', robot_id: 'robot-002', rating: 3 },
-        { human_pcp_id: 'human-002', robot_id: 'robot-001', rating: 5 }
+        { human_idiomark_id: 'human-001', robot_id: 'robot-001', rating: 4 },
+        { human_idiomark_id: 'human-001', robot_id: 'robot-002', rating: 3 },
+        { human_idiomark_id: 'human-002', robot_id: 'robot-001', rating: 5 }
       ];
 
       const results = await processor.processBatch(feedbackBatch);
@@ -242,7 +242,7 @@ describe('Feedback Loop', () => {
 
       // 1. Collect feedback
       const feedback = collector.collect({
-        human_pcp_id: 'human-001',
+        human_idiomark_id: 'human-001',
         robot_id: 'robot-001',
         rating: 4,
         aspects: { communication: 'good' }

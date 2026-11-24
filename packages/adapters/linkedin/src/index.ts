@@ -1,8 +1,8 @@
 /**
- * LinkedIn Adapter for PCP
+ * LinkedIn Adapter for Idiomark
  *
  * Fetches user profile, posts, comments, and connections from LinkedIn
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {
@@ -340,7 +340,7 @@ export class LinkedInAdapter implements PlatformAdapter {
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.auth.accessToken}`,
       'X-Restli-Api-Version': '202405',
-      'User-Agent': 'pcp-protocol-linkedin-adapter/1.0',
+      'User-Agent': 'idiomark-linkedin-adapter/1.0',
       'LinkedIn-Version': '1.0.0',
       'x-li-format': 'json'
     }

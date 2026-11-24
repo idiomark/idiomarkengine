@@ -1,13 +1,13 @@
-# @pcp/adapter-epic-games
+# @idiomark/adapter-epic-games
 
-Epic Games adapter for PCP extraction. Fetches game library data.
+Epic Games adapter for Idiomark extraction. Fetches game library data.
 
 **Note**: Epic Games requires complex OAuth authentication through the Epic Games Launcher.
 
 ## Usage
 
 ```typescript
-import { EpicGamesAdapter } from '@pcp/adapter-epic-games'
+import { EpicGamesAdapter } from '@idiomark/adapter-epic-games'
 
 const adapter = new EpicGamesAdapter({
   accessToken: 'your-access-token'

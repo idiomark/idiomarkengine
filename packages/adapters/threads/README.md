@@ -1,6 +1,6 @@
-# @pcp/adapter-threads
+# @idiomark/adapter-threads
 
-Threads.net adapter for the PCP Protocol - extracts personality signals from Threads posts, replies, and media.
+Threads.net adapter for the Idiomark - extracts personality signals from Threads posts, replies, and media.
 
 ## Features
 
@@ -14,7 +14,7 @@ Threads.net adapter for the PCP Protocol - extracts personality signals from Thr
 ## Installation
 
 ```bash
-pnpm add @pcp/adapter-threads
+pnpm add @idiomark/adapter-threads
 ```
 
 ## Authentication
@@ -26,7 +26,7 @@ Threads uses OAuth 2.0. You'll need:
 3. Get your access token
 
 ```typescript
-import { createThreadsAdapter } from '@pcp/adapter-threads'
+import { createThreadsAdapter } from '@idiomark/adapter-threads'
 
 const adapter = createThreadsAdapter('your-access-token')
 ```

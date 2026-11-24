@@ -7,10 +7,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { jobStorage } from '@/lib/job-storage'
 
-// Demo PCP file for testing
-const demoPcpFile = {
+// Demo Idiomark file for testing
+const demoIdiomarkFile = {
   idiomark: "1.0.0",
-  id: "pcp_demo_example",
+  id: "idiomark_demo_example",
   created: new Date().toISOString(),
   updated: new Date().toISOString(),
   metadata: {
@@ -27,7 +27,7 @@ const demoPcpFile = {
         to: new Date().toISOString()
       }
     },
-    validator: "pcp-validator@1.0.0"
+    validator: "idiomark-validator@1.0.0"
   },
   personality: {
     voice: {
@@ -162,14 +162,14 @@ export async function POST(request: NextRequest) {
   const job = jobStorage.createJob({
     platforms: ['github', 'twitter', 'reddit'],
     sampleSize: 2500,
-    filename: 'demo.pcp'
+    filename: 'demo.idiomark'
   })
 
   // Simulate processing: complete it after a delay
   setTimeout(() => {
     jobStorage.update(job.id, {
       status: 'completed',
-      result: demoPcpFile
+      result: demoIdiomarkFile
     })
   }, 3000)
 

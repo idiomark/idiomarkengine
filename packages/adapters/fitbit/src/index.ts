@@ -1,8 +1,8 @@
 /**
- * Fitbit Adapter for PCP
+ * Fitbit Adapter for Idiomark
  *
  * Fetches user data, activities, sleep, heart rate, and more from Fitbit
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {

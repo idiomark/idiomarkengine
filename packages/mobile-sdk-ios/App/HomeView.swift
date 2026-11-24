@@ -1,6 +1,6 @@
 //
 //  HomeView.swift
-//  PCPApp
+//  IdiomarkApp
 //
 //  Landing/home page matching web app design
 //
@@ -31,7 +31,7 @@ struct HomeView: View {
                 footer
             }
         }
-        .background(PCPTheme.Colors.background)
+        .background(IdiomarkTheme.Colors.background)
         .ignoresSafeArea()
     }
 
@@ -51,11 +51,11 @@ struct HomeView: View {
                     HStack(spacing: 8) {
                         Text("EXTRACT")
                             .font(.system(size: 20, weight: .black))
-                            .foregroundStyle(PCPTheme.Colors.amber)
+                            .foregroundStyle(IdiomarkTheme.Colors.amber)
 
                         Text("MODULE")
                             .font(.system(size: 20, weight: .black))
-                            .foregroundStyle(PCPTheme.Colors.amber.opacity(0.7))
+                            .foregroundStyle(IdiomarkTheme.Colors.amber.opacity(0.7))
 
                         Spacer()
                             Circle()
@@ -103,8 +103,8 @@ struct HomeView: View {
         .background(
             LinearGradient(
                 colors: [
-                    PCPTheme.Colors.cyan.opacity(0.8),
-                    PCPTheme.Colors.blue.opacity(0.9),
+                    IdiomarkTheme.Colors.cyan.opacity(0.8),
+                    IdiomarkTheme.Colors.blue.opacity(0.9),
                     Color.black
                 ],
                 startPoint: .topLeading,
@@ -132,7 +132,7 @@ struct HomeView: View {
                 featureCard(
                     icon: "brain.head.profile",
                     title: "2. Store",
-                    description: "Save as portable .pcp file"
+                    description: "Save as portable .idiomark file"
                 )
 
                 featureCard(
@@ -155,7 +155,7 @@ struct HomeView: View {
         VStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 40))
-                .foregroundStyle(PCPTheme.Colors.cyan)
+                .foregroundStyle(IdiomarkTheme.Colors.cyan)
                 .frame(width: 60, height: 60)
 
             VStack(alignment: .leading, spacing: 8) {
@@ -171,7 +171,7 @@ struct HomeView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(PCPTheme.Colors.cyan.opacity(0.15))
+        .background(IdiomarkTheme.Colors.cyan.opacity(0.15))
         .cornerRadius(16)
     }
 
@@ -251,7 +251,7 @@ struct HomeView: View {
                         .foregroundStyle(.white)
                 }
             }
-            .pcpPrimaryButton()
+            .idiomarkPrimaryButton()
             .padding(.horizontal, 40)
             }
         }
@@ -264,18 +264,18 @@ struct HomeView: View {
         VStack(spacing: 30) {
             // Links
             VStack(spacing: 16) {
-                footerLink("Documentation", url: "https://docs.pcp.protocol")
-                footerLink("GitHub", url: "https://github.com/pcp-protocol")
-                footerLink("X/Twitter", url: "https://twitter.com/pcpprotocol")
+                footerLink("Documentation", url: "https://docs.idiomark.protocol")
+                footerLink("GitHub", url: "https://github.com/idiomark/idiomarkengine")
+                footerLink("X/Twitter", url: "https://twitter.com/idiomarkprotocol")
             }
 
             Divider()
-                .background(PCPTheme.Colors.border.opacity(0.3))
+                .background(IdiomarkTheme.Colors.border.opacity(0.3))
 
             // Copyright
-            Text("© 2025 PCP Protocol. Open source MIT.")
+            Text("© 2025 Idiomark. Open source MIT.")
                 .font(.system(size: 14))
-                .foregroundStyle(PCPTheme.Colors.textMuted)
+                .foregroundStyle(IdiomarkTheme.Colors.textMuted)
         }
         .padding(.top, 40)
     }
@@ -283,8 +283,8 @@ struct HomeView: View {
     private func footerLink(_ title: String, url: String) -> some View {
         Link(destination: URL(string: url)) {
             Text(title)
-                .pcpSmall()
-                .foregroundStyle(PCPTheme.Colors.textMuted)
+                .idiomarkSmall()
+                .foregroundStyle(IdiomarkTheme.Colors.textMuted)
                 .underline()
         }
     }
@@ -294,13 +294,13 @@ struct HomeView: View {
     private var ambientGlows: some View {
         ZStack {
             Circle()
-                .fill(PCPTheme.Colors.cyan.opacity(0.15))
+                .fill(IdiomarkTheme.Colors.cyan.opacity(0.15))
                 .frame(width: 300, height: 300)
                 .blur(radius: 100)
                 .position(x: -100, y: -100)
 
             Circle()
-                .fill(PCPTheme.Colors.amber.opacity(0.1))
+                .fill(IdiomarkTheme.Colors.amber.opacity(0.1))
                 .frame(width: 250, height: 250)
                 .blur(radius: 80)
                 .position(x: 150, y: 100)

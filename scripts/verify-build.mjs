@@ -265,7 +265,7 @@ async function main() {
 
   if (args.includes('--help') || args.includes('-h')) {
     console.log(`
-PCP Build Verification Tool
+Idiomark Build Verification Tool
 
 Usage:
   node scripts/verify-build.mjs [options]
@@ -284,7 +284,7 @@ Examples:
   }
 
   if (args.includes('--verify')) {
-    const manifestUrl = 'https://github.com/pcp-protocol/pcp/releases/latest/download/build-manifest.json'
+    const manifestUrl = 'https://github.com/idiomark/idiomarkengine/releases/latest/download/build-manifest.json'
     const verified = await verifyAgainstPublished(manifestUrl)
 
     if (verified) {

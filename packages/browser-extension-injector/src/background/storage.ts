@@ -1,27 +1,27 @@
 // src/background/storage.ts
 
-import type { PCPProfile } from '../types/profile'
+import type { IdiomarkProfile } from '../types/profile'
 import type { Platform } from '../types/platform'
 import type { ExtensionStorage, InjectionRecord } from '../types/storage'
 import { DEFAULT_STORAGE } from '../types/storage'
 
 /**
- * Get the profile ID from a PCPProfile
+ * Get the profile ID from a IdiomarkProfile
  * Uses identity.id if available, otherwise falls back to metadata.created_at
  */
-function getProfileId(profile: PCPProfile): string {
+function getProfileId(profile: IdiomarkProfile): string {
   return profile.identity?.id || profile.metadata.created_at
 }
 
 /**
  * Find a profile by ID in the profiles array
  */
-function findProfileById(profiles: PCPProfile[], profileId: string): PCPProfile | undefined {
+function findProfileById(profiles: IdiomarkProfile[], profileId: string): IdiomarkProfile | undefined {
   return profiles.find((profile) => getProfileId(profile) === profileId)
 }
 
 /**
- * StorageManager - chrome.storage.local wrapper for PCP browser extension
+ * StorageManager - chrome.storage.local wrapper for Idiomark browser extension
  *
  * Manages profiles, settings, and injection history for the browser extension.
  */
@@ -46,7 +46,7 @@ export class StorageManager {
   async getStorage(): Promise<ExtensionStorage> {
     const data = await this.storage.get(null)
     return {
-      profiles: (data.profiles as PCPProfile[]) || DEFAULT_STORAGE.profiles,
+      profiles: (data.profiles as IdiomarkProfile[]) || DEFAULT_STORAGE.profiles,
       activeProfileId: (data.activeProfileId as string | null) || DEFAULT_STORAGE.activeProfileId,
       settings: (data.settings as ExtensionStorage['settings']) || DEFAULT_STORAGE.settings,
       injectionHistory: (data.injectionHistory as InjectionRecord[]) || DEFAULT_STORAGE.injectionHistory
@@ -55,13 +55,13 @@ export class StorageManager {
 
   /**
    * Get the active profile
-   * @returns Promise resolving to the active PCPProfile or null if none is set
+   * @returns Promise resolving to the active IdiomarkProfile or null if none is set
    */
-  async getActiveProfile(): Promise<PCPProfile | null> {
+  async getActiveProfile(): Promise<IdiomarkProfile | null> {
     // Fetch both values in a single call to avoid race condition
     const data = await this.storage.get(['activeProfileId', 'profiles'])
     const activeProfileId = (data.activeProfileId as string | null) || null
-    const profiles = (data.profiles as PCPProfile[]) || []
+    const profiles = (data.profiles as IdiomarkProfile[]) || []
 
     if (!activeProfileId) {
       return null
@@ -101,19 +101,19 @@ export class StorageManager {
 
   /**
    * Get all stored profiles
-   * @returns Promise resolving to array of PCPProfile objects
+   * @returns Promise resolving to array of IdiomarkProfile objects
    */
-  async getProfiles(): Promise<PCPProfile[]> {
+  async getProfiles(): Promise<IdiomarkProfile[]> {
     const data = await this.storage.get('profiles')
-    return (data.profiles as PCPProfile[]) || []
+    return (data.profiles as IdiomarkProfile[]) || []
   }
 
   /**
    * Add a new profile to storage
-   * @param profile - The PCPProfile to add
+   * @param profile - The IdiomarkProfile to add
    * @throws Error if a profile with the same ID already exists
    */
-  async addProfile(profile: PCPProfile): Promise<void> {
+  async addProfile(profile: IdiomarkProfile): Promise<void> {
     const profiles = await this.getProfiles()
     const profileId = getProfileId(profile)
 

@@ -1,8 +1,8 @@
 /**
- * Bluesky Adapter for PCP
+ * Bluesky Adapter for Idiomark
  *
  * Fetches user data, posts, likes, and follows from Bluesky using AT Protocol
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {
@@ -386,7 +386,7 @@ export class BlueskyAdapter implements PlatformAdapter {
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.auth.accessJwt}`,
       'Content-Type': 'application/json',
-      'User-Agent': 'pcp-protocol-bluesky-adapter/1.0'
+      'User-Agent': 'idiomark-bluesky-adapter/1.0'
     }
 
     try {

@@ -1,11 +1,11 @@
-# @pcp/adapter-askfm
+# @idiomark/adapter-askfm
 
-Ask.fm adapter for PCP extraction. Fetches Q&A via web scraping.
+Ask.fm adapter for Idiomark extraction. Fetches Q&A via web scraping.
 
 ## Usage
 
 ```typescript
-import { AskfmAdapter } from '@pcp/adapter-askfm'
+import { AskfmAdapter } from '@idiomark/adapter-askfm'
 
 const adapter = new AskfmAdapter({
   username: 'username'

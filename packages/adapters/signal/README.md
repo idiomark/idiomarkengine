@@ -1,6 +1,6 @@
-# Signal Adapter for PCP
+# Signal Adapter for Idiomark
 
-A PCP (Personality Capture Protocol) adapter for extracting personality signals from Signal Desktop's local SQLite database.
+A Idiomark (Personality Capture Protocol) adapter for extracting personality signals from Signal Desktop's local SQLite database.
 
 ## Overview
 
@@ -33,11 +33,11 @@ Signal Desktop stores its SQLite database at the following locations:
 ## Installation
 
 ```bash
-npm install @pcp/adapter-signal
+npm install @idiomark/adapter-signal
 # or
-pnpm add @pcp/adapter-signal
+pnpm add @idiomark/adapter-signal
 # or
-yarn add @pcp/adapter-signal
+yarn add @idiomark/adapter-signal
 ```
 
 ### Dependencies
@@ -60,7 +60,7 @@ sudo apt-get install build-essential
 ### Basic Usage
 
 ```typescript
-import { SignalAdapter, findSignalDatabasePath } from '@pcp/adapter-signal'
+import { SignalAdapter, findSignalDatabasePath } from '@idiomark/adapter-signal'
 
 // Find the default Signal database path
 const dbPath = findSignalDatabasePath()
@@ -92,7 +92,7 @@ const content = await adapter.fetchData({
   maxMessagesPerConversation: 100
 })
 
-// Normalize content for PCP analysis
+// Normalize content for Idiomark analysis
 const normalized = content.map(c => adapter.normalize(c))
 
 // Extract personality signals
@@ -115,7 +115,7 @@ await adapter.dispose()
 ### Using the Convenience Function
 
 ```typescript
-import { fetchSignalMessages, findSignalDatabasePath } from '@pcp/adapter-signal'
+import { fetchSignalMessages, findSignalDatabasePath } from '@idiomark/adapter-signal'
 
 const dbPath = findSignalDatabasePath()
 
@@ -136,7 +136,7 @@ if (dbPath) {
 ### Getting Database Information
 
 ```typescript
-import { getSignalDatabaseInfo, findSignalDatabasePath } from '@pcp/adapter-signal'
+import { getSignalDatabaseInfo, findSignalDatabasePath } from '@idiomark/adapter-signal'
 
 // Auto-detect database
 const dbPath = findSignalDatabasePath()
@@ -274,7 +274,7 @@ import {
   SignalDatabaseError,
   SignalAuthError,
   SignalConfigError
-} from '@pcp/adapter-signal'
+} from '@idiomark/adapter-signal'
 
 try {
   const adapter = new SignalAdapter({ databasePath: '/path/to/db.sqlite' })
@@ -298,7 +298,7 @@ This adapter implements the full `PlatformAdapter` interface:
 
 - **authenticate()**: Validates the database file exists and is accessible
 - **fetchData(options)**: Retrieves messages, conversations, and profile data
-- **normalize(raw)**: Converts raw Signal content to PCP format
+- **normalize(raw)**: Converts raw Signal content to Idiomark format
 - **healthCheck()**: Checks database connectivity
 - **reset()**: Clears cache and reopens connection
 - **dispose()**: Closes database connection
@@ -317,7 +317,7 @@ This adapter implements the full `PlatformAdapter` interface:
 
 - Only analyze data you have permission to access
 - Consider the ethical implications of personality analysis
-- Store generated PCP files securely
+- Store generated Idiomark files securely
 - Don't share raw message content without consent
 
 ## Troubleshooting
@@ -367,9 +367,9 @@ Contributions are welcome! Please read the contributing guidelines before submit
 
 ## Related Packages
 
-- [@pcp/core](../core/) - Core PCP protocol types and utilities
-- [@pcp/cli](../../cli/) - CLI tool for PCP extraction
+- [@idiomark/core](../core/) - Core Idiomark protocol types and utilities
+- [@idiomark/cli](../../cli/) - CLI tool for Idiomark extraction
 
 ## Support
 
-For issues, questions, or contributions, please visit the [PCP Protocol repository](https://github.com/your-org/pcp-protocol).
+For issues, questions, or contributions, please visit the [Idiomark repository](https://github.com/your-org/idiomark).

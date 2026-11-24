@@ -1,8 +1,8 @@
 /**
- * Fortnite Adapter for PCP
+ * Fortnite Adapter for Idiomark
  *
  * Fetches player statistics and match history from Fortnite API
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  *
  * Note: Uses third-party tracker APIs (e.g., FortniteTracker, FortniteAPI)
  * as Epic Games doesn't provide a public API for player stats.
@@ -304,7 +304,7 @@ export class FortniteAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize to PCP format
+   * Normalize to Idiomark format
    */
   normalize(raw: RawContent): NormalizedContent {
     return {
@@ -411,7 +411,7 @@ export class FortniteAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: FortniteFetchOptions = {}): Promise<FortniteAdapterOutput> {
     const content = await this.fetchData(options)

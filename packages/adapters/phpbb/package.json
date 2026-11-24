@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-phpbb",
   "version": "1.0.0",
-  "description": "phpBB adapter for PCP extraction",
+  "description": "phpBB adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

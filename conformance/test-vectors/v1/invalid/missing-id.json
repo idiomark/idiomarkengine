@@ -1,11 +1,11 @@
 {
-  "$schema": "https://pcp.protocol/schemas/test-vector",
+  "$schema": "https://idiomark.protocol/schemas/test-vector",
   "id": "v1/invalid/missing-id",
   "version": "1.0.0",
   "description": "Invalid: Missing required 'id' field",
   "category": "invalid",
   "input": {
-    "pcp": "1.0.0",
+    "idiomark": "1.0.0",
     "created": "2026-01-01T00:00:00Z",
     "updated": "2026-01-01T00:00:00Z",
     "metadata": {

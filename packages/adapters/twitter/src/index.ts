@@ -1,8 +1,8 @@
 /**
- * Twitter/X Adapter for PCP
+ * Twitter/X Adapter for Idiomark
  *
  * Fetches tweets, replies, retweets, and likes from Twitter API v2
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -640,7 +640,7 @@ export class TwitterAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: TwitterFetchOptions = {}): Promise<TwitterAdapterOutput> {
     const content = await this.fetchData(options)

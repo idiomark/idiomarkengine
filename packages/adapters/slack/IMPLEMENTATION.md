@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Slack adapter for PCP protocol provides complete integration with the Slack Web API to extract user messages, reactions, threads, and channel activity for personality analysis.
+The Slack adapter for Idiomark protocol provides complete integration with the Slack Web API to extract user messages, reactions, threads, and channel activity for personality analysis.
 
 ## Implementation Status
 
@@ -122,7 +122,7 @@ Fetches messages from a specific channel.
 
 #### `normalize(raw: RawContent): NormalizedContent`
 
-Converts raw Slack content to PCP format.
+Converts raw Slack content to Idiomark format.
 
 #### `extractRawText(options?: FetchOptions): Promise<SlackAdapterOutput>`
 
@@ -131,7 +131,7 @@ Extracts text content with personality signals.
 ## Usage Example
 
 ```typescript
-import { SlackAdapter } from '@pcp/adapter-slack'
+import { SlackAdapter } from '@idiomark/adapter-slack'
 
 // Create adapter with bot token
 const adapter = new SlackAdapter({
@@ -152,7 +152,7 @@ const data = await adapter.fetchData({
   includeReactions: true
 })
 
-// Normalize for PCP processing
+// Normalize for Idiomark processing
 const normalized = data.map(item => adapter.normalize(item))
 
 // Extract with personality signals

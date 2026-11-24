@@ -1,8 +1,8 @@
 /**
- * Steam Adapter for PCP
+ * Steam Adapter for Idiomark
  *
  * Fetches game library, achievements, reviews, and profile data from Steam Web API
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  *
  * Documentation: https://steamcommunity.com/dev
  * API Reference: https://steamcommunity.com/dev/doc/
@@ -542,7 +542,7 @@ export class SteamAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: SteamFetchOptions = {}): Promise<SteamAdapterOutput> {
     const content = await this.fetchData(options)

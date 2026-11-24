@@ -1,6 +1,6 @@
-# Tor Hidden Service Setup for PCP Sync
+# Tor Hidden Service Setup for Idiomark Sync
 
-This guide covers setting up PCP Sync as a Tor hidden service to prevent relay-level IP surveillance.
+This guide covers setting up Idiomark Sync as a Tor hidden service to prevent relay-level IP surveillance.
 
 ## What This Solves
 
@@ -14,7 +14,7 @@ This guide covers setting up PCP Sync as a Tor hidden service to prevent relay-l
 
 - Linux server (Ubuntu/Debian recommended)
 - Root access
-- PCP Sync Server already configured
+- Idiomark Sync Server already configured
 
 ## Server Setup
 
@@ -64,8 +64,8 @@ sudo systemctl restart tor
 Edit `/etc/tor/torrc`:
 
 ```conf
-# PCP Sync Hidden Service
-HiddenServiceDir /var/lib/tor/pcp-sync/
+# Idiomark Sync Hidden Service
+HiddenServiceDir /var/lib/tor/idiomark-sync/
 HiddenServicePort 80 127.0.0.1:8080
 ```
 
@@ -78,7 +78,7 @@ sudo systemctl restart tor
 Get your .onion address:
 
 ```bash
-sudo cat /var/lib/tor/pcp-sync/hostname
+sudo cat /var/lib/tor/idiomark-sync/hostname
 # Output: abc123xyz456.onion
 ```
 
@@ -87,8 +87,8 @@ sudo cat /var/lib/tor/pcp-sync/hostname
 Use the included TorController:
 
 ```typescript
-import { TorHiddenSyncServer } from '@pcp/sync/server/tor'
-import { SyncServer } from '@pcp/sync'
+import { TorHiddenSyncServer } from '@idiomark/sync/server/tor'
+import { SyncServer } from '@idiomark/sync'
 
 // Start sync server on localhost only
 const syncServer = new SyncServer({
@@ -114,7 +114,7 @@ console.log(`Sync server running at ${info.url}`)
 3. Use the Tor client with port 9150:
 
 ```typescript
-import { TorSyncClient } from '@pcp/sync/client/tor-client'
+import { TorSyncClient } from '@idiomark/sync/client/tor-client'
 
 const client = new TorSyncClient({
   proxyPort: 9150  // Tor Browser default
@@ -141,7 +141,7 @@ tor --daemon
 2. Use the default SOCKS port (9050):
 
 ```typescript
-import { TorSyncClient } from '@pcp/sync/client/tor-client'
+import { TorSyncClient } from '@idiomark/sync/client/tor-client'
 
 const client = new TorSyncClient({
   proxyPort: 9050  // tor daemon default
@@ -165,7 +165,7 @@ Add anonymous sessions to prevent the server from building user profiles:
 ### Server Side
 
 ```typescript
-import { AnonymousSessionManager } from '@pcp/sync/server/anonymous-session'
+import { AnonymousSessionManager } from '@idiomark/sync/server/anonymous-session'
 
 const sessionManager = new AnonymousSessionManager({
   sessionDuration: 24 * 60 * 60 * 1000,  // 24 hours
@@ -218,7 +218,7 @@ curl --socks5 127.0.0.1:9050 http://YOUR_ONION_ADDRESS.onion
 ### Test Client
 
 ```typescript
-import { TorSyncClient } from '@pcp/sync/client/tor-client'
+import { TorSyncClient } from '@idiomark/sync/client/tor-client'
 
 const client = new TorSyncClient()
 
@@ -268,7 +268,7 @@ sudo usermod -a -G debian-tor $USER
 sudo journalctl -u tor -f
 
 # Verify hidden service files
-sudo ls -la /var/lib/tor/pcp-sync/
+sudo ls -la /var/lib/tor/idiomark-sync/
 ```
 
 ## Security Checklist
@@ -302,7 +302,7 @@ sudo ls -la /var/lib/tor/pcp-sync/
          │  No IP visible                    │  Only
          │                                   ▼
          │                          ┌────────────────┐
-         └──────────────────────────│  PCP Sync      │
+         └──────────────────────────│  Idiomark Sync      │
                                     │  Server        │
                                     │  127.0.0.1:8080│
                                     └────────────────┘

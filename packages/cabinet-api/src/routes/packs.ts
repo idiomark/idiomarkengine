@@ -225,7 +225,7 @@ app.get('/:packId/download', (c) => {
   return c.json({
     ...pack,
     format,
-    downloadUrl: `https://api.cabinet.pcpprotocol.com/downloads/${packId}/${format}.zip`,
+    downloadUrl: `https://api.cabinet.idiomarkprotocol.com/downloads/${packId}/${format}.zip`,
     message: `In production, this would return a ${format} package`,
   })
 })

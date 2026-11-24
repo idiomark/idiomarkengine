@@ -1,5 +1,5 @@
 /**
- * PCP Protocol - ZK Proof Engine
+ * Idiomark - ZK Proof Engine
  *
  * Main ProofGenerator class using Groth16 for ZK-SNARK proofs
  *
@@ -197,7 +197,7 @@ export class ZKProofGenerator {
       method: 'api_key',
       verified_at: new Date().toISOString(),
       confidence: 0.9,
-      verifier: 'pcp-protocol-service'
+      verifier: 'idiomark-service'
     }
 
     return mockMetadata

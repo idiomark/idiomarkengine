@@ -1,6 +1,6 @@
-# PCP Content Index
+# Idiomark Content Index
 
-> Complete catalog of all PCP documents, papers, research, and content.
+> Complete catalog of all Idiomark documents, papers, research, and content.
 
 **Last Updated:** 2026-02-22
 
@@ -20,7 +20,7 @@
 
 | Title | Location | Status | Date |
 |-------|----------|--------|------|
-| PCP Fun V0 | `docs/whitepaper/PCP-Fun-V0-WhitePaper.md` | Complete | 2026-02-18 |
+| Idiomark Fun V0 | `docs/whitepaper/Idiomark-Fun-V0-WhitePaper.md` | Complete | 2026-02-18 |
 | Abstract | `docs/whitepaper/abstract.md` | Draft | 2026-02-19 |
 | Outline | `docs/whitepaper/outline.md` | Draft | 2026-02-18 |
 
@@ -46,7 +46,7 @@
 | Topic | Location | Type |
 |-------|----------|------|
 | Identity Systems Research | Various in `docs/research/` | Deep dives |
-| PCP over Tor | `docs/research/pcp-over-tor.*` | Research |
+| Idiomark over Tor | `docs/research/idiomark-over-tor.*` | Research |
 | Competitive Analysis | `docs-internal/competitive-positioning-deck.md` | Analysis |
 
 ### 📐 Diagrams & Architecture
@@ -72,7 +72,7 @@
 
 | Status | Count | Examples |
 |--------|-------|----------|
-| **Complete** | 5+ | PCP Fun V0, CLI reference |
+| **Complete** | 5+ | Idiomark Fun V0, CLI reference |
 | **In Progress** | 3+ | Personality unlearning |
 | **Draft** | 10+ | White paper abstract, outlines |
 | **Template** | 2+ | Paper outline, ADR template |
@@ -111,7 +111,7 @@ find docs/research/ -name "*.md" | wc -l     # Research
 2. **Update this index** immediately
 
 3. **Link from project:**
-   - PCP Dashboard → `10_PROJECTS/PCP/Dashboard.md`
+   - Idiomark Dashboard → `10_PROJECTS/Idiomark/Dashboard.md`
    - COLLAB.md → Mention what we're working on
 
 ### Status Tracking
@@ -129,7 +129,7 @@ Use these status tags:
 ## Related Systems
 
 - **Research Index:** `claude.code.xyz/RESEARCH-INDEX.md` - All research across vaults
-- **COLLAB.md:** `anything.xyz/10_PROJECTS/PCP/COLLAB.md` - Session handoff
+- **COLLAB.md:** `anything.xyz/10_PROJECTS/Idiomark/COLLAB.md` - Session handoff
 - **Ideas:** `anything.xyz/20_IDEAS/inbox.md` - Raw ideas before becoming papers
 
 ---

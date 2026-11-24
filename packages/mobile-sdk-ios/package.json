@@ -1,18 +1,18 @@
 {
   "name": "@idiomark/mobile-sdk-ios",
   "version": "0.1.0",
-  "description": "iOS SDK for PCP personality storage and inference",
+  "description": "iOS SDK for Idiomark personality storage and inference",
   "type": "module",
-  "main": "./Sources/PCPSDK.swift",
+  "main": "./Sources/IdiomarkSDK.swift",
   "exports": {
     ".": {
-      "types": "./Sources/PCPSDK.swift"
+      "types": "./Sources/IdiomarkSDK.swift"
     }
   },
   "files": ["Sources"],
   "scripts": {
-    "build": "xcodebuild -scheme PCPSDK -sdk mac-silicon",
-    "test": "xcodebuild test -scheme PCPSDK -sdk mac-silicon -destination 'platform=iOS Simulator,name=iPhone 16'",
+    "build": "xcodebuild -scheme IdiomarkSDK -sdk mac-silicon",
+    "test": "xcodebuild test -scheme IdiomarkSDK -sdk mac-silicon -destination 'platform=iOS Simulator,name=iPhone 16'",
     "lint": "swiftlint Sources/**/*.swift --strict",
     "format": "swiftformat Sources/**/*.swift",
     "typecheck": "swift -type-check Sources/**/*.swift"

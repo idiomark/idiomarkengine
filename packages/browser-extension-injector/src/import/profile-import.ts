@@ -1,13 +1,13 @@
 // src/import/profile-import.ts
 
-import type { PCPProfile, PersonalityProfile, VoiceProfile, PatternProfile, KnowledgeProfile } from '../types/profile'
+import type { IdiomarkProfile, PersonalityProfile, VoiceProfile, PatternProfile, KnowledgeProfile } from '../types/profile'
 
 /**
- * Parse and normalize an imported profile file into a PCPProfile.
+ * Parse and normalize an imported profile file into a IdiomarkProfile.
  *
- * Accepts both native PCP profile JSON (format/protocol_version + personality)
+ * Accepts both native Idiomark profile JSON (format/protocol_version + personality)
  * and .idiomark persona files (idiomark version + personality). The idiomark
- * personality payload shares the PCP shape but omits several fields the
+ * personality payload shares the Idiomark shape but omits several fields the
  * converters rely on, so missing fields are filled with safe defaults.
  */
 
@@ -27,12 +27,12 @@ interface IdiomarkFile {
   personality: Record<string, unknown>
 }
 
-/** Raw shape of a native PCP profile file (fields may be missing) */
-interface PCPRawFile {
+/** Raw shape of a native Idiomark profile file (fields may be missing) */
+interface IdiomarkRawFile {
   format?: string
   protocol_version?: string
-  identity?: PCPProfile['identity']
-  metadata?: Partial<PCPProfile['metadata']>
+  identity?: IdiomarkProfile['identity']
+  metadata?: Partial<IdiomarkProfile['metadata']>
   personality: Record<string, unknown>
 }
 
@@ -53,7 +53,7 @@ interface RawPatterns {
   punctuation?: { exclamation_frequency?: number; question_frequency?: number; period_frequency?: number }
 }
 
-/** Loose knowledge shape covering both PCP (topics) and idiomark (mentions) layouts */
+/** Loose knowledge shape covering both Idiomark (topics) and idiomark (mentions) layouts */
 interface RawKnowledge {
   topics?: { primary?: string[]; secondary?: string[] }
   frequent_terms?: string[]
@@ -61,13 +61,13 @@ interface RawKnowledge {
 }
 
 /**
- * Parse the text contents of an imported profile file into a normalized PCPProfile.
+ * Parse the text contents of an imported profile file into a normalized IdiomarkProfile.
  *
  * @param text - Raw file contents (JSON)
- * @returns A normalized PCPProfile with all fields the converters depend on
+ * @returns A normalized IdiomarkProfile with all fields the converters depend on
  * @throws {Error} If the file is not valid JSON or has no personality object
  */
-export function parseProfileFile(text: string): PCPProfile {
+export function parseProfileFile(text: string): IdiomarkProfile {
   let raw: unknown
   try {
     raw = JSON.parse(text)
@@ -89,20 +89,20 @@ export function parseProfileFile(text: string): PCPProfile {
     return normalizeIdiomark(raw as unknown as IdiomarkFile)
   }
 
-  return normalizePCP(raw as unknown as PCPRawFile)
+  return normalizeIdiomark(raw as unknown as IdiomarkRawFile)
 }
 
 /**
- * Normalize a native PCP profile, filling defaults for missing optional fields.
+ * Normalize a native Idiomark profile, filling defaults for missing optional fields.
  */
-function normalizePCP(raw: PCPRawFile): PCPProfile {
+function normalizeIdiomark(raw: IdiomarkRawFile): IdiomarkProfile {
   const now = new Date().toISOString()
   const createdAt = raw.metadata?.created_at || now
   const id = raw.identity?.id || createdAt
   const name = raw.identity?.name || 'Imported Profile'
 
   return {
-    format: raw.format || 'pcp',
+    format: raw.format || 'idiomark',
     protocol_version: raw.protocol_version || '1.0.0',
     metadata: {
       created_at: createdAt,
@@ -119,9 +119,9 @@ function normalizePCP(raw: PCPRawFile): PCPProfile {
 }
 
 /**
- * Normalize an .idiomark persona file into PCPProfile shape.
+ * Normalize an .idiomark persona file into IdiomarkProfile shape.
  */
-function normalizeIdiomark(raw: IdiomarkFile): PCPProfile {
+function normalizeIdiomark(raw: IdiomarkFile): IdiomarkProfile {
   const createdAt = raw.created || raw.updated || new Date().toISOString()
   const name = raw.metadata?.entity?.name || raw.id || 'Imported Profile'
   const id = raw.id || createdAt
@@ -194,7 +194,7 @@ function normalizePatterns(raw: RawPatterns | undefined): PatternProfile {
 }
 
 function normalizeKnowledge(raw: RawKnowledge | undefined): KnowledgeProfile {
-  // PCP files carry topics; idiomark files carry mentions.projects instead.
+  // Idiomark files carry topics; idiomark files carry mentions.projects instead.
   // Fall back to mentions.projects so idiomark expertise still surfaces.
   const primary = raw?.topics?.primary ?? raw?.mentions?.projects ?? []
 

@@ -1,5 +1,5 @@
 /**
- * PCP Labs - Active Research Experiments
+ * Idiomark Labs - Active Research Experiments
  *
  * Each experiment follows proper research methodology:
  * - Clear hypothesis
@@ -158,7 +158,7 @@ export const experiments: Experiment[] = [
     implications: [
       'Could enable personality capture beyond stated traits to actual cognitive patterns',
       'May provide stronger identity verification than self-report measures',
-      'Foundation for "cognitive fingerprint" in PCP binary format'
+      'Foundation for "cognitive fingerprint" in Idiomark binary format'
     ],
 
     researchPlanUrl: '/research/authenticity-plan',
@@ -217,15 +217,15 @@ export const experiments: Experiment[] = [
       {
         type: 'surprising',
         title: 'White Label Distribution Opportunity',
-        description: 'JBoard, Logicspice, HiringThing power hundreds of job boards. One plugin could propagate PCPF to massive distribution.',
+        description: 'JBoard, Logicspice, HiringThing power hundreds of job boards. One plugin could propagate IdiomarkF to massive distribution.',
         confidence: 'medium'
       }
     ],
 
     implications: [
-      'PCPF (PCP Forms) wedge: Universal job application profile',
-      'PCPS (PCP Sign) moat: Kill switch nobody else will build',
-      'First target: Gaming job boards (aligned with PCPG)',
+      'IdiomarkF (Idiomark Forms) wedge: Universal job application profile',
+      'IdiomarkS (Idiomark Sign) moat: Kill switch nobody else will build',
+      'First target: Gaming job boards (aligned with IdiomarkG)',
       'Clear monetization: ATS integration, white label plugins'
     ],
 
@@ -244,8 +244,8 @@ export const experiments: Experiment[] = [
     status: 'findings',
     category: 'market',
 
-    hypothesis: 'PCP\'s defensible position is ecosystem velocity (implementation complexity + network effects + certification + DX), not a single technical innovation.',
-    hypothesisDetail: 'We hypothesize that while big AI players could replicate PCP technically, they have no incentive to do so yet.',
+    hypothesis: 'Idiomark\'s defensible position is ecosystem velocity (implementation complexity + network effects + certification + DX), not a single technical innovation.',
+    hypothesisDetail: 'We hypothesize that while big AI players could replicate Idiomark technically, they have no incentive to do so yet.',
 
     methodology: [
       'Analyze security/infrastructure players (Doppler, HashiCorp) positioning',
@@ -269,7 +269,7 @@ export const experiments: Experiment[] = [
       {
         type: 'validated',
         title: 'Four Moat Thesis Confirmed',
-        description: 'PCP defensibility: (1) Implementation complexity, (2) Network effects, (3) Certification authority, (4) Developer experience.',
+        description: 'Idiomark defensibility: (1) Implementation complexity, (2) Network effects, (3) Certification authority, (4) Developer experience.',
         confidence: 'high'
       },
       {
@@ -304,7 +304,7 @@ export const experiments: Experiment[] = [
     status: 'analysis',
     category: 'technical',
 
-    hypothesis: 'A purpose-built binary format for PCP files can achieve >80% size reduction vs JSON while maintaining <10ms parse latency.',
+    hypothesis: 'A purpose-built binary format for Idiomark files can achieve >80% size reduction vs JSON while maintaining <10ms parse latency.',
     hypothesisDetail: 'We hypothesize that custom section definitions, field-level compression, and protocol-aware encoding will significantly outperform generic compression.',
 
     methodology: [
@@ -359,14 +359,14 @@ export const experiments: Experiment[] = [
     status: 'findings',
     category: 'standards',
 
-    hypothesis: 'PCP can position as the personality layer atop existing identity standards (W3C DID, eIDAS 2.0, OpenID) rather than competing with them.',
-    hypothesisDetail: 'We hypothesize that PCP complements rather than competes with identity protocols - they handle WHO you are, PCP handles HOW you communicate.',
+    hypothesis: 'Idiomark can position as the personality layer atop existing identity standards (W3C DID, eIDAS 2.0, OpenID) rather than competing with them.',
+    hypothesisDetail: 'We hypothesize that Idiomark complements rather than competes with identity protocols - they handle WHO you are, Idiomark handles HOW you communicate.',
 
     methodology: [
       'Map 11 identity/social protocols (W3C DID, ActivityPub, AT Protocol, Solid, etc.)',
       'Analyze personality/communication layer in each protocol',
       'Identify integration points and compatibility approaches',
-      'Design PCP as complement, not replacement',
+      'Design Idiomark as complement, not replacement',
       'Validate with standards body documentation'
     ],
 
@@ -382,26 +382,26 @@ export const experiments: Experiment[] = [
     findings: [
       {
         type: 'validated',
-        title: 'PCP is Complementary Layer',
-        description: 'Identity protocols (DID, eIDAS, OpenID) handle authentication. None handle communication style or behavioral patterns. PCP is the missing layer.',
+        title: 'Idiomark is Complementary Layer',
+        description: 'Identity protocols (DID, eIDAS, OpenID) handle authentication. None handle communication style or behavioral patterns. Idiomark is the missing layer.',
         confidence: 'high'
       },
       {
         type: 'validated',
         title: 'W3C DID as User Identity URI',
-        description: 'PCP can use W3C DID as the user identity URI, providing immediate interoperability.',
+        description: 'Idiomark can use W3C DID as the user identity URI, providing immediate interoperability.',
         confidence: 'high'
       },
       {
         type: 'validated',
         title: 'ActivityPub/AT Protocol Integration',
-        description: 'Fediverse protocols could carry PCP data for portable personality across decentralized social networks.',
+        description: 'Fediverse protocols could carry Idiomark data for portable personality across decentralized social networks.',
         confidence: 'medium'
       }
     ],
 
     implications: [
-      'PCP positions as "TCP/IP of personality" - a layer, not a platform',
+      'Idiomark positions as "TCP/IP of personality" - a layer, not a platform',
       'No standards war - complement existing work',
       'VC pitch: "We\'re not building another identity protocol"'
     ],
@@ -433,7 +433,7 @@ export const researchTimeline: TimelineEvent[] = [
     date: '2026-02-01',
     type: 'hypothesis',
     title: 'Identity Protocol Positioning',
-    description: 'Identified PCP as complementary layer to W3C DID, not competitor',
+    description: 'Identified Idiomark as complementary layer to W3C DID, not competitor',
     experimentId: 'EXP-006'
   },
   {
@@ -454,7 +454,7 @@ export const researchTimeline: TimelineEvent[] = [
     date: '2026-02-14',
     type: 'decision',
     title: 'IRB Application Submitted',
-    description: 'Submitted IRB application for authenticity research protocol PCP-AUTH-2026-001',
+    description: 'Submitted IRB application for authenticity research protocol Idiomark-AUTH-2026-001',
     experimentId: 'EXP-001'
   },
   {

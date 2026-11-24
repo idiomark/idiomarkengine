@@ -1,5 +1,5 @@
 /**
- * Epic Games Adapter for PCP
+ * Epic Games Adapter for Idiomark
  *
  * Fetches game library and achievements from Epic Games Store
  */

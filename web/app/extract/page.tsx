@@ -128,7 +128,7 @@ export default function ExtractPage() {
   const [handles, setHandles] = useState<Record<string, string>>({})
   const [sampleSize, setSampleSize] = useState(1000)
   const [dateRange, setDateRange] = useState(90)
-  const [filename, setFilename] = useState('personality.pcp')
+  const [filename, setFilename] = useState('personality.idiomark')
   const [isProcessing, setIsProcessing] = useState(false)
   const [progress, setProgress] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
@@ -385,7 +385,7 @@ export default function ExtractPage() {
             <span className="text-primary italic">Digital Self</span>
           </h1>
           <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-center">
-            Select platforms, provide handles, and generate your portable .pcp file
+            Select platforms, provide handles, and generate your portable .idiomark file
           </p>
         </div>
 
@@ -734,7 +734,7 @@ export default function ExtractPage() {
                 type="text"
                 value={filename}
                 onChange={(e) => setFilename(e.target.value)}
-                placeholder="personality.pcp"
+                placeholder="personality.idiomark"
                 className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
@@ -782,7 +782,7 @@ export default function ExtractPage() {
                 className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-10 py-4 archive-border-thick emboss-raised hover-lift disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
-                EXTRACT.PCP
+                EXTRACT.Idiomark
               </Button>
             </div>
           </div>

@@ -1,6 +1,6 @@
 # 5. UNCONVENTIONAL IDEAS
 
-This section presents radical concepts that differentiate PCP from conventional approaches to AI privacy. These ideas are designed to provoke thought, inspire innovation, and establish PCP as truly visionary.
+This section presents radical concepts that differentiate Idiomark from conventional approaches to AI privacy. These ideas are designed to provoke thought, inspire innovation, and establish Idiomark as truly visionary.
 
 ## 5.1 Forgettability as a Feature, Not a Cost
 
@@ -17,7 +17,7 @@ The mental model:
 
 **This mindset is wrong.**
 
-### 5.1.2 The PCP Mindset
+### 5.1.2 The Idiomark Mindset
 
 We propose repositioning privacy from cost to competitive advantage:
 
@@ -35,7 +35,7 @@ We believe privacy will follow the same trajectory:
 - **2030s:** Privacy = competitive differentiator
 - **2035s:** Privacy = table stakes
 
-**PCP is positioned for the 2030s.**
+**Idiomark is positioned for the 2030s.**
 
 ### 5.1.3 The Forgettability Score as Competitive Moat
 
@@ -45,31 +45,31 @@ We believe privacy will follow the same trajectory:
 |---------|---------------------|-----------------|-----------------|
 | ChatGPT | 0.3 | "We delete your data" | Follower |
 | Claude | 0.4 | "We try to forget" | Follower |
-| PCP-powered apps | 1.0 | "We prove we forgot" | Leader |
+| Idiomark-powered apps | 1.0 | "We prove we forgot" | Leader |
 
 **The ecosystem effect:**
 
 ```
 Users demand: "Show me your Forgettability Score"
     ↓
-Services respond: "We need to integrate PCP to get to 1.0"
+Services respond: "We need to integrate Idiomark to get to 1.0"
     ↓
-PCP becomes: The standard for privacy-respecting AI
+Idiomark becomes: The standard for privacy-respecting AI
     ↓
 Network effects: More services → more users → more services
 ```
 
 **The business model:**
 
-1. **PCP Protocol** (free): Open source unlearning framework
-2. **PCP Pro** (paid): Enterprise features, SLA guarantees, certification
-3. **PCP Verify** (paid): Third-party auditing, certification badges
-4. **PCP Data** (future): Aggregated, anonymized insights for research
+1. **Idiomark** (free): Open source unlearning framework
+2. **Idiomark Pro** (paid): Enterprise features, SLA guarantees, certification
+3. **Idiomark Verify** (paid): Third-party auditing, certification badges
+4. **Idiomark Data** (future): Aggregated, anonymized insights for research
 
 **The moat:**
 - First-mover advantage in unlearning
 - Network effects from protocol adoption
-- Brand association with privacy ("PCP = forgot me")
+- Brand association with privacy ("Idiomark = forgot me")
 - Regulatory relationships (working with lawmakers on standards)
 
 ### 5.1.4 The "Benevolent Forgetter" Brand
@@ -85,7 +85,7 @@ Network effects: More services → more users → more services
 
 **The positioning matrix:**
 
-| Dimension | Traditional Privacy | PCP |
+| Dimension | Traditional Privacy | Idiomark |
 |-----------|-------------------|-----|
 | **Privacy as...** | Cost center | Competitive advantage |
 | **Deletion** | Legal obligation to minimize | Technical capability to demonstrate |
@@ -94,7 +94,7 @@ Network effects: More services → more users → more services
 | **Verification** | Internal audits | Public, cryptographically verifiable proofs |
 
 **The brand promise:**
-> When PCP forgets you, it actually happened. And we can prove it.
+> When Idiomark forgets you, it actually happened. And we can prove it.
 
 ## 5.2 The Personality DAO
 
@@ -107,7 +107,7 @@ A single user has minimal leverage against AI giants:
 
 **The power asymmetry:**
 - AI company: $100B valuation, army of lawyers, data on billions
-- Individual user: One .pcp file, no leverage, no recourse
+- Individual user: One .idiomark file, no leverage, no recourse
 
 ### 5.2.2 The Solution: Collective Bargaining for Data
 
@@ -192,7 +192,7 @@ If an AI company violates terms:
 
 ### 5.2.4 The Long-Term Vision
 
-**Phase 1 (2025):** Individual PCP files
+**Phase 1 (2025):** Individual Idiomark files
 **Phase 2 (2026):** Unlearning protocol
 **Phase 3 (2027):** Personality DAO launch
 **Phase 4 (2028):** DAO becomes major data seller
@@ -207,7 +207,7 @@ If an AI company violates terms:
 
 ### 5.3.1 The Controversial Proposal
 
-**We propose the PCP protocol include a mechanism:**
+**We propose the Idiomark protocol include a mechanism:**
 
 > In extreme circumstances (state-level abuse, existential threats), the protocol guardian can trigger emergency unlearning across the entire network.
 
@@ -263,7 +263,7 @@ interface EmergencyUnlearning {
 - Companies comply with government demands
 - Users have no recourse
 
-**The PCP model:**
+**The Idiomark model:**
 - Users trust the protocol guardian to destroy their data
 - Guardian refuses unethical demands
 - Guardian can trigger network-wide deletion
@@ -282,7 +282,7 @@ interface EmergencyUnlearning {
 
 > The protocol has a kill switch. Not for control, but for protection.
 
-> When the rubber meets the road, when your safety is on the line, PCP will destroy your data rather than hand it over.
+> When the rubber meets the road, when your safety is on the line, Idiomark will destroy your data rather than hand it over.
 
 > This is the benevolent dictator's promise.
 
@@ -295,7 +295,7 @@ interface EmergencyUnlearning {
 - **DNS:** Root zone can be revoked (rarely used, but exists)
 - **Certificate authorities:** Can revoke certificates (used for compromise)
 
-**The PCP difference:**
+**The Idiomark difference:**
 - Network-wide (not just one service)
 - Emergency trigger (not just normal operations)
 - Benevolent intent (protection, not control)
@@ -350,8 +350,8 @@ Personality futures:
 - If it's alienable, it should be tradeable
 - If it's tradeable, there should be a market
 
-**PCP enables this by:**
-- Standardizing personality data (.pcp format)
+**Idiomark enables this by:**
+- Standardizing personality data (.idiomark format)
 - Enforcing ownership rights (cryptographic signatures)
 - Enabling revocation (futures can be burned)
 
@@ -360,7 +360,7 @@ Personality futures:
 ```typescript
 interface PersonalityFuture {
   // The underlying asset
-  pcpFileId: string;
+  idiomarkFileId: string;
 
   // The future contract
   buyer: string;  // AI company
@@ -410,7 +410,7 @@ The point is not necessarily to implement a futures market, but to raise questio
 
 **These questions need to be asked before the technology matures.**
 
-PCP is starting the conversation.
+Idiomark is starting the conversation.
 
 ---
 

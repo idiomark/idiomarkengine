@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-mastodon",
   "version": "1.0.0",
-  "description": "Mastodon adapter for PCP extraction",
+  "description": "Mastodon adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

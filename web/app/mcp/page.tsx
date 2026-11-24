@@ -125,7 +125,7 @@ export default function MCPPage() {
           </h1>
 
           <p className="text-muted-foreground max-w-xl mb-8 leading-relaxed">
-            The PCP MCP server provides your personality profile to any Model Context Protocol
+            The Idiomark MCP server provides your personality profile to any Model Context Protocol
             compatible client. Claude Desktop, Cursor, Windsurf, and more can now understand
             how you communicate.
           </p>
@@ -139,7 +139,7 @@ export default function MCPPage() {
               Install Server
             </Link>
             <Link
-              href="https://github.com/pcp-protocol/pcp-protocol/tree/main/packages/mcp-server"
+              href="https://github.com/idiomark/idiomarkengine/tree/main/packages/mcp-server"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 border border-border hover:border-primary/50 font-mono text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -210,12 +210,12 @@ export default function MCPPage() {
                 <Step
                   number={1}
                   title="Configure MCP Client"
-                  description="Add the PCP MCP server to your Claude Desktop, Cursor, or other MCP client configuration."
+                  description="Add the Idiomark MCP server to your Claude Desktop, Cursor, or other MCP client configuration."
                 />
                 <Step
                   number={2}
                   title="Load Your Profile"
-                  description="Point the server to your profile.pcp.json file or PCP Cloud account."
+                  description="Point the server to your profile.idiomark.json file or Idiomark Cloud account."
                 />
                 <Step
                   number={3}
@@ -239,13 +239,13 @@ export default function MCPPage() {
                 <pre className="font-mono text-xs text-muted-foreground overflow-x-auto leading-relaxed">
 {`{
   "mcpServers": {
-    "pcp": {
+    "idiomark": {
       "command": "npx",
       "args": [
         "-y",
         "@idiomark/mcp-server",
         "--profile",
-        "~/.pcp/profile.json"
+        "~/.idiomark/profile.json"
       ]
     }
   }
@@ -285,7 +285,7 @@ export default function MCPPage() {
               <FeatureHighlight
                 icon={<Shield className="w-4 h-4" strokeWidth={1.5} />}
                 title="Profile Validation"
-                description="Validates your PCP profile against the schema before serving."
+                description="Validates your Idiomark profile against the schema before serving."
               />
             </div>
           </div>
@@ -339,7 +339,7 @@ export default function MCPPage() {
                     <div className="text-muted-foreground/60 mb-2"># Run directly with npx</div>
                     <code className="block">npx -y @idiomark/mcp-server</code>
                     <code className="block mt-2">npx -y @idiomark/mcp-server \\</code>
-                    <code className="block">  --profile ./profile.pcp.json</code>
+                    <code className="block">  --profile ./profile.idiomark.json</code>
                   </div>
                   <p className="text-xs text-muted-foreground/60 pt-2">
                     No installation required. Uses npx to run the latest version.

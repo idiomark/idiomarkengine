@@ -1,8 +1,8 @@
 /**
- * Reddit Adapter for PCP
+ * Reddit Adapter for Idiomark
  *
  * Fetches user data, posts, comments, upvotes, and subreddit activity from Reddit
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {
@@ -455,7 +455,7 @@ export class RedditAdapter implements PlatformAdapter {
 
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.auth.accessToken}`,
-      'User-Agent': 'pcp-protocol-reddit-adapter/1.0',
+      'User-Agent': 'idiomark-reddit-adapter/1.0',
       'Accept': 'application/json'
     }
 

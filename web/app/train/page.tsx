@@ -150,14 +150,14 @@ export default function TrainPage() {
     const reader = new FileReader()
     reader.onload = (event) => {
       try {
-        const pcp = JSON.parse(event.target?.result as string)
-        if (pcp.personality) {
-          setPersonality(pcp.personality)
+        const idiomark = JSON.parse(event.target?.result as string)
+        if (idiomark.personality) {
+          setPersonality(idiomark.personality)
           setUploadedFile(file.name)
           setConfidence(0.7)
         }
       } catch (error) {
-        alert('Invalid PCP file')
+        alert('Invalid Idiomark file')
       }
     }
     reader.readAsText(file)
@@ -166,25 +166,25 @@ export default function TrainPage() {
   const downloadPersonality = () => {
     if (!personality) return
 
-    const pcp = {
-      pcp: '1.0.0',
-      id: `pcp-${Date.now()}`,
+    const idiomark = {
+      idiomark: '1.0.0',
+      id: `idiomark-${Date.now()}`,
       generated: new Date().toISOString(),
       personality: {
         ...personality,
         metadata: {
-          source: 'pcp-protocol/training',
+          source: 'idiomark/training',
           messageCount: messages.filter(m => m.role === 'user').length,
           confidence
         }
       }
     }
 
-    const blob = new Blob([JSON.stringify(pcp, null, 2)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify(idiomark, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `personality-${Date.now()}.pcp`
+    a.download = `personality-${Date.now()}.idiomark`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -239,13 +239,13 @@ export default function TrainPage() {
                 <div>
                   <h3 className="font-display text-xl font-semibold">Import Existing Profile</h3>
                   <p className="font-mono-display text-xs text-muted-foreground mt-1">
-                    Upload a .pcp file to continue training
+                    Upload a .idiomark file to continue training
                   </p>
                 </div>
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".pcp,.json"
+                  accept=".idiomark,.json"
                   onChange={handleFileUpload}
                   className="hidden"
                 />
@@ -385,7 +385,7 @@ export default function TrainPage() {
                 className="flex-1 bg-foreground text-background hover:bg-primary hover:text-background brutal-border-thick font-mono-display text-sm sharp-shadow hover-lift"
               >
                 <Download className="w-4 h-4 mr-2" />
-                EXPORT .PCP
+                EXPORT .Idiomark
               </Button>
             </div>
           </div>

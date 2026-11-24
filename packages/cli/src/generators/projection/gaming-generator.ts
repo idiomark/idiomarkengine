@@ -2,7 +2,7 @@
  * Gaming Projection Adapter Generator
  *
  * Generates a gaming adapter (Minecraft, Roblox, VR, etc.)
- * for infusing PCP personalities into game worlds
+ * for infusing Idiomark personalities into game worlds
  */
 
 import type { ProjectionCreateOptions } from '../../commands/projection-adapter'
@@ -34,7 +34,7 @@ function generateIndexFile(name: string, className: string, gameType: string): s
   return `/**
  * ${className} Gaming Adapter
  *
- * Applies PCP personality to ${gameType} game interactions
+ * Applies Idiomark personality to ${gameType} game interactions
  */
 
 import { GameAdapter } from '@idiomark/projectors'
@@ -171,7 +171,7 @@ export async function start${className}Adapter(options: ${className}GameOptions)
 
 // CLI entry point
 if (require.main === module) {
-  const personalityPath = process.argv[2] || 'personality.pcp'
+  const personalityPath = process.argv[2] || 'personality.idiomark'
   const personality = JSON.parse(require('fs').readFileSync(personalityPath, 'utf-8'))
 
   const serverConfig: GameServerConfig = {
@@ -591,7 +591,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions): st
   return JSON.stringify({
     name: `@idiomark/projection-adapter-${name}`,
     version: '1.0.0',
-    description: options.description || `${name} gaming projection adapter for PCP Protocol`,
+    description: options.description || `${name} gaming projection adapter for Idiomark`,
     type: 'module',
     main: './dist/index.js',
     types: './dist/index.d.ts',
@@ -620,7 +620,7 @@ function generatePackageJson(name: string, options: ProjectionCreateOptions): st
       typescript: '^5.7.3',
       vitest: '^3.0.7'
     },
-    pcp: {
+    idiomark: {
       type: 'gaming',
       game: name,
       status: 'experimental'
@@ -671,11 +671,11 @@ export default defineConfig({
 function generateReadme(name: string, className: string, gameType: string, description?: string): string {
   return `# @idiomark/projection-adapter-${name}
 
-${description || `${name} gaming projection adapter for PCP Protocol`}
+${description || `${name} gaming projection adapter for Idiomark`}
 
 ## Overview
 
-This adapter applies a PCP personality to ${gameType} game interactions, enabling personality-infused NPCs, chat responses, and ambient dialogues.
+This adapter applies a Idiomark personality to ${gameType} game interactions, enabling personality-infused NPCs, chat responses, and ambient dialogues.
 
 ## Features
 
@@ -706,14 +706,14 @@ export RCON_PASSWORD=your_password
 ### Start Adapter
 
 \`\`\`bash
-npm start -- ./path/to/personality.pcp
+npm start -- ./path/to/personality.idiomark
 \`\`\`
 
 ## Configuration
 
 ### Personality Integration
 
-The adapter maps PCP personality attributes to game interactions:
+The adapter maps Idiomark personality attributes to game interactions:
 
 - **Voice tone** → NPC dialogue style (formal, casual, humorous, enthusiastic)
 - **Values** → NPC behaviors and response patterns

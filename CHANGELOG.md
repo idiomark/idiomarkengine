@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to PCP Protocol will be documented in this file.
+All notable changes to Idiomark will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **Reproducible Builds**
 - Add deterministic `tsup` configuration (`tsup.config.base.ts`)
 - Add build verification script (`scripts/verify-build.mjs`)
-- Add `pcp verify` CLI command to verify package integrity
+- Add `idiomark verify` CLI command to verify package integrity
 - Prepare infrastructure for SLSA attestations
 
 **Documentation**
@@ -43,10 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial release of PCP Protocol
+- Initial release of Idiomark
 - Core extraction and validation engine
 - Multi-platform adapter system (GitHub, Twitter, Reddit, etc.)
-- PCP file format with digital signatures
+- Idiomark file format with digital signatures
 - CLI tool for extraction and validation
 - SDK for programmatic access
 - Sync server for real-time synchronization

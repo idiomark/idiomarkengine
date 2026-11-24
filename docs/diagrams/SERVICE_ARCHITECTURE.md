@@ -1,4 +1,4 @@
-# PCP Protocol - Service Architecture & Deployment
+# Idiomark - Service Architecture & Deployment
 
 Infrastructure and deployment architecture diagrams.
 
@@ -9,7 +9,7 @@ Infrastructure and deployment architecture diagrams.
 ```mermaid
 graph TB
     subgraph Clients["Clients"]
-        WebClient["Web Browser<br/>pcp.fun"]
+        WebClient["Web Browser<br/>idiomark.fun"]
         MobileClient["Mobile Apps<br/>iOS/Android"]
         Extension["Browser Extension<br/>Chrome/Firefox"]
         VSCodeClient["VS Code Extension"]
@@ -79,7 +79,7 @@ graph TB
 
             subgraph PEPs["PEP Pages"]
                 FunRoute["fun/page.tsx"]
-                PCPDRoute["pcpd/page.tsx"]
+                IdiomarkDRoute["idiomarkd/page.tsx"]
             end
 
             subgraph V1["V1 Routes"]
@@ -98,8 +98,8 @@ graph TB
                 FunLogo["fun-logo.tsx"]
             end
 
-            subgraph PCDComp["pcpd/"]
-                PCPDNav["pcpd-navigation.tsx"]
+            subgraph PCDComp["idiomarkd/"]
+                IdiomarkDNav["idiomarkd-navigation.tsx"]
             end
 
             subgraph UI["ui/"]
@@ -122,7 +122,7 @@ graph TB
     Layout --> Page
 
     FunRoute --> FunComp
-    PCPDRoute --> PCDComp
+    IdiomarkDRoute --> PCDComp
     Page --> UI
 
     Page --> API
@@ -295,7 +295,7 @@ graph TB
 
         subgraph MiscRoutes["Miscellaneous"]
             Health["health.routes.ts"]
-            PCPA["pcpa.routes.ts"]
+            IdiomarkA["idiomarka.routes.ts"]
         end
     end
 
@@ -569,4 +569,4 @@ graph TB
 
 ---
 
-*Generated for PCP Protocol service architecture and deployment visualization*
+*Generated for Idiomark service architecture and deployment visualization*

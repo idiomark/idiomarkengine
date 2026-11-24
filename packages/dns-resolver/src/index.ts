@@ -1,10 +1,10 @@
 /**
- * PCP DNS Resolver — Main Entry Point
+ * Idiomark DNS Resolver — Main Entry Point
  *
  * Export all public APIs
  */
 
-export { resolvePCP, __test__ } from './client.js'
+export { resolveIdiomark, __test__ } from './client.js'
 export {
   parseDNSRecord,
   toResolutionResult,
@@ -19,7 +19,7 @@ export {
 } from './consent.js'
 
 export type {
-  PCPDNSRecord,
+  IdiomarkDNSRecord,
   ResolutionResult,
   StorageEndpoint,
   ConsentPolicy,
@@ -29,5 +29,5 @@ export type {
   ConsentResult,
   FilteredClaims,
   ResolveOptions,
-  PCPResolution
+  IdiomarkResolution
 } from './types.js'

@@ -1,5 +1,5 @@
 /**
- * Data Extensions for PCP SDK
+ * Data Extensions for Idiomark SDK
  *
  * Utility extensions for data processing and encoding
  */

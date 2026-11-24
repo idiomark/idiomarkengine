@@ -1,5 +1,5 @@
 /**
- * PCP Version History API Routes
+ * Idiomark Version History API Routes
  *
  * POST /api/versions/:fileId/rollback - Rollback to version
  */
@@ -27,7 +27,7 @@ export async function POST(
       sha: `rollback_${Date.now()}`.padEnd(40, '0'),
       shortSha: `rollback_${Date.now()}`.substring(0, 7),
       message: message || `Rollback to ${sha.substring(0, 7)}`,
-      author: { name: 'System', email: 'system@pcp.protocol' },
+      author: { name: 'System', email: 'system@idiomark.protocol' },
       timestamp: new Date().toISOString()
     }
 

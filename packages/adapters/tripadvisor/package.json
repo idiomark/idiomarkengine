@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-tripadvisor",
   "version": "1.0.0",
-  "description": "TripAdvisor adapter for PCP extraction",
+  "description": "TripAdvisor adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

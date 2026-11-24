@@ -21,9 +21,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PCP - Personality Characterization Protocol",
+  title: "Idiomark - Personality Characterization Protocol",
   description: "An open standard for portable AI personality. Schema-validated JSON files that work with any LLM, any platform, forever.",
-  keywords: ["PCP", "personality", "AI", "protocol", "digital twin", "voice cloning"],
+  keywords: ["Idiomark", "personality", "AI", "protocol", "digital twin", "voice cloning"],
   icons: {
     icon: [
       { url: '/favicon.ico?v=2026-02-17-d' },

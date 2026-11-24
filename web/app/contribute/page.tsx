@@ -189,7 +189,7 @@ export default function ContributePage() {
               )}
             >
               Contribute to{' '}
-              <span className="text-primary">PCP-Fun</span>
+              <span className="text-primary">Idiomark-Fun</span>
             </h1>
 
             {/* Subheadline */}
@@ -199,7 +199,7 @@ export default function ContributePage() {
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
-              Help build the community layer of PCP Protocol.
+              Help build the community layer of Idiomark.
               Stateless, free, and fun for everyone.
             </p>
 
@@ -211,7 +211,7 @@ export default function ContributePage() {
               )}
             >
               <a
-                href="https://github.com/pcp-protocol/pcp-protocol"
+                href="https://github.com/idiomark/idiomarkengine"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground font-mono text-sm hover:bg-primary/90 transition-colors"
@@ -241,14 +241,14 @@ export default function ContributePage() {
                 icon={Bug}
                 title="Report Bugs"
                 description="Found something broken? Open an issue with steps to reproduce and help us fix it."
-                href="https://github.com/pcp-protocol/pcp/issues/new?labels=bug,fun"
+                href="https://github.com/idiomark/idiomarkengine/issues/new?labels=bug,fun"
                 cta="Open Issue"
               />
               <ContributeCard
                 icon={Lightbulb}
                 title="Suggest Features"
                 description="Have an idea for a new platform adapter or fun improvement? Start a discussion."
-                href="https://github.com/pcp-protocol/pcp/discussions"
+                href="https://github.com/idiomark/idiomarkengine/discussions"
                 cta="Start Discussion"
               />
               <ContributeCard
@@ -298,8 +298,8 @@ export default function ContributePage() {
                   </p>
 
                   <CodeBlock>{`# Clone your fork
-git clone https://github.com/YOUR_USERNAME/pcp.git
-cd pcp
+git clone https://github.com/YOUR_USERNAME/idiomark.git
+cd idiomark
 
 # Install dependencies
 pnpm install
@@ -468,8 +468,8 @@ pnpm -F @idiomark/api-fun test -- --coverage`}</CodeBlock>
 
                   <p className="mt-4 text-sm">
                     Report issues to{' '}
-                    <a href="mailto:conduct@pcp.protocol" className="text-primary hover:underline">
-                      conduct@pcp.protocol
+                    <a href="mailto:conduct@idiomark.protocol" className="text-primary hover:underline">
+                      conduct@idiomark.protocol
                     </a>
                   </p>
                 </Section>
@@ -507,7 +507,7 @@ pnpm -F @idiomark/api-fun test -- --coverage`}</CodeBlock>
               Join the community building the future of AI personality portability.
             </p>
             <a
-              href="https://github.com/pcp-protocol/pcp-protocol"
+              href="https://github.com/idiomark/idiomarkengine"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-mono text-sm hover:bg-primary/90 transition-colors"

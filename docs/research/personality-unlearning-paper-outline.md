@@ -8,7 +8,7 @@
 
 **Draft (~150 words):**
 
-As artificial intelligence systems increasingly learn from our digital interactions, they capture something far more intimate than traditional personal data: our personalities. Every prompt, conversation, and content choice teaches AI systems our voice patterns, reasoning styles, humor, and values—effectively creating digital personality models that are biometric in nature. Yet current privacy frameworks, designed for structured databases, are fundamentally unequipped to handle the "right to be forgotten" in neural networks. This paper introduces **personality unlearning**: the technical and legal framework for removing behavioral and biometric personality data from trained AI models. We present the PCP (Personal Control Protocol) architecture, a trustless identity layer that enables personality as sovereign, portable data while implementing a multi-tiered unlearning system ranging from immediate data deletion to certified model-level forgetting. We introduce the **Forgettability Score**—a metric for quantifying deletion thoroughness—and propose that the future of AI privacy belongs to systems that can prove they forgot. The trustless identification layer of the universe begins here.
+As artificial intelligence systems increasingly learn from our digital interactions, they capture something far more intimate than traditional personal data: our personalities. Every prompt, conversation, and content choice teaches AI systems our voice patterns, reasoning styles, humor, and values—effectively creating digital personality models that are biometric in nature. Yet current privacy frameworks, designed for structured databases, are fundamentally unequipped to handle the "right to be forgotten" in neural networks. This paper introduces **personality unlearning**: the technical and legal framework for removing behavioral and biometric personality data from trained AI models. We present the Idiomark (Personal Control Protocol) architecture, a trustless identity layer that enables personality as sovereign, portable data while implementing a multi-tiered unlearning system ranging from immediate data deletion to certified model-level forgetting. We introduce the **Forgettability Score**—a metric for quantifying deletion thoroughness—and propose that the future of AI privacy belongs to systems that can prove they forgot. The trustless identification layer of the universe begins here.
 
 ---
 
@@ -126,11 +126,11 @@ Their influence is distributed across millions/billions of weights.
 
 ## 3. THE VISION: PERSONALITY AS SOVEREIGN DATA
 
-### 3.1 The PCP Thesis
+### 3.1 The Idiomark Thesis
 
-**What is PCP?**
+**What is Idiomark?**
 - Personal Control Protocol: Open standard for personality data
-- `.pcp` files: Structured personality profiles
+- `.idiomark` files: Structured personality profiles
 - Portable, owned, controlled by the individual
 - Can be granted/revoked to any AI service
 
@@ -141,7 +141,7 @@ User ─────────────────────────
           ┌─────────────────────────────────┤
           │                                 │
     ┌─────▼─────┐                     ┌─────▼─────┐
-    │  .pcp     │                     │   PCP     │
+    │  .idiomark     │                     │   Idiomark     │
     │  File     │────────────────────▶│ Protocol  │
     └───────────┘                     └─────┬─────┘
                                              │
@@ -161,7 +161,7 @@ User ─────────────────────────
 **Layered consent:**
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  PCP Consent Framework                                    │
+│  Idiomark Consent Framework                                    │
 ├─────────────────────────────────────────────────────────┤
 │                                                           │
 │  Layer 1: Storage Consent                                 │
@@ -187,9 +187,9 @@ User ─────────────────────────
 └─────────────────────────────────────────────────────────┘
 ```
 
-**This is the PCP difference:**
+**This is the Idiomark difference:**
 - Current systems: "Your data is deleted from our database" (Layer 1 only)
-- PCP: "Your personality is forgotten from our models" (All layers)
+- Idiomark: "Your personality is forgotten from our models" (All layers)
 
 ---
 
@@ -201,7 +201,7 @@ User ─────────────────────────
 
 ```
 Tier 1: Data-Level Deletion (Immediate)
-├─ Delete .pcp file from storage
+├─ Delete .idiomark file from storage
 ├─ Delete from training dataset
 ├─ Delete from RAG/vector database
 ├─ Delete from backups
@@ -237,16 +237,16 @@ Tier 4: Exact Unlearning (Training-Time Design)
    Completeness: 100% (provable)
 ```
 
-**The PCP commitment:**
+**The Idiomark commitment:**
 > We implement all four tiers. Competitors stop at Tier 1.
 
-### 4.2 The PCP Unlearning Architecture
+### 4.2 The Idiomark Unlearning Architecture
 
 **System overview:**
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                     PCP Unlearning System                       │
+│                     Idiomark Unlearning System                       │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
 │  User Request: "Delete my personality from the AI"              │
@@ -351,7 +351,7 @@ Tier 4: Exact Unlearning (Training-Time Design)
 ```python
 async def approximate_unlearning(
     model: LLM,
-    user_pcp_file: IdiomarkFile,
+    user_idiomark_file: IdiomarkFile,
     learning_rate: float = 0.001,
     max_iterations: int = 100
 ) -> UnlearningResult:
@@ -362,7 +362,7 @@ async def approximate_unlearning(
     """
 
     # Extract user's personality samples
-    samples = user_pcp_file.get_training_examples()
+    samples = user_idiomark_file.get_training_examples()
 
     # Calculate what the model currently predicts for this user
     original_predictions = []
@@ -550,12 +550,12 @@ FS = 0.0 → No deletion occurred
 def calculate_forgettability_score(
     model_before: LLM,
     model_after: LLM,
-    user_pcp: IdiomarkFile,
+    user_idiomark: IdiomarkFile,
     test_prompts: List[str] = None
 ) -> float:
 
     if test_prompts is None:
-        test_prompts = user_pcp.generate_test_prompts(n=100)
+        test_prompts = user_idiomark.generate_test_prompts(n=100)
 
     # How well did model reproduce user before?
     similarity_before = []
@@ -563,7 +563,7 @@ def calculate_forgettability_score(
         output = model_before.generate(prompt)
         similarity = cosine_similarity(
             embed(output),
-            embed(user_pcp.expected_output(prompt))
+            embed(user_idiomark.expected_output(prompt))
         )
         similarity_before.append(similarity)
 
@@ -573,7 +573,7 @@ def calculate_forgettability_score(
         output = model_after.generate(prompt)
         similarity = cosine_similarity(
             embed(output),
-            embed(user_pcp.expected_output(prompt))
+            embed(user_idiomark.expected_output(prompt))
         )
         similarity_after.append(similarity)
 
@@ -604,7 +604,7 @@ def calculate_forgettability_score(
 **The industry mindset:**
 > "Privacy compliance is a cost center. We do the minimum to avoid fines."
 
-**The PCP mindset:**
+**The Idiomark mindset:**
 > "Forgettability is a competitive advantage. Users will choose the service that can prove it forgot them."
 
 **The positioning:**
@@ -621,13 +621,13 @@ def calculate_forgettability_score(
 |---------|---------------------|-----------------|
 | ChatGPT | 0.3 | "We delete your data" |
 | Claude | 0.4 | "We try to forget" |
-| PCP-powered apps | 1.0 | "We prove we forgot" |
+| Idiomark-powered apps | 1.0 | "We prove we forgot" |
 
 **The ecosystem effect:**
 ```
 Users demand: "Show me your Forgettability Score"
-Services respond: "We need to integrate PCP to get to 1.0"
-PCP becomes: The standard for privacy-respecting AI
+Services respond: "We need to integrate Idiomark to get to 1.0"
+Idiomark becomes: The standard for privacy-respecting AI
 ```
 
 ### 5.3 The Personality DAO (Long-Term Vision)
@@ -658,7 +658,7 @@ PCP becomes: The standard for privacy-respecting AI
 
 **Controversial but necessary:**
 
-> The PCP protocol includes a mechanism: In extreme circumstances (e.g., state-level abuse, existential threats), the protocol guardian can trigger emergency unlearning across the entire network.
+> The Idiomark protocol includes a mechanism: In extreme circumstances (e.g., state-level abuse, existential threats), the protocol guardian can trigger emergency unlearning across the entire network.
 
 **Why this is benevolent:**
 > "You'd trust me to destroy the data before you'd trust them to protect it."
@@ -694,13 +694,13 @@ PCP becomes: The standard for privacy-respecting AI
 - Services without Forgettability Scores seen as unsafe
 
 **2027:**
-- PCP emerges as the standard infrastructure
-- Major AI companies integrate PCP for compliance
-- Users demand: "Show me your .pcp integration"
+- Idiomark emerges as the standard infrastructure
+- Major AI companies integrate Idiomark for compliance
+- Users demand: "Show me your .idiomark integration"
 
 **2028:**
 - The trustless identification layer of the universe
-- PCP protocol powers identity across AI services globally
+- Idiomark protocol powers identity across AI services globally
 - Personality unlearning is a fundamental human right
 
 ### 6.2 Market Size
@@ -712,25 +712,25 @@ PCP becomes: The standard for privacy-respecting AI
 > AI services facing GDPR/CPRA compliance (all EU/US users)
 
 **SOM (Serviceable Obtainable Market):**
-> AI services building on PCP protocol
+> AI services building on Idiomark protocol
 
 **Estimates:**
 ```
 2025: $12.8B privacy compliance market
 2026: $25B (as AI unlearning becomes mandatory)
 2027: $50B (as personality data recognition expands)
-2028: $100B+ (as PCP becomes standard infrastructure)
+2028: $100B+ (as Idiomark becomes standard infrastructure)
 ```
 
 ### 6.3 Competitive Landscape
 
-| Category | Players | PCP Advantage |
+| Category | Players | Idiomark Advantage |
 |----------|---------|---------------|
 | **Privacy tools** | DeleteMe, Incogni | They do data brokers, not AI models |
 | **Identity providers** | Auth0, Okta | They do authentication, not personality |
 | **Data portability** | DTP (Google, Meta) | They do data transfer, not deletion from models |
 | **AI companies** | OpenAI, Anthropic | They can't/won't build unlearning (conflict of interest) |
-| **PCP Protocol** | - | Only one doing personality unlearning |
+| **Idiomark** | - | Only one doing personality unlearning |
 
 **The moat:**
 > Network effects + First-mover advantage + Regulatory alignment
@@ -742,7 +742,7 @@ PCP becomes: The standard for privacy-respecting AI
 ### 7.1 Open Source Strategy
 
 **What to open source:**
-- PCP unlearning framework (reference implementation)
+- Idiomark unlearning framework (reference implementation)
 - Forgettability Score calculation
 - Verification test suite
 - Compliance report templates
@@ -767,19 +767,19 @@ PCP becomes: The standard for privacy-respecting AI
 > "We're building the technical solution to a problem you're trying to solve through enforcement. Let us help you write the next generation of regulations."
 
 **The goal:**
-> PCP mentioned in GDPR 2.0 as the standard for AI personality data.
+> Idiomark mentioned in GDPR 2.0 as the standard for AI personality data.
 
 ### 7.3 Developer Ecosystem
 
 **The message:**
-> "Build privacy-respecting AI with PCP. Don't be the company that can't delete user data."
+> "Build privacy-respecting AI with Idiomark. Don't be the company that can't delete user data."
 
 **Developer experience:**
 ```typescript
-import { PCP } from '@idiomark/sdk'
+import { Idiomark } from '@idiomark/sdk'
 
 // User grants access
-const user = await PCP.connect(userWallet)
+const user = await Idiomark.connect(userWallet)
 
 // AI service uses personality
 const response = await ai.generate({
@@ -790,8 +790,8 @@ const response = await ai.generate({
 // User requests deletion
 await user.revoke()
 
-// PCP handles unlearning
-await PCP.unlearn(user, ai)
+// Idiomark handles unlearning
+await Idiomark.unlearn(user, ai)
 // ✓ Data deleted
 // ✓ RAG filtered
 // ✓ Model unlearned
@@ -820,17 +820,17 @@ What it means:
 
 ### The Thesis in One Sentence:
 
-> **As AI systems learn our personalities, we need a technical and legal framework for forgetting—PCP provides both.**
+> **As AI systems learn our personalities, we need a technical and legal framework for forgetting—Idiomark provides both.**
 
 ### The Provocation:
 
-> Your personality is now a digital asset. Without unlearning, it's an asset you can never take back. With PCP, it's an asset you control absolutely.
+> Your personality is now a digital asset. Without unlearning, it's an asset you can never take back. With Idiomark, it's an asset you control absolutely.
 
 ### The Call to Action:
 
-> To developers: Build on PCP. The future of AI is privacy-respecting or it's not at all.
+> To developers: Build on Idiomark. The future of AI is privacy-respecting or it's not at all.
 >
-> To investors: The unlearning problem is the biggest unaddressed liability in AI. PCP is the solution.
+> To investors: The unlearning problem is the biggest unaddressed liability in AI. Idiomark is the solution.
 >
 > To regulators: We've built the technical framework. Help us make it the standard.
 >
@@ -838,7 +838,7 @@ What it means:
 
 ### The Final Word:
 
-> **The trustless identification layer of the universe is being built. PCP is the foundation.**
+> **The trustless identification layer of the universe is being built. Idiomark is the foundation.**
 
 ---
 
@@ -871,7 +871,7 @@ What it means:
 ## AUTHOR
 
 **[Your Name]**
-Founder, PCP Protocol
+Founder, Idiomark
 
 > "Building the trustless identification layer of the universe. One forgotten personality at a time."
 

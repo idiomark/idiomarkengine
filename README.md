@@ -1,10 +1,10 @@
-# PCP - Personality Characterization Protocol
+# Idiomark - Personality Characterization Protocol
 
 <div align="center">
 
 ```
 ╔═══════════════════════════════════════════════╗
-║  PCP - Personality Characterization Protocol          ║
+║  Idiomark - Personality Characterization Protocol          ║
 ║  The missing standard for AI personality               ║
 ║  (No, not that one.)                                 ║
 ╚═══════════════════════════════════════════╝
@@ -16,9 +16,9 @@
 
 ---
 
-## What is PCP?
+## What is Idiomark?
 
-**PCP** (Personality Characterization Protocol) is a JSON-based file format that describes a person's:
+**Idiomark** (Personality Characterization Protocol) is a JSON-based file format that describes a person's:
 
 - 🗣️ **Voice & tone** - How they communicate
 - 📝 **Writing patterns** - Sentence structure, emoji usage, punctuation
@@ -28,9 +28,9 @@
 - 🎭 **Communication style** - Social dynamics and interaction patterns
 - 🌊 **Big Five traits** - Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism
 
-### Why PCP?
+### Why Idiomark?
 
-AI models generate generic responses by default. PCP files give AI **durable, portable personality profiles** that:
+AI models generate generic responses by default. Idiomark files give AI **durable, portable personality profiles** that:
 
 - ✅ Produce consistent, recognizable responses
 - ✅ Capture subtle personality nuances (hedging, absolutist language, social dynamics)
@@ -55,26 +55,26 @@ npm install @idiomark/core
 
 ```bash
 # 1. Extract a personality from text
-pcp extract --twitter --github -o my-personality.pcp.json
+idiomark extract --twitter --github -o my-personality.idiomark.json
 
 # 2. View the personality profile
-pcp info my-personality.pcp.json
+idiomark info my-personality.idiomark.json
 
 # 3. Chat with the personality
-pcp chat my-personality.pcp.json
+idiomark chat my-personality.idiomark.json
 
 # 4. Start an inference server
-pcp serve my-personality.pcp.json -p 3000
+idiomark serve my-personality.idiomark.json -p 3000
 ```
 
 ---
 
-## PCP File Structure
+## Idiomark File Structure
 
 ```json
 {
-  "pcp": "1.0.0",
-  "id": "pcp_abc123",
+  "idiomark": "1.0.0",
+  "id": "idiomark_abc123",
   "created": "2025-01-15T00:00:00Z",
   "updated": "2025-01-15T00:00:00Z",
   "metadata": {
@@ -106,7 +106,7 @@ pcp serve my-personality.pcp.json -p 3000
 
 ## Versioning Strategy: V1 Core + V2 Beta
 
-PCP follows **Meta-style parallel development** - stable core and experimental features run simultaneously:
+Idiomark follows **Meta-style parallel development** - stable core and experimental features run simultaneously:
 
 | Version      | Status        | Features                                                                             |
 | ------------ | ------------- | ------------------------------------------------------------------------------------ |
@@ -117,15 +117,15 @@ PCP follows **Meta-style parallel development** - stable core and experimental f
 **Key Principle:** Never break compatibility. V2 features are **optional** and **backward compatible**.
 
 ```json
-// PCP file with V1 only (stable)
+// Idiomark file with V1 only (stable)
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "personality": { "voice": ..., "patterns": ... }
 }
 
-// PCP file with V1 + V2 (beta)
+// Idiomark file with V1 + V2 (beta)
 {
-  "pcp": "2.0.0-beta",
+  "idiomark": "2.0.0-beta",
   "personality": { "voice": ..., "patterns": ... },
   "personality_v2": {
     "big_five": { "openness": 0.8, ... },
@@ -143,7 +143,7 @@ See [V2 Usage](docs-site/docs/v2-usage.md) for complete experimental features do
 | Feature               | Description                                                |
 | --------------------- | ---------------------------------------------------------- |
 | **Extraction**        | Pull personality from GitHub, Twitter, Reddit, or raw text |
-| **Validation**        | Verify PCP files against schema                            |
+| **Validation**        | Verify Idiomark files against schema                            |
 | **Consumption**       | Generate AI responses with personality injection           |
 | **Inference Server**  | HTTP API for personality-powered responses                 |
 | **Adapter Framework** | Build custom platform adapters                             |
@@ -151,18 +151,18 @@ See [V2 Usage](docs-site/docs/v2-usage.md) for complete experimental features do
 
 ---
 
-## PCP Extensions (PEPs)
+## Idiomark Extensions (PEPs)
 
-PCP supports **modular extensions** through PCP Enhancement Proposals (PEPs). These extend the core protocol for specific use cases while maintaining backwards compatibility.
+Idiomark supports **modular extensions** through Idiomark Enhancement Proposals (PEPs). These extend the core protocol for specific use cases while maintaining backwards compatibility.
 
 ### Available Extensions
 
 | PEP                                                     | Name    | Status | Description                                                   |
 | ------------------------------------------------------- | ------- | ------ | ------------------------------------------------------------- |
-| **[PEP-0](docs-site/docs/whitepaper/peps/pep-0000.md)** | PCP-Fun | Final  | Viral personality minting tool for GitHub/Twitter             |
-| **[PEP-1](docs-site/docs/whitepaper/peps/pep-0001.md)** | PCPD    | Active | Development extension (coding style, workflow, tools)         |
-| **[PEP-2](docs-site/docs/whitepaper/peps/pep-0002.md)** | PCPH    | Draft  | Healthcare extension (patient communication, health literacy) |
-| **[PEP-3](docs-site/docs/whitepaper/peps/pep-0003.md)** | PCPA    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
+| **[PEP-0](docs-site/docs/whitepaper/peps/pep-0000.md)** | Idiomark-Fun | Final  | Viral personality minting tool for GitHub/Twitter             |
+| **[PEP-1](docs-site/docs/whitepaper/peps/pep-0001.md)** | IdiomarkD    | Active | Development extension (coding style, workflow, tools)         |
+| **[PEP-2](docs-site/docs/whitepaper/peps/pep-0002.md)** | IdiomarkH    | Draft  | Healthcare extension (patient communication, health literacy) |
+| **[PEP-3](docs-site/docs/whitepaper/peps/pep-0003.md)** | IdiomarkA    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
 
 ### Using PEPs
 
@@ -170,12 +170,12 @@ PEPs are **optional extensions** that live in the `extensions` field:
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "personality": {
-    // Core PCP fields
+    // Core Idiomark fields
   },
   "extensions": {
-    "pcpd": {
+    "idiomarkd": {
       "version": "1.0.0",
       "development": {
         "coding_style": {
@@ -200,13 +200,13 @@ PEPs are **optional extensions** that live in the `extensions` field:
 
 ## Documentation
 
-**📚 [Documentation Index](docs/CONTENT-INDEX.md)** - Complete guide to all PCP documentation
+**📚 [Documentation Index](docs/CONTENT-INDEX.md)** - Complete guide to all Idiomark documentation
 
 | Document                                                        | Description                              |
 | --------------------------------------------------------------- | ---------------------------------------- |
 | [Documentation Index](docs/CONTENT-INDEX.md)                     | **Complete guide to all documentation**  |
 | [Browser Extension](docs-site/docs/browser-extension.md)         | Inject personalities into ChatGPT/Claude |
-| [Spec](docs-site/docs/spec.md)                                  | Full PCP file format specification       |
+| [Spec](docs-site/docs/spec.md)                                  | Full Idiomark file format specification       |
 | [Quickstart](docs-site/docs/quickstart.md)                      | Getting started guide                    |
 | [CLI Reference](docs/cli-reference.md)                           | CLI command reference                    |
 | [SDK](docs-site/docs/sdk.md)                                    | Programmatic usage                       |
@@ -222,29 +222,29 @@ See [docs/](docs/) or [docs-site/](docs-site/docs/) for complete documentation.
 
 ```bash
 # Extract personality from platforms
-pcp extract --twitter --github -o my-personality.pcp.json
+idiomark extract --twitter --github -o my-personality.idiomark.json
 
-# Validate a PCP file
-pcp validate my-personality.pcp.json --strict
+# Validate a Idiomark file
+idiomark validate my-personality.idiomark.json --strict
 
 # View personality info
-pcp info my-personality.pcp.json
+idiomark info my-personality.idiomark.json
 
 # Interactive chat with personality
-pcp chat my-personality.pcp.json
+idiomark chat my-personality.idiomark.json
 
 # Generate single response
-pcp respond my-personality.pcp.json "What's your opinion on TypeScript?"
+idiomark respond my-personality.idiomark.json "What's your opinion on TypeScript?"
 
 # Start inference server
-pcp serve my-personality.pcp.json -p 3000
+idiomark serve my-personality.idiomark.json -p 3000
 
 # Adapter commands
-pcp adapter create my-platform
-pcp adapter list
+idiomark adapter create my-platform
+idiomark adapter list
 ```
 
-Run `pcp --help` for all options.
+Run `idiomark --help` for all options.
 
 ---
 
@@ -253,8 +253,8 @@ Run `pcp --help` for all options.
 ```typescript
 import { IdiomarkReader, loadIdiomarkFile, generateResponse } from "@idiomark/core";
 
-// Load a PCP file
-const reader = await IdiomarkReader.fromFile("./profile.pcp.json", {
+// Load a Idiomark file
+const reader = await IdiomarkReader.fromFile("./profile.idiomark.json", {
   provider: "anthropic",
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
@@ -293,7 +293,7 @@ GITHUB_TOKEN=ghp_xxx pnpm test:adapter github
 
 # Run the CLI locally (build first, then use the root script)
 pnpm build
-pnpm cli -- chat profile.pcp.json
+pnpm cli -- chat profile.idiomark.json
 ```
 
 **Adapter Testing:** See [scripts/test-adapters/README.md](scripts/test-adapters/README.md) for detailed testing guide.
@@ -313,7 +313,7 @@ We welcome contributions! See:
 
 ### Public Documentation
 - **Main Docs:** [docs-site/](docs-site/) — Docusaurus site for the published documentation
-- **PEPs:** [docs-site/docs/whitepaper/peps/](docs-site/docs/whitepaper/peps/) - PCP Enhancement Proposals
+- **PEPs:** [docs-site/docs/whitepaper/peps/](docs-site/docs/whitepaper/peps/) - Idiomark Enhancement Proposals
 
 ### Internal Documentation
 - **Location:** [docs-internal/](docs-internal/)
@@ -328,10 +328,10 @@ We welcome contributions! See:
 
 | Channel                                                                           | Purpose                                         |
 | --------------------------------------------------------------------------------- | ----------------------------------------------- |
-| 🐛 **[GitHub Issues](https://github.com/pcp-protocol/pcp-protocol/issues)**           | Bug reports, feature requests, breaking changes |
-| 💬 **[GitHub Discussions](https://github.com/pcp-protocol/pcp-protocol/discussions)** | Architecture questions, show-and-tell, ideas    |
-| 📺 **[YouTube](https://youtube.com/@pcpprotocol)**                                | Tutorials, deep dives, build-in-public dev logs |
-| 🐦 **[X/Twitter](https://twitter.com/pcpprotocol)**                               | Announcements, quick conversations              |
+| 🐛 **[GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)**           | Bug reports, feature requests, breaking changes |
+| 💬 **[GitHub Discussions](https://github.com/idiomark/idiomarkengine/discussions)** | Architecture questions, show-and-tell, ideas    |
+| 📺 **[YouTube](https://youtube.com/@idiomarkprotocol)**                                | Tutorials, deep dives, build-in-public dev logs |
+| 🐦 **[X/Twitter](https://twitter.com/idiomarkprotocol)**                               | Announcements, quick conversations              |
 
 **No Discord.** We'll launch one when the community demonstrates a need for real-time chat. Until then: code speaks louder than chat.
 
@@ -346,9 +346,9 @@ BUSL-1.1 — see [LICENSE](LICENSE). Source-available; converts to MIT on 2030-1
 ## Links
 
 - **npm**: [@idiomark/cli](https://www.npmjs.com/package/@idiomark/cli)
-- **GitHub**: [pcp-protocol](https://github.com/pcp-protocol/pcp-protocol)
-- **YouTube**: [@pcpprotocol](https://youtube.com/@pcpprotocol)
-- **Twitter**: [@pcpprotocol](https://twitter.com/pcpprotocol)
+- **GitHub**: [idiomark](https://github.com/idiomark/idiomarkengine)
+- **YouTube**: [@idiomarkprotocol](https://youtube.com/@idiomarkprotocol)
+- **Twitter**: [@idiomarkprotocol](https://twitter.com/idiomarkprotocol)
 
 ---
 

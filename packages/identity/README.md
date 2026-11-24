@@ -1,16 +1,16 @@
-# @pcp/identity
+# @idiomark/identity
 
 Identity verification service with zero-knowledge proofs.
 
 ## Installation
 
 ```bash
-pnpm add @pcp/identity
+pnpm add @idiomark/identity
 ```
 
 ## Overview
 
-`@pcp/identity` provides privacy-preserving identity verification:
+`@idiomark/identity` provides privacy-preserving identity verification:
 
 - **Zero-Knowledge Proofs** - Prove ownership without revealing private data
 - **DID Support** - Decentralized identifiers with DID documents
@@ -25,19 +25,19 @@ import {
   generateDID,
   ClaimManager,
   IdentityVerifier
-} from '@pcp/identity'
+} from '@idiomark/identity'
 
 // Generate identity keys
 const keys = await generateKeyPair({ type: 'ed25519' })
 const did = generateDID(keys.publicKey)
-console.log(did)  // did:pcp:abc123...
+console.log(did)  // did:idiomark:abc123...
 
 // Create claim manager
 const manager = new ClaimManager(did, keys.privateKey, keys.publicKey)
 
 // Issue platform ownership claim
 const claim = await manager.issuePlatformOwnershipClaim(
-  'did:pcp:user-id',  // subject
+  'did:idiomark:user-id',  // subject
   {
     platform: 'twitter',
     username: '@user',
@@ -53,7 +53,7 @@ console.log(result.valid)  // true
 console.log(result.trustLevel)  // 'high'
 
 // Calculate trust score
-const score = verifier.calculateTrustScore('did:pcp:user-id', [claim])
+const score = verifier.calculateTrustScore('did:idiomark:user-id', [claim])
 console.log(`Trust: ${score.score}/100 (${score.level})`)
 ```
 
@@ -84,13 +84,13 @@ const claim = await manager.issuePlatformVerifiedClaim(subject, {
 })
 ```
 
-### PCP Authorship
+### Idiomark Authorship
 
-Proves authorship of a PCP file without revealing content:
+Proves authorship of a Idiomark file without revealing content:
 
 ```typescript
-const claim = await manager.issuePCPAuthorshipClaim(subject, {
-  pcpFileId: 'file-uuid',
+const claim = await manager.issueIdiomarkAuthorshipClaim(subject, {
+  idiomarkFileId: 'file-uuid',
   authorshipSignature: 'signature',
   contentHash: 'sha256-hash',
   createdAt: new Date()
@@ -102,20 +102,20 @@ const claim = await manager.issuePCPAuthorshipClaim(subject, {
 ### Generate Proof
 
 ```typescript
-import { generateProof } from '@pcp/identity'
+import { generateProof } from '@idiomark/identity'
 
 const proof = await generateProof({
   type: 'ownership',
   publicInputs: { username: '@user' },
   privateInputs: { privateKey: '...' },
-  verifier: 'did:pcp:verifier'
+  verifier: 'did:idiomark:verifier'
 })
 ```
 
 ### Verify Proof
 
 ```typescript
-import { verifyProof } from '@pcp/identity'
+import { verifyProof } from '@idiomark/identity'
 
 const valid = await verifyProof(proof)
 console.log(valid)  // true/false
@@ -168,18 +168,18 @@ console.log(score.breakdown)
 Create DID documents for identity:
 
 ```typescript
-import { createDIDDocument } from '@pcp/identity'
+import { createDIDDocument } from '@idiomark/identity'
 
 const didDocument = createDIDDocument(keyPair)
 // {
-//   id: 'did:pcp:abc123...',
+//   id: 'did:idiomark:abc123...',
 //   verificationMethod: [...],
-//   authentication: ['did:pcp:abc123...#keys-abc'],
-//   assertionMethod: ['did:pcp:abc123...#keys-abc'],
+//   authentication: ['did:idiomark:abc123...#keys-abc'],
+//   assertionMethod: ['did:idiomark:abc123...#keys-abc'],
 //   service: [{
-//     id: 'did:pcp:abc123...#pcp-identity',
-//     type: 'PCPIdentityService',
-//     serviceEndpoint: 'https://api.pcp.protocol/identity/abc'
+//     id: 'did:idiomark:abc123...#idiomark-identity',
+//     type: 'IdiomarkIdentityService',
+//     serviceEndpoint: 'https://api.idiomark.protocol/identity/abc'
 //   }]
 // }
 ```
@@ -196,7 +196,7 @@ class ClaimManager {
   issuePlatformOwnershipClaim(subject, data): Promise<IdentityClaim>
   issuePlatformVerifiedClaim(subject, data): Promise<IdentityClaim>
   issueIdentityCreatedClaim(subject, data): Promise<IdentityClaim>
-  issuePCPAuthorshipClaim(subject, data): Promise<IdentityClaim>
+  issueIdiomarkAuthorshipClaim(subject, data): Promise<IdentityClaim>
 
   // Manage claims
   revokeClaim(claim, reason): IdentityClaim

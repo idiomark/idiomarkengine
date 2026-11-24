@@ -1,7 +1,7 @@
 /**
- * Tor Client for PCP Sync
+ * Tor Client for Idiomark Sync
  *
- * Connects to PCP sync servers via Tor SOCKS proxy.
+ * Connects to Idiomark sync servers via Tor SOCKS proxy.
  * This hides the client's IP address from the server.
  *
  * Requirements:
@@ -180,7 +180,7 @@ export class TorSyncClient extends EventEmitter {
         this.ws = new WebSocket(url, {
           agent: this.socksAgent,
           headers: {
-            'User-Agent': 'PCP-Sync/1.0 (Tor)'
+            'User-Agent': 'Idiomark-Sync/1.0 (Tor)'
           }
         })
 

@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * PCP Cloud Dashboard Page
+ * Idiomark Cloud Dashboard Page
  * Matches main site's "Digital Archaeology" aesthetic
  *
  * Integrates with browser extension for:
@@ -117,13 +117,13 @@ export default function CloudPage() {
     const handleExtensionMessage = (event: MessageEvent) => {
       // Only accept messages from our extension
       if (!event.data || typeof event.data.type !== 'string') return
-      if (!event.data.type.startsWith('PCP_')) return
+      if (!event.data.type.startsWith('IDIOMARK_')) return
 
-      console.log('[PCP Cloud] Received extension message:', event.data.type)
+      console.log('[Idiomark Cloud] Received extension message:', event.data.type)
 
       switch (event.data.type) {
-        case 'PCP_EXTENSION_READY':
-        case 'PCP_EXTENSION_STATUS':
+        case 'IDIOMARK_EXTENSION_READY':
+        case 'IDIOMARK_EXTENSION_STATUS':
           setExtensionStatus({
             installed: true,
             authenticated: event.data.authenticated || false,
@@ -132,25 +132,25 @@ export default function CloudPage() {
           })
           break
 
-        case 'PCP_IDENTITY_TRANSFER_RESULT':
+        case 'IDIOMARK_IDENTITY_TRANSFER_RESULT':
           if (event.data.success) {
-            console.log('[PCP Cloud] Identity transfer successful')
+            console.log('[Idiomark Cloud] Identity transfer successful')
             setExtensionStatus(prev => ({
               ...prev,
               authenticated: true,
               hasIdentity: true
             }))
           } else {
-            console.error('[PCP Cloud] Identity transfer failed:', event.data.error)
+            console.error('[Idiomark Cloud] Identity transfer failed:', event.data.error)
           }
           setLoadingAdapter(null)
           break
 
-        case 'PCP_SYNC_RESULT':
-          console.log('[PCP Cloud] Sync result:', event.data)
+        case 'IDIOMARK_SYNC_RESULT':
+          console.log('[Idiomark Cloud] Sync result:', event.data)
           break
 
-        case 'PCP_AUTH_SUCCESS':
+        case 'IDIOMARK_AUTH_SUCCESS':
           setExtensionStatus(prev => ({
             ...prev,
             authenticated: true,
@@ -165,7 +165,7 @@ export default function CloudPage() {
 
     // Check if extension is installed
     const checkExtension = () => {
-      window.postMessage({ type: 'PCP_CHECK_EXTENSION' }, '*')
+      window.postMessage({ type: 'IDIOMARK_CHECK_EXTENSION' }, '*')
     }
 
     // Check immediately and then periodically
@@ -181,11 +181,11 @@ export default function CloudPage() {
 
   const handleAdapterClick = (adapterId: AdapterId) => {
     setLoadingAdapter(adapterId)
-    console.log(`[PCP Cloud] Initiating ${adapterId} OAuth flow...`)
+    console.log(`[Idiomark Cloud] Initiating ${adapterId} OAuth flow...`)
 
     // If extension is installed and has identity, just trigger sync
     if (extensionStatus.installed && extensionStatus.hasIdentity && extensionStatus.authenticated) {
-      window.postMessage({ type: 'PCP_REQUEST_SYNC' }, '*')
+      window.postMessage({ type: 'IDIOMARK_REQUEST_SYNC' }, '*')
       setLoadingAdapter(null)
       return
     }
@@ -201,7 +201,7 @@ export default function CloudPage() {
 
     // Other adapters - placeholder for now
     setTimeout(() => {
-      console.log(`[PCP Cloud] ${adapterId} OAuth not yet implemented`)
+      console.log(`[Idiomark Cloud] ${adapterId} OAuth not yet implemented`)
       setLoadingAdapter(null)
     }, 1500)
   }
@@ -217,12 +217,12 @@ export default function CloudPage() {
     provider: string
   }) => {
     if (!extensionStatus.installed) {
-      console.warn('[PCP Cloud] Extension not installed, skipping identity transfer')
+      console.warn('[Idiomark Cloud] Extension not installed, skipping identity transfer')
       return
     }
 
     window.postMessage({
-      type: 'PCP_IDENTITY_TRANSFER',
+      type: 'IDIOMARK_IDENTITY_TRANSFER',
       privateKey: identityData.privateKey,
       publicKey: identityData.publicKey,
       userId: identityData.userId,
@@ -336,7 +336,7 @@ export default function CloudPage() {
                         href="/download"
                         className="text-primary hover:text-primary/80 underline underline-offset-2"
                       >
-                        PCP Browser Extension
+                        Idiomark Browser Extension
                       </a>
                       {' '}for cross-device sync
                     </span>

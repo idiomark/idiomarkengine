@@ -1,4 +1,4 @@
-# PCP Protocol v1 Specification
+# Idiomark v1 Specification
 
 > **Status:** Stable | **Version:** 1.x.x | **Last Updated:** 2026-02-17
 
@@ -17,7 +17,7 @@
 
 ## Overview
 
-PCP Protocol v1 is the stable core of the Personality Characterization Protocol. It defines a JSON-based file format for capturing human personality traits derived from text analysis across multiple platforms.
+Idiomark v1 is the stable core of the Personality Characterization Protocol. It defines a JSON-based file format for capturing human personality traits derived from text analysis across multiple platforms.
 
 ### Design Principles
 
@@ -29,7 +29,7 @@ PCP Protocol v1 is the stable core of the Personality Characterization Protocol.
 ### Schema Location
 
 ```
-spec/v1/pcp.schema.json
+spec/v1/idiomark.schema.json
 ```
 
 ---
@@ -40,8 +40,8 @@ spec/v1/pcp.schema.json
 
 ```json
 {
-  "pcp": "1.0.0",
-  "id": "pcp_unique_identifier",
+  "idiomark": "1.0.0",
+  "id": "idiomark_unique_identifier",
   "created": "2026-01-01T00:00:00Z",
   "updated": "2026-01-01T00:00:00Z",
   "metadata": {
@@ -72,8 +72,8 @@ spec/v1/pcp.schema.json
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `pcp` | string | ✅ | Protocol version (must match `^1\.\d+\.\d+(-[a-zA-Z0-9]+)?$`) |
-| `id` | string | ✅ | Unique identifier (must match `^pcp_[a-zA-Z0-9_-]+$`) |
+| `idiomark` | string | ✅ | Protocol version (must match `^1\.\d+\.\d+(-[a-zA-Z0-9]+)?$`) |
+| `id` | string | ✅ | Unique identifier (must match `^idiomark_[a-zA-Z0-9_-]+$`) |
 | `created` | string | ✅ | ISO 8601 timestamp of file creation |
 | `updated` | string | ✅ | ISO 8601 timestamp of last update |
 | `metadata` | object | ✅ | Extraction metadata |
@@ -89,7 +89,7 @@ spec/v1/pcp.schema.json
 Contains information about the entity being profiled and how the data was extracted.
 
 ```typescript
-interface PCPMetadata {
+interface IdiomarkMetadata {
   entity: {
     name?: string                    // Optional display name
     type: 'human' | 'brand' | 'bot' | 'fictional'
@@ -234,9 +234,9 @@ interface Knowledge {
 
 ### Required Fields
 
-The following fields MUST be present in every V1 PCP file:
+The following fields MUST be present in every V1 Idiomark file:
 
-1. `pcp` - Version string
+1. `idiomark` - Version string
 2. `id` - Unique identifier
 3. `created` - Creation timestamp
 4. `updated` - Update timestamp
@@ -262,12 +262,12 @@ All numeric fields with ranges:
 
 ### String Patterns
 
-- `pcp`: Must match `^1\.\d+\.\d+(-[a-zA-Z0-9]+)?$`
+- `idiomark`: Must match `^1\.\d+\.\d+(-[a-zA-Z0-9]+)?$`
   - Valid: `1.0.0`, `1.1.0`, `1.0.0-alpha`
   - Invalid: `2.0.0`, `1.0`, `v1.0.0`
-- `id`: Must match `^pcp_[a-zA-Z0-9_-]+$`
-  - Valid: `pcp_abc123`, `pcp_test-user`, `pcp_2026_01_15`
-  - Invalid: `abc123`, `pcp-abc`, `pcp@test`
+- `id`: Must match `^idiomark_[a-zA-Z0-9_-]+$`
+  - Valid: `idiomark_abc123`, `idiomark_test-user`, `idiomark_2026_01_15`
+  - Invalid: `abc123`, `idiomark-abc`, `idiomark@test`
 
 ### Enum Values
 
@@ -285,8 +285,8 @@ All numeric fields with ranges:
 
 ```json
 {
-  "pcp": "1.0.0",
-  "id": "pcp_minimal_example",
+  "idiomark": "1.0.0",
+  "id": "idiomark_minimal_example",
   "created": "2026-01-01T00:00:00Z",
   "updated": "2026-01-01T00:00:00Z",
   "metadata": {
@@ -390,7 +390,7 @@ V1 guarantees:
 V2 is a superset of V1:
 - All V1 files are valid V2 files
 - V2 adds optional experimental fields
-- To upgrade: change `pcp` version and add V2 fields as needed
+- To upgrade: change `idiomark` version and add V2 fields as needed
 
 ---
 
@@ -399,24 +399,24 @@ V2 is a superset of V1:
 The authoritative schema is available at:
 
 ```
-spec/v1/pcp.schema.json
+spec/v1/idiomark.schema.json
 ```
 
-Use any JSON Schema Draft-07 compliant validator to validate PCP files.
+Use any JSON Schema Draft-07 compliant validator to validate Idiomark files.
 
 ### Validation Example (JavaScript)
 
 ```javascript
 import Ajv from 'ajv'
-import schema from './spec/v1/pcp.schema.json'
+import schema from './spec/v1/idiomark.schema.json'
 
 const ajv = new Ajv()
 const validate = ajv.compile(schema)
 
-const pcpFile = { /* ... */ }
+const idiomarkFile = { /* ... */ }
 
-if (validate(pcpFile)) {
-  console.log('Valid PCP file')
+if (validate(idiomarkFile)) {
+  console.log('Valid Idiomark file')
 } else {
   console.log('Validation errors:', validate.errors)
 }
@@ -428,15 +428,15 @@ if (validate(pcpFile)) {
 import json
 from jsonschema import validate, ValidationError
 
-with open('spec/v1/pcp.schema.json') as f:
+with open('spec/v1/idiomark.schema.json') as f:
     schema = json.load(f)
 
-with open('my-profile.pcp') as f:
-    pcp_file = json.load(f)
+with open('my-profile.idiomark') as f:
+    idiomark_file = json.load(f)
 
 try:
-    validate(pcp_file, schema)
-    print('Valid PCP file')
+    validate(idiomark_file, schema)
+    print('Valid Idiomark file')
 except ValidationError as e:
     print(f'Validation error: {e.message}')
 ```
@@ -455,8 +455,8 @@ import (
 )
 
 func main() {
-    schemaLoader := gojsonschema.NewReferenceLoader("file://./spec/v1/pcp.schema.json")
-    documentLoader := gojsonschema.NewReferenceLoader("file://./my-profile.pcp")
+    schemaLoader := gojsonschema.NewReferenceLoader("file://./spec/v1/idiomark.schema.json")
+    documentLoader := gojsonschema.NewReferenceLoader("file://./my-profile.idiomark")
 
     result, err := gojsonschema.Validate(schemaLoader, documentLoader)
     if err != nil {
@@ -464,7 +464,7 @@ func main() {
     }
 
     if result.Valid() {
-        fmt.Println("Valid PCP file")
+        fmt.Println("Valid Idiomark file")
     } else {
         fmt.Println("Validation errors:")
         for _, desc := range result.Errors() {
@@ -482,17 +482,17 @@ use serde_json::Value;
 use std::fs;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let schema_str = fs::read_to_string("spec/v1/pcp.schema.json")?;
+    let schema_str = fs::read_to_string("spec/v1/idiomark.schema.json")?;
     let schema: Value = serde_json::from_str(&schema_str)?;
     let compiled = JSONSchema::compile(&schema)?;
 
-    let pcp_str = fs::read_to_string("my-profile.pcp")?;
-    let pcp: Value = serde_json::from_str(&pcp_str)?;
+    let idiomark_str = fs::read_to_string("my-profile.idiomark")?;
+    let idiomark: Value = serde_json::from_str(&idiomark_str)?;
 
-    let result = compiled.validate(&pcp);
+    let result = compiled.validate(&idiomark);
 
     match result {
-        Ok(_) => println!("Valid PCP file"),
+        Ok(_) => println!("Valid Idiomark file"),
         Err(errors) => {
             println!("Validation errors:");
             for error in errors {

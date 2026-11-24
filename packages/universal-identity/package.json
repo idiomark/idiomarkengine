@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/universal-identity",
   "version": "0.1.0",
-  "description": "Universal Identity Layer for PCP Protocol - claims, verification, access control, tokens",
+  "description": "Universal Identity Layer for Idiomark - claims, verification, access control, tokens",
   "main": "./src/index.ts",
   "types": "./src/types",
   "exports": {
@@ -20,7 +20,7 @@
     "test": "vitest"
   },
   "keywords": [
-    "pcp",
+    "idiomark",
     "identity",
     "verification",
     "access-control",
@@ -28,6 +28,6 @@
     "claims",
     "universal"
   ],
-  "author": "PCP Protocol",
+  "author": "Idiomark",
   "license": "MIT"
 }

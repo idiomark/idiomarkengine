@@ -1,5 +1,5 @@
 /**
- * PCP Teams Package
+ * Idiomark Teams Package
  *
  * Team collaboration and access control system
  * Main entry point

@@ -1,5 +1,5 @@
 /**
- * Codewars Adapter for PCP
+ * Codewars Adapter for Idiomark
  *
  * Fetches completed challenges and user stats from Codewars
  */

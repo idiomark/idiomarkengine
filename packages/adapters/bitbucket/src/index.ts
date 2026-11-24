@@ -1,8 +1,8 @@
 /**
- * Bitbucket Adapter for PCP
+ * Bitbucket Adapter for Idiomark
  *
  * Fetches commits, pull requests, issues, and comments from Bitbucket
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -412,7 +412,7 @@ export class BitbucketAdapter implements PlatformAdapter {
   }
 
   /**
-   * Extract raw text for PCP analysis
+   * Extract raw text for Idiomark analysis
    */
   async extractRawText(options: BitbucketFetchOptions = {}): Promise<BitbucketAdapterOutput> {
     const content = await this.fetchData(options)

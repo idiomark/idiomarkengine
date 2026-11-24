@@ -1,5 +1,5 @@
 /**
- * Goodreads Adapter for PCP
+ * Goodreads Adapter for Idiomark
  *
  * Fetches book reviews and reading activity from Goodreads via web scraping
  * (Goodreads API is deprecated and requires special access)

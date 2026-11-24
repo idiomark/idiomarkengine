@@ -12,11 +12,11 @@ import {
 import './core-theme.css'
 
 type Platform = 'github' | 'twitter' | 'discord' | 'reddit' | 'linkedin'
-type ExportFormat = 'pcp' | 'jsonld' | 'markdown'
+type ExportFormat = 'idiomark' | 'jsonld' | 'markdown'
 
-interface PCPProfile {
+interface IdiomarkProfile {
   $schema: string
-  pcp: string
+  idiomark: string
   identity: {
     name: string
     handle: string
@@ -64,17 +64,17 @@ const extractionPhases = [
   { text: 'Extracting personality traits...', icon: '🧬', trait: 'Traits measured' },
   { text: 'Building expertise graph...', icon: '🎯', trait: 'Expertise mapped' },
   { text: 'Validating against schema...', icon: '✓', trait: 'Schema valid' },
-  { text: 'Generating .pcp.json...', icon: '📄', trait: 'Profile ready' },
+  { text: 'Generating .idiomark.json...', icon: '📄', trait: 'Profile ready' },
 ]
 
 const schemaFeatures = [
   {
     icon: FileJson,
     title: 'JSON Schema',
-    desc: 'Validated against pcp.sh/schema/v1',
+    desc: 'Validated against docs.idiomark.org/schema/v1',
     code: `{
-  "$schema": "https://pcp.sh/schema/v1",
-  "pcp": "1.0.0",
+  "$schema": "https://docs.idiomark.org/schema/v1",
+  "idiomark": "1.0.0",
   "identity": {...},
   "voice": {...},
   "traits": {...}
@@ -124,7 +124,7 @@ export default function CorePage() {
   const [phase, setPhase] = useState<'input' | 'extracting' | 'result'>('input')
   const [selectedPlatforms, setSelectedPlatforms] = useState<Platform[]>(['github'])
   const [handle, setHandle] = useState('')
-  const [result, setResult] = useState<PCPProfile | null>(null)
+  const [result, setResult] = useState<IdiomarkProfile | null>(null)
   const [extractionIndex, setExtractionIndex] = useState(0)
   const [copied, setCopied] = useState(false)
   const [discoveredTraits, setDiscoveredTraits] = useState<string[]>([])
@@ -198,17 +198,17 @@ export default function CorePage() {
     let mimeType = 'application/json'
 
     switch (format) {
-      case 'pcp':
+      case 'idiomark':
         content = JSON.stringify(result, null, 2)
-        filename = `${handle}.pcp.json`
+        filename = `${handle}.idiomark.json`
         break
       case 'jsonld':
-        content = JSON.stringify({ ...result, '@context': 'https://pcp.sh/context/v1' }, null, 2)
-        filename = `${handle}.pcp.jsonld`
+        content = JSON.stringify({ ...result, '@context': 'https://docs.idiomark.org/context/v1' }, null, 2)
+        filename = `${handle}.idiomark.jsonld`
         break
       case 'markdown':
         content = generateMarkdown(result)
-        filename = `${handle}-pcp-profile.md`
+        filename = `${handle}-idiomark-profile.md`
         mimeType = 'text/markdown'
         break
     }
@@ -225,8 +225,8 @@ export default function CorePage() {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const generateMarkdown = (profile: PCPProfile): string => {
-    return `# ${profile.identity.name} - PCP Profile
+  const generateMarkdown = (profile: IdiomarkProfile): string => {
+    return `# ${profile.identity.name} - Idiomark Profile
 
 Generated: ${profile.generated_at}
 Version: ${profile.version}
@@ -248,9 +248,9 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
 `
   }
 
-  const createMockProfile = (user: string, plats: Platform[]): PCPProfile => ({
-    $schema: 'https://pcp.sh/schema/v1',
-    pcp: '1.0.0',
+  const createMockProfile = (user: string, plats: Platform[]): IdiomarkProfile => ({
+    $schema: 'https://docs.idiomark.org/schema/v1',
+    idiomark: '1.0.0',
     identity: {
       name: user,
       handle: user,
@@ -316,7 +316,7 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
               <span className="font-bold text-[var(--gold)]">P</span>
             </div>
             <div>
-              <span className="font-mono text-sm text-[var(--text-bright)]">PCP Core</span>
+              <span className="font-mono text-sm text-[var(--text-bright)]">Idiomark Core</span>
               <span className="ml-2 text-[10px] font-mono text-[var(--gold)] bg-[var(--gold)]/10 px-2 py-0.5">
                 v1.0 Stable
               </span>
@@ -327,11 +327,11 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
             <Link href="/fun" className="font-mono text-xs text-[var(--text-ghost)] hover:text-[var(--neon-magenta)] transition-colors">
               Fun
             </Link>
-            <Link href="/pcpg" className="font-mono text-xs text-[var(--text-ghost)] hover:text-[var(--neon-purple)] transition-colors">
-              PCPG
+            <Link href="/idiomarkg" className="font-mono text-xs text-[var(--text-ghost)] hover:text-[var(--neon-purple)] transition-colors">
+              IdiomarkG
             </Link>
-            <Link href="/pcpd" className="font-mono text-xs text-[var(--text-ghost)] hover:text-[var(--neon-cyan)] transition-colors">
-              PCPD
+            <Link href="/idiomarkd" className="font-mono text-xs text-[var(--text-ghost)] hover:text-[var(--neon-cyan)] transition-colors">
+              IdiomarkD
             </Link>
             <Link href="/elements" className="font-mono text-xs text-[var(--text-ghost)] hover:text-[var(--gold)] transition-colors">
               Elements
@@ -377,7 +377,7 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}>
                 The reference implementation for personality data extraction.
-                Generate a validated <code className="text-[var(--gold)] bg-[var(--gold)]/10 px-2 py-0.5 text-sm">.pcp.json</code> file
+                Generate a validated <code className="text-[var(--gold)] bg-[var(--gold)]/10 px-2 py-0.5 text-sm">.idiomark.json</code> file
                 from any supported platform.
               </p>
 
@@ -476,7 +476,7 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
                 {handle.trim() && selectedPlatforms.length > 0 ? (
                   <>
                     <Zap className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                    Generate .pcp.json
+                    Generate .idiomark.json
                   </>
                 ) : (
                   'Select platforms and enter handle'
@@ -554,13 +554,13 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
 npm install -g @idiomark/cli
 
 # Extract from multiple platforms
-pcp extract --github --twitter --discord -o profile.pcp.json
+idiomark extract --github --twitter --discord -o profile.idiomark.json
 
 # Validate against schema
-pcp validate profile.pcp.json
+idiomark validate profile.idiomark.json
 
 # View profile summary
-pcp info profile.pcp.json`}
+idiomark info profile.idiomark.json`}
               </pre>
             </div>
           </div>
@@ -627,7 +627,7 @@ pcp info profile.pcp.json`}
                     Schema Validated
                   </span>
                 </div>
-                <h2 className="core-title text-3xl">{result.identity.handle}.pcp.json</h2>
+                <h2 className="core-title text-3xl">{result.identity.handle}.idiomark.json</h2>
               </div>
               <div className="text-right">
                 <p className="text-xs text-[var(--text-muted)] font-mono">
@@ -754,7 +754,7 @@ pcp info profile.pcp.json`}
 
                 <div className="grid grid-cols-3 gap-3 mb-6">
                   {[
-                    { format: 'pcp' as ExportFormat, label: '.pcp.json', desc: 'Standard format' },
+                    { format: 'idiomark' as ExportFormat, label: '.idiomark.json', desc: 'Standard format' },
                     { format: 'jsonld' as ExportFormat, label: '.jsonld', desc: 'Linked Data' },
                     { format: 'markdown' as ExportFormat, label: '.md', desc: 'Human readable' },
                   ].map(({ format, label, desc }) => (
@@ -783,11 +783,11 @@ pcp info profile.pcp.json`}
               <div className="text-center pt-4 flex justify-center gap-4">
                 <button
                   type="button"
-                  onClick={() => handleExport('pcp')}
+                  onClick={() => handleExport('idiomark')}
                   className="core-button group"
                 >
                   <Download className="w-4 h-4 group-hover:animate-bounce" />
-                  Download .pcp.json
+                  Download .idiomark.json
                 </button>
                 <button
                   type="button"
@@ -807,7 +807,7 @@ pcp info profile.pcp.json`}
           <div className="grid md:grid-cols-3 gap-8 text-sm">
             <div>
               <h3 className="font-mono text-[10px] text-[var(--gold)] uppercase tracking-widest mb-3">
-                About PCP Core
+                About Idiomark Core
               </h3>
               <p className="text-[var(--text-ghost)] leading-relaxed">
                 The reference implementation of the Personality Characterization Protocol.
@@ -822,7 +822,7 @@ pcp info profile.pcp.json`}
                 <Link href="http://localhost:3001" className="block text-[var(--text-ghost)] hover:text-[var(--gold)] font-mono">
                   Documentation →
                 </Link>
-                <Link href="https://peps.pcp.sh" className="block text-[var(--text-ghost)] hover:text-[var(--gold)] font-mono">
+                <Link href="https://peps.docs.idiomark.org" className="block text-[var(--text-ghost)] hover:text-[var(--gold)] font-mono">
                   PEPs →
                 </Link>
                 <Link href="/white-paper" className="block text-[var(--text-ghost)] hover:text-[var(--gold)] font-mono">
@@ -838,11 +838,11 @@ pcp info profile.pcp.json`}
                 <Link href="/fun" className="block text-[var(--text-ghost)] hover:text-[var(--neon-magenta)] font-mono">
                   Fun (Element Fu) →
                 </Link>
-                <Link href="/pcpg" className="block text-[var(--text-ghost)] hover:text-[var(--neon-purple)] font-mono">
-                  PCPG (Element Gg) →
+                <Link href="/idiomarkg" className="block text-[var(--text-ghost)] hover:text-[var(--neon-purple)] font-mono">
+                  IdiomarkG (Element Gg) →
                 </Link>
-                <Link href="/pcpd" className="block text-[var(--text-ghost)] hover:text-[var(--neon-cyan)] font-mono">
-                  PCPD (Element D) →
+                <Link href="/idiomarkd" className="block text-[var(--text-ghost)] hover:text-[var(--neon-cyan)] font-mono">
+                  IdiomarkD (Element D) →
                 </Link>
               </div>
             </div>

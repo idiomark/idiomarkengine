@@ -1,8 +1,8 @@
 /**
- * Codeberg Adapter for PCP
+ * Codeberg Adapter for Idiomark
  *
  * Fetches commits, issues, PRs, and comments from Codeberg
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -394,7 +394,7 @@ export class CodebergAdapter implements PlatformAdapter {
   }
 
   /**
-   * Extract raw text for PCP analysis
+   * Extract raw text for Idiomark analysis
    */
   async extractRawText(options: CodebergFetchOptions = {}): Promise<CodebergAdapterOutput> {
     const content = await this.fetchData(options)

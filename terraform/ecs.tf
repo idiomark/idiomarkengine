@@ -1,8 +1,8 @@
 /**
- * PCP Protocol - ECS Fargate Configuration
+ * Idiomark - ECS Fargate Configuration
  *
  * This file defines the Amazon ECS Fargate configuration for hosting
- * the PCP Protocol API. The setup includes:
+ * the Idiomark API. The setup includes:
  * - ECS Cluster with Container Insights
  * - Fargate service for API
  * - Application Load Balancer for traffic distribution
@@ -274,7 +274,7 @@ resource "aws_ecs_task_definition" "api" {
         },
         {
           name  = "AZURE_KEY_VAULT_URL"
-          value = var.azure_enabled ? azurerm_key_vault.pcp_crypto[0].vault_uri : ""
+          value = var.azure_enabled ? azurerm_key_vault.idiomark_crypto[0].vault_uri : ""
         }
       ]
 

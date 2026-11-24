@@ -1,10 +1,10 @@
-# PCP Protocol v2 (Experimental)
+# Idiomark v2 (Experimental)
 
-Experimental extensions to the PCP Protocol, based on psycholinguistics research.
+Experimental extensions to the Idiomark, based on psycholinguistics research.
 
 ## Schema
 
-- **File:** [pcp-v2.schema.json](./pcp-v2.schema.json)
+- **File:** [idiomark-v2.schema.json](./idiomark-v2.schema.json)
 - **Format:** JSON Schema Draft-07
 - **Status:** Experimental/Beta
 
@@ -95,7 +95,7 @@ V2 fields are **experimental** and may:
 ## Validation
 
 ```bash
-npx ajv-cli validate -s spec/v2/pcp-v2.schema.json -d your-file.pcp
+npx ajv-cli validate -s spec/v2/idiomark-v2.schema.json -d your-file.idiomark
 ```
 
 ## Graduation Criteria

@@ -5,19 +5,19 @@ Get up and running with the Cabinet SDK in 5 minutes.
 ## 1. Install
 
 ```bash
-npm install @pcp/cabinet-sdk
+npm install @idiomark/cabinet-sdk
 ```
 
 ## 2. Get API Key
 
-1. Sign up at [cabinet.pcpprotocol.com](https://cabinet.pcpprotocol.com)
+1. Sign up at [cabinet.idiomarkprotocol.com](https://cabinet.idiomarkprotocol.com)
 2. Go to Settings → API Keys
 3. Create a new key
 
 ## 3. Initialize Client
 
 ```typescript
-import { Cabinet } from '@pcp/cabinet-sdk'
+import { Cabinet } from '@idiomark/cabinet-sdk'
 
 const cabinet = new Cabinet({
   apiKey: process.env.CABINET_API_KEY!
@@ -82,7 +82,7 @@ console.log('Matched archetype:', extracted.matchedArchetypes?.[0]?.specimenId)
 ### Build a Chatbot
 
 ```typescript
-import { Cabinet } from '@pcp/cabinet-sdk'
+import { Cabinet } from '@idiomark/cabinet-sdk'
 
 const cabinet = new Cabinet({ apiKey: process.env.CABINET_API_KEY })
 
@@ -136,7 +136,7 @@ const systemPrompt = await buildPrompt('sherlock-holmes')
 ## Error Handling
 
 ```typescript
-import { Cabinet, CabinetSDKError } from '@pcp/cabinet-sdk'
+import { Cabinet, CabinetSDKError } from '@idiomark/cabinet-sdk'
 
 try {
   const specimen = await cabinet.getSpecimen('invalid-id')

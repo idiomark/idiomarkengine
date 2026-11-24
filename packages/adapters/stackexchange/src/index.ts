@@ -1,8 +1,8 @@
 /**
- * Stack Exchange Adapter for PCP
+ * Stack Exchange Adapter for Idiomark
  *
  * Fetches user data, questions, answers, comments, and reputation from Stack Exchange network
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  */
 
 import type {

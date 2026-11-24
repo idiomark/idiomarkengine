@@ -70,8 +70,8 @@ export default function DashboardPage() {
           const sessionData: SessionData = JSON.parse(sessionJson)
 
           // Store session token
-          localStorage.setItem('pcp_session_token', sessionData.sessionToken)
-          localStorage.setItem('pcp_user', JSON.stringify(sessionData.user))
+          localStorage.setItem('idiomark_session_token', sessionData.sessionToken)
+          localStorage.setItem('idiomark_user', JSON.stringify(sessionData.user))
 
           // Clear the URL fragment
           window.history.replaceState({}, '', window.location.pathname)
@@ -97,7 +97,7 @@ export default function DashboardPage() {
       }
 
       // No fragment - check for existing session
-      const existingToken = localStorage.getItem('pcp_session_token')
+      const existingToken = localStorage.getItem('idiomark_session_token')
       if (!existingToken) {
         // No session - redirect to cloud signup
         router.push('/cloud')
@@ -127,15 +127,15 @@ export default function DashboardPage() {
             })
           } else {
             // Invalid session
-            localStorage.removeItem('pcp_session_token')
-            localStorage.removeItem('pcp_user')
+            localStorage.removeItem('idiomark_session_token')
+            localStorage.removeItem('idiomark_user')
             router.push('/cloud')
             return
           }
         } else {
           // Session invalid or expired
-          localStorage.removeItem('pcp_session_token')
-          localStorage.removeItem('pcp_user')
+          localStorage.removeItem('idiomark_session_token')
+          localStorage.removeItem('idiomark_user')
           router.push('/cloud')
           return
         }
@@ -160,7 +160,7 @@ export default function DashboardPage() {
 
   const handleLogout = async () => {
     try {
-      const token = localStorage.getItem('pcp_session_token')
+      const token = localStorage.getItem('idiomark_session_token')
       if (token) {
         await fetch(`${API_URL}/api/v1/auth/oauth/github/logout`, {
           method: 'POST',
@@ -175,8 +175,8 @@ export default function DashboardPage() {
     }
 
     // Clear local storage
-    localStorage.removeItem('pcp_session_token')
-    localStorage.removeItem('pcp_user')
+    localStorage.removeItem('idiomark_session_token')
+    localStorage.removeItem('idiomark_user')
 
     // Redirect to cloud page
     router.push('/cloud')

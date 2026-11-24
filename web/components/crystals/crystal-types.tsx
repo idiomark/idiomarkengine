@@ -1,7 +1,7 @@
 /**
  * Crystal Types Registry
  *
- * Defines metadata for all crystal types in the PCP ecosystem.
+ * Defines metadata for all crystal types in the Idiomark ecosystem.
  * This registry provides a single source of truth for crystal display properties.
  */
 

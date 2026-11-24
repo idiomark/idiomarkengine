@@ -1,5 +1,5 @@
 /**
- * Minecraft Adapter for PCP
+ * Minecraft Adapter for Idiomark
  *
  * Extracts personality data from Minecraft server logs and player interactions.
  * Supports multiple server types and log formats.
@@ -315,7 +315,7 @@ export class MinecraftAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize to PCP format
+   * Normalize to Idiomark format
    */
   normalize(raw: RawContent): NormalizedContent {
     const msg = raw as unknown as MinecraftChatMessage
@@ -412,7 +412,7 @@ export class MinecraftAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: MinecraftFetchOptions = {}): Promise<MinecraftAdapterOutput> {
     const messages = await this.fetchData(options)

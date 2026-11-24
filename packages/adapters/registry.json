@@ -9,15 +9,15 @@
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
-      "maintainer": "@pcp-team",
-      "description": "Multi-provider cloud storage for PCP files with S3, Cloudflare R2, and filesystem support",
+      "maintainer": "@idiomark-team",
+      "description": "Multi-provider cloud storage for Idiomark files with S3, Cloudflare R2, and filesystem support",
       "features": ["encryption", "sync", "etag", "versioning", "retry", "caching", "rate-limiting"],
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/storage"
       },
-      "documentation": "https://docs.pcp-protocol.dev/packages/storage"
+      "documentation": "https://docs.idiomark.org/packages/storage"
     },
     {
       "name": "sync",
@@ -25,15 +25,15 @@
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
-      "maintainer": "@pcp-team",
-      "description": "Real-time WebSocket synchronization service for PCP files",
+      "maintainer": "@idiomark-team",
+      "description": "Real-time WebSocket synchronization service for Idiomark files",
       "features": ["websocket", "presence", "offline-queue", "merkle-tree", "reconnection", "backpressure"],
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/sync"
       },
-      "documentation": "https://docs.pcp-protocol.dev/packages/sync"
+      "documentation": "https://docs.idiomark.org/packages/sync"
     },
     {
       "name": "identity",
@@ -41,15 +41,15 @@
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "description": "Identity verification service with ZK proofs and DID support",
       "features": ["zk-proofs", "did", "claims", "trust-scoring", "platform-ownership"],
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/identity"
       },
-      "documentation": "https://docs.pcp-protocol.dev/packages/identity"
+      "documentation": "https://docs.idiomark.org/packages/identity"
     },
     {
       "name": "teams",
@@ -57,15 +57,15 @@
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "description": "Team collaboration and access control with RBAC",
       "features": ["rbac", "permissions", "roles", "resource-sharing", "invitations", "audit-logs"],
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/teams"
       },
-      "documentation": "https://docs.pcp-protocol.dev/packages/teams"
+      "documentation": "https://docs.idiomark.org/packages/teams"
     },
     {
       "name": "versioning",
@@ -73,15 +73,15 @@
       "version": "1.0.0",
       "status": "stable",
       "type": "infrastructure",
-      "maintainer": "@pcp-team",
-      "description": "Git-based version control for PCP files with diff, merge, and rollback",
+      "maintainer": "@idiomark-team",
+      "description": "Git-based version control for Idiomark files with diff, merge, and rollback",
       "features": ["git-wrapper", "diff-generation", "3-way-merge", "snapshots", "rollback", "branches"],
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/versioning"
       },
-      "documentation": "https://docs.pcp-protocol.dev/packages/versioning"
+      "documentation": "https://docs.idiomark.org/packages/versioning"
     },
     {
       "name": "mobile-sdk-ios",
@@ -90,8 +90,8 @@
       "status": "stable",
       "type": "sdk",
       "platform": "ios",
-      "maintainer": "@pcp-team",
-      "description": "Official iOS SDK for PCP Protocol with Swift and SwiftUI",
+      "maintainer": "@idiomark-team",
+      "description": "Official iOS SDK for Idiomark with Swift and SwiftUI",
       "features": ["storage", "sync", "inference", "encryption", "widgets", "live-activities", "app-clips"],
       "requirements": {
         "ios": "15.0+",
@@ -101,10 +101,10 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/mobile-sdk-ios"
       },
-      "distribution": "https://github.com/pcp-protocol/pcp-protocol-ios"
+      "distribution": "https://github.com/idiomark/idiomarkengine-ios"
     },
     {
       "name": "mobile-sdk-android",
@@ -113,8 +113,8 @@
       "status": "stable",
       "type": "sdk",
       "platform": "android",
-      "maintainer": "@pcp-team",
-      "description": "Official Android SDK for PCP Protocol with Kotlin and Coroutines",
+      "maintainer": "@idiomark-team",
+      "description": "Official Android SDK for Idiomark with Kotlin and Coroutines",
       "features": ["storage", "sync", "inference", "stateflow", "encryption", "okhttp"],
       "requirements": {
         "api": "21+",
@@ -124,10 +124,10 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/mobile-sdk-android"
       },
-      "distribution": "https://repo.maven.apache.org/maven2/xyz/pcp/sdk/"
+      "distribution": "https://repo.maven.apache.org/maven2/xyz/idiomark/sdk/"
     }
   ],
   "adapters": [
@@ -136,7 +136,7 @@
       "package": "@idiomark/adapter-github",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "GitHub",
         "website": "https://github.com",
@@ -171,17 +171,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/github"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/github/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/github/README.md"
     },
     {
       "name": "twitter",
       "package": "@idiomark/adapter-twitter",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Twitter / X",
         "website": "https://twitter.com",
@@ -216,17 +216,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/twitter"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/twitter/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/twitter/README.md"
     },
     {
       "name": "reddit",
       "package": "@idiomark/adapter-reddit",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Reddit",
         "website": "https://reddit.com",
@@ -256,17 +256,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/reddit"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/reddit/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/reddit/README.md"
     },
     {
       "name": "discord",
       "package": "@idiomark/adapter-discord",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Discord",
         "website": "https://discord.com",
@@ -301,17 +301,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/discord"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/discord/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/discord/README.md"
     },
     {
       "name": "youtube",
       "package": "@idiomark/adapter-youtube",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "YouTube",
         "website": "https://youtube.com",
@@ -341,17 +341,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/youtube"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/youtube/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/youtube/README.md"
     },
     {
       "name": "stackexchange",
       "package": "@idiomark/adapter-stackexchange",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Stack Exchange",
         "website": "https://stackexchange.com",
@@ -381,17 +381,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/stackexchange"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/stackexchange/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/stackexchange/README.md"
     },
     {
       "name": "mastodon",
       "package": "@idiomark/adapter-mastodon",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Mastodon",
         "website": "https://joinmastodon.org",
@@ -421,17 +421,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/mastodon"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/mastodon/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/mastodon/README.md"
     },
     {
       "name": "bluesky",
       "package": "@idiomark/adapter-bluesky",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Bluesky",
         "website": "https://bsky.app",
@@ -461,17 +461,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/bluesky"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/bluesky/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/bluesky/README.md"
     },
     {
       "name": "linkedin",
       "package": "@idiomark/adapter-linkedin",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "LinkedIn",
         "website": "https://linkedin.com",
@@ -501,17 +501,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/linkedin"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/linkedin/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/linkedin/README.md"
     },
     {
       "name": "telegram",
       "package": "@idiomark/adapter-telegram",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Telegram",
         "website": "https://telegram.org",
@@ -541,17 +541,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/telegram"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/telegram/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/telegram/README.md"
     },
     {
       "name": "slack",
       "package": "@idiomark/adapter-slack",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Slack",
         "website": "https://slack.com",
@@ -581,17 +581,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/slack"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/slack/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/slack/README.md"
     },
     {
       "name": "twitch",
       "package": "@idiomark/adapter-twitch",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Twitch",
         "website": "https://twitch.tv",
@@ -621,17 +621,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/twitch"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/twitch/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/twitch/README.md"
     },
     {
       "name": "pinterest",
       "package": "@idiomark/adapter-pinterest",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Pinterest",
         "website": "https://pinterest.com",
@@ -661,17 +661,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/pinterest"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/pinterest/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/pinterest/README.md"
     },
     {
       "name": "flickr",
       "package": "@idiomark/adapter-flickr",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Flickr",
         "website": "https://flickr.com",
@@ -701,17 +701,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/flickr"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/flickr/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/flickr/README.md"
     },
     {
       "name": "medium",
       "package": "@idiomark/adapter-medium",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Medium",
         "website": "https://medium.com",
@@ -741,17 +741,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/medium"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/medium/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/medium/README.md"
     },
     {
       "name": "gitlab",
       "package": "@idiomark/adapter-gitlab",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "GitLab",
         "website": "https://gitlab.com",
@@ -781,17 +781,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/gitlab"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/gitlab/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/gitlab/README.md"
     },
     {
       "name": "instagram",
       "package": "@idiomark/adapter-instagram",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Instagram",
         "website": "https://instagram.com",
@@ -821,17 +821,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/instagram"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/instagram/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/instagram/README.md"
     },
     {
       "name": "minecraft",
       "package": "@idiomark/adapter-minecraft",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Minecraft",
         "website": "https://minecraft.net",
@@ -861,17 +861,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/minecraft"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/minecraft/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/minecraft/README.md"
     },
     {
       "name": "roblox",
       "package": "@idiomark/adapter-roblox",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Roblox",
         "website": "https://roblox.com",
@@ -901,17 +901,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/roblox"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/roblox/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/roblox/README.md"
     },
     {
       "name": "vrchat",
       "package": "@idiomark/adapter-vrchat",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "VRChat",
         "website": "https://vrchat.com",
@@ -941,17 +941,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/vrchat"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/vrchat/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/vrchat/README.md"
     },
     {
       "name": "steam",
       "package": "@idiomark/adapter-steam",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Steam",
         "website": "https://steampowered.com",
@@ -981,17 +981,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/steam"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/steam/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/steam/README.md"
     },
     {
       "name": "xbox",
       "package": "@idiomark/adapter-xbox",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Xbox",
         "website": "https://xbox.com",
@@ -1021,17 +1021,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/xbox"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/xbox/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/xbox/README.md"
     },
     {
       "name": "fortnite",
       "package": "@idiomark/adapter-fortnite",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Fortnite",
         "website": "https://fortnite.com",
@@ -1061,17 +1061,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/fortnite"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/fortnite/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/fortnite/README.md"
     },
     {
       "name": "signal",
       "package": "@idiomark/adapter-signal",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Signal",
         "website": "https://signal.org",
@@ -1106,17 +1106,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/signal"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/signal/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/signal/README.md"
     },
     {
       "name": "tiktok",
       "package": "@idiomark/adapter-tiktok",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "TikTok",
         "website": "https://tiktok.com",
@@ -1151,17 +1151,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/tiktok"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/tiktok/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/tiktok/README.md"
     },
     {
       "name": "whatsapp",
       "package": "@idiomark/adapter-whatsapp",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "WhatsApp",
         "website": "https://whatsapp.com",
@@ -1191,17 +1191,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/whatsapp"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/whatsapp/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/whatsapp/README.md"
     },
     {
       "name": "gmail",
       "package": "@idiomark/adapter-gmail",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Gmail",
         "website": "https://gmail.com",
@@ -1231,17 +1231,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/gmail"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/gmail/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/gmail/README.md"
     },
     {
       "name": "outlook",
       "package": "@idiomark/adapter-outlook",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Outlook",
         "website": "https://outlook.com",
@@ -1271,17 +1271,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/outlook"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/outlook/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/outlook/README.md"
     },
     {
       "name": "behance",
       "package": "@idiomark/adapter-behance",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Behance",
         "website": "https://behance.net",
@@ -1311,17 +1311,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/behance"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/behance/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/behance/README.md"
     },
     {
       "name": "threads",
       "package": "@idiomark/adapter-threads",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Threads",
         "website": "https://threads.net",
@@ -1351,17 +1351,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/threads"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/threads/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/threads/README.md"
     },
     {
       "name": "tumblr",
       "package": "@idiomark/adapter-tumblr",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Tumblr",
         "website": "https://tumblr.com",
@@ -1391,17 +1391,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/tumblr"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/tumblr/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/tumblr/README.md"
     },
     {
       "name": "bitbucket",
       "package": "@idiomark/adapter-bitbucket",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Bitbucket",
         "website": "https://bitbucket.org",
@@ -1431,17 +1431,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/bitbucket"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/bitbucket/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/bitbucket/README.md"
     },
     {
       "name": "vimeo",
       "package": "@idiomark/adapter-vimeo",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Vimeo",
         "website": "https://vimeo.com",
@@ -1471,17 +1471,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/vimeo"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/vimeo/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/vimeo/README.md"
     },
     {
       "name": "soundcloud",
       "package": "@idiomark/adapter-soundcloud",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "SoundCloud",
         "website": "https://soundcloud.com",
@@ -1511,17 +1511,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/soundcloud"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/soundcloud/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/soundcloud/README.md"
     },
     {
       "name": "spotify",
       "package": "@idiomark/adapter-spotify",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Spotify",
         "website": "https://spotify.com",
@@ -1551,17 +1551,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/spotify"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/spotify/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/spotify/README.md"
     },
     {
       "name": "snapchat",
       "package": "@idiomark/adapter-snapchat",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Snapchat",
         "website": "https://snapchat.com",
@@ -1591,17 +1591,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/snapchat"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/snapchat/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/snapchat/README.md"
     },
     {
       "name": "codeberg",
       "package": "@idiomark/adapter-codeberg",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Codeberg",
         "website": "https://codeberg.org",
@@ -1631,17 +1631,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/codeberg"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/codeberg/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/codeberg/README.md"
     },
     {
       "name": "strava",
       "package": "@idiomark/adapter-strava",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Strava",
         "website": "https://strava.com",
@@ -1671,17 +1671,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/strava"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/strava/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/strava/README.md"
     },
     {
       "name": "oura",
       "package": "@idiomark/adapter-oura",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Oura Ring",
         "website": "https://ouraring.com",
@@ -1711,17 +1711,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/oura"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/oura/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/oura/README.md"
     },
     {
       "name": "whoop",
       "package": "@idiomark/adapter-whoop",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Whoop",
         "website": "https://whoop.com",
@@ -1751,17 +1751,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/whoop"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/whoop/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/whoop/README.md"
     },
     {
       "name": "fitbit",
       "package": "@idiomark/adapter-fitbit",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Fitbit",
         "website": "https://fitbit.com",
@@ -1791,17 +1791,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/fitbit"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/fitbit/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/fitbit/README.md"
     },
     {
       "name": "notion",
       "package": "@idiomark/adapter-notion",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Notion",
         "website": "https://notion.so",
@@ -1831,17 +1831,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/notion"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/notion/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/notion/README.md"
     },
     {
       "name": "devto",
       "package": "@idiomark/adapter-devto",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "DEV.to",
         "website": "https://dev.to",
@@ -1871,17 +1871,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/devto"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/devto/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/devto/README.md"
     },
     {
       "name": "hackernews",
       "package": "@idiomark/adapter-hackernews",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Hacker News",
         "website": "https://news.ycombinator.com",
@@ -1911,17 +1911,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/hackernews"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/hackernews/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/hackernews/README.md"
     },
     {
       "name": "wordpress",
       "package": "@idiomark/adapter-wordpress",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "WordPress",
         "website": "https://wordpress.org",
@@ -1951,17 +1951,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/wordpress"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/wordpress/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/wordpress/README.md"
     },
     {
       "name": "facebook",
       "package": "@idiomark/adapter-facebook",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Facebook",
         "website": "https://facebook.com",
@@ -1991,17 +1991,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/facebook"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/facebook/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/facebook/README.md"
     },
     {
       "name": "substack",
       "package": "@idiomark/adapter-substack",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Substack",
         "website": "https://substack.com",
@@ -2031,17 +2031,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/substack"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/substack/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/substack/README.md"
     },
     {
       "name": "discourse",
       "package": "@idiomark/adapter-discourse",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Discourse",
         "website": "https://discourse.org",
@@ -2071,17 +2071,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/discourse"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/discourse/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/discourse/README.md"
     },
     {
       "name": "phpbb",
       "package": "@idiomark/adapter-phpbb",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "phpBB",
         "website": "https://phpbb.com",
@@ -2111,17 +2111,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/phpbb"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/phpbb/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/phpbb/README.md"
     },
     {
       "name": "xenforo",
       "package": "@idiomark/adapter-xenforo",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "XenForo",
         "website": "https://xenforo.com",
@@ -2151,17 +2151,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/xenforo"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/xenforo/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/xenforo/README.md"
     },
     {
       "name": "codewars",
       "package": "@idiomark/adapter-codewars",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Codewars",
         "website": "https://codewars.com",
@@ -2191,17 +2191,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/codewars"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/codewars/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/codewars/README.md"
     },
     {
       "name": "leetcode",
       "package": "@idiomark/adapter-leetcode",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "LeetCode",
         "website": "https://leetcode.com",
@@ -2231,17 +2231,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/leetcode"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/leetcode/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/leetcode/README.md"
     },
     {
       "name": "epic-games",
       "package": "@idiomark/adapter-epic-games",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Epic Games",
         "website": "https://epicgames.com",
@@ -2271,17 +2271,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/epic-games"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/epic-games/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/epic-games/README.md"
     },
     {
       "name": "goodreads",
       "package": "@idiomark/adapter-goodreads",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Goodreads",
         "website": "https://goodreads.com",
@@ -2311,17 +2311,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/goodreads"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/goodreads/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/goodreads/README.md"
     },
     {
       "name": "letterboxd",
       "package": "@idiomark/adapter-letterboxd",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Letterboxd",
         "website": "https://letterboxd.com",
@@ -2351,17 +2351,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/letterboxd"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/letterboxd/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/letterboxd/README.md"
     },
     {
       "name": "yelp",
       "package": "@idiomark/adapter-yelp",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Yelp",
         "website": "https://yelp.com",
@@ -2391,17 +2391,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/yelp"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/yelp/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/yelp/README.md"
     },
     {
       "name": "tripadvisor",
       "package": "@idiomark/adapter-tripadvisor",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "TripAdvisor",
         "website": "https://tripadvisor.com",
@@ -2431,17 +2431,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/tripadvisor"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/tripadvisor/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/tripadvisor/README.md"
     },
     {
       "name": "quora",
       "package": "@idiomark/adapter-quora",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Quora",
         "website": "https://quora.com",
@@ -2471,17 +2471,17 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/quora"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/quora/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/quora/README.md"
     },
     {
       "name": "askfm",
       "package": "@idiomark/adapter-askfm",
       "version": "1.0.0",
       "status": "stable",
-      "maintainer": "@pcp-team",
+      "maintainer": "@idiomark-team",
       "platform": {
         "name": "Ask.fm",
         "website": "https://ask.fm",
@@ -2511,10 +2511,10 @@
       },
       "repository": {
         "type": "git",
-        "url": "https://github.com/pcp-protocol/pcp-protocol.git",
+        "url": "https://github.com/idiomark/idiomarkengine.git",
         "directory": "packages/adapters/askfm"
       },
-      "readme": "https://github.com/pcp-protocol/pcp-protocol/blob/main/packages/adapters/askfm/README.md"
+      "readme": "https://github.com/idiomark/idiomarkengine/blob/main/packages/adapters/askfm/README.md"
     }
   ],
   "categories": {
@@ -2598,9 +2598,9 @@
     }
   },
   "metadata": {
-    "project_name": "PCP Protocol",
-    "project_url": "https://github.com/pcp-protocol/pcp-protocol",
-    "documentation_url": "https://docs.pcp-protocol.dev",
+    "project_name": "Idiomark",
+    "project_url": "https://github.com/idiomark/idiomarkengine",
+    "documentation_url": "https://docs.idiomark.org",
     "api_version": "1.0.0",
     "schema_version": "1.0.0"
   }

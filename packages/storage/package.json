@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/storage",
   "version": "0.1.0",
-  "description": "Cloud storage adapters for PCP files with sync support",
+  "description": "Cloud storage adapters for Idiomark files with sync support",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

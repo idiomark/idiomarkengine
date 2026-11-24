@@ -1,6 +1,6 @@
-# PCP Protocol Whitepaper - Outline
+# Idiomark Whitepaper - Outline
 
-**Working Title:** PCP Protocol: The Gold Standard for Digital Personality
+**Working Title:** Idiomark: The Gold Standard for Digital Personality
 
 **Target Length:** 12-15 pages
 
@@ -11,7 +11,7 @@
 *To be written*
 
 **Key points to cover:**
-- What PCP is (specification for digital personality)
+- What Idiomark is (specification for digital personality)
 - Why it matters (user ownership, AI consistency, authenticity)
 - What this paper contributes (formal specification, security analysis)
 
@@ -32,16 +32,16 @@
 - **Universal Forms:** Job applications, loans, government - all need identity
 
 ### 2.3 Our Contribution
-1. **PCP Specification:** Formal model for personality representation
+1. **Idiomark Specification:** Formal model for personality representation
 2. **Five Dimensions:** Voice, Patterns, Domains, Values, Knowledge
-3. **File Format:** `.pcp` files - portable, user-owned
+3. **File Format:** `.idiomark` files - portable, user-owned
 4. **Extraction Process:** Methods to capture personality from platforms
 5. **Security Model:** Threat analysis and guarantees
 
 ### 2.4 Positioning
-> "PCP doesn't create a new identity. It captures the one that already exists."
+> "Idiomark doesn't create a new identity. It captures the one that already exists."
 
-PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
+Idiomark is the **middle ground** between Web2 convenience and Web3 sovereignty:
 - No crypto wallet required
 - User owns their data
 - Decentralized by design
@@ -76,7 +76,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 
 ### 3.4 Comparison Matrix
 
-| | OAuth | DID | Nostr | PCP |
+| | OAuth | DID | Nostr | Idiomark |
 |---|-------|-----|-------|-----|
 | **Identity** | ✅ | ✅ | ✅ | ✅ |
 | **Personality** | ❌ | ❌ | ❌ | ✅ |
@@ -92,7 +92,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                  PCP Architecture                   │
+│                  Idiomark Architecture                   │
 ├─────────────────────────────────────────────────────┤
 │                                                     │
 │   ┌─────────────┐    ┌─────────────┐              │
@@ -108,7 +108,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 │          └────────┬────────┘                       │
 │                   ▼                                │
 │          ┌─────────────────┐                       │
-│          │   .pcp File     │  ◄── User-owned      │
+│          │   .idiomark File     │  ◄── User-owned      │
 │          │   (JSON)        │                       │
 │          └────────┬────────┘                       │
 │                   │                                │
@@ -159,7 +159,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "identity": {
     "public_key": "npub1...",
     "created": "2026-02-18T00:00:00Z",
@@ -219,7 +219,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 2. Normalize text
 3. Analyze with NLP models
 4. Extract personality dimensions
-5. Generate `.pcp` file
+5. Generate `.idiomark` file
 6. Sign with user's key
 
 ---
@@ -240,7 +240,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 
 **What can they do?**
 - Intercept extraction process
-- Modify `.pcp` files
+- Modify `.idiomark` files
 - Create fake personality files
 
 ### 5.2 Security Guarantees
@@ -250,7 +250,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 | **User Ownership** | User holds private key |
 | **Data Integrity** | Cryptographic signatures |
 | **Privacy** | User controls distribution |
-| **Revocability** | Can delete `.pcp` files |
+| **Revocability** | Can delete `.idiomark` files |
 
 ### 5.3 Privacy Properties
 
@@ -261,7 +261,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 
 ### 5.4 Comparison vs Alternatives
 
-| | OAuth | Web3 Wallets | PCP |
+| | OAuth | Web3 Wallets | Idiomark |
 |---|-------|--------------|-----|
 | **User Owns Data** | ❌ | ✅ | ✅ |
 | **No Third Party** | ❌ | ✅ | ✅ |
@@ -296,7 +296,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 - Claude sounds like you, GPT sounds like you
 
 ### 7.2 Universal Forms
-- Job applications: one `.pcp` file auto-fills everything
+- Job applications: one `.idiomark` file auto-fills everything
 - Government services: verified identity + personality
 - Healthcare: consistent communication preferences
 
@@ -329,9 +329,9 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 ## 9. Conclusion (0.5 pages)
 
 **Summary:**
-- PCP captures the digital personality that already exists
+- Idiomark captures the digital personality that already exists
 - Five-dimension model: Voice, Patterns, Domains, Values, Knowledge
-- User-owned `.pcp` files enable portability
+- User-owned `.idiomark` files enable portability
 - Security model protects user data
 
 **Impact:**
@@ -340,7 +340,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 - Enabling technology for authentic AI interactions
 
 **Call to Action:**
-- Implement PCP in your applications
+- Implement Idiomark in your applications
 - Contribute to the specification
 - Help build the gold standard for digital personality
 
@@ -361,7 +361,7 @@ PCP is the **middle ground** between Web2 convenience and Web3 sovereignty:
 
 ## Appendix A: JSON Schema
 
-Full JSON schema for `.pcp` file validation.
+Full JSON schema for `.idiomark` file validation.
 
 ## Appendix B: Platform Adapter Specification
 

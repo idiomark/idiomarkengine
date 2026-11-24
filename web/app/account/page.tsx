@@ -56,11 +56,11 @@ export default function AccountDashboard() {
   const [showLogout, setShowLogout] = useState(false)
 
   const services: ServiceCard[] = [
-    { id: 'github', name: 'GitHub', icon: <Github className="w-4 h-4" />, status: 'active', description: 'Source repositories', href: 'https://github.com/pcp-protocol', external: true },
+    { id: 'github', name: 'GitHub', icon: <Github className="w-4 h-4" />, status: 'active', description: 'Source repositories', href: 'https://github.com/idiomark/idiomarkengine', external: true },
     { id: 'forum', name: 'Community Forum', icon: <MessageCircle className="w-4 h-4" />, status: 'available', description: 'Discussions & support', href: '/community' },
     { id: 'hof', name: 'Hall of Fame', icon: <Trophy className="w-4 h-4" />, status: 'available', description: 'Achievements & reputation', href: '/hall-of-fame' },
     { id: 'bounties', name: 'Bounties', icon: <Bug className="w-4 h-4" />, status: 'available', description: 'Open bounties', href: '/bounties' },
-    { id: 'fun', name: 'PCP Fun', icon: <Sparkles className="w-4 h-4" />, status: 'available', description: 'Experimental features', href: '/fun' },
+    { id: 'fun', name: 'Idiomark Fun', icon: <Sparkles className="w-4 h-4" />, status: 'available', description: 'Experimental features', href: '/fun' },
     { id: 'api', name: 'API Access', icon: <Key className="w-4 h-4" />, status: 'available', description: 'Service tokens', href: '/dev' },
     { id: 'enterprise', name: 'Enterprise', icon: <Globe className="w-4 h-4" />, status: 'coming-soon', description: 'Organization SSO' },
   ]

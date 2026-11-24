@@ -1,0 +1,70 @@
+{
+  "idiomark": "1.0.0",
+  "id": "idiomark_sample_001",
+  "created": "2024-01-15T12:00:00Z",
+  "updated": "2024-01-15T12:00:00Z",
+  "metadata": {
+    "entity": {
+      "name": "Sample Persona",
+      "type": "human",
+      "sources": ["twitter", "github"]
+    },
+    "extraction": {
+      "date": "2024-01-15T12:00:00Z",
+      "sample_size": 1500,
+      "timeframe": {
+        "from": "2023-10-15T12:00:00Z",
+        "to": "2024-01-15T12:00:00Z"
+      }
+    }
+  },
+  "personality": {
+    "voice": {
+      "tone": {
+        "primary": "professional",
+        "secondary": "enthusiastic",
+        "confidence": 0.92
+      },
+      "formality": 0.7,
+      "humor": 0.4,
+      "sarcasm": 0.2,
+      "enthusiasm": 0.8,
+      "directness": 0.9
+    },
+    "patterns": {
+      "sentence_length": {
+        "mean": 14.2,
+        "stddev": 3.8
+      },
+      "emoji_usage": {
+        "frequency": "low",
+        "top_emojis": ["🚀", "✅"],
+        "position": "end"
+      },
+      "punctuation": {
+        "exclamation_frequency": 0.1,
+        "question_frequency": 0.05,
+        "ellipsis_usage": "none"
+      }
+    },
+    "domains": [
+      { "name": "blockchain", "confidence": 0.95 },
+      { "name": "ai", "confidence": 0.88 }
+    ],
+    "values": [
+      { "name": "decentralization", "sentiment": "positive", "confidence": 0.98 },
+      { "name": "efficiency", "sentiment": "positive", "confidence": 0.92 }
+    ],
+    "knowledge": {
+      "frequent_terms": ["consensus", "throughput", "latency"],
+      "mentions": {
+        "projects": ["ethereum", "solana"],
+        "organizations": ["openai", "anthropic"]
+      },
+      "topics": {
+        "primary": ["infrastructure"],
+        "secondary": ["scalability"]
+      }
+    }
+  }
+}

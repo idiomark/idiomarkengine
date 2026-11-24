@@ -1,5 +1,5 @@
 /**
- * PCP Identity - Crypto
+ * Idiomark Identity - Crypto
  *
  * Key management, signing, and proof generation
  */

@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-pinterest",
   "version": "1.0.0",
-  "description": "Pinterest adapter for PCP extraction",
+  "description": "Pinterest adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

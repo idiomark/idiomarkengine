@@ -1,8 +1,8 @@
 /**
- * Discord Adapter for PCP
+ * Discord Adapter for Idiomark
  *
  * Extracts user messages, thread activity, guild membership, and reaction
- * patterns from Discord for personality analysis via the PCP protocol.
+ * patterns from Discord for personality analysis via the Idiomark protocol.
  *
  * Authentication: Discord Bot Token (v10 API)
  * Rate limits: Per-route buckets + 50 req/s global
@@ -98,7 +98,7 @@ export class DiscordAdapter implements PlatformAdapter {
       }
       return true
     } catch (err) {
-      console.error('[PCP Discord] Authentication error:', err)
+      console.error('[Idiomark Discord] Authentication error:', err)
       return false
     }
   }
@@ -106,7 +106,7 @@ export class DiscordAdapter implements PlatformAdapter {
   // ─── Main Data Fetch ────────────────────────────────────────────────────────
 
   /**
-   * Fetch all relevant Discord data for PCP personality analysis.
+   * Fetch all relevant Discord data for Idiomark personality analysis.
    *
    * Collects:
    * - User profile
@@ -126,7 +126,7 @@ export class DiscordAdapter implements PlatformAdapter {
     if (!this.auth.userId) {
       const ok = await this.authenticate()
       if (!ok || !this.auth.userId) {
-        throw new Error('[PCP Discord] Authentication failed — provide a valid botToken')
+        throw new Error('[Idiomark Discord] Authentication failed — provide a valid botToken')
       }
     }
 
@@ -585,7 +585,7 @@ export class DiscordAdapter implements PlatformAdapter {
     const headers: Record<string, string> = {
       Authorization: `Bot ${this.auth.botToken}`,
       'User-Agent':
-        'PCP-Protocol-Discord-Adapter/1.0 (https://github.com/pcp-protocol/pcp-protocol)',
+        'Idiomark-Discord-Adapter/1.0 (https://github.com/idiomark/idiomarkengine)',
       Accept: 'application/json',
     }
 
@@ -602,7 +602,7 @@ export class DiscordAdapter implements PlatformAdapter {
         body: body ? JSON.stringify(body) : undefined,
       })
     } catch (err) {
-      console.error('[PCP Discord] Network error:', err)
+      console.error('[Idiomark Discord] Network error:', err)
       return { ok: false, status: 0 }
     }
 
@@ -617,11 +617,11 @@ export class DiscordAdapter implements PlatformAdapter {
       if (isGlobal) {
         this.globalRateLimitReset = Date.now() + retryAfter * 1000
         console.warn(
-          `[PCP Discord] Global rate limit hit. Waiting ${retryAfter}s`
+          `[Idiomark Discord] Global rate limit hit. Waiting ${retryAfter}s`
         )
       } else {
         console.warn(
-          `[PCP Discord] Route rate limit hit on ${endpoint}. Waiting ${retryAfter}s`
+          `[Idiomark Discord] Route rate limit hit on ${endpoint}. Waiting ${retryAfter}s`
         )
       }
 
@@ -631,13 +631,13 @@ export class DiscordAdapter implements PlatformAdapter {
 
     if (response.status === 401) {
       throw new Error(
-        '[PCP Discord] Unauthorized — bot token is invalid or missing'
+        '[Idiomark Discord] Unauthorized — bot token is invalid or missing'
       )
     }
 
     if (response.status === 403) {
       console.warn(
-        `[PCP Discord] Forbidden on ${endpoint} — bot lacks permission`
+        `[Idiomark Discord] Forbidden on ${endpoint} — bot lacks permission`
       )
       return { ok: false, status: 403 }
     }
@@ -647,7 +647,7 @@ export class DiscordAdapter implements PlatformAdapter {
     }
 
     if (!response.ok) {
-      console.warn(`[PCP Discord] HTTP ${response.status} on ${endpoint}`)
+      console.warn(`[Idiomark Discord] HTTP ${response.status} on ${endpoint}`)
       return { ok: false, status: response.status }
     }
 
@@ -677,7 +677,7 @@ export class DiscordAdapter implements PlatformAdapter {
     const now = Date.now()
     if (this.globalRateLimitReset > now) {
       const wait = this.globalRateLimitReset - now + 100
-      console.log(`[PCP Discord] Waiting ${wait}ms for global rate limit`)
+      console.log(`[Idiomark Discord] Waiting ${wait}ms for global rate limit`)
       await sleep(wait)
     }
   }
@@ -692,7 +692,7 @@ export class DiscordAdapter implements PlatformAdapter {
       const wait = Math.max(0, bucket.reset - now + 250)
       if (wait > 0) {
         console.log(
-          `[PCP Discord] Waiting ${wait}ms for bucket ${key} rate limit`
+          `[Idiomark Discord] Waiting ${wait}ms for bucket ${key} rate limit`
         )
         await sleep(wait)
         // Reset optimistically

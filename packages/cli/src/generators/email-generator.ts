@@ -28,7 +28,7 @@ export async function generateEmailAdapter(
 
 function generateEmailIndex(name: string, className: string, options: CreateOptions): string {
   return `/**
- * ${toPascalCase(name)} Email/Newsletter Adapter for PCP
+ * ${toPascalCase(name)} Email/Newsletter Adapter for Idiomark
  *
  * Fetches emails and newsletters from ${name} for personality analysis
  */
@@ -547,7 +547,7 @@ function generateEmailPackageJson(name: string, options: CreateOptions): string 
   return JSON.stringify({
     name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
-    description: `${name} email adapter for PCP Protocol`,
+    description: `${name} email adapter for Idiomark`,
     main: './dist/index.mjs',
     types: './dist/index.d.mts',
     exports: {
@@ -574,7 +574,7 @@ function generateEmailPackageJson(name: string, options: CreateOptions): string 
       imapflow: '^1.0.162',
       mailparser: '^3.6.5'
     },
-    pcp: {
+    idiomark: {
       type: options.template,
       auth: 'apikey',
       baseUrl: options.baseUrl,
@@ -620,7 +620,7 @@ export default defineConfig({
 function generateEmailReadme(name: string, options: CreateOptions): string {
   return `# @idiomark/adapter-${name} (Email)
 
-${options.description || `${name} email adapter for PCP Protocol`}
+${options.description || `${name} email adapter for Idiomark`}
 
 ## Features
 

@@ -268,12 +268,12 @@ export async function getAllBounties(): Promise<Bounty[]> {
         adapter.platform?.category || 'general',
       ],
       description: `Extract personality data from ${adapter.platform?.name || adapter.name}.`,
-      apiDocs: `https://docs.pcp-protocol.dev/adapters/${adapter.name}`,
+      apiDocs: `https://docs.idiomark.org/adapters/${adapter.name}`,
       authMethod: AUTH_METHOD_LABELS[adapter.authentication?.type] || adapter.authentication?.type || 'N/A',
       dataTypes: [],
       createdAt: new Date(registry.lastUpdated),
       updatedAt: new Date(registry.lastUpdated),
-      completedBy: '@pcp-team',
+      completedBy: '@idiomark-team',
       completedAt: new Date(registry.lastUpdated),
     } as Bounty;
   });
@@ -296,7 +296,7 @@ export async function getBountyStats(): Promise<BountyStats> {
     pointsRemaining: 0, // All bounties completed
     activeBounties: 0, // No open bounties
     completedAdapters: totalAdapters,
-    totalContributors: 1, // Currently @pcp-team
+    totalContributors: 1, // Currently @idiomark-team
     claimedBounties: 0,
     avgCompletionTime: 0,
   };

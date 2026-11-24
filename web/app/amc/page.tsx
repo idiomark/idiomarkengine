@@ -13,7 +13,7 @@ import {
 // Ticker animation component
 function Ticker() {
   const items = [
-    'PCP/USDT · 847.32 · +12.4%',
+    'Idiomark/USDT · 847.32 · +12.4%',
     'PERSONALITY-INDEX · 2,847 · Active',
     'MARKETS CREATED · 1,294',
     'VOLUME 24H · $2.4M',
@@ -162,7 +162,7 @@ function LiveDemo() {
 
       {/* Price display */}
       <div className="mb-6">
-        <p className="text-[10px] font-mono text-[#8B8578] uppercase tracking-wider mb-1">PCP/USD</p>
+        <p className="text-[10px] font-mono text-[#8B8578] uppercase tracking-wider mb-1">Idiomark/USD</p>
         <p className="font-serif text-4xl text-[#E8E4DC]">
           ${price.toFixed(2)}
         </p>
@@ -223,8 +223,8 @@ export default function AMCPage() {
           <Link href="/" className="group flex items-center gap-3">
             <div className="relative w-10 h-10">
               <Image
-                src="/brand/logos/pcp.bl.gld.png"
-                alt="PCP"
+                src="/brand/logos/idiomark.bl.gld.png"
+                alt="Idiomark"
                 fill
                 className="object-contain"
                 priority
@@ -272,7 +272,7 @@ export default function AMCPage() {
 
             <p className="text-lg text-[#8B8578] max-w-xl mb-8 leading-relaxed">
               The AMC protocol creates prediction markets, trading strategies, and
-              financial instruments based on PCP personality data. Trade on collective
+              financial instruments based on Idiomark personality data. Trade on collective
               sentiment. Hedge against chaos.
             </p>
 
@@ -285,7 +285,7 @@ export default function AMCPage() {
                 View Demo
               </Link>
               <a
-                href="https://github.com/pcp-protocol/amc-protocol"
+                href="https://github.com/idiomark/idiomarkengine/amc-protocol"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 border border-[#C9A86C]/30 font-mono text-sm text-[#C9A86C] uppercase tracking-wider hover:border-[#C9A86C]/60 transition-colors"
@@ -326,12 +326,12 @@ export default function AMCPage() {
                 <div className="space-y-4 text-[#8B8578] leading-relaxed">
                   <p>
                     The Automated Market Creator (AMC) is a protocol that transforms
-                    PCP personality data into financial instruments. Create prediction
+                    Idiomark personality data into financial instruments. Create prediction
                     markets on personality traits, build trading strategies based on
                     collective sentiment, or hedge against market chaos.
                   </p>
                   <p>
-                    Every personality in the PCP database becomes a potential market.
+                    Every personality in the Idiomark database becomes a potential market.
                     Historical figures, tech leaders, fictional characters—all can be
                     packaged into tradable positions.
                   </p>
@@ -415,21 +415,21 @@ export default function AMCPage() {
                 <Step
                   number={4}
                   title="Settlement"
-                  description="Oracle resolves based on PCP data or external verification. Winners claim."
+                  description="Oracle resolves based on Idiomark data or external verification. Winners claim."
                 />
               </div>
 
               <div className="border border-[#C9A86C]/20 bg-[#0A0A0C] p-6">
                 <div className="flex items-center gap-2 mb-4 pb-3 border-b border-[#C9A86C]/10">
                   <div className="w-2 h-2 bg-[#C9A86C]" />
-                  <span className="text-xs font-mono text-[#8B8578]">market-config.pcp</span>
+                  <span className="text-xs font-mono text-[#8B8578]">market-config.idiomark</span>
                 </div>
                 <pre className="font-mono text-xs text-[#8B8578] overflow-x-auto leading-relaxed">
 {`{
   "market": "chaos_index_weekly",
-  "underlying": "pcp:chaos_score",
+  "underlying": "idiomark:chaos_score",
   "type": "prediction",
-  "oracle": "pcp-oracle-v2",
+  "oracle": "idiomark-oracle-v2",
   "settlement": {
     "condition": "chaos > 0.72",
     "resolution": 7d
@@ -557,7 +557,7 @@ export default function AMCPage() {
 
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href="https://github.com/pcp-protocol/amc-protocol"
+                href="https://github.com/idiomark/idiomarkengine/amc-protocol"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A86C] text-[#0A0A0C] font-mono text-sm uppercase tracking-wider hover:bg-[#D4B87A] transition-colors"
@@ -580,10 +580,10 @@ export default function AMCPage() {
         <footer className="border-t border-[#C9A86C]/10 py-8 px-6 md:px-8">
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-xs text-[#8B8578]">
-              AMC Protocol · A PCP Ecosystem Project
+              AMC Protocol · A Idiomark Ecosystem Project
             </p>
             <div className="flex items-center gap-6 text-xs text-[#8B8578]">
-              <Link href="/" className="hover:text-[#C9A86C] transition-colors">PCP Protocol</Link>
+              <Link href="/" className="hover:text-[#C9A86C] transition-colors">Idiomark</Link>
               <Link href="/fun-landing" className="hover:text-[#C9A86C] transition-colors">Gallery</Link>
               <Link href="/elements" className="hover:text-[#C9A86C] transition-colors">Ecosystem</Link>
             </div>

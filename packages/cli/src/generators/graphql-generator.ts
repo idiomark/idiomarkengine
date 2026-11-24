@@ -28,7 +28,7 @@ export async function generateGraphqlAdapter(
 
 function generateGraphqlIndex(name: string, className: string, options: CreateOptions): string {
   return `/**
- * ${toPascalCase(name)} GraphQL Adapter for PCP
+ * ${toPascalCase(name)} GraphQL Adapter for Idiomark
  *
  * Fetches user data from ${name} GraphQL API for personality analysis
  */
@@ -462,7 +462,7 @@ export class GraphQLClient {
   ): Promise<${className}GraphQLResponse<T>> {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      'User-Agent': 'pcp-protocol-${name}-graphql-adapter/1.0.0'
+      'User-Agent': 'idiomark-${name}-graphql-adapter/1.0.0'
     }
 
     if (this.auth.bearerToken) {
@@ -663,7 +663,7 @@ function generateGraphqlPackageJson(name: string, options: CreateOptions): strin
   return JSON.stringify({
     name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
-    description: `${name} GraphQL adapter for PCP Protocol`,
+    description: `${name} GraphQL adapter for Idiomark`,
     main: './dist/index.mjs',
     types: './dist/index.d.mts',
     exports: {
@@ -689,7 +689,7 @@ function generateGraphqlPackageJson(name: string, options: CreateOptions): strin
       vitest: '^3.0.7',
       graphql: '^16.8.1'
     },
-    pcp: {
+    idiomark: {
       type: options.template,
       auth: options.auth,
       baseUrl: options.baseUrl,
@@ -735,7 +735,7 @@ export default defineConfig({
 function generateGraphqlReadme(name: string, options: CreateOptions): string {
   return `# @idiomark/adapter-${name} (GraphQL)
 
-${options.description || `${name} GraphQL adapter for PCP Protocol`}
+${options.description || `${name} GraphQL adapter for Idiomark`}
 
 ## Features
 

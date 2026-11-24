@@ -5,13 +5,13 @@
 
 ## Overview
 
-This document describes the unified backend architecture for the PCP Protocol ecosystem. The goal is **ONE login** across all services (Forum, Bounties, Hall of Fame, Enterprise, PCP Fun) with a GitHub-style activity feed tracking all contributions.
+This document describes the unified backend architecture for the Idiomark ecosystem. The goal is **ONE login** across all services (Forum, Bounties, Hall of Fame, Enterprise, Idiomark Fun) with a GitHub-style activity feed tracking all contributions.
 
 ## Architecture Decision: The Zuck-Elon Hybrid
 
 ### Approach
 1. **Ship with GitHub OAuth first** (temporary identity layer)
-2. **Build PCP Auth in parallel** (the real identity layer)
+2. **Build Idiomark Auth in parallel** (the real identity layer)
 3. **Migrate users when ready** (seamless transition)
 
 ### Database Choice: Neon Postgres
@@ -27,7 +27,7 @@ This document describes the unified backend architecture for the PCP Protocol ec
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                    VERCEL (Web - Next.js)                   │
-│                   pcp-protocol.org                          │
+│                   idiomark.org                          │
 └─────────────────────────────────────────────────────────────┘
                             │
          ┌──────────────────┼──────────────────┐
@@ -269,8 +269,8 @@ web/
 import { createFastifyAuthMiddleware } from '@idiomark/shared-auth/fastify'
 
 const authMiddleware = createFastifyAuthMiddleware({
-  jwtPublicKeyUrl: 'https://api.pcp-protocol.org/.well-known/jwks.json',
-  jwtIssuer: 'pcp-protocol.org',
+  jwtPublicKeyUrl: 'https://api.idiomark.org/.well-known/jwks.json',
+  jwtIssuer: 'idiomark.org',
   publicRoutes: ['/health', '/api/v1/auth'],
   optionalRoutes: ['/api/v1/public'],
 })
@@ -287,7 +287,7 @@ import { createHonoAuthMiddleware, getAuthUser } from '@idiomark/shared-auth/hon
 const app = new Hono()
 
 app.use('*', createHonoAuthMiddleware({
-  jwtPublicKeyUrl: 'https://api.pcp-protocol.org/.well-known/jwks.json',
+  jwtPublicKeyUrl: 'https://api.idiomark.org/.well-known/jwks.json',
   publicRoutes: ['/health', '/api/v1/auth'],
 }))
 

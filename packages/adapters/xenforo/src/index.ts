@@ -1,5 +1,5 @@
 /**
- * XenForo Adapter for PCP
+ * XenForo Adapter for Idiomark
  *
  * Fetches posts from XenForo forums via web scraping
  */
@@ -71,7 +71,7 @@ export class XenforoAdapter implements PlatformAdapter {
     // Find user ID first
     const memberUrl = `${this.auth.forumUrl}/members/?username=${this.auth.username}`
     const response = await fetch(memberUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; PCP-Protocol/1.0)' }
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Idiomark/1.0)' }
     })
 
     if (!response.ok) {

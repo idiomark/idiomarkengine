@@ -33,7 +33,7 @@ describe('MCL API Client', () => {
                 purpose: 'restaurant_service'
               },
               authentication: {
-                method: 'pcp_token',
+                method: 'idiomark_token',
                 token_id: 'token-abc'
               }
             }
@@ -51,7 +51,7 @@ describe('MCL API Client', () => {
         })
       });
 
-      const result = await fetchAuditEvents('test-pcp-id');
+      const result = await fetchAuditEvents('test-idiomark-id');
       expect(result.events).toHaveLength(1);
       expect(result.events[0].accessor.name).toBe('BaristaBot v2.4');
       expect(result.summary.total_access_events).toBe(1);
@@ -76,7 +76,7 @@ describe('MCL API Client', () => {
       await fetchAuditEvents('test-id', { limit: 10, offset: 5, accessorType: 'robot' });
 
       expect(mockFetch).toHaveBeenCalledWith(
-        expect.stringContaining('pcp_id=test-id')
+        expect.stringContaining('idiomark_id=test-id')
       );
       expect(mockFetch).toHaveBeenCalledWith(
         expect.stringContaining('limit=10')
@@ -106,7 +106,7 @@ describe('MCL API Client', () => {
         })
       });
 
-      const result = await fetchAuditSummary('test-pcp-id');
+      const result = await fetchAuditSummary('test-idiomark-id');
       expect(result.total_access_events).toBe(42);
       expect(result.unique_robots).toBe(5);
     });

@@ -1,15 +1,15 @@
-# PCPD VS Code Extension
+# IdiomarkD VS Code Extension
 
-Load and apply PCPD (PCP for Developers) profiles in Visual Studio Code.
+Load and apply IdiomarkD (Idiomark for Developers) profiles in Visual Studio Code.
 
 ## Features
 
-- **Profile Loading**: Load PCPD profiles from file picker or configuration
+- **Profile Loading**: Load IdiomarkD profiles from file picker or configuration
 - **Status Bar Indicator**: Shows active developer profile and status
 - **Code Transformation**: Apply code style preferences (naming, comments, error handling)
 - **Comment Generation**: Generate comments matching developer style
 - **Configuration**: Manage active profile and settings
-- **Command Palette**: Quick access to all PCPD commands
+- **Command Palette**: Quick access to all IdiomarkD commands
 
 ## Installation
 
@@ -30,37 +30,37 @@ Load and apply PCPD (PCP for Developers) profiles in Visual Studio Code.
 ### Loading a Profile
 
 1. Open Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`)
-2. Select "PCPD: Load Profile"
-3. Select a `.pcpd.json` file
+2. Select "IdiomarkD: Load Profile"
+3. Select a `.idiomarkd.json` file
 4. Profile loads and status bar updates
 
 ### Applying a Profile
 
 1. Open Command Palette
-2. Select "PCPD: Apply Active Profile"
+2. Select "IdiomarkD: Apply Active Profile"
 3. Code in active editor transforms to match your style
 
 ### Viewing Profile
 
 1. Open Command Palette
-2. Select "PCPD: Show Active Profile"
+2. Select "IdiomarkD: Show Active Profile"
 3. Profile details displayed in new document
 
 ### Settings
 
 Configure in VS Code Settings (`Ctrl+,` or `Cmd+,`):
 
-- **pcpd.activeProfile**: Path to active PCPD profile file
-- **pcpd.showStatusBar**: Show/hide status bar indicator
-- **pcpd.autoApply**: Automatically apply profile to new code
+- **idiomarkd.activeProfile**: Path to active IdiomarkD profile file
+- **idiomarkd.showStatusBar**: Show/hide status bar indicator
+- **idiomarkd.autoApply**: Automatically apply profile to new code
 
 ## Profile Structure
 
-PCPD profiles must have `profile_type: "developer"` and include:
+IdiomarkD profiles must have `profile_type: "developer"` and include:
 
 ```json
 {
-  "pcp": "1.1.0",
+  "idiomark": "1.1.0",
   "profile_type": "developer",
   "metadata": {
     "identity": {
@@ -124,7 +124,7 @@ npm run package
 
 ## Architecture
 
-The extension uses the platform-agnostic integration interface from `@pcp/core`:
+The extension uses the platform-agnostic integration interface from `@idiomark/core`:
 
 - **EditorIntegration**: Standard interface for loading and applying profiles
 - **DevBehavior**: Represents loaded developer profile

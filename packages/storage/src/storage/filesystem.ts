@@ -1,7 +1,7 @@
 /**
  * Filesystem Storage Adapter
  *
- * Local filesystem storage for PCP files
+ * Local filesystem storage for Idiomark files
  * Refactored from existing @idiomark/core loader.ts
  */
 
@@ -30,8 +30,8 @@ import { BaseAdapter } from './base.js'
  */
 export interface FilesystemAdapterConfig extends BaseAdapterConfig {
   /**
-   * Root directory for PCP files
-   * Default: ~/.pcp
+   * Root directory for Idiomark files
+   * Default: ~/.idiomark
    */
   rootDir?: string
 
@@ -48,7 +48,7 @@ export interface FilesystemAdapterConfig extends BaseAdapterConfig {
 /**
  * Filesystem storage adapter implementation
  *
- * Each PCP file is stored as `<rootDir>/<id>.json`. Writes are atomic
+ * Each Idiomark file is stored as `<rootDir>/<id>.json`. Writes are atomic
  * (temp file + rename). Reads, existence checks and written files share
  * the BaseAdapter cache under namespaced keys (`file:<id>`, `exists:<id>`).
  */
@@ -64,14 +64,14 @@ export class FilesystemAdapter extends BaseAdapter {
   readonly type = 'local' as const
 
   /**
-   * Root directory for PCP files
+   * Root directory for Idiomark files
    */
   private readonly rootDir: string
 
   constructor(config: FilesystemAdapterConfig = {}) {
     super(config)
 
-    this.rootDir = config.rootDir ?? join(process.env.HOME ?? process.env.USERPROFILE ?? '.', '.pcp')
+    this.rootDir = config.rootDir ?? join(process.env.HOME ?? process.env.USERPROFILE ?? '.', '.idiomark')
 
     // Create root directory if it doesn't exist
     if (config.createDir && !existsSync(this.rootDir)) {
@@ -110,7 +110,7 @@ export class FilesystemAdapter extends BaseAdapter {
 
       // Validate structure
       if (!file.idiomark || !file.personality) {
-        throw new Error('Invalid PCP file structure')
+        throw new Error('Invalid Idiomark file structure')
       }
 
       this.setCached(`file:${id}`, file)
@@ -127,7 +127,7 @@ export class FilesystemAdapter extends BaseAdapter {
   async write(file: IdiomarkFile): Promise<StorageResult> {
     // Validate input
     if (!file.id || !file.idiomark) {
-      throw new Error('Invalid PCP file: missing id or pcp version')
+      throw new Error('Invalid Idiomark file: missing id or idiomark version')
     }
 
     // Check rate limit
@@ -353,7 +353,7 @@ export class FilesystemAdapter extends BaseAdapter {
   }
 
   /**
-   * Read all PCP files in the root directory (non-recursive).
+   * Read all Idiomark files in the root directory (non-recursive).
    * Hidden files, temp files and non-JSON entries are skipped, as are
    * files that fail to parse. A missing root directory lists as empty.
    */

@@ -1,4 +1,4 @@
-# PCP Orchestrator Dockerfile
+# Idiomark Orchestrator Dockerfile
 FROM node:20-alpine
 
 WORKDIR /app

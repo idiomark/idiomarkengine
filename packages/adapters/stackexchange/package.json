@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/adapter-stackexchange",
   "version": "1.0.0",
-  "description": "Stack Exchange adapter for PCP extraction",
+  "description": "Stack Exchange adapter for Idiomark extraction",
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "scripts": {

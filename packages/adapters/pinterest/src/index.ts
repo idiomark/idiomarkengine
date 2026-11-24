@@ -1,8 +1,8 @@
 /**
- * Pinterest Adapter for PCP
+ * Pinterest Adapter for Idiomark
  *
  * Fetches user data, pins, boards, comments, and likes from Pinterest API v5
- * for personality analysis via the PCP protocol.
+ * for personality analysis via the Idiomark protocol.
  *
  * Pinterest API Documentation: https://developers.pinterest.com/docs/api/v5/
  */
@@ -613,7 +613,7 @@ export class PinterestAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: PinterestFetchOptions = {}): Promise<PinterestAdapterOutput> {
     const content = await this.fetchData(options)
@@ -970,7 +970,7 @@ export class PinterestAdapter implements PlatformAdapter {
     const headers: Record<string, string> = {
       'Authorization': `Bearer ${this.auth.accessToken}`,
       'Accept': 'application/json',
-      'User-Agent': 'pcp-protocol-pinterest-adapter/1.0'
+      'User-Agent': 'idiomark-pinterest-adapter/1.0'
     }
 
     try {

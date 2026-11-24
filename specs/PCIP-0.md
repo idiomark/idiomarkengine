@@ -8,11 +8,11 @@ created: "2026-02-18"
 
 # Abstract
 
-This document describes the PCIP (PCP Implementation Proposal) process, including proposal categories, workflow, acceptance criteria, and community guidelines.
+This document describes the PCIP (Idiomark Implementation Proposal) process, including proposal categories, workflow, acceptance criteria, and community guidelines.
 
 # Motivation
 
-The PCP Protocol needs a standardized way to propose, discuss, and implement new features. The PCIP process provides a transparent, community-driven approach to protocol evolution.
+The Idiomark needs a standardized way to propose, discuss, and implement new features. The PCIP process provides a transparent, community-driven approach to protocol evolution.
 
 # Specification
 
@@ -27,7 +27,7 @@ The PCP Protocol needs a standardized way to propose, discuss, and implement new
 | 300+ | Experimental | New ideas |
 | 400-499 | Personality | Voice, patterns, domains, values |
 | 500-599 | AI Integration | LLM inference, templates |
-| 600-699 | Domain | PCPD, PCPG, PCPF |
+| 600-699 | Domain | IdiomarkD, IdiomarkG, IdiomarkF |
 | 700-799 | Authenticity | Verification, trust signals |
 
 ## PCIP Types
@@ -72,7 +72,7 @@ Every PCIP must include:
 1. **Abstract** (200 words max)
 2. **Motivation** (why is this needed?)
 3. **Specification** (technical details)
-4. **Personality Impact** (PCP-specific)
+4. **Personality Impact** (Idiomark-specific)
 5. **Rationale** (design decisions)
 6. **Backwards Compatibility**
 7. **Reference Implementation**
@@ -120,11 +120,11 @@ We chose this hybrid approach to balance rigor with agility.
 
 # Backwards Compatibility
 
-This PCIP introduces no breaking changes. Existing PCP implementations are unaffected.
+This PCIP introduces no breaking changes. Existing Idiomark implementations are unaffected.
 
 # Reference Implementation
 
-- Repository: `github.com/pcp-protocol/specs`
+- Repository: `github.com/idiomark/idiomarkengine/specs`
 - Template: `template.md`
 
 # Security Considerations
@@ -145,4 +145,4 @@ This PCIP is licensed under MIT License.
 
 ---
 
-**Authors:** PCP Protocol Team
+**Authors:** Idiomark Team

@@ -37,7 +37,7 @@ function generateIndexFile(name: string, className: string, options: CreateOptio
   const rateLimitLogic = generateRateLimitLogic(options.auth)
 
   return `/**
- * ${className} Adapter for PCP
+ * ${className} Adapter for Idiomark
  *
  * Fetches user data from ${name} API for personality analysis
  */
@@ -463,7 +463,7 @@ export async function makeRequest<T>(
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    'User-Agent': 'pcp-protocol-${name}-adapter/1.0.0',
+    'User-Agent': 'idiomark-${name}-adapter/1.0.0',
 ${authHeaders}
   }
 
@@ -588,7 +588,7 @@ function generatePackageJson(name: string, options: CreateOptions): string {
   return JSON.stringify({
     name: `@idiomark/adapter-${name}`,
     version: '1.0.0',
-    description: `${name} adapter for PCP Protocol`,
+    description: `${name} adapter for Idiomark`,
     main: './dist/index.mjs',
     types: './dist/index.d.mts',
     exports: {
@@ -613,7 +613,7 @@ function generatePackageJson(name: string, options: CreateOptions): string {
       typescript: '^5.7.3',
       vitest: '^3.0.7'
     },
-    pcp: {
+    idiomark: {
       type: options.template,
       auth: options.auth,
       baseUrl: options.baseUrl,
@@ -666,7 +666,7 @@ export default defineConfig({
 function generateReadme(name: string, className: string, options: CreateOptions): string {
   return `# @idiomark/adapter-${name}
 
-${options.description || `${name} adapter for PCP Protocol`}
+${options.description || `${name} adapter for Idiomark`}
 
 ## Features
 
@@ -708,7 +708,7 @@ const content = await adapter.fetchData({
   includeReplies: true
 })
 
-// Normalize to PCP format
+// Normalize to Idiomark format
 const normalized = content.map(item => adapter.normalize(item))
 \`\`\`
 

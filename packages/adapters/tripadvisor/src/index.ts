@@ -1,5 +1,5 @@
 /**
- * TripAdvisor Adapter for PCP
+ * TripAdvisor Adapter for Idiomark
  *
  * Fetches reviews from TripAdvisor via web scraping
  */

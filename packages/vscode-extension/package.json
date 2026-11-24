@@ -1,9 +1,9 @@
 {
-  "name": "pcpd-vscode",
-  "displayName": "PCPD - Developer Personality Profiles",
-  "description": "Load and apply PCPD (PCP for Developers) profiles in VS Code",
+  "name": "idiomarkd-vscode",
+  "displayName": "IdiomarkD - Developer Personality Profiles",
+  "description": "Load and apply IdiomarkD (Idiomark for Developers) profiles in VS Code",
   "version": "0.1.0",
-  "publisher": "pcp-protocol",
+  "publisher": "idiomark",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -11,8 +11,8 @@
     "Other"
   ],
   "keywords": [
-    "pcp",
-    "pcpd",
+    "idiomark",
+    "idiomarkd",
     "personality",
     "developer",
     "profile",
@@ -27,39 +27,39 @@
   "contributes": {
     "commands": [
       {
-        "command": "pcpd.loadProfile",
-        "title": "PCPD: Load Profile",
-        "category": "pcpd"
+        "command": "idiomarkd.loadProfile",
+        "title": "IdiomarkD: Load Profile",
+        "category": "idiomarkd"
       },
       {
-        "command": "pcpd.applyProfile",
-        "title": "PCPD: Apply Active Profile",
-        "category": "pcpd"
+        "command": "idiomarkd.applyProfile",
+        "title": "IdiomarkD: Apply Active Profile",
+        "category": "idiomarkd"
       },
       {
-        "command": "pcpd.showActiveProfile",
-        "title": "PCPD: Show Active Profile",
-        "category": "pcpd"
+        "command": "idiomarkd.showActiveProfile",
+        "title": "IdiomarkD: Show Active Profile",
+        "category": "idiomarkd"
       },
       {
-        "command": "pcpd.clearProfile",
-        "title": "PCPD: Clear Profile",
-        "category": "pcpd"
+        "command": "idiomarkd.clearProfile",
+        "title": "IdiomarkD: Clear Profile",
+        "category": "idiomarkd"
       }
     ],
     "configuration": {
-      "title": "PCPD Settings",
+      "title": "IdiomarkD Settings",
       "properties": {
         "activeProfile": {
           "type": "string",
           "default": "",
-          "description": "Path to active PCPD profile file",
+          "description": "Path to active IdiomarkD profile file",
           "scope": "machine-overridable"
         },
         "showStatusBar": {
           "type": "boolean",
           "default": true,
-          "description": "Show PCPD status in status bar"
+          "description": "Show IdiomarkD status in status bar"
         },
         "autoApply": {
           "type": "boolean",
@@ -71,11 +71,11 @@
     "menus": {
       "commandPalette": [
         {
-          "command": "pcpd.loadProfile",
+          "command": "idiomarkd.loadProfile",
           "when": "editorAvailable"
         },
         {
-          "command": "pcpd.applyProfile",
+          "command": "idiomarkd.applyProfile",
           "when": "editorAvailable"
         }
       ]

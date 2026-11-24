@@ -83,8 +83,8 @@ export function VerificationBadge({
 
 // Static badge for README usage (returns markdown)
 export function CertificationMarkdown(id: string, level: CertificationLevel) {
-  const badgeUrl = `https://pcp.protocol/api/badges/${id}`
-  const linkUrl = `https://pcp.protocol/certification/${id}`
+  const badgeUrl = `https://idiomark.protocol/api/badges/${id}`
+  const linkUrl = `https://idiomark.protocol/certification/${id}`
 
-  return `[![PCP Certified](${badgeUrl})](${linkUrl})`
+  return `[![Idiomark Certified](${badgeUrl})](${linkUrl})`
 }

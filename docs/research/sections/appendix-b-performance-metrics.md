@@ -1,6 +1,6 @@
 # Appendix B: Performance Metrics
 
-This appendix provides detailed performance metrics for PCP over Tor, including microbenchmarks, end-to-end measurements, and scalability projections.
+This appendix provides detailed performance metrics for Idiomark over Tor, including microbenchmarks, end-to-end measurements, and scalability projections.
 
 ---
 
@@ -196,7 +196,7 @@ Figure B.1 shows the latency distribution for 10,000 queries.
 
 ### B.4.1 Single-Node Throughput
 
-Table B.6 shows the throughput of a single PCP over Tor node.
+Table B.6 shows the throughput of a single Idiomark over Tor node.
 
 **Table B.6: Single-node throughput (queries per second)**
 
@@ -365,7 +365,7 @@ Table B.14 shows memory utilization.
 
 ## B.8 Comparison with Alternatives
 
-Table B.15 compares PCP over Tor with alternative systems.
+Table B.15 compares Idiomark over Tor with alternative systems.
 
 **Table B.15: Performance comparison with alternatives**
 
@@ -376,7 +376,7 @@ Table B.15 compares PCP over Tor with alternative systems.
 | **Meta ACS** | <5ms | 100K+ QPS | Minimal | 1 (credential) |
 | **ZeroTrace** | 1.2ms | 50K QPS | N × 4KB | 1 (access) |
 | **Tor-only** | 250ms | 200K QPS | - | 1 (network) |
-| **PCP over Tor** | 154ms | 50K QPS | N × 5.2KB | **4 (complete)** |
+| **Idiomark over Tor** | 154ms | 50K QPS | N × 5.2KB | **4 (complete)** |
 
 ---
 

@@ -8,11 +8,11 @@ created: "2026-02-18"
 
 # Abstract
 
-This PCIP defines the core PCP Protocol specification, including the personality model, extraction process, and fundamental data structures. PCP enables users to extract, represent, and port their digital personality across platforms and AI systems.
+This PCIP defines the core Idiomark specification, including the personality model, extraction process, and fundamental data structures. Idiomark enables users to extract, represent, and port their digital personality across platforms and AI systems.
 
 # Motivation
 
-Every platform has "a version of you" - your Twitter voice, your GitHub commits, your LinkedIn profile. These platforms own that data. PCP gives users ownership and control over their digital personality, enabling:
+Every platform has "a version of you" - your Twitter voice, your GitHub commits, your LinkedIn profile. These platforms own that data. Idiomark gives users ownership and control over their digital personality, enabling:
 
 1. **Portability:** Take your personality data between platforms
 2. **AI Consistency:** Make any AI assistant sound like you
@@ -23,7 +23,7 @@ Every platform has "a version of you" - your Twitter voice, your GitHub commits,
 
 ## Personality Model
 
-A PCP personality consists of five dimensions:
+A Idiomark personality consists of five dimensions:
 
 ### 1. Voice
 
@@ -137,7 +137,7 @@ Entities and concepts frequently referenced:
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "identity": {
     "public_key": "npub1...",
     "created": "2026-02-18T00:00:00Z",
@@ -164,11 +164,11 @@ Entities and concepts frequently referenced:
 
 ### File Extension
 
-`.pcp` - PCP personality file
+`.idiomark` - Idiomark personality file
 
 ### Validation
 
-All `.pcp` files must:
+All `.idiomark` files must:
 1. Include required fields
 2. Pass JSON schema validation
 3. Have valid signature (if present)
@@ -213,14 +213,14 @@ This is the initial specification. No backwards compatibility concerns.
 
 # Reference Implementation
 
-- Repository: `github.com/pcp-protocol/pcp-core`
+- Repository: `github.com/idiomark/idiomarkengine-core`
 - Status: In development
 
 # Security Considerations
 
 - **Privacy:** Extraction requires explicit consent
 - **Data Minimization:** Only collect necessary data
-- **User Control:** Users can delete their `.pcp` files
+- **User Control:** Users can delete their `.idiomark` files
 - **No Raw Storage:** Platform data not stored permanently
 
 # Test Cases
@@ -229,7 +229,7 @@ This is the initial specification. No backwards compatibility concerns.
 
 ```json
 {
-  "pcp": "1.0.0",
+  "idiomark": "1.0.0",
   "personality": {
     "voice": {
       "formality": 0.5
@@ -243,7 +243,7 @@ Expected: Valid
 
 ```json
 {
-  "pcp": "1.0.0"
+  "idiomark": "1.0.0"
 }
 ```
 Expected: Invalid - missing personality
@@ -258,4 +258,4 @@ This PCIP is licensed under MIT License.
 
 ---
 
-**Authors:** PCP Protocol Team
+**Authors:** Idiomark Team

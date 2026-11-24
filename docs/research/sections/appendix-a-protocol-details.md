@@ -1,6 +1,6 @@
 # Appendix A: Protocol Details
 
-This appendix provides detailed protocol specifications for PCP over Tor, including message formats, cryptographic constructions, and state machines.
+This appendix provides detailed protocol specifications for Idiomark over Tor, including message formats, cryptographic constructions, and state machines.
 
 ---
 
@@ -156,7 +156,7 @@ Output: presentation
 2. shared_secret = HKDF(
 3.     salt = H(context),
 4.     key = anonymous_token,
-5.     info = "PCP Token HMAC v1"
+5.     info = "Idiomark Token HMAC v1"
 6. )
 
 7. // Compute HMAC
@@ -484,7 +484,7 @@ Output: true if all conditions are satisfied
   "hmac": "<32 bytes HMAC>",
   "nullifier": "<32 bytes nullifier>",
   "epoch": 12345,
-  "context": "verifier.pcp.onion"
+  "context": "verifier.idiomark.onion"
 }
 ```
 

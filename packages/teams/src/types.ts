@@ -1,5 +1,5 @@
 /**
- * PCP Teams Types
+ * Idiomark Teams Types
  *
  * Models for teams, members, roles, permissions, and access control
  */
@@ -14,8 +14,8 @@ import { z } from 'zod'
  * Resource types that can be shared
  */
 export type ResourceType =
-  | 'pcp:files'
-  | 'pcp:profiles'
+  | 'idiomark:files'
+  | 'idiomark:profiles'
   | 'team:members'
   | 'billing:info'
   | 'team:settings'
@@ -265,8 +265,8 @@ export const SYSTEM_ROLES: Record<string, Omit<Role, 'id' | 'teamId' | 'createdA
     description: 'Full access to all team resources',
     isSystemRole: true,
     permissions: [
-      { resource: 'pcp:files', action: 'admin', condition: null },
-      { resource: 'pcp:profiles', action: 'admin', condition: null },
+      { resource: 'idiomark:files', action: 'admin', condition: null },
+      { resource: 'idiomark:profiles', action: 'admin', condition: null },
       { resource: 'team:members', action: 'admin', condition: null },
       { resource: 'billing:info', action: 'admin', condition: null },
       { resource: 'team:settings', action: 'admin', condition: null },
@@ -279,8 +279,8 @@ export const SYSTEM_ROLES: Record<string, Omit<Role, 'id' | 'teamId' | 'createdA
     description: 'Administrative access (excluding billing)',
     isSystemRole: true,
     permissions: [
-      { resource: 'pcp:files', action: 'admin', condition: null },
-      { resource: 'pcp:profiles', action: 'admin', condition: null },
+      { resource: 'idiomark:files', action: 'admin', condition: null },
+      { resource: 'idiomark:profiles', action: 'admin', condition: null },
       { resource: 'team:members', action: 'write', condition: null },
       { resource: 'team:settings', action: 'write', condition: null },
       { resource: 'audit:logs', action: 'read', condition: null }
@@ -292,8 +292,8 @@ export const SYSTEM_ROLES: Record<string, Omit<Role, 'id' | 'teamId' | 'createdA
     description: 'Standard member access',
     isSystemRole: true,
     permissions: [
-      { resource: 'pcp:files', action: 'read', condition: null },
-      { resource: 'pcp:profiles', action: 'read', condition: null }
+      { resource: 'idiomark:files', action: 'read', condition: null },
+      { resource: 'idiomark:profiles', action: 'read', condition: null }
     ],
     priority: 50
   },
@@ -302,7 +302,7 @@ export const SYSTEM_ROLES: Record<string, Omit<Role, 'id' | 'teamId' | 'createdA
     description: 'Read-only access',
     isSystemRole: true,
     permissions: [
-      { resource: 'pcp:files', action: 'read', condition: null }
+      { resource: 'idiomark:files', action: 'read', condition: null }
     ],
     priority: 20
   }
@@ -379,7 +379,7 @@ export interface PermissionCheckResponse {
 // ============================================================================
 
 /**
- * Shared resource (PCP file, profile, etc.)
+ * Shared resource (Idiomark file, profile, etc.)
  */
 export interface SharedResource {
   /** Unique resource ID */
@@ -630,7 +630,7 @@ export const PermissionConditionSchema = z.object({
 })
 
 export const PermissionSchema = z.object({
-  resource: z.enum(['pcp:files', 'pcp:profiles', 'team:members', 'billing:info', 'team:settings', 'audit:logs']),
+  resource: z.enum(['idiomark:files', 'idiomark:profiles', 'team:members', 'billing:info', 'team:settings', 'audit:logs']),
   action: z.enum(['read', 'write', 'delete', 'share', 'admin', 'invite', 'audit']),
   condition: PermissionConditionSchema.nullable()
 })
@@ -655,7 +655,7 @@ export const ResourceMetadataSchema = z.object({
 export const SharedResourceSchema = z.object({
   id: z.string().uuid(),
   teamId: z.string().uuid(),
-  type: z.enum(['pcp:files', 'pcp:profiles', 'team:members', 'billing:info', 'team:settings', 'audit:logs']),
+  type: z.enum(['idiomark:files', 'idiomark:profiles', 'team:members', 'billing:info', 'team:settings', 'audit:logs']),
   resourceId: z.string().min(1),
   name: z.string().min(1).max(200),
   scope: z.enum(['team', 'roles', 'specific', 'public']).default('team'),

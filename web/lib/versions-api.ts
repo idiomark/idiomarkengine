@@ -1,7 +1,7 @@
 /**
- * PCP Versions API Client
+ * Idiomark Versions API Client
  *
- * Client for interacting with the PCP versioning API
+ * Client for interacting with the Idiomark versioning API
  * Handles commits, branches, snapshots, and diffs
  */
 

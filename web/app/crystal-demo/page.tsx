@@ -132,7 +132,7 @@ export default function CrystalDemoPage() {
             className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="font-mono text-xs uppercase tracking-wider">Back to PCP</span>
+            <span className="font-mono text-xs uppercase tracking-wider">Back to Idiomark</span>
           </Link>
           <div className="font-mono text-xs text-muted-foreground/60 uppercase tracking-wider">
             Protocol Demo
@@ -156,7 +156,7 @@ export default function CrystalDemoPage() {
 
           <p className="font-body text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
             Earn crystals through meaningful contributions. Build streaks. Unlock rewards.
-            <span className="text-primary"> The economic layer for the PCP ecosystem.</span>
+            <span className="text-primary"> The economic layer for the Idiomark ecosystem.</span>
           </p>
 
           {/* Value Proposition Cards */}
@@ -345,17 +345,17 @@ export default function CrystalDemoPage() {
                   Crystal Protocol • Proof of Contribution
                 </p>
                 <p className="text-xs text-muted-foreground/60 mt-1">
-                  The economic layer for PCP
+                  The economic layer for Idiomark
                 </p>
               </div>
               <div className="flex items-center gap-6">
                 <Link href="/" className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">
-                  PCP Home
+                  Idiomark Home
                 </Link>
-                <a href="https://docs.pcp.xyz" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">
+                <a href="https://docs.idiomark.xyz" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">
                   Documentation
                 </a>
-                <a href="https://github.com/pcp-protocol" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">
+                <a href="https://github.com/idiomark/idiomarkengine" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">
                   GitHub
                 </a>
               </div>

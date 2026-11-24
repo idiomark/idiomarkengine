@@ -1,15 +1,15 @@
-# PCP DNS Resolver — Test Environment
+# Idiomark DNS Resolver — Test Environment
 # Run: docker compose up -d
 
 version: '3.9'
 
 services:
   # ============================================================================
-  # PowerDNS — DNS Server for pcp.cloud zone
+  # PowerDNS — DNS Server for idiomark.cloud zone
   # ============================================================================
   pdns:
     image: powerdns/pdns-auth-48:latest
-    container_name: pcp-dns
+    container_name: idiomark-dns
     ports:
       - "53:53/tcp"
       - "53:53/udp"
@@ -27,7 +27,7 @@ services:
       - pdns-data:/var/lib/powerdns
       - ./config/pdns:/etc/powerdns
     networks:
-      - pcp-network
+      - idiomark-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8081/api/v1/servers/localhost"]
@@ -40,7 +40,7 @@ services:
   # ============================================================================
   pdns-admin:
     image: ngoduykhanh/powerdns-admin:latest
-    container_name: pcp-dns-admin
+    container_name: idiomark-dns-admin
     ports:
       - "9191:80"
     environment:
@@ -50,19 +50,19 @@ services:
     volumes:
       - pdns-admin-data:/app
     networks:
-      - pcp-network
+      - idiomark-network
     depends_on:
       - pdns
     restart: unless-stopped
 
   # ============================================================================
-  # PCP Orchestrator — API server for claims and consent
+  # Idiomark Orchestrator — API server for claims and consent
   # ============================================================================
   orchestrator:
     build:
       context: ../..
       dockerfile: deploy/Dockerfile.orchestrator
-    container_name: pcp-orchestrator
+    container_name: idiomark-orchestrator
     ports:
       - "3001:3001"
     environment:
@@ -73,12 +73,12 @@ services:
       - S3_ENDPOINT=http://minio:9000
       - S3_ACCESS_KEY=${MINIO_ROOT_USER:-minioadmin}
       - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD:-minioadmin}
-      - S3_BUCKET=${MINIO_BUCKET:-pcp-cloud}
+      - S3_BUCKET=${MINIO_BUCKET:-idiomark-cloud}
       - DNS_SERVER=pdns:53
     volumes:
       - ../../src:/app/src:ro
     networks:
-      - pcp-network
+      - idiomark-network
     depends_on:
       - minio
       - pdns
@@ -94,7 +94,7 @@ services:
   # ============================================================================
   minio:
     image: minio/minio:latest
-    container_name: pcp-storage
+    container_name: idiomark-storage
     ports:
       - "9000:9000"
       - "9001:9001"  # MinIO Console
@@ -105,7 +105,7 @@ services:
     volumes:
       - minio-data:/data
     networks:
-      - pcp-network
+      - idiomark-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
@@ -118,12 +118,12 @@ services:
   # ============================================================================
   cloudflared:
     image: cloudflare/cloudflared:latest
-    container_name: pcp-edge
+    container_name: idiomark-edge
     ports:
       - "443:443"
     command: tunnel --url http://orchestrator:3001
     networks:
-      - pcp-network
+      - idiomark-network
     depends_on:
       - orchestrator
     restart: unless-stopped
@@ -133,7 +133,7 @@ services:
   # ============================================================================
   prometheus:
     image: prom/prometheus:latest
-    container_name: pcp-prometheus
+    container_name: idiomark-prometheus
     ports:
       - "9090:9090"
     volumes:
@@ -145,7 +145,7 @@ services:
       - '--web.console.libraries=/usr/share/prometheus/console_libraries'
       - '--web.console.templates=/usr/share/prometheus/consoles'
     networks:
-      - pcp-network
+      - idiomark-network
     restart: unless-stopped
 
   # ============================================================================
@@ -153,7 +153,7 @@ services:
   # ============================================================================
   grafana:
     image: grafana/grafana:latest
-    container_name: pcp-grafana
+    container_name: idiomark-grafana
     ports:
       - "3000:3000"
     environment:
@@ -164,13 +164,13 @@ services:
       - grafana-data:/var/lib/grafana
       - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
     networks:
-      - pcp-network
+      - idiomark-network
     depends_on:
       - prometheus
     restart: unless-stopped
 
 networks:
-  pcp-network:
+  idiomark-network:
     driver: bridge
 
 volumes:

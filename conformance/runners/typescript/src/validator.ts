@@ -1,6 +1,6 @@
 /**
- * PCP Schema Validator
- * Validates PCP files against JSON Schema
+ * Idiomark Schema Validator
+ * Validates Idiomark files against JSON Schema
  */
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -106,9 +106,9 @@ function formatError(error: any): ValidationError {
 }
 
 /**
- * Validate a PCP file against a schema
+ * Validate a Idiomark file against a schema
  */
-export async function validatePcp(
+export async function validateIdiomark(
   content: string | Record<string, unknown>,
   schemaPath: string
 ): Promise<ValidationResult> {
@@ -119,7 +119,7 @@ export async function validatePcp(
 }
 
 /**
- * Detect schema version from PCP content
+ * Detect schema version from Idiomark content
  */
 export function detectVersion(content: string | Record<string, unknown>): string | null {
   const data = typeof content === 'string' ? JSON.parse(content) : content
@@ -128,13 +128,13 @@ export function detectVersion(content: string | Record<string, unknown>): string
     return null
   }
 
-  const pcp = (data as { pcp?: string }).pcp
-  if (typeof pcp !== 'string') {
+  const idiomark = (data as { idiomark?: string }).idiomark
+  if (typeof idiomark !== 'string') {
     return null
   }
 
   // Extract major version
-  const match = pcp.match(/^(\d+)\./)
+  const match = idiomark.match(/^(\d+)\./)
   return match ? match[1] : null
 }
 
@@ -143,6 +143,6 @@ export function detectVersion(content: string | Record<string, unknown>): string
  */
 export function getSchemaPath(version: string, baseDir: string): string {
   const schemaVersion = version === '2' ? 'v2' : 'v1'
-  const schemaFile = version === '2' ? 'pcp-v2.schema.json' : 'pcp.schema.json'
+  const schemaFile = version === '2' ? 'idiomark-v2.schema.json' : 'idiomark.schema.json'
   return `${baseDir}/spec/${schemaVersion}/${schemaFile}`
 }

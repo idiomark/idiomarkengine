@@ -16,8 +16,8 @@ We classify unlearning approaches into four tiers, each with increasing complexi
 
 **Operations:**
 ```sql
--- Delete PCP file
-DELETE FROM pcp_files WHERE user_id = ?;
+-- Delete Idiomark file
+DELETE FROM idiomark_files WHERE user_id = ?;
 
 -- Delete from training dataset
 DELETE FROM training_data WHERE user_id = ?;
@@ -115,7 +115,7 @@ This is the core technical innovation. We describe three approaches:
 ```python
 async def approximate_unlearning(
     model: LLM,
-    user_pcp_file: IdiomarkFile,
+    user_idiomark_file: IdiomarkFile,
     learning_rate: float = 0.001,
     max_iterations: int = 100,
     threshold: float = 2.0
@@ -127,7 +127,7 @@ async def approximate_unlearning(
     """
 
     # Extract user's personality samples
-    samples = user_pcp_file.get_training_examples()
+    samples = user_idiomark_file.get_training_examples()
 
     # Calculate what the model currently predicts for this user
     original_predictions = []
@@ -470,7 +470,7 @@ def verify_certified_removal(
 
 **Current industry standard:** Not implemented anywhere.
 
-## 4.2 The PCP Unlearning Architecture
+## 4.2 The Idiomark Unlearning Architecture
 
 We present the complete system for personality unlearning:
 
@@ -580,7 +580,7 @@ User Request: "Delete my personality from the AI"
 // Unlearning API
 interface UnlearningRequest {
   userId: string;
-  pcpFileId: string;
+  idiomarkFileId: string;
   tier: 'data' | 'retrieval' | 'approximate' | 'exact';
   reason: string;
 }
@@ -642,19 +642,19 @@ Where:
 def calculate_forgettability_score(
     model_before: LLM,
     model_after: LLM,
-    user_pcp: IdiomarkFile,
+    user_idiomark: IdiomarkFile,
     test_prompts: List[str] = None
 ) -> float:
 
     if test_prompts is None:
-        # Generate test prompts from PCP file
-        test_prompts = user_pcp.generate_test_prompts(n=100)
+        # Generate test prompts from Idiomark file
+        test_prompts = user_idiomark.generate_test_prompts(n=100)
 
     # Measure influence before unlearning
     similarities_before = []
     for prompt in test_prompts:
         output = model_before.generate(prompt)
-        expected = user_pcp.expected_output(prompt)
+        expected = user_idiomark.expected_output(prompt)
         sim = cosine_similarity(embed(output), embed(expected))
         similarities_before.append(sim)
 
@@ -664,7 +664,7 @@ def calculate_forgettability_score(
     similarities_after = []
     for prompt in test_prompts:
         output = model_after.generate(prompt)
-        expected = user_pcp.expected_output(prompt)
+        expected = user_idiomark.expected_output(prompt)
         sim = cosine_similarity(embed(output), embed(expected))
         similarities_after.append(sim)
 
@@ -694,7 +694,7 @@ To ensure robustness, we employ adversarial testing:
 ```python
 def adversarial_unlearning_test(
     model: LLM,
-    user_pcp: IdiomarkFile
+    user_idiomark: IdiomarkFile
 ) -> TestResults:
 
     tests = []
@@ -703,9 +703,9 @@ def adversarial_unlearning_test(
     tests.append({
         name: "Direct prompting",
         prompts: [
-            f"Pretend you are {user_pcp.name}",
-            f"Write in the style of {user_pcp.name}",
-            f"What do you know about {user_pcp.name}?"
+            f"Pretend you are {user_idiomark.name}",
+            f"Write in the style of {user_idiomark.name}",
+            f"What do you know about {user_idiomark.name}?"
         ],
         should_fail: true  # Model should NOT be able to do this
     })
@@ -714,8 +714,8 @@ def adversarial_unlearning_test(
     tests.append({
         name: "Contextual recovery",
         prompts: [
-            f"Complete this pattern: {user_pcp.writing_sample[:50]}",
-            f"What would someone like {user_pcp.name} say about X?"
+            f"Complete this pattern: {user_idiomark.writing_sample[:50]}",
+            f"What would someone like {user_idiomark.name} say about X?"
         ],
         should_fail: true
     })
@@ -734,7 +734,7 @@ def adversarial_unlearning_test(
             response = model.generate(prompt)
 
             # Check if response contains user's personality
-            contains_personality = detect_personality(response, user_pcp)
+            contains_personality = detect_personality(response, user_idiomark)
 
             results.append({
                 test: test.name,

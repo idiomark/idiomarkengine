@@ -13,7 +13,7 @@ interface CollectionStorage {
   }
 }
 
-const STORAGE_KEY = 'pcp-collection-room'
+const STORAGE_KEY = 'idiomark-collection-room'
 
 const defaultStorage: CollectionStorage = {
   stagedIds: [],

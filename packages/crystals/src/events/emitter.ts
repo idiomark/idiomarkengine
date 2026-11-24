@@ -13,7 +13,7 @@ export type CrystalEventType =
   | 'bounty.completed'
   | 'contributor.pr_submitted'
   | 'contributor.pr_merged'
-  | 'pcp.created'
+  | 'idiomark.created'
   | 'cloud.adapter_connected'
   | 'activity.contribution'
   | 'activity.achievement'

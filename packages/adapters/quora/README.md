@@ -1,11 +1,11 @@
-# @pcp/adapter-quora
+# @idiomark/adapter-quora
 
-Quora adapter for PCP extraction. Fetches answers via web scraping.
+Quora adapter for Idiomark extraction. Fetches answers via web scraping.
 
 ## Usage
 
 ```typescript
-import { QuoraAdapter } from '@pcp/adapter-quora'
+import { QuoraAdapter } from '@idiomark/adapter-quora'
 
 const adapter = new QuoraAdapter({
   username: 'username'

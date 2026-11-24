@@ -1,8 +1,8 @@
 /**
- * Threads Adapter for PCP
+ * Threads Adapter for Idiomark
  *
  * Fetches posts, replies, quotes, and media from Threads.net
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -498,7 +498,7 @@ export class ThreadsAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: ThreadsFetchOptions = {}): Promise<ThreadsAdapterOutput> {
     const content = await this.fetchData(options)

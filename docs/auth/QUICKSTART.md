@@ -15,7 +15,7 @@ Get the unified authentication system running in 5 steps.
 1. Go to [github.com/settings/developers](https://github.com/settings/developers)
 2. Click "New OAuth App"
 3. Fill in:
-   - **Application name**: PCP Protocol (Dev)
+   - **Application name**: Idiomark (Dev)
    - **Homepage URL**: `http://localhost:3001`
    - **Authorization callback URL**: `http://localhost:3000/api/v1/auth/oauth/github/callback`
 4. Click "Register application"
@@ -25,8 +25,8 @@ Get the unified authentication system running in 5 steps.
 ## Step 2: Set Up Neon Database
 
 1. Go to [neon.tech](https://neon.tech) and sign up
-2. Create a new project called "pcp-protocol"
-3. Copy the connection string (looks like `postgresql://user:pass@ep-xxx.us-east-2.aws.neon.tech/pcp_protocol?sslmode=require`)
+2. Create a new project called "idiomark"
+3. Copy the connection string (looks like `postgresql://user:pass@ep-xxx.us-east-2.aws.neon.tech/idiomark_protocol?sslmode=require`)
 
 ## Step 3: Configure Environment Variables
 
@@ -34,7 +34,7 @@ Get the unified authentication system running in 5 steps.
 
 ```bash
 # Database
-DATABASE_URL=postgresql://user:pass@ep-xxx.neon.tech/pcp_protocol?sslmode=require
+DATABASE_URL=postgresql://user:pass@ep-xxx.neon.tech/idiomark_protocol?sslmode=require
 
 # Secrets (generate with: openssl rand -base64 32)
 JWT_SECRET=your-generated-jwt-secret-here

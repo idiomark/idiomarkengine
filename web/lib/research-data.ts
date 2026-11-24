@@ -15,16 +15,16 @@ export interface ResearchPaper {
 }
 
 export const researchPapers: ResearchPaper[] = [
-  // === PCP OVER TOR (Featured) ===
+  // === Idiomark OVER TOR (Featured) ===
   {
-    id: 'pcp-over-tor',
-    title: 'PCP over Tor: Composable Privacy for Identity Verification',
-    authors: ['PCP Protocol Research Team'],
-    abstract: 'We present PCP over Tor, a privacy-preserving identity verification system that combines four independent privacy layers into a unified protocol. By composing Tor hidden services, VOPRF-based anonymous credentials, Path ORAM for access pattern privacy, and a consent engine for content privacy, we achieve complete identity verification privacy with competitive performance (154ms latency, 50K QPS throughput). Our formal analysis shows a de-anonymization probability of approximately 2^(-342), making PCP over Tor the first system to provide composable privacy across all layers of identity verification.',
+    id: 'idiomark-over-tor',
+    title: 'Idiomark over Tor: Composable Privacy for Identity Verification',
+    authors: ['Idiomark Research Team'],
+    abstract: 'We present Idiomark over Tor, a privacy-preserving identity verification system that combines four independent privacy layers into a unified protocol. By composing Tor hidden services, VOPRF-based anonymous credentials, Path ORAM for access pattern privacy, and a consent engine for content privacy, we achieve complete identity verification privacy with competitive performance (154ms latency, 50K QPS throughput). Our formal analysis shows a de-anonymization probability of approximately 2^(-342), making Idiomark over Tor the first system to provide composable privacy across all layers of identity verification.',
     published: 'February 2026',
     category: 'research',
     tags: ['Tor', 'VOPRF', 'ORAM', 'Identity Verification', 'Privacy', 'USENIX Security'],
-    url: 'https://github.com/pcp-protocol/pcp-protocol/tree/main/docs/research',
+    url: 'https://github.com/idiomark/idiomarkengine/tree/main/docs/research',
     pages: 26,
     status: 'final',
     citations: [
@@ -38,8 +38,8 @@ export const researchPapers: ResearchPaper[] = [
   // === GOLD PAPERS ===
   {
     id: 'gold-paper-v1',
-    title: 'PCP Protocol Gold Paper v1.0',
-    authors: ['PCP Protocol Contributors'],
+    title: 'Idiomark Gold Paper v1.0',
+    authors: ['Idiomark Contributors'],
     abstract: 'The foundational gold paper defining the Personality Characterization Protocol - an open standard for portable digital personality representation. Covers the five-layer personality model, technical specification, and design philosophy.',
     published: 'February 2026',
     category: 'standards',
@@ -50,9 +50,9 @@ export const researchPapers: ResearchPaper[] = [
   },
   {
     id: 'gold-paper-v2',
-    title: 'PCP Protocol Gold Paper v2.0 (Aspirational)',
-    authors: ['PCP Protocol Contributors'],
-    abstract: 'The aspirational vision for PCP Protocol v2.0, including advanced features: real-time personality evolution, multi-modal capture, federated identity, and zero-knowledge proof integration.',
+    title: 'Idiomark Gold Paper v2.0 (Aspirational)',
+    authors: ['Idiomark Contributors'],
+    abstract: 'The aspirational vision for Idiomark v2.0, including advanced features: real-time personality evolution, multi-modal capture, federated identity, and zero-knowledge proof integration.',
     published: 'February 2026',
     category: 'standards',
     tags: ['Gold Paper', 'Vision', 'v2.0', 'Future'],
@@ -61,14 +61,14 @@ export const researchPapers: ResearchPaper[] = [
     status: 'draft'
   },
   {
-    id: 'pcp-fun-v0',
-    title: 'PCP-Fun: Viral Personality Minting',
-    authors: ['PCP Protocol Team'],
-    abstract: 'Technical specification for PCP-Fun, the viral personality extraction tool for GitHub and Twitter. Defines the extraction methodology, personality dimensions, and gamification mechanics.',
+    id: 'idiomark-fun-v0',
+    title: 'Idiomark-Fun: Viral Personality Minting',
+    authors: ['Idiomark Team'],
+    abstract: 'Technical specification for Idiomark-Fun, the viral personality extraction tool for GitHub and Twitter. Defines the extraction methodology, personality dimensions, and gamification mechanics.',
     published: 'February 2026',
     category: 'product',
-    tags: ['PCP-Fun', 'Viral', 'GitHub', 'Twitter', 'Minting'],
-    url: '/research/pcp-fun-v0',
+    tags: ['Idiomark-Fun', 'Viral', 'GitHub', 'Twitter', 'Minting'],
+    url: '/research/idiomark-fun-v0',
     pages: 35,
     status: 'active'
   },
@@ -77,7 +77,7 @@ export const researchPapers: ResearchPaper[] = [
   {
     id: 'authenticity-research-plan',
     title: 'Computational Modeling of Human Authenticity: Research Plan',
-    authors: ['PCP Research Team'],
+    authors: ['Idiomark Research Team'],
     abstract: 'A comprehensive 6-phase research plan exploring how to computationally distinguish authentic human expression from performance, synthetic generation, or degraded communication.',
     published: 'February 2026',
     category: 'methodology',
@@ -95,7 +95,7 @@ export const researchPapers: ResearchPaper[] = [
   {
     id: 'irb-application',
     title: 'IRB Application: Authenticity Research Protocol',
-    authors: ['PCP Research Team'],
+    authors: ['Idiomark Research Team'],
     abstract: 'Complete IRB application for human subjects research on authenticity detection. Includes study design, participant criteria, risk assessment, privacy protections, informed consent documentation, and ethical considerations.',
     published: 'February 2026',
     category: 'methodology',
@@ -107,7 +107,7 @@ export const researchPapers: ResearchPaper[] = [
   {
     id: 'irb-appendix-data-instruments',
     title: 'IRB Appendix B: Data Collection Instruments',
-    authors: ['PCP Research Team'],
+    authors: ['Idiomark Research Team'],
     abstract: 'Comprehensive documentation of data collection methodology including communication export forms, browser extension for metadata logging, mobile app data collection, and authenticity rating interfaces.',
     published: 'February 2026',
     category: 'methodology',
@@ -119,7 +119,7 @@ export const researchPapers: ResearchPaper[] = [
   {
     id: 'irb-appendix-cognitive',
     title: 'IRB Appendix E: Cognitive Assessment Battery',
-    authors: ['PCP Research Team'],
+    authors: ['Idiomark Research Team'],
     abstract: 'The cognitive assessment battery used in authenticity research. Measures problem-solving style, information preference, decision-making patterns, learning style, and uncertainty handling.',
     published: 'February 2026',
     category: 'methodology',
@@ -132,8 +132,8 @@ export const researchPapers: ResearchPaper[] = [
   // === COMPETITIVE ANALYSIS ===
   {
     id: 'competitive-landscape',
-    title: 'PCP Protocol: Competitive Landscape Research',
-    authors: ['PCP Strategy Team'],
+    title: 'Idiomark: Competitive Landscape Research',
+    authors: ['Idiomark Strategy Team'],
     abstract: 'Comprehensive analysis of the digital identity and gaming platform landscape. Covers gaming platform identity systems (Steam, Xbox, PlayStation, Nintendo, Epic), identity verification infrastructure, cross-platform standards (eIDAS 2.0, W3C DID, OpenID), and strategic positioning.',
     published: 'February 2026',
     category: 'research',
@@ -149,8 +149,8 @@ export const researchPapers: ResearchPaper[] = [
   },
   {
     id: 'mcp-competitive-analysis',
-    title: 'PCP vs MCP: Market Positioning Analysis',
-    authors: ['PCP Strategy Team'],
+    title: 'Idiomark vs MCP: Market Positioning Analysis',
+    authors: ['Idiomark Strategy Team'],
     abstract: 'Competitive analysis of personality MCP servers and related platforms including Clueo, Peripheral, Kamato.AI, Masot.bot, Inworld, and Convai. Includes threat matrix and first-mover advantage analysis.',
     published: 'February 2026',
     category: 'research',
@@ -161,9 +161,9 @@ export const researchPapers: ResearchPaper[] = [
   },
   {
     id: 'identity-ecosystem-design',
-    title: 'PCP Identity Ecosystem Design',
-    authors: ['PCP Protocol Team'],
-    abstract: 'Design document for the universal identity layer, comparing 11 identity/social protocols (W3C DID, ActivityPub, AT Protocol, Solid, etc.) and defining PCP\'s position as "The TCP/IP of digital identity."',
+    title: 'Idiomark Identity Ecosystem Design',
+    authors: ['Idiomark Team'],
+    abstract: 'Design document for the universal identity layer, comparing 11 identity/social protocols (W3C DID, ActivityPub, AT Protocol, Solid, etc.) and defining Idiomark\'s position as "The TCP/IP of digital identity."',
     published: 'February 2026',
     category: 'research',
     tags: ['Identity', 'Architecture', 'Standards', 'W3C', 'Decentralized'],
@@ -175,48 +175,48 @@ export const researchPapers: ResearchPaper[] = [
   // === STANDARDS TRACK (PEPs) ===
   {
     id: 'pep-0000',
-    title: 'PEP-0: PCP-Fun Specification',
-    authors: ['PCP Protocol Contributors'],
-    abstract: 'The PCP-Fun extension for viral personality minting. Defines the GitHub/Twitter extraction adapter, gamification mechanics, and sharing features.',
+    title: 'PEP-0: Idiomark-Fun Specification',
+    authors: ['Idiomark Contributors'],
+    abstract: 'The Idiomark-Fun extension for viral personality minting. Defines the GitHub/Twitter extraction adapter, gamification mechanics, and sharing features.',
     published: 'February 2026',
     category: 'standards',
-    tags: ['PEP', 'Extension', 'PCP-Fun', 'Standards Track'],
+    tags: ['PEP', 'Extension', 'Idiomark-Fun', 'Standards Track'],
     url: '/research/pep-0000',
     pages: 25,
     status: 'final'
   },
   {
     id: 'pep-0001',
-    title: 'PEP-1: PCPD (Developer Personality Extension)',
-    authors: ['PCP Protocol Contributors'],
-    abstract: 'The PCPD extension for developer behavioral analysis. Captures coding style, workflow patterns, tool preferences, and technical communication traits.',
+    title: 'PEP-1: IdiomarkD (Developer Personality Extension)',
+    authors: ['Idiomark Contributors'],
+    abstract: 'The IdiomarkD extension for developer behavioral analysis. Captures coding style, workflow patterns, tool preferences, and technical communication traits.',
     published: 'February 2026',
     category: 'standards',
-    tags: ['PEP', 'Extension', 'PCPD', 'Developer', 'Standards Track'],
+    tags: ['PEP', 'Extension', 'IdiomarkD', 'Developer', 'Standards Track'],
     url: '/research/pep-0001',
     pages: 30,
     status: 'active'
   },
   {
     id: 'pep-0002',
-    title: 'PEP-2: PCPH (Healthcare Extension)',
-    authors: ['PCP Protocol Contributors'],
-    abstract: 'The PCPH extension for healthcare applications. Covers patient communication style, health literacy assessment, and medical context adaptation.',
+    title: 'PEP-2: IdiomarkH (Healthcare Extension)',
+    authors: ['Idiomark Contributors'],
+    abstract: 'The IdiomarkH extension for healthcare applications. Covers patient communication style, health literacy assessment, and medical context adaptation.',
     published: 'February 2026',
     category: 'standards',
-    tags: ['PEP', 'Extension', 'Healthcare', 'PCPH', 'Standards Track'],
+    tags: ['PEP', 'Extension', 'Healthcare', 'IdiomarkH', 'Standards Track'],
     url: '/research/pep-0002',
     pages: 28,
     status: 'draft'
   },
   {
     id: 'pep-0003',
-    title: 'PEP-3: PCPA (Analytics Extension)',
-    authors: ['PCP Protocol Contributors'],
-    abstract: 'The PCPA extension for personality analytics. Defines temporal tracking, comparative metrics, drift detection, and longitudinal analysis.',
+    title: 'PEP-3: IdiomarkA (Analytics Extension)',
+    authors: ['Idiomark Contributors'],
+    abstract: 'The IdiomarkA extension for personality analytics. Defines temporal tracking, comparative metrics, drift detection, and longitudinal analysis.',
     published: 'February 2026',
     category: 'standards',
-    tags: ['PEP', 'Extension', 'Analytics', 'PCPA', 'Standards Track'],
+    tags: ['PEP', 'Extension', 'Analytics', 'IdiomarkA', 'Standards Track'],
     url: '/research/pep-0003',
     pages: 22,
     status: 'draft'
@@ -225,9 +225,9 @@ export const researchPapers: ResearchPaper[] = [
   // === TECHNICAL SPECIFICATIONS ===
   {
     id: 'specification-1.0',
-    title: 'PCP File Format Specification v1.0',
-    authors: ['PCP Protocol Team'],
-    abstract: 'The complete specification for PCP file format, defining the schema for personality representation including voice characteristics, communication patterns, domain expertise, values, and knowledge bases.',
+    title: 'Idiomark File Format Specification v1.0',
+    authors: ['Idiomark Team'],
+    abstract: 'The complete specification for Idiomark file format, defining the schema for personality representation including voice characteristics, communication patterns, domain expertise, values, and knowledge bases.',
     published: 'February 2026',
     category: 'technical',
     tags: ['Specification', 'Schema', 'JSON Format', 'Personality Model'],
@@ -237,9 +237,9 @@ export const researchPapers: ResearchPaper[] = [
   },
   {
     id: 'binary-format-spec',
-    title: 'PCP Binary Format Specification',
-    authors: ['PCP Protocol Team'],
-    abstract: 'Binary format specification for optimized PCP file storage and transfer. Covers file structure, section definitions, privacy model, compression, and encryption.',
+    title: 'Idiomark Binary Format Specification',
+    authors: ['Idiomark Team'],
+    abstract: 'Binary format specification for optimized Idiomark file storage and transfer. Covers file structure, section definitions, privacy model, compression, and encryption.',
     published: 'February 2026',
     category: 'technical',
     tags: ['Binary', 'Specification', 'Compression', 'Encryption'],
@@ -249,8 +249,8 @@ export const researchPapers: ResearchPaper[] = [
   },
   {
     id: 'adapter-framework-1.0',
-    title: 'PCP Adapter Framework: Scalable Plugin Architecture',
-    authors: ['PCP Protocol Team'],
+    title: 'Idiomark Adapter Framework: Scalable Plugin Architecture',
+    authors: ['Idiomark Team'],
     abstract: 'A comprehensive system for creating and managing platform adapters that extract personality data from any source.',
     published: 'February 2026',
     category: 'technical',
@@ -261,9 +261,9 @@ export const researchPapers: ResearchPaper[] = [
   },
   {
     id: 'api-reference',
-    title: 'PCP API Reference Documentation',
-    authors: ['PCP Protocol Team'],
-    abstract: 'Complete API reference for PCP Protocol including Storage API, Sync API, WebSocket endpoints, OAuth flows, and authentication methods.',
+    title: 'Idiomark API Reference Documentation',
+    authors: ['Idiomark Team'],
+    abstract: 'Complete API reference for Idiomark including Storage API, Sync API, WebSocket endpoints, OAuth flows, and authentication methods.',
     published: 'February 2026',
     category: 'technical',
     tags: ['API', 'Reference', 'REST', 'WebSocket', 'OAuth'],
@@ -275,9 +275,9 @@ export const researchPapers: ResearchPaper[] = [
   // === PRODUCT ===
   {
     id: 'prd-1.0',
-    title: 'PCP Protocol: Product Requirements Document',
-    authors: ['PCP Protocol Team'],
-    abstract: 'PCP (Personality Characterization Protocol) is an open protocol for extracting, structuring, and standardizing human personality and communication style for AI applications.',
+    title: 'Idiomark: Product Requirements Document',
+    authors: ['Idiomark Team'],
+    abstract: 'Idiomark (Personality Characterization Protocol) is an open protocol for extracting, structuring, and standardizing human personality and communication style for AI applications.',
     published: 'February 2026',
     category: 'product',
     tags: ['Protocol', 'Product Requirements', 'Strategy', 'Go-to-Market'],
@@ -296,7 +296,7 @@ export const categories = [
   { id: 'product', name: 'Product & Strategy', count: researchPapers.filter(p => p.category === 'product').length }
 ]
 
-// Academic citations used across PCP research
+// Academic citations used across Idiomark research
 export const academicCitations = [
   {
     id: 'pennebaker-2011',

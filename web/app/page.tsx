@@ -54,7 +54,7 @@ const problemSolutionExamples = [
 ❌ Classified info`
   },
   {
-    label: 'PCP Solution',
+    label: 'Idiomark Solution',
     category: 'Solution',
     language: 'Portable Claim Protocol',
     code: `// Verify once. Use everywhere.
@@ -62,8 +62,8 @@ const problemSolutionExamples = [
 // identity claims with
 // zero-knowledge proofs.
 
-const pcp = {
-  protocol: "PCP v1.0",
+const idiomark = {
+  protocol: "Idiomark v1.0",
   claim: "Over 18",
   proof: "ZK-SNARK",
   verified: true
@@ -494,7 +494,7 @@ export default function HomePage() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="mailto:founder@pcpprotocol.com?subject=Partnership Inquiry&body=Hi, I'm interested in learning more about PCP Protocol partnership opportunities."
+                href="mailto:founder@idiomarkprotocol.com?subject=Partnership Inquiry&body=Hi, I'm interested in learning more about Idiomark partnership opportunities."
                 className="group flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-black font-mono text-sm font-medium tracking-wide hover:shadow-[0_0_20px_rgba(201,168,108,0.4)] hover:scale-[1.02] transition-all duration-300"
               >
                 <span>Get in Touch</span>
@@ -509,7 +509,7 @@ export default function HomePage() {
             </div>
 
             <p className="mt-8 text-xs text-muted-foreground/60">
-              Email: founder@pcpprotocol.com · Web: pcpprotocol.com · GitHub: github.com/pcp-protocol
+              Email: founder@idiomarkprotocol.com · Web: idiomarkprotocol.com · GitHub: github.com/idiomark/idiomarkengine
             </p>
           </div>
         </section>

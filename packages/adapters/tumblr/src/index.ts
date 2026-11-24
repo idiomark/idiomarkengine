@@ -1,8 +1,8 @@
 /**
- * Tumblr Adapter for PCP
+ * Tumblr Adapter for Idiomark
  *
  * Fetches posts, reblogs, likes, and notes from Tumblr
- * Extracts personality signals for PCP analysis
+ * Extracts personality signals for Idiomark analysis
  */
 
 import type {
@@ -413,7 +413,7 @@ export class TumblrAdapter implements PlatformAdapter {
   }
 
   /**
-   * Get structured output for PCP analysis
+   * Get structured output for Idiomark analysis
    */
   async getStructuredOutput(options: TumblrFetchOptions = {}): Promise<TumblrAdapterOutput> {
     const content = await this.fetchData(options)

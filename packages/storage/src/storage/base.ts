@@ -376,25 +376,25 @@ export abstract class BaseAdapter implements StorageAdapter {
   // ========================================================================
 
   /**
-   * Read a PCP file by ID
+   * Read a Idiomark file by ID
    * @param id - File identifier
    */
   abstract read(id: string): Promise<IdiomarkFile | null>
 
   /**
-   * Write/create a PCP file
-   * @param file - The PCP file to write
+   * Write/create a Idiomark file
+   * @param file - The Idiomark file to write
    */
   abstract write(file: IdiomarkFile): Promise<StorageResult>
 
   /**
-   * Delete a PCP file by ID
+   * Delete a Idiomark file by ID
    * @param id - File identifier
    */
   abstract delete(id: string): Promise<boolean>
 
   /**
-   * List PCP files with optional filtering
+   * List Idiomark files with optional filtering
    * @param options - List options (limit, offset, sort, filter)
    */
   abstract list(options?: import('../types.js').ListOptions): Promise<IdiomarkFile[]>
