@@ -973,7 +973,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.6
-        version: 2.1.6(hono@4.11.9)
+        version: 2.1.6(hono@4.13.22)
       '@idiomark/core':
         specifier: ^0.1.1
         version: 0.1.1(@azure/core-client@1.10.1)
@@ -981,8 +981,8 @@ importers:
         specifier: workspace:*
         version: link:../extraction-service
       hono:
-        specifier: ^4.11.9
-        version: 4.11.9
+        specifier: ^4.13.16
+        version: 4.13.22
     devDependencies:
       '@types/node':
         specifier: ^22.10.5
@@ -1026,13 +1026,13 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.6
-        version: 2.1.6(hono@4.11.9)
+        version: 2.1.6(hono@4.13.22)
       '@idiomark/core':
         specifier: ^0.1.1
         version: 0.1.1(@azure/core-client@1.10.1)
       hono:
-        specifier: ^4.6.0
-        version: 4.11.9
+        specifier: ^4.13.16
+        version: 4.13.22
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -1274,8 +1274,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1(@azure/core-client@1.10.1)
       hono:
-        specifier: ^4.11.9
-        version: 4.11.9
+        specifier: ^4.13.16
+        version: 4.13.22
     devDependencies:
       tsx:
         specifier: ^4.19.0
@@ -5465,8 +5465,8 @@ packages:
   hermes-parser@0.25.1:
     resolution: {integrity: sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==}
 
-  hono@4.11.9:
-    resolution: {integrity: sha512-Eaw2YTGM6WOxA6CXbckaEvslr2Ne4NFsKrvc0v97JD5awbmeBLO5w9Ho9L9kmKonrwF9RJlW6BxT1PVv/agBHQ==}
+  hono@4.13.22:
+    resolution: {integrity: sha512-wncKd5/40Pj8grx0RZ2fgNIicFEmVFwIHT5UFLTnphR8I6AQWFf9c2JoM6ZJ9g8y4pMzg3sNlCVNe0m2Yclg0Q==}
     engines: {node: '>=16.9.0'}
 
   html-escaper@2.0.2:
@@ -9043,13 +9043,13 @@ snapshots:
 
   '@fastify/busboy@2.1.1': {}
 
-  '@hono/node-server@1.19.19(hono@4.11.9)':
+  '@hono/node-server@1.19.19(hono@4.13.22)':
     dependencies:
-      hono: 4.11.9
+      hono: 4.13.22
 
-  '@hono/node-server@2.1.6(hono@4.11.9)':
+  '@hono/node-server@2.1.6(hono@4.13.22)':
     dependencies:
-      hono: 4.11.9
+      hono: 4.13.22
 
   '@humanfs/core@0.19.1': {}
 
@@ -9497,7 +9497,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.26.0(zod@3.25.76)':
     dependencies:
-      '@hono/node-server': 1.19.19(hono@4.11.9)
+      '@hono/node-server': 1.19.19(hono@4.13.22)
       ajv: 8.17.1
       ajv-formats: 3.0.1(ajv@8.17.1)
       content-type: 1.0.5
@@ -9507,7 +9507,7 @@ snapshots:
       eventsource-parser: 3.0.6
       express: 5.2.1
       express-rate-limit: 8.2.1(express@5.2.1)
-      hono: 4.11.9
+      hono: 4.13.22
       jose: 6.1.3
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -12248,7 +12248,7 @@ snapshots:
     dependencies:
       hermes-estree: 0.25.1
 
-  hono@4.11.9: {}
+  hono@4.13.22: {}
 
   html-escaper@2.0.2: {}
 
