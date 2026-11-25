@@ -27,8 +27,6 @@ Not just *what* you know, but *who you are*
 
 This represents a fundamental shift in the nature of personal data:
 
-
-
 **The provocative premise of this paper:**
 
 Your personality is now a digital asset. It is being extracted, stored, and utilized by AI systems. Who owns it? Who controls it? What happens when you want it back?

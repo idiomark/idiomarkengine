@@ -7,13 +7,13 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 §5 Implementation
 
-This section describes our implementation of PCP over Tor, including code structure, cryptographic libraries, integration with Tor hidden services, ORAM configuration, and deployment architecture.
+This section describes our implementation of Idiomark over Tor, including code structure, cryptographic libraries, integration with Tor hidden services, ORAM configuration, and deployment architecture.
 
 ---
 
 5.1 Implementation Overview
 
-PCP over Tor is implemented as a **modular TypeScript/Node.js codebase** with the following components:
+Idiomark over Tor is implemented as a **modular TypeScript/Node.js codebase** with the following components:
 
 Technology Stack
 
@@ -60,12 +60,12 @@ The position map (which stores the current leaf position for each block) is **en
 
 Hidden Service Configuration
 
-Each PCP service (issuer, verifier, orchestrator) is deployed as a **Tor v3 hidden service**:
+Each Idiomark service (issuer, verifier, orchestrator) is deployed as a **Tor v3 hidden service**:
 
 Each service generates a **v3 onion address** (56 characters, ed25519 public key):
-issuer.pcp.onion (example)
-verifier.pcp.onion
-orchestrator.pcp.onion
+issuer.idiomark.onion (example)
+verifier.idiomark.onion
+orchestrator.idiomark.onion
 
 Client-Side Tor Connection
 

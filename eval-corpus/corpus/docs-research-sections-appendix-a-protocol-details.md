@@ -7,7 +7,7 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 Appendix A: Protocol Details
 
-This appendix provides detailed protocol specifications for PCP over Tor, including message formats, cryptographic constructions, and state machines.
+This appendix provides detailed protocol specifications for Idiomark over Tor, including message formats, cryptographic constructions, and state machines.
 
 ---
 

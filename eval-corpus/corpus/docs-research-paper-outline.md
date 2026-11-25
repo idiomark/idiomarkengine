@@ -5,7 +5,7 @@ words: 1704
 split: extraction
 normalized_by: eval-corpus/corpus-prep.mjs
 ---
-PCP over Tor: Verifiable Identity with Complete Privacy
+Idiomark over Tor: Verifiable Identity with Complete Privacy
 Research Paper Outline
 
 **Status:** Draft Outline
@@ -17,10 +17,10 @@ Research Paper Outline
 
 Abstract (Draft)
 
-We present **PCP over Tor**, the first system for verifiable identity verification with complete privacy. Traditional identity verification requires users to reveal sensitive information (identity documents, biometrics, location) to verifiers, creating privacy risks and enabling surveillance. Anonymous credential systems solve the disclosure problem but still expose access patterns and network metadata.
-PCP over Tor achieves **four layers of privacy**: (1) **Network privacy** via Tor hidden services, hiding IP addresses and physical locations; (2) **Credential privacy** via VOPRF-based anonymous tokens, unlinkable to their issuance; (3) **Access privacy** via ORAM-based oblivious storage, hiding which claims are being accessed; (4) **Content privacy** via a per-claim consent engine that enforces selective disclosure.
-We demonstrate that PCP over Tor is **production-feasible**: ORAM queries complete in 1-3ms (ZeroTrace), VOPRF issuance scales to 100K+ req/sec (Meta ACS), and Tor integration is proven at scale (Cloudflare). Our composable threat model shows that de-anonymization probability equals the product of all layer breach probabilities—each independently negligible.
-We implement a prototype and evaluate it across multiple threat models. Results show that PCP over Tor enables **verifiable identity with strong privacy guarantees** while maintaining acceptable latency (70-170ms per query) and scalability to millions of users.
+We present **Idiomark over Tor**, the first system for verifiable identity verification with complete privacy. Traditional identity verification requires users to reveal sensitive information (identity documents, biometrics, location) to verifiers, creating privacy risks and enabling surveillance. Anonymous credential systems solve the disclosure problem but still expose access patterns and network metadata.
+Idiomark over Tor achieves **four layers of privacy**: (1) **Network privacy** via Tor hidden services, hiding IP addresses and physical locations; (2) **Credential privacy** via VOPRF-based anonymous tokens, unlinkable to their issuance; (3) **Access privacy** via ORAM-based oblivious storage, hiding which claims are being accessed; (4) **Content privacy** via a per-claim consent engine that enforces selective disclosure.
+We demonstrate that Idiomark over Tor is **production-feasible**: ORAM queries complete in 1-3ms (ZeroTrace), VOPRF issuance scales to 100K+ req/sec (Meta ACS), and Tor integration is proven at scale (Cloudflare). Our composable threat model shows that de-anonymization probability equals the product of all layer breach probabilities—each independently negligible.
+We implement a prototype and evaluate it across multiple threat models. Results show that Idiomark over Tor enables **verifiable identity with strong privacy guarantees** while maintaining acceptable latency (70-170ms per query) and scalability to millions of users.
 **Keywords:** Anonymous credentials, VOPRF, Tor, ORAM, identity verification, privacy-enhancing technologies, composability
 
 ---
@@ -112,7 +112,7 @@ ZeroTrace [Sasy et al. 2018] - Intel SGX, 1-3ms access
 | Privacy Pass, Meta ACS | 1 (credential) | Network, access, content |
 | Tor | 1 (network) | Credential, access, content |
 | PIR/PSI | 1 (query) | Network, credential, content |
-| **PCP over Tor** | **4 (all)** | **None** ✅ |
+| **Idiomark over Tor** | **4 (all)** | **None** ✅ |
 
 ---
 
@@ -238,7 +238,7 @@ When all layers are composed, the overall de-anonymization probability is:
 | **Anonymous credentials (clearnet)** | Credential only | 50-150ms | High |
 | **Tor only** | Network only | 50-100ms | Medium |
 | **PIR for queries** | Query only | 100-500ms | Low |
-| **PCP over Tor (ours)** | **All layers** | **67-168ms** | **High** |
+| **Idiomark over Tor (ours)** | **All layers** | **67-168ms** | **High** |
 
 ---
 
@@ -267,9 +267,9 @@ When all layers are composed, the overall de-anonymization probability is:
 
 §9 Conclusion
 
-We presented PCP over Tor, the first system for **verifiable identity verification with complete privacy**. By composing four independent privacy layers—network (Tor), credential (VOPRF), access (ORAM), and content (consent engine)—we achieve strong privacy guarantees while maintaining practical performance (67-168ms latency) and scalability (millions of users).
+We presented Idiomark over Tor, the first system for **verifiable identity verification with complete privacy**. By composing four independent privacy layers—network (Tor), credential (VOPRF), access (ORAM), and content (consent engine)—we achieve strong privacy guarantees while maintaining practical performance (67-168ms latency) and scalability (millions of users).
 
-Our work demonstrates that **complete privacy for identity verification is production-feasible**. Industry deployments (Meta ACS: 100K+ req/sec, ZeroTrace: 1-3ms ORAM, Cloudflare Tor: millions of sites) prove the building blocks work at scale. PCP over Tor synthesizes these techniques into a unified system.
+Our work demonstrates that **complete privacy for identity verification is production-feasible**. Industry deployments (Meta ACS: 100K+ req/sec, ZeroTrace: 1-3ms ORAM, Cloudflare Tor: millions of sites) prove the building blocks work at scale. Idiomark over Tor synthesizes these techniques into a unified system.
 
 **The vision:** A world where you can prove you are who you say you are, **without revealing who you are**.
 
@@ -309,7 +309,7 @@ Appendix B: Performance Metrics
 
 References
 
-[39 papers listed in BibTeX format - see pcp-over-tor.bib]
+[39 papers listed in BibTeX format - see idiomark-over-tor.bib]
 
 Key references:
 Privacy Pass [Davidson et al. 2018]

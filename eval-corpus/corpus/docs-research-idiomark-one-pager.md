@@ -1,11 +1,11 @@
 ---
-source: docs/research/pcp-one-pager.md
+source: docs/research/idiomark-one-pager.md
 era: "unknown"
 words: 511
 split: extraction
 normalized_by: eval-corpus/corpus-prep.mjs
 ---
-PCP: Fluid Identity Protocol
+Idiomark: Fluid Identity Protocol
 
 **The DNS of Human Identity** — Infrastructure-grade protocol for the personalized internet
 
@@ -38,14 +38,14 @@ Four-Layer Privacy Stack
 
 ---
 
-What Makes PCP Different
+What Makes Idiomark Different
 
-| Gap | Existing Solutions | PCP |
+| Gap | Existing Solutions | Idiomark |
 |-----|-------------------|-----|
 | Access pattern privacy | No one hides which claims are accessed | ORAM |
 | Fine-grained consent | OAuth scopes are coarse | Per-claim, per-requester |
 | Fluid identity | Static credentials only | Continuous extraction |
-| Universal resolver | Each SSI has own resolution | pcp:// for everyone |
+| Universal resolver | Each SSI has own resolution | idiomark:// for everyone |
 
 **No one combines all four privacy layers.** No one treats identity as fluid, continuous, and infrastructure-grade.
 
@@ -53,9 +53,7 @@ What Makes PCP Different
 
 The Vision: Human DNS
 
-Every human has a DNS-like endpoint: pcp://entity/<id>
-
-
+Every human has a DNS-like endpoint: idiomark://entity/<id>
 
 **Federated nodes:**
 Personal node: Personality, social data (user-controlled)
@@ -80,9 +78,9 @@ We're building on mature, audited foundations—not inventing new cryptography.
 
 Strategic Positioning
 
-PCP is **not** another SSI platform, DID registry, or blockchain identity system.
+Idiomark is **not** another SSI platform, DID registry, or blockchain identity system.
 
-PCP **is** infrastructure-grade protocol for the personalized internet—like DNS, but for human identity.
+Idiomark **is** infrastructure-grade protocol for the personalized internet—like DNS, but for human identity.
 
 **The whitespace:** Complete, fluid, infrastructure-grade identity privacy that no one else is addressing.
 

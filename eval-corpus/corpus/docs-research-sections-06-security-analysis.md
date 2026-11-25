@@ -7,7 +7,7 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 §6 Security Analysis
 
-This section provides a comprehensive security analysis of PCP over Tor, including formal security definitions, attack mitigation strategies, and system limitations.
+This section provides a comprehensive security analysis of Idiomark over Tor, including formal security definitions, attack mitigation strategies, and system limitations.
 
 ---
 
@@ -57,7 +57,7 @@ where **Authorized(R, P)** is the set of claims that satisfy the user's policies
 
 6.2 Attack Mitigation
 
-This section analyzes potential attacks and how PCP over Tor mitigates them.
+This section analyzes potential attacks and how Idiomark over Tor mitigates them.
 
 Table 1: Attack Mitigation Summary
 
@@ -216,7 +216,7 @@ Since the protected data are **disjoint**, breaching one layer does not reduce t
 
 6.3.2 Composed Security
 
-**Theorem 3 (Composed Security).** Under the assumptions of §3.2, the PCP over Tor protocol achieves the following security properties simultaneously:
+**Theorem 3 (Composed Security).** Under the assumptions of §3.2, the Idiomark over Tor protocol achieves the following security properties simultaneously:
 
 1. **Network unlinkability** with advantage ε_Tor ≈ 2^(-80)
 2. **Credential unlinkability** with advantage ε_VOPRF ≈ 2^(-128)
@@ -244,7 +244,7 @@ This is **negligible** for all practical adversarial models.
 
 6.4.1 Latency Overhead
 
-**Limitation.** PCP over Tor adds significant latency compared to clearnet verification:
+**Limitation.** Idiomark over Tor adds significant latency compared to clearnet verification:
 Tor circuit establishment: 500-1000ms
 VOPRF verification: 10-50ms
 ORAM access: 1-3ms (local) to 20-50ms (remote)
@@ -290,14 +290,14 @@ Position map ≈ 10M × 32 bytes ≈ 320MB
 
 6.4.4 Complicated Deployment
 
-**Limitation.** Deploying PCP over Tor requires:
+**Limitation.** Deploying Idiomark over Tor requires:
 1. **Tor infrastructure:** Hidden service management, circuit monitoring
 2. **Cryptographic expertise:** Key management, HSM integration
 3. **ORAM expertise:** Parameter tuning, stash management
 4. **Consent policy management:** User-friendly policy configuration
 
 **Mitigation.**
-1. **Managed service:** Offer PCP-over-Tor-as-a-service (similar to Cloudflare Access)
+1. **Managed service:** Offer Idiomark-over-Tor-as-a-service (similar to Cloudflare Access)
 2. **Client libraries:** Simplify integration with SDKs
 3. **Default policies:** Pre-configured consent policies for common use cases
 4. **Documentation:** Comprehensive deployment guides
@@ -329,9 +329,9 @@ Table 2: Security Comparison with Alternatives
 | **ORAM-only** | ✗ | ✗ | ✓ | ✗ | ≈ 1/Z (Z ≥ 4) |
 | **Tor + VOPRF** | ✓ | ✓ | ✗ | Partial | ≈ ε_Tor × ε_VOPRF ≈ 2^(-208) |
 | **Tor + VOPRF + ORAM** | ✓ | ✓ | ✓ | Partial | ≈ ε_Tor × ε_VOPRF × (1/Z) ≈ 2^(-210) |
-| **PCP over Tor (full)** | ✓ | ✓ | ✓ | ✓ | ≈ ε_Tor × ε_VOPRF × (1/Z) × ε_policy ≈ 2^(-342) |
+| **Idiomark over Tor (full)** | ✓ | ✓ | ✓ | ✓ | ≈ ε_Tor × ε_VOPRF × (1/Z) × ε_policy ≈ 2^(-342) |
 
-**Key insight:** Only PCP over Tor provides **complete privacy** across all four layers. Alternatives provide privacy for some layers but not all.
+**Key insight:** Only Idiomark over Tor provides **complete privacy** across all four layers. Alternatives provide privacy for some layers but not all.
 
 ---
 

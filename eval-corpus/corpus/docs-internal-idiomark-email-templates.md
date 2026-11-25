@@ -1,5 +1,5 @@
 ---
-source: docs-internal/PCP-Email-Templates.md
+source: docs-internal/Idiomark-Email-Templates.md
 era: "unknown"
 words: 1562
 split: extraction
