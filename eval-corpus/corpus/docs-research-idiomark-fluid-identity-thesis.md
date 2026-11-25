@@ -1,11 +1,11 @@
 ---
-source: docs/research/pcp-fluid-identity-thesis.md
+source: docs/research/idiomark-fluid-identity-thesis.md
 era: "unknown"
-words: 1609
-split: extraction
+words: 1607
+split: held-out
 normalized_by: eval-corpus/corpus-prep.mjs
 ---
-PCP: Fluid Identity Protocol for the Personalized Internet
+Idiomark: Fluid Identity Protocol for the Personalized Internet
 
 **A Research Synthesis** | February 2026
 
@@ -17,7 +17,7 @@ Personal identity data has transitioned from a **finite-state model** to a **flu
 
 Current "identity protection" tools operate on the finite-state assumption—treating breach notifications as meaningful intervention. This is security theater. Once data enters the digital ecosystem, it cannot be recalled.
 
-The PCP (Personal Compute Protocol) Protocol proposes a new model: **fluidity management**. Identity is treated as a continuous, signed stream rather than a static artifact—enabled through a four-layer privacy stack, federated orchestration, and a "Human DNS" that makes identity addressable at internet scale.
+The Idiomark (Personal Compute Protocol) Protocol proposes a new model: **fluidity management**. Identity is treated as a continuous, signed stream rather than a static artifact—enabled through a four-layer privacy stack, federated orchestration, and a "Human DNS" that makes identity addressable at internet scale.
 
 ---
 
@@ -66,7 +66,7 @@ The identity industry focuses 90% on **verification** (proving who you are) and 
 | **Power** | You must prove to gain access | You're reactive, not proactive |
 | **Industry Focus** | 90% of investment | 10% of investment |
 
-PCP reverses this ratio: **protection-first, with verification as a byproduct**.
+Idiomark reverses this ratio: **protection-first, with verification as a byproduct**.
 
 ---
 
@@ -85,9 +85,7 @@ PCP reverses this ratio: **protection-first, with verification as a byproduct**.
 
 2.2 Four-Layer Privacy Stack
 
-PCP composes four independent privacy layers. Security guarantees multiply because layers operate on different data:
-
-
+Idiomark composes four independent privacy layers. Security guarantees multiply because layers operate on different data:
 
 | Layer | Protects | Technology | Latency |
 |-------|----------|------------|---------|
@@ -104,7 +102,7 @@ PCP composes four independent privacy layers. Security guarantees multiply becau
 
 **The problem:** Every identity system exposes network metadata. IP addresses, timing, request patterns—all linkable.
 
-**The solution:** Tor v3 hidden services for all PCP components (issuer, verifier, orchestrator).
+**The solution:** Tor v3 hidden services for all Idiomark components (issuer, verifier, orchestrator).
 
 **Benefits:**
 Unlinkability across requests
@@ -119,8 +117,6 @@ No IP exposure to infrastructure
 
 **The solution:** **VOPRF** (Verifiable Oblivious Pseudorandom Functions) enable anonymous credentials:
 
-
-
 **The magic:** Issuer verified the token but never saw your actual t. When you present the token later, they can't link it back to you.
 
 **Real-world deployments:**
@@ -133,8 +129,6 @@ No IP exposure to infrastructure
 **The problem:** Even with anonymous credentials, you leak information through **access patterns**. If an attacker sees you accessing "age verification" at every bar, they know something.
 
 **The solution:** **Path ORAM** makes every access look identical:
-
-
 
 **Security guarantee:** Even with control over the server, an attacker cannot determine which specific claim was accessed with better than 1/Z probability (where Z is bucket size).
 
@@ -151,8 +145,6 @@ Scales to ~10M claims per orchestrator
 
 **The solution:** **Per-claim, per-requester policies** with fine-grained control:
 
-
-
 **Policy evaluation hierarchy:**
 1. Emergency override (health data)
 2. Requester-specific (exact domain/app)
@@ -160,7 +152,7 @@ Scales to ~10M claims per orchestrator
 4. Default rule (fallback)
 
 **vs. OAuth scopes:**
-| OAuth | PCP Consent |
+| OAuth | Idiomark Consent |
 |-------|-------------|
 | read:profile | github.com: { allowed: ['voice.*'], denied: ['patterns.*'] } |
 | Coarse | Fine-grained |
@@ -174,17 +166,13 @@ Scales to ~10M claims per orchestrator
 
 **Every human has a DNS-like endpoint that resolves to their current identity state, with policies governing what each requester can see.**
 
-
-
 **What makes it "DNS-like":**
-**Addressability:** pcp://entity/<id> as universal endpoint
+**Addressability:** idiomark://entity/<id> as universal endpoint
 **Caching:** TTL-based freshness (30d for personality, 7d for generated)
 **Federation:** Like DNS delegation across organizational boundaries
 **Policy-driven:** Like DNSSEC but for consent policies
 
 3.2 Orchestrator Architecture
-
-
 
 **Latency targets:**
 DNS Resolution: <30ms
@@ -198,15 +186,15 @@ Your identity isn't in one place—it's **distributed across nodes**, each manag
 
 | Node Type | Example | What It Holds | Policy |
 |-----------|---------|---------------|--------|
-| **Personal** | pcp.cloud/usr_abc123 | Personality, gaming, social (PEP-P, PEP-G) | User-controlled |
+| **Personal** | idiomark.cloud/usr_abc123 | Personality, gaming, social (PEP-P, PEP-G) | User-controlled |
 | **Corporate** | node.acme-corp.com/identity/abc123 | Developer profile, projects (PEP-D) | "Internal tools only" |
 | **Healthcare** | node.provider.health/abc123 | Health data, communication (PEP-H) | "Medical AI only + emergency" |
 
 **Cross-policy enforcement:** When policies conflict, **most restrictive wins**.
 
 **Discovery:**
-1. Primary resolution via DNS (pcp:// → S3 + IPFS endpoints)
-2. Federated nodes via /.well-known/pcp-node endpoint
+1. Primary resolution via DNS (idiomark:// → S3 + IPFS endpoints)
+2. Federated nodes via /.well-known/idiomark-node endpoint
 3. DID-based mTLS for node-to-node authentication
 
 ---
@@ -217,23 +205,23 @@ Your identity isn't in one place—it's **distributed across nodes**, each manag
 
 No existing solution combines:
 
-| Gap | Existing Solutions | PCP |
+| Gap | Existing Solutions | Idiomark |
 |-----|-------------------|-----|
 | **Access pattern privacy** | No one hides which claims are accessed | ORAM (Layer 3) |
 | **Fine-grained consent** | OAuth scopes are coarse | Per-claim, per-requester |
 | **Fluid identity** | Static credentials only | Continuous extraction |
-| **Universal resolver** | Each SSI has own resolution | pcp:// for everyone |
+| **Universal resolver** | Each SSI has own resolution | idiomark:// for everyone |
 | **Infrastructure-grade** | Most are applications | Fundamental internet layer |
 
-4.2 PCP is Not Another SSI Platform
+4.2 Idiomark is Not Another SSI Platform
 
-PCP is not:
+Idiomark is not:
 A blockchain identity system
 A DID registry
 A Verifiable Credentials format
 A standalone application
 
-PCP **is**:
+Idiomark **is**:
 **The DNS of Human Identity** — Infrastructure-grade protocol
 **Four-layer privacy** — Complete privacy stack
 **Fluid identity** — Continuous, evolving, revocable
@@ -241,7 +229,7 @@ PCP **is**:
 
 4.3 Market Context
 
-| Category | Examples | PCP Differentiation |
+| Category | Examples | Idiomark Differentiation |
 |----------|----------|-------------------|
 | **Consumer Protection** | LifeLock, Experian | Reactive → Active control |
 | **SSI Frameworks** | Sovrin, Indy, Veramo | Static → Fluid identity |
@@ -270,7 +258,7 @@ PCP **is**:
 
 6. Conclusion
 
-The PCP Protocol represents a fundamental shift in how we think about digital identity:
+The Idiomark represents a fundamental shift in how we think about digital identity:
 
 **From finite to fluid.** From static records to continuous streams. From breach notifications to active control. From fragmented silos to federated orchestration.
 
@@ -289,7 +277,7 @@ References
 [RFC 9497] Golde et al. Oblivious pseudorandom functions (OPRFs). IETF, 2023.
 [Stefanov & Shi 2013] Path ORAM: An extremely simple oblivious RAM protocol. CCS 2013.
 [Chaum 1982] Blind signatures for untraceable payments. Crypto 1982.
-PCP over Tor System Design
+Idiomark over Tor System Design
 Orchestration Deep Dive
 Human IP Report
 
@@ -297,4 +285,4 @@ Human IP Report
 
 **Document Version:** 1.0
 **Last Updated:** 2026-02-21
-**Authors:** PCP Protocol Research Team
+**Authors:** Idiomark Research Team

@@ -7,7 +7,7 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 §2 Background and Related Work
 
-This section surveys the research areas underlying PCP over Tor: anonymous credentials, privacy networks, private information retrieval, and oblivious RAM. We analyze how each approach addresses privacy and identify critical gaps that motivate our work.
+This section surveys the research areas underlying Idiomark over Tor: anonymous credentials, privacy networks, private information retrieval, and oblivious RAM. We analyze how each approach addresses privacy and identify critical gaps that motivate our work.
 
 ---
 
@@ -64,16 +64,16 @@ Anonymous credentials can be used over Tor
 The combination is production-feasible at scale
 Tor users benefit from both network and application privacy
 
-However, Cloudflare's approach uses **clearnet for credential issuance** and Tor only for redemption. PCP over Tor extends this by running the entire pipeline—including credential issuance—as Tor hidden services.
+However, Cloudflare's approach uses **clearnet for credential issuance** and Tor only for redemption. Idiomark over Tor extends this by running the entire pipeline—including credential issuance—as Tor hidden services.
 
 Limitations and Gaps
 
 Tor provides strong network anonymity but does not address:
-**Application-layer identity** (which is what PCP provides)
+**Application-layer identity** (which is what Idiomark provides)
 **Access pattern privacy** (which ORAM addresses)
 **Selective disclosure** (which consent engines provide)
 
-PCP over Tor builds on Tor's foundation to add these missing layers.
+Idiomark over Tor builds on Tor's foundation to add these missing layers.
 
 ---
 
@@ -132,13 +132,13 @@ Does not address **network metadata** (requires Tor)
 Does not provide **credential unlinkability** (requires VOPRF)
 Does not enforce **selective disclosure** (requires consent engine)
 
-PCP over Tor is the first to apply ORAM to identity verification scenarios.
+Idiomark over Tor is the first to apply ORAM to identity verification scenarios.
 
 ---
 
 2.5 Our Novel Positioning
 
-Table 1 summarizes existing approaches and the privacy properties they provide (or do not provide). PCP over Tor is the first system to provide all four privacy layers.
+Table 1 summarizes existing approaches and the privacy properties they provide (or do not provide). Idiomark over Tor is the first system to provide all four privacy layers.
 
 | System | Network Privacy | Credential Privacy | Access Privacy | Content Privacy |
 |--------|----------------|-------------------|----------------|----------------|
@@ -147,7 +147,7 @@ Table 1 summarizes existing approaches and the privacy properties they provide (
 | **Tor** [Syverson et al. 2014] | ✓ | ✗ | ✗ | ✗ |
 | **PIR/PSI** [Kushilevitz et al. 1997; NDSS 2025] | ✗ | ✗ | ✓ | ✗ |
 | **ORAM** [Stefanov & Shi 2013] | ✗ | ✗ | ✓ | ✗ |
-| **PCP over Tor (our work)** | ✓ | ✓ | ✓ | ✓ |
+| **Idiomark over Tor (our work)** | ✓ | ✓ | ✓ | ✓ |
 
 **Table 1: Privacy properties provided by different systems. ✓ indicates the property is provided; ✗ indicates it is not.**
 
@@ -155,7 +155,7 @@ The Composability Gap
 
 A critical observation is that **prior work does not compose privacy layers**. A system might use anonymous credentials (protecting the credential itself) but deploy over clearnet (exposing network metadata). Another might use Tor (protecting network metadata) but use traditional authentication (exposing identity). Still others might use PIR (protecting query patterns) but require clearnet authentication (exposing identity).
 
-**Our key insight is that privacy layers must be composed** to achieve complete privacy. The overall de-anonymization probability for PCP over Tor equals the product of the breach probabilities for each layer:
+**Our key insight is that privacy layers must be composed** to achieve complete privacy. The overall de-anonymization probability for Idiomark over Tor equals the product of the breach probabilities for each layer:
 
 When each layer provides cryptographic security (ε ≈ 2^(-80) or smaller), the composed probability remains negligible. We formalize this in §3.
 
@@ -165,15 +165,15 @@ When each layer provides cryptographic security (ε ≈ 2^(-80) or smaller), the
 
 Several recent papers explore related but distinct directions:
 
-**Threshold anonymous credentials** [Policharla et al. 2025] enable distributed credential issuance without coordinated setup, which is applicable to federated PCP deployments. PCP over Tor can incorporate this for multi-issuer scenarios.
+**Threshold anonymous credentials** [Policharla et al. 2025] enable distributed credential issuance without coordinated setup, which is applicable to federated Idiomark deployments. Idiomark over Tor can incorporate this for multi-issuer scenarios.
 
-**Decentralized identity applications** [arXiv 2025] studies barriers to production deployment of SSI systems, identifying standardization and interoperability as key challenges. PCP over Tor addresses these through IETF-standardized protocols (VOPRF) and open source implementations.
+**Decentralized identity applications** [arXiv 2025] studies barriers to production deployment of SSI systems, identifying standardization and interoperability as key challenges. Idiomark over Tor addresses these through IETF-standardized protocols (VOPRF) and open source implementations.
 
 **PIR for Tor descriptor lookups** [CSDN 2024] is the closest work to combining PIR with Tor, but focuses specifically on HSDir privacy rather than general credential queries.
 
 **Hardware-assisted PIR** via ZeroTrace [Sasy et al. 2018] demonstrates that ORAM can be practical at production speeds (1-3ms), but does not address its use for identity systems.
 
-PCP over Tor synthesizes these techniques into a unified system for identity verification, providing the first systematic treatment of composable privacy for this domain.
+Idiomark over Tor synthesizes these techniques into a unified system for identity verification, providing the first systematic treatment of composable privacy for this domain.
 
 ---
 

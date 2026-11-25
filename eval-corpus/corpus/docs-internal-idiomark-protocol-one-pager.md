@@ -1,5 +1,5 @@
 ---
-source: docs-internal/PCP-Protocol-One-Pager.md
+source: docs-internal/Idiomark-Protocol-One-Pager.md
 era: "unknown"
 words: 442
 split: extraction

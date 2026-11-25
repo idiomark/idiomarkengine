@@ -7,7 +7,7 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 Appendix C: Cryptographic Proofs
 
-This appendix provides formal security proofs for the PCP over Tor protocol, including proofs for VOPRF security, ORAM security, and composed system security.
+This appendix provides formal security proofs for the Idiomark over Tor protocol, including proofs for VOPRF security, ORAM security, and composed system security.
 
 ---
 
@@ -142,7 +142,7 @@ C.4.1 Composition Lemma
 
 C.4.2 Main Composed Security Theorem
 
-**Theorem C.4 (Composed Privacy for PCP over Tor).** Under the DDH assumption in ristretto255 and assuming Tor provides ε_Tor ≈ 2^(-80) security, the PCP over Tor protocol achieves:
+**Theorem C.4 (Composed Privacy for Idiomark over Tor).** Under the DDH assumption in ristretto255 and assuming Tor provides ε_Tor ≈ 2^(-80) security, the Idiomark over Tor protocol achieves:
 
 1. **Network unlinkability** with advantage ε_Tor ≈ 2^(-80)
 2. **Credential unlinkability** with advantage ε_VOPRF ≈ 2^(-128)
@@ -256,7 +256,7 @@ C.8.2 Future Improvements
 
 End of Appendix C
 
-This completes the cryptographic proofs for PCP over Tor. For protocol details, see Appendix A. For performance metrics, see Appendix B.
+This completes the cryptographic proofs for Idiomark over Tor. For protocol details, see Appendix A. For performance metrics, see Appendix B.
 
 ---
 

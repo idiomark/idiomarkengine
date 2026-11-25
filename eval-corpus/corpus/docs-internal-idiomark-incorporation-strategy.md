@@ -1,5 +1,5 @@
 ---
-source: docs-internal/PCP-Incorporation-Strategy.md
+source: docs-internal/Idiomark-Incorporation-Strategy.md
 era: "unknown"
 words: 2273
 split: extraction
@@ -425,7 +425,6 @@ Repurchase rights (if founder leaves early)
 Company can repurchase unvested shares if founder leaves early
 
 **Vesting example:**
-
 
 Proprietary Information & Inventions Agreement (PIIA)
 

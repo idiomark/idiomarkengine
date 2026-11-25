@@ -31,7 +31,7 @@ const SOURCES = [
 /** Files that carry no persona voice (boilerplate / reference lists). */
 const EXCLUDE = new Set([
   "README.md",
-  "pcp-over-tor-bibliography.md", // citation list, not prose
+  "idiomark-over-tor-bibliography.md", // citation list, not prose
 ]);
 
 /** Deterministic extraction/held-out split: ~20% held-out, hashed on slug. */

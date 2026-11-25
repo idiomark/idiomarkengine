@@ -7,13 +7,13 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 §3 Threat Model and Assumptions
 
-This section defines our threat model, including system actors, attacker capabilities, security properties, and assumptions. We formalize the security properties achieved by PCP over Tor and prove their composition.
+This section defines our threat model, including system actors, attacker capabilities, security properties, and assumptions. We formalize the security properties achieved by Idiomark over Tor and prove their composition.
 
 ---
 
 3.1 System Actors
 
-PCP over Tor involves four primary actors:
+Idiomark over Tor involves four primary actors:
 
 User Model
 
@@ -107,13 +107,13 @@ For non-SGX deployments, standard security practices apply
 
 3.3 Security Properties
 
-We define four security properties for PCP over Tor and prove their composition.
+We define four security properties for Idiomark over Tor and prove their composition.
 
 Property 1: Network Unlinkability
 
 **Definition.** A network observer (including ISP, Tor relays, and orchestrator as a network endpoint) cannot link a user's IP address to their queries or identify their geographic location with probability greater than ε_Tor ≈ 2^(-80).
 
-**Achievement.** PCP over Tor uses Tor v3 onion services for all communication. The user establishes a Tor circuit (3+ hops) before contacting any PCP services (issuer or orchestrator). Under the Tor threat model [Syverson et al. 2014], the probability that an observer links a user's IP to their traffic is bounded by ε_Tor.
+**Achievement.** Idiomark over Tor uses Tor v3 onion services for all communication. The user establishes a Tor circuit (3+ hops) before contacting any Idiomark services (issuer or orchestrator). Under the Tor threat model [Syverson et al. 2014], the probability that an observer links a user's IP to their traffic is bounded by ε_Tor.
 
 **Threat mitigated:** HSDir attacks [Edman & Syverson 2009] are mitigated by Tor v3's blinded public keys, which change daily. The 2024 relay attack [Tor Project 2024] demonstrated traffic confirmation risks, which are addressed by using ORAM (Property 3) to hide access patterns.
 
@@ -121,7 +121,7 @@ Property 2: Credential Unlinkability
 
 **Definition.** A credential issuer or verifier cannot link multiple uses of an anonymous credential to the same user with probability greater than ε_VOPRF ≈ 2^(-128). Additionally, the issuer cannot link token issuance to token redemption.
 
-**Achievement.** PCP over Tor uses VOPRF-based anonymous credentials following IETF RFC 9497. During issuance:
+**Achievement.** Idiomark over Tor uses VOPRF-based anonymous credentials following IETF RFC 9497. During issuance:
 The user blinds their token with a random blinding factor
 The issuer evaluates VOPRF on the blinded token without seeing it
 The issuer returns a Batch-DLEQ proof that they used the correct key
@@ -140,7 +140,7 @@ Property 3: Access Unlinkability
 
 **Definition.** An orchestrator or observer cannot determine which specific claim a user is accessing with probability greater than 1/Z, where Z is the ORAM bucket size (Z ≥ 4 in practice). Access pattern correlation across multiple queries is prevented.
 
-**Achievement.** PCP over Tor uses **Path ORAM** [Stefanov & Shi 2013] for claim storage. When a user queries a claim:
+**Achievement.** Idiomark over Tor uses **Path ORAM** [Stefanov & Shi 2013] for claim storage. When a user queries a claim:
 1. The claim ID is mapped to a random leaf position via the position map
 2. The ORAM protocol reads an entire path from root to that leaf
 3. The orchestrator sees the path access but not which claim ID maps to that path
@@ -157,7 +157,7 @@ Property 4: Content Privacy
 
 **Definition.** A verifier or orchestrator cannot access user data beyond what is explicitly authorized by the user's consent policies. The probability of unauthorized disclosure is bounded by ε_policy ≈ 2^(-128) (cryptographic binding) or policy-defined limits.
 
-**Achievement.** PCP over Tor uses a **consent engine** that enforces per-claim, per-requester policies:
+**Achievement.** Idiomark over Tor uses a **consent engine** that enforces per-claim, per-requester policies:
 Users specify policies for each claim (e.g., "allow 'age_verified' for 'creative_ai' verifiers, deny for 'hr_tools'")
 The consent engine evaluates each request against these policies
 Claims are filtered before being returned to the verifier
@@ -169,7 +169,7 @@ All access is logged in an immutable audit trail
 
 3.4 Composed Privacy Guarantee
 
-The key insight of PCP over Tor is that **privacy layers compose multiplicatively**. When all four layers are functioning correctly, the overall de-anonymization probability is the product of the breach probabilities for each layer.
+The key insight of Idiomark over Tor is that **privacy layers compose multiplicatively**. When all four layers are functioning correctly, the overall de-anonymization probability is the product of the breach probabilities for each layer.
 
 Theorem 1 (Composed Privacy)
 
@@ -225,13 +225,13 @@ Limitations
 
 4. **User behavior.** Users who voluntarily de-anonymize themselves (e.g., by sharing their .onion address alongside identifying information) compromise their own privacy. Our system cannot prevent this.
 
-5. **Regulatory compliance.** While PCP over Tor provides strong technical privacy, legal requirements in some jurisdictions may require identifying information. Users must comply with applicable laws.
+5. **Regulatory compliance.** While Idiomark over Tor provides strong technical privacy, legal requirements in some jurisdictions may require identifying information. Users must comply with applicable laws.
 
 ---
 
 3.6 Deployment Security
 
-For production deployment, PCP over Tor incorporates additional security measures:
+For production deployment, Idiomark over Tor incorporates additional security measures:
 
 Key Management
 

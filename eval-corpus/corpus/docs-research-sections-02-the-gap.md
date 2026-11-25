@@ -25,8 +25,6 @@ The personal data have to be erased for compliance with a legal obligation
 
 When the GDPR was drafted (2012-2016), the dominant paradigm for data storage was relational databases. The mental model of the legislators was:
 
-
-
 This is straightforward, verifiable, and complete. When you delete a row from a database, it is gone.
 
 2.1.2 Why Neural Networks Don't Work Like That
@@ -34,7 +32,6 @@ This is straightforward, verifiable, and complete. When you delete a row from a 
 Neural networks, the foundation of modern AI systems, operate on fundamentally different principles.
 
 **Training process:**
-
 
 **The key insight:** Every training example influences *every* parameter in the model.
 

@@ -7,7 +7,7 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 §7 Performance Evaluation
 
-This section presents a performance evaluation of PCP over Tor using **analytical modeling** and **projected results based on published benchmarks** from related systems. We evaluate latency, throughput, storage overhead, and scalability.
+This section presents a performance evaluation of Idiomark over Tor using **analytical modeling** and **projected results based on published benchmarks** from related systems. We evaluate latency, throughput, storage overhead, and scalability.
 
 ---
 
@@ -15,7 +15,7 @@ This section presents a performance evaluation of PCP over Tor using **analytica
 
 7.1.1 Analytical Approach
 
-Since PCP over Tor combines four independently-studied components (Tor, VOPRF, ORAM, consent engine), we use **compositional performance modeling**:
+Since Idiomark over Tor combines four independently-studied components (Tor, VOPRF, ORAM, consent engine), we use **compositional performance modeling**:
 
 Each component's performance is estimated from:
 1. **Theoretical complexity analysis** (big-O notation)
@@ -132,7 +132,7 @@ The **warm start latency** assumes a Tor circuit exists and is reused:
 
 7.3.3 Comparison with Alternatives
 
-Table 4 compares PCP over Tor with alternative identity verification systems.
+Table 4 compares Idiomark over Tor with alternative identity verification systems.
 
 **Table 4: Latency comparison (projected)**
 
@@ -142,9 +142,9 @@ Table 4 compares PCP over Tor with alternative identity verification systems.
 | **Tor-only verification** | ✓ | 2200ms | 250ms | [Tor Metrics 2024] |
 | **Anonymous credentials** | ✗ | 100ms | 50ms | [Privacy Pass 2018] |
 | **ORAM-based system** | ✗ | 200ms | 10ms | [ZeroTrace 2017] |
-| **PCP over Tor (full)** | ✓ | 2200ms | 154ms | **This work** |
+| **Idiomark over Tor (full)** | ✓ | 2200ms | 154ms | **This work** |
 
-**Key insight:** PCP over Tor achieves **complete privacy** (all 4 layers) with latency comparable to Tor-only systems (250ms warm start) and significantly better than the sequential sum of components.
+**Key insight:** Idiomark over Tor achieves **complete privacy** (all 4 layers) with latency comparable to Tor-only systems (250ms warm start) and significantly better than the sequential sum of components.
 
 ---
 
@@ -152,7 +152,7 @@ Table 4 compares PCP over Tor with alternative identity verification systems.
 
 7.4.1 Single-Node Throughput
 
-The **throughput** of a single PCP over Tor node is limited by the bottleneck component:
+The **throughput** of a single Idiomark over Tor node is limited by the bottleneck component:
 
 Table 5 shows the **projected throughput** for each component.
 
@@ -174,7 +174,7 @@ Table 5 shows the **projected throughput** for each component.
 
 7.4.2 Multi-Node Scalability
 
-PCP over Tor scales **horizontally** by adding more orchestrator nodes:
+Idiomark over Tor scales **horizontally** by adding more orchestrator nodes:
 
 Table 6 shows the **projected throughput** for different deployment sizes.
 
@@ -350,7 +350,7 @@ Table 12 shows the **projected throughput scaling**.
 
 7.8 Comparison with Published Work
 
-Table 13 compares PCP over Tor with published systems from the research literature.
+Table 13 compares Idiomark over Tor with published systems from the research literature.
 
 **Table 13: Performance comparison with published work**
 
@@ -361,12 +361,12 @@ Table 13 compares PCP over Tor with published systems from the research literatu
 | **ZeroTrace** | 1.2ms | 50K QPS | N × 4KB | 1 (access) | [Stefanov 2017] |
 | **PIR systems** | 100-500ms | 1K QPS | N × size | 1 (access) | [Doubly Efficient 2025] |
 | **Tor (v3 onion)** | 250ms | 200K QPS | - | 1 (network) | [Tor Metrics 2024] |
-| **PCP over Tor (projected)** | 154ms | 50K QPS | N × 5.2KB | **4 (complete)** | **This work** |
+| **Idiomark over Tor (projected)** | 154ms | 50K QPS | N × 5.2KB | **4 (complete)** | **This work** |
 
 **Key findings:**
-PCP over Tor adds **minimal overhead** compared to Tor alone (154ms vs 250ms)
-PCP over Tor achieves **higher latency** than Privacy Pass/Meta ACS (154ms vs 5-50ms) due to ORAM access
-PCP over Tor is the **only system** providing complete privacy across all 4 layers
+Idiomark over Tor adds **minimal overhead** compared to Tor alone (154ms vs 250ms)
+Idiomark over Tor achieves **higher latency** than Privacy Pass/Meta ACS (154ms vs 5-50ms) due to ORAM access
+Idiomark over Tor is the **only system** providing complete privacy across all 4 layers
 
 ---
 
@@ -380,7 +380,7 @@ Our evaluation has several limitations:
 4. **Adversarial model:** Does not account for active attacks (DoS, Sybil)
 
 **Future work:**
-**Implementation and benchmarking:** Deploy PCP over Tor and measure actual performance
+**Implementation and benchmarking:** Deploy Idiomark over Tor and measure actual performance
 **Stress testing:** Evaluate performance under adversarial conditions
 **Real-world deployment:** Measure performance with actual users and workloads
 
@@ -388,7 +388,7 @@ Our evaluation has several limitations:
 
 7.10 Performance Summary
 
-Table 14 summarizes the **projected performance** of PCP over Tor.
+Table 14 summarizes the **projected performance** of Idiomark over Tor.
 
 **Table 14: Performance summary (projected)**
 
@@ -401,7 +401,7 @@ Table 14 summarizes the **projected performance** of PCP over Tor.
 | **Per-query bandwidth** | 324KB | <1MB | ✅ Meet |
 | **Scalability** | 0.9× efficiency (100 nodes) | >0.5× | ✅ Exceed |
 
-**Conclusion:** PCP over Tor achieves **competitive performance** while providing **complete privacy** across all four layers. The system is suitable for **identity verification use cases** where privacy is more important than minimal latency (age verification, employment screening, financial KYC).
+**Conclusion:** Idiomark over Tor achieves **competitive performance** while providing **complete privacy** across all four layers. The system is suitable for **identity verification use cases** where privacy is more important than minimal latency (age verification, employment screening, financial KYC).
 
 ---
 

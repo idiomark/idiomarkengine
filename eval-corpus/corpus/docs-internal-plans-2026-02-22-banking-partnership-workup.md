@@ -172,7 +172,6 @@ Portable across banks, products, services
 Slide 4: How It Works
 **Visual Diagram:**
 
-
 Slide 5: The Pilot
 **3-Month Scoped Implementation**
 Use case: [Specific high-value verification]
@@ -340,7 +339,6 @@ Integration Points
 
 **Bank's Existing Systems:**
 
-
 ---
 
 PART 7: LEGAL & COMPLIANCE
@@ -383,8 +381,6 @@ Legal Structure Options
 ---
 
 PART 8: LOI TEMPLATE
-
-
 
 ---
 

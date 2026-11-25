@@ -121,7 +121,7 @@ Complexity: More complex training and deployment
 
 **Current industry standard:** Not implemented anywhere.
 
-4.2 The PCP Unlearning Architecture
+4.2 The Idiomark Unlearning Architecture
 
 We present the complete system for personality unlearning:
 

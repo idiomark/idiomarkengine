@@ -1,7 +1,7 @@
 # PCP + Reticulum: Implementation Plan
 
 **Date:** 2026-02-22
-**Design:** [Approved](./2026-02-22-pcp-reticulum-defense-field-operations-design.md)
+**Design:** [Approved](./2026-02-22-idiomark-reticulum-defense-field-operations-design.md)
 **Estimate:** 12-16 weeks for MVP pilot
 
 ---
@@ -232,7 +232,7 @@ pcp-protocol/
 │   └── field-verify/        # Field verification CLI
 └── docs-internal/
     └── plans/
-        └── 2026-02-22-pcp-reticulum-implementation.md
+        └── 2026-02-22-idiomark-reticulum-implementation.md
 ```
 
 ---

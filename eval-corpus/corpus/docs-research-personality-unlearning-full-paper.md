@@ -1,7 +1,7 @@
 ---
 source: docs/research/personality-unlearning-full-paper.md
 era: "unknown"
-words: 930
+words: 929
 split: extraction
 normalized_by: eval-corpus/corpus-prep.mjs
 ---
@@ -9,7 +9,7 @@ Personality Unlearning: The Last Missing Piece of AI Privacy
 
 A Foundational Paper for the Trustless Identity Layer
 
-**Author:** PCP Protocol Founder
+**Author:** Idiomark Founder
 **Date:** February 2025
 **Version:** 1.0-draft
 **Status:** Open for feedback and collaboration
@@ -22,13 +22,13 @@ As artificial intelligence systems increasingly learn from our digital interacti
 
 Yet current privacy frameworks, designed for structured databases, are fundamentally unequipped to handle the "right to be forgotten" in neural networks. This paper introduces **personality unlearning**: the technical and legal framework for removing behavioral and biometric personality data from trained AI models.
 
-We present the **PCP (Personal Control Protocol)** architecture, a trustless identity layer that enables personality as sovereign, portable data while implementing a multi-tiered unlearning system ranging from immediate data deletion to certified model-level forgetting. We introduce the **Forgettability Score**—a metric for quantifying deletion thoroughness—and propose that the future of AI privacy belongs to systems that can prove they forgot.
+We present the **Idiomark (Personal Control Protocol)** architecture, a trustless identity layer that enables personality as sovereign, portable data while implementing a multi-tiered unlearning system ranging from immediate data deletion to certified model-level forgetting. We introduce the **Forgettability Score**—a metric for quantifying deletion thoroughness—and propose that the future of AI privacy belongs to systems that can prove they forgot.
 
 The trustless identification layer of the universe begins here.
 
 ---
 
-**Keywords:** Personality unlearning, GDPR Article 17, right to erasure, AI privacy, biometric data, PCP protocol, forgettability score
+**Keywords:** Personality unlearning, GDPR Article 17, right to erasure, AI privacy, biometric data, Idiomark protocol, forgettability score
 
 ---
 
@@ -66,8 +66,6 @@ Not just *which* choices you make, but *why* you make them
 Not just *what* you know, but *who you are*
 
 This represents a fundamental shift in the nature of personal data:
-
-
 
 **The provocative premise of this paper:**
 
@@ -154,8 +152,6 @@ For individual sections, see:
 ---
 
 **Citation:**
-
-
 
 ---
 

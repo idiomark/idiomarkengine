@@ -6,14 +6,14 @@
   ],
   "normalization": "strip code fences, comments, urls, list markers; collapse whitespace",
   "documents": 38,
-  "words": 59284,
+  "words": 59269,
   "extraction": {
-    "documents": 35,
-    "words": 53262
+    "documents": 33,
+    "words": 50594
   },
   "held_out": {
-    "documents": 3,
-    "words": 6022
+    "documents": 5,
+    "words": 8675
   },
   "docs": [
     {
@@ -24,64 +24,64 @@
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-customization-checklist",
-      "source": "docs-internal/PCP-Customization-Checklist.md",
+      "slug": "docs-internal-idiomark-customization-checklist",
+      "source": "docs-internal/Idiomark-Customization-Checklist.md",
       "era": "unknown",
       "words": 561,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-detailed-objection-handling",
-      "source": "docs-internal/PCP-Detailed-Objection-Handling.md",
+      "slug": "docs-internal-idiomark-detailed-objection-handling",
+      "source": "docs-internal/Idiomark-Detailed-Objection-Handling.md",
       "era": "unknown",
       "words": 1940,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-email-templates",
-      "source": "docs-internal/PCP-Email-Templates.md",
+      "slug": "docs-internal-idiomark-email-templates",
+      "source": "docs-internal/Idiomark-Email-Templates.md",
       "era": "unknown",
       "words": 1562,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-incorporation-strategy",
-      "source": "docs-internal/PCP-Incorporation-Strategy.md",
+      "slug": "docs-internal-idiomark-incorporation-strategy",
+      "source": "docs-internal/Idiomark-Incorporation-Strategy.md",
       "era": "unknown",
       "words": 2273,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-pitch-deck",
-      "source": "docs-internal/PCP-Pitch-Deck.md",
+      "slug": "docs-internal-idiomark-pitch-deck",
+      "source": "docs-internal/Idiomark-Pitch-Deck.md",
       "era": "unknown",
       "words": 1041,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-pitch-deck-content",
-      "source": "docs-internal/PCP-Pitch-Deck-Content.md",
+      "slug": "docs-internal-idiomark-pitch-deck-content",
+      "source": "docs-internal/Idiomark-Pitch-Deck-Content.md",
       "era": "unknown",
       "words": 1311,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-protocol-one-pager",
-      "source": "docs-internal/PCP-Protocol-One-Pager.md",
+      "slug": "docs-internal-idiomark-protocol-one-pager",
+      "source": "docs-internal/Idiomark-Protocol-One-Pager.md",
       "era": "unknown",
       "words": 442,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-public-pitch-deck",
-      "source": "docs-internal/PCP-Public-Pitch-Deck.md",
+      "slug": "docs-internal-idiomark-public-pitch-deck",
+      "source": "docs-internal/Idiomark-Public-Pitch-Deck.md",
       "era": "unknown",
       "words": 1159,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-pcp-trademark-filing-instructions",
-      "source": "docs-internal/PCP-Trademark-Filing-Instructions.md",
+      "slug": "docs-internal-idiomark-trademark-filing-instructions",
+      "source": "docs-internal/Idiomark-Trademark-Filing-Instructions.md",
       "era": "unknown",
       "words": 1755,
       "split": "extraction"
@@ -101,17 +101,31 @@
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-plans-2026-02-22-pcp-reticulum-defense-field-operations-design",
-      "source": "docs-internal/plans/2026-02-22-pcp-reticulum-defense-field-operations-design.md",
+      "slug": "docs-internal-plans-2026-02-22-idiomark-reticulum-defense-field-operations-design",
+      "source": "docs-internal/plans/2026-02-22-idiomark-reticulum-defense-field-operations-design.md",
       "era": "2026-02",
       "words": 1046,
+      "split": "held-out"
+    },
+    {
+      "slug": "docs-internal-plans-2026-02-22-idiomark-reticulum-implementation",
+      "source": "docs-internal/plans/2026-02-22-idiomark-reticulum-implementation.md",
+      "era": "2026-02",
+      "words": 624,
       "split": "extraction"
     },
     {
-      "slug": "docs-internal-plans-2026-02-22-pcp-reticulum-implementation",
-      "source": "docs-internal/plans/2026-02-22-pcp-reticulum-implementation.md",
-      "era": "2026-02",
-      "words": 624,
+      "slug": "docs-research-idiomark-fluid-identity-thesis",
+      "source": "docs/research/idiomark-fluid-identity-thesis.md",
+      "era": "unknown",
+      "words": 1607,
+      "split": "held-out"
+    },
+    {
+      "slug": "docs-research-idiomark-one-pager",
+      "source": "docs/research/idiomark-one-pager.md",
+      "era": "unknown",
+      "words": 511,
       "split": "extraction"
     },
     {
@@ -122,38 +136,24 @@
       "split": "extraction"
     },
     {
-      "slug": "docs-research-pcp-fluid-identity-thesis",
-      "source": "docs/research/pcp-fluid-identity-thesis.md",
-      "era": "unknown",
-      "words": 1609,
-      "split": "extraction"
-    },
-    {
-      "slug": "docs-research-pcp-one-pager",
-      "source": "docs/research/pcp-one-pager.md",
-      "era": "unknown",
-      "words": 511,
-      "split": "extraction"
-    },
-    {
       "slug": "docs-research-personality-unlearning-blog-post",
       "source": "docs/research/personality-unlearning-blog-post.md",
       "era": "unknown",
-      "words": 1027,
+      "words": 1024,
       "split": "extraction"
     },
     {
       "slug": "docs-research-personality-unlearning-full-paper",
       "source": "docs/research/personality-unlearning-full-paper.md",
       "era": "unknown",
-      "words": 930,
+      "words": 929,
       "split": "extraction"
     },
     {
       "slug": "docs-research-personality-unlearning-paper-outline",
       "source": "docs/research/personality-unlearning-paper-outline.md",
       "era": "unknown",
-      "words": 1971,
+      "words": 1969,
       "split": "extraction"
     },
     {
@@ -188,7 +188,7 @@
       "slug": "docs-research-sections-03-the-vision",
       "source": "docs/research/sections/03-the-vision.md",
       "era": "unknown",
-      "words": 935,
+      "words": 934,
       "split": "extraction"
     },
     {
@@ -223,14 +223,14 @@
       "slug": "docs-research-sections-05-unconventional-ideas",
       "source": "docs/research/sections/05-unconventional-ideas.md",
       "era": "unknown",
-      "words": 1468,
+      "words": 1467,
       "split": "extraction"
     },
     {
       "slug": "docs-research-sections-06-07-conclusion",
       "source": "docs/research/sections/06-07-conclusion.md",
       "era": "unknown",
-      "words": 1647,
+      "words": 1644,
       "split": "extraction"
     },
     {
@@ -258,7 +258,7 @@
       "slug": "docs-research-sections-09-conclusion",
       "source": "docs/research/sections/09-conclusion.md",
       "era": "unknown",
-      "words": 2579,
+      "words": 2577,
       "split": "extraction"
     },
     {

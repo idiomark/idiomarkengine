@@ -1,7 +1,7 @@
 ---
 source: docs/research/sections/06-07-conclusion.md
 era: "unknown"
-words: 1647
+words: 1644
 split: extraction
 normalized_by: eval-corpus/corpus-prep.mjs
 ---
@@ -23,7 +23,7 @@ GDPR fine against major AI company for inadequate deletion
 Investigative journalism piece on "What ChatGPT Remembers"
 First academic papers on LLM unlearning published
 
-**PCP position:** Build awareness, publish research, establish thought leadership.
+**Idiomark position:** Build awareness, publish research, establish thought leadership.
 
 2025: The Crisis Phase
 
@@ -37,7 +37,7 @@ lawsuit filed alleging "personality theft" by AI company
 Security researcher demonstrates model can reproduce deleted user's writing
 Regulatory guidance documents updated for AI systems
 
-**PCP position:** Launch PCP Protocol, prove technical feasibility, establish standard.
+**Idiomark position:** Launch Idiomark, prove technical feasibility, establish standard.
 
 2026: The Regulatory Phase
 
@@ -51,7 +51,7 @@ EDPB guidance on "Right to Erasure for AI Systems"
 EU AI Act implementation guidelines include unlearning
 US federal privacy law (if passed) includes AI provisions
 
-**PCP position:** Partner with regulators, influence standards, become the reference implementation.
+**Idiomark position:** Partner with regulators, influence standards, become the reference implementation.
 
 2027: The Standardization Phase
 
@@ -65,21 +65,21 @@ Major AI companies advertise unlearning capabilities
 Enterprise RFPs require unlearning SLAs
 "Forgettability Score" appears in service comparisons
 
-**PCP position:** Protocol adoption at scale, network effects kick in, establish moat.
+**Idiomark position:** Protocol adoption at scale, network effects kick in, establish moat.
 
 2028: The Infrastructure Phase
 
 **What's happening:**
-PCP emerges as standard infrastructure for AI personality
-Major services integrate PCP for compliance
+Idiomark emerges as standard infrastructure for AI personality
+Major services integrate Idiomark for compliance
 Personality unlearning is a fundamental human right in AI systems
 
 **Indicators to watch:**
-"Sign in with PCP" becomes common
-PCP mentioned in regulations as de facto standard
-100M+ .pcp files in existence
+"Sign in with Idiomark" becomes common
+Idiomark mentioned in regulations as de facto standard
+100M+ .idiomark files in existence
 
-**PCP position:** Trustless identification layer of the universe, mission largely achieved.
+**Idiomark position:** Trustless identification layer of the universe, mission largely achieved.
 
 6.2 Market Size
 
@@ -115,7 +115,7 @@ Projected 2030: $100B+ (if unlearning becomes mandatory)
 
 6.2.3 Serviceable Obtainable Market
 
-**PCP's realistic share:**
+**Idiomark's realistic share:**
 
 **Year 1-2 (2025-2026):** Early adopters, privacy-forward companies
   - Revenue: $1-5M
@@ -129,19 +129,19 @@ Projected 2030: $100B+ (if unlearning becomes mandatory)
   - Revenue: $200M-1B
   - Customers: 10,000+ companies
 
-**Key assumption:** PCP becomes the standard (not just one of many)
+**Key assumption:** Idiomark becomes the standard (not just one of many)
 
 6.3 Competitive Landscape
 
 6.3.1 Current Players (2024)
 
-| Category | Players | PCP Advantage |
+| Category | Players | Idiomark Advantage |
 |----------|---------|---------------|
 | **Privacy tools** | DeleteMe, Incogni, Optery | They do data brokers, not AI models |
 | **Identity providers** | Auth0, Okta, Firebase Auth | They do authentication, not personality |
 | **Data portability** | Data Transfer Project (Google, Meta, Microsoft) | They do data transfer, not deletion from models |
 | **AI companies** | OpenAI, Anthropic, Google | They can't/won't build unlearning (conflict of interest) |
-| **PCP Protocol** | - | Only one doing personality unlearning |
+| **Idiomark** | - | Only one doing personality unlearning |
 
 6.3.2 Future Competitors (2025+)
 
@@ -162,11 +162,11 @@ Projected 2030: $100B+ (if unlearning becomes mandatory)
    - *Barrier:* Commercial support, enterprise features
    - *Risk:* Medium (commoditizes the technology, not the brand)
 
-**PCP's moat:**
+**Idiomark's moat:**
 First-mover advantage (we're defining the space)
 Network effects (more users → more services → more users)
 Regulatory relationships (working with lawmakers, not against them)
-Brand association ("PCP = personality privacy")
+Brand association ("Idiomark = personality privacy")
 
 6.3.3 The Incumbent Problem
 
@@ -177,7 +177,7 @@ Brand association ("PCP = personality privacy")
 3. **Regulatory scrutiny:** Building unlearning invites questions about current practices
 4. **Technical debt:** Their models weren't designed for deletion (SISA requires planning ahead)
 
-**This creates an opening for PCP:**
+**This creates an opening for Idiomark:**
 Independent (no conflicts of interest)
 Designed from scratch for unlearning
 Can be honest about the problems
@@ -202,7 +202,7 @@ By 2027, major players will have built their own solutions
 By 2028, standards will be established, harder to disrupt
 By 2029, the market will have winners and losers
 
-**PCP must:**
+**Idiomark must:**
 Launch in 2025
 Gain traction in 2026
 Establish standard by 2027
@@ -218,7 +218,7 @@ Or become irrelevant
 
 | Component | Why Open Source? |
 |-----------|------------------|
-| PCP file format specification | Become the standard |
+| Idiomark file format specification | Become the standard |
 | Unlearning framework reference implementation | Accelerate adoption |
 | Forgettability Score calculator | Enable transparency |
 | Verification test suite | Build trust |
@@ -254,13 +254,13 @@ Become the standard by giving away the tools. Monetize the infrastructure and en
 
 **The goal:**
 
-PCP mentioned in regulatory guidance as the standard approach for personality unlearning.
+Idiomark mentioned in regulatory guidance as the standard approach for personality unlearning.
 
 7.3 Developer Ecosystem
 
 **The message to developers:**
 
-"Build privacy-respecting AI with PCP. Don't be the company that can't delete user data."
+"Build privacy-respecting AI with Idiomark. Don't be the company that can't delete user data."
 
 **Developer experience:**
 
@@ -269,7 +269,7 @@ PCP mentioned in regulatory guidance as the standard approach for personality un
 1. **Legal protection:** Reduce GDPR liability
 2. **Customer trust:** Privacy as competitive advantage
 3. **Technical simplicity:** Easy integration
-4. **Market differentiation:** "PCP-powered" badge
+4. **Market differentiation:** "Idiomark-powered" badge
 
 7.4 The Vision Statement
 
@@ -307,11 +307,11 @@ CONCLUSION
 
 The Thesis in One Sentence
 
-As AI systems learn our personalities, we need a technical and legal framework for forgetting—PCP provides both.
+As AI systems learn our personalities, we need a technical and legal framework for forgetting—Idiomark provides both.
 
 The Provocation
 
-Your personality is now a digital asset. Without unlearning, it's an asset you can never take back. With PCP, it's an asset you control absolutely.
+Your personality is now a digital asset. Without unlearning, it's an asset you can never take back. With Idiomark, it's an asset you control absolutely.
 
 The Contribution
 
@@ -320,15 +320,15 @@ This paper makes four contributions:
 1. **Conceptual:** We define "personality unlearning" as a missing right in AI privacy
 2. **Technical:** We present a four-tier framework for implementing unlearning
 3. **Metric:** We introduce the Forgettability Score for quantifying deletion
-4. **Vision:** We propose PCP as the trustless identity layer for the AI age
+4. **Vision:** We propose Idiomark as the trustless identity layer for the AI age
 
 The Call to Action
 
 **To developers:**
-Build on PCP. The future of AI is privacy-respecting or it's not at all.
+Build on Idiomark. The future of AI is privacy-respecting or it's not at all.
 
 **To investors:**
-The unlearning problem is the biggest unaddressed liability in AI. PCP is the solution.
+The unlearning problem is the biggest unaddressed liability in AI. Idiomark is the solution.
 
 **To regulators:**
 We've built the technical framework. Help us make it the standard.
@@ -339,7 +339,7 @@ Take back your personality. It belongs to you.
 The Final Word
 
 **The trustless identification layer of the universe is being built.**
-**PCP is the foundation.**
+**Idiomark is the foundation.**
 
 ---
 
@@ -360,7 +360,7 @@ The Final Word
 
 *Version: 1.0-draft*
 *Date: February 2025*
-*Author: PCP Protocol Founder*
+*Author: Idiomark Founder*
 *Status: Open for feedback and collaboration*
 
 ---
@@ -371,9 +371,9 @@ Appendix A: Forgettability Score Specification
 
 [Detailed technical specification for calculating FS]
 
-Appendix B: PCP File Schema Reference
+Appendix B: Idiomark File Schema Reference
 
-[Complete schema for .pcp file format]
+[Complete schema for .idiomark file format]
 
 Appendix C: API Documentation
 
@@ -385,7 +385,7 @@ Appendix D: Regulatory Citations
 
 Appendix E: Implementation Guide
 
-[Step-by-step guide for implementing PCP unlearning]
+[Step-by-step guide for implementing Idiomark unlearning]
 
 ---
 

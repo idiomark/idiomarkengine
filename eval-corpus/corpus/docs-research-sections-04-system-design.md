@@ -7,13 +7,13 @@ normalized_by: eval-corpus/corpus-prep.mjs
 ---
 §4 System Design
 
-This section presents the PCP over Tor architecture, including the two-phase credential protocol (issuance and use), ORAM-based claim storage, consent engine policies, and how the four privacy layers compose to provide complete identity verification privacy.
+This section presents the Idiomark over Tor architecture, including the two-phase credential protocol (issuance and use), ORAM-based claim storage, consent engine policies, and how the four privacy layers compose to provide complete identity verification privacy.
 
 ---
 
 4.1 Architecture Overview
 
-PCP over Tor is a four-layer architecture that integrates anonymous credentials, network privacy, access pattern privacy, and content privacy into a unified system.
+Idiomark over Tor is a four-layer architecture that integrates anonymous credentials, network privacy, access pattern privacy, and content privacy into a unified system.
 
 System Components
 
@@ -40,7 +40,7 @@ System Components
 
 Protocol Phases
 
-PCP over Tor uses a **two-phase protocol**:
+Idiomark over Tor uses a **two-phase protocol**:
 
 1. **Phase 1: Credential Issuance** (authenticated channel, may be clearnet or Tor)
    - User authenticates to issuer via OAuth, government ID, or other KYC
@@ -99,7 +99,7 @@ Batch issuance allows the user to obtain multiple tokens (e.g., 10-100) in a sin
 
 Issuance Channel Options
 
-PCP over Tor supports **flexible issuance channels**:
+Idiomark over Tor supports **flexible issuance channels**:
 
 1. **Clearnet issuance** (recommended for most users)
    - User authenticates via OAuth (Google, Facebook, etc.)
@@ -109,7 +109,7 @@ PCP over Tor supports **flexible issuance channels**:
 
 2. **Tor issuance** (for privacy-sensitive users)
    - User connects to issuer via .onion service
-   - Issuer operates as issuer.pcp.onion
+   - Issuer operates as issuer.idiomark.onion
    - Slower but provides network-level privacy during issuance
    - Useful when the authentication method itself is sensitive
 
@@ -123,7 +123,7 @@ Network privacy during issuance provides limited additional value (the user has 
 
 Key Rotation and Revocation
 
-To limit damage from key compromise, PCP over Tor uses **periodic key rotation**:
+To limit damage from key compromise, Idiomark over Tor uses **periodic key rotation**:
 
 Tokens are **epoch-tagged** with the issuance date. Verifiers reject tokens from epochs older than the grace period, forcing users to re-issue. This limits the damage window from key compromise.
 
@@ -140,7 +140,7 @@ During the use phase, a user presents their anonymous credential to a verifier o
 
 Tor Connection
 
-The user establishes a Tor circuit before contacting any PCP services:
+The user establishes a Tor circuit before contacting any Idiomark services:
 
 Tor provides:
 **Network unlinkability:** The orchestrator sees only the Tor exit node IP, not the user's IP
@@ -264,9 +264,9 @@ This defense in depth is critical for real-world deployment, where **partial com
 
 4.5 Protocol Summary
 
-Figure 2 summarizes the complete PCP over Tor protocol.
+Figure 2 summarizes the complete Idiomark over Tor protocol.
 
-**Figure 2: Complete PCP over Tor protocol**
+**Figure 2: Complete Idiomark over Tor protocol**
 
 Security Properties Achieved
 

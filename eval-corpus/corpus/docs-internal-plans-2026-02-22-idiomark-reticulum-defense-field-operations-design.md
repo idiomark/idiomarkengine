@@ -1,8 +1,8 @@
 ---
-source: docs-internal/plans/2026-02-22-pcp-reticulum-defense-field-operations-design.md
+source: docs-internal/plans/2026-02-22-idiomark-reticulum-defense-field-operations-design.md
 era: "2026-02"
 words: 1046
-split: extraction
+split: held-out
 normalized_by: eval-corpus/corpus-prep.mjs
 ---
 PCP + Reticulum: Defense Field Operations - Design Document
@@ -73,12 +73,9 @@ Data Flow
 
 Normal Operation (Connected)
 
-
 Disconnected Operation (Air-gapped)
 
-
 Reconnection Sync
-
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-source: docs-internal/plans/2026-02-22-pcp-reticulum-implementation.md
+source: docs-internal/plans/2026-02-22-idiomark-reticulum-implementation.md
 era: "2026-02"
 words: 624
 split: extraction
