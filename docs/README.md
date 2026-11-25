@@ -38,13 +38,11 @@ docs/
 │   ├── Contractor-One-Paper-*.md
 │   ├── DIU-CSO-*.md
 │   └── Zero-Knowledge-*.md
-├── diagrams/                         # Architecture diagrams
 ├── internal/                         # Internal documentation
 │   ├── research/
 │   └── brainstorm/
 ├── whitepaper/                       # Idiomark whitepaper
 ├── idiomarkd/                            # Idiomark Daemon documentation
-├── idiomarkg/                            # Idiomark Governance documentation
 ├── auth/                            # Authentication docs
 ├── cloud/                           # Cloud deployment docs
 ├── security/                        # Security documentation
@@ -160,20 +158,6 @@ The Idiomark CLI provides command-line tools for managing Idiomark files and per
 | [DIU CSO Ephemeral Personnel](papers/DIU-CSO-Ephemeral-Personnel-Verification.md) | Defense contractor verification | Complete |
 | [Zero-Knowledge Personnel Verification](papers/Zero-Knowledge-Personnel-Verification-Defense.md) | Zero-knowledge proofs for personnel | Complete |
 
----
-
-### 5. Architecture Diagrams
-
-**Location**: [`docs/diagrams/`](diagrams/)
-
-Visual documentation for:
-- System architecture
-- Privacy layers
-- Protocol flows
-- Component relationships
-
----
-
 ### 6. Internal Documentation
 
 **Location**: [`docs/internal/`](internal/)
@@ -220,7 +204,6 @@ Visual documentation for:
 ### For Contributors
 
 1. **Check implementation plans** ([`docs/plans/`](plans/))
-2. **Review architecture diagrams** ([`docs/diagrams/`](diagrams/))
 3. **Read security docs** ([`docs/security/`](security/))
 
 ---

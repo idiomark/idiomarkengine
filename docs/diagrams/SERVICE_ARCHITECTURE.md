@@ -21,7 +21,6 @@ graph TB
     end
 
     subgraph Backend["Backend Layer"]
-        API["@idiomark/api<br/>Fastify Server"]
         Inference["inference/<br/>AI Inference"]
         Extraction["extraction-service/<br/>Data Extraction"]
     end
@@ -266,63 +265,7 @@ graph TB
 
 ---
 
-## 5. API Route Structure
-
-```mermaid
-graph TB
-    subgraph APIRoutes["@idiomark/api/src/routes/"]
-        subgraph AuthRoutes["Authentication"]
-            Auth["auth.routes.ts"]
-            MFA["mfa.routes.ts"]
-        end
-
-        subgraph ProfileRoutes["Profile Management"]
-            Profile["profile.routes.ts"]
-            ProfileEnc["profile-encrypted.routes.ts"]
-        end
-
-        subgraph ContentRoutes["Content"]
-            Posts["posts.routes.ts"]
-            Threads["threads.routes.ts"]
-        end
-
-        subgraph CrystalRoutes["Crystals Economy"]
-            CrystalRoutes["crystals/"]
-            Wallet["wallet.routes.ts"]
-            Ledger["ledger.routes.ts"]
-            Rules["rules.routes.ts"]
-        end
-
-        subgraph MiscRoutes["Miscellaneous"]
-            Health["health.routes.ts"]
-            IdiomarkA["idiomarka.routes.ts"]
-        end
-    end
-
-    subgraph APISubroutes["Sub-routes"]
-        Robot["robot/"]
-        MCL["mcl/"]
-        APIInternal["api/"]
-    end
-
-    AuthRoutes --> MFA
-    ProfileRoutes --> ProfileEnc
-    ContentRoutes --> Threads
-    CrystalRoutes --> Wallet
-    CrystalRoutes --> Ledger
-    CrystalRoutes --> Rules
-
-    MiscRoutes --> APISubroutes
-
-    style AuthRoutes fill:#ffebee
-    style ProfileRoutes fill:#e3f2fd
-    style ContentRoutes fill:#f3e5f5
-    style CrystalRoutes fill:#fff8e1
-```
-
----
-
-## 6. Development Workflow
+## 5. Development Workflow
 
 ```mermaid
 graph LR
@@ -380,7 +323,7 @@ graph LR
 
 ---
 
-## 7. Package Build Dependencies
+## 6. Package Build Dependencies
 
 ```mermaid
 graph TB
@@ -398,7 +341,6 @@ graph TB
         end
 
         subgraph Layer3["Layer 3: Services"]
-            API["@idiomark/api"]
             SDK["@idiomark/sdk"]
         end
 
@@ -434,7 +376,7 @@ graph TB
 
 ---
 
-## 8. State Management Flow
+## 7. State Management Flow
 
 ```mermaid
 sequenceDiagram
@@ -476,7 +418,7 @@ sequenceDiagram
 
 ---
 
-## 9. OAuth Integration Flow
+## 8. OAuth Integration Flow
 
 ```mermaid
 flowchart TD
@@ -501,8 +443,7 @@ flowchart TD
     NextAuth --> Profile[Fetch User Profile]
     Profile --> Session[Create Session]
     Session --> JWT[Generate JWT]
-    JWT --> API[@idiomark/api verify]
-    API --> Success([Login Successful])
+    JWT --> Success([Login Successful])
 
     style Provider fill:#e3f2fd
     style UserAuth fill:#fff3e0
@@ -511,7 +452,7 @@ flowchart TD
 
 ---
 
-## 10. Error Handling Architecture
+## 9. Error Handling Architecture
 
 ```mermaid
 graph TB
