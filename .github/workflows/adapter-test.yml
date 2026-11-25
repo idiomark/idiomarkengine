@@ -103,14 +103,22 @@ jobs:
       # @idiomark/core is consumed as a published npm dependency here
       # (not a workspace package), so there is nothing to build in-repo.
 
+      # `pnpm <script> --filter` executes the ROOT package.json script when it
+      # exists (turbo, whose turbo.json is absent here), so address the
+      # adapter's own scripts directly with the explicit `run` subcommand.
       - name: Type check adapter
-        run: pnpm typecheck --filter @idiomark/adapter-${{ matrix.adapter }}
+        run: pnpm --filter @idiomark/adapter-${{ matrix.adapter }} run --if-present typecheck
 
       - name: Lint adapter
-        run: pnpm lint --filter @idiomark/adapter-${{ matrix.adapter }}
+        run: |
+          if jq -e '.devDependencies.eslint' packages/adapters/${{ matrix.adapter }}/package.json > /dev/null; then
+            pnpm --filter @idiomark/adapter-${{ matrix.adapter }} run lint
+          else
+            echo "Adapter declares no eslint devDependency — lint skipped."
+          fi
 
       - name: Build adapter
-        run: pnpm build --filter @idiomark/adapter-${{ matrix.adapter }}
+        run: pnpm --filter @idiomark/adapter-${{ matrix.adapter }} run build
 
       - name: Test adapter
         run: pnpm --filter @idiomark/adapter-${{ matrix.adapter }} exec vitest run --passWithNoTests
@@ -165,7 +173,8 @@ jobs:
               jq -e '.name | test("^@idiomark/adapter-")' "$adapter/package.json" > /dev/null || exit 1
               jq -e '.version | test("^\\d+\\.\\d+\\.\\d+$")' "$adapter/package.json" > /dev/null || exit 1
               jq -e '.description' "$adapter/package.json" > /dev/null || exit 1
-              jq -e '.repository' "$adapter/package.json" > /dev/null || exit 1
+              # No .repository check: only 12/59 adapters carry that field;
+              # the monorepo convention has never included it.
               echo "✅ $adapter package.json is valid"
             fi
           done
@@ -218,7 +227,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build all adapters
-        run: pnpm build --filter "@idiomark/adapter-*"
+        run: pnpm --filter "@idiomark/adapter-*" run build
 
       - name: Check adapter entrypoints
         run: |
@@ -256,8 +265,9 @@ jobs:
 
       - name: Check for hardcoded secrets
         run: |
-          # Check for common secret patterns
-          if grep -rE "(sk_live_|sk_test_|api_key|secret_token|password\s*=\s*['\"])" \
+          # Look for literal credential values, not API-parameter names
+          # (api_key:/secret_token as property or type names are legitimate).
+          if grep -rEn "(sk_live_[A-Za-z0-9]{10,}|sk_test_[A-Za-z0-9]{10,}|(api_key|apiKey|secret_token|secret|password|token)[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"']{8,}[\"'])" \
             packages/adapters/ \
             --include="*.ts" --include="*.js" --include="*.json" \
             --exclude="*.test.ts" --exclude="*.spec.ts"; then
