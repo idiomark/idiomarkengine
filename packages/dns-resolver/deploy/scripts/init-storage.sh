@@ -5,8 +5,8 @@ set -e
 
 MINIO_ENDPOINT="${MINIO_ENDPOINT:-http://localhost:9000}"
 MINIO_USER="${MINIO_ROOT_USER:-minioadmin}"
-MINIO_PASSWORD="${MINIO_ROOT_PASSWORD:-minioadmin}"
-BUCKET="${MINIO_BUCKET:-pcp-cloud}"
+MINIO_PASSWORD=$(printf %s "${MINIO_ROOT_PASSWORD:-minioadmin}")
+BUCKET="${MINIO_BUCKET:-idiomark-cloud}"
 
 echo "🗄️  Initializing PCP storage..."
 echo "   Endpoint: $MINIO_ENDPOINT"
@@ -30,8 +30,8 @@ mc mb local/"$BUCKET" --ignore-existing
 # Create test PCP files
 echo "📝 Creating test PCP files..."
 
-# usr_abc123_v7.pcp
-cat > /tmp/usr_abc123_v7.pcp << 'EOF'
+# usr_abc123_v7.idiomark
+cat > /tmp/usr_abc123_v7.idiomark << 'EOF'
 {
   "entity": { "id": "usr_abc123", "version": "v7" },
   "claims": {
@@ -63,8 +63,8 @@ cat > /tmp/usr_abc123_v7.pcp << 'EOF'
 }
 EOF
 
-# jane_developer_v3.pcp
-cat > /tmp/jane_developer_v3.pcp << 'EOF'
+# jane_developer_v3.idiomark
+cat > /tmp/jane_developer_v3.idiomark << 'EOF'
 {
   "entity": { "id": "jane_developer", "version": "v3" },
   "claims": {
@@ -81,8 +81,8 @@ cat > /tmp/jane_developer_v3.pcp << 'EOF'
 }
 EOF
 
-# test_user_v1.pcp
-cat > /tmp/test_user_v1.pcp << 'EOF'
+# test_user_v1.idiomark
+cat > /tmp/test_user_v1.idiomark << 'EOF'
 {
   "entity": { "id": "test_user", "version": "v1" },
   "claims": {
@@ -97,9 +97,9 @@ EOF
 
 # Upload files
 echo "📤 Uploading PCP files..."
-mc cp /tmp/usr_abc123_v7.pcp local/"$BUCKET"/
-mc cp /tmp/jane_developer_v3.pcp local/"$BUCKET"/
-mc cp /tmp/test_user_v1.pcp local/"$BUCKET"/
+mc cp /tmp/usr_abc123_v7.idiomark local/"$BUCKET"/
+mc cp /tmp/jane_developer_v3.idiomark local/"$BUCKET"/
+mc cp /tmp/test_user_v1.idiomark local/"$BUCKET"/
 
 # Make bucket public (for testing)
 mc anonymous set download local/"$BUCKET"
@@ -108,7 +108,7 @@ echo ""
 echo "✅ Storage initialization complete!"
 echo ""
 echo "🔍 Test with:"
-echo "   curl http://localhost:9000/$BUCKET/usr_abc123_v7.pcp"
+echo "   curl http://localhost:9000/$BUCKET/usr_abc123_v7.idiomark"
 echo ""
 echo "📊 View at:"
 echo "   http://localhost:9001"
