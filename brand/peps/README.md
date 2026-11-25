@@ -73,5 +73,5 @@ See [colors.md](./colors.md) for complete palette with:
 ---
 
 ## Related Brands
-- **Parent**: PCP Protocol (`#C9A86C` gold)
-- **Developer Tools**: PCPD (`#00FF41` terminal green)
+- **Parent**: Idiomark Protocol (`#C9A86C` gold)
+- **Developer Tools**: Idiomarkd (`#00FF41` terminal green)

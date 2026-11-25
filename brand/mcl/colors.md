@@ -16,7 +16,7 @@
 |:-----|:----|:----|:------|
 | **Steel Gray** | `#5F6368` | `95, 99, 104` | Borders, traces |
 | **Chrome Light** | `#E8EAED` | `232, 234, 237` | Light backgrounds |
-| **Circuit Gold** | `#C9A86C` | `201, 168, 108` | Links to main PCP brand |
+| **Circuit Gold** | `#C9A86C` | `201, 168, 108` | Links to main Idiomark brand |
 
 ### Semantic Colors
 

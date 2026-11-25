@@ -1,0 +1,62 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Idiomark Labs - Beaker Option 3: Simple Beaker with Liquid Level -->
+
+  <!-- Background: Void Black -->
+  <rect width="100" height="100" fill="#110C14"/>
+
+  <!-- Grid pattern -->
+  <defs>
+    <pattern id="grid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M10 0L0 0 0 10" fill="none" stroke="#8B6BB5" stroke-width="0.3" stroke-opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#grid)"/>
+
+  <!-- Border -->
+  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#8B6BB5" stroke-width="2"/>
+
+  <!-- Simple Beaker -->
+  <g transform="translate(50, 50)">
+    <!-- Beaker body -->
+    <path d="
+      M-22 -32
+      L-22 24
+      L-18 28
+      L18 28
+      L22 24
+      L22 -32
+    " fill="none" stroke="#8B6BB5" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Lip -->
+    <path d="M-22 -32 L-26 -32 L-26 -28 L-22 -28" fill="none" stroke="#8B6BB5" stroke-width="2"/>
+    <path d="M22 -32 L26 -32 L26 -28 L22 -28" fill="none" stroke="#8B6BB5" stroke-width="2"/>
+
+    <!-- Liquid -->
+    <path d="
+      M-20 8
+      L-20 22
+      L-16 26
+      L16 26
+      L20 22
+      L20 8
+      Q0 12 -20 8
+    " fill="#8B6BB5" fill-opacity="0.3"/>
+
+    <!-- Measurement lines -->
+    <line x1="-18" y1="-8" x2="-12" y2="-8" stroke="#8B6BB5" stroke-width="1" stroke-opacity="0.4"/>
+    <line x1="-18" y1="2" x2="-12" y2="2" stroke="#8B6BB5" stroke-width="1" stroke-opacity="0.4"/>
+    <line x1="-18" y1="12" x2="-12" y2="12" stroke="#8B6BB5" stroke-width="1" stroke-opacity="0.4"/>
+
+    <!-- PCP on beaker -->
+    <text x="0" y="-12" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#8B6BB5" fill-opacity="0.9">PCP</text>
+
+    <!-- Bubbles in liquid -->
+    <circle cx="-6" cy="18" r="1.5" fill="#8B6BB5" fill-opacity="0.5"/>
+    <circle cx="8" cy="14" r="1" fill="#8B6BB5" fill-opacity="0.4"/>
+    <circle cx="2" cy="20" r="1.2" fill="#8B6BB5" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Corner accents -->
+  <path d="M2 15V2H15" fill="none" stroke="#8B6BB5" stroke-width="3"/>
+  <path d="M85 2H98V15" fill="none" stroke="#8B6BB5" stroke-width="3"/>
+</svg>

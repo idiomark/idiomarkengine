@@ -16,7 +16,7 @@
 |:-----|:----|:----|:------|
 | **Steel Dark** | `#6B7280` | `107, 114, 128` | Secondary text, borders |
 | **Graphite** | `#374151` | `55, 65, 81` | Dark borders, cards |
-| **Code Gold** | `#C9A86C` | `201, 168, 108` | Links to main PCP brand |
+| **Code Gold** | `#C9A86C` | `201, 168, 108` | Links to main Idiomark brand |
 
 ### Developer Colors (Git-inspired)
 

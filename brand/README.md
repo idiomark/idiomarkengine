@@ -1,8 +1,8 @@
-# PCP Protocol Brand Ecosystem
+# Idiomark Protocol Brand Ecosystem
 
 ## The Periodic Identity System
 
-The PCP Protocol uses a periodic table-inspired brand system where each sub-brand is represented as a distinct "element" with its own symbol, color scheme, and visual identity while maintaining cohesive design DNA.
+The Idiomark Protocol uses a periodic table-inspired brand system where each sub-brand is represented as a distinct "element" with its own symbol, color scheme, and visual identity while maintaining cohesive design DNA.
 
 ---
 
@@ -10,14 +10,14 @@ The PCP Protocol uses a periodic table-inspired brand system where each sub-bran
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│  PCP PROTOCOL ECOSYSTEM                                                      │
+│  IDIOMARK PROTOCOL ECOSYSTEM                                                      │
 ├─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬───────┤
 │             │             │             │             │             │       │
 │   ┌───┐     │   ┌───┐     │   ┌───┐     │   ┌───┐     │   ┌───┐     │  ...  │
 │   │ P │     │   │Fn │     │   │Lx │     │   │ D │     │   │Ex │     │       │
 │   └───┘     │   └───┘     │   └───┘     │   └───┘     │   └───┘     │       │
 │   Gold      │   Green     │   Purple    │   Blue      │   Amber     │       │
-│  Protocol   │   Fund      │   Labs      │   PCPD      │  Elements   │       │
+│  Protocol   │   Fund      │   Labs      │   Idiomarkd │  Elements   │       │
 │             │             │             │             │             │       │
 └─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴───────┘
 ```
@@ -28,12 +28,12 @@ The PCP Protocol uses a periodic table-inspired brand system where each sub-bran
 
 | Symbol | Brand | Color | Hex | Purpose | Folder |
 |:------:|:------|:------|:----|:--------|:-------|
-| **P** | PCP Protocol | Preservation Gold | `#C9A86C` | Core protocol | [pcp-protocol/](./pcp-protocol/) |
-| **Fu** | PCP Fun | Neon Magenta | `#FF00FF` | Playground, hook | [pcp-fun/](./pcp-fun/) |
-| **H** | PCP Human | Verification Blue | `#3B82F6` | Human verification | [pcph/](./pcph/) |
-| **Fn** | PCP Fund | Vault Green | `#4A9B7F` | Treasury, funding | [pcp-fund/](./pcp-fund/) |
-| **Lx** | PCP Labs | Catalyst Purple | `#8B6BB5` | R&D, experimental | [pcp-labs/](./pcp-labs/) |
-| **D** | PCPD | Stream Blue | `#5B8DBE` | Data layer | [pcpd/](./pcpd/) |
+| **P** | Idiomark Protocol | Preservation Gold | `#C9A86C` | Core protocol | [idiomark-protocol/](./idiomark-protocol/) |
+| **Fu** | Idiomark Fun | Neon Magenta | `#FF00FF` | Playground, hook | [idiomark-fun/](./idiomark-fun/) |
+| **H** | Idiomark Human | Verification Blue | `#3B82F6` | Human verification | [idiomarkh/](./idiomarkh/) |
+| **Fn** | Idiomark Fund | Vault Green | `#4A9B7F` | Treasury, funding | [idiomark-fund/](./idiomark-fund/) |
+| **Lx** | Idiomark Labs | Catalyst Purple | `#8B6BB5` | R&D, experimental | [idiomark-labs/](./idiomark-labs/) |
+| **D** | Idiomarkd | Stream Blue | `#5B8DBE` | Data layer | [idiomarkd/](./idiomarkd/) |
 | **Ex** | Elements | Terminal Green | `#00FF41` | Protocol extensions | [elements/](./elements/) |
 | **M** | MCL | Silicon Silver | `#B8BFC6` | Machine learning | [mcl/](./mcl/) |
 
@@ -55,7 +55,7 @@ Every element shares:
 | Font | Role | Example |
 |:-----|:-----|:--------|
 | Crimson Pro | Monograms, display | `P`, `Fn`, `Lx` |
-| Instrument Sans | UI text, labels | `PCP PROTOCOL` |
+| Instrument Sans | UI text, labels | `IDIOMARK PROTOCOL` |
 | IBM Plex Mono | Metadata, code | `DIGITAL ARCHEOLOGY` |
 
 ---
@@ -68,7 +68,7 @@ brand/
 ├── ECOSYSTEM.md                 (full system spec)
 ├── GUIDELINES.md                (main brand guidelines)
 │
-├── pcp-protocol/                (core brand)
+├── idiomark-protocol/                (core brand)
 │   ├── README.md
 │   ├── logos/
 │   │   ├── logo-primary.svg
@@ -76,10 +76,10 @@ brand/
 │   │   └── wordmark-horizontal.svg
 │   └── colors.md
 │
-├── pcp-fun/                     (playground/hook)
+├── idiomark-fun/                     (playground/hook)
 │   └── ... (same structure)
 │
-├── pcp-fund/                    (treasury)
+├── idiomark-fund/                    (treasury)
 │   ├── README.md
 │   ├── logos/
 │   │   ├── logo-primary.svg
@@ -87,10 +87,10 @@ brand/
 │   │   └── wordmark-horizontal.svg
 │   └── colors.md
 │
-├── pcp-labs/                    (experimental)
+├── idiomark-labs/                    (experimental)
 │   └── ... (same structure)
 │
-├── pcpd/                        (data layer)
+├── idiomarkd/                        (data layer)
 │   └── ... (same structure)
 │
 ├── elements/                    (extensions)
@@ -121,7 +121,7 @@ To add a new sub-brand:
 | Verification | 210° (blue) | Human |
 | Financial | 140-160° (green) | Fund |
 | Experimental | 260-280° (purple) | Labs |
-| Data/Infrastructure | 200-220° (blue) | PCPD |
+| Data/Infrastructure | 200-220° (blue) | Idiomarkd |
 | Developer | 120° (terminal green) | Elements |
 | Machine Learning | 0° (metallic silver) | MCL |
 | Core/Foundation | 40-50° (gold) | Protocol |
@@ -130,7 +130,7 @@ To add a new sub-brand:
 
 ## Unified Element Logo
 
-The unified Element logo combines all elements into a single mark representing the entire PCP Protocol ecosystem.
+The unified Element logo combines all elements into a single mark representing the entire Idiomark Protocol ecosystem.
 
 ### Files
 
@@ -184,13 +184,13 @@ import { ElementLogo } from '@/components/element-logo'
 ## Contact
 
 For brand questions or new element requests:
-- Open an issue in the PCP Protocol repository
+- Open an issue in the Idiomark Protocol repository
 - Tag with `brand` label
 
 ---
 
 [ ARCHIVE METADATA ]
-**Protocol**: PCP Brand Ecosystem
+**Protocol**: Idiomark Brand Ecosystem
 **Version**: 1.0
 **Created**: FEB 2026
 **Status**: ACTIVE

@@ -1,0 +1,37 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Idiomark Labs - Rx Style Option 3: L + Prescription Cross -->
+
+  <!-- Background: Void Black -->
+  <rect width="100" height="100" fill="#110C14"/>
+
+  <!-- Prescription label stripes -->
+  <defs>
+    <pattern id="labelStripes" x="0" y="0" width="100" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="4" x2="100" y2="4" stroke="#8B6BB5" stroke-width="0.5" stroke-opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="100" height="100" fill="url(#labelStripes)"/>
+
+  <!-- Border frame -->
+  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#8B6BB5" stroke-width="2"/>
+
+  <!-- L with cross through it - Rx style -->
+  <g transform="translate(50, 58)">
+    <!-- L -->
+    <text x="-15" y="0" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="48" font-weight="400" fill="#8B6BB5">L</text>
+    <!-- Diagonal cross (Rx style) -->
+    <line x1="2" y1="-20" x2="22" y2="8" stroke="#8B6BB5" stroke-width="4" stroke-linecap="round"/>
+    <!-- Small x -->
+    <text x="26" y="4" text-anchor="middle" font-family="'Times New Roman', Times, serif" font-size="28" font-style="italic" fill="#8B6BB5">x</text>
+  </g>
+
+  <!-- Corner accents -->
+  <path d="M2 15V2H15" fill="none" stroke="#8B6BB5" stroke-width="3"/>
+  <path d="M85 2H98V15" fill="none" stroke="#8B6BB5" stroke-width="3"/>
+
+  <!-- Element number -->
+  <text x="8" y="18" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#8B6BB5" fill-opacity="0.7">4</text>
+
+  <!-- Weight indicator -->
+  <text x="92" y="88" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#8B6BB5" fill-opacity="0.5">PCP</text>
+</svg>

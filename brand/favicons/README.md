@@ -9,17 +9,17 @@ Periodic Elements of Protocol favicon collection. Each favicon is a 32x32 SVG re
 | 1 | P | Protocol | `favicon-01-P.svg` | #C9A86C (Gold) | ✅ |
 | 2 | H | Human | `favicon-02-H.svg` | #3B82F6 (Blue) | ❌ |
 | 3 | Fn | Fund | `favicon-03-Fn.svg` | #4A9B7F (Green) | ❌ |
-| 5 | D | PCPD | `favicon-05-D.svg` | #5B8DBE (Steel Blue) | ❌ |
+| 5 | D | Idiomarkd | `favicon-05-D.svg` | #5B8DBE (Steel Blue) | ❌ |
 | 7 | M | MCL | `favicon-07-M.svg` | #B8BFC6 (Silver) | ❌ |
 | 8 | Gm | Gaming | `favicon-08-Gm.svg` | #00D4FF (Cyan) | ❌ |
-| 9 | V | PCPV | `favicon-09-V.svg` | #FF8C00 (Orange) | ❌ |
-| 10 | Ff | PCPF | `favicon-10-Ff.svg` | #7B8794 (Gray) | ❌ |
+| 9 | V | Idiomarkv | `favicon-09-V.svg` | #FF8C00 (Orange) | ❌ |
+| 10 | Ff | Idiomarkf | `favicon-10-Ff.svg` | #7B8794 (Gray) | ❌ |
 | 11 | L | Life | `favicon-11-L.svg` | #4A4A4A (Dark Gray) | ❌ |
 | 12 | Fu | Fun | `favicon-12-Fu.svg` | #FF00FF (Magenta) | ✅ |
 
 ## Master Favicon
 
-- `favicon-master.svg` - The main PCP Protocol favicon (P element)
+- `favicon-master.svg` - The main Idiomark Protocol favicon (P element)
 
 ## Usage
 
@@ -56,6 +56,6 @@ Each favicon follows the PEP design language:
 - **Fu (Fun)**: Top-left + bottom-right (diagonal)
 - **M (MCL)**: Chip pins on left/right edges
 - **Gm (Gaming)**: Diamond shapes top/bottom
-- **V (PCPV)**: All four corners
-- **Ff (PCPF)**: Document tab top-right
+- **V (Idiomarkv)**: All four corners
+- **Ff (Idiomarkf)**: Document tab top-right
 - **L (Life)**: All four corners (dimmed)

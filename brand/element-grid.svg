@@ -3,7 +3,7 @@
   <rect width="900" height="400" fill="#0A0C0F"/>
 
   <!-- Title -->
-  <text x="450" y="35" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="24" fill="#E8E4DC" letter-spacing="0.1em">PCP PROTOCOL ECOSYSTEM</text>
+  <text x="450" y="35" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="24" fill="#E8E4DC" letter-spacing="0.1em">IDIOMARK PROTOCOL ECOSYSTEM</text>
   <text x="450" y="55" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#6A6560" letter-spacing="0.3em">PERIODIC IDENTITY SYSTEM • 8 ELEMENTS</text>
 
   <!-- Row 1: P, Fu, H, Fn, Lx -->
@@ -106,7 +106,7 @@
     <text x="50" y="68" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-weight="400" font-size="60" fill="#5B8DBE">D</text>
     <path d="M2 15V2H15" fill="none" stroke="#5B8DBE" stroke-width="3"/>
     <path d="M85 2H98V15" fill="none" stroke="#5B8DBE" stroke-width="3"/>
-    <text x="50" y="90" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-size="10" fill="#5B8DBE">PCPD</text>
+    <text x="50" y="90" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-size="10" fill="#5B8DBE">Idiomarkd</text>
   </g>
 
   <!-- Element Ep (PEPs) - Terminal Green -->
