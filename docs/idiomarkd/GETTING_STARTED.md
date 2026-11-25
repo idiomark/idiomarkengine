@@ -31,7 +31,7 @@ IdiomarkD solves these by providing **machine-readable behavioral profiles** tha
    pnpm dev
    ```
 
-2. Visit [http://localhost:3000/playground/idiomarkd](http://localhost:3000/playground/idiomarkd)
+2. Visit [http://localhost:3000/idiomarkd](http://localhost:3000/idiomarkd)
 
 3. Paste code samples and click "Analyze"
 

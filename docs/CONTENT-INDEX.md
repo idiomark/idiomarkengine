@@ -49,14 +49,6 @@
 | Idiomark over Tor | `docs/research/idiomark-over-tor.*` | Research |
 | Competitive Analysis | `docs-internal/competitive-positioning-deck.md` | Analysis |
 
-### 📐 Diagrams & Architecture
-
-| Type | Location |
-|------|----------|
-| Architecture Diagrams | `docs/diagrams/ARCHITECTURE_DIAGRAMS.md` |
-| Data Models | `docs/diagrams/DATA_MODELS.md` |
-| Service Architecture | `docs/diagrams/SERVICE_ARCHITECTURE.md` |
-
 ### 🏗️ Technical Documentation
 
 | Area | Location | Files |

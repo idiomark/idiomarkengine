@@ -87,7 +87,7 @@ curl -X POST http://localhost:4000/api/v1/analyze \
    cd packages/idiomarkd-api && pnpm dev
    ```
 
-2. Visit [http://localhost:3000/playground/idiomarkd](http://localhost:3000/playground/idiomarkd)
+2. Visit [http://localhost:3000/idiomarkd](http://localhost:3000/idiomarkd)
 
 3. Test cases:
    - [ ] Empty input shows validation error

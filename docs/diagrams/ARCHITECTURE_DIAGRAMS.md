@@ -17,7 +17,6 @@ graph TB
 
         subgraph Packages["packages/"]
             Core["@idiomark/core"]
-            API["@idiomark/api"]
             SDK["@idiomark/sdk"]
             Crystals["@idiomark/crystals"]
 
@@ -213,66 +212,7 @@ graph TB
 
 ---
 
-## 4. API Architecture
-
-```mermaid
-graph TB
-    subgraph API["@idiomark/api/src/"]
-        Index["index.ts (Fastify Server)"]
-
-        subgraph Routes["Routes/"]
-            Auth["auth.routes.ts"]
-            Profile["profile.routes.ts"]
-            Encrypted["profile-encrypted.routes.ts"]
-            Posts["posts.routes.ts"]
-            Threads["threads.routes.ts"]
-            MFA["mfa.routes.ts"]
-            Crystals["crystals/"]
-        end
-
-        subgraph Services["Services/"]
-            AuthService["auth/"]
-            ProfileSvc["profile/"]
-            Encryption["encryption/"]
-            CrystalSvc["crystals/"]
-        end
-
-        subgraph Middleware["Middleware/"]
-            AuthMW["auth/"]
-            RateLimit["rate-limit/"]
-            Validator["validator/"]
-        end
-
-        subgraph DB["Database Layer"]
-            PG["PostgreSQL"]
-            Redis["Redis Cache"]
-            Lib["lib/"]
-        end
-    end
-
-    Index --> Routes
-    Routes --> Middleware
-    Routes --> Services
-    Services --> DB
-
-    subgraph External["External Dependencies"]
-        Fastify["@fastify/*"]
-        JWT["jose"]
-        Crypto["@noble/*"]
-        Crystals["@idiomark/crystals"]
-    end
-
-    Services --> Crystals
-    Routes --> External
-
-    style API fill:#e8eaf6
-    style Routes fill:#c5cae9
-    style Services fill:#9fa8da
-```
-
----
-
-## 5. Crystals Economic Layer
+## 4. Crystals Economic Layer
 
 ```mermaid
 graph TB
@@ -323,7 +263,7 @@ graph TB
 
 ---
 
-## 6. SDK Architecture
+## 5. SDK Architecture
 
 ```mermaid
 graph TB
@@ -357,7 +297,6 @@ graph TB
 
     subgraph Dependencies["Dependencies"]
         Core["@idiomark/core"]
-        API["@idiomark/api"]
     end
 
     Client --> Dependencies
@@ -369,7 +308,7 @@ graph TB
 
 ---
 
-## 7. Adapters System
+## 6. Adapters System
 
 ```mermaid
 graph LR
@@ -439,7 +378,7 @@ graph LR
 
 ---
 
-## 8. Data Flow Diagram
+## 7. Data Flow Diagram
 
 ```mermaid
 sequenceDiagram
@@ -447,7 +386,6 @@ sequenceDiagram
     participant Web as Web App
     participant SDK as @idiomark/sdk
     participant Core as @idiomark/core
-    participant API as @idiomark/api
     participant DB as Database
     participant Crystal as @idiomark/crystals
 
@@ -459,10 +397,6 @@ sequenceDiagram
     SDK->>Core: Analyzer.analyze()
     Core-->>SDK: Idiomark Profile
 
-    Web->>API: POST /profile
-    API->>DB: Store encrypted profile
-    DB-->>API: Profile ID
-
     User->>Web: Generate personality
     Web->>Core: Generator.generate()
     Core-->>Web: Personality block
@@ -472,13 +406,11 @@ sequenceDiagram
     Crystal->>Crystal: Calculate crystals
     Crystal-->>Web: Balance updated
 
-    Web->>API: Sync crystals
-    API->>DB: Update ledger
 ```
 
 ---
 
-## 9. Component Dependency Graph
+## 8. Component Dependency Graph
 
 ```mermaid
 graph TB
@@ -489,7 +421,6 @@ graph TB
 
     subgraph Platform["Platform Layer"]
         SDK["@idiomark/sdk"]
-        API["@idiomark/api"]
         Storage["@idiomark/storage"]
         Sync["@idiomark/sync"]
         Identity["@idiomark/identity"]
@@ -530,7 +461,7 @@ graph TB
 
 ---
 
-## 10. Authentication & Session Flow
+## 9. Authentication & Session Flow
 
 ```mermaid
 sequenceDiagram
@@ -538,7 +469,6 @@ sequenceDiagram
     participant Web as web/app
     participant AuthLib as web/lib/auth-session.ts
     participant NextAuth as next-auth
-    participant API as @idiomark/api
 
     Browser->>Web: Visit /login
     Web->>AuthLib: getAuthSession()
@@ -551,9 +481,6 @@ sequenceDiagram
     Browser-->>NextAuth: OAuth callback
     NextAuth->>Web: Create session
 
-    Web->>API: POST /auth/verify
-    API-->>Web: JWT token
-
     Web->>AuthLib: setSession(token)
     AuthLib-->>Browser: Store cookies
 
@@ -564,7 +491,7 @@ sequenceDiagram
 
 ---
 
-## 11. Personality Cabinet System
+## 10. Personality Cabinet System
 
 ```mermaid
 mindmap
@@ -596,7 +523,7 @@ mindmap
 
 ---
 
-## 12. File System Map
+## 11. File System Map
 
 ```mermaid
 graph TB

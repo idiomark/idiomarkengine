@@ -221,4 +221,3 @@ if (!result.valid) {
 
 - [API Reference](./API_REFERENCE.md) - Full API documentation
 - [Testing Guide](./TESTING.md) - How to test IdiomarkG integrations
-- [PEP-4 Specification](../../peps-site/peps/pep-0004.md) - Protocol specification
