@@ -77,7 +77,7 @@ PCP provides the reference layer for entity metadata across all systems.
 **Contact:** [Your Name] — Founder, PCP Protocol
 **Email:** founder@pcpprotocol.com
 **Web:** https://pcpprotocol.com
-**GitHub:** https://github.com/pcp-protocol
+**GitHub:** https://github.com/idiomark
 
 ---
 

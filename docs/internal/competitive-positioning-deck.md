@@ -71,14 +71,14 @@
 │     Analyze your digital footprint (GitHub, Twitter, etc.)          │
 │     ↓                                                                  │
 │  2. PROFILE                                                           │
-│     Generate .pcp file with your personality:                        │
+│     Generate .idiomark file with your personality:                   │
 │     • Voice (humor, formality, sarcasm)                             │
 │     • Patterns (writing style, emoji use)                            │
 │     • Expertise (domains with confidence scores)                     │
 │     • Values (beliefs with sentiment)                                │
 │     ↓                                                                  │
 │  3. CONSUME                                                          │
-│     AI systems use your .pcp file to respond in YOUR voice          │
+│     AI systems use your .idiomark file to respond in YOUR voice     │
 │                                                                      │
 │  THE RESULT:                                                        │
 │  AI that sounds like you, writes like you, thinks like you          │
@@ -234,7 +234,7 @@
 │  • Zero-knowledge proofs (prove without revealing)                    │
 │  • Selective disclosure (share only what's needed)                    │
 │  • Tor support (anonymous routing)                                   │
-│  • User-controlled .pcp files (you own your data)                     │
+│  • User-controlled .idiomark files (you own your data)                │
 │                                                                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -326,12 +326,12 @@
 |---------|-----|-------------|
 | **No hardware** | ✅ Software-only | Worldcoin (Orb), Aadhaar (scanners) |
 | **No blockchain dependency** | ✅ Optional | Sovrin, Gitcoin, BrightID |
-| **Changeable data** | ✅ Update .pcp anytime | Biometrics (permanent) |
+| **Changeable data** | ✅ Update .idiomark anytime | Biometrics (permanent) |
 | **Transparent** | ✅ Open source | Sesame (black box) |
 | **Privacy-first** | ✅ ZK proofs + Tor | Most systems |
 | **AI-native** | ✅ Built for LLMs | None |
 | **Cross-platform** | ✅ 50+ adapters | Most limited |
-| **User-controlled** | ✅ You own your .pcp | Government/corporate |
+| **User-controlled** | ✅ You own your .idiomark | Government/corporate |
 
 ---
 
@@ -387,7 +387,7 @@
 │  BUILT FOR COMPLIANCE:                                              │
 │  • GDPR-compliant by design                                          │
 │  • Data minimization (only collect what's needed)                    │
-│  • Right to be forgotten (delete .pcp files)                          │
+│  • Right to be forgotten (delete .idiomark files)                     │
 │  • Explicit consent (per-claim, per-requester)                       │
 │  • User control (you own your data)                                  │
 │                                                                      │
@@ -450,7 +450,7 @@
 ### Let's Talk
 
 - **Website:** [Coming soon]
-- **GitHub:** github.com/anthropics/pcp-protocol
+- **GitHub:** github.com/idiomark/idiomarkengine
 - **Discord:** [Community link]
 - **Email:** [Contact information]
 

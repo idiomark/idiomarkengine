@@ -307,7 +307,7 @@ You verify once → You hold portable claims → Use anywhere
 **[Your Name]** — Founder
 **Email:** founder@pcpprotocol.com
 **Web:** https://pcpprotocol.com
-**GitHub:** https://github.com/pcp-protocol
+**GitHub:** https://github.com/idiomark
 
 ### PCP Protocol
 *Your digital identity, owned by you. Verifiable everywhere.*

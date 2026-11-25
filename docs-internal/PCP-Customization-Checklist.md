@@ -24,7 +24,7 @@
 - [ ] **Date Founded:** _________________________________________________
 - [ ] **Headquarters:** _________________________________________________
 - [ ] **Website:** https://pcpprotocol.com (or confirm: _____________)
-- [ ] **GitHub:** https://github.com/pcp-protocol (or confirm: _________)
+- [ ] **GitHub:** https://github.com/idiomark (or confirm: _________)
 - [ ] **Blog:** _____________________________________________________
 
 ---
