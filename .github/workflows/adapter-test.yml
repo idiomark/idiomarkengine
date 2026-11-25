@@ -121,13 +121,22 @@ jobs:
         run: pnpm --filter @idiomark/adapter-${{ matrix.adapter }} run build
 
       - name: Test adapter
-        run: pnpm --filter @idiomark/adapter-${{ matrix.adapter }} exec vitest run --passWithNoTests
+        run: |
+          TESTS=$(find packages/adapters/${{ matrix.adapter }} \( -name '*.test.ts' -o -name '*.spec.ts' \) | wc -l)
+          if [ "$TESTS" -eq 0 ]; then
+            echo "No test files in this adapter — nothing to run."
+          else
+            # --root pins vitest to the adapter dir; without it vitest climbs
+            # to the repo-root vitest.config.ts and runs the whole workspace
+            # suite inside every adapter job.
+            pnpm exec vitest run --root packages/adapters/${{ matrix.adapter }} --passWithNoTests
+          fi
 
       - name: Test coverage (informational)
         run: |
           TESTS=$(find packages/adapters/${{ matrix.adapter }} \( -name '*.test.ts' -o -name '*.spec.ts' \) | wc -l)
           if [ "$TESTS" -gt 0 ]; then
-            pnpm --filter @idiomark/adapter-${{ matrix.adapter }} exec vitest run --coverage || true
+            pnpm exec vitest run --root packages/adapters/${{ matrix.adapter }} --coverage || true
           else
             echo "No test files in this adapter — coverage 0%."
             echo "Coverage is informational only; the 80% gate returns once real tests land."
