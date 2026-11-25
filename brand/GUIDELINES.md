@@ -1,10 +1,10 @@
-# PCP Protocol: Brand Identity Guidelines
+# Idiomark Protocol: Brand Identity Guidelines
 
 ## [ DIGITAL ARCHEOLOGY ] - V1.0 STABLE
 
 ### 1. Brand Philosophy
 
-The PCP Protocol is not just a technical standard; it is a **digital preservaton initiative**. The brand should evoke the feeling of a world-class archive or museum, where digital identities are treated as archaeological specimens to be preserved for eternity.
+The Idiomark Protocol is not just a technical standard; it is a **digital preservaton initiative**. The brand should evoke the feeling of a world-class archive or museum, where digital identities are treated as archaeological specimens to be preserved for eternity.
 
 **Key Adjectives**: Archival, Brutalist, Premium, Digital-Parchment, Permanent, Sovereign.
 
@@ -52,7 +52,7 @@ A clear hierarchy between narrative, data, and metadata.
 
 ### 5. Logo Usage
 
-The PCP logo consists of the **Preservation Monogram** (the square "P") and the **DNA Pattern** backdrop.
+The Idiomark logo consists of the **Preservation Monogram** (the square "P") and the **DNA Pattern** backdrop.
 
 - **Min-Width**: 32px.
 - **Clearance**: Equal to 25% of the logo width on all sides.
@@ -62,7 +62,7 @@ The PCP logo consists of the **Preservation Monogram** (the square "P") and the 
 
 ### [ ARCHIVE METADATA ]
 
-**Protocol**: PCP Characterization
+**Protocol**: Idiomark Characterization
 **ID**: BRAND-SPEC-001
 **Created**: FEB 2026
 **Status**: ACTIVE

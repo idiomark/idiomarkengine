@@ -83,5 +83,5 @@ Background pattern shows PCB-style circuit routing for:
 ---
 
 ## Related Brands
-- **Parent**: PCP Protocol (`#C9A86C` gold)
-- **Data**: PCPD (`#5B8DBE` blue)
+- **Parent**: Idiomark Protocol (`#C9A86C` gold)
+- **Data**: Idiomarkd (`#5B8DBE` blue)

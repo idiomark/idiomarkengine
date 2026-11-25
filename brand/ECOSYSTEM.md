@@ -1,10 +1,10 @@
-# PCP Protocol: Brand Ecosystem System
+# Idiomark Protocol: Brand Ecosystem System
 
 ## [ PERIODIC IDENTITY ] - V1.0 STABLE
 
 ### 1. Ecosystem Philosophy
 
-Just as the Periodic Table organizes elements by their properties, the PCP Ecosystem organizes sub-brands by their function. Each sub-brand receives:
+Just as the Periodic Table organizes elements by their properties, the Idiomark Ecosystem organizes sub-brands by their function. Each sub-brand receives:
 
 - A unique **element symbol** (1-2 letter monogram)
 - A distinct **color scheme** tied to its purpose
@@ -18,19 +18,19 @@ This creates instant visual recognition while allowing functional differentiatio
 
 | Symbol | Sub-Brand | Purpose | Primary Color | Secondary |
 |:------:|:----------|:--------|:--------------|:----------|
-| **P** | PCP Protocol | Core protocol | Preservation Gold `#C9A86C` | Archival Black `#0A0C0F` |
-| **Fu** | PCP Fun | Playground/hook | Neon Magenta `#FF00FF` | Chaos Void `#12121C` |
-| **H** | PCP Human | Human verification | Verification Blue `#3B82F6` | Passport Black `#0A0E14` |
-| **Fn** | PCP Fund | Funding/treasury | Vault Green `#4A9B7F` | Ledger Black `#0D1210` |
-| **Lx** | PCP Labs | R&D/experimental | Catalyst Purple `#8B6BB5` | Void Black `#110C14` |
-| **D** | PCPD | Developer API / Tools | Terminal Green `#00FF41` | Terminal Black `#0D1117` |
+| **P** | Idiomark Protocol | Core protocol | Preservation Gold `#C9A86C` | Archival Black `#0A0C0F` |
+| **Fu** | Idiomark Fun | Playground/hook | Neon Magenta `#FF00FF` | Chaos Void `#12121C` |
+| **H** | Idiomark Human | Human verification | Verification Blue `#3B82F6` | Passport Black `#0A0E14` |
+| **Fn** | Idiomark Fund | Funding/treasury | Vault Green `#4A9B7F` | Ledger Black `#0D1210` |
+| **Lx** | Idiomark Labs | R&D/experimental | Catalyst Purple `#8B6BB5` | Void Black `#110C14` |
+| **D** | Idiomarkd | Developer API / Tools | Terminal Green `#00FF41` | Terminal Black `#0D1117` |
 | **Ep** | PEPs | Developer proposals | Silver `#B8BFC6` | Slate Black `#12151A` |
 | **M** | MCL | Machine learning | Silicon Silver `#B8BFC6` | Chip Black `#1A1D21` |
-| **Gg** | PCPG | Gaming profiles | Gaming Purple `#8B5CF6` | Gaming Dark `#0F0A14` |
-| **V** | PCPV | Voting/governance | Action Orange `#FF8C00` | Ember Black `#0F0A05` |
-| **Ff** | PCPF | Forms/sign-up | Pure White `#FFFFFF` | Near Black `#080808` |
-| **S** | PCPS | Store/commerce | Coral `#FF6B6B` | Warm Black `#140A0A` |
-| **L** | PCPL | Life/lifestyle | Dark Gray `#4A4A4A` | Near Black `#080808` |
+| **Gg** | Idiomarkg | Gaming profiles | Gaming Purple `#8B5CF6` | Gaming Dark `#0F0A14` |
+| **V** | Idiomarkv | Voting/governance | Action Orange `#FF8C00` | Ember Black `#0F0A05` |
+| **Ff** | Idiomarkf | Forms/sign-up | Pure White `#FFFFFF` | Near Black `#080808` |
+| **S** | Idiomarks | Store/commerce | Coral `#FF6B6B` | Warm Black `#140A0A` |
+| **L** | Idiomarkl | Life/lifestyle | Dark Gray `#4A4A4A` | Near Black `#080808` |
 
 ---
 
@@ -124,7 +124,7 @@ Each sub-brand has a dedicated folder:
 brand/
 ├── ECOSYSTEM.md              (this file)
 ├── GUIDELINES.md             (main brand guidelines)
-├── pcp-protocol/             (main brand)
+├── idiomark-protocol/             (main brand)
 │   ├── README.md
 │   ├── colors.md
 │   ├── logos/
@@ -140,11 +140,11 @@ brand/
 │   │       └── logo-32.png
 │   └── assets/
 │       └── patterns/
-├── pcp-fund/
+├── idiomark-fund/
 │   └── ... (same structure)
-├── pcp-labs/
+├── idiomark-labs/
 │   └── ...
-├── pcpd/
+├── idiomarkd/
 │   └── ...
 ├── peps/
 │   └── ...
@@ -185,7 +185,7 @@ brand/
 
 ### [ ARCHIVE METADATA ]
 
-**Protocol**: PCP Brand Ecosystem
+**Protocol**: Idiomark Brand Ecosystem
 **ID**: ECOSYSTEM-SPEC-001
 **Created**: FEB 2026
 **Status**: ACTIVE
