@@ -21,7 +21,7 @@
 
   <!-- Text Part -->
   <g transform="translate(120, 0)">
-    <text x="0" y="45" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="32" fill="#E5E7EB" letter-spacing="0.02em">PCP PEPs</text>
+    <text x="0" y="45" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="32" fill="#E5E7EB" letter-spacing="0.02em">IDIOMARK PEPs</text>
     <text x="0" y="75" font-family="'JetBrains Mono', monospace" font-weight="400" font-size="12" fill="#6B7280" letter-spacing="0.2em">// DEVELOPER PROPOSALS</text>
     <!-- Code-style decoration -->
     <rect x="0" y="85" width="300" height="1" fill="#374151"/>

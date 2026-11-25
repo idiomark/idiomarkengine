@@ -17,7 +17,7 @@
 
   <!-- Text Part -->
   <g transform="translate(120, 0)">
-    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em">PCP HUMAN</text>
+    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em" textLength="320" lengthAdjust="spacingAndGlyphs">IDIOMARK HUMAN</text>
     <text x="0" y="75" font-family="'IBM Plex Mono', monospace" font-weight="400" font-size="12" fill="#3B82F6" letter-spacing="0.3em">VERIFICATION • V1.0</text>
     <rect x="0" y="85" width="280" height="1" fill="#2A5A8C"/>
     <rect x="0" y="88" width="40" height="4" fill="#3B82F6"/>
