@@ -42,7 +42,7 @@
     "zod": "^3.22.4",
     "uuid": "^9.0.1",
     "diff": "^5.2.0",
-    "isomorphic-git": "^0.0.15"
+    "isomorphic-git": "^1.38.6"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
