@@ -74,3 +74,12 @@
 fb550cba36e07b928b495a69784cd02dd07abe41:web/public/docs/papers/DIU-CSO-Ephemeral-Personnel-Verification.md:generic-api-key:197
 fb550cba36e07b928b495a69784cd02dd07abe41:web/public/docs/papers/Zero-Knowledge-Personnel-Verification-Defense.md:generic-api-key:279
 fb550cba36e07b928b495a69784cd02dd07abe41:web/public/docs/papers/Zero-Knowledge-Personnel-Verification-Defense.md:generic-api-key:333
+
+# VERIFIED-DEAD 2026-11-25 (Jordan ruling b): dev-era auth tokens, signing secret was
+# JWT_SECRET runtime-injected from UNTRACKED api/.env (never committed, git ls-files empty),
+# dev server dead since Feb-2026, auth stack archived to archive/2026-11-strategy-b-carve.
+21272bef6cb680747a4448c96c9ad67a24d7f914:.claude/settings.local.json:jwt:47
+21272bef6cb680747a4448c96c9ad67a24d7f914:.claude/settings.local.json:jwt:58
+21272bef6cb680747a4448c96c9ad67a24d7f914:.claude/settings.local.json:jwt:65
+21272bef6cb680747a4448c96c9ad67a24d7f914:.claude/settings.local.json:jwt:67
+21272bef6cb680747a4448c96c9ad67a24d7f914:.claude/settings.local.json:jwt:83
