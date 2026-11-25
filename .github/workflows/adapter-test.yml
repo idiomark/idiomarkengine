@@ -100,8 +100,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build core
-        run: pnpm build --filter @idiomark/core
+      # @idiomark/core is consumed as a published npm dependency here
+      # (not a workspace package), so there is nothing to build in-repo.
 
       - name: Type check adapter
         run: pnpm typecheck --filter @idiomark/adapter-${{ matrix.adapter }}
