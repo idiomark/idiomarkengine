@@ -47,8 +47,8 @@
     <line x1="-18" y1="2" x2="-12" y2="2" stroke="#8B6BB5" stroke-width="1" stroke-opacity="0.4"/>
     <line x1="-18" y1="12" x2="-12" y2="12" stroke="#8B6BB5" stroke-width="1" stroke-opacity="0.4"/>
 
-    <!-- PCP on beaker -->
-    <text x="0" y="-12" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="16" font-weight="bold" fill="#8B6BB5" fill-opacity="0.9">PCP</text>
+    <!-- IDIOMARK on beaker -->
+    <text x="0" y="-12" text-anchor="middle" font-family="'Crimson Pro', Georgia, serif" font-size="10" font-weight="bold" fill="#8B6BB5" fill-opacity="0.9" textLength="40" lengthAdjust="spacingAndGlyphs">IDIOMARK</text>
 
     <!-- Bubbles in liquid -->
     <circle cx="-6" cy="18" r="1.5" fill="#8B6BB5" fill-opacity="0.5"/>

@@ -17,7 +17,7 @@
 
   <!-- Text Part -->
   <g transform="translate(120, 0)">
-    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em">PCP FUND</text>
+    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em">IDIOMARK FUND</text>
     <text x="0" y="75" font-family="'IBM Plex Mono', monospace" font-weight="400" font-size="12" fill="#4A9B7F" letter-spacing="0.3em">TREASURY • V1.0</text>
     <!-- Metadata decoration -->
     <rect x="0" y="85" width="250" height="1" fill="#2D4A3E"/>

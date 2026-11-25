@@ -11,7 +11,7 @@
 
   <!-- Text Part -->
   <g transform="translate(120, 0)">
-    <text x="0" y="45" font-family="Syne, sans-serif" font-weight="700" font-size="36" fill="#E0E0E8" letter-spacing="0.02em">PCP FUN</text>
+    <text x="0" y="45" font-family="Syne, sans-serif" font-weight="700" font-size="36" fill="#E0E0E8" letter-spacing="0.02em">IDIOMARK FUN</text>
     <text x="0" y="75" font-family="JetBrains Mono, monospace" font-weight="400" font-size="12" fill="#FF00FF" letter-spacing="0.3em">INTERNET CHAOS • V1.0</text>
     <rect x="0" y="85" width="300" height="1" fill="#FF00FF" fill-opacity="0.3"/>
     <rect x="0" y="88" width="40" height="4" fill="#FF00FF"/>

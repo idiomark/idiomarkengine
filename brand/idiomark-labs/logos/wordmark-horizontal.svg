@@ -17,7 +17,7 @@
 
   <!-- Text Part -->
   <g transform="translate(120, 0)">
-    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em">PCP LABS</text>
+    <text x="0" y="45" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="36" fill="#E8E4DC" letter-spacing="0.05em">IDIOMARK LABS</text>
     <text x="0" y="75" font-family="'IBM Plex Mono', monospace" font-weight="400" font-size="12" fill="#8B6BB5" letter-spacing="0.3em">EXPERIMENTAL • V1.0</text>
     <!-- Metadata decoration -->
     <rect x="0" y="85" width="280" height="1" fill="#5A4A6E"/>
