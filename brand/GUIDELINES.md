@@ -1,5 +1,7 @@
 # Idiomark Protocol: Brand Identity Guidelines
 
+> **Drift note (2026-11-25, open decision):** This directory's "Digital Archeology" spec (Preservation Gold / Archival Black, Crimson Pro) does not match the shipped idiomark.org site brand (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono), and neither matches the dark cyan/blue "Digital Archeology" palette in `packages/mobile-sdk-ios/DesignSystem/IdiomarkTheme.swift`. Three visual identities currently coexist in the repo. Reconciling them is an open decision — no code has been changed.
+
 ## [ DIGITAL ARCHEOLOGY ] - V1.0 STABLE
 
 ### 1. Brand Philosophy

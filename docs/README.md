@@ -55,6 +55,8 @@ docs/
 
 ### 1. Crystal Protocol (Economic Layer)
 
+> **Measured status (2026-11-25):** the crystals package (`packages/crystals`) has real, tested code (96/96 tests), but there is no serving layer — no API persists crystal balances — and the web `/crystals` pages run on mock data. The "Phases 1-9 complete" claims in the plans below describe the planned implementation, not a deployed backend.
+
 The Crystal Protocol is a "Proof of Contribution" economic layer for the Idiomark ecosystem.
 
 | Document | Description | Status |

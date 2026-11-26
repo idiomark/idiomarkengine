@@ -170,6 +170,8 @@ REDDIT_CALLBACK_URL=http://localhost:3000/api/oauth/reddit/callback
 
 ## Design Philosophy
 
+> **Brand note:** the palette below is the in-app dashboard theme (dark, cyan/blue gradients). It does not match the shipped idiomark.org site brand (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono). Two visual identities currently coexist between the app and the public site; reconciling them is an open decision.
+
 ### Developer-First Aesthetic
 - Dark mode by default
 - Clean, minimal interface
@@ -219,4 +221,4 @@ When adding new features:
 
 ## License
 
-MIT License - see LICENSE file for details
+BUSL-1.1 — see the root [LICENSE](../LICENSE)

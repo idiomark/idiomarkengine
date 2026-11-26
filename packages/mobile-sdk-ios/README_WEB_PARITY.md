@@ -1,10 +1,14 @@
 # Idiomark iOS App - Web-to-Native Transition
 
-Complete iOS implementation matching the [Idiomark Web App](../../web/) with Digital Archeology design system.
+> **Status: CODE PRESENT, NEVER COMPILED, UNVERIFIED.** Everything marked "implemented" below means "Swift source exists in this repo." Nothing in this document has been built, run, or verified on a device or simulator. Do not treat any ✅ in the tables as working software.
+
+An intended iOS implementation matching the [Idiomark Web App](../../web/) with the Digital Archeology design system.
+
+> **Brand note:** the Digital Archeology palette used here (#050505 background, cyan/blue/amber, gradients) is not the shipped idiomark.org site brand (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono). Reconciling the two is an open decision.
 
 ## 📱 App Overview
 
-The iOS app brings the full Idiomark experience to iPhone with native performance and iOS-specific features.
+The intended iOS app brings the Idiomark experience to iPhone with native performance and iOS-specific features.
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -23,20 +27,22 @@ The iOS app brings the full Idiomark experience to iPhone with native performanc
 
 ## Features Implemented
 
-| Feature | Web | iOS | Status |
-|---------|-----|-----|--------|
-| **Extraction Wizard** | ✅ Multi-step | ✅ Native Wizard |
-| **Platform Selection** | ✅ Grid | ✅ LazyVGrid |
-| **OAuth Flows** | ✅ Web redirect | ✅ ASWebAuthenticationSession |
-| **Results Visualization** | ✅ Canvas | ✅ SwiftUI Shapes |
-| **Voice Radar Chart** | ✅ Canvas | ✅ Native drawing |
-| **Domain Bar Chart** | ✅ HTML/CSS | ✅ SwiftUI Animations |
-| **Values Word Cloud** | ✅ CSS | ✅ FlowLayout |
-| **Knowledge Graph** | ✅ Canvas | ✅ Native rendering |
-| **Widgets** | ❌ N/A | ✅ Home + Lock Screen |
-| **Live Activities** | ❌ N/A | ✅ Dynamic Island |
-| **App Clip** | ❌ N/A | ✅ Quick sharing |
-| **Viral Sharing** | ❌ N/A | ✅ Battles, QR codes |
+Every "implemented" entry below means Swift source exists at the path listed in the project structure. None of it compiles today (`Package.swift` references missing paths) and none of it has been verified.
+
+| Feature | Web | iOS source present | Verified |
+|---------|-----|--------------------|----------|
+| **Extraction Wizard** | ✅ Multi-step | ✅ `DesignSystem/ExtractionWizard.swift` | ❌ never compiled |
+| **Platform Selection** | ✅ Grid | ✅ LazyVGrid in wizard source | ❌ never compiled |
+| **OAuth Flows** | ✅ Web redirect | ✅ ASWebAuthenticationSession in wizard source | ❌ never compiled |
+| **Results Visualization** | ✅ Canvas | ✅ SwiftUI shapes in `DesignSystem/IdiomarkVisualizations.swift` | ❌ never compiled |
+| **Voice Radar Chart** | ✅ Canvas | ✅ Native drawing source | ❌ never compiled |
+| **Domain Bar Chart** | ✅ HTML/CSS | ✅ SwiftUI animation source | ❌ never compiled |
+| **Values Word Cloud** | ✅ CSS | ✅ FlowLayout source | ❌ never compiled |
+| **Knowledge Graph** | ✅ Canvas | ✅ Native rendering source | ❌ never compiled |
+| **Widgets** | ❌ N/A | ✅ `Extensions/Widget/IdiomarkWidget.swift` | ❌ never compiled |
+| **Live Activities** | ❌ N/A | ✅ `Extensions/LiveActivity/IdiomarkLiveActivity.swift` | ❌ never compiled |
+| **App Clip** | ❌ N/A | ✅ `Extensions/AppClip/IdiomarkAppClip.swift` | ❌ never compiled |
+| **Viral Sharing** | ❌ N/A | ✅ `Features/ViralSharing/` (battle, QR, card generator) | ❌ never compiled |
 
 ---
 
@@ -236,6 +242,8 @@ Font.system(size: 16, weight: .regular)
 
 ## Extensions
 
+The layouts below are the design intent expressed in the extension source files. They have never been rendered on a device.
+
 ### Widgets
 
 | Size | Content |
@@ -352,6 +360,8 @@ TabView
 
 ## Performance Targets
 
+Targets only. None of the "iOS Implementation" figures have been measured (the app has never run).
+
 | Metric | Target | iOS Implementation |
 |--------|--------|-------------------|
 | Launch Time | <2s | View code splitting |
@@ -380,6 +390,8 @@ TabView
 
 ## Build Configuration
 
+Actual `Package.swift` (abridged; note the `IdiomarkSDK` target declares `resources: [.process("Resources")]` but `Sources/Resources` does not exist, and the `.testTarget` points at a missing `Tests/` directory — both break the build):
+
 ```swift
 // Package.swift
 Package(
@@ -390,17 +402,17 @@ Package(
     ],
     products: [
         .library(name: "IdiomarkSDK", targets: ["IdiomarkSDK"]),
-        .app(name: "Idiomark App")
+        .executable(name: "IdiomarkApp", targets: ["IdiomarkApp"])
     ],
     targets: [
-        .target(
-            name: "IdiomarkSDK",
-            dependencies: []
-        ),
-        .target(
-            name: "IdiomarkApp",
-            dependencies: ["IdiomarkSDK"]
-        )
+        .target(name: "IdiomarkSDK", path: "Sources"),
+        .target(name: "DesignSystem", dependencies: ["IdiomarkSDK"], path: "DesignSystem"),
+        .target(name: "IdiomarkApp", dependencies: ["IdiomarkSDK", "DesignSystem"], path: "App"),
+        .target(name: "IdiomarkWidget", path: "Extensions/Widget"),
+        .target(name: "IdiomarkLiveActivity", path: "Extensions/LiveActivity"),
+        .target(name: "IdiomarkAppClip", path: "Extensions/AppClip"),
+        .target(name: "ViralSharing", path: "Features/ViralSharing"),
+        .testTarget(name: "IdiomarkSDKTests", path: "Tests") // path missing on disk
     ]
 )
 ```
@@ -427,7 +439,7 @@ Package(
 
 ## Web Parity
 
-The iOS app achieves feature parity with the web app plus native-only features:
+The iOS source is written to target feature parity with the web app plus native-only features. This has never been demonstrated:
 
 | Web Feature | iOS Implementation |
 |------------|-------------------|
@@ -442,6 +454,8 @@ The iOS app achieves feature parity with the web app plus native-only features:
 | Knowledge graph | `KnowledgeGraph` (native) |
 
 ### iOS-Only Features (Not on Web)
+
+All items below are unverified source, not shipped features:
 
 1. **Home Screen Widgets** - Quick personality access from home screen
 2. **Live Activities** - Dynamic Island personality indicator

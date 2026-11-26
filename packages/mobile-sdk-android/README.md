@@ -1,10 +1,14 @@
 # Idiomark SDK for Android
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-1.9-orange.svg)](https://kotlinlang.org)
-[![Android](https://img.shields.io/badge/API-21%2B-blue.svg)](https://android.com)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+> **Status: SDK SOURCE ONLY, NEVER COMPILED, UNVERIFIED.** This package is a pure Kotlin SDK (storage / sync / inference) — there is no app UI here. It has never been built on Gradle or run on a device. `build.gradle.kts` is not currently valid (dependency coordinates like `implementation("androidx.core.ktx")` lack versions/group IDs, and the plugins mix `com.android.library` with `kotlin("jvm")`), so the first build will require fixing the build file. Nothing is published to Maven Central or any other registry; the installation coordinates below are aspirational.
 
-The official Android SDK for the [Idiomark](https://github.com/idiomark/idiomarkengine) - Personality Characterization Protocol for AI personality representation.
+[![Kotlin](https://img.shields.io/badge/Kotlin-1.9-orange.svg)](https://kotlinlang.org)
+[![Android](https://img.shields.io/badge/API-26%2B-blue.svg)](https://android.com)
+[![License](https://img.shields.io/badge/license-BUSL%201.1-green.svg)](../../LICENSE)
+
+The Android SDK for the [Idiomark](https://github.com/idiomark/idiomarkengine) - Personality Characterization Protocol for AI personality representation.
+
+Note: `build.gradle.kts` sets `minSdk = 26`; the API-21 badge above is stale and the SDK has never been exercised on any API level.
 
 ## Features
 
@@ -17,15 +21,15 @@ The official Android SDK for the [Idiomark](https://github.com/idiomark/idiomark
 
 ## Requirements
 
-- Android API 21+ (Android 5.0 Lollipop)
+- Android API 26+ (per `build.gradle.kts` `minSdk`; unverified — never built)
 - Kotlin 1.9+
 - Gradle 8.0+
 
 ## Installation
 
-### Gradle
+Not possible yet — the SDK has never been published to any artifact repository. The Gradle/Maven coordinates below describe the intended API; today the only option is to vendor the source from `src/main/java/xyz/idiomark/sdk/` (after fixing `build.gradle.kts`).
 
-Add to your `build.gradle.kts` (module level):
+### Gradle (intended)
 
 ```kotlin
 dependencies {
@@ -33,15 +37,7 @@ dependencies {
 }
 ```
 
-Or `build.gradle`:
-
-```groovy
-dependencies {
-    implementation 'xyz.idiomark:sdk:1.0.0'
-}
-```
-
-### Maven
+### Maven (intended)
 
 ```xml
 <dependency>
@@ -363,7 +359,7 @@ Add to your `proguard-rules.pro`:
 
 ## Dependencies
 
-The SDK uses OkHttp for networking:
+Intended dependencies (not yet declared correctly in `build.gradle.kts`):
 
 ```kotlin
 implementation("com.squareup.okhttp3:okhttp:4.12.0")
@@ -372,9 +368,9 @@ implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
 ## Documentation
 
-Full API documentation is available at:
-- [API Reference](docs/API.md)
-- [Examples](docs/Examples.md)
+The referenced API docs do not exist yet:
+- `docs/API.md` — missing
+- `docs/Examples.md` — missing
 
 ## Contributing
 
@@ -382,10 +378,8 @@ Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+Repository is licensed under BUSL-1.1 — see the root [LICENSE](../../LICENSE). There is no LICENSE file inside this package.
 
 ## Support
 
-- GitHub Issues: [idiomark/android-sdk](https://github.com/idiomark/idiomarkengine/android-sdk/issues)
-- Documentation: [docs.idiomark.protocol](https://docs.idiomark.protocol)
-- Twitter: [@idiomarkprotocol](https://twitter.com/idiomarkprotocol)
+- GitHub Issues: [idiomark/idiomarkengine](https://github.com/idiomark/idiomarkengine/issues)

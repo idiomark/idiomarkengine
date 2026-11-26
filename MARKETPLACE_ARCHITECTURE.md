@@ -1,5 +1,7 @@
 # Marketplace Architecture - Badge-Gated Trading
 
+> **Scope note (2026-11-25):** The marketplace is NOT part of the locked product surface (format + engine only). What exists in the repo is the frontend layer only — type definitions, a mock data layer, and page UI (see "Key Files" and "Implementation Status" below). The backend API endpoints, database schema, escrow, payments, and badge/tier enforcement described here have never been implemented. This document is a design artifact, not a description of working software.
+
 ## Overview
 
 The Idiomark Marketplace is a badge-gated trading platform where users buy and sell Idiomark personalities. Access to marketplace features is determined by the user's contribution level (Idiomark Score and badges earned from building adapters).

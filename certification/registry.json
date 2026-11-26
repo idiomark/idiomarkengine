@@ -1,27 +1,8 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-02-17T00:00:00Z",
+  "lastUpdated": "2026-11-25T00:00:00Z",
   "description": "Official registry of certified Idiomark implementations",
-  "implementations": [
-    {
-      "id": "idiomark-typescript",
-      "name": "Idiomark TypeScript SDK",
-      "language": "typescript",
-      "repository": "https://github.com/idiomark/idiomarkengine",
-      "package": "@idiomark/core",
-      "certification": {
-        "level": "official",
-        "version": "1.0.0",
-        "date": "2026-02-17",
-        "vectorsPassed": 10,
-        "vectorsTotal": 10
-      },
-      "maintainer": {
-        "name": "Idiomark Team",
-        "contact": "https://github.com/idiomark/idiomarkengine"
-      }
-    }
-  ],
+  "implementations": [],
   "pending": [],
   "revoked": []
 }

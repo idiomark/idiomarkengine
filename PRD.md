@@ -36,7 +36,7 @@ AI models generate generic, "beige" responses by default. While users try to pro
 
 ## 6. Technical Architecture
 - **Format**: JSON-based schema.
-- **Packages**: Monorepo with `@idiomark/core`, `@idiomark/cli`, and various adapters.
+- **Packages**: Published npm packages (`@idiomark/core`, `@idiomark/cli`) plus a pnpm workspace of engine packages (storage, sync, mcl, identity, adapters) and a Next.js web app.
 - **Tools**: PNPM for workspace management, TypeScript for type safety.
 
 ## 7. Versioning Strategy

@@ -30,16 +30,16 @@ Idiomark = Core Spec (v1.0) + Optional Extensions (PEPs)
 **A:** Just ignore it. PEPs are optional and backwards-compatible.
 
 **Q: How do I propose a new extension?**  
-**A:** Use the [PEP template](./docs/whitepaper/peps/template.md) and open a PR.
+**A:** Use the [PCIP template](./specs/template.md) and open a PR.
 
 ## Quick Links
 
-| Resource               | Link                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| **Core Protocol v1.0** | [docs/whitepaper/v1/](./docs-site/docs/whitepaper/v1/)                       |
-| **PEPs Overview**      | [docs/whitepaper/peps/](./docs-site/docs/whitepaper/peps/)                   |
-| **Versioning Guide**   | [PROTOCOL-VERSIONING.md](./docs-site/docs/whitepaper/PROTOCOL-VERSIONING.md) |
-| **PEP Template**       | [template.md](./docs-site/docs/whitepaper/peps/template.md)                  |
+| Resource                 | Link                                    |
+| ------------------------ | --------------------------------------- |
+| **Core Protocol v1.0**   | [spec/v1/](./spec/v1/)                  |
+| **PCIPs (Proposals)**    | [specs/](./specs/)                      |
+| **Versioning Guide**     | [spec/README.md](./spec/README.md)      |
+| **PCIP Template**        | [template.md](./specs/template.md)      |
 
 ## Active PEPs
 
@@ -88,7 +88,7 @@ All PEPs require **Idiomark v1.0+**
 
 ## Need Help?
 
-- 📖 [Full Documentation](./docs-site/docs/)
+- 📖 [Documentation Index](./docs/CONTENT-INDEX.md)
 - 🐛 [GitHub Issues](https://github.com/idiomark/idiomarkengine/issues)
 - 💬 [Discussions](https://github.com/idiomark/idiomarkengine/discussions)
 
