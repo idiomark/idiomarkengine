@@ -27,6 +27,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -37,7 +40,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Validate registry.json
-        run: pexec tsx scripts/certification/validate-registry.ts
+        run: pnpm exec tsx scripts/certification/validate-registry.ts
         env:
           REGISTRY_PATH: certification/registry.json
 
@@ -48,6 +51,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -72,7 +78,7 @@ jobs:
       - name: Parse test results
         if: steps.detect.outputs.found == 'true'
         run: |
-          pexec tsx scripts/certification/parse-results.ts
+          pnpm exec tsx scripts/certification/parse-results.ts
         env:
           SUBMISSIONS_DIR: certification/submissions
 
@@ -85,7 +91,7 @@ jobs:
       - name: Generate verification report
         if: steps.detect.outputs.found == 'true'
         run: |
-          pexec tsx scripts/certification/generate-report.ts
+          pnpm exec tsx scripts/certification/generate-report.ts
         env:
           OUTPUT_DIR: .certification-reports
 
@@ -145,6 +151,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -160,7 +169,7 @@ jobs:
 
       - name: Generate conformance badge data
         run: |
-          pexec tsx scripts/certification/update-badge-data.ts
+          pnpm exec tsx scripts/certification/update-badge-data.ts
 
   check-license-compatibility:
     name: Check License Compatibility
@@ -176,7 +185,7 @@ jobs:
 
       - name: Run license checker
         run: |
-          pexec tsx scripts/certification/check-license.ts
+          pnpm exec tsx scripts/certification/check-license.ts
         env:
           SUBMISSIONS_DIR: certification/submissions
 
