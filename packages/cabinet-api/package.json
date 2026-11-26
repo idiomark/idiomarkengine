@@ -22,7 +22,7 @@
   "license": "MIT",
   "dependencies": {
     "@idiomark/core": "^0.1.1",
-    "hono": "^4.6.0",
+    "hono": "^4.13.16",
     "@hono/node-server": "^2.1.6"
   },
   "devDependencies": {

@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@idiomark/core": "^0.1.1",
-    "hono": "^4.11.9"
+    "hono": "^4.13.16"
   },
   "devDependencies": {
     "tsx": "^4.19.0",
