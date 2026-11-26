@@ -6,7 +6,7 @@ Thanks for your interest in contributing! Idiomark is an open protocol, and we w
 
 We welcome contributions in many forms:
 
-- **Adapters** - Build integrations for new platforms (earn bounties!)
+- **Adapters** - Build integrations for new platforms
 - **Documentation** - Improve guides and examples
 - **Bug Reports** - Help us find and fix issues
 - **Feature Requests** - Suggest improvements
@@ -17,10 +17,11 @@ We welcome contributions in many forms:
 
 Want to build an adapter? Check out:
 
-- **[Adapter Contribution Guide](docs/CONTRIBUTING_ADAPTERS.md)** - Step-by-step guide for building adapters
-- **[Adapter Quality Standards](docs/ADAPTER_QUALITY.md)** - Quality criteria and checklist
-- **[Bounties](bounties.yaml)** - Earn money for building adapters
+- **[Adapter Testing Guide](scripts/test-adapters/README.md)** - How adapters are tested
+- **[PR template](.github/PULL_REQUEST_TEMPLATE/adapter.md)** - Adapter PR checklist
 - **[Hall of Fame](HALL_OF_FAME.md)** - See who's contributing
+
+Note: `bounties.yaml` and `scripts/bounty.ts` are leftovers from an earlier planning phase. There is no active bounty-payment program; adapters are community contributions, not paid work.
 
 ## Quick Start
 
@@ -56,13 +57,19 @@ pnpm build
 ### Project Structure
 
 ```
-idiomark/
+idiomarkengine/
 ├── packages/
-│   ├── cli/          # Command-line interface
-│   ├── core/         # Core extraction/validation logic
-│   ├── sdk/          # Developer SDK
-│   └── adapters/     # Platform adapters (Twitter, GitHub, etc.)
-├── docs/             # Protocol specification
+│   ├── cli/          # Command-line interface (@idiomark/cli)
+│   ├── adapters/     # Platform adapters (60+ platforms)
+│   ├── storage/      # Profile storage
+│   ├── sync/         # Sync engine
+│   ├── mcl/          # Core personality library
+│   ├── identity/     # Identity primitives
+│   └── ...           # eval, versioning, crystals, integrations, mobile SDKs
+├── web/              # Next.js web app
+├── spec/             # JSON Schema for the .idiomark format
+├── specs/            # Idiomark Implementation Proposals (PCIPs)
+├── docs/             # Documentation index, CLI reference, research
 ├── examples/         # Example .idiomark files
 └── turbo.json        # Monorepo config
 ```
@@ -108,33 +115,27 @@ When reporting issues, please include:
 
 ## Documentation
 
-- **[Quick Start Guide](docs/QUICKSTART.md)** - Get started in 5 minutes
-- **[Protocol Specification](docs/SPEC.md)** - Complete protocol spec
-- **[Adapter Implementation](docs/ADAPTERS.md)** - How adapters work
-- **[SDK Documentation](docs/SDK.md)** - Developer SDK guide
-- **[Examples](docs/EXAMPLES.md)** - Usage examples
-- **[FAQ](docs/FAQ.md)** - Frequently asked questions
+- **[Protocol Specification](spec/README.md)** - JSON Schema spec for the `.idiomark` format
+- **[CLI Reference](docs/cli-reference.md)** - CLI commands
+- **[Documentation Index](docs/CONTENT-INDEX.md)** - All documentation
+- **[Examples](examples/)** - Example `.idiomark` files
 
 ## Adapter Contribution Flow
 
 ```mermaid
 graph LR
-    A[Choose Adapter] --> B[Claim Bounty]
-    B --> C[Implement]
+    A[Choose Adapter] --> C[Implement]
     C --> D[Test]
     D --> E[Submit PR]
     E --> F[Review]
     F --> G[Merge]
-    G --> H[Get Paid!]
 ```
 
-1. **Browse** [bounties.yaml](bounties.yaml) for available adapters
-2. **Claim** by commenting on the issue or using the CLI
-3. **Implement** following [CONTRTRIBUTING_ADAPTERS.md](docs/CONTRIBUTING_ADAPTERS.md)
-4. **Test** to ensure >80% coverage
-5. **Submit** a PR with the [adapter template](.github/PULL_REQUEST_TEMPLATE/adapter.md)
-6. **Review** with maintainers (2+ approvals required)
-7. **Merge** and receive bounty payment
+1. **Pick** a platform that has no adapter yet (see `packages/adapters/`)
+2. **Implement** following the existing adapter patterns
+3. **Test** with `pnpm test:adapters` (structural, no credentials needed)
+4. **Submit** a PR with the [adapter template](.github/PULL_REQUEST_TEMPLATE/adapter.md)
+5. **Review** with maintainers
 
 ## Hall of Fame
 
@@ -142,4 +143,4 @@ Top contributors are recognized in [HALL_OF_FAME.md](HALL_OF_FAME.md). Build an 
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+The repository is licensed under BUSL-1.1 (see [LICENSE](LICENSE)). By contributing, you agree that your contributions will be licensed under the same license.

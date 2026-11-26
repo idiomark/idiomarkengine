@@ -1,5 +1,7 @@
 # @idiomark/teams
 
+> **Status: STUB — CODE PRESENT, NO TESTS, NOT PUBLISHED.** The source below exists but the package has no tests and has never been verified to build. There is also no live serving layer that uses it. Treat the usage examples as API design, not working software.
+
 Team collaboration and access control for Idiomark files.
 
 ## Installation

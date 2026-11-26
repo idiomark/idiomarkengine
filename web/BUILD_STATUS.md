@@ -1,6 +1,8 @@
 # Idiomark Web Dashboard - Build Status
 
-## Current State
+> **Status note (2026-11-25):** The "cannot build" claim below is stale. `@idiomark/core` now resolves (published package, consumed from npm), and the web build chain has been repaired since this file was written. The component inventory below is still an accurate map of what exists. The extract/API routes remain mock-backed.
+
+## Current State (as originally written — historical)
 
 The web dashboard is **nearly complete** but cannot build yet because it depends on the `@idiomark/core` workspace package which needs to be implemented.
 

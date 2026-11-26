@@ -1,8 +1,10 @@
-# Vercel Deployment Guide - Idiomark-Fun V0
+# Vercel Deployment Notes
+
+> **Status: STALE DOC, CORRECTED 2026-11-25.** This guide previously described deploying `packages/web-v0` with a root `vercel.json`. Neither exists in this repo — there is no `packages/web-v0` package and no `vercel.json` at the root. The actual Next.js app is `web/`. Nothing in this repo is currently wired for Vercel deployment; the published site is hosted separately (Cloudflare Workers/Pages, separate repository).
 
 ## Prerequisites
 
-1. **Install Vercel CLI** (if not already installed):
+1. **Install Vercel CLI** (if you intend to deploy):
    ```bash
    npm install -g vercel
    ```
@@ -12,110 +14,18 @@
    vercel login
    ```
 
-## Deployment Steps
+## Deploying the `web/` app (not currently configured)
 
-### 1. Link Project to Vercel
+The `web/` app is a standard Next.js app (`next build` via pnpm). If you want to deploy it to Vercel you would need to:
 
-```bash
-cd e:/dev/projects/idiomark
-vercel link
-```
+1. Link the project: `vercel link`
+2. Configure the build (`pnpm install`, build command `cd web && pnpm build`, output directory `web/.next`)
+3. Add any required environment variables (OAuth credentials for the extract flow)
+4. Deploy: `vercel --prod`
 
-This will prompt you to:
-- Create a new project or link to existing one
-- Set project name (e.g., `idiomark-fun-v0`)
-- Choose team (if applicable)
+None of this configuration is committed to the repo today.
 
-### 2. Deploy to Production
+## Notes
 
-```bash
-vercel --prod
-```
-
-This will:
-- Install dependencies using `pnpm install`
-- Build the Next.js app in `packages/web-v0`
-- Deploy to Vercel's infrastructure
-- Provide a production URL
-
-### 3. Verify Deployment
-
-After deployment completes, verify:
-
-1. **Web UI**: Visit the provided production URL
-2. **API Endpoints**: Check that API routes respond correctly
-3. **Static Assets**: Ensure images, fonts, and styles load
-
-## Configuration Details
-
-The `vercel.json` file at the project root contains:
-
-- **Build Command**: `cd packages/web-v0 && pnpm build`
-- **Output Directory**: `packages/web-v0/.next`
-- **Framework**: Next.js
-- **Install Command**: `pnpm install`
-- **Region**: `iad1` (US East)
-- **Function Duration**: 30 seconds max for API routes
-
-## Environment Variables
-
-If your application requires environment variables, add them via:
-
-```bash
-vercel env add
-```
-
-Or configure them in the Vercel dashboard under:
-Project Settings > Environment Variables
-
-## Troubleshooting
-
-### Build Failures
-
-If the build fails:
-
-1. Check the build logs in Vercel dashboard
-2. Ensure all dependencies are in `package.json`
-3. Verify the build command works locally: `cd packages/web-v0 && pnpm build`
-
-### API Function Timeouts
-
-If API functions timeout:
-
-1. The current max duration is set to 30 seconds
-2. Consider optimizing long-running operations
-3. For very long operations, consider background jobs or webhooks
-
-### Monorepo Issues
-
-Vercel handles monorepos, but if you encounter issues:
-
-1. Ensure `vercel.json` is at the project root
-2. The `buildCommand` navigates to the correct subdirectory
-3. All necessary dependencies are in the workspace `package.json`
-
-## Post-Deployment
-
-1. **Set up custom domain** (optional):
-   - Vercel Dashboard > Domains > Add Domain
-
-2. **Configure analytics** (optional):
-   - Vercel Analytics can be enabled in the dashboard
-
-3. **Set up preview deployments** (optional):
-   - Every push to a branch will create a preview URL
-   - Great for testing before production
-
-## Deploy Script
-
-The `deploy` script has been added to `packages/web-v0/package.json`:
-```bash
-cd packages/web-v0
-pnpm deploy
-```
-
-This will deploy the production build to Vercel.
-
-## Continuous Deployment
-
-Vercel automatically deploys when you push to your main branch. No additional configuration needed if you've connected your Git repository to Vercel.
+- `pnpm-workspace.yaml` still lists a `web-v0` workspace entry; the directory does not exist. Harmless to pnpm, but it is dead configuration.
+- The `web/` app depends on `@idiomark/core` from npm plus workspace packages (`@idiomark/storage`, `@idiomark/sync`, `@idiomark/identity`, `@idiomark/teams`).

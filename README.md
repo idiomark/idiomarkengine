@@ -134,7 +134,7 @@ Idiomark follows **Meta-style parallel development** - stable core and experimen
 }
 ```
 
-See [V2 Usage](docs-site/docs/v2-usage.md) for complete experimental features documentation.
+See [V2 schema](spec/v2/README.md) for the experimental features definitions.
 
 ---
 
@@ -157,12 +157,12 @@ Idiomark supports **modular extensions** through Idiomark Enhancement Proposals 
 
 ### Available Extensions
 
-| PEP                                                     | Name    | Status | Description                                                   |
+| PCIP                                                     | Name    | Status | Description                                                   |
 | ------------------------------------------------------- | ------- | ------ | ------------------------------------------------------------- |
-| **[PEP-0](docs-site/docs/whitepaper/peps/pep-0000.md)** | Idiomark-Fun | Final  | Viral personality minting tool for GitHub/Twitter             |
-| **[PEP-1](docs-site/docs/whitepaper/peps/pep-0001.md)** | IdiomarkD    | Active | Development extension (coding style, workflow, tools)         |
-| **[PEP-2](docs-site/docs/whitepaper/peps/pep-0002.md)** | IdiomarkH    | Draft  | Healthcare extension (patient communication, health literacy) |
-| **[PEP-3](docs-site/docs/whitepaper/peps/pep-0003.md)** | IdiomarkA    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
+| **[PCIP-0](specs/PCIP-0.md)** | Idiomark-Fun | Final  | Viral personality minting tool for GitHub/Twitter             |
+| **[PCIP-1](specs/PCIP-1.md)** | IdiomarkD    | Active | Development extension (coding style, workflow, tools)         |
+| **[PCIP-2](specs/PCIP-2.md)** | IdiomarkH    | Draft  | Healthcare extension (patient communication, health literacy) |
+| **[PCIP-3](specs/PCIP-3.md)** | IdiomarkA    | Draft  | Analytics extension (temporal tracking, comparative metrics)  |
 
 ### Using PEPs
 
@@ -192,9 +192,8 @@ PEPs are **optional extensions** that live in the `extensions` field:
 
 **Learn more:**
 
-- [PEPs Overview](docs-site/docs/whitepaper/peps/index.md)
-- [Protocol Versioning Guide](docs-site/docs/whitepaper/PROTOCOL-VERSIONING.md)
-- [Propose a New PEP](docs-site/docs/whitepaper/peps/template.md)
+- [PCIPs](specs/README.md) - Idiomark Implementation Proposals overview
+- [Propose a new PCIP](specs/template.md)
 
 ---
 
@@ -205,16 +204,12 @@ PEPs are **optional extensions** that live in the `extensions` field:
 | Document                                                        | Description                              |
 | --------------------------------------------------------------- | ---------------------------------------- |
 | [Documentation Index](docs/CONTENT-INDEX.md)                     | **Complete guide to all documentation**  |
-| [Browser Extension](docs-site/docs/browser-extension.md)         | Inject personalities into ChatGPT/Claude |
-| [Spec](docs-site/docs/spec.md)                                  | Full Idiomark file format specification       |
-| [Quickstart](docs-site/docs/quickstart.md)                      | Getting started guide                    |
+| [Schema spec](spec/README.md)                                    | JSON Schema for the `.idiomark` format (v1 stable, v2 experimental) |
 | [CLI Reference](docs/cli-reference.md)                           | CLI command reference                    |
-| [SDK](docs-site/docs/sdk.md)                                    | Programmatic usage                       |
-| [Adapters Guide](docs-site/docs/adapters-guide.md)              | Building adapters                        |
-| [V2 Usage](docs-site/docs/v2-usage.md)                          | V2 experimental features guide           |
-| [Standards](docs-site/docs/engineering/STANDARDS.md)            | Code quality standards                   |
+| [Browser Extension](packages/browser-extension-injector/README.md) | Inject personalities into ChatGPT/Claude |
+| [Adapter Testing](scripts/test-adapters/README.md)               | Testing adapters                         |
 
-See [docs/](docs/) or [docs-site/](docs-site/docs/) for complete documentation.
+The published documentation site (idiomark.org / docs) lives in a separate repository and is not part of this repo.
 
 ---
 
@@ -312,8 +307,10 @@ We welcome contributions! See:
 ## Documentation locations
 
 ### Public Documentation
-- **Main Docs:** [docs-site/](docs-site/) — Docusaurus site for the published documentation
-- **PEPs:** [docs-site/docs/whitepaper/peps/](docs-site/docs/whitepaper/peps/) - Idiomark Enhancement Proposals
+- **In-repo docs:** [docs/](docs/) — index, CLI reference, research papers, whitepaper
+- **Schema:** [spec/](spec/) — authoritative JSON Schema (v1 + v2)
+- **Proposals:** [specs/](specs/) — Idiomark Implementation Proposals (PCIPs)
+- **Published site:** maintained in a separate repository (idiomark.org); no docs-site directory exists here
 
 ### Internal Documentation
 - **Location:** [docs-internal/](docs-internal/)

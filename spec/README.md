@@ -89,10 +89,10 @@ Experimental features that prove valuable graduate to the stable V1 core.
 
 ## Certification
 
-Implementations that pass the conformance test suite can be [certified](../certification/). Certified clients are listed in the public registry.
+Implementations that pass the conformance test suite can be [certified](../certification/). The registry mechanism exists ([registry.json](../certification/registry.json)) but no third-party client has been certified yet.
 
 ## Related
 
 - [Conformance Test Suite](../conformance/) - Validate your implementation
 - [Certification Program](../certification/) - Get your client certified
-- [Documentation](../docs-site/docs/) - Full protocol documentation
+- [Documentation Index](../docs/CONTENT-INDEX.md) - Full documentation index

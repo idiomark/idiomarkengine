@@ -33,8 +33,7 @@ let package = Package(
         .target(
             name: "IdiomarkSDK",
             dependencies: [],
-            path: "Sources",
-            resources: [.process("Resources")]
+            path: "Sources"
         ),
         // Design System (depends on SDK for types)
         .target(
@@ -69,12 +68,6 @@ let package = Package(
             name: "ViralSharing",
             dependencies: ["IdiomarkSDK", "DesignSystem"],
             path: "Features/ViralSharing"
-        ),
-        // Tests
-        .testTarget(
-            name: "IdiomarkSDKTests",
-            dependencies: ["IdiomarkSDK"],
-            path: "Tests"
         )
     ]
 )

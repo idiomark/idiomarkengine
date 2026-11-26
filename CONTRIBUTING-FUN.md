@@ -1,5 +1,7 @@
 # Contributing to Idiomark-Fun
 
+> **Status note (2026-11-25):** This document is planning/marketing-era content. Idiomark-Fun — the free public "community layer" with roasts, facts, and a playground — was never built. The locked product surface is the file format + engine only; nothing in this document reflects shipped software. Kept for heritage.
+
 First off, thank you for considering contributing to Idiomark-Fun! It's people like you that make this project great.
 
 ---

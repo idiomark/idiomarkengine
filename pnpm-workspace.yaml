@@ -5,6 +5,3 @@ packages:
   - "packages/*/shared"
   - "packages/adapters/*"
   - "web"
-  - "web-v0"
-  - "api-v0"
-  - "docs-site"

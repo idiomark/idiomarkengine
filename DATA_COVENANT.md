@@ -1,5 +1,7 @@
 # Idiomark Data Covenant
 
+> **Status note (2026-11-25):** This is a planning-era normative document. No node or operator infrastructure is implemented anywhere in the repo, so no party is actually bound by these commitments. The commitments below are aspirational design, not operative terms. Kept for heritage.
+
 **Version:** 1.0.0
 **Effective Date:** 2026-02-17
 

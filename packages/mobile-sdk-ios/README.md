@@ -1,6 +1,10 @@
 # Idiomark iOS SDK
 
+> **Status: CODE PRESENT, NEVER COMPILED, UNVERIFIED.** This package contains Swift source for an SDK and an app tree, but it has never been built or run on a device. `Package.swift` references two paths that do not exist in the repo (`Sources/Resources` and a `Tests/` directory), so `swift build` will fail until those targets are removed or created. Everything below describes the code as written, not as verified.
+
 The native iOS SDK for the Personality Characterization Protocol (Idiomark). This SDK allows mobile apps to load Idiomark profiles, parse and validate the Idiomark file format, inject personality into text, and sync profiles with the Idiomark Cloud for cross-device access.
+
+The package also contains an app tree (`App/`, `DemoApp/`, `DesignSystem/`, `Extensions/`, `Features/`) that is outside the SDK proper. Widget, Live Activity, and App Clip source files exist under `Extensions/`, but none have ever been compiled — see [README_WEB_PARITY.md](README_WEB_PARITY.md).
 
 ## Features
 
@@ -28,11 +32,13 @@ Add the Idiomark SDK to your project via Swift Package Manager:
 ```swift
 dependencies: [
     .package(
-        url: "https://github.com/idiomark/idiomarkengine/mobile-sdk-ios.git",
+        url: "https://github.com/idiomark/idiomarkengine.git",
         from: "1.0.0"
     )
 ]
 ```
+
+Note: SPM cannot resolve a package in a subdirectory of another Git repo without a local path reference. This package has never been consumed as a dependency; treat the SPM snippet as aspirational until the package is published or split into its own repo.
 
 ### Manual Installation
 
@@ -335,15 +341,11 @@ enum IdiomarkEncryptionError: Error {
 
 ## Testing
 
-The SDK includes comprehensive tests:
-
-```bash
-swift test --enable-code-coverage
-```
+There are no tests in this package. `Package.swift` declares a `.testTarget` pointing at a `Tests/` directory that does not exist, which makes the package unbuildable. No `swift test` run has ever happened here.
 
 ## Demo App
 
-A full-featured demo app is included to showcase SDK capabilities:
+Demo app source is included (`DemoApp/`, `App/`) to showcase SDK capabilities, but it has never been compiled or run:
 
 - Profile management (CRUD)
 - Personality injection demo
@@ -374,28 +376,28 @@ Contributions are welcome! Please read our contributing guidelines and submit pu
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+The repository is licensed under BUSL-1.1 — see the root [LICENSE](../../LICENSE). There is no LICENSE file inside this package.
 
 ## Support
 
-- Documentation: [https://docs.idiomark.protocol](https://docs.idiomark.protocol)
-- Issues: [https://github.com/idiomark/idiomarkengine/mobile-sdk-ios/issues](https://github.com/idiomark/idiomarkengine/mobile-sdk-ios/issues)
-- Discord: [https://discord.gg/idiomark](https://discord.gg/idiomark)
+- Issues: [https://github.com/idiomark/idiomarkengine/issues](https://github.com/idiomark/idiomarkengine/issues)
 
 ## Roadmap
 
+- [ ] Fix `Package.swift` (missing `Sources/Resources` and `Tests/` paths) so the package builds at all
+- [ ] First successful compile (simulator or device)
 - [ ] Full V2 personality support
 - [ ] Real-time streaming responses
 - [ ] Offline-first architecture
-- [ ] Widget and AppClip extensions
+- [ ] Widget and App Clip extensions that actually build and run
 - [ ] Core ML integration for local inference
 - [ ] Apple Watch companion app
 
 ## Changelog
 
-### 1.0.0 (Current)
+### 0.1.0 (current, unreleased)
 
-- Initial release
+- Source only. Never released, never compiled.
 - Core profile model matching Idiomark 1.0.0 spec
 - Profile manager with local storage
 - Cloud sync client
@@ -403,8 +405,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - Encryption service with CryptoKit
 - Keychain integration
 - Utility extensions
-- Demo app
+- App tree (App/, DemoApp/, DesignSystem/, Extensions/, Features/) — unverified
 
 ---
 
-Made with ❤️ by the Idiomark team
+> **Design-system note:** `DesignSystem/IdiomarkTheme.swift` uses a dark "Digital Archeology" palette (#050505 background, cyan/blue/amber, gradients). This does not match the shipped idiomark.org site brand (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono). Two different identities currently coexist in this repo; reconciling them is an open decision.
