@@ -167,16 +167,15 @@ jobs:
         run: pnpm --filter @idiomark/conformance-test test --json
         continue-on-error: true
 
-      - name: Generate conformance badge data
-        run: |
-          pnpm exec tsx scripts/certification/update-badge-data.ts
-
   check-license-compatibility:
     name: Check License Compatibility
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
