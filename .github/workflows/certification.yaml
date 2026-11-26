@@ -182,6 +182,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Run license checker
         run: |
           pnpm exec tsx scripts/certification/check-license.ts
