@@ -39,7 +39,7 @@
   "dependencies": {
     "@idiomark/core": "^0.1.1",
     "@idiomark/storage": "workspace:*",
-    "zod": "^3.22.4",
+    "zod": "^4.6.6",
     "uuid": "^9.0.1",
     "diff": "^5.2.0",
     "isomorphic-git": "^1.38.6"
