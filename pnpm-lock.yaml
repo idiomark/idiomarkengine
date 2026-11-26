@@ -972,8 +972,8 @@ importers:
   packages/api-fun:
     dependencies:
       '@hono/node-server':
-        specifier: ^2.1.6
-        version: 2.1.6(hono@4.13.22)
+        specifier: ^2.1.7
+        version: 2.1.7(hono@4.13.22)
       '@idiomark/core':
         specifier: ^0.1.1
         version: 0.1.1(@azure/core-client@1.10.1)
@@ -1025,8 +1025,8 @@ importers:
   packages/cabinet-api:
     dependencies:
       '@hono/node-server':
-        specifier: ^2.1.6
-        version: 2.1.6(hono@4.13.22)
+        specifier: ^2.1.7
+        version: 2.1.7(hono@4.13.22)
       '@idiomark/core':
         specifier: ^0.1.1
         version: 0.1.1(@azure/core-client@1.10.1)
@@ -2779,8 +2779,8 @@ packages:
     peerDependencies:
       hono: ^4
 
-  '@hono/node-server@2.1.6':
-    resolution: {integrity: sha512-p/KH9MnfNcsm3sR6x4lNgm5j+QN4Et8srKredl9DZfXiyZ1UQ3aQ2YVpFLbqktYN5JI+DB+VZFKM2PqE5hLKjQ==}
+  '@hono/node-server@2.1.7':
+    resolution: {integrity: sha512-Wr0E6S+v2Bw9FkpGNP5BQ5QbJvclUa06UVehd65WFZe6XeJwbrKQQ5wPDevc0IC+QyzbO7v3Llh5uo45IZcSnA==}
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
@@ -9339,7 +9339,7 @@ snapshots:
     dependencies:
       hono: 4.13.22
 
-  '@hono/node-server@2.1.6(hono@4.13.22)':
+  '@hono/node-server@2.1.7(hono@4.13.22)':
     dependencies:
       hono: 4.13.22
 
