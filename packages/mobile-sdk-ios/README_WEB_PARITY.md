@@ -60,7 +60,7 @@ packages/mobile-sdk-ios/
 │       └── IdiomarkInference.swift         # AI responses
 │
 ├── DesignSystem/
-│   ├── IdiomarkTheme.swift                 # Digital Archeology colors
+│   ├── IdiomarkTheme.swift                 # canonical site palette (paper/ink/seal)
 │   ├── IdiomarkComponents.swift            # UI components
 │   ├── IdiomarkVisualizations.swift        # Charts & graphs
 │   └── ExtractionWizard.swift         # Multi-step extraction
@@ -78,22 +78,22 @@ packages/mobile-sdk-ios/
 
 ## Design System
 
-### Colors (Digital Archeology)
+### Colors (canonical idiomark.org theme, resolved 2026-11-26)
 
 ```swift
-// Primary gradient (Cyan #22d3ee → Blue #2563eb)
+// Seal accent (flat — both gradient stops identical, no gradients per brand rules)
 LinearGradient(
-    colors: [IdiomarkTheme.Colors.cyan, IdiomarkTheme.Colors.blue],
+    colors: [IdiomarkTheme.Colors.cyan, IdiomarkTheme.Colors.blue],  // seal #B8402A → seal-deep values
     startPoint: .topLeading,
     endPoint: .bottomTrailing
 )
 
-// Amber/Gold accents
-Color(red: 1.0, green: 0.73, blue: 0.13)  // #fbbf24
+// Seal accent
+Color(red: 0.722, green: 0.251, blue: 0.165)  // #B8402A
 
-// Backgrounds
-Color(red: 0.02, green: 0.02, blue: 0.02)  // #050505
-Color(red: 0.08, green: 0.08, blue: 0.08)  // #141414
+// Backgrounds (paper)
+Color(red: 0.953, green: 0.933, blue: 0.894)  // #F3EEE4 paper
+Color(red: 0.922, green: 0.894, blue: 0.839)  // #EBE4D6 paper-deep
 ```
 
 ### Typography

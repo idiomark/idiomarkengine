@@ -409,4 +409,4 @@ The repository is licensed under BUSL-1.1 — see the root [LICENSE](../../LICEN
 
 ---
 
-> **Design-system note:** `DesignSystem/IdiomarkTheme.swift` uses a dark "Digital Archeology" palette (#050505 background, cyan/blue/amber, gradients). This does not match the shipped idiomark.org site brand (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono). Two different identities currently coexist in this repo; reconciling them is an open decision.
+> **Design-system note (resolved 2026-11-26):** `DesignSystem/IdiomarkTheme.swift` now carries the canonical idiomark.org palette (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A; flat fills, no gradients/glows). Property names are unchanged so existing call sites keep working. Views referencing raw `Color.white`/`Color.black` outside the theme may need a follow-up pass.

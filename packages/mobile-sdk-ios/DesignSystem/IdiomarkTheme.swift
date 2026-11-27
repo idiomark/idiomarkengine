@@ -2,57 +2,58 @@
 //  IdiomarkTheme.swift
 //  DesignSystem
 //
-//  Digital Archeology Design System for Idiomark iOS
-//  Matches the web app's Tailwind-based design
+//  Idiomark editorial design system for iOS
+//  Matches the canonical idiomark.org theme (paper/ink/seal)
 //
 
 import SwiftUI
 
 // MARK: - Design System
 
-/// Digital Archeology design system for Idiomark iOS
-/// Matches web app's Tailwind theme with cyan-to-blue gradients and amber accents
+/// Idiomark editorial design system for iOS
+/// Canonical idiomark.org theme: paper #F3EEE4, ink #1C1B19, seal #B8402A
+/// (Jordan ruling 2026-11-26: site theme is the single source of truth)
 @MainActor
 struct IdiomarkTheme {
 
     // MARK: - Color Palette
 
     struct Colors {
-        // Primary gradient (Cyan to Blue)
-        static let cyan = Color(red: 0.13, green: 0.83, blue: 0.93)
-        static let blue = Color(red: 0.15, green: 0.39, blue: 0.92)
+        // Canonical accents: seal (property names kept for existing call sites)
+        static let cyan = Color(red: 0.722, green: 0.251, blue: 0.165)  // #B8402A seal
+        static let blue = Color(red: 0.588, green: 0.196, blue: 0.122)  // #96321F seal-deep
 
-        // Amber/Gold accents
-        static let amber = Color(red: 1.0, green: 0.73, blue: 0.13)  // #fbbf24
-        static let amberDim = Color(red: 1.0, green: 0.73, blue: 0.13, opacity: 0.5)
+        // Seal accents (former amber/gold)
+        static let amber = Color(red: 0.722, green: 0.251, blue: 0.165)  // #B8402A seal
+        static let amberDim = Color(red: 0.722, green: 0.251, blue: 0.165, opacity: 0.5)
 
-        // Success state
-        static let emerald = Color(red: 0.13, green: 0.87, blue: 0.62)
+        // Success state (seal - only accent in the palette)
+        static let emerald = Color(red: 0.588, green: 0.196, blue: 0.122)  // #96321F seal-deep
 
-        // Backgrounds (dark mode base)
-        static let background = Color(red: 0.02, green: 0.02, blue: 0.02)  // #050505
-        static let backgroundSecondary = Color(red: 0.05, green: 0.05, blue: 0.05)  // #0d0d0d
-        static let card = Color(red: 0.08, green: 0.08, blue: 0.08)  // #141414
+        // Backgrounds (paper, light editorial)
+        static let background = Color(red: 0.953, green: 0.933, blue: 0.894)  // #F3EEE4 paper
+        static let backgroundSecondary = Color(red: 0.922, green: 0.894, blue: 0.839)  // #EBE4D6 paper-deep
+        static let card = Color(red: 0.953, green: 0.933, blue: 0.894)  // #F3EEE4 paper
 
-        // Border color
-        static let border = Color(red: 0.15, green: 0.15, blue: 0.15)  // #27272a
+        // Border color (ink at 12%)
+        static let border = Color(red: 0.106, green: 0.106, blue: 0.075, opacity: 0.12)  // ink-12
 
-        // Text colors
-        static let textPrimary = Color.white
-        static let textSecondary = Color(red: 0.5, green: 0.5, blue: 0.5)
-        static let textMuted = Color(red: 0.3, green: 0.3, blue: 0.3)
+        // Text colors (ink hierarchy)
+        static let textPrimary = Color(red: 0.106, green: 0.106, blue: 0.075)  // #1C1B19 ink
+        static let textSecondary = Color(red: 0.106, green: 0.106, blue: 0.075, opacity: 0.6)  // ink-60
+        static let textMuted = Color(red: 0.106, green: 0.106, blue: 0.075, opacity: 0.3)  // ink-30
 
-        // Gradients
+        // Flat fills (kept as gradients for type compatibility - both stops identical)
         static let primaryGradient = LinearGradient(
-            colors: [cyan, blue],
+            colors: [cyan, cyan],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
 
         static let subtleGradient = LinearGradient(
             colors: [
-                Color(red: 0.13, green: 0.83, blue: 0.93, opacity: 0.1),
-                Color(red: 0.15, green: 0.39, blue: 0.92, opacity: 0.05)
+                Color(red: 0.106, green: 0.106, blue: 0.075, opacity: 0.12),  // ink-12
+                Color(red: 0.106, green: 0.106, blue: 0.075, opacity: 0.12)
             ],
             startPoint: .top,
             endPoint: .bottom
@@ -62,10 +63,10 @@ struct IdiomarkTheme {
     // MARK: - Typography
 
     struct Typography {
-        // IBM Plex Mono (matching web app)
+        // IBM Plex Mono (canonical code face)
         static let mono = "IBMPlexMono"
 
-        // System fallback
+        // Canonical display face is EB Garamond on web; iOS falls back to system serif styling
         static let system = "SF Pro Display"
 
         // Font sizes
@@ -128,9 +129,9 @@ struct IdiomarkTheme {
         )
 
         static let glow = Shadow(
-            color: Colors.cyan.opacity(0.3),
-            radius: 20,
-            offset: CGSize(width: 0, height: 0)
+            color: Colors.textPrimary.opacity(0.12),  // flat ink-12, no glow
+            radius: 0,
+            offset: CGSize(width: 4, height: 4)
         )
     }
 
@@ -162,7 +163,7 @@ struct IdiomarkTheme {
 // MARK: - View Extensions
 
 extension View {
-    /// Apply the Digital Archeology card style
+    /// Apply the editorial card style
     func idiomarkCard() -> some View {
         self
             .background(IdiomarkTheme.Colors.card)
@@ -174,27 +175,27 @@ extension View {
             .shadow(color: IdiomarkTheme.Shadow.md.color, radius: IdiomarkTheme.Shadow.md.radius, y: IdiomarkTheme.Shadow.md.offset.height)
     }
 
-    /// Apply the primary gradient button style
+    /// Apply the seal button style (flat, no glow)
     func idiomarkPrimaryButton() -> some View {
         self
-            .foregroundStyle(.white)
+            .foregroundStyle(IdiomarkTheme.Colors.background)  // paper on seal
             .background(IdiomarkTheme.Colors.primaryGradient)
             .cornerRadius(IdiomarkTheme.CornerRadius.md)
-            .shadow(color: IdiomarkTheme.Colors.cyan.opacity(0.3), radius: 8, y: 4)
+            .shadow(color: IdiomarkTheme.Colors.textPrimary.opacity(0.12), radius: 0, x: 4, y: 4)
     }
 
-    /// Apply amber accent style
+    /// Apply seal accent style
     func idiomarkAccent() -> some View {
         self
             .foregroundStyle(IdiomarkTheme.Colors.amber)
     }
 
-    /// Apply paper texture overlay (brutalist effect)
+    /// Apply paper grain overlay
     func idiomarkPaperTexture() -> some View {
         self.overlay(
             RoundedRectangle(cornerRadius: IdiomarkTheme.CornerRadius.lg)
-                .fill(Color.white.opacity(0.02))
-                .blendMode(.overlay)
+                .fill(Color.black.opacity(0.012))
+                .blendMode(.multiply)
         )
     }
 }
