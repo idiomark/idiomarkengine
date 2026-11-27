@@ -87,6 +87,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # TruffleHog base..head scanning needs full history
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -148,7 +151,9 @@ jobs:
       - name: Scan for secrets
         uses: trufflesecurity/trufflehog@main
         with:
-          path: packages/adapters/${{ matrix.adapter }}
+          # must be the git repo root — a subdirectory is not itself a repo and
+          # TruffleHog falls back to cloning /tmp, which fails
+          path: .
           base: ${{ github.event.repository.default_branch }}
           head: HEAD
 
