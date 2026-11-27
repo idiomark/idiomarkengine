@@ -199,7 +199,7 @@ class AdapterValidator {
       // Run tests and get coverage
       try {
         const output = execSync(
-          `pnpm test:coverage --filter @idiomark/adapter-${this.adapterName} --reporter=json`,
+          `pnpm --filter @idiomark/adapter-${this.adapterName} run test:coverage --reporter=json`,
           { encoding: 'utf-8', cwd: resolve(__dirname, '..') }
         )
 
