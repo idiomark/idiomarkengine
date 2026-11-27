@@ -170,21 +170,20 @@ REDDIT_CALLBACK_URL=http://localhost:3000/api/oauth/reddit/callback
 
 ## Design Philosophy
 
-> **Brand note:** the palette below is the in-app dashboard theme (dark, cyan/blue gradients). It does not match the shipped idiomark.org site brand (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono). Two visual identities currently coexist between the app and the public site; reconciling them is an open decision.
+> **Brand note (resolved 2026-11-26):** the idiomark.org site theme is canonical (Jordan ruling) — Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono. The theme CSS layer has been recolored to these tokens. Hardcoded colors inside individual page components may still need a follow-up sweep.
 
-### Developer-First Aesthetic
-- Dark mode by default
+### Editorial, Light-First Aesthetic
+- Paper/ink light theme (canonical idiomark.org look)
 - Clean, minimal interface
-- Code-friendly typography
+- Serif display (EB Garamond) + mono code/labels (IBM Plex Mono)
 - Keyboard navigation support
 - ARIA labels for accessibility
 
 ### Color Palette
-- **Primary**: Cyan (#22d3ee) to Blue (#2563eb) gradient
-- **Success**: Emerald
-- **Warning**: Amber/Yellow
-- **Error**: Red
-- **Neutral**: Slate scale
+- **Background**: Paper (#F3EEE4) / Paper-deep (#EBE4D6)
+- **Text**: Ink (#1C1B19) with 60/30/12% alpha tiers
+- **Accent**: Seal (#B8402A) — the only accent color; Seal-deep (#96321F) for pressed/hover
+- **Borders**: ink-12; emphasis via weight, not color
 
 ### Responsive Design
 - Mobile-first approach

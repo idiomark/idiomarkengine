@@ -7,6 +7,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['var(--font-display)'],
+        serif: ['var(--font-display)'],
+        sans: ['var(--font-display)'],
+        mono: ['var(--font-mono)'],
+      },
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',

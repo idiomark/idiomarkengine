@@ -7,47 +7,46 @@
  */
 
 /* === Custom Fonts === */
-@import url('https://fonts.bunny.net/css?family=jetbrains-mono:300,400,500,600,700|ibm-plex-mono:400,500,600&display=swap');
 
 /* === CSS Variables - Terminal Palette === */
 :root {
   /* Primary - Terminal Green */
-  --idiomarkd-primary: #00FF41;
-  --idiomarkd-primary-hover: #33FF66;
-  --idiomarkd-primary-dim: #00CC33;
-  --idiomarkd-bg: #0D1117;
-  --idiomarkd-bg-subtle: #161B22;
-  --idiomarkd-surface: #0A0F12;
+  --idiomarkd-primary: #B8402A;
+  --idiomarkd-primary-hover: #B8402A;
+  --idiomarkd-primary-dim: #B8402A;
+  --idiomarkd-bg: #F3EEE4;
+  --idiomarkd-bg-subtle: #EBE4D6;
+  --idiomarkd-surface: #EBE4D6;
 
   /* Secondary */
-  --idiomarkd-border: #30363D;
-  --idiomarkd-accent: #C9A86C;
-  --idiomarkd-gold: #C9A86C;
+  --idiomarkd-border: rgba(28, 27, 25, 0.12);
+  --idiomarkd-accent: #B8402A;
+  --idiomarkd-gold: #B8402A;
 
   /* Terminal ANSI Colors */
-  --idiomarkd-red: #FF7B72;
-  --idiomarkd-yellow: #D29922;
-  --idiomarkd-blue: #58A6FF;
-  --idiomarkd-magenta: #BC8CFF;
-  --idiomarkd-cyan: #39C5CF;
+  --idiomarkd-red: #96321F;
+  --idiomarkd-yellow: #B8402A;
+  --idiomarkd-blue: #B8402A;
+  --idiomarkd-magenta: #B8402A;
+  --idiomarkd-cyan: #B8402A;
 
   /* Text */
-  --idiomarkd-text: #F0F6FC;
-  --idiomarkd-text-muted: #8B949E;
-  --idiomarkd-text-ghost: #484F58;
+  --idiomarkd-text: #1C1B19;
+  --idiomarkd-text-muted: rgba(28, 27, 25, 0.6);
+  --idiomarkd-text-ghost: rgba(28, 27, 25, 0.3);
 
   /* Fonts */
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
-  --font-serif: 'Crimson Pro', Georgia, serif;
+
+  --font-serif: var(--font-display);
 
   /* Gradients */
   --gradient-terminal: linear-gradient(135deg, var(--idiomarkd-primary), var(--idiomarkd-cyan));
   --gradient-depth: linear-gradient(180deg, var(--idiomarkd-bg) 0%, var(--idiomarkd-bg-subtle) 100%);
 
   /* Glows */
-  --glow-primary: 0 0 10px #00FF41, 0 0 20px rgba(0, 255, 65, 0.3);
-  --glow-subtle: 0 0 5px rgba(0, 255, 65, 0.2);
-  --glow-text: 0 0 8px rgba(0, 255, 65, 0.4);
+  --glow-primary: none;
+  --glow-subtle: none;
+  --glow-text: none;
 }
 
 /* === Base Page === */
@@ -84,7 +83,7 @@
   height: 300px;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(ellipse at center top, rgba(0, 255, 65, 0.06) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center top, rgba(184, 64, 42, 0.06) 0%, transparent 70%);
 }
 
 /* === Element Badge === */
@@ -104,7 +103,7 @@
   height: 12px;
   border-top: 2px solid var(--idiomarkd-primary);
   border-left: 2px solid var(--idiomarkd-primary);
-  filter: drop-shadow(0 0 2px var(--idiomarkd-primary));
+  filter: none;
 }
 
 .idiomarkd-element::after {
@@ -116,7 +115,7 @@
   height: 12px;
   border-top: 2px solid var(--idiomarkd-primary);
   border-right: 2px solid var(--idiomarkd-primary);
-  filter: drop-shadow(0 0 2px var(--idiomarkd-primary));
+  filter: none;
 }
 
 /* === Typography === */
@@ -126,7 +125,7 @@
   letter-spacing: 0.02em;
   line-height: 1.1;
   color: var(--idiomarkd-primary);
-  text-shadow: var(--glow-text);
+  text-shadow: none;
 }
 
 .idiomarkd-mono {
@@ -153,7 +152,7 @@
 }
 
 .idiomarkd-card:hover {
-  border-color: rgba(0, 255, 65, 0.4);
+  border-color: rgba(184, 64, 42, 0.4);
 }
 
 /* === Buttons === */
@@ -207,7 +206,7 @@
 }
 
 .idiomarkd-button-secondary:hover {
-  background: rgba(0, 255, 65, 0.1);
+  background: rgba(184, 64, 42, 0.1);
   box-shadow: var(--glow-subtle);
 }
 
@@ -230,7 +229,7 @@
 
 .idiomarkd-input:focus {
   border-color: var(--idiomarkd-primary);
-  box-shadow: 0 0 0 2px rgba(0, 255, 65, 0.15);
+  box-shadow: 0 0 0 2px rgba(184, 64, 42, 0.15);
 }
 
 /* === Code Block === */
@@ -255,7 +254,7 @@
   height: 100%;
   background: var(--idiomarkd-primary);
   transition: width 0.5s ease;
-  box-shadow: 0 0 6px var(--idiomarkd-primary);
+  box-shadow: none;
 }
 
 /* === Tags === */
@@ -267,18 +266,18 @@
   font-size: 0.625rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border: 1px solid rgba(0, 255, 65, 0.3);
+  border: 1px solid rgba(184, 64, 42, 0.3);
   color: var(--idiomarkd-primary);
-  background: rgba(0, 255, 65, 0.05);
+  background: rgba(184, 64, 42, 0.05);
 }
 
 /* === Animations === */
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 10px var(--idiomarkd-primary), 0 0 20px rgba(0, 255, 65, 0.3);
+    box-shadow: none;
   }
   50% {
-    box-shadow: 0 0 15px var(--idiomarkd-primary), 0 0 30px rgba(0, 255, 65, 0.4);
+    box-shadow: none;
   }
 }
 
@@ -325,15 +324,15 @@
 
 .idiomarkd-page ::-webkit-scrollbar-thumb {
   background: var(--idiomarkd-surface);
-  border: 1px solid rgba(0, 255, 65, 0.2);
+  border: 1px solid rgba(184, 64, 42, 0.2);
 }
 
 .idiomarkd-page ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 65, 0.3);
+  background: rgba(184, 64, 42, 0.3);
 }
 
 /* === Selection === */
 .idiomarkd-page ::selection {
-  background: rgba(0, 255, 65, 0.3);
+  background: rgba(184, 64, 42, 0.3);
   color: var(--idiomarkd-text);
 }
