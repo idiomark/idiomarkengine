@@ -20,8 +20,9 @@ export interface DeveloperExtractionOptions {
   startDate?: Date
   /** End date for fetching code */
   endDate?: Date
-  /** Specific repositories to analyze (default: all user repos) */
-  repos?: string[]
+  /** Specific repositories to analyze (default: all user repos).
+   *  Accepts plain names ("owner/repo") or repository objects with a full_name. */
+  repos?: Array<string | { full_name: string }>
 }
 
 export interface DeveloperExtractionResult {

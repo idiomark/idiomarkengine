@@ -35,7 +35,10 @@ export type {
   DeveloperExtractionResult
 } from './developer-extractor'
 
-export { DeveloperExtractor } from './developer-extractor'
+// Value import must carry the explicit .ts extension: the adapter structural
+// suite loads src/index.ts directly with Node type-stripping, which requires
+// full specifiers.
+export { DeveloperExtractor } from './developer-extractor.ts'
 
 import type {
   GitHubUser,
@@ -168,10 +171,27 @@ export class GitHubAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize raw GitHub content to standard format
+   * Normalize raw GitHub content into the core pipeline's NormalizedContent
+   * shape. This is the seam between platform fetching and the extraction
+   * engine: `IdiomarkExtractor.extractFromContent()` consumes exactly this.
    */
   normalize(raw: RawContent): NormalizedContent {
-    return raw as unknown as NormalizedContent
+    // GitHub item kinds (profile, commit, issue, pull_request, discussion) are
+    // authored posts; issue/PR comments map to 'comment'.
+    const type: NormalizedContent['type'] =
+      raw.type === 'comment' ? 'comment' : 'post'
+
+    return {
+      id: raw.id,
+      platform: this.name,
+      type,
+      text: raw.text,
+      timestamp: raw.created_at,
+      author: raw.author,
+      metrics: raw.metrics,
+      metadata: raw.metadata,
+      raw
+    }
   }
 
   /**
