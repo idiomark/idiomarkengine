@@ -1,5 +1,7 @@
 # Idiomark Protocol: Brand Ecosystem System
 
+> **Canonical palette note (2026-11-26):** Preservation Gold `#C9A86C` / Archival Black `#0A0C0F` are DROPPED as canonical values (Jordan ruling). Canonical identity = idiomark.org site theme (Paper `#F3EEE4` / Ink `#1C1B19` / Seal `#B8402A` — see [GUIDELINES.md](./GUIDELINES.md)). Element palette assignments below are heritage/reference only.
+
 ## [ PERIODIC IDENTITY ] - V1.0 STABLE
 
 ### 1. Ecosystem Philosophy

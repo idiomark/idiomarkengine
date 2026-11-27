@@ -1,5 +1,7 @@
 # Idiomark Protocol Brand Ecosystem
 
+> **Canonical palette note (2026-11-26):** Preservation Gold `#C9A86C` is DROPPED as the canonical accent (Jordan ruling). The canonical identity is the idiomark.org site theme (Paper `#F3EEE4` / Ink `#1C1B19` / Seal `#B8402A`, EB Garamond + IBM Plex Mono — see [GUIDELINES.md](./GUIDELINES.md)). The per-element color catalog below is heritage/reference only.
+
 ## The Periodic Identity System
 
 The Idiomark Protocol uses a periodic table-inspired brand system where each sub-brand is represented as a distinct "element" with its own symbol, color scheme, and visual identity while maintaining cohesive design DNA.
