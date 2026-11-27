@@ -1,64 +1,65 @@
 # Idiomark Protocol: Brand Identity Guidelines
 
-> **Drift note (2026-11-25, open decision):** This directory's "Digital Archeology" spec (Preservation Gold / Archival Black, Crimson Pro) does not match the shipped idiomark.org site brand (Paper #F3EEE4 / Ink #1C1B19 / Seal #B8402A, EB Garamond + IBM Plex Mono), and neither matches the dark cyan/blue "Digital Archeology" palette in `packages/mobile-sdk-ios/DesignSystem/IdiomarkTheme.swift`. Three visual identities currently coexist in the repo. Reconciling them is an open decision — no code has been changed.
+> **Canonical (2026-11-26, Jordan ruling):** the "Preservation Gold" identity (Preservation Gold `#C9A86C` / Archival Black `#0A0C0F`, Crimson Pro / Instrument Sans) is **DROPPED**. The shipped idiomark.org site theme is the single canonical identity. The token block below is verbatim from `idiomark.github.io/styles.css`. Artwork in this directory (SVG logos, favicon pack) is heritage — left untouched.
 
-## [ DIGITAL ARCHEOLOGY ] - V1.0 STABLE
+## [ EDITORIAL SPEC-SHEET ] - CANONICAL
+
+Canonical source of truth: https://idiomark.github.io (`styles.css` + `index.html`).
 
 ### 1. Brand Philosophy
 
-The Idiomark Protocol is not just a technical standard; it is a **digital preservaton initiative**. The brand should evoke the feeling of a world-class archive or museum, where digital identities are treated as archaeological specimens to be preserved for eternity.
+Light, editorial, paper-and-ink. An idiomark is a stamped, verifiable artifact — the brand should read like a notarized spec sheet printed on archival paper, with a single sealing-wax accent.
 
-**Key Adjectives**: Archival, Brutalist, Premium, Digital-Parchment, Permanent, Sovereign.
-
----
-
-### 2. Color Palette
-
-The secondary colors must always serve to highlight the primary "Deep Black" and "Preservation Gold".
-
-| Name                  | Hex       | Usage                                  |
-| :-------------------- | :-------- | :------------------------------------- |
-| **Preservation Gold** | `#C9A86C` | Primary Accents, Logos, Call-to-Action |
-| **Archival Black**    | `#0A0C0F` | Main Background (Deep Contrast)        |
-| **Specimen Charcoal** | `#1A1D23` | Secondary Background, Surface Areas    |
-| **Ink White**         | `#E8E4DC` | Body Text, Secondary Metadata          |
-| **Amber Caution**     | `#D4A574` | Hover states, V2 Beta features         |
-| **Sealing Wax Red**   | `#B85C5C` | Errors, Critical metadata              |
+**Key Adjectives**: Editorial, Archival, Precise, Stamped, Permanent, Quiet.
 
 ---
+
+### 2. Color Palette (canonical tokens)
+
+```css
+--paper: #F3EEE4;
+--paper-deep: #EBE4D6;
+--ink: #1C1B19;
+--ink-60: rgba(28, 27, 25, 0.6);
+--ink-30: rgba(28, 27, 25, 0.3);
+--ink-12: rgba(28, 27, 25, 0.12);
+--seal: #B8402A;
+--seal-deep: #96321F;
+```
+
+- Paper backgrounds, ink text.
+- **Seal is the ONLY accent color.** No gradients, no glows, no glassmorphism.
+- Borders are `ink-12`; borders gain weight (ink / `ink-30`) for emphasis, not color.
+- Selection: seal background, paper text. Focus: 2px seal outline.
 
 ### 3. Typography
 
-A clear hierarchy between narrative, data, and metadata.
-
-- **Display / Narrative**: `Crimson Pro` (Serif)
-  - _Usage_: Main headlines, abstract excerpts, lore descriptions.
-  - _Feel_: Academic, prestigious, timeless.
-- **Interface / Sans**: `Instrument Sans` (Sans-Serif)
-  - _Usage_: UI labels, buttons, primary navigation.
-  - _Feel_: Modern, neutral, precise.
-- **Metadata / Code**: `IBM Plex Mono` (Monospace)
-  - _Usage_: Catalog numbers, system logs, technical metadata, labels.
+- **Display / Narrative**: `EB Garamond` (Serif) — fallback `"EB Garamond", Georgia, serif`.
+  - _Usage_: Headlines, body narrative, ledes. Italic for emphasis (seal).
+  - _Feel_: Editorial, literary, timeless.
+- **Metadata / Code**: `IBM Plex Mono` — fallback `"IBM Plex Mono", ui-monospace, monospace`.
+  - _Usage_: Labels, kickers, code, chips, catalog numbers, uppercase micro-type.
   - _Feel_: Technical, forensic, archival.
 
 ---
 
 ### 4. Layout & Visual Language
 
-- **The Grid**: Always use subtle grid lines (`rgba(201, 168, 108, 0.05)`) to suggest a coordinate system or storage drawer.
-- **Archival Borders**: Borders should be thin (`1px`) and primary gold. Avoid rounded corners—use sharp 2px radius for a "specimen slide" look.
-- **The Texture**: A procedural fractal noise overlay (`Soft-Light` blend mode) is required to simulate "Digital Parchment".
-- **The Barcode**: Use barcode-like decorations `|| ||| | ||` at the bottoms of sections to represent archival cataloging.
+- **Borders**: thin `1px` in `ink-12`; strong rules in solid ink (e.g. `3px double` masthead rule, `2px` step tops).
+- **Shadows**: offset hard shadows only (`10px 10px 0 var(--ink-12)`, `4px 4px 0 var(--ink)`) — never blur glows.
+- **Texture**: faint paper grain (SVG fractal noise, multiply blend) — optional, low opacity.
+- **The Stamp**: rotated seal-outline stamp (`border: 2px solid var(--seal)` + offset outline) is the signature artifact mark.
+- **The Barcode**: barcode-like decorations `|| ||| | ||` at section bottoms may remain as heritage detail, rendered in ink — never gold.
 
 ---
 
 ### 5. Logo Usage
 
-The Idiomark logo consists of the **Preservation Monogram** (the square "P") and the **DNA Pattern** backdrop.
+The artwork in this directory (Preservation Monogram, DNA pattern, sub-pack marks) is heritage and unchanged. New surfaces use the canonical `logos/` marks rendered in ink on paper, with seal reserved for accents.
 
 - **Min-Width**: 32px.
 - **Clearance**: Equal to 25% of the logo width on all sides.
-- **Restrictions**: Never skew or rotate. The monogram "P" must always be in the primary serif font.
+- **Restrictions**: Never skew or rotate. Never recolor the mark to Preservation Gold.
 
 ---
 
@@ -67,4 +68,5 @@ The Idiomark logo consists of the **Preservation Monogram** (the square "P") and
 **Protocol**: Idiomark Characterization
 **ID**: BRAND-SPEC-001
 **Created**: FEB 2026
+**Re-cut**: NOV 2026 (Preservation Gold dropped; site theme canonical)
 **Status**: ACTIVE
