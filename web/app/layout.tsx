@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "./providers/auth-provider";
-import { Crimson_Pro, IBM_Plex_Mono } from "next/font/google";
+import { EB_Garamond, IBM_Plex_Mono } from "next/font/google";
 
-// Two fonts only: Crimson Pro (display) + IBM Plex Mono (code)
-const crimsonPro = Crimson_Pro({
+// Canonical idiomark.org pairing: EB Garamond (display) + IBM Plex Mono (code)
+const ebGaramond = EB_Garamond({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
   preload: true,
-  weight: ["200", "300", "400", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -43,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${crimsonPro.variable} ${ibmPlexMono.variable}`}
+      className={`dark ${ebGaramond.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

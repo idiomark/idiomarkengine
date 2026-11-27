@@ -7,43 +7,42 @@
  */
 
 /* === Custom Fonts === */
-@import url('https://fonts.bunny.net/css?family=playfair-display:400,500,600,700,800,900|cormorant-garamond:300,400,500,600,700|jetbrains-mono:300,400,500&display=swap');
 
 /* === CSS Variables - The Archive Palette === */
 :root {
   /* Void Backgrounds */
-  --void-deep: #0A0A0C;
-  --void-surface: #0F0F12;
-  --void-card: #141418;
-  --void-border: #1A1A1E;
+  --void-deep: #F3EEE4;
+  --void-surface: #EBE4D6;
+  --void-card: #EBE4D6;
+  --void-border: #EBE4D6;
 
   /* Heritage Gold */
-  --gold: #C9A86C;
-  --gold-bright: #D4B87A;
-  --gold-dim: #8B8578;
-  --gold-dark: #5A5850;
+  --gold: #B8402A;
+  --gold-bright: #B8402A;
+  --gold-dim: rgba(28, 27, 25, 0.6);
+  --gold-dark: rgba(28, 27, 25, 0.3);
 
   /* Text Hierarchy */
-  --text-primary: #E8E4DC;
-  --text-muted: #8B8578;
-  --text-ghost: #5A5850;
-  --text-accent: #C9A86C;
+  --text-primary: #1C1B19;
+  --text-muted: rgba(28, 27, 25, 0.6);
+  --text-ghost: rgba(28, 27, 25, 0.3);
+  --text-accent: #B8402A;
 
   /* Extraction States */
-  --extract-ready: #C9A86C;
-  --extract-active: #D4B87A;
-  --extract-complete: #B8A25C;
+  --extract-ready: #B8402A;
+  --extract-active: #B8402A;
+  --extract-complete: #96321F;
 
   /* Personality Accent Colors */
-  --accent-warm: #D4A574;
-  --accent-cool: #74A5D4;
-  --accent-earth: #8BA574;
-  --accent-rose: #D4748B;
+  --accent-warm: #B8402A;
+  --accent-cool: #B8402A;
+  --accent-earth: #96321F;
+  --accent-rose: #B8402A;
 
   /* Fonts */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: 'Cormorant Garamond', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-serif: var(--font-display);
+  --font-body: var(--font-display);
+
 
   /* Spacing */
   --cabinet-gap: 2rem;
@@ -57,8 +56,8 @@
 /* === Archive Grid Background === */
 .archive-grid {
   background-image:
-    linear-gradient(rgba(201, 168, 108, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 168, 108, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(184, 64, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 64, 42, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
@@ -283,13 +282,13 @@
 }
 
 .character-card:hover {
-  border-color: var(--gold)/40;
+  border-color: rgba(184, 64, 42, 0.3);
   transform: translateY(-4px);
 }
 
 .character-card--selected {
   border-color: var(--gold);
-  box-shadow: 0 0 30px var(--gold)/20;
+  box-shadow: 4px 4px 0 rgba(28, 27, 25, 0.12);
 }
 
 .character-card__image {
@@ -395,7 +394,7 @@
 }
 
 .cabinet-input:focus {
-  border-color: var(--gold)/40;
+  border-color: rgba(184, 64, 42, 0.3);
 }
 
 /* === Platform Tabs === */
@@ -659,7 +658,7 @@
 
 /* === Specimen Card Hover Glow === */
 .specimen-card:hover {
-  box-shadow: 0 0 20px rgba(201, 168, 108, 0.1);
+  box-shadow: none;
 }
 
 /* === Zone Scrollbar Styling === */
@@ -672,9 +671,9 @@
 }
 
 .zone-scroll::-webkit-scrollbar-thumb {
-  background: rgba(201, 168, 108, 0.2);
+  background: rgba(184, 64, 42, 0.2);
 }
 
 .zone-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 168, 108, 0.4);
+  background: rgba(184, 64, 42, 0.4);
 }

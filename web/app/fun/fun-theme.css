@@ -7,35 +7,34 @@
  */
 
 /* === Custom Fonts === */
-@import url('https://fonts.bunny.net/css?family=syne:400,500,600,700,800|jetbrains-mono:300,400,500,600|permanent-marker:400&display=swap');
 
 /* === CSS Variables - The Chaos Palette === */
 :root {
   /* Deep Void */
-  --void: #08080C;
-  --void-light: #0F0F15;
-  --void-surface: #161620;
+  --void: #F3EEE4;
+  --void-light: #EBE4D6;
+  --void-surface: #EBE4D6;
 
   /* Neon Chaos */
-  --neon-magenta: #FF00FF;
-  --neon-cyan: #00FFFF;
-  --neon-lime: #00FF88;
-  --neon-orange: #FF6B00;
-  --neon-pink: #FF0080;
+  --neon-magenta: #B8402A;
+  --neon-cyan: #B8402A;
+  --neon-lime: #B8402A;
+  --neon-orange: #B8402A;
+  --neon-pink: #B8402A;
 
   /* Heritage */
-  --gold: #C9A86C;
+  --gold: #B8402A;
 
   /* Text */
-  --text-bright: #FFFFFF;
-  --text-normal: #E0E0E8;
-  --text-muted: #8888AA;
-  --text-ghost: #555566;
+  --text-bright: #1C1B19;
+  --text-normal: #1C1B19;
+  --text-muted: rgba(28, 27, 25, 0.6);
+  --text-ghost: rgba(28, 27, 25, 0.3);
 
   /* Fonts */
-  --font-display: 'Permanent Marker', cursive;
-  --font-heading: 'Syne', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+
+  --font-heading: var(--font-display);
+
 
   /* Chaos Gradients */
   --gradient-chaos: linear-gradient(135deg, var(--neon-magenta), var(--neon-cyan), var(--neon-lime));
@@ -43,9 +42,9 @@
   --gradient-mint: linear-gradient(135deg, var(--neon-cyan), var(--neon-lime));
 
   /* Glows */
-  --glow-magenta: 0 0 20px var(--neon-magenta), 0 0 40px rgba(255, 0, 255, 0.4);
-  --glow-cyan: 0 0 20px var(--neon-cyan), 0 0 40px rgba(0, 255, 255, 0.4);
-  --glow-lime: 0 0 20px var(--neon-lime), 0 0 40px rgba(0, 255, 136, 0.4);
+  --glow-magenta: none;
+  --glow-cyan: none;
+  --glow-lime: none;
 
   /* Animation */
   --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
@@ -76,10 +75,10 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 20%, rgba(255, 0, 255, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 80% 30%, rgba(0, 255, 255, 0.06) 0%, transparent 35%),
-    radial-gradient(circle at 40% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 30%),
-    radial-gradient(circle at 90% 90%, rgba(255, 107, 0, 0.04) 0%, transparent 25%);
+    radial-gradient(circle at 20% 20%, rgba(184, 64, 42, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(184, 64, 42, 0.06) 0%, transparent 35%),
+    radial-gradient(circle at 40% 80%, rgba(184, 64, 42, 0.05) 0%, transparent 30%),
+    radial-gradient(circle at 90% 90%, rgba(184, 64, 42, 0.04) 0%, transparent 25%);
   animation: blobFloat 20s ease-in-out infinite;
 }
 
@@ -141,7 +140,7 @@
   font-family: var(--font-heading);
   font-weight: 800;
   color: var(--neon-magenta);
-  text-shadow: 0 0 10px var(--neon-magenta);
+  text-shadow: none;
 }
 
 .fun-element__number {
@@ -184,7 +183,7 @@
 /* === Cards === */
 .fun-card {
   background: var(--void-light);
-  border: 1px solid rgba(255, 0, 255, 0.2);
+  border: 1px solid rgba(184, 64, 42, 0.2);
   position: relative;
   transition: all 0.3s var(--ease-chaos);
 }
@@ -200,7 +199,7 @@
 }
 
 .fun-card:hover {
-  border-color: rgba(255, 0, 255, 0.4);
+  border-color: rgba(184, 64, 42, 0.4);
   transform: translateY(-2px);
 }
 
@@ -251,7 +250,7 @@
 
 .fun-btn--primary:hover {
   transform: scale(1.02);
-  box-shadow: 0 0 30px rgba(255, 0, 255, 0.5), 0 0 60px rgba(0, 255, 255, 0.3);
+  box-shadow: none;
 }
 
 .fun-btn--primary::before {
@@ -274,7 +273,7 @@
   font-size: 1rem;
   color: var(--text-bright);
   background: var(--void-surface);
-  border: 2px solid rgba(255, 0, 255, 0.2);
+  border: 2px solid rgba(184, 64, 42, 0.2);
   outline: none;
   transition: all 0.2s var(--ease-chaos);
 }
@@ -285,7 +284,7 @@
 
 .fun-input:focus {
   border-color: var(--neon-magenta);
-  box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(184, 64, 42, 0.15);
 }
 
 /* === Tags === */
@@ -304,25 +303,25 @@
 .fun-tag--magenta {
   color: var(--neon-magenta);
   border-color: var(--neon-magenta);
-  background: rgba(255, 0, 255, 0.08);
+  background: rgba(184, 64, 42, 0.08);
 }
 
 .fun-tag--cyan {
   color: var(--neon-cyan);
   border-color: var(--neon-cyan);
-  background: rgba(0, 255, 255, 0.08);
+  background: rgba(184, 64, 42, 0.08);
 }
 
 .fun-tag--lime {
   color: var(--neon-lime);
   border-color: var(--neon-lime);
-  background: rgba(0, 255, 136, 0.08);
+  background: rgba(184, 64, 42, 0.08);
 }
 
 .fun-tag--orange {
   color: var(--neon-orange);
   border-color: var(--neon-orange);
-  background: rgba(255, 107, 0, 0.08);
+  background: rgba(184, 64, 42, 0.08);
 }
 
 /* === Source Selector (Chaotic) === */
@@ -341,22 +340,22 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   background: var(--void-surface);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(28, 27, 25, 0.1);
   color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s var(--ease-chaos);
 }
 
 .fun-source:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(28, 27, 25, 0.3);
   color: var(--text-normal);
 }
 
 .fun-source--active {
   border-color: var(--neon-magenta);
   color: var(--neon-magenta);
-  background: rgba(255, 0, 255, 0.1);
-  box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+  background: rgba(184, 64, 42, 0.1);
+  box-shadow: none;
 }
 
 /* === Spiciness Meter === */
@@ -380,7 +379,7 @@
 
 .fun-spice__bar--active {
   background: var(--neon-orange);
-  box-shadow: 0 0 10px var(--neon-orange);
+  box-shadow: none;
 }
 
 /* === Feature Cards (For the "What can you do" section) === */
@@ -393,13 +392,13 @@
 .fun-feature {
   padding: 1.5rem;
   background: var(--void-light);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(28, 27, 25, 0.05);
   text-align: center;
   transition: all 0.3s var(--ease-chaos);
 }
 
 .fun-feature:hover {
-  border-color: rgba(255, 0, 255, 0.3);
+  border-color: rgba(184, 64, 42, 0.3);
   transform: translateY(-4px);
 }
 

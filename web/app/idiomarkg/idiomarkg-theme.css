@@ -7,41 +7,40 @@
  */
 
 /* === Custom Fonts === */
-@import url('https://fonts.bunny.net/css?family=orbitron:400,500,600,700,800,900|jetbrains-mono:300,400,500,600|rajdhani:400,500,600,700&display=swap');
 
 /* === CSS Variables - Gaming Palette === */
 :root {
   /* Deep Void */
-  --void: #050508;
-  --void-light: #0A0A10;
-  --void-surface: #12121A;
+  --void: #F3EEE4;
+  --void-light: #EBE4D6;
+  --void-surface: #EBE4D6;
 
   /* Gaming Purple (Primary) */
-  --neon-purple: #8B5CF6;
-  --neon-purple-light: #A78BFA;
-  --neon-purple-dark: #7C3AED;
+  --neon-purple: #B8402A;
+  --neon-purple-light: #B8402A;
+  --neon-purple-dark: #B8402A;
 
   /* Accent Neons */
-  --neon-cyan: #00E5FF;
-  --neon-magenta: #FF00FF;
-  --neon-lime: #00FF88;
-  --neon-orange: #FF6B00;
-  --neon-red: #FF4444;
+  --neon-cyan: #B8402A;
+  --neon-magenta: #B8402A;
+  --neon-lime: #B8402A;
+  --neon-orange: #B8402A;
+  --neon-red: #96321F;
 
   /* Heritage */
-  --heritage-gold: #C9A86C;
+  --heritage-gold: #B8402A;
 
   /* Text */
-  --text-bright: #FFFFFF;
-  --text-normal: #E0E0E8;
-  --text-muted: #8888AA;
-  --text-ghost: #555566;
-  --text-spirit: #9CA3AF;
+  --text-bright: #1C1B19;
+  --text-normal: #1C1B19;
+  --text-muted: rgba(28, 27, 25, 0.6);
+  --text-ghost: rgba(28, 27, 25, 0.3);
+  --text-spirit: rgba(28, 27, 25, 0.6);
 
   /* Fonts */
-  --font-display: 'Orbitron', sans-serif;
-  --font-heading: 'Rajdhani', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+
+  --font-heading: var(--font-display);
+
 
   /* Gaming Gradients */
   --gradient-gaming: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
@@ -49,8 +48,8 @@
   --gradient-fire: linear-gradient(135deg, var(--neon-orange), var(--neon-red));
 
   /* Glows */
-  --glow-purple: 0 0 20px var(--neon-purple), 0 0 40px rgba(139, 92, 246, 0.3);
-  --glow-cyan: 0 0 20px var(--neon-cyan), 0 0 40px rgba(0, 229, 255, 0.3);
+  --glow-purple: none;
+  --glow-cyan: none;
 
   /* Animation */
   --ease-gaming: cubic-bezier(0.16, 1, 0.3, 1);
@@ -91,7 +90,7 @@
   height: 400px;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(ellipse at center top, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center top, rgba(184, 64, 42, 0.1) 0%, transparent 70%);
 }
 
 /* === Element Badge === */
@@ -146,7 +145,7 @@
 /* === Cards === */
 .idiomarkg-card {
   background: var(--void-light);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(184, 64, 42, 0.2);
   position: relative;
   transition: all 0.3s var(--ease-gaming);
 }
@@ -162,7 +161,7 @@
 }
 
 .idiomarkg-card:hover {
-  border-color: rgba(139, 92, 246, 0.4);
+  border-color: rgba(184, 64, 42, 0.4);
 }
 
 /* === Buttons === */
@@ -188,7 +187,7 @@
 
 .idiomarkg-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), 0 0 60px rgba(0, 229, 255, 0.2);
+  box-shadow: none;
 }
 
 .idiomarkg-button:disabled {
@@ -217,7 +216,7 @@
 }
 
 .idiomarkg-button-secondary:hover {
-  background: rgba(139, 92, 246, 0.1);
+  background: rgba(184, 64, 42, 0.1);
   box-shadow: var(--glow-purple);
 }
 
@@ -229,7 +228,7 @@
   font-size: 1rem;
   color: var(--text-bright);
   background: var(--void-surface);
-  border: 2px solid rgba(139, 92, 246, 0.2);
+  border: 2px solid rgba(184, 64, 42, 0.2);
   outline: none;
   transition: all 0.2s var(--ease-gaming);
 }
@@ -240,7 +239,7 @@
 
 .idiomarkg-input:focus {
   border-color: var(--neon-purple);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(184, 64, 42, 0.15);
 }
 
 /* === Tags === */
@@ -259,19 +258,19 @@
 .idiomarkg-tag--lime {
   color: var(--neon-lime);
   border-color: var(--neon-lime);
-  background: rgba(0, 255, 136, 0.08);
+  background: rgba(184, 64, 42, 0.08);
 }
 
 .idiomarkg-tag--cyan {
   color: var(--neon-cyan);
   border-color: var(--neon-cyan);
-  background: rgba(0, 229, 255, 0.08);
+  background: rgba(184, 64, 42, 0.08);
 }
 
 .idiomarkg-tag--purple {
   color: var(--neon-purple);
   border-color: var(--neon-purple);
-  background: rgba(139, 92, 246, 0.08);
+  background: rgba(184, 64, 42, 0.08);
 }
 
 /* === Stat Bars === */
@@ -295,17 +294,17 @@
   font-family: var(--font-heading);
   font-size: 0.875rem;
   font-weight: 600;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(0, 229, 255, 0.1));
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: linear-gradient(135deg, rgba(184, 64, 42, 0.1), rgba(184, 64, 42, 0.1));
+  border: 1px solid rgba(184, 64, 42, 0.3);
 }
 
 /* === Animations === */
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 20px var(--neon-purple), 0 0 40px rgba(139, 92, 246, 0.3);
+    box-shadow: none;
   }
   50% {
-    box-shadow: 0 0 30px var(--neon-purple), 0 0 60px rgba(139, 92, 246, 0.5);
+    box-shadow: none;
   }
 }
 
@@ -375,15 +374,15 @@
 
 .idiomarkg-page ::-webkit-scrollbar-thumb {
   background: var(--void-surface);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(184, 64, 42, 0.2);
 }
 
 .idiomarkg-page ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.3);
+  background: rgba(184, 64, 42, 0.3);
 }
 
 /* === Selection === */
 .idiomarkg-page ::selection {
-  background: rgba(139, 92, 246, 0.3);
+  background: rgba(184, 64, 42, 0.3);
   color: var(--text-bright);
 }

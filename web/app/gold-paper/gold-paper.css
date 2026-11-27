@@ -14,41 +14,41 @@
 /* === CSS Variables - Gold Palette === */
 :root {
   /* Gold Spectrum */
-  --gold-deep: #8B7355;
-  --gold-mid: #C9A86C;
-  --gold-light: #D4B896;
-  --gold-pale: #E8DCC8;
-  --gold-shimmer: #F5E6C8;
-  --gold-bright: #E8D4A8;
-  --gold-foil: linear-gradient(135deg, #D4B896 0%, #C9A86C 25%, #8B7355 50%, #C9A86C 75%, #D4B896 100%);
+  --gold-deep: #96321F;
+  --gold-mid: #B8402A;
+  --gold-light: #B8402A;
+  --gold-pale: #B8402A;
+  --gold-shimmer: #B8402A;
+  --gold-bright: #B8402A;
+  --gold-foil: linear-gradient(135deg, #B8402A 0%, #B8402A 25%, #96321F 50%, #B8402A 75%, #B8402A 100%);
   --gold-gradient-text: linear-gradient(135deg, var(--gold-shimmer) 0%, var(--gold-light) 30%, var(--gold-deep) 70%, var(--gold-light) 100%);
 
   /* Contrast */
-  --void: #0A0A0A;
-  --void-soft: #1A1A1A;
-  --void-elevated: #252525;
-  --ink: #0D0D0D;
-  --ink-soft: #2D2D2D;
+  --void: #F3EEE4;
+  --void-soft: #1C1B19;
+  --void-elevated: #EBE4D6;
+  --ink: #F3EEE4;
+  --ink-soft: #EBE4D6;
 
   /* Text on Gold */
-  --text-void: #0A0A0A;
-  --text-void-muted: #3A3530;
-  --text-gold: #5A4D3A;
+  --text-void: #F3EEE4;
+  --text-void-muted: rgba(28, 27, 25, 0.12);
+  --text-gold: #96321F;
 
   /* Text on Dark */
-  --text-light: #FAFAF8;
-  --text-light-muted: #B8B0A0;
-  --text-light-ghost: #6A635A;
+  --text-light: #1C1B19;
+  --text-light-muted: rgba(28, 27, 25, 0.3);
+  --text-light-ghost: rgba(28, 27, 25, 0.3);
 
   /* Accent */
-  --accent-copper: #B87333;
-  --accent-bronze: #8B4513;
+  --accent-copper: #96321F;
+  --accent-bronze: #96321F;
 
   /* Typography */
-  --font-display: 'Cinzel', 'Times New Roman', serif;
-  --font-body: 'Spectral', 'Cormorant Garamond', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --font-barcode: 'Libre Barcode EAN13', cursive;
+
+  --font-body: var(--font-display);
+
+  --font-barcode: var(--font-mono);
 
   /* Spacing - Editorial */
   --space-xs: 0.25rem;
@@ -136,8 +136,8 @@
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 20% 30%, rgba(232, 212, 168, 0.3) 0%, transparent 25%),
-    radial-gradient(circle at 80% 70%, rgba(139, 115, 85, 0.2) 0%, transparent 30%);
+    radial-gradient(circle at 20% 30%, rgba(184, 64, 42, 0.3) 0%, transparent 25%),
+    radial-gradient(circle at 80% 70%, rgba(150, 50, 31, 0.2) 0%, transparent 30%);
   transition: transform 0.3s var(--ease-smooth);
 }
 
@@ -150,9 +150,9 @@
   background: linear-gradient(
     105deg,
     transparent 35%,
-    rgba(255, 255, 255, 0.05) 42%,
-    rgba(255, 255, 255, 0.12) 50%,
-    rgba(255, 255, 255, 0.05) 58%,
+    rgba(28, 27, 25, 0.05) 42%,
+    rgba(28, 27, 25, 0.12) 50%,
+    rgba(28, 27, 25, 0.05) 58%,
     transparent 65%
   );
   background-size: 300% 100%;
@@ -173,7 +173,7 @@
   background: linear-gradient(
     75deg,
     transparent 45%,
-    rgba(255, 255, 255, 0.03) 50%,
+    rgba(28, 27, 25, 0.03) 50%,
     transparent 55%
   );
   background-size: 250% 100%;
@@ -221,7 +221,7 @@
   border-radius: 50%;
   opacity: 0;
   animation: floatParticle 20s linear infinite;
-  box-shadow: 0 0 6px var(--gold-light), 0 0 12px rgba(201, 168, 108, 0.3);
+  box-shadow: none;
 }
 
 .gold-particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 22s; }
@@ -271,7 +271,7 @@
   text-align: center;
   margin-bottom: var(--space-5xl);
   padding-bottom: var(--space-3xl);
-  border-bottom: 1px solid rgba(139, 115, 85, 0.3);
+  border-bottom: 1px solid rgba(150, 50, 31, 0.3);
   position: relative;
 }
 
@@ -327,11 +327,11 @@
 }
 
 .gold-title:hover::after {
-  border-color: rgba(139, 115, 85, 0.3);
+  border-color: rgba(150, 50, 31, 0.3);
 }
 
 .gold-title:hover {
-  background: linear-gradient(135deg, rgba(212, 184, 150, 0.08) 0%, transparent 50%, rgba(212, 184, 150, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(184, 64, 42, 0.08) 0%, transparent 50%, rgba(184, 64, 42, 0.05) 100%);
 }
 
 .gold-title-accent {
@@ -420,7 +420,7 @@
   font-weight: 400;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(139, 115, 85, 0.2);
+  -webkit-text-stroke: 1px rgba(150, 50, 31, 0.2);
   margin-bottom: calc(var(--space-sm) * -1);
   position: relative;
   display: inline-block;
@@ -433,7 +433,7 @@
   left: 3px;
   top: 3px;
   -webkit-text-stroke: 0;
-  color: rgba(139, 115, 85, 0.06);
+  color: rgba(150, 50, 31, 0.06);
   z-index: -1;
 }
 
@@ -500,7 +500,7 @@
 
 /* === Highlight Text === */
 .gold-highlight {
-  background: linear-gradient(120deg, transparent 0%, rgba(212, 184, 150, 0.4) 50%, transparent 100%);
+  background: linear-gradient(120deg, transparent 0%, rgba(184, 64, 42, 0.4) 50%, transparent 100%);
   background-size: 200% 100%;
   padding: 0 var(--space-xs);
   animation: highlightSlide 3s ease-in-out infinite;
@@ -520,8 +520,8 @@
 }
 
 .gold-pillar {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(139, 115, 85, 0.2);
+  background: rgba(28, 27, 25, 0.12);
+  border: 1px solid rgba(150, 50, 31, 0.2);
   padding: var(--space-xl);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -548,17 +548,17 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  background: radial-gradient(circle at 50% 0%, rgba(28, 27, 25, 0.15) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.5s var(--ease-luxury);
 }
 
 .gold-pillar:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(28, 27, 25, 0.2);
   transform: translateY(-8px) scale(1.02);
   box-shadow:
-    0 30px 60px rgba(139, 115, 85, 0.2),
-    0 0 0 1px rgba(201, 168, 108, 0.3);
+    0 30px 60px rgba(150, 50, 31, 0.2),
+    0 0 0 1px rgba(184, 64, 42, 0.3);
 }
 
 .gold-pillar:hover::before {
@@ -612,7 +612,7 @@
   letter-spacing: 0.05em;
   color: var(--text-void-muted);
   padding: var(--space-xs) 0;
-  border-bottom: 1px solid rgba(139, 115, 85, 0.1);
+  border-bottom: 1px solid rgba(150, 50, 31, 0.1);
   position: relative;
   padding-left: var(--space-md);
 }
@@ -659,7 +659,7 @@
   transform: translate(-50%, -50%);
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(201, 168, 108, 0.05) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(184, 64, 42, 0.05) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -679,7 +679,7 @@
 /* === Architecture Diagram === */
 .gold-diagram {
   background: linear-gradient(135deg, var(--void-soft) 0%, var(--ink) 100%);
-  border: 1px solid rgba(201, 168, 108, 0.2);
+  border: 1px solid rgba(184, 64, 42, 0.2);
   padding: var(--space-2xl);
   margin: var(--space-2xl) 0;
   font-family: var(--font-mono);
@@ -734,7 +734,7 @@
 
 .gold-table td {
   padding: var(--space-md) var(--space-lg);
-  border-bottom: 1px solid rgba(139, 115, 85, 0.12);
+  border-bottom: 1px solid rgba(150, 50, 31, 0.12);
   color: var(--text-void-muted);
   vertical-align: top;
   transition: all 0.3s var(--ease-smooth);
@@ -761,7 +761,7 @@
 }
 
 .gold-table tr:hover td {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(28, 27, 25, 0.08);
   color: var(--void);
 }
 
@@ -776,7 +776,7 @@
   padding: var(--space-xl) var(--space-2xl);
   margin: var(--space-3xl) 0;
   position: relative;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(28, 27, 25, 0.06);
   border-left: 2px solid var(--gold-deep);
 }
 
@@ -830,7 +830,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(28, 27, 25, 0.1), transparent);
   animation: badgeShine 3s ease-in-out infinite;
 }
 
@@ -843,7 +843,7 @@
 .gold-footer {
   margin-top: var(--space-5xl);
   padding-top: var(--space-2xl);
-  border-top: 1px solid rgba(139, 115, 85, 0.3);
+  border-top: 1px solid rgba(150, 50, 31, 0.3);
   text-align: center;
   position: relative;
 }
@@ -941,7 +941,7 @@
 .gold-nav-link:hover {
   color: var(--void);
   border-color: var(--gold-deep);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(28, 27, 25, 0.1);
 }
 
 .gold-nav-link svg {
@@ -1079,11 +1079,11 @@
   }
 
   .gold-paper {
-    background: #f5f0e8;
+    background: #1C1B19;
   }
 
   .gold-void-section {
-    background: #1a1a1a;
+    background: #1C1B19;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

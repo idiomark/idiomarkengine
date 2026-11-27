@@ -9,57 +9,56 @@
  */
 
 /* === Custom Fonts === */
-@import url('https://fonts.bunny.net/css?family=syne:400,500,600,700,800|jetbrains-mono:300,400,500,600&display=swap');
 
 /* === CSS Variables - Ethereal Premium Palette === */
 :root {
   /* Crystal Gold - extends existing gold primary */
-  --crystal-gold: #C9A86C;
-  --crystal-gold-light: #E8D5B7;
-  --crystal-gold-dark: #A68B4B;
+  --crystal-gold: #B8402A;
+  --crystal-gold-light: #B8402A;
+  --crystal-gold-dark: #96321F;
 
   /* Refractions - prism effect on hover */
-  --crystal-refraction-1: rgba(201, 168, 108, 0.3);
-  --crystal-refraction-2: rgba(201, 168, 108, 0.1);
-  --crystal-refraction-3: rgba(255, 255, 255, 0.15);
+  --crystal-refraction-1: rgba(184, 64, 42, 0.3);
+  --crystal-refraction-2: rgba(184, 64, 42, 0.1);
+  --crystal-refraction-3: rgba(28, 27, 25, 0.15);
 
   /* Caustic light patterns (sunlight through crystal) */
   --crystal-caustic: radial-gradient(
     ellipse at 30% 20%,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(201, 168, 108, 0.08) 25%,
+    rgba(28, 27, 25, 0.15) 0%,
+    rgba(184, 64, 42, 0.08) 25%,
     transparent 50%
   );
 
   /* Rarity glow colors */
-  --crystal-common: rgba(201, 168, 108, 0.4);
-  --crystal-rare: rgba(147, 197, 253, 0.5);      /* blue sheen */
-  --crystal-epic: rgba(192, 132, 252, 0.5);       /* purple sheen */
-  --crystal-legendary: rgba(251, 191, 36, 0.6);   /* gold + white */
+  --crystal-common: rgba(184, 64, 42, 0.4);
+  --crystal-rare: rgba(184, 64, 42, 0.5);      /* blue sheen */
+  --crystal-epic: rgba(184, 64, 42, 0.5);       /* purple sheen */
+  --crystal-legendary: rgba(184, 64, 42, 0.6);   /* gold + white */
 
   /* Glass morphism */
   --crystal-glass-bg: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.02) 50%,
+    rgba(28, 27, 25, 0.05) 0%,
+    rgba(28, 27, 25, 0.02) 50%,
     rgba(0, 0, 0, 0.02) 100%
   );
-  --crystal-glass-border: rgba(201, 168, 108, 0.2);
+  --crystal-glass-border: rgba(184, 64, 42, 0.2);
 
   /* Text colors for dark mode */
-  --crystal-text-bright: #FFFFFF;
-  --crystal-text-normal: #E0E0E8;
-  --crystal-text-muted: #8888AA;
-  --crystal-text-ghost: #555566;
+  --crystal-text-bright: #1C1B19;
+  --crystal-text-normal: #1C1B19;
+  --crystal-text-muted: rgba(28, 27, 25, 0.6);
+  --crystal-text-ghost: rgba(28, 27, 25, 0.3);
 
   /* Background */
-  --crystal-bg-void: #08080C;
-  --crystal-bg-void-light: #0F0F15;
-  --crystal-bg-surface: #161620;
+  --crystal-bg-void: #F3EEE4;
+  --crystal-bg-void-light: #EBE4D6;
+  --crystal-bg-surface: #EBE4D6;
 
   /* Fonts */
-  --crystal-font-display: 'Syne', sans-serif;
-  --crystal-font-mono: 'JetBrains Mono', monospace;
+  --crystal-font-display: var(--font-display);
+  --crystal-font-mono: var(--font-mono);
 
   /* Animations */
   --crystal-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
@@ -90,10 +89,10 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 20%, rgba(201, 168, 108, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 80% 30%, rgba(147, 197, 253, 0.04) 0%, transparent 35%),
-    radial-gradient(circle at 40% 80%, rgba(192, 132, 252, 0.03) 0%, transparent 30%),
-    radial-gradient(circle at 90% 90%, rgba(251, 191, 36, 0.04) 0%, transparent 25%);
+    radial-gradient(circle at 20% 20%, rgba(184, 64, 42, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(184, 64, 42, 0.04) 0%, transparent 35%),
+    radial-gradient(circle at 40% 80%, rgba(184, 64, 42, 0.03) 0%, transparent 30%),
+    radial-gradient(circle at 90% 90%, rgba(184, 64, 42, 0.04) 0%, transparent 25%);
   animation: etherealFloat 25s ease-in-out infinite;
 }
 
@@ -177,7 +176,7 @@
 }
 
 .crystal-card[data-rarity="legendary"]:hover {
-  box-shadow: 0 8px 32px var(--crystal-legendary), 0 0 60px rgba(251, 191, 36, 0.3);
+  box-shadow: 0 1px 0 rgba(28, 27, 25, 0.12);
 }
 
 /* === Crystal Balance Display === */
@@ -215,25 +214,25 @@
 .crystal-rarity--common {
   color: var(--crystal-gold);
   border: 1px solid var(--crystal-common);
-  background: rgba(201, 168, 108, 0.1);
+  background: rgba(184, 64, 42, 0.1);
 }
 
 .crystal-rarity--rare {
-  color: #93C5FD;
+  color: rgba(184, 64, 42, 0.15);
   border: 1px solid var(--crystal-rare);
-  background: rgba(147, 197, 253, 0.1);
+  background: rgba(184, 64, 42, 0.1);
 }
 
 .crystal-rarity--epic {
-  color: #C084FC;
+  color: #B8402A;
   border: 1px solid var(--crystal-epic);
-  background: rgba(192, 132, 252, 0.1);
+  background: rgba(184, 64, 42, 0.1);
 }
 
 .crystal-rarity--legendary {
-  color: #FBBF24;
+  color: #B8402A;
   border: 1px solid var(--crystal-legendary);
-  background: rgba(251, 191, 36, 0.15);
+  background: rgba(184, 64, 42, 0.15);
 }
 
 /* === Crystal Icon Container === */
@@ -244,24 +243,24 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: rgba(201, 168, 108, 0.1);
+  background: rgba(184, 64, 42, 0.1);
   border: 1px solid var(--crystal-glass-border);
   position: relative;
   z-index: 3;
 }
 
 .crystal-icon--rare {
-  background: rgba(147, 197, 253, 0.1);
+  background: rgba(184, 64, 42, 0.1);
   border-color: var(--crystal-rare);
 }
 
 .crystal-icon--epic {
-  background: rgba(192, 132, 252, 0.1);
+  background: rgba(184, 64, 42, 0.1);
   border-color: var(--crystal-epic);
 }
 
 .crystal-icon--legendary {
-  background: rgba(251, 191, 36, 0.1);
+  background: rgba(184, 64, 42, 0.1);
   border-color: var(--crystal-legendary);
 }
 
@@ -360,7 +359,7 @@
 }
 
 .crystal-btn:hover {
-  box-shadow: 0 0 20px var(--crystal-common);
+  box-shadow: none;
 }
 
 .crystal-btn--primary {
@@ -372,7 +371,7 @@
 
 .crystal-btn--primary:hover {
   transform: scale(1.02);
-  box-shadow: 0 0 30px rgba(201, 168, 108, 0.4);
+  box-shadow: none;
 }
 
 .crystal-btn:disabled {
@@ -388,15 +387,15 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(201, 168, 108, 0.1);
+  background: rgba(28, 27, 25, 0.02);
+  border: 1px solid rgba(184, 64, 42, 0.1);
   border-radius: 8px;
   transition: all 0.2s var(--crystal-ease-smooth);
 }
 
 .crystal-feed-item:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(201, 168, 108, 0.2);
+  background: rgba(28, 27, 25, 0.04);
+  border-color: rgba(184, 64, 42, 0.2);
 }
 
 .crystal-feed-icon {
@@ -406,7 +405,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(201, 168, 108, 0.1);
+  background: rgba(184, 64, 42, 0.1);
 }
 
 .crystal-feed-content {
@@ -450,8 +449,8 @@
 }
 
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 20px var(--crystal-common); }
-  50% { box-shadow: 0 0 40px var(--crystal-common), 0 0 60px rgba(201, 168, 108, 0.3); }
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: none; }
 }
 
 .crystal-animate-reveal {
@@ -462,7 +461,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.1) 50%,
+    rgba(28, 27, 25, 0.1) 50%,
     transparent 100%
   );
   background-size: 200% 100%;
@@ -519,17 +518,17 @@
 }
 
 .crystal-glow--common {
-  box-shadow: 0 0 20px var(--crystal-common);
+  box-shadow: none;
 }
 
 .crystal-glow--rare {
-  box-shadow: 0 0 20px var(--crystal-rare);
+  box-shadow: none;
 }
 
 .crystal-glow--epic {
-  box-shadow: 0 0 20px var(--crystal-epic);
+  box-shadow: none;
 }
 
 .crystal-glow--legendary {
-  box-shadow: 0 0 20px var(--crystal-legendary), 0 0 40px rgba(251, 191, 36, 0.3);
+  box-shadow: none;
 }

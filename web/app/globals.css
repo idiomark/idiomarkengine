@@ -5,97 +5,97 @@
 :root {
   --radius: 0.125rem;
 
-  /* Light Mode - clean, bright with gold accents */
-  --background: #FAF8F3;
-  --foreground: #1A1D23;
+  /* Canonical idiomark.org theme: paper/ink/seal, light editorial (Jordan ruling 2026-11-26) */
+  --background: #F3EEE4;
+  --foreground: #1C1B19;
 
-  --card: #FFFFFF;
-  --card-foreground: #1A1D23;
+  --card: #F3EEE4;
+  --card-foreground: #1C1B19;
 
-  --popover: #FFFFFF;
-  --popover-foreground: #1A1D23;
+  --popover: #F3EEE4;
+  --popover-foreground: #1C1B19;
 
-  --primary: #C9A86C;
-  --primary-foreground: #FFFFFF;
+  --primary: #B8402A;
+  --primary-foreground: #F3EEE4;
 
-  --secondary: #F0EDE5;
-  --secondary-foreground: #1A1D23;
+  --secondary: #EBE4D6;
+  --secondary-foreground: #1C1B19;
 
-  --muted: #E8E4DC;
-  --muted-foreground: #6B7280;
+  --muted: #EBE4D6;
+  --muted-foreground: rgba(28, 27, 25, 0.6);
 
-  --accent: #D4A574;
-  --accent-foreground: #1A1D23;
+  --accent: #B8402A;
+  --accent-foreground: #1C1B19;
 
-  --destructive: #B85C5C;
-  --destructive-foreground: #FFFFFF;
+  --destructive: #96321F;
+  --destructive-foreground: #F3EEE4;
 
-  --border: #D4D0C8;
-  --input: #D4D0C8;
-  --ring: #C9A86C;
+  --border: rgba(28, 27, 25, 0.12);
+  --input: rgba(28, 27, 25, 0.12);
+  --ring: #B8402A;
 
-  --chart-1: #C9A86C;
-  --chart-2: #8B7355;
-  --chart-3: #5C7A6C;
-  --chart-4: #6B5B7A;
-  --chart-5: #7A8B9A;
+  --chart-1: #B8402A;
+  --chart-2: #96321F;
+  --chart-3: #96321F;
+  --chart-4: #96321F;
+  --chart-5: #96321F;
 
   /* Sidebar */
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #1A1D23;
-  --sidebar-primary: #C9A86C;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F0EDE5;
-  --sidebar-accent-foreground: #1A1D23;
-  --sidebar-border: #D4D0C8;
-  --sidebar-ring: #C9A86C;
+  --sidebar: #F3EEE4;
+  --sidebar-foreground: #1C1B19;
+  --sidebar-primary: #B8402A;
+  --sidebar-primary-foreground: #F3EEE4;
+  --sidebar-accent: #EBE4D6;
+  --sidebar-accent-foreground: #1C1B19;
+  --sidebar-border: rgba(28, 27, 25, 0.12);
+  --sidebar-ring: #B8402A;
 }
 
 .dark {
-  /* Dark Mode - deep archival tones with gold accents */
-  --background: #0F1115;
-  --foreground: #F5F1E8;
+  /* Dark mode folded into the canonical paper palette - idiomark.org ships light-only */
+  --background: #F3EEE4;
+  --foreground: #1C1B19;
 
-  --card: #1A1D23;
-  --card-foreground: #F5F1E8;
+  --card: #F3EEE4;
+  --card-foreground: #1C1B19;
 
-  --popover: #1A1D23;
-  --popover-foreground: #F5F1E8;
+  --popover: #F3EEE4;
+  --popover-foreground: #1C1B19;
 
-  --primary: #C9A86C;
-  --primary-foreground: #0F1115;
+  --primary: #B8402A;
+  --primary-foreground: #F3EEE4;
 
-  --secondary: #1E2126;
-  --secondary-foreground: #F5F1E8;
+  --secondary: #EBE4D6;
+  --secondary-foreground: #1C1B19;
 
-  --muted: #2F343D;
-  --muted-foreground: #8B919A;
+  --muted: #EBE4D6;
+  --muted-foreground: rgba(28, 27, 25, 0.6);
 
-  --accent: #D4A574;
-  --accent-foreground: #0F1115;
+  --accent: #B8402A;
+  --accent-foreground: #F3EEE4;
 
-  --destructive: #A34D4D;
-  --destructive-foreground: #F5F1E8;
+  --destructive: #96321F;
+  --destructive-foreground: #F3EEE4;
 
-  --border: #3D3830;
-  --input: #3D3830;
-  --ring: #C9A86C;
+  --border: rgba(28, 27, 25, 0.3);
+  --input: rgba(28, 27, 25, 0.3);
+  --ring: #B8402A;
 
-  --chart-1: #C9A86C;
-  --chart-2: #8B7355;
-  --chart-3: #5C7A6C;
-  --chart-4: #6B5B7A;
-  --chart-5: #7A8B9A;
+  --chart-1: #B8402A;
+  --chart-2: #96321F;
+  --chart-3: #96321F;
+  --chart-4: #96321F;
+  --chart-5: #96321F;
 
   /* Sidebar */
-  --sidebar: #0F1115;
-  --sidebar-foreground: #E8E4DC;
-  --sidebar-primary: #C9A86C;
-  --sidebar-primary-foreground: #0F1115;
-  --sidebar-accent: #1E2126;
-  --sidebar-accent-foreground: #E8E4DC;
-  --sidebar-border: #2A2E35;
-  --sidebar-ring: #C9A86C;
+  --sidebar: #F3EEE4;
+  --sidebar-foreground: #1C1B19;
+  --sidebar-primary: #B8402A;
+  --sidebar-primary-foreground: #F3EEE4;
+  --sidebar-accent: #EBE4D6;
+  --sidebar-accent-foreground: #1C1B19;
+  --sidebar-border: #EBE4D6;
+  --sidebar-ring: #B8402A;
 }
 
 @layer base {
@@ -108,14 +108,14 @@
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     min-height: 100vh;
   }
 
-  /* Selection styling - amber highlight for "preserved" feel */
+  /* Selection - seal on paper, per idiomark.org */
   ::selection {
-    background-color: #C9A86C;
-    color: #1A1D23;
+    background-color: #B8402A;
+    color: #1C1B19;
   }
 
   /* Scrollbar styling - archival drawer feel */
@@ -140,26 +140,9 @@
 
 /* Custom utility classes */
 @layer utilities {
-  /* Shimmer effect for gold accents */
+  /* Seal accent (flat, per anti-gradient rule - name kept for existing call sites) */
   .gold-shimmer {
-    background: linear-gradient(
-      90deg,
-      var(--primary) 0%,
-      #E8D5A8 25%,
-      var(--primary) 50%,
-      #8B7355 75%,
-      var(--primary) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 3s linear infinite;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    color: var(--primary);
   }
 
   /* Rotating border animation */
@@ -197,12 +180,12 @@
   /* Archive border utilities */
   .archive-border {
     border: 1px solid var(--primary);
-    box-shadow: 0 0 0 1px rgba(201, 168, 108, 0.2);
+    box-shadow: 0 0 0 1px rgba(184, 64, 42, 0.2);
   }
 
   .archive-border-thick {
     border: 2px solid var(--primary);
-    box-shadow: 0 0 0 2px rgba(201, 168, 108, 0.15);
+    box-shadow: 0 0 0 2px rgba(184, 64, 42, 0.15);
   }
 
   /* Hover lift effect */
@@ -214,21 +197,15 @@
     transform: translate(-2px, -2px);
   }
 
-  /* Gold text glow */
+  /* Seal text accent (flat) */
   .text-gold {
     color: var(--primary);
-    text-shadow: 0 0 10px rgba(201, 168, 108, 0.5);
   }
 
   /* Aged paper texture overlay */
   .aged-paper {
     position: relative;
-    background: linear-gradient(
-      135deg,
-      rgba(201, 168, 108, 0.03) 0%,
-      rgba(139, 115, 85, 0.05) 50%,
-      rgba(201, 168, 108, 0.03) 100%
-    );
+    background: rgba(28, 27, 25, 0.03);
   }
 
   /* Barcode styles for footer */
@@ -285,8 +262,8 @@
   /* Grid background - archival storage pattern */
   .archive-grid {
     background-image:
-      linear-gradient(rgba(201, 168, 108, 0.2) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(201, 168, 108, 0.2) 1px, transparent 1px);
+      linear-gradient(rgba(28, 27, 25, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 27, 25, 0.12) 1px, transparent 1px);
     background-size: 32px 32px;
     background-position: -1px -1px;
     opacity: 0.5;
@@ -299,7 +276,7 @@
     inset: 0;
     background: linear-gradient(
       transparent 0%,
-      rgba(201, 168, 108, 0.03) 50%,
+      rgba(28, 27, 25, 0.03) 50%,
       transparent 100%
     );
     pointer-events: none;
