@@ -15,7 +15,7 @@ export interface RedditUser {
   has_verified_email: boolean
   is_gold: boolean
   is_mod: boolean
-  has_subscribed_to Premium: boolean
+  has_subscribed: boolean
   snoovatar_size: string | null
   coins: number
   over_18: boolean
@@ -87,7 +87,6 @@ export interface RedditSubreddit {
   created_utc: number
   over18: boolean
   public_description: string
-  subscribers: number
   user_is_subscriber: boolean
 }
 

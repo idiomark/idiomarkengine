@@ -141,10 +141,27 @@ export class RedditAdapter implements PlatformAdapter {
   }
 
   /**
-   * Normalize raw Reddit content to standard format
+   * Normalize raw Reddit content into the core pipeline's NormalizedContent
+   * shape. This is the seam between platform fetching and the extraction
+   * engine: `IdiomarkExtractor.extractFromContent()` consumes exactly this.
    */
   normalize(raw: RawContent): NormalizedContent {
-    return raw as unknown as NormalizedContent
+    // Reddit comments are comments; posts, profiles and subreddit metadata
+    // are authored posts.
+    const type: NormalizedContent['type'] =
+      raw.type === 'comment' ? 'comment' : 'post'
+
+    return {
+      id: raw.id,
+      platform: this.name,
+      type,
+      text: raw.text,
+      timestamp: raw.created_at,
+      author: raw.author,
+      metrics: raw.metrics,
+      metadata: raw.metadata,
+      raw
+    }
   }
 
   /**
