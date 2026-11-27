@@ -1,7 +1,7 @@
 {
   "name": "@idiomark/extraction-service",
   "version": "1.0.0",
-  "description": "Unified extraction service that orchestrates platform adapters to produce Idiomark files",
+  "description": "Extraction API service: exchanges platform OAuth codes and produces Idiomark v1 profiles via the adapter + core pipeline",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,19 +12,24 @@
     }
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm",
-    "dev": "tsup src/index.ts --format esm --watch",
-    "typecheck": "tsc --noEmit"
+    "build": "tsup src/index.ts --format esm --dts",
+    "dev": "tsup src/index.ts --format esm --dts --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --root ."
   },
   "dependencies": {
-    "@idiomark/core": "^0.1.1",
+    "@hono/node-server": "^2.1.7",
     "@idiomark/adapter-github": "workspace:*",
-    "@idiomark/adapter-twitter": "workspace:*"
+    "@idiomark/adapter-reddit": "workspace:*",
+    "@idiomark/core": "^0.1.1",
+    "hono": "^4.13.16"
   },
   "devDependencies": {
-    "typescript": "^5.7.3",
+    "@types/node": "^22.10.5",
     "tsup": "^8.3.5",
-    "@types/node": "^22.10.5"
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.11"
   },
   "files": [
     "dist",
@@ -32,10 +37,10 @@
   ],
   "keywords": [
     "idiomark",
-    "personality",
     "extraction",
-    "ai",
-    "context"
+    "api",
+    "oauth",
+    "persona"
   ],
   "license": "MIT"
 }
