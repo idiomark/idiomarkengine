@@ -40,7 +40,7 @@
     "tsx": "^4.21.0",
     "turbo": "^2.9.14",
     "typescript": "^5.7.3",
-    "vitest": "^3.0.7"
+    "vitest": "^4.1.11"
   },
   "engines": {
     "node": ">=18.0.0",
@@ -60,7 +60,7 @@
       "websocket-driver": ">=0.7.5",
       "proxy-addr": ">=2.0.8",
       "tinypool": ">=2.1.2",
-      "vitest": "3.2.6"
+      "vitest": "4.1.11"
     }
   }
 }
