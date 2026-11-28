@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { Footer } from '@/components/footer'
 import {
@@ -313,7 +314,7 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <div className="core-element w-10 h-10 flex items-center justify-center">
-              <span className="font-bold text-[var(--gold)]">P</span>
+              <Image src="/brand/logos/idiomark.icon.rust.png" alt="Idiomark" width={32} height={32} className="w-8 h-8 object-contain" />
             </div>
             <div>
               <span className="font-mono text-sm text-[var(--text-bright)]">Idiomark Core</span>
@@ -360,7 +361,7 @@ ${profile.expertise.map(e => `- ${e}`).join('\n')}
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}>
                 <div className="core-element w-20 h-20 flex items-center justify-center">
-                  <span className="text-3xl font-bold text-[var(--gold)]">P</span>
+                  <Image src="/brand/logos/idiomark.icon.rust.png" alt="Idiomark" width={48} height={48} className="w-12 h-12 object-contain" />
                 </div>
               </div>
 
@@ -570,7 +571,7 @@ idiomark info profile.idiomark.json`}
         {phase === 'extracting' && (
           <div className="flex flex-col items-center justify-center min-h-[70vh]">
             <div className="core-element w-24 h-24 flex items-center justify-center mb-8 animate-pulse">
-              <span className="text-4xl font-bold text-[var(--gold)]">P</span>
+              <Image src="/brand/logos/idiomark.icon.rust.png" alt="Idiomark" width={56} height={56} className="w-14 h-14 object-contain" />
             </div>
 
             <div className="text-center mb-8">

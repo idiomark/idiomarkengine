@@ -74,24 +74,14 @@ export function Navigation({ className }: NavigationProps) {
 
             {/* Logo */}
             <Link href="/" className="flex items-center">
-              <div className="relative w-10 h-10 md:w-12 md:h-12">
-                {isDark ? (
-                  <Image
-                    src="/brand/logos/idiomark.bl.gld.png"
-                    alt="Idiomark"
-                    fill
-                    className="object-contain"
-                    priority
-                  />
-                ) : (
-                  <Image
-                    src="/brand/logos/idiomark.gld.blk.svg"
-                    alt="Idiomark"
-                    fill
-                    className="object-contain"
-                    priority
-                  />
-                )}
+              <div className="relative w-10 h-10 md:w-11 md:h-11">
+                <Image
+                  src="/brand/logos/idiomark.mark.ink.png"
+                  alt="Idiomark"
+                  fill
+                  className="object-contain"
+                  priority
+                />
               </div>
             </Link>
 
@@ -161,7 +151,7 @@ export function Navigation({ className }: NavigationProps) {
                 className="w-8 h-8 flex items-center justify-center transition-colors"
               >
                 {isDark ? (
-                  <Sun className="w-4 h-4 text-primary" strokeWidth={1.5} fill="#C9A86C" />
+                  <Sun className="w-4 h-4 text-primary" strokeWidth={1.5} fill="#B8402A" />
                 ) : (
                   <Moon className="w-4 h-4 text-foreground" strokeWidth={1.5} fill="#1A1D23" />
                 )}
@@ -292,7 +282,7 @@ export function Navigation({ className }: NavigationProps) {
                 >
                   {isDark ? (
                     <>
-                      <Sun className="w-4 h-4 text-primary" strokeWidth={1.5} fill="#C9A86C" />
+                      <Sun className="w-4 h-4 text-primary" strokeWidth={1.5} fill="#B8402A" />
                       <span>Light Mode</span>
                     </>
                   ) : (
