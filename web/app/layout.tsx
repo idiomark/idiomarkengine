@@ -27,12 +27,12 @@ export const metadata: Metadata = {
   keywords: ["Idiomark", "personality", "AI", "protocol", "digital twin", "voice cloning"],
   icons: {
     icon: [
-      { url: '/favicon.ico?v=2026-02-17-d' },
-      { url: '/favicon-192.png?v=2026-02-17-d', sizes: '192x192', type: 'image/png' },
-      { url: '/favicon-512.png?v=2026-02-17-d', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico?v=2026-11-27-rust' },
+      { url: '/favicon-192.png?v=2026-11-27-rust', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon-512.png?v=2026-11-27-rust', sizes: '512x512', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico?v=2026-02-17-d',
-    apple: '/apple-touch-icon.png?v=2026-02-17-d',
+    shortcut: '/favicon.ico?v=2026-11-27-rust',
+    apple: '/apple-touch-icon.png?v=2026-11-27-rust',
   },
 };
 
