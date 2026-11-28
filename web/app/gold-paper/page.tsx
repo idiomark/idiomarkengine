@@ -313,7 +313,7 @@ export default function GoldPaperPage() {
         {/* Void Section - Architecture */}
         <section className="gold-void-section gold-section">
           <div className="gold-section-header">
-            <div className="gold-section-number" data-number="06" style={{ color: 'rgba(201, 168, 108, 0.15)', WebkitTextStroke: '1px rgba(201, 168, 108, 0.25)' }}>06</div>
+            <div className="gold-section-number" data-number="06" style={{ color: 'rgba(28, 27, 25, 0.15)', WebkitTextStroke: '1px rgba(28, 27, 25, 0.25)' }}>06</div>
             <h2 className="gold-section-title">Package Architecture</h2>
           </div>
           <div className="gold-body">

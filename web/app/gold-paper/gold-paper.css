@@ -30,9 +30,9 @@
   --ink: #F3EEE4;
   --ink-soft: #EBE4D6;
 
-  /* Text on Gold */
-  --text-void: #F3EEE4;
-  --text-void-muted: rgba(28, 27, 25, 0.12);
+  /* Text on Paper */
+  --text-void: #1C1B19;
+  --text-void-muted: rgba(28, 27, 25, 0.6);
   --text-gold: #96321F;
 
   /* Text on Dark */
@@ -70,7 +70,7 @@
 /* === Gold Paper Page === */
 .gold-paper {
   min-height: 100vh;
-  background: var(--gold-mid);
+  background: var(--void);
   color: var(--text-void);
   font-family: var(--font-body);
   position: relative;
@@ -121,11 +121,10 @@
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 120% 70% at 50% -20%, var(--gold-light) 0%, transparent 50%),
-    radial-gradient(ellipse 100% 50% at 100% 100%, var(--gold-deep) 0%, transparent 40%),
-    radial-gradient(ellipse 80% 60% at 0% 60%, var(--gold-pale) 0%, transparent 50%),
-    radial-gradient(ellipse 60% 40% at 80% 20%, var(--gold-bright) 0%, transparent 30%),
-    var(--gold-mid);
+    radial-gradient(ellipse 120% 70% at 50% -20%, rgba(184, 64, 42, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 50% at 100% 100%, var(--void-elevated) 0%, transparent 40%),
+    radial-gradient(ellipse 80% 60% at 0% 60%, rgba(184, 64, 42, 0.03) 0%, transparent 50%),
+    var(--void);
   transition: transform 0.1s linear;
 }
 
@@ -136,8 +135,8 @@
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 20% 30%, rgba(184, 64, 42, 0.3) 0%, transparent 25%),
-    radial-gradient(circle at 80% 70%, rgba(150, 50, 31, 0.2) 0%, transparent 30%);
+    radial-gradient(circle at 20% 30%, rgba(184, 64, 42, 0.04) 0%, transparent 25%),
+    radial-gradient(circle at 80% 70%, rgba(150, 50, 31, 0.03) 0%, transparent 30%);
   transition: transform 0.3s var(--ease-smooth);
 }
 
@@ -271,7 +270,7 @@
   text-align: center;
   margin-bottom: var(--space-5xl);
   padding-bottom: var(--space-3xl);
-  border-bottom: 1px solid rgba(150, 50, 31, 0.3);
+  border-bottom: 1px solid rgba(28, 27, 25, 0.12);
   position: relative;
 }
 
@@ -294,7 +293,7 @@
   font-weight: 400;
   letter-spacing: 0.25em;
   line-height: 0.85;
-  color: var(--void);
+  color: var(--text-void);
   margin-bottom: var(--space-lg);
   text-transform: uppercase;
   position: relative;
@@ -331,7 +330,7 @@
 }
 
 .gold-title:hover {
-  background: linear-gradient(135deg, rgba(184, 64, 42, 0.08) 0%, transparent 50%, rgba(184, 64, 42, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(184, 64, 42, 0.04) 0%, transparent 50%, rgba(184, 64, 42, 0.02) 100%);
 }
 
 .gold-title-accent {
@@ -444,8 +443,8 @@
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--void);
-  border-bottom: 1px solid var(--gold-deep);
+  color: var(--text-void);
+  border-bottom: 1px solid rgba(28, 27, 25, 0.12);
   padding-bottom: var(--space-md);
   display: inline-block;
   position: relative;
@@ -490,17 +489,17 @@
   line-height: 0.75;
   margin-right: var(--space-md);
   margin-top: var(--space-xs);
-  color: var(--void);
+  color: var(--text-void);
 }
 
 .gold-body strong {
   font-weight: 600;
-  color: var(--void);
+  color: var(--text-void);
 }
 
 /* === Highlight Text === */
 .gold-highlight {
-  background: linear-gradient(120deg, transparent 0%, rgba(184, 64, 42, 0.4) 50%, transparent 100%);
+  background: linear-gradient(120deg, transparent 0%, rgba(28, 27, 25, 0.12) 50%, transparent 100%);
   background-size: 200% 100%;
   padding: 0 var(--space-xs);
   animation: highlightSlide 3s ease-in-out infinite;
@@ -557,7 +556,7 @@
   background: rgba(28, 27, 25, 0.2);
   transform: translateY(-8px) scale(1.02);
   box-shadow:
-    0 30px 60px rgba(150, 50, 31, 0.2),
+    0 30px 60px rgba(28, 27, 25, 0.15),
     0 0 0 1px rgba(184, 64, 42, 0.3);
 }
 
@@ -595,7 +594,7 @@
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-style: italic;
-  color: var(--text-gold);
+  color: var(--text-void-muted);
   margin-bottom: var(--space-md);
 }
 
@@ -612,7 +611,7 @@
   letter-spacing: 0.05em;
   color: var(--text-void-muted);
   padding: var(--space-xs) 0;
-  border-bottom: 1px solid rgba(150, 50, 31, 0.1);
+  border-bottom: 1px solid rgba(28, 27, 25, 0.12);
   position: relative;
   padding-left: var(--space-md);
 }
@@ -629,10 +628,10 @@
   border-bottom: none;
 }
 
-/* === Void Section (Dark contrast) === */
+/* === Void Section (Ink contrast) === */
 .gold-void-section {
-  background: var(--void);
-  color: var(--text-light);
+  background: var(--void-soft);
+  color: var(--void);
   margin: var(--space-4xl) calc(var(--space-xl) * -1);
   padding: var(--space-4xl) var(--space-xl);
   position: relative;
@@ -664,28 +663,28 @@
 }
 
 .gold-void-section .gold-section-title {
-  color: var(--gold-light);
-  border-color: var(--gold-deep);
+  color: var(--void);
+  border-color: rgba(243, 238, 228, 0.12);
 }
 
 .gold-void-section .gold-body {
-  color: var(--text-light-muted);
+  color: rgba(243, 238, 228, 0.6);
 }
 
 .gold-void-section .gold-body strong {
-  color: var(--text-light);
+  color: var(--void);
 }
 
 /* === Architecture Diagram === */
 .gold-diagram {
-  background: linear-gradient(135deg, var(--void-soft) 0%, var(--ink) 100%);
+  background: var(--void-soft);
   border: 1px solid rgba(184, 64, 42, 0.2);
   padding: var(--space-2xl);
   margin: var(--space-2xl) 0;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1.7;
-  color: var(--text-light-muted);
+  color: rgba(243, 238, 228, 0.6);
   overflow-x: auto;
   white-space: pre;
   position: relative;
@@ -698,7 +697,7 @@
   inset: -1px;
   background: var(--gold-foil);
   z-index: -1;
-  opacity: 0.3;
+  opacity: 0.12;
   filter: blur(20px);
 }
 
@@ -718,7 +717,7 @@
   font-weight: 500;
   padding: var(--space-md) var(--space-lg);
   border-bottom: 2px solid var(--gold-deep);
-  color: var(--void);
+  color: var(--text-void);
   position: relative;
 }
 
@@ -734,7 +733,7 @@
 
 .gold-table td {
   padding: var(--space-md) var(--space-lg);
-  border-bottom: 1px solid rgba(150, 50, 31, 0.12);
+  border-bottom: 1px solid rgba(28, 27, 25, 0.12);
   color: var(--text-void-muted);
   vertical-align: top;
   transition: all 0.3s var(--ease-smooth);
@@ -843,7 +842,7 @@
 .gold-footer {
   margin-top: var(--space-5xl);
   padding-top: var(--space-2xl);
-  border-top: 1px solid rgba(150, 50, 31, 0.3);
+  border-top: 1px solid rgba(28, 27, 25, 0.12);
   text-align: center;
   position: relative;
 }
@@ -1047,7 +1046,7 @@
 }
 
 .gold-paper ::-webkit-scrollbar-track {
-  background: var(--gold-pale);
+  background: var(--void-elevated);
 }
 
 .gold-paper ::-webkit-scrollbar-thumb {
@@ -1062,8 +1061,8 @@
 
 /* === Selection === */
 .gold-paper ::selection {
-  background: var(--void);
-  color: var(--gold-light);
+  background: var(--gold-mid);
+  color: var(--void);
 }
 
 /* === Print Styles === */
@@ -1079,7 +1078,7 @@
   }
 
   .gold-paper {
-    background: #1C1B19;
+    background: #F3EEE4;
   }
 
   .gold-void-section {

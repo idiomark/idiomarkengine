@@ -23,8 +23,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Idiomark - Personality Characterization Protocol",
-  description: "An open standard for portable AI personality. Schema-validated JSON files that work with any LLM, any platform, forever.",
-  keywords: ["Idiomark", "personality", "AI", "protocol", "digital twin", "voice cloning"],
+  description: "The .idiomark format: a schema-validated JSON characterization of how you think and write. Validate with @idiomark/core, extract from GitHub and Reddit, inject into any LLM.",
+  keywords: ["Idiomark", "Personality Characterization Protocol", ".idiomark format", "persona portability", "JSON schema", "AI personality"],
   icons: {
     icon: [
       { url: '/favicon.ico?v=2026-11-27-rust' },
