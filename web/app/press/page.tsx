@@ -7,10 +7,16 @@ import { FileText, Download, Mail, ArrowRight } from "lucide-react"
 
 const downloads = [
   {
-    title: 'Primary Logo (Gold)',
-    description: 'The definitive preservation monogram in Preservation Gold',
+    title: 'Primary Mark (Seal)',
+    description: 'The idiomark app icon in the seal colorway, 1024px PNG',
     icon: FileText,
-    href: '/brand/logos/logo-primary-gold.svg'
+    href: '/brand/logos/idiomark.icon.rust.png'
+  },
+  {
+    title: 'Primary Mark (Ink)',
+    description: 'The idiomark mark in ink on transparent, for light backgrounds',
+    icon: FileText,
+    href: '/brand/logos/idiomark.mark.ink.png'
   },
   {
     title: 'Horizontal Wordmark',
@@ -20,7 +26,7 @@ const downloads = [
   },
   {
     title: 'Brand Guidelines',
-    description: 'Detailed specifications for colors, typography, and lore',
+    description: 'Detailed specifications for colors and typography',
     icon: FileText,
     href: '/brand/BRAND_GUIDELINES.md'
   },

@@ -30,7 +30,7 @@ export function Footer() {
         <Link href="/" className="group">
           <div className="relative w-8 h-8 opacity-40 group-hover:opacity-70 transition-opacity duration-300">
             <Image
-              src="/brand/logos/logo-p-no-bg.png"
+              src="/brand/logos/idiomark.icon.rust.png"
               alt="Idiomark"
               fill
               className="object-contain"
@@ -39,7 +39,7 @@ export function Footer() {
         </Link>
         <Link
           href="/gold-paper"
-          className="font-mono text-xs tracking-wider bg-primary text-black px-3 py-1 rounded-full hover:shadow-[0_0_12px_rgba(201,168,108,0.3)] transition-all"
+          className="font-mono text-xs tracking-wider bg-primary text-primary-foreground px-3 py-1 rounded-full hover:shadow-[0_0_12px_rgba(184,64,42,0.3)] transition-all"
         >
           GOLD
         </Link>
