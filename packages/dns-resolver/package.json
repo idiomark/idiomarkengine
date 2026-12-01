@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.17.11",
-    "tsup": "^8.3.5",
+    "tsup": "^9.0.0",
     "tsx": "^4.23.15",
     "typescript": "^5.7.2",
     "vitest": "^4.1.11",
