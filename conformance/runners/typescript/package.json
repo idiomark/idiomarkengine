@@ -17,13 +17,13 @@
   },
   "dependencies": {
     "ajv": "^8.17.1",
-    "glob": "^13.0.7"
+    "glob": "^14.0.6"
   },
   "devDependencies": {
     "@types/glob": "^9.0.0",
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "vitest": "^4.1.12"
   },
   "files": [
     "dist/"
