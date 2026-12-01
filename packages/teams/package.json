@@ -39,7 +39,7 @@
     "@idiomark/core": "^0.1.1",
     "@idiomark/storage": "workspace:*",
     "zod": "^4.6.6",
-    "uuid": "^9.0.1",
+    "uuid": "^14.0.0",
     "nanoid": "^5.1.16"
   },
   "devDependencies": {
