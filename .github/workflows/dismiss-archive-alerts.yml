@@ -1,0 +1,42 @@
+name: "Dismiss archive-carve Dependabot alerts"
+
+on:
+  schedule:
+    - cron: "41 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  security-events: write
+
+jobs:
+  dismiss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List open archive/ alerts
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/dependabot/alerts?state=open&per_page=100" \
+            --paginate \
+            --jq '.[] | select(.dependency.manifest_path | startswith("archive/")) | .number' \
+            > alert_numbers.txt
+          count=$(wc -l < alert_numbers.txt)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          cat alert_numbers.txt
+
+      - name: Dismiss alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dismissed=0
+          while read -r number; do
+            [ -z "$number" ] && continue
+            gh api -X PATCH \
+              "repos/$GITHUB_REPOSITORY/dependabot/alerts/$number" \
+              -f state=dismissed \
+              -f dismissed_reason=not_used \
+              -f dismissed_comment="archive/2026-11-strategy-b-carve is preserved dead code, not shipped (see SECURITY.md). Auto-dismissed per policy."
+            dismissed=$((dismissed + 1))
+          done < alert_numbers.txt
+          echo "Dismissed $dismissed of ${{ steps.list.outputs.count }} open archive/ alert(s)."
