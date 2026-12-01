@@ -11,7 +11,7 @@
     "@idiomark/core": "^0.1.1",
     "@idiomark/universal-identity": "workspace:*",
     "ethers": "^6.0.0",
-    "uuid": "^9.0.0"
+    "uuid": "^14.0.0"
   },
   "devDependencies": {
     "tsx": "^4.19.0",
