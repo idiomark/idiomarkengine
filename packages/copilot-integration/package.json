@@ -6,8 +6,8 @@
   "types": "dist/index.d.ts",
   "license": "MIT",
   "devDependencies": {
-    "@idiomark/core": "^0.1.1",
-    "@types/vscode": "^1.80.0"
+    "@idiomark/core": "^0.1.3",
+    "@types/vscode": "^1.146.0"
   },
   "files": [
     "dist/**/*"
