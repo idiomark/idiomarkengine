@@ -22,7 +22,7 @@
     "chalk": "^5.4.1",
     "commander": "^13.1.0",
     "inquirer": "^9.2.23",
-    "ora": "^8.1.1"
+    "ora": "^10.0.0"
   },
   "devDependencies": {
     "@rollup/rollup-win32-x64-msvc": "^4.68.9",
