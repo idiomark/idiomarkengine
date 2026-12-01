@@ -1212,8 +1212,8 @@ importers:
         specifier: workspace:*
         version: link:../adapters/reddit
       '@idiomark/core':
-        specifier: ^0.1.1
-        version: 0.1.1(@azure/core-client@1.10.1)
+        specifier: ^0.1.3
+        version: 0.1.3(@azure/core-client@1.10.1)
       hono:
         specifier: ^4.13.16
         version: 4.13.22
@@ -1553,8 +1553,8 @@ importers:
         specifier: 0.41.3
         version: 0.41.3
       '@idiomark/core':
-        specifier: ^0.1.1
-        version: 0.1.1(@azure/core-client@1.10.1)
+        specifier: ^0.1.3
+        version: 0.1.3(@azure/core-client@1.10.1)
       '@idiomark/identity':
         specifier: workspace:*
         version: link:../packages/identity
@@ -2689,6 +2689,10 @@ packages:
 
   '@idiomark/core@0.1.1':
     resolution: {integrity: sha512-KSnbXRSARcYTwSBpcKmhrnM4OeJ9a5K3DoQxiXAyTWiVFV+nRn/SfosDoOHQw9OgW9rBuM8sY9+M+OD9Hz1KaQ==}
+    engines: {node: '>=18.0.0'}
+
+  '@idiomark/core@0.1.3':
+    resolution: {integrity: sha512-ln7nHZn9ujR15WoeegmAAp5E30d3EtrP60j4UDa3q3xv1r6hBvo4tW1Mstbp8SMngLjk1v2w68JfhoqOGVtK1w==}
     engines: {node: '>=18.0.0'}
 
   '@idiomark/inference@0.1.1':
@@ -9046,9 +9050,27 @@ snapshots:
       - aws-crt
       - supports-color
 
+  '@idiomark/core@0.1.3(@azure/core-client@1.10.1)':
+    dependencies:
+      '@aws-sdk/client-kms': 3.993.0
+      '@azure/identity': 4.13.0
+      '@azure/keyvault-keys': 4.10.0(@azure/core-client@1.10.1)
+      '@noble/ciphers': 2.1.1
+      '@noble/curves': 1.9.7
+      '@noble/hashes': 1.8.0
+      '@scure/base': 2.0.0
+      node-vault: 0.10.9
+      pkcs11js: 2.1.6
+      uuid: 11.1.1
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@azure/core-client'
+      - aws-crt
+      - supports-color
+
   '@idiomark/inference@0.1.1(@azure/core-client@1.10.1)':
     dependencies:
-      '@idiomark/core': 0.1.1(@azure/core-client@1.10.1)
+      '@idiomark/core': 0.1.3(@azure/core-client@1.10.1)
     transitivePeerDependencies:
       - '@azure/core-client'
       - aws-crt
