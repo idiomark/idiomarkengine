@@ -53,6 +53,20 @@ function SectionKicker({ children }: { children: React.ReactNode }) {
   )
 }
 
+// Avatar URLs arrive from user-controllable sources (OAuth callback URL fragment,
+// API responses) and reach <img src>. Only allow well-formed http(s) URLs.
+function sanitizeAvatarUrl(value: string): string {
+  try {
+    const url = new URL(value)
+    if (url.protocol === 'http:' || url.protocol === 'https:') {
+      return url.toString()
+    }
+    return ''
+  } catch {
+    return ''
+  }
+}
+
 export default function DashboardPage() {
   const router = useRouter()
   const [mounted, setMounted] = useState(false)
@@ -87,7 +101,7 @@ export default function DashboardPage() {
             id: sessionData.user.id,
             email: sessionData.user.email,
             displayName: sessionData.user.displayName,
-            avatarUrl: sessionData.user.avatarUrl,
+            avatarUrl: sanitizeAvatarUrl(sessionData.user.avatarUrl),
             oauthProvider: 'github',
             createdAt: new Date().toISOString(),
           })
@@ -126,7 +140,7 @@ export default function DashboardPage() {
               id: data.data.user.id,
               email: data.data.user.email,
               displayName: data.data.user.displayName || data.data.user.email?.split('@')[0],
-              avatarUrl: data.data.user.avatarUrl,
+              avatarUrl: sanitizeAvatarUrl(data.data.user.avatarUrl),
               oauthProvider: data.data.user.oauthProvider || 'github',
               identity: data.data.user.identity,
               createdAt: data.data.user.createdAt || new Date().toISOString(),
