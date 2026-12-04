@@ -11,10 +11,9 @@ import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/app/providers/auth-provider'
 import { initiateGitHubOAuth, checkOAuthCallback, getOAuthRedirect } from '@/lib/auth-session'
-import { Button } from '@/components/ui/button'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { Mail, Lock, AlertCircle, Loader2, Eye, EyeOff, LogIn, Github, ArrowRight } from 'lucide-react'
+import { AlertCircle, Loader2, Eye, EyeOff } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 function LoginForm() {
@@ -102,59 +101,50 @@ function LoginForm() {
   }
 
   return (
-    <main className="max-w-md mx-auto px-4 py-24">
+    <main className="max-w-md mx-auto px-6 pt-32 pb-24">
       {/* Header */}
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center gap-3 p-4 bg-primary/10 archive-border rounded-lg mb-6">
-          <LogIn className="w-8 h-8 text-primary" />
-        </div>
-        <h1 className="font-display text-4xl md:text-5xl font-light mb-2">
-          Welcome <span className="italic text-primary">Back</span>
+      <div className="mb-10">
+        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+          Sign in
+        </p>
+        <h1 className="mt-3 font-display font-medium text-4xl leading-[1.05] tracking-tight">
+          Welcome back<span className="text-sepia">.</span>
         </h1>
-        <p className="font-display text-muted-foreground">
-          Sign in to access your Idiomark identity.
+        <p className="mt-4 text-[15px] leading-[1.62] text-foreground/80">
+          Sign in to access your idiomark identity.
         </p>
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-md text-destructive text-sm">
-          <div className="flex items-start gap-2">
-            <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-            <span>{error}</span>
-          </div>
+        <div className="mb-8 border border-danger p-4 text-danger text-sm flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+          <span>{error}</span>
         </div>
       )}
 
       {/* GitHub OAuth Button */}
-      <Button
+      <button
         type="button"
         onClick={handleGitHubOAuth}
         disabled={isOAuthLoading || isLoading}
-        variant="outline"
-        className="w-full border-border/50 hover:bg-card/50 font-mono-display text-sm px-6 py-4 rounded-lg mb-6 transition-all"
+        className="w-full border border-border font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] px-6 py-3.5 hover:border-sepia hover:bg-sepia-tint transition-colors disabled:opacity-50"
       >
         {isOAuthLoading ? (
-          <>
-            <Loader2 className="w-5 h-5 mr-3 animate-spin" />
-            Connecting to GitHub...
-          </>
+          'Connecting to GitHub…'
         ) : (
-          <>
-            <Github className="w-5 h-5 mr-3" />
-            Continue with GitHub
-          </>
+          'Continue with GitHub'
         )}
-      </Button>
+      </button>
 
       {/* Divider */}
-      <div className="relative mb-6">
+      <div className="relative my-8">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border/50"></div>
+          <div className="w-full border-t border-border" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-background px-2 text-muted-foreground font-mono-display">
-            Or_sign_in_with_email
+        <div className="relative flex justify-center">
+          <span className="bg-background px-3 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+            or sign in with email
           </span>
         </div>
       </div>
@@ -163,9 +153,8 @@ function LoginForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Email Field */}
         <div className="space-y-2">
-          <label htmlFor="email" className="flex items-center gap-2 text-sm font-medium">
-            <Mail className="w-4 h-4 text-muted-foreground" />
-            Email Address
+          <label htmlFor="email" className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground">
+            Email address
           </label>
           <input
             id="email"
@@ -174,8 +163,8 @@ function LoginForm() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
             className={cn(
-              'w-full px-4 py-3 bg-background/50 border rounded-md font-mono-display text-sm placeholder:text-muted-foreground/40 focus:outline-none transition-colors',
-              error && !email ? 'border-destructive/50 focus:border-destructive' : 'border-border/50 focus:border-primary/50'
+              'w-full px-4 py-3 bg-transparent border font-mono text-sm placeholder:text-muted-foreground/40 focus:outline-none transition-colors rounded-none',
+              error && !email ? 'border-danger focus:border-danger' : 'border-border focus:border-sepia'
             )}
             disabled={isLoading || isOAuthLoading}
           />
@@ -183,8 +172,7 @@ function LoginForm() {
 
         {/* Password Field */}
         <div className="space-y-2">
-          <label htmlFor="password" className="flex items-center gap-2 text-sm font-medium">
-            <Lock className="w-4 h-4 text-muted-foreground" />
+          <label htmlFor="password" className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground">
             Password
           </label>
           <div className="relative">
@@ -195,8 +183,8 @@ function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
               className={cn(
-                'w-full px-4 py-3 pr-12 bg-background/50 border rounded-md font-mono-display text-sm placeholder:text-muted-foreground/40 focus:outline-none transition-colors',
-                error && !password ? 'border-destructive/50 focus:border-destructive' : 'border-border/50 focus:border-primary/50'
+                'w-full px-4 py-3 pr-12 bg-transparent border font-mono text-sm placeholder:text-muted-foreground/40 focus:outline-none transition-colors rounded-none',
+                error && !password ? 'border-danger focus:border-danger' : 'border-border focus:border-sepia'
               )}
               disabled={isLoading || isOAuthLoading}
             />
@@ -206,7 +194,7 @@ function LoginForm() {
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
               disabled={isLoading || isOAuthLoading}
             >
-              {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
         </div>
@@ -215,36 +203,30 @@ function LoginForm() {
         <div className="flex justify-end">
           <a
             href="/forgot-password"
-            className="text-sm text-muted-foreground hover:text-primary transition-colors font-mono-display"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep dark:hover:text-sepia transition-colors"
           >
             Forgot password?
           </a>
         </div>
 
         {/* Submit Button */}
-        <Button
+        <button
           type="submit"
           disabled={isLoading || isOAuthLoading}
-          className="w-full bg-primary text-background hover:bg-accent font-mono-display text-sm px-6 py-4 rounded-lg archive-border hover-lift transition-all"
+          className="w-full bg-primary text-primary-foreground font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] px-6 py-3.5 hover:opacity-90 transition-opacity disabled:opacity-50"
         >
           {isLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 mr-3 animate-spin" />
-              Signing in...
-            </>
+            'Signing in…'
           ) : (
-            <>
-              <ArrowRight className="w-5 h-5 mr-3" />
-              Sign In
-            </>
+            'Sign in →'
           )}
-        </Button>
+        </button>
       </form>
 
       {/* Signup Link */}
-      <p className="text-center text-sm text-muted-foreground mt-8">
-        Don't have an account?{' '}
-        <a href="/signup" className="text-primary hover:underline font-medium">
+      <p className="text-sm text-muted-foreground mt-10">
+        Don&apos;t have an account?{' '}
+        <a href="/signup" className="text-sepia-deep dark:text-sepia hover:underline font-medium">
           Create one
         </a>
       </p>
@@ -254,8 +236,8 @@ function LoginForm() {
 
 function LoginLoading() {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <Loader2 className="w-8 h-8 animate-spin text-primary" />
+    <div className="min-h-[60vh] flex items-center justify-center">
+      <Loader2 className="w-6 h-6 animate-spin text-sepia" />
     </div>
   )
 }

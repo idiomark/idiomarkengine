@@ -263,7 +263,7 @@ function VersionsContent() {
         {/* Hero Section */}
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 archive-grid opacity-20" />
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-border" />
 
           <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
             {/* Badge */}
@@ -382,7 +382,7 @@ function VersionsContent() {
         {isLoading && (
           <div className="flex items-center justify-center py-24 animate-entry">
             <Loader2 className="w-12 h-12 text-primary animate-spin" />
-            <p className="font-mono-display text-sm text-muted-foreground ml-4">
+            <p className="font-mono text-sm text-muted-foreground ml-4">
               [ LOADING ARCHIVE ]
             </p>
           </div>
@@ -397,7 +397,7 @@ function VersionsContent() {
                   <div
                     key={commit.sha}
                     className={cn(
-                      "archive-border-thick bg-card/50 p-6 aged-paper transition-all hover-lift relative",
+                      "border border-border bg-card/50 p-6 transition-all relative",
                       selectedCommit?.sha === commit.sha && "border-primary"
                     )}
                   >
@@ -410,8 +410,8 @@ function VersionsContent() {
                       {/* Commit Marker */}
                       <div className="relative">
                         <div className={cn(
-                          "w-12 h-12 archive-border flex items-center justify-center font-mono-display text-sm bg-primary/10",
-                          selectedCommit?.sha === commit.sha && "bg-primary text-background"
+                          "w-12 h-12 border border-border flex items-center justify-center font-mono text-sm bg-primary/10",
+                          selectedCommit?.sha === commit.sha && "bg-primary text-primary-foreground"
                         )}>
                           {index === 0 ? (
                             <GitCommit className="w-5 h-5" />
@@ -428,7 +428,7 @@ function VersionsContent() {
                             <h3 className="font-display text-xl font-light mb-1">
                               {commit.message}
                             </h3>
-                            <div className="flex items-center gap-4 font-mono-display text-xs text-muted-foreground">
+                            <div className="flex items-center gap-4 font-mono text-xs text-muted-foreground">
                               <span className="flex items-center gap-1">
                                 <User className="w-3 h-3" />
                                 {commit.author.name}
@@ -440,7 +440,7 @@ function VersionsContent() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="archive-badge cursor-pointer hover:bg-accent" onClick={() => copyToClipboard(commit.sha, commit.shortSha)}>
+                            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-border font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground cursor-pointer hover:bg-accent" onClick={() => copyToClipboard(commit.sha, commit.shortSha)}>
                               <span>{commit.shortSha}</span>
                               {copiedSha === commit.shortSha ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                             </div>
@@ -453,7 +453,7 @@ function VersionsContent() {
                             size="sm"
                             variant="outline"
                             onClick={() => handleViewCommit(commit)}
-                            className="font-mono-display text-xs"
+                            className="font-mono text-xs"
                           >
                             <Eye className="w-3 h-3 mr-1" />
                             View
@@ -465,7 +465,7 @@ function VersionsContent() {
                               setDiffView(prev => ({ ...prev, from: commit.sha, to: commits[0]?.sha || null }))
                               setViewMode('diff')
                             }}
-                            className="font-mono-display text-xs"
+                            className="font-mono text-xs"
                           >
                             <GitCompare className="w-3 h-3 mr-1" />
                             Compare
@@ -474,7 +474,7 @@ function VersionsContent() {
                             size="sm"
                             variant="outline"
                             onClick={() => handleRestore(commit)}
-                            className="font-mono-display text-xs text-accent border-accent hover:bg-accent hover:text-background"
+                            className="font-mono text-xs text-accent border-accent hover:bg-sepia-tint"
                           >
                             <RotateCcw className="w-3 h-3 mr-1" />
                             Restore
@@ -492,7 +492,7 @@ function VersionsContent() {
               <div className="space-y-6">
                 {/* Create Branch Form */}
                 {showBranchForm && (
-                  <div className="archive-border-thick bg-primary/10 p-6 aged-paper mb-6">
+                  <div className="border border-border bg-primary/10 p-6 mb-6">
                     <h3 className="font-display text-lg mb-4">Create New Branch</h3>
                     <div className="flex gap-4">
                       <input
@@ -500,9 +500,9 @@ function VersionsContent() {
                         value={newBranchName}
                         onChange={(e) => setNewBranchName(e.target.value)}
                         placeholder="branch-name"
-                        className="flex-1 px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="flex-1 px-4 py-3 bg-background border border-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                       />
-                      <Button onClick={handleCreateBranch} className="bg-primary text-background font-mono-display text-sm">
+                      <Button onClick={handleCreateBranch} className="bg-primary text-primary-foreground font-mono text-sm">
                         <Plus className="w-4 h-4 mr-2" />
                         Create
                       </Button>
@@ -512,7 +512,7 @@ function VersionsContent() {
                           setShowBranchForm(false)
                           setNewBranchName('')
                         }}
-                        className="font-mono-display text-sm"
+                        className="font-mono text-sm"
                       >
                         <X className="w-4 h-4" />
                       </Button>
@@ -525,21 +525,21 @@ function VersionsContent() {
                   {branches.map((branch) => (
                     <div
                       key={branch.name}
-                      className="archive-border-thick bg-card/50 p-6 aged-paper hover-lift transition-all"
+                      className="border border-border bg-card/50 p-6 transition-all"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 archive-border flex items-center justify-center bg-primary/10">
+                          <div className="w-12 h-12 border border-border flex items-center justify-center bg-primary/10">
                             <GitBranch className="w-5 h-5 text-primary" />
                           </div>
                           <div>
                             <div className="flex items-center gap-3">
                               <h3 className="font-display text-lg">{branch.name}</h3>
                               {branch.isDefault && (
-                                <span className="archive-badge">DEFAULT</span>
+                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-border font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">DEFAULT</span>
                               )}
                             </div>
-                            <p className="font-mono-display text-xs text-muted-foreground mt-1">
+                            <p className="font-mono text-xs text-muted-foreground mt-1">
                               SHA: {branch.sha.slice(0, 7)} · Created {formatDate(branch.createdAt)}
                             </p>
                           </div>
@@ -550,7 +550,7 @@ function VersionsContent() {
                             size="sm"
                             variant="outline"
                             onClick={() => handleMergeBranch(branch.name)}
-                            className="font-mono-display text-xs"
+                            className="font-mono text-xs"
                           >
                             <GitMerge className="w-3 h-3 mr-1" />
                             Merge to Main
@@ -564,7 +564,7 @@ function VersionsContent() {
                 {/* Create Branch Button */}
                 <Button
                   onClick={() => setShowBranchForm(true)}
-                  className="w-full bg-primary text-background font-mono-display text-sm py-4 archive-border-thick emboss-raised hover-lift"
+                  className="w-full bg-primary text-primary-foreground font-mono text-sm py-4 border border-border"
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Create New Branch
@@ -577,7 +577,7 @@ function VersionsContent() {
               <div className="space-y-6">
                 {/* Create Snapshot Form */}
                 {showSnapshotForm && (
-                  <div className="archive-border-thick bg-primary/10 p-6 aged-paper mb-6">
+                  <div className="border border-border bg-primary/10 p-6 mb-6">
                     <h3 className="font-display text-lg mb-4">Create Snapshot</h3>
                     <div className="space-y-4">
                       <input
@@ -585,17 +585,17 @@ function VersionsContent() {
                         value={snapshotName}
                         onChange={(e) => setSnapshotName(e.target.value)}
                         placeholder="Snapshot name"
-                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="w-full px-4 py-3 bg-background border border-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                       />
                       <textarea
                         value={snapshotDescription}
                         onChange={(e) => setSnapshotDescription(e.target.value)}
                         placeholder="Description (optional)"
                         rows={2}
-                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="w-full px-4 py-3 bg-background border border-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                       />
                       <div className="flex gap-3">
-                        <Button onClick={handleCreateSnapshot} className="bg-primary text-background font-mono-display text-sm">
+                        <Button onClick={handleCreateSnapshot} className="bg-primary text-primary-foreground font-mono text-sm">
                           <Save className="w-4 h-4 mr-2" />
                           Save Snapshot
                         </Button>
@@ -606,7 +606,7 @@ function VersionsContent() {
                             setSnapshotName('')
                             setSnapshotDescription('')
                           }}
-                          className="font-mono-display text-sm"
+                          className="font-mono text-sm"
                         >
                           <X className="w-4 h-4" />
                         </Button>
@@ -620,16 +620,16 @@ function VersionsContent() {
                   {snapshots.map((snapshot) => (
                     <div
                       key={snapshot.id}
-                      className="archive-border-thick bg-card/50 p-6 aged-paper hover-lift transition-all"
+                      className="border border-border bg-card/50 p-6 transition-all"
                     >
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 archive-border flex items-center justify-center bg-accent/10">
+                          <div className="w-10 h-10 border border-border flex items-center justify-center bg-accent/10">
                             <Save className="w-4 h-4 text-accent" />
                           </div>
                           <div>
                             <h3 className="font-display text-base">{snapshot.name}</h3>
-                            <p className="font-mono-display text-xs text-muted-foreground">
+                            <p className="font-mono text-xs text-muted-foreground">
                               {formatDate(snapshot.createdAt)}
                             </p>
                           </div>
@@ -655,12 +655,12 @@ function VersionsContent() {
                           size="xs"
                           variant="outline"
                           onClick={() => handleRestore({ sha: snapshot.sha, shortSha: snapshot.sha.slice(0, 7), message: snapshot.name, author: { name: '', email: '' }, timestamp: snapshot.createdAt } as Commit)}
-                          className="font-mono-display text-xs"
+                          className="font-mono text-xs"
                         >
                           <RotateCcw className="w-3 h-3 mr-1" />
                           Restore
                         </Button>
-                        <span className="font-mono-display text-xs text-muted-foreground">
+                        <span className="font-mono text-xs text-muted-foreground">
                           SHA: {snapshot.sha.slice(0, 7)}
                         </span>
                       </div>
@@ -671,7 +671,7 @@ function VersionsContent() {
                 {/* Create Snapshot Button */}
                 <Button
                   onClick={() => setShowSnapshotForm(true)}
-                  className="w-full bg-primary text-background font-mono-display text-sm py-4 archive-border-thick emboss-raised hover-lift"
+                  className="w-full bg-primary text-primary-foreground font-mono text-sm py-4 border border-border"
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Create Snapshot
@@ -683,17 +683,17 @@ function VersionsContent() {
             {viewMode === 'diff' && (
               <div className="space-y-6">
                 {/* Version Selector */}
-                <div className="archive-border-thick bg-card/50 p-6 aged-paper">
+                <div className="border border-border bg-card/50 p-6">
                   <h3 className="font-display text-lg mb-4">Select Versions to Compare</h3>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="font-mono-display text-xs text-muted-foreground mb-2 block">
+                      <label className="font-mono text-xs text-muted-foreground mb-2 block">
                         FROM VERSION
                       </label>
                       <select
                         value={diffView.from || ''}
                         onChange={(e) => setDiffView(prev => ({ ...prev, from: e.target.value || null }))}
-                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="w-full px-4 py-3 bg-background border border-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                       >
                         <option value="">Select version...</option>
                         {commits.map((commit) => (
@@ -704,13 +704,13 @@ function VersionsContent() {
                       </select>
                     </div>
                     <div>
-                      <label className="font-mono-display text-xs text-muted-foreground mb-2 block">
+                      <label className="font-mono text-xs text-muted-foreground mb-2 block">
                         TO VERSION
                       </label>
                       <select
                         value={diffView.to || ''}
                         onChange={(e) => setDiffView(prev => ({ ...prev, to: e.target.value || null }))}
-                        className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="w-full px-4 py-3 bg-background border border-border font-mono text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                       >
                         <option value="">Select version...</option>
                         {commits.map((commit) => (
@@ -726,7 +726,7 @@ function VersionsContent() {
                     <Button
                       onClick={handleCompare}
                       disabled={!diffView.from || !diffView.to}
-                      className="bg-primary text-background font-mono-display text-sm"
+                      className="bg-primary text-primary-foreground font-mono text-sm"
                     >
                       <GitCompare className="w-4 h-4 mr-2" />
                       Compare Versions
@@ -736,26 +736,26 @@ function VersionsContent() {
 
                 {/* Diff Results */}
                 {diffResult && (
-                  <div className="archive-border-thick bg-card/50 p-6 aged-paper">
+                  <div className="border border-border bg-card/50 p-6">
                     <h3 className="font-display text-lg mb-6">Changes Found</h3>
                     <div className="space-y-4">
                       {diffResult.changes.map((change, index) => (
                         <div
                           key={index}
                           className={cn(
-                            "archive-border p-4 bg-background",
+                            "border border-border p-4 bg-background",
                             change.type === 'added' && "border-l-4 border-l-accent",
                             change.type === 'removed' && "border-l-4 border-l-destructive",
                             change.type === 'modified' && "border-l-4 border-l-primary"
                           )}
                         >
                           <div className="flex items-center justify-between mb-2">
-                            <span className="font-mono-display text-sm">{change.path}</span>
+                            <span className="font-mono text-sm">{change.path}</span>
                             <span className={cn(
-                              "archive-badge",
-                              change.type === 'added' && "bg-accent text-background",
+                              "inline-flex items-center gap-1.5 px-2 py-0.5 border border-border font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground",
+                              change.type === 'added' && "bg-success text-primary-foreground",
                               change.type === 'removed' && "bg-destructive text-background",
-                              change.type === 'modified' && "bg-primary text-background"
+                              change.type === 'modified' && "bg-sepia-deep text-primary-foreground"
                             )}>
                               {change.type.toUpperCase()}
                             </span>
@@ -763,13 +763,13 @@ function VersionsContent() {
                           {change.type === 'modified' && (
                             <div className="grid md:grid-cols-2 gap-4 mt-4">
                               <div>
-                                <p className="font-mono-display text-xs text-muted-foreground mb-2">BEFORE</p>
+                                <p className="font-mono text-xs text-muted-foreground mb-2">BEFORE</p>
                                 <pre className="bg-destructive/10 p-3 rounded text-xs overflow-x-auto">
                                   {JSON.stringify(change.before, null, 2)}
                                 </pre>
                               </div>
                               <div>
-                                <p className="font-mono-display text-xs text-muted-foreground mb-2">AFTER</p>
+                                <p className="font-mono text-xs text-muted-foreground mb-2">AFTER</p>
                                 <pre className="bg-accent/10 p-3 rounded text-xs overflow-x-auto">
                                   {JSON.stringify(change.after, null, 2)}
                                 </pre>

@@ -12,9 +12,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import {
-  Key,
   Github,
-  ExternalLink,
   Copy,
   Check,
   AlertCircle
@@ -45,6 +43,14 @@ interface UserProfile {
     method: string
   }
   createdAt: string
+}
+
+function SectionKicker({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+      {children}
+    </p>
+  )
 }
 
 export default function DashboardPage() {
@@ -186,10 +192,9 @@ export default function DashboardPage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <div className="animate-pulse font-mono text-sm text-muted-foreground mb-2">
-            Loading...
+          <div className="animate-pulse font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
+            Loading
           </div>
-          <div className="w-8 h-px bg-primary/50 mx-auto animate-pulse" />
         </div>
       </div>
     )
@@ -197,29 +202,23 @@ export default function DashboardPage() {
 
   if (error) {
     return (
-      <div className="relative">
-        <div className="absolute inset-0 archive-grid opacity-30" />
-        <div className="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-24">
-          <div className={cn(
-            "max-w-2xl transition-all duration-700",
-            mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          )}>
-            <div className="flex items-center gap-3 mb-4 text-destructive">
-              <AlertCircle className="w-5 h-5" />
-              <span className="font-mono text-sm">Error</span>
-            </div>
-            <h1 className="text-2xl font-display font-light text-foreground mb-4">
-              Something went wrong
-            </h1>
-            <p className="text-muted-foreground mb-8">{error}</p>
-            <a
-              href="/cloud"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-mono text-sm uppercase tracking-wider px-6 py-3 hover:bg-primary/90 transition-colors"
-            >
-              Try Again
-              <ExternalLink className="w-4 h-4" />
-            </a>
+      <div className="mx-auto max-w-[1152px] px-6 py-24">
+        <div className={cn(
+          "max-w-2xl transition-all duration-700",
+          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+        )}>
+          <div className="flex items-center gap-3 mb-4 text-danger">
+            <AlertCircle className="w-5 h-5" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Error</span>
           </div>
+          <h1 className="font-display font-medium text-3xl tracking-tight">Something went wrong</h1>
+          <p className="mt-4 text-[15px] text-muted-foreground">{error}</p>
+          <a
+            href="/cloud"
+            className="mt-8 inline-flex items-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors"
+          >
+            Try again ↗
+          </a>
         </div>
       </div>
     )
@@ -230,154 +229,131 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="relative">
-      <div className="absolute inset-0 archive-grid opacity-30" />
-
-      <div className="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24">
-        <div className={cn(
-          "transition-all duration-700",
-          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        )}>
-          {/* Header */}
-          <div className="mb-12">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <div className="h-px w-8 bg-primary/40" />
-              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-primary/70">
-                Welcome Back
-              </span>
-            </div>
-            <div className="flex items-center gap-4 mb-4">
-              {profile.avatarUrl && (
-                <img
-                  src={profile.avatarUrl}
-                  alt={profile.displayName}
-                  className="w-12 h-12 rounded-full border border-border/50"
-                />
-              )}
-              <div>
-                <h1 className="text-3xl md:text-4xl font-display font-light text-foreground">
-                  {profile.displayName}
-                </h1>
-                <p className="font-mono text-sm text-muted-foreground">{profile.email}</p>
-              </div>
+    <div className="mx-auto max-w-[1152px] px-6 pt-32 pb-24">
+      <div className={cn(
+        "transition-all duration-700",
+        mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+      )}>
+        {/* Header */}
+        <div className="mb-14">
+          <SectionKicker>Cloud dashboard</SectionKicker>
+          <div className="mt-4 flex items-center gap-4">
+            {profile.avatarUrl && (
+              <img
+                src={profile.avatarUrl}
+                alt={profile.displayName}
+                className="w-12 h-12 rounded-full border border-border"
+              />
+            )}
+            <div>
+              <h1 className="font-display font-medium text-3xl tracking-tight">
+                {profile.displayName}
+              </h1>
+              <p className="font-mono text-[12.5px] text-muted-foreground">{profile.email}</p>
             </div>
           </div>
+        </div>
 
-          {/* Identity Section */}
-          {profile.identity && (
-            <section className="mb-12">
-              <div className="flex items-center gap-3 mb-6">
-                <Key className="w-4 h-4 text-primary/60" strokeWidth={1.5} />
-                <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-primary/60">
-                  Your Identity
-                </span>
-                <div className="flex-1 h-px bg-border/50" />
-              </div>
+        {/* Identity Section */}
+        {profile.identity && (
+          <section className="mb-14">
+            <SectionKicker>Your identity</SectionKicker>
 
-              <div className="border border-border/50 bg-card/50 p-6">
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
-                  <div>
-                    <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground/60">
-                      User ID
-                    </span>
-                    <p className="font-mono text-sm mt-2">{profile.id}</p>
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground/60">
-                      Provider
-                    </span>
-                    <div className="flex items-center gap-2 mt-2">
-                      <Github className="w-4 h-4" />
-                      <span className="font-mono text-sm capitalize">{profile.oauthProvider}</span>
-                    </div>
-                  </div>
+            <div className="mt-6 border border-border bg-card p-6">
+              <div className="grid md:grid-cols-2 gap-6 font-mono text-[12.5px]">
+                <div>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                    User ID
+                  </span>
+                  <p className="mt-2 text-foreground">{profile.id}</p>
                 </div>
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground/60">
-                      Public Key
-                    </span>
-                    <button
-                      type="button"
-                      onClick={copyPublicKey}
-                      className="flex items-center gap-1 font-mono text-[10px] text-primary hover:underline"
-                    >
-                      {copiedKey ? (
-                        <>
-                          <Check className="w-3 h-3" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" />
-                          Copy
-                        </>
-                      )}
-                    </button>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                    Provider
+                  </span>
+                  <div className="flex items-center gap-2 mt-2 text-foreground">
+                    <Github className="w-4 h-4" />
+                    <span className="capitalize">{profile.oauthProvider}</span>
                   </div>
-                  <p className="font-mono text-xs text-muted-foreground break-all font-normal">
-                    {profile.identity.publicKey}
-                  </p>
                 </div>
-
-                {/* Private Key Warning - only shown if present (new users) */}
-                {profile.identity.privateKey && (
-                  <div className="mt-6 p-4 border border-amber-500/30 bg-amber-500/5">
-                    <div className="flex items-center gap-2 mb-2 text-amber-500">
-                      <AlertCircle className="w-4 h-4" />
-                      <span className="font-mono text-xs uppercase tracking-wider">
-                        Save Your Private Key
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mb-3">
-                      This is the only time you will see your private key. Save it securely.
-                    </p>
-                    <div className="bg-background p-3 border border-border/50">
-                      <p className="font-mono text-xs break-all font-normal">
-                        {profile.identity.privateKey}
-                      </p>
-                    </div>
-                  </div>
-                )}
               </div>
-            </section>
-          )}
+              <div className="mt-6">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                    Public key
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyPublicKey}
+                    className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sepia-deep dark:text-sepia hover:underline"
+                  >
+                    {copiedKey ? (
+                      <>
+                        <Check className="w-3 h-3" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="font-mono text-[11px] text-muted-foreground break-all">
+                  {profile.identity.publicKey}
+                </p>
+              </div>
 
-          {/* Quick Actions */}
-          <section className="mb-12">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-primary/60">
-                Quick Actions
-              </span>
-              <div className="flex-1 h-px bg-border/50" />
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-4">
-              <a
-                href="/cloud/account"
-                className="flex items-center gap-3 p-4 border border-border/50 bg-card/50 hover:border-primary/50 hover:bg-card transition-colors"
-              >
-                <ExternalLink className="w-4 h-4 text-primary/60" />
-                <span className="font-mono text-sm">Manage Account</span>
-              </a>
-              <a
-                href="/cloud/profile"
-                className="flex items-center gap-3 p-4 border border-border/50 bg-card/50 hover:border-primary/50 hover:bg-card transition-colors"
-              >
-                <ExternalLink className="w-4 h-4 text-primary/60" />
-                <span className="font-mono text-sm">Edit Profile</span>
-              </a>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex items-center gap-3 p-4 border border-border/50 bg-card/50 hover:border-destructive/50 hover:bg-destructive/5 transition-colors text-left"
-              >
-                <ExternalLink className="w-4 h-4 text-muted-foreground" />
-                <span className="font-mono text-sm">Sign Out</span>
-              </button>
+              {/* Private Key Warning - only shown if present (new users) */}
+              {profile.identity.privateKey && (
+                <div className="mt-6 border border-warning p-4">
+                  <div className="flex items-center gap-2 mb-2 text-warning">
+                    <AlertCircle className="w-4 h-4" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
+                      Save your private key
+                    </span>
+                  </div>
+                  <p className="text-[12.5px] text-muted-foreground mb-3">
+                    This is the only time you will see your private key. Save it securely.
+                  </p>
+                  <div className="bg-background p-3 border border-border">
+                    <p className="font-mono text-[11px] break-all text-foreground">
+                      {profile.identity.privateKey}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
-        </div>
+        )}
+
+        {/* Quick Actions */}
+        <section>
+          <SectionKicker>Quick actions</SectionKicker>
+
+          <div className="mt-6 grid md:grid-cols-3 gap-px bg-border border border-border">
+            <a
+              href="/cloud/account"
+              className="flex items-center gap-3 px-4 py-3.5 bg-background hover:bg-card transition-colors font-mono text-[11px] uppercase tracking-[0.14em] text-foreground"
+            >
+              Manage account
+            </a>
+            <a
+              href="/cloud/profile"
+              className="flex items-center gap-3 px-4 py-3.5 bg-background hover:bg-card transition-colors font-mono text-[11px] uppercase tracking-[0.14em] text-foreground"
+            >
+              Edit profile
+            </a>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex items-center gap-3 px-4 py-3.5 bg-background hover:bg-card transition-colors text-left font-mono text-[11px] uppercase tracking-[0.14em] text-danger"
+            >
+              Sign out
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   )

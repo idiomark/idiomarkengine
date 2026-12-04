@@ -1,48 +1,89 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
+import { Mark } from '@/components/mark'
+
+const ORG = 'https://idiomark.org'
 
 export function Footer() {
   return (
-    <footer className="mt-10 py-6 relative z-10">
-      {/* Grid background - only in footer area */}
-      <div
-        className="absolute inset-0 archive-grid opacity-15 pointer-events-none"
-        style={{
-          maskImage: `
-            linear-gradient(to bottom,
-              transparent 0%,
-              black 40%,
-              black 100%
-            )
-          `,
-          WebkitMaskImage: `
-            linear-gradient(to bottom,
-              transparent 0%,
-              black 40%,
-              black 100%
-            )
-          `
-        }}
-      />
-      <div className="relative max-w-6xl mx-auto px-4 flex flex-col items-center justify-center gap-3">
-        <Link href="/" className="group">
-          <div className="relative w-8 h-8 opacity-40 group-hover:opacity-70 transition-opacity duration-300">
-            <Image
-              src="/brand/logos/idiomark.icon.rust.png"
-              alt="Idiomark"
-              fill
-              className="object-contain"
-            />
+    <footer className="mt-24 border-t border-border">
+      <div className="mx-auto max-w-[1152px] px-6 py-12">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-10">
+          {/* Mark + kicker */}
+          <div>
+            <Link href="/" className="flex items-center gap-2.5">
+              <Mark className="w-6 h-6 text-foreground" />
+              <span className="font-display text-base tracking-tight">idiomark</span>
+            </Link>
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              signed, not generated
+            </p>
           </div>
-        </Link>
-        <Link
-          href="/gold-paper"
-          className="font-mono text-xs tracking-wider bg-primary text-primary-foreground px-3 py-1 rounded-full hover:shadow-[0_0_12px_rgba(184,64,42,0.3)] transition-all"
-        >
-          GOLD
-        </Link>
+
+          {/* Link columns */}
+          <div className="flex flex-wrap gap-12 md:gap-16">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">Tools</div>
+              <ul className="space-y-2">
+                {[
+                  ['/playground', 'Playground'],
+                  ['/extract', 'Extract'],
+                  ['/validate', 'Validate'],
+                  ['/extension', 'Extension'],
+                  ['/download', 'Download'],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="text-sm text-foreground/70 hover:text-primary transition-colors">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">Platform</div>
+              <ul className="space-y-2">
+                {[
+                  ['/identity', 'Identity'],
+                  ['/cloud', 'Cloud'],
+                  ['/teams', 'Teams'],
+                  ['/marketplace', 'Marketplace'],
+                  ['/certification', 'Certification'],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="text-sm text-foreground/70 hover:text-primary transition-colors">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">idiomark.org ↗</div>
+              <ul className="space-y-2">
+                {[
+                  [`${ORG}/intro`, 'Docs'],
+                  [`${ORG}/spec`, 'Spec'],
+                  [`${ORG}/blog`, 'Blog'],
+                  ['https://github.com/idiomark/idiomark', 'GitHub'],
+                  ['https://www.npmjs.com/org/idiomark', 'npm'],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-sm text-foreground/70 hover:text-primary transition-colors">{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="font-mono text-[11px] text-muted-foreground">© 2026 Idiomark · MIT</p>
+          <div className="flex items-center gap-5">
+            <a href="https://github.com/idiomark/idiomark" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-colors">GitHub</a>
+            <a href="https://www.npmjs.com/org/idiomark" target="_blank" rel="noopener noreferrer" aria-label="npm" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-colors">npm</a>
+            <a href="https://x.com/idiomark" target="_blank" rel="noopener noreferrer" aria-label="X" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-colors">X</a>
+            <Link href="/privacy" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-colors">Privacy</Link>
+            <Link href="/terms" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground transition-colors">Terms</Link>
+          </div>
+        </div>
       </div>
     </footer>
   )

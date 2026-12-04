@@ -7,7 +7,7 @@
 
 import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
-import { Key, Github, Twitter, Trash2, AlertTriangle, ExternalLink } from 'lucide-react'
+import { Github, Twitter, Trash2, ExternalLink } from 'lucide-react'
 
 interface IdentityInfo {
   publicKey: string
@@ -21,6 +21,19 @@ interface Adapter {
   name: string
   connected: boolean
   connectedAt?: string
+}
+
+function SectionKicker({ children, danger }: { children: React.ReactNode; danger?: boolean }) {
+  return (
+    <p className={cn(
+      "font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_']",
+      danger
+        ? "before:text-danger text-danger"
+        : "before:text-sepia-deep dark:before:text-sepia"
+    )}>
+      {children}
+    </p>
+  )
 }
 
 export default function AccountPage() {
@@ -61,225 +74,184 @@ export default function AccountPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <p className="font-mono text-sm text-muted-foreground">Loading...</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground animate-pulse">Loading</p>
       </div>
     )
   }
 
   if (!identity) {
     return (
-      <div className="relative">
-        <div className="absolute inset-0 archive-grid opacity-30" />
-        <div className="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-24">
-          <div className={cn(
-            "max-w-2xl transition-all duration-700",
-            mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          )}>
-            <div className="inline-flex items-center gap-3 mb-8">
-              <div className="h-px w-8 bg-primary/40" />
-              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
-                Not Connected
-              </span>
-            </div>
-            <h1 className="text-3xl md:text-4xl font-display font-light text-foreground mb-4">
-              No identity found
-            </h1>
-            <p className="text-muted-foreground leading-relaxed mb-8">
-              Connect an adapter to create your self-sovereign identity.
-            </p>
-            <a
-              href="/cloud"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-mono text-sm uppercase tracking-wider px-6 py-3 hover:bg-primary/90 transition-colors"
-            >
-              Go to Signup
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
+      <div className="mx-auto max-w-[1152px] px-6 py-24">
+        <div className={cn(
+          "max-w-2xl transition-all duration-700",
+          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+        )}>
+          <SectionKicker>Not connected</SectionKicker>
+          <h1 className="mt-3 font-display font-medium text-4xl tracking-tight">No identity found</h1>
+          <p className="mt-5 text-[15px] leading-[1.62] text-muted-foreground">
+            Connect an adapter to create your self-sovereign identity.
+          </p>
+          <a
+            href="/cloud"
+            className="mt-8 inline-flex items-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors"
+          >
+            Go to signup ↗
+          </a>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="relative">
-      <div className="absolute inset-0 archive-grid opacity-30" />
+    <div className="mx-auto max-w-[1152px] px-6 pt-32 pb-24">
+      <div className={cn(
+        "transition-all duration-700",
+        mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+      )}>
+        {/* Header */}
+        <div className="mb-14">
+          <SectionKicker>Cloud account</SectionKicker>
+          <h1 className="mt-3 font-display font-medium text-4xl tracking-tight">Account</h1>
+          <p className="mt-5 max-w-xl text-[15px] leading-[1.62] text-foreground/80">
+            Manage your self-sovereign identity and connected adapters.
+          </p>
+        </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24">
-        <div className={cn(
-          "transition-all duration-700",
-          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        )}>
-          {/* Header */}
-          <div className="mb-12">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <div className="h-px w-8 bg-primary/40" />
-              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-primary/70">
-                Identity Infrastructure
-              </span>
-            </div>
-            <h1 className="text-3xl md:text-4xl font-display font-light text-foreground mb-4">
-              Account
-            </h1>
-            <p className="text-muted-foreground leading-relaxed max-w-xl">
-              Manage your self-sovereign identity and connected adapters.
-            </p>
-          </div>
+        {/* Identity Section */}
+        <section className="mb-14">
+          <SectionKicker>Your identity</SectionKicker>
 
-          {/* Identity Section */}
-          <section className="mb-12">
-            <div className="flex items-center gap-3 mb-6">
-              <Key className="w-4 h-4 text-primary/60" strokeWidth={1.5} />
-              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-primary/60">
-                Your Identity
-              </span>
-              <div className="flex-1 h-px bg-border/50" />
-            </div>
-
-            <div className="border border-border/50 bg-card/50 p-6">
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
-                <div>
-                  <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground/60">
-                    User ID
-                  </span>
-                  <p className="font-mono text-sm mt-2">{identity.userId || 'N/A'}</p>
-                </div>
-                <div>
-                  <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground/60">
-                    Created
-                  </span>
-                  <p className="font-mono text-sm mt-2">
-                    {new Date(identity.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
+          <div className="mt-6 border border-border bg-card p-6 font-mono text-[12.5px]">
+            <div className="grid md:grid-cols-2 gap-6 pb-5 border-b border-border">
+              <div>
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">User ID</span>
+                <p className="mt-2 text-foreground">{identity.userId || 'N/A'}</p>
               </div>
               <div>
-                <span className="font-mono text-[10px] tracking-[0.15em] uppercase text-muted-foreground/60">
-                  Public Key
-                </span>
-                <p className="font-mono text-xs mt-2 text-muted-foreground break-all font-normal">
-                  {identity.publicKey}
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Created</span>
+                <p className="mt-2 text-foreground">
+                  {new Date(identity.createdAt).toLocaleDateString()}
                 </p>
               </div>
             </div>
-          </section>
-
-          {/* Adapters Section */}
-          <section className="mb-12">
-            <div className="flex items-center gap-3 mb-6">
-              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-primary/60">
-                Connected Adapters
-              </span>
-              <div className="flex-1 h-px bg-border/50" />
+            <div className="pt-5">
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Public key</span>
+              <p className="mt-2 font-mono text-[11px] text-muted-foreground break-all">
+                {identity.publicKey}
+              </p>
             </div>
+          </div>
+        </section>
 
-            <div className="space-y-px bg-border/50">
-              {adapters.map((adapter) => (
-                <div
-                  key={adapter.id}
-                  className="flex items-center justify-between p-4 bg-background group hover:bg-muted/10 transition-colors"
-                >
-                  <div className="flex items-center gap-4">
-                    {adapter.id === 'github' && <Github className="w-4 h-4" />}
-                    {adapter.id === 'twitter' && <Twitter className="w-4 h-4" />}
-                    <span className="font-mono text-sm">{adapter.name}</span>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    {adapter.connected ? (
-                      <>
-                        <span className="font-mono text-xs text-primary">Connected</span>
-                        <button
-                          type="button"
-                          title="Disconnect"
-                          onClick={() => setShowDeleteConfirm(true)}
-                          className="text-muted-foreground hover:text-destructive transition-colors"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </>
-                    ) : (
+        {/* Adapters Section */}
+        <section className="mb-14">
+          <SectionKicker>Connected adapters</SectionKicker>
+
+          <div className="mt-6 divide-y divide-border border-y border-border">
+            {adapters.map((adapter) => (
+              <div
+                key={adapter.id}
+                className="flex items-center justify-between py-4 hover:bg-card transition-colors px-2 -mx-2"
+              >
+                <div className="flex items-center gap-3">
+                  {adapter.id === 'github' && <Github className="w-4 h-4 text-muted-foreground" />}
+                  {adapter.id === 'twitter' && <Twitter className="w-4 h-4 text-muted-foreground" />}
+                  <span className="font-mono text-[12.5px] text-foreground">{adapter.name}</span>
+                </div>
+                <div className="flex items-center gap-4">
+                  {adapter.connected ? (
+                    <>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-success">● Connected</span>
                       <button
                         type="button"
-                        className="font-mono text-xs text-primary hover:underline"
+                        title="Disconnect"
+                        onClick={() => setShowDeleteConfirm(true)}
+                        className="text-muted-foreground hover:text-danger transition-colors"
                       >
-                        Connect
+                        <Trash2 className="w-4 h-4" />
                       </button>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      className="font-mono text-[10px] uppercase tracking-[0.14em] text-sepia-deep dark:text-sepia hover:underline"
+                    >
+                      Connect
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Danger Zone */}
+        <section className="border-t border-border pt-12">
+          <SectionKicker danger>Danger zone</SectionKicker>
+
+          <div className="mt-6 border border-danger p-6">
+            <h3 className="font-display text-lg font-medium mb-2">Delete identity</h3>
+            <p className="text-[13.5px] text-muted-foreground mb-5 max-w-md leading-[1.6]">
+              This will permanently delete your identity and all associated data.
+              This action cannot be undone.
+            </p>
+            {!showDeleteConfirm ? (
+              <button
+                type="button"
+                onClick={() => setShowDeleteConfirm(true)}
+                className="font-mono text-[10.5px] uppercase tracking-[0.14em] px-4 py-2 border border-danger text-danger hover:bg-sepia-tint transition-colors"
+              >
+                Delete identity
+              </button>
+            ) : (
+              <div className="space-y-4">
+                <div>
+                  <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground mb-2">
+                    Type <span className="text-danger">{DELETE_CONFIRM_STRING}</span> to confirm:
+                  </label>
+                  <input
+                    type="text"
+                    value={deleteConfirmText}
+                    onChange={(e) => setDeleteConfirmText(e.target.value)}
+                    className="w-full max-w-xs font-mono text-sm px-3 py-2 bg-transparent border border-border focus:border-danger focus:outline-none"
+                    placeholder={DELETE_CONFIRM_STRING}
+                  />
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    disabled={!canDelete}
+                    onClick={() => {
+                      console.log('Deleting identity...')
+                    }}
+                    className={cn(
+                      "font-mono text-[10.5px] uppercase tracking-[0.14em] px-4 py-2 transition-colors",
+                      canDelete
+                        ? "bg-danger text-primary-foreground"
+                        : "bg-card text-muted-foreground cursor-not-allowed"
                     )}
-                  </div>
+                  >
+                    Delete forever
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowDeleteConfirm(false)
+                      setDeleteConfirmText('')
+                    }}
+                    className="font-mono text-[10.5px] uppercase tracking-[0.14em] px-4 py-2 border border-border hover:bg-card transition-colors"
+                  >
+                    Cancel
+                  </button>
                 </div>
-              ))}
-            </div>
-          </section>
+              </div>
+            )}
+          </div>
 
-          {/* Danger Zone */}
-          <section className="border-t border-border/50 pt-12">
-            <div className="flex items-center gap-3 mb-6">
-              <AlertTriangle className="w-4 h-4 text-destructive/60" strokeWidth={1.5} />
-              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-destructive/60">
-                Danger Zone
-              </span>
-              <div className="flex-1 h-px bg-border/50" />
-            </div>
-
-            <div className="border border-destructive/30 bg-card/50 p-6">
-              <h3 className="font-mono text-sm mb-2">Delete Identity</h3>
-              <p className="text-xs text-muted-foreground mb-4 max-w-md">
-                This will permanently delete your identity and all associated data.
-                This action cannot be undone.
-              </p>
-              {!showDeleteConfirm ? (
-                <button
-                  type="button"
-                  onClick={() => setShowDeleteConfirm(true)}
-                  className="font-mono text-xs px-4 py-2 border border-destructive/50 text-destructive hover:bg-destructive/10 transition-colors"
-                >
-                  Delete Identity
-                </button>
-              ) : (
-                <div className="space-y-4">
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-2">
-                      Type <span className="text-destructive">{DELETE_CONFIRM_STRING}</span> to confirm:
-                    </label>
-                    <input
-                      type="text"
-                      value={deleteConfirmText}
-                      onChange={(e) => setDeleteConfirmText(e.target.value)}
-                      className="w-full max-w-xs font-mono text-sm px-3 py-2 bg-background border border-border focus:border-destructive/50 focus:outline-none"
-                      placeholder={DELETE_CONFIRM_STRING}
-                    />
-                  </div>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      disabled={!canDelete}
-                      onClick={() => {
-                        console.log('Deleting identity...')
-                      }}
-                      className={cn(
-                        "font-mono text-xs px-4 py-2 transition-colors",
-                        canDelete
-                          ? "bg-destructive text-destructive-foreground"
-                          : "bg-muted text-muted-foreground cursor-not-allowed"
-                      )}
-                    >
-                      Delete Forever
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowDeleteConfirm(false)
-                        setDeleteConfirmText('')
-                      }}
-                      className="font-mono text-xs px-4 py-2 border border-border hover:bg-muted/50 transition-colors"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </section>
-        </div>
+          <p className="mt-6 font-mono text-[10px] text-muted-foreground">
+            Questions? <a href="https://idiomark.org/intro" target="_blank" rel="noopener noreferrer" className="text-sepia-deep dark:text-sepia hover:underline inline-flex items-center gap-1">idiomark.org docs <ExternalLink className="w-3 h-3" /></a>
+          </p>
+        </section>
       </div>
     </div>
   )

@@ -2,7 +2,6 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { readFile } from 'fs/promises'
 import { join } from 'path'
-import { CheckCircle2, Shield, Award, Users, FileCheck, Zap } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Idiomark Certification Program | Protocol Compliance',
@@ -48,11 +47,27 @@ async function getRegistry(): Promise<Registry> {
   }
 }
 
+// Levels — sepia accents on paper, no gradient medals
 const LEVEL_CONFIG = {
-  bronze: { color: 'from-amber-700 to-amber-900', badge: '🥉', name: 'Bronze' },
-  silver: { color: 'from-gray-300 to-gray-500', badge: '🥈', name: 'Silver' },
-  gold: { color: 'from-yellow-400 to-yellow-600', badge: '🥇', name: 'Gold' },
-  official: { color: 'from-violet-500 to-purple-700', badge: '⭐', name: 'Official' }
+  bronze: { name: 'Bronze', vectors: '6 test vectors' },
+  silver: { name: 'Silver', vectors: '9 test vectors' },
+  gold: { name: 'Gold', vectors: '20+ test vectors' },
+  official: { name: 'Official', vectors: '100% compliance' },
+}
+
+const LEVEL_DESC: Record<string, string> = {
+  bronze: 'Basic V1 validation',
+  silver: 'V1 + edge cases',
+  gold: 'V1 + V2 complete',
+  official: 'Reference implementation',
+}
+
+function SectionKicker({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+      {children}
+    </p>
+  )
 }
 
 export default async function CertificationPage() {
@@ -60,103 +75,73 @@ export default async function CertificationPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border/40 bg-gradient-to-b from-primary/5 to-transparent">
-        <div className="absolute inset-0 bg-primary/5 blur-3xl" />
-        <div className="relative container mx-auto px-4 py-24 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-            <Shield className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Official Certification Program</span>
-          </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-            Idiomark Certification
+      {/* Hero */}
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-[1152px] px-6 py-24">
+          <SectionKicker>Official certification program</SectionKicker>
+          <h1 className="mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
+            Conformance, proven<span className="text-sepia">.</span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-            Verify your implementation meets Idiomark standards. Display certification badges. Build trust with users.
+          <p className="mt-5 max-w-2xl text-[15px] leading-[1.62] text-foreground/80">
+            Verify your implementation meets idiomark standards. Display certification
+            badges. Build trust with users — borrowed trust, in writing.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-7">
             <Link
               href="#get-certified"
-              className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+              className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors"
             >
-              Get Certified
+              Get certified ↗
             </Link>
             <Link
               href="#certified"
-              className="px-8 py-3 bg-card border border-border rounded-lg font-semibold hover:bg-card/80 transition-colors"
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors"
             >
-              View Registry
+              View registry
             </Link>
             <Link
               href="/certification/badge-embed"
-              className="px-8 py-3 bg-card border border-border rounded-lg font-semibold hover:bg-card/80 transition-colors"
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors"
             >
-              Get Badge Code
+              Get badge code
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-20 border-b border-border/40">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Why Get Certified?</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-6 bg-card rounded-xl border border-border/40">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-primary" />
+      {/* Why */}
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-[1152px] px-6 py-16">
+          <SectionKicker>Why get certified</SectionKicker>
+          <div className="mt-8 grid md:grid-cols-3 gap-x-12 gap-y-6">
+            {[
+              { t: 'Build trust', d: 'Users trust certified implementations. Your badge proves protocol compliance and quality standards.' },
+              { t: 'Join the ecosystem', d: 'Get listed in the official registry. Discoverable by potential users and partners.' },
+              { t: 'Automated testing', d: 'Run conformance tests. Get instant feedback. Fix issues before users encounter them.' },
+            ].map((item) => (
+              <div key={item.t} className="border-t border-border pt-4">
+                <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em]">{item.t}</h3>
+                <p className="mt-2 text-[13.5px] leading-[1.6] text-muted-foreground">{item.d}</p>
               </div>
-              <h3 className="text-xl font-semibold mb-2">Build Trust</h3>
-              <p className="text-muted-foreground">
-                Users trust certified implementations. Your badge proves protocol compliance and quality standards.
-              </p>
-            </div>
-            <div className="p-6 bg-card rounded-xl border border-border/40">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <Users className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Join the Ecosystem</h3>
-              <p className="text-muted-foreground">
-                Get listed in the official registry. Discoverable by millions of potential users and partners.
-              </p>
-            </div>
-            <div className="p-6 bg-card rounded-xl border border-border/40">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <FileCheck className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Automated Testing</h3>
-              <p className="text-muted-foreground">
-                Run conformance tests. Get instant feedback. Fix issues before users encounter them.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Certification Levels */}
-      <section className="py-20 border-b border-border/40">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4">Certification Levels</h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+      {/* Levels */}
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-[1152px] px-6 py-16">
+          <SectionKicker>Certification levels</SectionKicker>
+          <p className="mt-3 max-w-2xl text-[15px] leading-[1.62] text-foreground/80">
             Progress through levels by passing conformance tests. Each level validates more protocol features.
           </p>
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className="mt-10 divide-y divide-border border-y border-border">
             {Object.entries(LEVEL_CONFIG).map(([key, config]) => (
-              <div key={key} className={`p-6 rounded-xl border bg-gradient-to-b ${config.color} bg-opacity-10`}>
-                <div className="text-4xl mb-3">{config.badge}</div>
-                <h3 className="text-xl font-bold mb-2 capitalize">{config.name}</h3>
-                <p className="text-sm opacity-80 mb-4">
-                  {key === 'bronze' && 'Basic V1 validation'}
-                  {key === 'silver' && 'V1 + edge cases'}
-                  {key === 'gold' && 'V1 + V2 complete'}
-                  {key === 'official' && 'Reference implementation'}
-                </p>
-                <div className="text-xs font-mono opacity-60">
-                  {key === 'bronze' && '6 test vectors'}
-                  {key === 'silver' && '9 test vectors'}
-                  {key === 'gold' && '20+ test vectors'}
-                  {key === 'official' && '100% compliance'}
-                </div>
+              <div key={key} className="grid grid-cols-[2rem_8rem_1fr_auto] items-baseline gap-4 py-4">
+                <span className="font-mono text-[10px] text-sepia-deep dark:text-sepia">{String(Object.keys(LEVEL_CONFIG).indexOf(key) + 1).padStart(2, '0')}</span>
+                <span className="font-display text-lg font-medium">{config.name}</span>
+                <span className="text-[13.5px] text-muted-foreground">{LEVEL_DESC[key]}</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{config.vectors}</span>
               </div>
             ))}
           </div>
@@ -164,92 +149,69 @@ export default async function CertificationPage() {
       </section>
 
       {/* Certified Implementations */}
-      <section id="certified" className="py-20 border-b border-border/40">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Certified Implementations</h2>
-            <p className="text-muted-foreground">
-              {implementations.length} implementations certified
-            </p>
-          </div>
+      <section id="certified" className="border-b border-border">
+        <div className="mx-auto max-w-[1152px] px-6 py-16">
+          <SectionKicker>Certified implementations</SectionKicker>
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            {implementations.length} certified
+          </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {implementations.map((impl) => {
-              const config = LEVEL_CONFIG[impl.certification.level]
-              return (
-                <div key={impl.id} className="p-6 bg-card rounded-xl border border-border/40">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h3 className="font-semibold text-lg">{impl.name}</h3>
-                      <p className="text-sm text-muted-foreground">{impl.language}</p>
-                    </div>
-                    <span className="text-2xl">{config.badge}</span>
+          {implementations.length > 0 ? (
+            <div className="mt-8 divide-y divide-border border-y border-border">
+              {implementations.map((impl) => (
+                <div key={impl.id} className="grid md:grid-cols-[1fr_auto] gap-4 items-center py-5">
+                  <div>
+                    <h3 className="font-display text-lg font-medium">{impl.name}</h3>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground mt-1">
+                      {impl.language} · {impl.certification.level} · {impl.certification.vectorsPassed}/{impl.certification.vectorsTotal} tests
+                    </p>
+                    <code className="mt-2 inline-block font-mono text-[11px] bg-card px-2 py-0.5 text-foreground/70">{impl.package}</code>
                   </div>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Package</span>
-                      <code className="text-xs bg-muted px-2 py-0.5 rounded">{impl.package}</code>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Level</span>
-                      <span className="font-medium capitalize">{impl.certification.level}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Tests</span>
-                      <span className="font-mono">{impl.certification.vectorsPassed}/{impl.certification.vectorsTotal}</span>
-                    </div>
-                  </div>
-                  <div className="mt-4 pt-4 border-t border-border/40">
-                    <img
-                      src={`/api/badges/${impl.id}`}
-                      alt={`Idiomark Certified ${impl.certification.level}`}
-                      className="h-10"
-                    />
-                  </div>
+                  <img
+                    src={`/api/badges/${impl.id}`}
+                    alt={`Idiomark Certified ${impl.certification.level}`}
+                    className="h-10"
+                  />
                 </div>
-              )
-            })}
-          </div>
-
-          {implementations.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground mb-4">No certified implementations yet.</p>
-              <p className="text-sm text-muted-foreground">Be the first to get certified!</p>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-8 border-y border-border py-10 text-center">
+              <p className="text-muted-foreground text-[15px]">No certified implementations yet.</p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Be the first</p>
             </div>
           )}
         </div>
       </section>
 
       {/* How to Get Certified */}
-      <section id="get-certified" className="py-20">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-3xl font-bold text-center mb-12">Get Certified in 4 Steps</h2>
+      <section id="get-certified" className="border-b border-border">
+        <div className="mx-auto max-w-[1152px] px-6 py-16">
+          <SectionKicker>Get certified in four steps</SectionKicker>
 
-          <div className="space-y-6">
+          <div className="mt-8 space-y-6 max-w-3xl">
             {[
-              { step: '1', title: 'Implement the Protocol', desc: 'Build a Idiomark client that parses, validates, and serializes Idiomark files.' },
-              { step: '2', title: 'Run Conformance Tests', desc: 'Clone the repo and run the test suite against your implementation.' },
-              { step: '3', title: 'Submit Your Results', desc: 'Open a PR with your test results and implementation details.' },
-              { step: '4', title: 'Display Your Badge', desc: 'Once approved, add your certification badge to your README.' }
+              { step: '1', title: 'Implement the protocol', desc: 'Build an idiomark client that parses, validates, and serializes idiomark files.' },
+              { step: '2', title: 'Run conformance tests', desc: 'Clone the repo and run the test suite against your implementation.' },
+              { step: '3', title: 'Submit your results', desc: 'Open a PR with your test results and implementation details.' },
+              { step: '4', title: 'Display your badge', desc: 'Once approved, add your certification badge to your README.' },
             ].map((item) => (
-              <div key={item.step} className="flex gap-6 p-6 bg-card rounded-xl border border-border/40">
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
-                  {item.step}
+              <div key={item.step} className="border-t border-border pt-4">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-[10px] text-sepia-deep dark:text-sepia">{String(item.step).padStart(2, '0')}</span>
+                  <h3 className="font-display text-lg font-medium">{item.title}</h3>
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.desc}</p>
-                </div>
+                <p className="mt-1.5 text-[13.5px] text-muted-foreground leading-[1.6] md:ml-[26px]">{item.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 p-6 bg-primary/5 rounded-xl border border-primary/20">
-            <h3 className="font-semibold mb-2 flex items-center gap-2">
-              <Zap className="w-5 h-5 text-primary" />
-              Quick Start
-            </h3>
-            <pre className="text-sm bg-background p-4 rounded-lg overflow-x-auto">
+          <div className="mt-12 border border-border max-w-3xl">
+            <div className="px-4 py-2.5 border-b border-border font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground flex justify-between">
+              <span>terminal</span>
+              <span>quick start</span>
+            </div>
+            <pre className="px-4 py-4 font-mono text-[11.5px] leading-[1.8] text-foreground/80 overflow-x-auto">
               <code>{`git clone https://github.com/idiomark/idiomarkengine.git
 cd idiomark/conformance/runners/typescript
 pnpm install
@@ -257,15 +219,14 @@ pnpm test`}</code>
             </pre>
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-10">
             <Link
               href="https://github.com/idiomark/idiomarkengine/blob/main/certification/README.md"
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors"
             >
-              <FileCheck className="w-5 h-5" />
-              Full Documentation
+              Full documentation ↗
             </Link>
           </div>
         </div>
@@ -273,17 +234,16 @@ pnpm test`}</code>
 
       {/* Pending Submissions */}
       {pending.length > 0 && (
-        <section className="py-12 border-t border-border/40 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
-              <Award className="w-5 h-5 text-primary" />
-              Pending Submissions ({pending.length})
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="py-16">
+          <div className="mx-auto max-w-[1152px] px-6">
+            <SectionKicker>Pending submissions ({pending.length})</SectionKicker>
+            <div className="mt-8 divide-y divide-border border-y border-border">
               {pending.map((impl) => (
-                <div key={impl.id} className="p-4 bg-card rounded-lg border border-border/40">
-                  <h4 className="font-medium">{impl.name}</h4>
-                  <p className="text-sm text-muted-foreground">{impl.language} • Target: {impl.certification.level}</p>
+                <div key={impl.id} className="py-4">
+                  <h4 className="font-display text-[15px] font-medium">{impl.name}</h4>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground mt-1">
+                    {impl.language} · target: {impl.certification.level}
+                  </p>
                 </div>
               ))}
             </div>

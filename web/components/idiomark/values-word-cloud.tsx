@@ -18,9 +18,9 @@ export function ValuesWordCloud({ values, className }: ValuesWordCloudProps) {
     switch (sentiment) {
       case 'positive':
         return {
-          bg: 'bg-primary/10 hover:bg-primary/20',
-          border: 'border-primary/20 hover:border-primary/40',
-          text: 'text-primary'
+          bg: 'bg-sepia-tint hover:bg-sepia-tint',
+          border: 'border-sepia hover:border-sepia',
+          text: 'text-sepia-deep dark:text-sepia'
         }
       case 'negative':
         return {
@@ -30,8 +30,8 @@ export function ValuesWordCloud({ values, className }: ValuesWordCloudProps) {
         }
       default:
         return {
-          bg: 'bg-card hover:bg-accent/5',
-          border: 'archive-border hover:border-primary/50',
+          bg: 'bg-card hover:bg-card',
+          border: 'border-border hover:border-muted-foreground/50',
           text: 'text-muted-foreground'
         }
     }
@@ -51,7 +51,7 @@ export function ValuesWordCloud({ values, className }: ValuesWordCloudProps) {
           <div
             key={value.name}
             className={cn(
-              'rounded-none border transition-all duration-200 cursor-default font-mono-display',
+              'rounded-none border transition-colors duration-200 cursor-default font-mono',
               colors.bg,
               colors.border,
               getSize(value.confidence)

@@ -1,15 +1,8 @@
 /**
- * DEPRECATED: This page is deprecated and no longer linked from navigation.
- *
- * The playground functionality has been split into:
- * - /fun - Idiomark-Fun (personality extraction and play)
- * - /idiomarkd - IdiomarkD (code personality analysis)
- * - /train - Chat-based Idiomark creation
- * - /extract - Data extraction for Idiomark
- * - /validate - Idiomark validation
- *
- * This file remains for backwards compatibility but should not be used.
- * See ARCHITECTURE.md for details on the PEP structure.
+ * Playground — the app's interactive surface: load a .idiomark file (upload or
+ * GitHub generate) and see the characterization. Guest sessions, no account.
+ * (Previously deprecated in favor of a multi-page split; the split pages fun/
+ * and idiomarkd/ were retired 2026-12-03 — this page is the playground again.)
  */
 'use client'
 
@@ -20,16 +13,16 @@ import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { IdiomarkUploader, SavePrompt } from '@/components/playground'
 import { getGuestSession, createGuestSession } from '@/lib/guest-session'
-import { Archive, Sparkles, Github, Upload } from 'lucide-react'
+import { Upload } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 // Code split heavy components for better initial load performance
 const ResultsDisplay = dynamic(() => import('@/components/playground/results-display').then(mod => ({ default: mod.ResultsDisplay })), {
   loading: () => (
-    <div className="animate-pulse bg-card/50 p-8 rounded-lg space-y-4">
-      <div className="h-6 bg-muted rounded w-1/3" />
-      <div className="h-32 bg-muted rounded" />
-      <div className="h-32 bg-muted rounded" />
+    <div className="animate-pulse bg-card p-8 rounded-sm space-y-4 border border-border">
+      <div className="h-6 bg-muted rounded-sm w-1/3" />
+      <div className="h-32 bg-muted rounded-sm" />
+      <div className="h-32 bg-muted rounded-sm" />
     </div>
   ),
   ssr: false,
@@ -37,9 +30,9 @@ const ResultsDisplay = dynamic(() => import('@/components/playground/results-dis
 
 const GithubGenerator = dynamic(() => import('@/components/playground/github-generator').then(mod => ({ default: mod.GithubGenerator })), {
   loading: () => (
-    <div className="animate-pulse bg-card/50 p-8 rounded-lg space-y-4">
-      <div className="h-6 bg-muted rounded w-1/2" />
-      <div className="h-12 bg-muted rounded" />
+    <div className="animate-pulse bg-card p-8 rounded-sm space-y-4 border border-border">
+      <div className="h-6 bg-muted rounded-sm w-1/2" />
+      <div className="h-12 bg-muted rounded-sm" />
     </div>
   ),
   ssr: false,
@@ -83,53 +76,45 @@ export default function PlaygroundPage() {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
+      <main className="mx-auto max-w-[1152px] px-6 pt-32 pb-24">
         {/* Header */}
-        <div className="text-center mb-16 animate-entry">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="inline-flex items-center gap-3 px-4 py-2 bg-primary/10 rounded-full">
-                <Archive className="w-4 h-4 text-primary" />
-                <span className="font-mono-display text-xs text-primary uppercase tracking-wider">
-                  Guest Playground
-                </span>
-              </div>
-          </div>
-
-          <h1 className="font-display text-5xl md:text-7xl font-light mb-4">
-            Explore Your <span className="text-primary italic">Digital Self</span>
+        <div className="mb-14">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+            Playground
+          </p>
+          <h1 className="mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
+            Load a profile. See the voice<span className="text-sepia">.</span>
           </h1>
-
-          <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Upload your Idiomark file to explore your AI-generated personality profile.
-            No account required.
+          <p className="mt-5 max-w-2xl text-[15px] leading-[1.62] text-foreground/80">
+            Upload your .idiomark file or generate one from GitHub to explore
+            the characterization — voice, patterns, values. No account required.
           </p>
 
           {/* Breadcrumb */}
-          <div className="flex items-center justify-center gap-2 mt-4 text-sm text-muted-foreground">
+          <div className="mt-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
             <button
               onClick={() => router.push('/')}
               className="hover:text-primary transition-colors"
             >
               Home
             </button>
-            <span>/</span>
+            <span aria-hidden>/</span>
             <span className="text-foreground">Playground</span>
           </div>
         </div>
 
         {/* Main Content Grid */}
         {mounted && (
-          <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-2 gap-12">
             {/* Left Column - Upload / Generate */}
-            <div className="space-y-6 animate-entry animate-entry-2">
+            <div>
               <Tabs value={inputMode} onValueChange={(v) => setInputMode(v as 'upload' | 'generate')} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 mb-6">
-                  <TabsTrigger value="upload" className="gap-2">
-                    <Upload className="w-4 h-4" />
-                    Upload File
+                <TabsList className="grid w-full grid-cols-2 mb-8">
+                  <TabsTrigger value="upload" className="gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+                    <Upload className="w-3.5 h-3.5" />
+                    Upload file
                   </TabsTrigger>
-                  <TabsTrigger value="generate" className="gap-2">
-                    <Github className="w-4 h-4" />
+                  <TabsTrigger value="generate" className="gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
                     Generate from GitHub
                   </TabsTrigger>
                 </TabsList>
@@ -143,9 +128,9 @@ export default function PlaygroundPage() {
 
                 <TabsContent value="generate">
                   <Suspense fallback={
-                    <div className="animate-pulse bg-card/50 p-8 rounded-lg">
-                      <div className="h-6 bg-muted rounded w-1/2 mb-4" />
-                      <div className="h-12 bg-muted rounded" />
+                    <div className="animate-pulse bg-card p-8 rounded-sm border border-border">
+                      <div className="h-6 bg-muted rounded-sm w-1/2 mb-4" />
+                      <div className="h-12 bg-muted rounded-sm" />
                     </div>
                   }>
                     <GithubGenerator
@@ -158,19 +143,19 @@ export default function PlaygroundPage() {
 
               {/* Save Prompt */}
               {idiomarkData && (
-                <div className="animate-entry animate-entry-3">
+                <div className="mt-8">
                   <SavePrompt />
                 </div>
               )}
             </div>
 
             {/* Right Column - Results */}
-            <div className="space-y-6 animate-entry animate-entry-2">
+            <div>
               <Suspense fallback={
-                <div className="animate-pulse bg-card/50 p-8 rounded-lg space-y-4">
-                  <div className="h-6 bg-muted rounded w-1/3" />
-                  <div className="h-32 bg-muted rounded" />
-                  <div className="h-32 bg-muted rounded" />
+                <div className="animate-pulse bg-card p-8 rounded-sm space-y-4 border border-border">
+                  <div className="h-6 bg-muted rounded-sm w-1/3" />
+                  <div className="h-32 bg-muted rounded-sm" />
+                  <div className="h-32 bg-muted rounded-sm" />
                 </div>
               }>
                 <ResultsDisplay idiomarkData={idiomarkData} />
@@ -181,58 +166,37 @@ export default function PlaygroundPage() {
 
         {/* Empty State */}
         {mounted && !idiomarkData && (
-          <div className="animate-entry animate-entry-2">
-            <div className="archive-border-thick bg-card/50 p-12 aged-paper text-center relative overflow-hidden">
-              {/* DNA Pattern Background */}
-              <div className="absolute inset-0 opacity-5 pointer-events-none">
-                <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <pattern id="dnaPatternEmpty" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <circle cx="10" cy="10" r="2" fill="currentColor" className="text-primary"/>
-                      <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="0.5" className="text-primary"/>
-                    </pattern>
-                  </defs>
-                  <rect width="100" height="100" fill="url(#dnaPatternEmpty)"/>
-                </svg>
-              </div>
+          <div className="mt-16 border-t border-border pt-12 text-center">
+            <h2 className="font-display font-medium text-2xl tracking-tight">
+              Your file awaits<span className="text-sepia">.</span>
+            </h2>
 
-              <div className="relative z-0">
-                <div className="w-20 h-20 mx-auto mb-6 bg-primary/10 rounded-full flex items-center justify-center">
-                  <Sparkles className="w-10 h-10 text-primary" />
-                </div>
+            <p className="mt-4 text-[14.5px] leading-[1.62] text-muted-foreground max-w-md mx-auto">
+              Upload your .idiomark file or generate from GitHub to see your
+              characterization — communication patterns, voice, core values.
+            </p>
 
-                <h2 className="font-display text-2xl font-light mb-4">
-                  Your Digital Awaits
-                </h2>
+            <div className="mt-8 flex flex-wrap justify-center items-center gap-7">
+              <button
+                type="button"
+                onClick={() => setInputMode('upload')}
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors"
+              >
+                Upload .idiomark file
+              </button>
 
-                <p className="font-mono-display text-sm text-muted-foreground max-w-md mx-auto mb-8">
-                  Upload your .idiomark file or generate from GitHub to visualize your AI-generated
-                  personality profile, communication patterns, and core values.
-                </p>
-
-                <div className="flex flex-wrap justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setInputMode('upload')}
-                    className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-4 rounded-lg archive-border-thick emboss-raised hover-lift transition-all"
-                  >
-                    Upload .Idiomark File
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInputMode('generate')}
-                    className="bg-transparent archive-border-thick font-mono-display text-sm px-8 py-4 rounded-lg hover:bg-card/50 hover-lift transition-all"
-                  >
-                    Generate from GitHub
-                  </button>
-                </div>
-
-                <p className="font-mono-display text-xs text-muted-foreground mt-6">
-                  Free • No account required • Uses public data only
-                </p>
-              </div>
+              <button
+                type="button"
+                onClick={() => setInputMode('generate')}
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors"
+              >
+                Generate from GitHub
+              </button>
             </div>
+
+            <p className="mt-8 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+              Free · No account required · Uses public data only
+            </p>
           </div>
         )}
       </main>
