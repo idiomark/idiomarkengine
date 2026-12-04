@@ -692,7 +692,7 @@ export default function StoragePage() {
                     {file.sources.map((source) => (
                       <span
                         key={source}
-                        className="inline-flex items-center px-2 py-0.5 border border-border font-mono text-[10px] text-muted-foreground text-xs"
+                        className="inline-flex items-center px-2 py-0.5 border border-border font-mono text-[10px] text-muted-foreground"
                       >
                         {source}
                       </span>
@@ -795,7 +795,7 @@ export default function StoragePage() {
                 <div className="col-span-2">
                   <div className="flex flex-wrap gap-1">
                     {file.sources.slice(0, 2).map((source) => (
-                      <span key={source} className="inline-flex items-center px-2 py-0.5 border border-border font-mono text-[10px] text-muted-foreground text-xs">
+                      <span key={source} className="inline-flex items-center px-2 py-0.5 border border-border font-mono text-[10px] text-muted-foreground">
                         {source}
                       </span>
                     ))}
