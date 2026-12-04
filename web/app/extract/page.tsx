@@ -2,11 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
 import {
   Loader2,
-  ArrowLeft,
-  Sparkles,
   Check,
   Hash,
   Calendar,
@@ -344,11 +341,11 @@ export default function ExtractPage() {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="max-w-4xl mx-auto px-6 py-24 flex items-center justify-center">
-          <div className="text-center animate-entry">
-            <Loader2 className="w-12 h-12 mx-auto mb-6 text-primary animate-spin" />
-            <p className="font-mono-display text-sm text-muted-foreground">
-              [ LOADING PLATFORMS ]
+        <main className="max-w-[1152px] mx-auto px-6 pt-32 pb-24 flex items-center justify-center">
+          <div className="text-center">
+            <Loader2 className="w-8 h-8 mx-auto mb-6 text-sepia animate-spin" />
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              Loading platforms
             </p>
           </div>
         </main>
@@ -356,69 +353,59 @@ export default function ExtractPage() {
     )
   }
 
-  return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Ambient archival glow */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-      </div>
+  const stepMeta = [
+    { step: 'platforms', label: 'Platforms', num: '01' },
+    { step: 'handles', label: 'Auth', num: '02' },
+    { step: 'options', label: 'Options', num: '03' }
+  ]
 
+  return (
+    <div className="min-h-screen bg-background">
       <Navigation />
-      <main className="relative z-10 max-w-5xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
+      <main className="mx-auto max-w-[1152px] px-6 pt-32 pb-24">
 
         {/* Header */}
-        <div className="mb-12 animate-entry">
-          <div className="flex flex-wrap items-center gap-4 mb-6">
-            <div className="archive-badge">
-              <span>EXTRACT</span>
-              <span className="w-1.5 h-1.5 bg-background rounded-full animate-pulse"></span>
-              <span>MODULE</span>
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span className="font-mono-display text-[10px] uppercase tracking-widest text-primary">V1 INFRASTRUCTURE</span>
-            </div>
-          </div>
-          <h1 className="font-display text-5xl md:text-6xl font-light mb-4 text-center">
-            Extract Your<br />
-            <span className="text-primary italic">Digital Self</span>
+        <div className="mb-10">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+            Extract
+          </p>
+          <h1 className="mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
+            Extract once. Sound like you<span className="text-sepia">.</span>
           </h1>
-          <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-center">
-            Select platforms, provide handles, and generate your portable .idiomark file
+          <p className="mt-5 max-w-2xl text-[15px] leading-[1.62] text-foreground/80">
+            Select platforms, provide handles, and generate your portable .idiomark file.
           </p>
         </div>
 
-        {/* Progress Steps - Archival Style */}
-        <div className="flex items-center justify-center mb-16 gap-0 animate-entry animate-entry-2">
-          {[
-            { step: 'platforms', label: 'PLATFORMS', num: '01' },
-            { step: 'handles', label: 'AUTH', num: '02' },
-            { step: 'options', label: 'OPTIONS', num: '03' }
-          ].map((item, index, arr) => (
+        {/* Progress steps — hairline index, not boxes */}
+        <div className="flex items-center gap-0 mb-14 border-y border-border">
+          {stepMeta.map((item, index) => (
             <div key={item.step} className="flex items-center">
               <div className={cn(
-                "flex items-center gap-3 px-4 py-3 archive-border-thick transition-all",
-                step === item.step
-                  ? "bg-primary text-background emboss-raised"
-                  : "bg-card/50 aged-paper"
+                "flex items-center gap-2.5 py-3.5 pr-6 transition-colors",
+                index > 0 && "pl-6"
               )}>
-                <span className="font-mono-display text-lg font-light">
+                <span className={cn(
+                  "font-mono text-[10px] tracking-[0.1em]",
+                  step === item.step ? "text-sepia-deep dark:text-sepia" : "text-muted-foreground"
+                )}>
                   {item.num}
                 </span>
-                <span className="font-mono-display text-xs uppercase tracking-wider hidden sm:inline">
+                <span className={cn(
+                  "font-mono text-[10.5px] font-medium uppercase tracking-[0.15em]",
+                  step === item.step ? "text-foreground" : "text-muted-foreground"
+                )}>
                   {item.label}
                 </span>
-                {['platforms', 'handles', 'options'].includes(step) && (
-                  <Check className="w-4 h-4" />
+                {(['platforms', 'handles', 'options'].includes(step) && index < stepMeta.findIndex(m => m.step === step)) && (
+                  <Check className="w-3.5 h-3.5 text-sepia-deep dark:text-sepia" />
+                )}
+                {step === item.step && (
+                  <span className="ml-1 w-1 h-1 rounded-full bg-sepia" aria-hidden />
                 )}
               </div>
-              {index < arr.length - 1 && (
-                <div className={cn(
-                  "w-16 h-px bg-primary/30 mx-2",
-                  ['handles', 'options'].includes(step) && "bg-primary",
-                  step === item.step && "bg-primary"
-                )}></div>
+              {index < stepMeta.length - 1 && (
+                <span className="w-px h-4 bg-border" aria-hidden />
               )}
             </div>
           ))}
@@ -426,14 +413,8 @@ export default function ExtractPage() {
 
         {/* Step 1: Platform Selection */}
         {step === 'platforms' && (
-          <div className="space-y-12 animate-entry animate-entry-3">
-            <div className="text-center mb-8">
-              <p className="font-mono-display text-sm text-muted-foreground">
-                [ SELECT DATA SOURCES ]
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-px bg-border border border-border">
               {platforms.map((platform) => {
                 const isSelected = selectedPlatforms.has(platform.id)
                 return (
@@ -442,285 +423,244 @@ export default function ExtractPage() {
                     type="button"
                     onClick={() => togglePlatform(platform.id)}
                     className={cn(
-                      "archive-border-thick p-6 text-left transition-all hover-lift aged-paper relative overflow-hidden",
+                      "p-5 text-left transition-colors bg-background",
                       isSelected
-                        ? "bg-primary/20 border-primary text-foreground"
-                        : "bg-card/50 hover:bg-card"
+                        ? "bg-sepia-tint"
+                        : "hover:bg-card"
                     )}
                   >
-                    {/* DNA Pattern Background */}
-                    <div className="absolute inset-0 opacity-5 pointer-events-none">
-                      <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
-                        <defs>
-                          <pattern id={`dnaPattern${platform.id}`} x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                            <circle cx="10" cy="10" r="2" fill="currentColor" className="text-primary"/>
-                            <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="0.5" className="text-primary"/>
-                          </pattern>
-                        </defs>
-                        <rect width="100" height="100" fill={`url(#dnaPattern${platform.id})`}/>
-                      </svg>
-                    </div>
-
-                    {/* Corner decorations */}
-                    <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-primary/20 pointer-events-none"></div>
-                    <div className="absolute top-0 right-0 w-4 h-4 border-t border-r border-primary/20 pointer-events-none"></div>
-                    <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-primary/20 pointer-events-none"></div>
-                    <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-primary/20 pointer-events-none"></div>
-
-                    <div className="relative z-0">
-                      <div className="flex items-center justify-center mb-4 transition-transform group-hover:scale-110">
+                    <div className="flex items-center justify-center mb-4">
                       {(() => {
                         const IconComponent = getPlatformIcon(platform.id, platform.category)
-                        return <IconComponent className="w-8 h-8 text-primary" />
+                        return <IconComponent className={cn("w-6 h-6", isSelected ? "text-sepia-deep dark:text-sepia" : "text-muted-foreground")} />
                       })()}
                     </div>
-                      <h3 className="font-display text-base font-light mb-1">
-                        {platform.name}
-                      </h3>
-                      <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">
-                        {isSelected ? '✓ SELECTED' : platform.category}
-                      </p>
-                    </div>
+                    <h3 className="font-display text-[15px] font-medium">
+                      {platform.name}
+                    </h3>
+                    <p className={cn(
+                      "mt-1 font-mono text-[9px] uppercase tracking-[0.12em]",
+                      isSelected ? "text-sepia-deep dark:text-sepia" : "text-muted-foreground"
+                    )}>
+                      {isSelected ? '✓ Selected' : platform.category}
+                    </p>
                   </button>
                 )
               })}
             </div>
 
-            <div className="flex justify-center pt-8 border-t border-primary/20">
-              <Button
+            <div className="flex justify-end items-center gap-7 mt-8 pt-8 border-t border-border">
+              <span className="font-mono text-[11px] text-muted-foreground">
+                {selectedPlatforms.size} selected
+              </span>
+              <button
                 onClick={handleNext}
                 disabled={selectedPlatforms.size === 0}
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-12 py-4 archive-border-thick emboss-raised hover-lift disabled:opacity-50 disabled:cursor-not-allowed"
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                CONTINUE →
-              </Button>
+                Continue →
+              </button>
             </div>
           </div>
         )}
 
         {/* Step 2: Authentication */}
         {step === 'handles' && (
-          <div className="space-y-12 animate-entry">
-            <div className="text-center mb-8">
-              <p className="font-mono-display text-sm text-muted-foreground">
-                [ AUTHENTICATE PLATFORMS ]
+          <div>
+            <div className="mb-10">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+                Authenticate
               </p>
-              <p className="font-mono-display text-xs text-accent mt-2 max-w-2xl mx-auto">
-                ⚠️ Most platforms require OAuth to access YOUR OWN data only.<br/>
-                Entering someone else's username will NOT work.
+              <p className="mt-3 text-[14px] leading-[1.6] text-warning max-w-2xl">
+                Most platforms require OAuth to access YOUR OWN data only.
+                Entering someone else&apos;s username will NOT work.
               </p>
             </div>
 
-            <div className="archive-border-thick bg-card/50 p-8 md:p-12 aged-paper emboss-raised relative overflow-hidden">
-              {/* DNA Pattern Background */}
-              <div className="absolute inset-0 opacity-5 pointer-events-none">
-                <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <pattern id="dnaPatternAuth" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <circle cx="10" cy="10" r="2" fill="currentColor" className="text-primary"/>
-                      <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="0.5" className="text-primary"/>
-                    </pattern>
-                  </defs>
-                  <rect width="100" height="100" fill="url(#dnaPatternAuth)"/>
-                </svg>
-              </div>
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-8 border-t border-border pt-10">
+              {Array.from(selectedPlatforms).map((platformId) => {
+                const platform = platforms.find(p => p.id === platformId)!
+                const symbol = getPlatformSymbol(platformId)
+                const authType = platform.authentication?.type || 'oauth2'
 
-              {/* Corner decorations */}
-              <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-primary/30 pointer-events-none"></div>
-              <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-primary/30 pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-primary/30 pointer-events-none"></div>
-              <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-primary/30 pointer-events-none"></div>
+                // Determine input type based on authentication
+                const isLocalImport = ['local-export', 'log_file'].includes(authType)
+                const isBotToken = ['bot_token'].includes(authType)
+                const isOAuth = ['oauth2', 'api_key'].includes(authType)
+                const isScraping = ['session_cookie', 'cookie'].includes(authType)
 
-              <div className="relative z-0 grid md:grid-cols-2 gap-8">
-                {Array.from(selectedPlatforms).map((platformId) => {
-                  const platform = platforms.find(p => p.id === platformId)!
-                  const symbol = getPlatformSymbol(platformId)
-                  const authType = platform.authentication?.type || 'oauth2'
+                // Generate unique IDs
+                const inputId = `input-${platformId}`
 
-                  // Determine input type based on authentication
-                  const isLocalImport = ['local-export', 'log_file'].includes(authType)
-                  const isBotToken = ['bot_token'].includes(authType)
-                  const isOAuth = ['oauth2', 'api_key'].includes(authType)
-                  const isScraping = ['session_cookie', 'cookie'].includes(authType)
+                return (
+                  <div key={platformId} className="border-t border-border pt-6">
+                    <label htmlFor={inputId} className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-foreground">
+                      <span className="w-8 h-8 border border-border flex items-center justify-center">
+                        {(() => {
+                          const IconComponent = getPlatformIcon(platform.id, platform.category)
+                          return <IconComponent className="w-4 h-4 text-muted-foreground" />
+                        })()}
+                      </span>
+                      {platform.name} {isLocalImport ? 'Data File' : isBotToken ? 'Bot Token' : isOAuth ? '(OAuth)' : 'Access'}
+                    </label>
 
-                  // Generate unique IDs
-                  const inputId = `input-${platformId}`
-
-                  return (
-                    <div key={platformId} className="space-y-3">
-                      <label htmlFor={inputId} className="flex items-center gap-3 font-mono-display text-sm uppercase tracking-wider">
-                        <span className="w-10 h-10 archive-border flex items-center justify-center bg-card/50">
-                          {(() => {
-                            const IconComponent = getPlatformIcon(platform.id, platform.category)
-                            return <IconComponent className="w-5 h-5 text-primary" />
-                          })()}
-                        </span>
-                        {platform.name} {isLocalImport ? 'Data File' : isBotToken ? 'Bot Token' : isOAuth ? '(OAuth)' : 'Access'}
-                      </label>
-
-                      {isLocalImport ? (
-                        <div className="space-y-2">
-                          <input
-                            id={inputId}
-                            type="file"
-                            onChange={(e) => updateHandle(platformId, (e.target.files?.[0]?.name || ''))}
-                            className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-                          />
-                          <p className="font-mono-display text-xs text-muted-foreground">
-                            Upload exported {platform.name} data file
-                          </p>
-                        </div>
-                      ) : isBotToken ? (
-                        <div className="space-y-2">
-                          <input
-                            id={inputId}
-                            type="password"
-                            value={handles[platformId] || ''}
-                            onChange={(e) => updateHandle(platformId, e.target.value)}
-                            placeholder="Bot token"
-                            className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-                          />
-                          <p className="font-mono-display text-xs text-muted-foreground">
-                            Bot must be invited to your servers first
-                          </p>
-                        </div>
-                      ) : isScraping ? (
-                        <div className="space-y-2">
-                          <input
-                            id={inputId}
-                            type="text"
-                            value={handles[platformId] || ''}
-                            onChange={(e) => updateHandle(platformId, e.target.value)}
-                            placeholder="username"
-                            className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-                          />
-                          <p className="font-mono-display text-xs text-accent">
-                            Public data only via scraping. May violate ToS.
-                          </p>
-                        </div>
-                      ) : (
-                        // OAuth platforms
-                        <div className="space-y-2">
-                          <Button
-                            id={inputId}
-                            type="button"
-                            onClick={() => {
-                              // Simulate OAuth flow - toggle state
-                              if (handles[platformId]) {
-                                updateHandle(platformId, '')
-                              } else {
-                                updateHandle(platformId, 'oauth_pending')
-                              }
-                            }}
-                            className={cn(
-                              "w-full px-4 py-3 archive-border font-mono-display text-sm transition-all relative overflow-hidden",
-                              handles[platformId]
-                                ? "bg-emerald-500/10 border-emerald-500 text-emerald-500 hover:bg-emerald-500/20"
-                                : "bg-primary text-background hover:bg-accent"
-                            )}
-                          >
-                            {handles[platformId] ? (
-                              <>
-                                <Check className="w-4 h-4 mr-2" />
-                                CONNECTED
-                              </>
-                            ) : (
-                              `Connect ${platform.name}`
-                            )}
-                          </Button>
-                          <p className="font-mono-display text-xs text-muted-foreground">
-                            {handles[platformId] 
-                              ? "Access authorized successfully" 
-                              : "Opens OAuth to access YOUR account data"}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
+                    {isLocalImport ? (
+                      <div className="mt-4 space-y-2">
+                        <input
+                          id={inputId}
+                          type="file"
+                          onChange={(e) => updateHandle(platformId, (e.target.files?.[0]?.name || ''))}
+                          className="w-full px-4 py-3 bg-transparent border border-border font-mono text-sm focus:outline-none focus:border-sepia file:mr-3 file:border-0 file:border-r file:border-border file:bg-transparent file:font-mono file:text-[11px] file:uppercase file:tracking-[0.14em]"
+                        />
+                        <p className="font-mono text-[10px] text-muted-foreground">
+                          Upload exported {platform.name} data file
+                        </p>
+                      </div>
+                    ) : isBotToken ? (
+                      <div className="mt-4 space-y-2">
+                        <input
+                          id={inputId}
+                          type="password"
+                          value={handles[platformId] || ''}
+                          onChange={(e) => updateHandle(platformId, e.target.value)}
+                          placeholder="Bot token"
+                          className="w-full px-4 py-3 bg-transparent border border-border font-mono text-sm focus:outline-none focus:border-sepia"
+                        />
+                        <p className="font-mono text-[10px] text-muted-foreground">
+                          Bot must be invited to your servers first
+                        </p>
+                      </div>
+                    ) : isScraping ? (
+                      <div className="mt-4 space-y-2">
+                        <input
+                          id={inputId}
+                          type="text"
+                          value={handles[platformId] || ''}
+                          onChange={(e) => updateHandle(platformId, e.target.value)}
+                          placeholder="username"
+                          className="w-full px-4 py-3 bg-transparent border border-border font-mono text-sm focus:outline-none focus:border-sepia"
+                        />
+                        <p className="font-mono text-[10px] text-warning">
+                          Public data only via scraping. May violate ToS.
+                        </p>
+                      </div>
+                    ) : (
+                      // OAuth platforms
+                      <div className="mt-4 space-y-2">
+                        <button
+                          id={inputId}
+                          type="button"
+                          onClick={() => {
+                            // Simulate OAuth flow - toggle state
+                            if (handles[platformId]) {
+                              updateHandle(platformId, '')
+                            } else {
+                              updateHandle(platformId, 'oauth_pending')
+                            }
+                          }}
+                          className={cn(
+                            "w-full px-4 py-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] border transition-colors",
+                            handles[platformId]
+                              ? "border-success text-success"
+                              : "border-sepia text-foreground hover:bg-sepia-tint"
+                          )}
+                        >
+                          {handles[platformId] ? (
+                            '✓ Connected'
+                          ) : (
+                            `Connect ${platform.name}`
+                          )}
+                        </button>
+                        <p className="font-mono text-[10px] text-muted-foreground">
+                          {handles[platformId]
+                            ? "Access authorized successfully"
+                            : "Opens OAuth to access YOUR account data"}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
             </div>
 
-            <div className="flex justify-center gap-4 pt-8">
-              <Button
+            <div className="flex justify-between items-center mt-10 pt-8 border-t border-border">
+              <button
                 onClick={handleBack}
-                className="bg-transparent archive-border-thick font-mono-display text-sm px-8 py-4 hover:bg-card/50 hover-lift text-primary"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors"
               >
-                ← BACK
-              </Button>
-              <Button
+                ← Back
+              </button>
+              <button
                 onClick={handleNext}
                 disabled={!isHandlesValid()}
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-4 archive-border-thick emboss-raised hover-lift disabled:opacity-50 disabled:cursor-not-allowed"
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                CONTINUE →
-              </Button>
+                Continue →
+              </button>
             </div>
           </div>
         )}
 
         {/* Step 3: Options */}
         {step === 'options' && (
-          <div className="space-y-12 animate-entry">
-            <div className="text-center mb-8">
-              <p className="font-mono-display text-sm text-muted-foreground">
-                [ CONFIGURE EXTRACTION ]
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <div>
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10 border-t border-border pt-10">
               {/* Sample Size */}
-              <div className="archive-border-thick bg-card/50 p-6 aged-paper hover-lift">
-                <div className="flex items-center gap-3 mb-6">
-                  <Hash className="w-5 h-5 text-primary" />
-                  <h3 className="font-display text-xl font-light">Sample Size</h3>
+              <div>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-[10px] text-sepia-deep dark:text-sepia">01</span>
+                  <h3 className="font-display text-xl font-medium">Sample size</h3>
                 </div>
-                <p className="font-mono-display text-xs text-muted-foreground mb-4">
-                  NUMBER OF POSTS TO ANALYZE
+                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground mb-5">
+                  Number of posts to analyze
                 </p>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="divide-y divide-border border-y border-border">
                   {sampleSizeOptions.map((option) => (
                     <button
                       key={option.value}
                       type="button"
                       onClick={() => setSampleSize(option.value)}
                       className={cn(
-                        "archive-border p-4 transition-all text-left",
-                        sampleSize === option.value
-                          ? "bg-primary/20 border-primary text-foreground"
-                          : "bg-card/50 hover:bg-card"
+                        "w-full flex items-baseline justify-between py-3 transition-colors text-left",
+                        sampleSize === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                       )}
                     >
-                      <div className="font-display font-light">{option.label}</div>
-                      <div className="font-mono-display text-xs text-muted-foreground">{option.description}</div>
+                      <span className="font-display text-[15px]">{option.label}</span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+                        {sampleSize === option.value && (
+                          <span className="text-sepia-deep dark:text-sepia">● </span>
+                        )}
+                        {option.description}
+                      </span>
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Date Range */}
-              <div className="archive-border-thick bg-card/50 p-6 aged-paper hover-lift">
-                <div className="flex items-center gap-3 mb-6">
-                  <Calendar className="w-5 h-5 text-primary" />
-                  <h3 className="font-display text-xl font-light">Time Period</h3>
+              <div>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-[10px] text-sepia-deep dark:text-sepia">02</span>
+                  <h3 className="font-display text-xl font-medium">Time period</h3>
                 </div>
-                <p className="font-mono-display text-xs text-muted-foreground mb-4">
-                  HOW FAR BACK TO ANALYZE
+                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground mb-5">
+                  How far back to analyze
                 </p>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="divide-y divide-border border-y border-border">
                   {dateRangeOptions.map((option) => (
                     <button
                       key={option.value}
                       type="button"
                       onClick={() => setDateRange(option.value)}
                       className={cn(
-                        "archive-border p-4 transition-all",
-                        dateRange === option.value
-                          ? "bg-primary/20 border-primary text-foreground"
-                          : "bg-card/50 hover:bg-card"
+                        "w-full flex items-baseline justify-between py-3 transition-colors text-left",
+                        dateRange === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                       )}
                     >
-                      <div className="font-display font-light">{option.label}</div>
+                      <span className="font-display text-[15px]">{option.label}</span>
+                      {dateRange === option.value && (
+                        <span className="text-sepia-deep dark:text-sepia text-[10px]">●</span>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -728,117 +668,112 @@ export default function ExtractPage() {
             </div>
 
             {/* Filename */}
-            <div className="archive-border-thick bg-card/50 p-6 aged-paper">
-              <h3 className="font-display text-lg font-light mb-4">Output Filename</h3>
+            <div className="mt-10 border-t border-border pt-8">
+              <h3 className="font-display text-lg font-medium mb-4">Output filename</h3>
               <input
                 type="text"
                 value={filename}
                 onChange={(e) => setFilename(e.target.value)}
                 placeholder="personality.idiomark"
-                className="w-full px-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full max-w-md px-4 py-3 bg-transparent border border-border font-mono text-sm focus:outline-none focus:border-sepia"
               />
             </div>
 
             {/* Summary */}
-            <div className="archive-border-thick bg-card/50 p-6 aged-paper">
-              <h3 className="font-mono-display text-sm text-muted-foreground mb-4">
-                [ EXTRACTION SUMMARY ]
+            <div className="mt-10 border-t border-border pt-8">
+              <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia mb-5">
+                Extraction summary
               </h3>
-              <div className="space-y-3 font-mono-display text-sm">
-                <div className="flex justify-between border-b border-primary/20 pb-2">
+              <div className="max-w-xl font-mono text-[12.5px]">
+                <div className="flex justify-between border-b border-border py-2.5">
                   <span className="text-muted-foreground">Platforms</span>
-                  <span className="font-semibold">
+                  <span className="text-foreground text-right">
                     {Array.from(selectedPlatforms).map(id => {
                       const platform = platforms.find(p => p.id === id)
                       return platform?.name || id
                     }).join(', ')}
                   </span>
                 </div>
-                <div className="flex justify-between border-b border-primary/20 pb-2">
-                  <span className="text-muted-foreground">Sample Size</span>
-                  <span className="font-semibold">{sampleSize} posts</span>
+                <div className="flex justify-between border-b border-border py-2.5">
+                  <span className="text-muted-foreground">Sample size</span>
+                  <span className="text-foreground">{sampleSize} posts</span>
                 </div>
-                <div className="flex justify-between border-b border-primary/20 pb-2">
-                  <span className="text-muted-foreground">Time Period</span>
-                  <span className="font-semibold">Last {dateRange} days</span>
+                <div className="flex justify-between border-b border-border py-2.5">
+                  <span className="text-muted-foreground">Time period</span>
+                  <span className="text-foreground">Last {dateRange} days</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between py-2.5">
                   <span className="text-muted-foreground">Output</span>
-                  <span className="font-semibold">{filename}</span>
+                  <span className="text-foreground">{filename}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-center gap-4 pt-8 border-t border-primary/20">
-              <Button
+            <div className="flex justify-between items-center mt-10 pt-8 border-t border-border">
+              <button
                 onClick={handleBack}
-                className="bg-transparent archive-border-thick font-mono-display text-sm px-8 py-4 hover:bg-card/50 hover-lift"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors"
               >
-                ← BACK
-              </Button>
-              <Button
+                ← Back
+              </button>
+              <button
                 onClick={handleExtract}
                 disabled={isProcessing}
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-10 py-4 archive-border-thick emboss-raised hover-lift disabled:opacity-50 disabled:cursor-not-allowed"
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <Sparkles className="w-4 h-4 mr-2" />
-                EXTRACT.Idiomark
-              </Button>
+                Extract → .idiomark
+              </button>
             </div>
           </div>
         )}
 
         {/* Processing */}
         {step === 'processing' && (
-          <div className="animate-entry">
-            <div className="archive-border-thick bg-card/50 p-12 md:p-16 text-center aged-paper emboss-raised">
-              <div className="w-20 h-20 mx-auto mb-8 relative">
-                <Loader2 className="w-20 h-20 text-primary animate-spin" />
-              </div>
-              <h2 className="font-display text-3xl font-light mb-4">
-                Extracting Your <span className="text-primary italic">Digital Self</span>
-              </h2>
-              <p className="font-mono-display text-sm text-muted-foreground mb-8">
-                THIS MAY TAKE A MOMENT...
-              </p>
+          <div className="border-t border-border pt-16 text-center">
+            <Loader2 className="w-8 h-8 mx-auto mb-8 text-sepia animate-spin" />
+            <h2 className="font-display font-medium text-3xl tracking-tight">
+              Extracting<span className="text-sepia">.</span>
+            </h2>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+              This may take a moment
+            </p>
 
-              {/* Progress Bar */}
-              <div className="max-w-md mx-auto mb-8">
-                <div className="h-4 archive-border bg-background overflow-hidden">
-                  <div
-                    className="h-full bg-primary transition-all duration-300"
-                    style={{ width: mounted ? `${progress}%` : '0%' }}
-                  />
-                </div>
+            {/* Progress Bar */}
+            <div className="max-w-md mx-auto mt-10 mb-4">
+              <div className="h-[3px] bg-border overflow-hidden">
+                <div
+                  className="h-full bg-sepia transition-all duration-300"
+                  style={{ width: mounted ? `${progress}%` : '0%' }}
+                />
               </div>
-              <p className="font-mono-display text-sm text-muted-foreground mb-12">
-                {mounted ? `${progress}% COMPLETE` : '0% COMPLETE'}
-              </p>
+            </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              {mounted ? `${progress}% complete` : '0% complete'}
+            </p>
 
-              {/* Status Steps */}
-              <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto">
-                <div className={cn(
-                  "archive-border p-4 text-center transition-all aged-paper",
-                  progress >= 30 ? "bg-primary/20 border-primary text-foreground" : "bg-card/50"
-                )}>
-                  <p className="font-mono-display text-xs mb-1">STEP 01</p>
-                  <p className="font-display text-lg font-light">FETCHING</p>
+            {/* Status Steps */}
+            <div className="grid grid-cols-3 gap-px bg-border border border-border max-w-lg mx-auto mt-12">
+              {[
+                { at: 30, num: '01', label: 'Fetching' },
+                { at: 60, num: '02', label: 'Analyzing' },
+                { at: 90, num: '03', label: 'Generating' },
+              ].map((s) => (
+                <div
+                  key={s.num}
+                  className={cn(
+                    "p-5 text-center transition-colors",
+                    progress >= s.at ? "bg-sepia-tint" : "bg-background"
+                  )}
+                >
+                  <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">{s.num}</p>
+                  <p className={cn(
+                    "mt-1 font-display text-[15px] font-medium",
+                    progress >= s.at ? "text-foreground" : "text-muted-foreground"
+                  )}>
+                    {s.label}
+                  </p>
                 </div>
-                <div className={cn(
-                  "archive-border p-4 text-center transition-all aged-paper",
-                  progress >= 60 ? "bg-primary/20 border-primary text-foreground" : "bg-card/50"
-                )}>
-                  <p className="font-mono-display text-xs mb-1">STEP 02</p>
-                  <p className="font-display text-lg font-light">ANALYZING</p>
-                </div>
-                <div className={cn(
-                  "archive-border p-4 text-center transition-all aged-paper",
-                  progress >= 90 ? "bg-primary/20 border-primary text-foreground" : "bg-card/50"
-                )}>
-                  <p className="font-mono-display text-xs mb-1">STEP 03</p>
-                  <p className="font-display text-lg font-light">GENERATING</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         )}

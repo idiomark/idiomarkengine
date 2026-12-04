@@ -68,17 +68,17 @@ export function GithubGenerator({ onDataGenerated, onError, className }: GithubG
         </div>
         <div>
           <h2 className="font-display text-2xl font-light">Generate from GitHub</h2>
-          <p className="font-mono-display text-xs text-muted-foreground">
+          <p className="font-mono text-xs text-muted-foreground">
             Create profile from public activity
           </p>
         </div>
       </div>
 
       {!generatedData ? (
-        <div className="archive-border-thick bg-card/50 aged-paper p-6">
+        <div className="border border-border bg-card/50 p-6">
           <div className="space-y-4">
             <div>
-              <label htmlFor="github-username" className="font-mono-display text-xs text-muted-foreground mb-2 block">
+              <label htmlFor="github-username" className="font-mono text-xs text-muted-foreground mb-2 block">
                 GITHUB USERNAME
               </label>
               <Input
@@ -88,7 +88,7 @@ export function GithubGenerator({ onDataGenerated, onError, className }: GithubG
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 disabled={isGenerating}
-                className="font-mono-display"
+                className="font-mono"
                 onKeyDown={e => e.key === 'Enter' && handleGenerate()}
               />
             </div>
@@ -96,7 +96,7 @@ export function GithubGenerator({ onDataGenerated, onError, className }: GithubG
             <Button
               onClick={handleGenerate}
               disabled={isGenerating || !username.trim()}
-              className="w-full bg-accent text-background hover:bg-accent/80 font-mono-display"
+              className="w-full bg-primary text-primary-foreground hover:opacity-90 font-mono"
             >
               {isGenerating ? (
                 <>
@@ -111,7 +111,7 @@ export function GithubGenerator({ onDataGenerated, onError, className }: GithubG
               )}
             </Button>
 
-            <div className="font-mono-display text-xs text-muted-foreground space-y-2">
+            <div className="font-mono text-xs text-muted-foreground space-y-2">
               <p>• Analyzes public commits, repos, and activity</p>
               <p>• Uses AI to extract personality patterns</p>
               <p>• No authentication required</p>
@@ -119,15 +119,15 @@ export function GithubGenerator({ onDataGenerated, onError, className }: GithubG
           </div>
         </div>
       ) : (
-        <div className="archive-border-thick bg-card/50 p-6 aged-paper">
+        <div className="border border-border bg-card/50 p-6">
           <div className="flex items-start justify-between">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-background archive-border flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 bg-background border border-border flex items-center justify-center flex-shrink-0">
                 <Github className="w-6 h-6 text-accent" />
               </div>
               <div>
                 <h3 className="font-display text-lg mb-1">Profile Generated</h3>
-                <p className="font-mono-display text-xs text-muted-foreground">
+                <p className="font-mono text-xs text-muted-foreground">
                   Profile generated successfully
                 </p>
               </div>

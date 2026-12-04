@@ -1,20 +1,17 @@
 'use client'
 
 /**
- * Identity Page
+ * Identity Page — Signature System
  *
- * Matches the "Digital Archaeology" aesthetic of the homepage.
  * Digital identity vault with keys, proofs, and trust management.
  */
 
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Button } from "@/components/ui/button"
 import { EarlyAccess } from "@/components/early-access"
 import {
   Key,
   Shield,
-  Zap,
   FileText,
   Plus,
   Copy,
@@ -64,6 +61,14 @@ interface Claim {
   type: string
   status: 'active' | 'revoked'
   createdAt: string
+}
+
+function SectionKicker({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+      {children}
+    </p>
+  )
 }
 
 export default function IdentityPage() {
@@ -222,19 +227,10 @@ export default function IdentityPage() {
 
   const getTrustLevelColor = (level: string) => {
     switch (level) {
-      case 'high': return 'text-primary'
-      case 'medium': return 'text-accent'
-      case 'low': return 'text-destructive'
+      case 'high': return 'text-success'
+      case 'medium': return 'text-warning'
+      case 'low': return 'text-danger'
       default: return 'text-muted-foreground'
-    }
-  }
-
-  const getTrustLevelBg = (level: string) => {
-    switch (level) {
-      case 'high': return 'bg-primary/10'
-      case 'medium': return 'bg-accent/10'
-      case 'low': return 'bg-destructive/10'
-      default: return 'bg-muted'
     }
   }
 
@@ -250,431 +246,299 @@ export default function IdentityPage() {
   if (!mounted) return null
 
   return (
-    <div className="min-h-screen flex flex-col bg-background relative">
-      {/* Grain texture overlay */}
-      <div className="grain-overlay" />
-
+    <div className="min-h-screen flex flex-col bg-background">
       <Navigation />
 
-      <main className="flex-1 pt-20 md:pt-24">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden">
-          <div className="absolute inset-0 archive-grid opacity-20" />
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-          <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
-            {/* Badge */}
-            <div
-              className={cn(
-                "inline-flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 mb-8 transition-all duration-700",
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-            >
-              <Shield className="w-3 h-3 text-primary" strokeWidth={1.5} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary">Identity Vault</span>
-            </div>
-
-            {/* Headline */}
-            <h1
-              className={cn(
-                "text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.05] tracking-tight transition-all duration-700 delay-100",
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-            >
-              Digital Identity
-              <br />
-              <span className="text-primary italic">Vault</span>
+      <main className="flex-1 pt-32 pb-24">
+        <div className="mx-auto max-w-[1152px] px-6">
+          {/* Hero */}
+          <div
+            className={cn(
+              "mb-14 transition-all duration-700",
+              mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            )}
+          >
+            <SectionKicker>Identity vault</SectionKicker>
+            <h1 className="mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
+              Your identity, secured<span className="text-sepia">.</span>
             </h1>
-
-            {/* Subheadline */}
-            <p
-              className={cn(
-                "text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed font-light transition-all duration-700 delay-200",
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-            >
+            <p className="mt-5 max-w-xl text-[15px] leading-[1.62] text-foreground/80">
               Manage cryptographic keys, zero-knowledge proofs, and trust credentials.
-              Your digital identity, secured and portable.
+              Your digital identity, portable.
             </p>
           </div>
-        </section>
 
-        {/* Early Access */}
-        <section className="mb-12">
-          <EarlyAccess
-            feature="identity"
-            headline="Be first to prove your digital identity"
-            benefits={[
-              'Priority access at launch',
-              'Founding member pricing',
-              'Shape the identity verification features'
-            ]}
-          />
-        </section>
-
-        {/* Status Overview */}
-        <section className="mb-12 animate-entry animate-entry-1">
-          <div className="grid md:grid-cols-4 gap-6">
-            <div className="p-6 brutal-border sharp-shadow bg-card/50 aged-paper">
-              <div className="flex items-center gap-3 mb-3">
-                <Key className="w-5 h-5 text-primary" />
-                <span className="font-catalog text-xs text-muted-foreground">KEY PAIRS</span>
-              </div>
-              <div className="font-display text-4xl text-primary">{keys.length}</div>
-            </div>
-
-            <div className="p-6 brutal-border sharp-shadow bg-card/50 aged-paper">
-              <div className="flex items-center gap-3 mb-3">
-                <Shield className="w-5 h-5 text-accent" />
-                <span className="font-catalog text-xs text-muted-foreground">ZK PROOFS</span>
-              </div>
-              <div className="font-display text-4xl text-accent">{proofs.length}</div>
-            </div>
-
-            <div className="p-6 brutal-border sharp-shadow bg-card/50 aged-paper">
-              <div className="flex items-center gap-3 mb-3">
-                <Fingerprint className="w-5 h-5 text-primary" />
-                <span className="font-catalog text-xs text-muted-foreground">CLAIMS</span>
-              </div>
-              <div className="font-display text-4xl text-primary">
-                {claims.filter(c => c.status === 'active').length}
-              </div>
-            </div>
-
-            <div className="p-6 brutal-border sharp-shadow bg-card/50 aged-paper">
-              <div className="flex items-center gap-3 mb-3">
-                <Zap className="w-5 h-5 text-accent" />
-                <span className="font-catalog text-xs text-muted-foreground">TRUST SCORE</span>
-              </div>
-              <div className={cn("font-display text-4xl", getTrustLevelColor(trustScore?.level || 'low'))}>
-                {trustScore?.score || 0}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Key Management */}
-          <section className="animate-entry animate-entry-2">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h2 className="font-display text-2xl font-light mb-2">Key Management</h2>
-                <p className="font-mono-display text-xs text-muted-foreground">
-                  Cryptographic keys for signing and verification
-                </p>
-              </div>
-              <Button
-                onClick={generateKeyPair}
-                disabled={loading.generate}
-                className="bg-primary text-background hover:bg-accent font-mono-display text-xs px-4 py-2 rounded-lg archive-border"
-              >
-                {loading.generate ? (
-                  <>
-                    <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
-                    GENERATING...
-                  </>
-                ) : (
-                  <>
-                    <Plus className="w-4 h-4 mr-2" />
-                    GENERATE_KEY
-                  </>
-                )}
-              </Button>
-            </div>
-
-            <div className="space-y-4">
-              {keys.length === 0 ? (
-                <div className="p-12 brutal-border bg-card/30 text-center aged-paper">
-                  <Key className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="font-display text-lg text-muted-foreground mb-2">No keys yet</p>
-                  <p className="font-mono-display text-xs text-muted-foreground">
-                    Generate your first cryptographic key pair to get started
-                  </p>
-                </div>
-              ) : (
-                keys.map((key) => (
-                  <div
-                    key={key.keyId}
-                    className="p-6 brutal-border bg-card/50 aged-paper hover-lift"
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <Key className="w-4 h-4 text-primary" />
-                          <span className="font-mono-display text-xs text-primary">
-                            {key.keyId}
-                          </span>
-                        </div>
-                        <span className="archive-badge">{key.keyType}</span>
-                      </div>
-                      <Button
-                        size="icon-xs"
-                        variant="ghost"
-                        onClick={() => copyToClipboard(key.publicKey, key.keyId)}
-                        className="text-muted-foreground hover:text-primary"
-                      >
-                        {copied === key.keyId ? (
-                          <Check className="w-3 h-3 text-primary" />
-                        ) : (
-                          <Copy className="w-3 h-3" />
-                        )}
-                      </Button>
-                    </div>
-
-                    <div className="space-y-2">
-                      <div>
-                        <span className="font-catalog text-xs text-muted-foreground">PUBLIC KEY</span>
-                        <p className="font-mono-display text-xs text-foreground break-all mt-1 p-2 bg-background/50 rounded border border-border/50">
-                          {key.publicKey}
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-mono-display text-muted-foreground">
-                          CREATED: {new Date(key.createdAt).toLocaleDateString()}
-                        </span>
-                        <span className="text-accent flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 bg-accent rounded-full"></span>
-                          ACTIVE
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
+          {/* Early Access */}
+          <section className="mb-14">
+            <EarlyAccess
+              feature="identity"
+              headline="Be first to prove your digital identity"
+              benefits={[
+                'Priority access at launch',
+                'Founding member pricing',
+                'Shape the identity verification features'
+              ]}
+            />
           </section>
 
-          {/* ZK Proofs */}
-          <section className="animate-entry animate-entry-3">
-            <div className="mb-6">
-              <h2 className="font-display text-2xl font-light mb-2">Zero-Knowledge Proofs</h2>
-              <p className="font-mono-display text-xs text-muted-foreground">
-                Cryptographic proofs without revealing underlying data
-              </p>
-            </div>
-
-            <div className="space-y-4 mb-6">
+          {/* Status Overview — stats row */}
+          <section className="mb-14">
+            <div className="flex flex-wrap items-center gap-x-10 gap-y-6 border-y border-border py-8">
               {[
-                { type: 'ownership' as const, label: 'Ownership Proof', desc: 'Prove ownership of Idiomark files' },
-                { type: 'timestamp' as const, label: 'Timestamp Proof', desc: 'Verify creation timestamps' },
-                { type: 'authorship' as const, label: 'Authorship Proof', desc: 'Prove content authorship' }
-              ].map((proofType) => (
-                <div
-                  key={proofType.type}
-                  className="p-4 brutal-border bg-card/30 aged-paper flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                      {getProofIcon(proofType.type)}
-                    </div>
-                    <div>
-                      <h3 className="font-display text-sm">{proofType.label}</h3>
-                      <p className="font-mono-display text-xs text-muted-foreground">{proofType.desc}</p>
-                    </div>
+                { n: keys.length, l: 'Key pairs' },
+                { n: proofs.length, l: 'ZK proofs' },
+                { n: claims.filter(c => c.status === 'active').length, l: 'Active claims' },
+                { n: trustScore?.score || 0, l: 'Trust score' },
+              ].map((s, i) => (
+                <div key={s.l} className="flex items-center gap-10">
+                  {i > 0 && <span className="w-1 h-1 rounded-full bg-sepia" aria-hidden />}
+                  <div>
+                    <div className="font-display text-3xl font-medium">{s.n}</div>
+                    <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{s.l}</div>
                   </div>
-                  <Button
-                    size="sm"
-                    onClick={() => generateZKProof(proofType.type)}
-                    disabled={loading[proofType.type]}
-                    className="bg-primary/10 text-primary hover:bg-primary/20 font-mono-display text-xs px-3 py-1.5 rounded-lg border border-primary/30"
-                  >
-                    {loading[proofType.type] ? (
-                      <>
-                        <RefreshCw className="w-3 h-3 mr-1.5 animate-spin" />
-                        GENERATING
-                      </>
-                    ) : (
-                      <>
-                        <Plus className="w-3 h-3 mr-1.5" />
-                        GENERATE
-                      </>
-                    )}
-                  </Button>
                 </div>
               ))}
             </div>
+          </section>
 
-            {/* Generated Proofs List */}
-            {proofs.length > 0 && (
-              <div className="space-y-3">
-                <span className="font-catalog text-xs text-primary tracking-[0.2em]">
-                  GENERATED PROOFS
-                </span>
-                {proofs.map((proof) => (
-                  <div
-                    key={proof.proofId}
-                    className="p-4 brutal-border bg-card/50 aged-paper"
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        {getProofIcon(proof.type)}
-                        <span className="font-mono-display text-xs text-primary">
-                          {proof.type}
-                        </span>
-                        <span className={cn(
-                          "text-xs px-2 py-0.5 rounded",
-                          proof.verified ? "bg-accent/10 text-accent" : "bg-muted text-muted-foreground"
-                        )}>
-                          {proof.verified ? 'VERIFIED' : 'PENDING'}
+          <div className="grid lg:grid-cols-2 gap-x-12 gap-y-14">
+            {/* Key Management */}
+            <section>
+              <div className="flex items-start justify-between mb-2">
+                <SectionKicker>Key management</SectionKicker>
+                <button
+                  onClick={generateKeyPair}
+                  disabled={loading.generate}
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground border border-sepia px-3 py-1.5 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors disabled:opacity-40"
+                >
+                  {loading.generate ? 'Generating…' : '+ Generate key'}
+                </button>
+              </div>
+              <p className="font-mono text-[10px] text-muted-foreground mb-6">
+                Cryptographic keys for signing and verification
+              </p>
+
+              {keys.length === 0 ? (
+                <div className="border-t border-border pt-10 text-center">
+                  <Key className="w-6 h-6 text-muted-foreground mx-auto mb-3" />
+                  <p className="font-display text-lg text-muted-foreground">No keys yet</p>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                    Generate your first key pair
+                  </p>
+                </div>
+              ) : (
+                <div className="divide-y divide-border border-b border-border">
+                  {keys.map((key) => (
+                    <div key={key.keyId} className="py-5">
+                      <div className="flex items-start justify-between mb-3">
+                        <span className="font-mono text-[11px] text-sepia-deep dark:text-sepia">{key.keyId}</span>
+                        <button
+                          onClick={() => copyToClipboard(key.publicKey, key.keyId)}
+                          className="text-muted-foreground hover:text-foreground transition-colors"
+                          title="Copy public key"
+                        >
+                          {copied === key.keyId ? (
+                            <Check className="w-3.5 h-3.5 text-success" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                      <p className="font-mono text-[11px] text-muted-foreground break-all bg-card p-2.5 border border-border">
+                        {key.publicKey}
+                      </p>
+                      <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                        <span>{key.keyType} · Created {new Date(key.createdAt).toLocaleDateString()}</span>
+                        <span className="text-success inline-flex items-center gap-1">
+                          <span className="w-1 h-1 rounded-full bg-success" /> Active
                         </span>
                       </div>
-                      <span className="font-mono-display text-xs text-muted-foreground">
-                        {new Date(proof.createdAt).toLocaleDateString()}
-                      </span>
                     </div>
-                    <div className="font-mono-display text-xs text-muted-foreground">
-                      ID: {proof.proofId}
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* ZK Proofs */}
+            <section>
+              <SectionKicker>Zero-knowledge proofs</SectionKicker>
+              <p className="font-mono text-[10px] text-muted-foreground mt-2 mb-6">
+                Cryptographic proofs without revealing underlying data
+              </p>
+
+              <div className="divide-y divide-border border-y border-border mb-8">
+                {[
+                  { type: 'ownership' as const, label: 'Ownership proof', desc: 'Prove ownership of idiomark files' },
+                  { type: 'timestamp' as const, label: 'Timestamp proof', desc: 'Verify creation timestamps' },
+                  { type: 'authorship' as const, label: 'Authorship proof', desc: 'Prove content authorship' }
+                ].map((proofType) => (
+                  <div key={proofType.type} className="flex items-center justify-between py-4 gap-4">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="text-muted-foreground">{getProofIcon(proofType.type)}</span>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-[15px] font-medium">{proofType.label}</h3>
+                        <p className="font-mono text-[10px] text-muted-foreground truncate">{proofType.desc}</p>
+                      </div>
                     </div>
+                    <button
+                      onClick={() => generateZKProof(proofType.type)}
+                      disabled={loading[proofType.type]}
+                      className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground border border-sepia px-3 py-1.5 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors disabled:opacity-40 flex-none inline-flex items-center gap-1.5"
+                    >
+                      {loading[proofType.type] ? (
+                        <RefreshCw className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Plus className="w-3 h-3" />
+                      )}
+                      Generate
+                    </button>
                   </div>
                 ))}
               </div>
-            )}
-          </section>
-        </div>
 
-        <div className="section-divider my-12"></div>
+              {/* Generated Proofs */}
+              {proofs.length > 0 && (
+                <div>
+                  <SectionKicker>Generated proofs</SectionKicker>
+                  <div className="mt-4 divide-y divide-border border-b border-border">
+                    {proofs.map((proof) => (
+                      <div key={proof.proofId} className="py-3.5">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-mono text-[11px] text-foreground">{proof.type}</span>
+                          <span className={cn(
+                            "font-mono text-[9px] uppercase tracking-[0.12em]",
+                            proof.verified ? "text-success" : "text-muted-foreground"
+                          )}>
+                            {proof.verified ? '✓ Verified' : 'Pending'}
+                          </span>
+                        </div>
+                        <div className="mt-1 font-mono text-[10px] text-muted-foreground">
+                          {proof.proofId} · {new Date(proof.createdAt).toLocaleDateString()}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
 
-        {/* Trust Score Section */}
-        <section className="mb-12 animate-entry animate-entry-4">
-          <div className="p-8 brutal-border-thick bg-card/50 aged-paper">
-            <div className="flex items-center justify-between mb-8">
+          {/* Trust Score */}
+          <section className="mt-16 pt-12 border-t border-border">
+            <div className="flex items-start justify-between gap-8 flex-wrap">
               <div>
-                <h2 className="font-display text-2xl font-light mb-2">Trust Score</h2>
-                <p className="font-mono-display text-xs text-muted-foreground">
+                <SectionKicker>Trust score</SectionKicker>
+                <p className="font-mono text-[10px] text-muted-foreground mt-2">
                   Composite reputation based on multiple factors
                 </p>
               </div>
               {trustScore && (
-                <div className={cn(
-                  "text-center p-4 rounded-lg",
-                  getTrustLevelBg(trustScore.level)
-                )}>
-                  <div className={cn("font-display text-5xl", getTrustLevelColor(trustScore.level))}>
+                <div className="text-right">
+                  <div className={cn("font-display text-5xl font-medium", getTrustLevelColor(trustScore.level))}>
                     {trustScore.score}
                   </div>
-                  <span className={cn(
-                    "font-catalog text-xs uppercase tracking-wider",
-                    getTrustLevelColor(trustScore.level)
-                  )}>
-                    {trustScore.level} TRUST
+                  <span className={cn("font-mono text-[9px] uppercase tracking-[0.15em]", getTrustLevelColor(trustScore.level))}>
+                    {trustScore.level} trust
                   </span>
                 </div>
               )}
             </div>
 
             {trustScore && (
-              <div className="grid md:grid-cols-5 gap-4">
+              <div className="mt-10 grid md:grid-cols-5 gap-x-10 gap-y-8">
                 {[
-                  { key: 'platform', label: 'Platform', icon: '🌐' },
-                  { key: 'age', label: 'Account Age', icon: '📅' },
-                  { key: 'claims', label: 'Claims', icon: '📋' },
-                  { key: 'proof', label: 'Proofs', icon: '🔐' },
-                  { key: 'peer', label: 'Peer', icon: '🤝' }
+                  { key: 'platform', label: 'Platform' },
+                  { key: 'age', label: 'Account age' },
+                  { key: 'claims', label: 'Claims' },
+                  { key: 'proof', label: 'Proofs' },
+                  { key: 'peer', label: 'Peer' },
                 ].map((factor) => (
-                  <div key={factor.key} className="text-center">
-                    <div className="text-2xl mb-2">{factor.icon}</div>
-                    <span className="font-catalog text-xs text-muted-foreground block mb-2">
+                  <div key={factor.key}>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground block mb-2">
                       {factor.label}
                     </span>
-                    <div className="h-2 bg-muted rounded-full overflow-hidden mb-1">
+                    <div className="h-[3px] bg-border overflow-hidden mb-1.5">
                       <div
-                        className="h-full bg-primary transition-all duration-500"
+                        className="h-full bg-sepia transition-all duration-500"
                         style={{ width: `${(trustScore.factors[factor.key as keyof typeof trustScore.factors] || 0) * 100}%` }}
-                      ></div>
+                      />
                     </div>
-                    <span className="font-mono-display text-xs text-primary">
+                    <span className="font-mono text-[10px] text-foreground">
                       {Math.round((trustScore.factors[factor.key as keyof typeof trustScore.factors] || 0) * 100)}%
                     </span>
                   </div>
                 ))}
               </div>
             )}
-          </div>
-        </section>
+          </section>
 
-        {/* Claims Section */}
-        <section className="animate-entry animate-entry-5">
-          <div className="mb-6">
-            <h2 className="font-display text-2xl font-light mb-2">Claims</h2>
-            <p className="font-mono-display text-xs text-muted-foreground">
-              Attributions and authorship claims for your Idiomark files
+          {/* Claims */}
+          <section className="mt-16 pt-12 border-t border-border">
+            <SectionKicker>Claims</SectionKicker>
+            <p className="font-mono text-[10px] text-muted-foreground mt-2 mb-6">
+              Attributions and authorship claims for your idiomark files
             </p>
-          </div>
 
-          <div className="space-y-4">
             {claims.length === 0 ? (
-              <div className="p-12 brutal-border bg-card/30 text-center aged-paper">
-                <FileText className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                <p className="font-display text-lg text-muted-foreground mb-2">No claims yet</p>
-                <p className="font-mono-display text-xs text-muted-foreground">
-                  Claims will appear here when you create signed Idiomark files
+              <div className="border-y border-border py-10 text-center">
+                <FileText className="w-6 h-6 text-muted-foreground mx-auto mb-3" />
+                <p className="font-display text-lg text-muted-foreground">No claims yet</p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Claims appear when you create signed files
                 </p>
               </div>
             ) : (
-              claims.map((claim) => (
-                <div
-                  key={claim.claimId}
-                  className={cn(
-                    "p-6 brutal-border bg-card/50 aged-paper",
-                    claim.status === 'revoked' && "opacity-50"
-                  )}
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
-                        <FileText className="w-4 h-4 text-primary" />
-                        <span className="font-mono-display text-xs text-primary">
-                          {claim.fileId}
-                        </span>
+              <div className="divide-y divide-border border-y border-border">
+                {claims.map((claim) => (
+                  <div
+                    key={claim.claimId}
+                    className={cn(
+                      "py-4 flex items-start justify-between gap-4",
+                      claim.status === 'revoked' && "opacity-50"
+                    )}
+                  >
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-[11px] text-foreground">{claim.fileId}</span>
                         <span className={cn(
-                          "text-xs px-2 py-0.5 rounded",
-                          claim.status === 'active'
-                            ? "bg-accent/10 text-accent"
-                            : "bg-destructive/10 text-destructive"
+                          "font-mono text-[9px] uppercase tracking-[0.12em]",
+                          claim.status === 'active' ? "text-success" : "text-danger"
                         )}>
-                          {claim.status.toUpperCase()}
+                          {claim.status}
                         </span>
                       </div>
-                      <div className="font-mono-display text-xs text-muted-foreground mb-2">
-                        TYPE: {claim.type}
-                      </div>
-                      <div className="font-mono-display text-xs text-muted-foreground">
-                        CREATED: {new Date(claim.createdAt).toLocaleString()}
+                      <div className="mt-1 font-mono text-[10px] text-muted-foreground">
+                        {claim.type} · Created {new Date(claim.createdAt).toLocaleString()}
                       </div>
                     </div>
                     {claim.status === 'active' && (
-                      <Button
-                        size="icon-xs"
-                        variant="ghost"
+                      <button
                         onClick={() => revokeClaim(claim.claimId)}
                         disabled={loading[claim.claimId]}
-                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                        className="text-muted-foreground hover:text-danger transition-colors disabled:opacity-40 flex-none"
+                        title="Revoke claim"
                       >
                         {loading[claim.claimId] ? (
-                          <RefreshCw className="w-3 h-3 animate-spin" />
+                          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                         ) : (
-                          <Trash2 className="w-3 h-3" />
+                          <Trash2 className="w-3.5 h-3.5" />
                         )}
-                      </Button>
+                      </button>
                     )}
                   </div>
-                </div>
-              ))
+                ))}
+              </div>
             )}
-          </div>
-        </section>
+          </section>
 
-        {/* Import/Export Section */}
-        <section className="mt-12 animate-entry animate-entry-5">
-          <div className="section-divider mb-8"></div>
-          <div className="p-8 brutal-border bg-card/30 aged-paper">
-            <h3 className="font-display text-xl mb-4">Import / Export Identity</h3>
-            <p className="font-display text-sm text-muted-foreground mb-6">
+          {/* Import/Export */}
+          <section className="mt-16 pt-12 border-t border-border">
+            <SectionKicker>Import / export identity</SectionKicker>
+            <p className="font-mono text-[10px] text-muted-foreground mt-2 mb-6">
               Backup your cryptographic identity or restore from a previous backup
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Button
-                variant="outline"
+            <div className="flex flex-wrap items-center gap-7">
+              <button
                 onClick={() => {
                   const data = { keys, proofs, claims, trustScore }
                   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
@@ -685,13 +549,12 @@ export default function IdentityPage() {
                   a.click()
                   URL.revokeObjectURL(url)
                 }}
-                className="font-mono-display text-xs px-4 py-2 rounded-lg border-2"
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors inline-flex items-center gap-2"
               >
-                <Download className="w-4 h-4 mr-2" />
-                EXPORT_IDENTITY
-              </Button>
-              <Button
-                variant="outline"
+                <Download className="w-3.5 h-3.5" />
+                Export identity
+              </button>
+              <button
                 onClick={() => {
                   const input = document.createElement('input')
                   input.type = 'file'
@@ -721,14 +584,14 @@ export default function IdentityPage() {
                   }
                   input.click()
                 }}
-                className="font-mono-display text-xs px-4 py-2 rounded-lg border-2"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors inline-flex items-center gap-2"
               >
-                <Upload className="w-4 h-4 mr-2" />
-                IMPORT_IDENTITY
-              </Button>
+                <Upload className="w-3.5 h-3.5" />
+                Import identity
+              </button>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
       <Footer />

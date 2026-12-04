@@ -323,7 +323,7 @@ export default function StoragePage() {
         <main className="max-w-7xl mx-auto px-6 py-24 flex items-center justify-center">
           <div className="text-center">
             <RefreshCw className="w-12 h-12 mx-auto mb-6 text-primary animate-spin" />
-            <p className="font-mono-display text-sm text-muted-foreground">
+            <p className="font-mono text-sm text-muted-foreground">
               [ LOADING ARCHIVES ]
             </p>
           </div>
@@ -333,28 +333,20 @@ export default function StoragePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Ambient archival glow */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-      </div>
-
+    <div className="min-h-screen bg-background">
       <Navigation />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
+      <main className="mx-auto max-w-[1152px] px-6 pt-32 pb-24">
         {/* Hero Section */}
-        <div className="mb-12 animate-entry">
-          <div className="archive-badge mb-6">
-            <span>STORAGE</span>
-            <span className="w-1.5 h-1.5 bg-background rounded-full animate-pulse"></span>
-            <span>MODULE</span>
-          </div>
-          <h1 className="font-display text-5xl md:text-6xl font-light mb-4">
-            Archival <span className="text-primary italic">Storage</span>
+        <div className="mb-12">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+            Storage
+          </p>
+          <h1 className="mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
+            Your archive<span className="text-sepia">.</span>
           </h1>
-          <p className="font-display text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Manage your Idiomark files — upload, view, edit, delete, and sync your digital personality archives
+          <p className="mt-5 max-w-2xl text-[15px] leading-[1.62] text-foreground/80">
+            Manage your .idiomark files — upload, view, edit, delete, and sync your digital personality archives.
           </p>
         </div>
 
@@ -373,17 +365,17 @@ export default function StoragePage() {
 
         {/* Storage Health Indicator */}
         {health && (
-          <div className="archive-border-thick bg-card/50 p-6 aged-paper mb-8 animate-entry animate-entry-2">
+          <div className="border border-border bg-card/50 p-6 mb-8 animate-entry animate-entry-2">
             <div className="grid md:grid-cols-4 gap-6">
               <div className="flex items-center gap-4">
                 <div className={cn(
-                  "w-12 h-12 rounded-lg flex items-center justify-center",
+                  "w-12 h-12 rounded-none flex items-center justify-center",
                   health.status === 'healthy' ? "bg-accent/20 text-accent" : "bg-destructive/20 text-destructive"
                 )}>
                   {health.status === 'healthy' ? <CheckCircle className="w-6 h-6" /> : <AlertCircle className="w-6 h-6" />}
                 </div>
                 <div>
-                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
                     Status
                   </p>
                   <p className="font-display text-lg font-semibold">
@@ -392,11 +384,11 @@ export default function StoragePage() {
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-none bg-primary/10 flex items-center justify-center">
                   <HardDrive className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
                     Storage
                   </p>
                   <p className="font-display text-lg font-semibold">
@@ -405,11 +397,11 @@ export default function StoragePage() {
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-none bg-primary/10 flex items-center justify-center">
                   <FolderOpen className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
                     Files
                   </p>
                   <p className="font-display text-lg font-semibold">
@@ -418,11 +410,11 @@ export default function StoragePage() {
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-none bg-primary/10 flex items-center justify-center">
                   <Clock className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
                     Last Sync
                   </p>
                   <p className="font-display text-lg font-semibold">
@@ -437,7 +429,7 @@ export default function StoragePage() {
         {/* Upload Panel */}
         <div
           className={cn(
-            "archive-border-thick bg-card/50 p-8 md:p-12 aged-paper mb-8 transition-all animate-entry animate-entry-3",
+            "border border-border bg-card/50 p-8 md:p-12 mb-8 transition-all animate-entry animate-entry-3",
             isDragging && "border-primary bg-primary/5"
           )}
           onDragOver={(e) => {
@@ -452,18 +444,18 @@ export default function StoragePage() {
           }}
         >
           <div className="text-center">
-            <div className="w-20 h-20 mx-auto mb-6 archive-border rounded-full flex items-center justify-center bg-card/50">
+            <div className="w-20 h-20 mx-auto mb-6 border border-border rounded-full flex items-center justify-center bg-card/50">
               <Upload className="w-10 h-10 text-primary" />
             </div>
             <h3 className="font-display text-2xl font-light mb-2">Upload Idiomark File</h3>
-            <p className="font-mono-display text-sm text-muted-foreground mb-6">
+            <p className="font-mono text-sm text-muted-foreground mb-6">
               Drag & drop your .idiomark file here, or click to browse
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-4 archive-border-thick emboss-raised hover-lift"
+                className="bg-primary text-primary-foreground hover:opacity-90 font-mono text-sm px-8 py-4 border border-border"
               >
                 {isUploading ? (
                   <>
@@ -480,13 +472,13 @@ export default function StoragePage() {
             </div>
             {isUploading && (
               <div className="mt-6 max-w-md mx-auto">
-                <div className="h-2 archive-border bg-background overflow-hidden">
+                <div className="h-2 border border-border bg-background overflow-hidden">
                   <div
                     className="h-full bg-primary transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
-                <p className="font-mono-display text-xs text-muted-foreground mt-2">
+                <p className="font-mono text-xs text-muted-foreground mt-2">
                   {uploadProgress}% COMPLETE
                 </p>
               </div>
@@ -502,7 +494,7 @@ export default function StoragePage() {
         </div>
 
         {/* Search and Filter Bar */}
-        <div className="archive-border-thick bg-card/50 p-6 aged-paper mb-8 animate-entry">
+        <div className="border border-border bg-card/50 p-6 mb-8 animate-entry">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -511,7 +503,7 @@ export default function StoragePage() {
                 placeholder="Search files by name or ID..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-background archive-border font-mono-display text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full pl-12 pr-4 py-3 bg-background border border-border font-mono text-sm focus:outline-none focus:border-sepia"
               />
               {searchQuery && (
                 <button
@@ -526,7 +518,7 @@ export default function StoragePage() {
               <Button
                 variant="outline"
                 onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-                className="archive-border font-mono-display text-xs px-4 py-3"
+                className="border border-border font-mono text-xs px-4 py-3"
               >
                 {viewMode === 'grid' ? (
                   <>
@@ -546,15 +538,15 @@ export default function StoragePage() {
 
         {/* File Actions Bar */}
         {selectedFiles.size > 0 && (
-          <div className="archive-border-thick bg-primary/10 p-4 aged-paper mb-8 animate-entry flex items-center justify-between">
-            <p className="font-mono-display text-sm">
+          <div className="border border-border bg-primary/10 p-4 mb-8 animate-entry flex items-center justify-between">
+            <p className="font-mono text-sm">
               {selectedFiles.size} FILE{selectedFiles.size > 1 ? 'S' : ''} SELECTED
             </p>
             <div className="flex items-center gap-3">
               <Button
                 variant="destructive"
                 onClick={handleBulkDelete}
-                className="font-mono-display text-xs px-4 py-2"
+                className="font-mono text-xs px-4 py-2"
               >
                 <Trash className="w-4 h-4 mr-2" />
                 DELETE SELECTED
@@ -562,7 +554,7 @@ export default function StoragePage() {
               <Button
                 variant="outline"
                 onClick={() => setSelectedFiles(new Set())}
-                className="font-mono-display text-xs px-4 py-2 archive-border"
+                className="font-mono text-xs px-4 py-2 border border-border"
               >
                 CLEAR SELECTION
               </Button>
@@ -571,26 +563,26 @@ export default function StoragePage() {
         )}
 
         {/* Sort Bar */}
-        <div className="archive-border bg-card/30 p-4 mb-6 animate-entry">
+        <div className="border border-border bg-card/30 p-4 mb-6 animate-entry">
           <div className="flex items-center gap-6">
-            <span className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">
+            <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
               Sort by:
             </span>
             <button
               onClick={() => handleSort('name')}
-              className="flex items-center gap-2 font-mono-display text-xs hover:text-primary transition-colors"
+              className="flex items-center gap-2 font-mono text-xs hover:text-primary transition-colors"
             >
               NAME {getSortIcon('name')}
             </button>
             <button
               onClick={() => handleSort('createdAt')}
-              className="flex items-center gap-2 font-mono-display text-xs hover:text-primary transition-colors"
+              className="flex items-center gap-2 font-mono text-xs hover:text-primary transition-colors"
             >
               DATE {getSortIcon('createdAt')}
             </button>
             <button
               onClick={() => handleSort('size')}
-              className="flex items-center gap-2 font-mono-display text-xs hover:text-primary transition-colors"
+              className="flex items-center gap-2 font-mono text-xs hover:text-primary transition-colors"
             >
               SIZE {getSortIcon('size')}
             </button>
@@ -599,16 +591,16 @@ export default function StoragePage() {
 
         {/* File Grid/List */}
         {filteredFiles.length === 0 ? (
-          <div className="archive-border-thick bg-card/50 p-12 md:p-20 aged-paper text-center animate-entry">
+          <div className="border border-border bg-card/50 p-12 md:p-20 text-center animate-entry">
             <FolderOpen className="w-16 h-16 mx-auto mb-6 text-muted-foreground" />
             <h3 className="font-display text-2xl font-light mb-4">No Files Found</h3>
-            <p className="font-mono-display text-sm text-muted-foreground mb-8">
+            <p className="font-mono text-sm text-muted-foreground mb-8">
               {searchQuery ? 'Try adjusting your search query' : 'Upload your first Idiomark file to get started'}
             </p>
             {!searchQuery && (
               <Button
                 onClick={() => fileInputRef.current?.click()}
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-4 archive-border-thick emboss-raised hover-lift"
+                className="bg-primary text-primary-foreground hover:opacity-90 font-mono text-sm px-8 py-4 border border-border"
               >
                 <Upload className="w-4 h-4 mr-2" />
                 UPLOAD FILE
@@ -621,7 +613,7 @@ export default function StoragePage() {
               <div
                 key={file.id}
                 className={cn(
-                  "archive-border-thick bg-card/50 aged-paper hover-lift transition-all relative overflow-hidden group",
+                  "border border-border bg-card/50 transition-all relative overflow-hidden group",
                   selectedFiles.has(file.id) && "bg-primary/20 border-primary"
                 )}
               >
@@ -631,7 +623,7 @@ export default function StoragePage() {
                     type="checkbox"
                     checked={selectedFiles.has(file.id)}
                     onChange={() => toggleFileSelection(file.id)}
-                    className="w-5 h-5 archive-border bg-background cursor-pointer"
+                    className="w-5 h-5 border border-border bg-background cursor-pointer"
                   />
                 </div>
 
@@ -665,7 +657,7 @@ export default function StoragePage() {
                 <div className="relative z-0 p-6">
                   {/* File Icon */}
                   <div className="flex items-center justify-center mb-6">
-                    <div className="w-20 h-20 archive-border flex items-center justify-center bg-background/50">
+                    <div className="w-20 h-20 border border-border flex items-center justify-center bg-background/50">
                       <FileText className="w-10 h-10 text-primary" />
                     </div>
                   </div>
@@ -676,7 +668,7 @@ export default function StoragePage() {
                   </h3>
 
                   {/* Metadata */}
-                  <div className="space-y-2 font-mono-display text-xs mb-6">
+                  <div className="space-y-2 font-mono text-xs mb-6">
                     <div className="flex justify-between border-b border-primary/20 pb-2">
                       <span className="text-muted-foreground">ID</span>
                       <span className="text-primary truncate ml-2">{file.id.slice(0, 8)}</span>
@@ -700,7 +692,7 @@ export default function StoragePage() {
                     {file.sources.map((source) => (
                       <span
                         key={source}
-                        className="archive-badge text-xs"
+                        className="inline-flex items-center px-2 py-0.5 border border-border font-mono text-[10px] text-muted-foreground"
                       >
                         {source}
                       </span>
@@ -713,7 +705,7 @@ export default function StoragePage() {
                       size="sm"
                       variant="outline"
                       onClick={() => handleViewFile(file.id)}
-                      className="font-mono-display text-xs archive-border"
+                      className="font-mono text-xs border border-border"
                     >
                       <Eye className="w-3 h-3" />
                     </Button>
@@ -721,7 +713,7 @@ export default function StoragePage() {
                       size="sm"
                       variant="outline"
                       onClick={() => handleDownloadFile(file)}
-                      className="font-mono-display text-xs archive-border"
+                      className="font-mono text-xs border border-border"
                     >
                       <Download className="w-3 h-3" />
                     </Button>
@@ -729,7 +721,7 @@ export default function StoragePage() {
                       size="sm"
                       variant="outline"
                       onClick={() => window.open(`/storage/files/${file.id}/history`, '_blank')}
-                      className="font-mono-display text-xs archive-border"
+                      className="font-mono text-xs border border-border"
                     >
                       <History className="w-3 h-3" />
                     </Button>
@@ -737,7 +729,7 @@ export default function StoragePage() {
                       size="sm"
                       variant="destructive"
                       onClick={() => handleDeleteFile(file.id)}
-                      className="font-mono-display text-xs"
+                      className="font-mono text-xs"
                     >
                       <Trash className="w-3 h-3" />
                     </Button>
@@ -747,15 +739,15 @@ export default function StoragePage() {
             ))}
           </div>
         ) : (
-          <div className="archive-border-thick bg-card/50 aged-paper animate-entry">
+          <div className="border border-border bg-card/50 animate-entry">
             {/* Table Header */}
-            <div className="grid grid-cols-12 gap-4 p-4 border-b border-primary/20 font-mono-display text-xs uppercase tracking-wider text-muted-foreground">
+            <div className="grid grid-cols-12 gap-4 p-4 border-b border-primary/20 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               <div className="col-span-1">
                 <input
                   type="checkbox"
                   checked={selectedFiles.size === filteredFiles.length && filteredFiles.length > 0}
                   onChange={handleSelectAll}
-                  className="w-4 h-4 archive-border bg-background cursor-pointer"
+                  className="w-4 h-4 border border-border bg-background cursor-pointer"
                 />
               </div>
               <div className="col-span-4">Name</div>
@@ -779,7 +771,7 @@ export default function StoragePage() {
                     type="checkbox"
                     checked={selectedFiles.has(file.id)}
                     onChange={() => toggleFileSelection(file.id)}
-                    className="w-4 h-4 archive-border bg-background cursor-pointer"
+                    className="w-4 h-4 border border-border bg-background cursor-pointer"
                   />
                 </div>
                 <div className="col-span-4">
@@ -790,25 +782,25 @@ export default function StoragePage() {
                     )} />
                     <div>
                       <p className="font-display text-sm truncate">{file.name}</p>
-                      <p className="font-mono-display text-xs text-muted-foreground">{file.id.slice(0, 8)}</p>
+                      <p className="font-mono text-xs text-muted-foreground">{file.id.slice(0, 8)}</p>
                     </div>
                   </div>
                 </div>
-                <div className="col-span-2 font-mono-display text-sm">
+                <div className="col-span-2 font-mono text-sm">
                   {formatFileSize(file.size)}
                 </div>
-                <div className="col-span-2 font-mono-display text-sm">
+                <div className="col-span-2 font-mono text-sm">
                   {formatDate(file.createdAt)}
                 </div>
                 <div className="col-span-2">
                   <div className="flex flex-wrap gap-1">
                     {file.sources.slice(0, 2).map((source) => (
-                      <span key={source} className="archive-badge text-xs">
+                      <span key={source} className="inline-flex items-center px-2 py-0.5 border border-border font-mono text-[10px] text-muted-foreground">
                         {source}
                       </span>
                     ))}
                     {file.sources.length > 2 && (
-                      <span className="font-mono-display text-xs text-muted-foreground">
+                      <span className="font-mono text-xs text-muted-foreground">
                         +{file.sources.length - 2}
                       </span>
                     )}
@@ -840,8 +832,8 @@ export default function StoragePage() {
 
         {/* Pagination */}
         {pagination.total > pagination.limit && (
-          <div className="flex items-center justify-between mt-8 archive-border bg-card/30 p-4 animate-entry">
-            <p className="font-mono-display text-xs text-muted-foreground">
+          <div className="flex items-center justify-between mt-8 border border-border bg-card/30 p-4 animate-entry">
+            <p className="font-mono text-xs text-muted-foreground">
               Showing {Math.min(pagination.limit, filteredFiles.length)} of {pagination.total} files
             </p>
             <div className="flex items-center gap-2">
@@ -850,7 +842,7 @@ export default function StoragePage() {
                 variant="outline"
                 disabled={pagination.offset === 0}
                 onClick={() => setPagination(prev => ({ ...prev, offset: Math.max(0, prev.offset - prev.limit) }))}
-                className="font-mono-display text-xs archive-border"
+                className="font-mono text-xs border border-border"
               >
                 PREVIOUS
               </Button>
@@ -859,7 +851,7 @@ export default function StoragePage() {
                 variant="outline"
                 disabled={pagination.offset + pagination.limit >= pagination.total}
                 onClick={() => setPagination(prev => ({ ...prev, offset: prev.offset + prev.limit }))}
-                className="font-mono-display text-xs archive-border"
+                className="font-mono text-xs border border-border"
               >
                 NEXT
               </Button>

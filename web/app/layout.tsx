@@ -1,30 +1,31 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "./providers/auth-provider";
-import { EB_Garamond, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces, JetBrains_Mono } from "next/font/google";
 
-// Canonical idiomark.org pairing: EB Garamond (display) + IBM Plex Mono (code)
-const ebGaramond = EB_Garamond({
+// Signature System pairing: Fraunces (display) + JetBrains Mono (code/kickers)
+const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
   preload: true,
-  weight: ["400", "500", "600", "700"],
+  axes: ["opsz", "SOFT", "WONK"],
   style: ["normal", "italic"],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
   preload: true,
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Idiomark - Personality Characterization Protocol",
-  description: "The .idiomark format: a schema-validated JSON characterization of how you think and write. Validate with @idiomark/core, extract from GitHub and Reddit, inject into any LLM.",
-  keywords: ["Idiomark", "Personality Characterization Protocol", ".idiomark format", "persona portability", "JSON schema", "AI personality"],
+  metadataBase: new URL("https://app.idiomark.org"),
+  title: "Idiomark — signed, not generated",
+  description: "The personality format for AI. Your voice, portable. Extract, validate, and sign a .idiomark file with @idiomark/core.",
+  keywords: ["Idiomark", ".idiomark format", "personality format", "AI personality", "persona portability", "JSON schema"],
   icons: {
     icon: [
       { url: '/favicon.ico?v=2026-11-27-rust' },
@@ -44,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${ebGaramond.variable} ${ibmPlexMono.variable}`}
+      className={`dark ${fraunces.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -63,7 +64,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-display antialiased" suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <AuthProvider>
           {children}
         </AuthProvider>

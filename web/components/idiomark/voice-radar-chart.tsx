@@ -116,7 +116,7 @@ export function VoiceRadarChart({ metrics, size = 300, className }: VoiceRadarCh
           return (
             <div
               key={metric.name}
-              className="absolute text-xs font-mono-display text-muted-foreground whitespace-nowrap uppercase tracking-wider"
+              className="absolute text-xs font-mono text-muted-foreground whitespace-nowrap uppercase tracking-wider"
               style={{
                 left: `${x}px`,
                 top: `${y}px`,

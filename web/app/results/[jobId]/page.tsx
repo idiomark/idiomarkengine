@@ -215,11 +215,7 @@ export default function ResultsPage() {
   if (jobStatus === 'processing') {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
-        {/* Ambient archival glow */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="archive-border-thick bg-card/50 p-12 md:p-16 text-center aged-paper emboss-raised max-w-lg w-full mx-4">
+        <div className="border border-border bg-card/50 p-12 md:p-16 text-center max-w-lg w-full mx-4">
           <div className="w-20 h-20 mx-auto mb-8 relative">
             <Loader2 className="w-20 h-20 text-primary animate-spin" />
             <div className="absolute inset-0 flex items-center justify-center">
@@ -229,20 +225,20 @@ export default function ResultsPage() {
           <h2 className="font-display text-3xl font-light mb-4">
             Analyzing <span className="text-primary italic">Personality</span>
           </h2>
-          <p className="font-mono-display text-sm text-muted-foreground mb-8 uppercase tracking-wider">
+          <p className="font-mono text-sm text-muted-foreground mb-8 uppercase tracking-wider">
             [ PROCESSING DATA STREAMS ]
           </p>
 
           <div className="space-y-4 text-left border-t border-primary/20 pt-6">
-            <div className="flex items-center justify-between text-xs font-mono-display">
+            <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-muted-foreground">FETCHING DATA</span>
               <span className="text-primary">COMPLETE</span>
             </div>
-            <div className="flex items-center justify-between text-xs font-mono-display">
+            <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-muted-foreground">PATTERN RECOGNITION</span>
               <span className="text-primary animate-pulse">IN PROGRESS...</span>
             </div>
-            <div className="flex items-center justify-between text-xs font-mono-display opacity-50">
+            <div className="flex items-center justify-between text-xs font-mono opacity-50">
               <span className="text-muted-foreground">GENERATING PROFILE</span>
               <span className="text-muted-foreground">PENDING</span>
             </div>
@@ -256,15 +252,15 @@ export default function ResultsPage() {
   if (error || jobStatus === 'failed') {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center relative overflow-hidden">
-        <div className="archive-border-thick bg-card/50 p-12 text-center aged-paper max-w-lg w-full mx-4 border-destructive/50">
+        <div className="border border-border bg-card/50 p-12 text-center max-w-lg w-full mx-4 border-destructive/50">
           <div className="w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-destructive/20">
             <span className="font-display text-4xl text-destructive">!</span>
           </div>
           <h2 className="font-display text-2xl text-foreground mb-2">Generation Failed</h2>
-          <p className="font-mono-display text-sm text-destructive mb-8">{error || 'An unknown error occurred during extraction'}</p>
+          <p className="font-mono text-sm text-destructive mb-8">{error || 'An unknown error occurred during extraction'}</p>
           <Button
             onClick={() => router.push('/')}
-            className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-3 archive-border"
+            className="bg-primary text-primary-foreground hover:opacity-90 font-mono text-sm px-8 py-3 border border-border"
           >
             TRY AGAIN
           </Button>
@@ -277,12 +273,12 @@ export default function ResultsPage() {
   if (!idiomarkFile) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="archive-border-thick bg-card/50 p-12 text-center aged-paper">
+        <div className="border border-border bg-card/50 p-12 text-center">
           <h2 className="font-display text-2xl text-foreground mb-2">No Data Found</h2>
-          <p className="font-mono-display text-sm text-muted-foreground mb-6">Unable to retrieve personality profile</p>
+          <p className="font-mono text-sm text-muted-foreground mb-6">Unable to retrieve personality profile</p>
           <Button
             onClick={() => router.push('/')}
-            className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-8 py-3 archive-border"
+            className="bg-primary text-primary-foreground hover:opacity-90 font-mono text-sm px-8 py-3 border border-border"
           >
             RETURN HOME
           </Button>
@@ -306,19 +302,19 @@ export default function ResultsPage() {
         <div className="mb-12 animate-entry">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-primary/20 pb-8">
             <div className="flex items-center gap-6">
-              <div className="w-16 h-16 bg-primary/10 archive-border flex items-center justify-center">
+              <div className="w-16 h-16 bg-primary/10 border border-border flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8 text-primary" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                    <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-primary/10 border border-primary/20">
                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-                     <span className="font-mono-display text-[9px] uppercase tracking-widest text-primary">V1 INFRASTRUCTURE</span>
+                     <span className="font-mono text-[9px] uppercase tracking-widest text-primary">V1 INFRASTRUCTURE</span>
                    </div>
-                   <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-mono-display text-[9px] tracking-wider rounded-none uppercase">
+                   <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 font-mono text-[9px] tracking-wider rounded-none uppercase">
                      Extraction Complete
                    </Badge>
-                   <span className="font-mono-display text-[9px] text-muted-foreground ml-1">ID: {idiomarkFile.id}</span>
+                   <span className="font-mono text-[9px] text-muted-foreground ml-1">ID: {idiomarkFile.id}</span>
                 </div>
                 <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">
                   Profile <span className="text-primary italic">Generated</span>
@@ -330,7 +326,7 @@ export default function ResultsPage() {
             <div className="flex flex-wrap gap-3">
               <Button
                 onClick={handleDownload}
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-6 py-3 archive-border emboss-raised hover-lift"
+                className="bg-primary text-primary-foreground hover:opacity-90 font-mono text-sm px-6 py-3 border border-border"
               >
                 <Download className="w-4 h-4 mr-2" />
                 DOWNLOAD .Idiomark
@@ -338,7 +334,7 @@ export default function ResultsPage() {
               <Button
                 onClick={handleShare}
                 variant="outline"
-                className="bg-transparent border-primary/30 text-foreground hover:bg-primary/5 hover:border-primary/50 font-mono-display text-sm px-6 py-3 rounded-none transition-all"
+                className="bg-transparent border-primary/30 text-foreground hover:bg-primary/5 hover:border-primary/50 font-mono text-sm px-6 py-3 rounded-none transition-all"
               >
                 <Share2 className="w-4 h-4 mr-2" />
                 {copied ? 'COPIED!' : 'SHARE'}
@@ -350,25 +346,25 @@ export default function ResultsPage() {
         {/* Personality Dashboard */}
         <div className="grid md:grid-cols-2 gap-8 mb-8 animate-entry animate-entry-2">
           {/* Voice Visualization */}
-          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+          <div className="border border-border bg-card/50 p-8">
             <div className="flex items-center gap-3 mb-8 border-b border-primary/10 pb-4">
               <MessageCircle className="w-5 h-5 text-primary" />
               <div>
                 <h2 className="font-display text-xl font-light text-foreground">Voice Profile</h2>
-                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Communication DNA</p>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Communication DNA</p>
               </div>
             </div>
             
             <div className="space-y-8">
               {/* Primary Tone Badge */}
-              <div className="flex items-center justify-between p-6 bg-primary/5 archive-border">
+              <div className="flex items-center justify-between p-6 bg-primary/5 border border-border">
                 <div>
-                  <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase tracking-wider">Primary Tone</p>
+                  <p className="font-mono text-xs text-muted-foreground mb-1 uppercase tracking-wider">Primary Tone</p>
                   <p className="font-display text-3xl text-foreground capitalize">
                     {idiomarkFile.personality.voice.tone.primary}
                   </p>
                   {idiomarkFile.personality.voice.tone.secondary && (
-                    <p className="font-mono-display text-xs text-primary mt-1">
+                    <p className="font-mono text-xs text-primary mt-1">
                       + {idiomarkFile.personality.voice.tone.secondary} undertones
                     </p>
                   )}
@@ -377,7 +373,7 @@ export default function ResultsPage() {
                   <div className="font-display text-4xl text-primary">
                     {Math.round(idiomarkFile.personality.voice.tone.confidence * 100)}%
                   </div>
-                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Confidence</p>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Confidence</p>
                 </div>
               </div>
 
@@ -391,7 +387,7 @@ export default function ResultsPage() {
                   { label: 'Directness', value: idiomarkFile.personality.voice.directness }
                 ].map((attr) => (
                   <div key={attr.label}>
-                    <div className="flex justify-between mb-2 font-mono-display text-xs tracking-wider">
+                    <div className="flex justify-between mb-2 font-mono text-xs tracking-wider">
                       <span className="text-muted-foreground uppercase">{attr.label}</span>
                       <span className="text-primary">{Math.round(attr.value * 100)}%</span>
                     </div>
@@ -409,22 +405,22 @@ export default function ResultsPage() {
 
           {/* Emoji & Patterns Usage */}
           <div className="space-y-8">
-            <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+            <div className="border border-border bg-card/50 p-8">
               <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
                 <Sparkles className="w-5 h-5 text-primary" />
                 <div>
                   <h2 className="font-display text-xl font-light text-foreground">Expression Patterns</h2>
-                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Digital Body Language</p>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Digital Body Language</p>
                 </div>
               </div>
               
               <div className="mb-8">
                 <div className="flex gap-4 mb-4">
-                  <Badge variant="outline" className="rounded-none border-primary/20 text-primary font-mono-display text-xs uppercase bg-primary/5">
+                  <Badge variant="outline" className="rounded-none border-primary/20 text-primary font-mono text-xs uppercase bg-primary/5">
                     Frequency: {idiomarkFile.personality.patterns.emoji_usage.frequency}
                   </Badge>
                   {idiomarkFile.personality.patterns.emoji_usage.position && (
-                    <Badge variant="outline" className="rounded-none border-border text-muted-foreground font-mono-display text-xs uppercase">
+                    <Badge variant="outline" className="rounded-none border-border text-muted-foreground font-mono text-xs uppercase">
                       Position: {idiomarkFile.personality.patterns.emoji_usage.position}
                     </Badge>
                   )}
@@ -434,7 +430,7 @@ export default function ResultsPage() {
                   {idiomarkFile.personality.patterns.emoji_usage.top_emojis.map((emoji, index) => (
                     <div
                       key={index}
-                      className="w-14 h-14 bg-card archive-border flex items-center justify-center text-2xl hover:bg-accent/10 transition-colors cursor-default"
+                      className="w-14 h-14 bg-card border border-border flex items-center justify-center text-2xl hover:bg-accent/10 transition-colors cursor-default"
                       title={`#${index + 1} most used`}
                     >
                       {emoji}
@@ -443,17 +439,17 @@ export default function ResultsPage() {
                 </div>
               </div>
 
-              <div className="p-5 bg-card/50 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-4 uppercase tracking-wider">Punctuation DNA</p>
+              <div className="p-5 bg-card/50 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-4 uppercase tracking-wider">Punctuation DNA</p>
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <p className="text-xs text-muted-foreground font-mono-display mb-1">EXCLAMATIONS</p>
+                    <p className="text-xs text-muted-foreground font-mono mb-1">EXCLAMATIONS</p>
                     <p className="font-display text-2xl text-foreground">
                       {Math.round(idiomarkFile.personality.patterns.punctuation.exclamation_frequency * 100)}%
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground font-mono-display mb-1">QUESTIONS</p>
+                    <p className="text-xs text-muted-foreground font-mono mb-1">QUESTIONS</p>
                     <p className="font-display text-2xl text-foreground">
                       {Math.round(idiomarkFile.personality.patterns.punctuation.question_frequency * 100)}%
                     </p>
@@ -463,24 +459,24 @@ export default function ResultsPage() {
             </div>
 
             {/* Writing Patterns */}
-            <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+            <div className="border border-border bg-card/50 p-8">
               <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
                 <TrendingUp className="w-5 h-5 text-primary" />
                 <div>
                   <h2 className="font-display text-xl font-light text-foreground">Structure</h2>
-                  <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Writing Mechanics</p>
+                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Writing Mechanics</p>
                 </div>
               </div>
               
               <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase">Avg. Sentence</p>
+                  <p className="font-mono text-xs text-muted-foreground mb-1 uppercase">Avg. Sentence</p>
                   <p className="font-display text-2xl text-foreground">
                     {idiomarkFile.personality.patterns.sentence_length.mean.toFixed(1)} <span className="text-sm text-muted-foreground">words</span>
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono-display text-xs text-muted-foreground mb-1 uppercase">All Caps</p>
+                  <p className="font-mono text-xs text-muted-foreground mb-1 uppercase">All Caps</p>
                   <p className="font-display text-2xl text-foreground">
                     {idiomarkFile.personality.patterns.capitalization ? Math.round(idiomarkFile.personality.patterns.capitalization.all_caps_frequency * 100) : 0}%
                   </p>
@@ -493,12 +489,12 @@ export default function ResultsPage() {
         {/* Domains & Values Grid */}
         <div className="grid md:grid-cols-2 gap-8 mb-8 animate-entry animate-entry-3">
           {/* Domains Section */}
-          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+          <div className="border border-border bg-card/50 p-8">
             <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
               <BarChart3 className="w-5 h-5 text-primary" />
               <div>
                 <h2 className="font-display text-xl font-light text-foreground">Knowledge Base</h2>
-                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Detected Expertise</p>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Detected Expertise</p>
               </div>
             </div>
             <div className="py-2">
@@ -507,12 +503,12 @@ export default function ResultsPage() {
           </div>
 
           {/* Values Section */}
-          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+          <div className="border border-border bg-card/50 p-8">
             <div className="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
               <Brain className="w-5 h-5 text-primary" />
               <div>
                 <h2 className="font-display text-xl font-light text-foreground">Core Values</h2>
-                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Signal Detection</p>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Signal Detection</p>
               </div>
             </div>
             <div className="py-2">
@@ -521,7 +517,7 @@ export default function ResultsPage() {
                   <div
                     key={value.name}
                     className={cn(
-                      "group flex items-center justify-between p-3 archive-border transition-all w-full",
+                      "group flex items-center justify-between p-3 border border-border transition-all w-full",
                       value.sentiment === 'positive' 
                         ? "bg-primary/5 border-primary/20" 
                         : value.sentiment === 'negative'
@@ -533,7 +529,7 @@ export default function ResultsPage() {
                       <Badge 
                         variant="outline" 
                         className={cn(
-                          "rounded-none font-mono-display text-[10px] uppercase tracking-wider border-opacity-50",
+                          "rounded-none font-mono text-[10px] uppercase tracking-wider border-opacity-50",
                           value.sentiment === 'positive' ? "text-primary border-primary" : 
                           value.sentiment === 'negative' ? "text-destructive border-destructive" :
                           "text-muted-foreground border-border"
@@ -543,7 +539,7 @@ export default function ResultsPage() {
                       </Badge>
                       <span className="font-display text-sm font-medium capitalize">{value.name}</span>
                     </div>
-                    <span className="font-mono-display text-xs text-muted-foreground opacity-60">
+                    <span className="font-mono text-xs text-muted-foreground opacity-60">
                       {Math.round(value.confidence * 100)}%
                     </span>
                   </div>
@@ -556,12 +552,12 @@ export default function ResultsPage() {
         {/* Advanced Visualizations */}
         <div className="grid md:grid-cols-2 gap-8 mb-12 animate-entry animate-entry-3">
           {/* Voice Radar Chart */}
-          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift flex flex-col items-center">
+          <div className="border border-border bg-card/50 p-8 flex flex-col items-center">
             <div className="w-full flex items-center gap-3 mb-8 border-b border-primary/10 pb-4">
               <MessageCircle className="w-5 h-5 text-primary" />
               <div>
                 <h2 className="font-display text-xl font-light text-foreground">Radar Analysis</h2>
-                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Multi-axis Evaluation</p>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Multi-axis Evaluation</p>
               </div>
             </div>
             <div className="py-4">
@@ -579,12 +575,12 @@ export default function ResultsPage() {
           </div>
 
           {/* Values Word Cloud */}
-          <div className="archive-border-thick bg-card/50 p-8 aged-paper hover-lift">
+          <div className="border border-border bg-card/50 p-8">
             <div className="flex items-center gap-3 mb-8 border-b border-primary/10 pb-4">
               <Brain className="w-5 h-5 text-primary" />
               <div>
                 <h2 className="font-display text-xl font-light text-foreground">Signal Cloud</h2>
-                <p className="font-mono-display text-xs text-muted-foreground uppercase tracking-wider">Weighted Topic Graph</p>
+                <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">Weighted Topic Graph</p>
               </div>
             </div>
             <div className="py-4">
@@ -594,8 +590,8 @@ export default function ResultsPage() {
         </div>
 
         {/* Metadata Footer */}
-        <div className="archive-border bg-card/30 p-6">
-          <div className="flex flex-wrap gap-8 text-xs font-mono-display text-muted-foreground uppercase tracking-wider justify-center md:justify-start">
+        <div className="border border-border bg-card/30 p-6">
+          <div className="flex flex-wrap gap-8 text-xs font-mono text-muted-foreground uppercase tracking-wider justify-center md:justify-start">
             <div>
               <span className="opacity-50 mr-2">SESSION ID:</span>
               <span className="text-foreground">{idiomarkFile.id}</span>

@@ -233,51 +233,40 @@ export default function CloudPage() {
 
   return (
     <>
-      {/* Background */}
-      <div className="absolute inset-0 archive-grid opacity-30" />
-
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-        <div className="relative max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-24 md:py-32">
+        <div className="relative mx-auto max-w-[1152px] px-6 pt-32 pb-24">
           <div className={cn(
             "max-w-3xl transition-all duration-700",
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           )}>
-            {/* Badge */}
-            <div className="inline-flex items-center gap-3 mb-8">
-              <div className="h-px w-8 bg-primary/40" />
-              <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-primary/70">
-                Identity Infrastructure
-              </span>
-            </div>
+            {/* Kicker */}
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+              idiomark cloud
+            </p>
 
             {/* Headline */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.1] tracking-tight">
+            <h1 className="mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
               Your identity,
               <br />
-              <span className="text-primary font-normal">everywhere.</span>
+              <span className="text-sepia-deep dark:text-sepia">everywhere.</span>
             </h1>
 
             {/* Subheadline */}
-            <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed mb-10 font-light">
+            <p className="mt-5 max-w-xl text-[15px] leading-[1.62] text-foreground/80">
               One account. Any adapter. Your personality synced across every AI.
             </p>
 
             {/* Adapters */}
             <div className={cn(
-              "transition-all duration-700 delay-100",
+              "mt-12 transition-all duration-700 delay-100",
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-primary/60">
-                  Connect with
-                </span>
-                <div className="flex-1 h-px bg-border/50" />
-              </div>
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground mb-4">
+                Connect with
+              </p>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border">
                 {adapters.map((adapter) => (
                   <button
                     key={adapter.id}
@@ -285,10 +274,10 @@ export default function CloudPage() {
                     onClick={() => handleAdapterClick(adapter.id)}
                     disabled={loadingAdapter !== null}
                     className={cn(
-                      "flex items-center gap-3 p-4 border border-border/50 bg-card/50",
-                      "font-mono text-sm text-muted-foreground",
-                      "hover:border-primary/50 hover:text-foreground hover:bg-card",
-                      "transition-all duration-200",
+                      "flex items-center gap-3 px-4 py-3.5 bg-background",
+                      "font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground",
+                      "hover:bg-card hover:text-foreground",
+                      "transition-colors",
                       "disabled:opacity-50 disabled:cursor-not-allowed"
                     )}
                   >
@@ -305,7 +294,7 @@ export default function CloudPage() {
 
             {/* Footer */}
             <div className={cn(
-              "mt-12 pt-8 border-t border-border/50 transition-all duration-700 delay-200",
+              "mt-12 pt-8 border-t border-border transition-all duration-700 delay-200",
               mounted ? "opacity-100" : "opacity-0"
             )}>
               {/* Extension Status */}
@@ -314,16 +303,16 @@ export default function CloudPage() {
                   <div className="flex items-center gap-2 text-sm">
                     {extensionStatus.authenticated ? (
                       <>
-                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                        <CheckCircle2 className="w-4 h-4 text-success" />
                         <span className="text-muted-foreground">Extension connected</span>
                         {extensionStatus.identity?.provider && (
-                          <span className="text-primary/80">via {extensionStatus.identity.provider}</span>
+                          <span className="text-sepia-deep dark:text-sepia">via {extensionStatus.identity.provider}</span>
                         )}
                       </>
                     ) : (
                       <>
-                        <AlertCircle className="w-4 h-4 text-yellow-500" />
-                        <span className="text-muted-foreground">Extension installed - connect an adapter to sync</span>
+                        <AlertCircle className="w-4 h-4 text-warning" />
+                        <span className="text-muted-foreground">Extension installed — connect an adapter to sync</span>
                       </>
                     )}
                   </div>
@@ -334,9 +323,9 @@ export default function CloudPage() {
                       Install the{' '}
                       <a
                         href="/download"
-                        className="text-primary hover:text-primary/80 underline underline-offset-2"
+                        className="text-sepia-deep dark:text-sepia underline underline-offset-2"
                       >
-                        Idiomark Browser Extension
+                        idiomark browser extension
                       </a>
                       {' '}for cross-device sync
                     </span>
@@ -344,8 +333,8 @@ export default function CloudPage() {
                 )}
               </div>
 
-              <p className="font-mono text-xs text-muted-foreground/60">
-                No password required. Your connected account <span className="text-primary/80">IS</span> your identity.
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                No password required. Your connected account <span className="text-foreground">is</span> your identity.
               </p>
             </div>
           </div>

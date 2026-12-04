@@ -31,6 +31,32 @@ const nextConfig: NextConfig = {
   // Production source maps (disable for smaller bundles)
   productionBrowserSourceMaps: false,
 
+  // Content-redundant routes → idiomark.org (the main site owns docs/blog/papers;
+  // dead-experiment routes were deleted, see vault plans/2026-12-03-app-idiomark-rebuild-SPEC.md)
+  async redirects() {
+    const org = "https://idiomark.org";
+    const toOrg = [
+      "docs",
+      "news",
+      "papers",
+      "whitepaper",
+      "gold-paper",
+      "press",
+      "community",
+      "contribute",
+      "careers",
+      "competitive-positioning",
+      "strategy",
+      "rigor",
+      "hall-of-fame",
+    ];
+    return toOrg.map((p) => ({
+      source: `/${p}`,
+      destination: org,
+      permanent: true,
+    }));
+  },
+
   // NOTE: Forum proxy disabled until forum is deployed
   // To enable: uncomment and run forum on port 3003
   // async rewrites() {

@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         </div>
 
         {/* Key Principle Banner */}
-        <div className="archive-border-thick bg-card/50 p-6 md:p-8 mb-12 aged-paper">
+        <div className="border border-border bg-card/50 p-6 md:p-8 mb-12">
           <h2 className="font-display text-2xl text-primary mb-4">
             Our Core Principle: You Own Your Data
           </h2>
@@ -50,8 +50,8 @@ export default function PrivacyPage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="archive-border bg-card/30 p-6">
-                <h3 className="font-mono-display text-sm text-primary mb-3">
+              <div className="border border-border bg-card/30 p-6">
+                <h3 className="font-mono text-sm text-primary mb-3">
                   01. THE PROTOCOL (Open Source)
                 </h3>
                 <ul className="space-y-2 text-sm text-muted-foreground">
@@ -62,8 +62,8 @@ export default function PrivacyPage() {
                 </ul>
               </div>
 
-              <div className="archive-border bg-card/30 p-6">
-                <h3 className="font-mono-display text-sm text-primary mb-3">
+              <div className="border border-border bg-card/30 p-6">
+                <h3 className="font-mono text-sm text-primary mb-3">
                   02. THE WEB SERVICE (This Site)
                 </h3>
                 <ul className="space-y-2 text-sm text-muted-foreground">
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
               </div>
             </div>
 
-            <div className="archive-border-thick bg-accent/5 p-6">
+            <div className="border border-border bg-accent/5 p-6">
               <ul className="space-y-3">
                 {[
                   "No account creation or user profiles",
@@ -189,9 +189,9 @@ export default function PrivacyPage() {
               The Idiomark is open source. You can:
             </p>
 
-            <div className="archive-border bg-card/30 p-6 space-y-4">
+            <div className="border border-border bg-card/30 p-6 space-y-4">
               <div>
-                <h3 className="font-mono-display text-sm text-primary mb-2">
+                <h3 className="font-mono text-sm text-primary mb-2">
                   git clone https://github.com/idiomark/idiomarkengine
                 </h3>
                 <p className="text-muted-foreground text-sm">
@@ -259,7 +259,7 @@ export default function PrivacyPage() {
               href="https://github.com/idiomark/idiomarkengine/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-display text-sm text-primary hover:text-accent transition-colors"
+              className="font-mono text-sm text-primary hover:text-accent transition-colors"
             >
               github.com/idiomark/idiomarkengine/issues
             </a>

@@ -3,8 +3,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { EarlyAccess } from '@/components/early-access'
 import {
   Wifi,
@@ -12,24 +10,20 @@ import {
   Users,
   Activity,
   Zap,
-  Radio,
   Clock,
   CheckCircle2,
   AlertCircle,
   Loader2,
   Download,
   Upload,
-  Globe,
   Lock,
   Eye,
   EyeOff,
   Plus,
   Minus,
   RefreshCw,
-  Settings,
-  Bell,
-  BellOff
 } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 interface SyncStatus {
   online: boolean
@@ -62,6 +56,14 @@ interface Channel {
   lastActivity: string
   subscribed: boolean
   encrypted: boolean
+}
+
+function SectionKicker({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+      {children}
+    </p>
+  )
 }
 
 export default function SyncPage() {
@@ -297,19 +299,16 @@ export default function SyncPage() {
     return date.toLocaleDateString()
   }
 
-  const getPresenceIcon = (status: PresenceStatus['status']) => {
+  const getPresenceDot = (status: PresenceStatus['status']) => {
     switch (status) {
       case 'online':
-        return <div className="relative">
-          <div className="w-3 h-3 bg-accent rounded-full"></div>
-          <div className="absolute inset-0 w-3 h-3 bg-accent rounded-full animate-ping opacity-50"></div>
-        </div>
+        return <span className="relative inline-flex w-2.5 h-2.5"><span className="w-2.5 h-2.5 rounded-full bg-success" /><span className="absolute inset-0 w-2.5 h-2.5 rounded-full bg-success animate-ping opacity-50" /></span>
       case 'offline':
-        return <div className="w-3 h-3 bg-muted-foreground/50 rounded-full"></div>
+        return <span className="inline-flex w-2.5 h-2.5 rounded-full bg-muted-foreground/50" />
       case 'away':
-        return <div className="w-3 h-3 bg-yellow-600 rounded-full"></div>
+        return <span className="inline-flex w-2.5 h-2.5 rounded-full bg-warning" />
       case 'busy':
-        return <div className="w-3 h-3 bg-destructive rounded-full"></div>
+        return <span className="inline-flex w-2.5 h-2.5 rounded-full bg-danger" />
     }
   }
 
@@ -325,15 +324,15 @@ export default function SyncPage() {
   const getActivityIcon = (type: ActivityItem['type']) => {
     switch (type) {
       case 'pull':
-        return <Download className="w-4 h-4 text-primary" />
+        return <Download className="w-3.5 h-3.5 text-sepia-deep dark:text-sepia" />
       case 'push':
-        return <Upload className="w-4 h-4 text-accent" />
+        return <Upload className="w-3.5 h-3.5 text-sepia-deep dark:text-sepia" />
       case 'join':
-        return <Users className="w-4 h-4 text-green-500" />
+        return <Users className="w-3.5 h-3.5 text-success" />
       case 'leave':
-        return <Users className="w-4 h-4 text-muted-foreground" />
+        return <Users className="w-3.5 h-3.5 text-muted-foreground" />
       case 'presence_change':
-        return <Activity className="w-4 h-4 text-yellow-600" />
+        return <Activity className="w-3.5 h-3.5 text-warning" />
     }
   }
 
@@ -343,44 +342,30 @@ export default function SyncPage() {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <main className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-24 pb-16">
-        {/* Hero Section */}
-        <section className="mb-16 animate-entry">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <div className="flex items-center gap-4 mb-4">
-                <span className="font-mono-display text-xs text-primary tracking-[0.3em]">COLLABORATION</span>
-                <div className="h-px flex-1 bg-primary/30 max-w-[200px]"></div>
-              </div>
-              <h1 className="font-display text-4xl md:text-6xl font-light leading-tight">
-                Live <span className="text-primary italic">Collaboration</span>
-              </h1>
-            </div>
-
-            {/* Connection Status Indicator */}
-            <div className="flex items-center gap-3 px-4 py-2 bg-card/50 brutal-border rounded-lg">
-              {syncStatus.online ? (
-                <>
-                  <Wifi className="w-5 h-5 text-accent" />
-                  <span className="font-mono-display text-sm text-accent">CONNECTED</span>
-                </>
-              ) : (
-                <>
-                  <WifiOff className="w-5 h-5 text-destructive" />
-                  <span className="font-mono-display text-sm text-destructive">OFFLINE</span>
-                </>
-              )}
+      <main className="mx-auto max-w-[1152px] px-6 pt-32 pb-24">
+        {/* Hero */}
+        <section className="mb-14">
+          <div className="flex items-center justify-between mb-3">
+            <SectionKicker>Live collaboration</SectionKicker>
+            <div className={cn(
+              "inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]",
+              syncStatus.online ? "text-success" : "text-danger"
+            )}>
+              {syncStatus.online ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
+              {syncStatus.online ? 'Connected' : 'Offline'}
             </div>
           </div>
-
-          <p className="font-display text-lg text-muted-foreground max-w-2xl">
-            Real-time sync, presence awareness, and collaborative features for your Idiomark workflow.
+          <h1 className="font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
+            Live <span className="text-sepia-deep dark:text-sepia">collaboration</span><span className="text-sepia">.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-[15px] leading-[1.62] text-foreground/80">
+            Real-time sync, presence awareness, and collaborative features for your idiomark workflow.
             Connect with the community and keep your profiles synchronized.
           </p>
         </section>
 
         {/* Early Access */}
-        <section className="mb-12">
+        <section className="mb-14">
           <EarlyAccess
             feature="sync"
             headline="Be first to sync across all your devices"
@@ -392,385 +377,272 @@ export default function SyncPage() {
           />
         </section>
 
-        {/* Main Grid */}
-        <div className="grid lg:grid-cols-3 gap-8 mb-16">
-          {/* Connection Status Card */}
-          <div className="lg:col-span-2 animate-entry-1">
-            <div className="bg-card/30 brutal-border-thick p-6 aged-paper relative overflow-hidden">
-              {/* Corner decoration */}
-              <div className="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-primary/50 pointer-events-none"></div>
+        {/* Connection status */}
+        <div className="grid lg:grid-cols-3 gap-x-12 gap-y-10 mb-14">
+          <div className="lg:col-span-2">
+            <div className="flex items-center justify-between mb-5">
+              <SectionKicker>Connection status</SectionKicker>
+              <span className={cn(
+                "font-mono text-[9px] uppercase tracking-[0.14em]",
+                syncStatus.serverStatus === 'operational' ? "text-success" : "text-danger"
+              )}>
+                {syncStatus.serverStatus}
+              </span>
+            </div>
 
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <Radio className="w-6 h-6 text-primary" />
-                  <h2 className="font-display text-xl">Connection Status</h2>
-                </div>
-                <Badge
-                  variant={syncStatus.serverStatus === 'operational' ? 'default' : 'destructive'}
-                  className="font-mono-display text-xs"
-                >
-                  {syncStatus.serverStatus.toUpperCase()}
-                </Badge>
-              </div>
-
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="space-y-2">
-                  <div className="font-catalog text-xs text-muted-foreground tracking-wider">SERVER</div>
-                  <div className="flex items-center gap-2">
-                    {syncStatus.serverStatus === 'operational' ? (
-                      <CheckCircle2 className="w-4 h-4 text-accent" />
-                    ) : (
-                      <AlertCircle className="w-4 h-4 text-destructive" />
-                    )}
-                    <span className="font-mono-display text-sm">
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border border border-border">
+              {[
+                {
+                  label: 'Server',
+                  value: (
+                    <span className={cn("flex items-center gap-1.5", syncStatus.serverStatus === 'operational' ? "text-success" : "text-danger")}>
+                      {syncStatus.serverStatus === 'operational' ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
                       {syncStatus.serverStatus === 'operational' ? 'Online' : 'Offline'}
                     </span>
-                  </div>
+                  )
+                },
+                { label: 'Connections', value: <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-muted-foreground" />{syncStatus.connectionCount}</span> },
+                { label: 'Uptime', value: <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-muted-foreground" />{syncStatus.uptime}</span> },
+                { label: 'Latency', value: <span className="flex items-center gap-1.5"><Zap className="w-3.5 h-3.5 text-muted-foreground" />12ms</span> },
+              ].map((item) => (
+                <div key={item.label} className="bg-background p-4">
+                  <span className="block text-[9px] uppercase tracking-[0.14em] text-muted-foreground">{item.label}</span>
+                  <div className="mt-1.5 font-mono text-[12px] text-foreground">{item.value}</div>
                 </div>
+              ))}
+            </div>
 
-                <div className="space-y-2">
-                  <div className="font-catalog text-xs text-muted-foreground tracking-wider">CONNECTIONS</div>
-                  <div className="flex items-center gap-2">
-                    <Users className="w-4 h-4 text-primary" />
-                    <span className="font-mono-display text-sm">{syncStatus.connectionCount}</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="font-catalog text-xs text-muted-foreground tracking-wider">UPTIME</div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-primary" />
-                    <span className="font-mono-display text-sm">{syncStatus.uptime}</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <div className="font-catalog text-xs text-muted-foreground tracking-wider">LATENCY</div>
-                  <div className="flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-accent" />
-                    <span className="font-mono-display text-sm">12ms</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Sync Actions */}
-              <div className="section-divider my-6"></div>
-
-              <div className="flex flex-wrap gap-4">
-                <Button
-                  onClick={handlePull}
-                  disabled={isPulling || !syncStatus.online}
-                  className="font-mono-display text-sm gap-2"
-                >
-                  {isPulling ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      PULLING...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-4 h-4" />
-                      PULL_CHANGES
-                    </>
-                  )}
-                </Button>
-
-                <Button
-                  onClick={handlePush}
-                  disabled={isPushing || !syncStatus.online}
-                  variant="outline"
-                  className="font-mono-display text-sm gap-2"
-                >
-                  {isPushing ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      PUSHING...
-                    </>
-                  ) : (
-                    <>
-                      <Upload className="w-4 h-4" />
-                      PUSH_CHANGES
-                    </>
-                  )}
-                </Button>
-
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => {
-                    setSyncStatus(prev => ({ ...prev, connectionCount: Math.floor(Math.random() * 50) + 120 }))
-                  }}
-                  className="ml-auto"
-                  title="Refresh status"
-                >
-                  <RefreshCw className="w-4 h-4" />
-                </Button>
-              </div>
+            {/* Sync actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-7">
+              <button
+                onClick={handlePull}
+                disabled={isPulling || !syncStatus.online}
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors disabled:opacity-40 inline-flex items-center gap-2"
+              >
+                {isPulling ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                {isPulling ? 'Pulling…' : 'Pull changes'}
+              </button>
+              <button
+                onClick={handlePush}
+                disabled={isPushing || !syncStatus.online}
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground transition-colors disabled:opacity-40 inline-flex items-center gap-2"
+              >
+                {isPushing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                {isPushing ? 'Pushing…' : 'Push changes'}
+              </button>
+              <button
+                onClick={() => {
+                  setSyncStatus(prev => ({ ...prev, connectionCount: Math.floor(Math.random() * 50) + 120 }))
+                }}
+                className="ml-auto text-muted-foreground hover:text-foreground transition-colors"
+                title="Refresh status"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
 
-          {/* Presence Control Card */}
-          <div className="animate-entry-2">
-            <div className="bg-card/30 brutal-border-thick p-6 aged-paper h-full">
-              <div className="flex items-center gap-3 mb-6">
-                <Eye className="w-6 h-6 text-primary" />
-                <h2 className="font-display text-xl">Your Presence</h2>
+          {/* Presence */}
+          <div>
+            <SectionKicker>Your presence</SectionKicker>
+
+            <div className="mt-5">
+              <div className="flex items-center justify-between border border-border p-4">
+                <span className="font-mono text-[12px] text-foreground flex items-center gap-2.5">
+                  {getPresenceDot(presence.status)}
+                  {getPresenceLabel(presence.status)}
+                </span>
+                <button
+                  onClick={() => setPresence(prev => ({ ...prev, showPresence: !prev.showPresence }))}
+                  title={presence.showPresence ? 'Hide presence' : 'Show presence'}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {presence.showPresence ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                </button>
               </div>
 
-              <div className="space-y-4">
-                {/* Current Status Display */}
-                <div className="flex items-center justify-between p-4 bg-background/50 border border-border rounded-lg">
-                  <div className="flex items-center gap-3">
-                    {getPresenceIcon(presence.status)}
-                    <span className="font-mono-display text-sm">{getPresenceLabel(presence.status)}</span>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon-xs"
-                    onClick={() => setPresence(prev => ({ ...prev, showPresence: !prev.showPresence }))}
-                    title={presence.showPresence ? 'Hide presence' : 'Show presence'}
+              <div className="mt-6 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">Set status</div>
+              <div className="mt-2 grid grid-cols-2 gap-px bg-border border border-border">
+                {(['online', 'away', 'busy', 'offline'] as const).map((status) => (
+                  <button
+                    key={status}
+                    onClick={() => handlePresenceChange(status)}
+                    className={cn(
+                      "flex items-center gap-2 px-3 py-2.5 font-mono text-[11px] capitalize transition-colors",
+                      presence.status === status
+                        ? "bg-sepia-tint text-foreground"
+                        : "bg-background text-muted-foreground hover:text-foreground hover:bg-card"
+                    )}
                   >
-                    {presence.showPresence ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                  </Button>
-                </div>
+                    {getPresenceDot(status)}
+                    {status}
+                  </button>
+                ))}
+              </div>
 
-                {/* Status Selector */}
-                <div className="space-y-2">
-                  <div className="font-catalog text-xs text-muted-foreground tracking-wider">SET STATUS</div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {(['online', 'away', 'busy', 'offline'] as const).map((status) => (
-                      <button
-                        key={status}
-                        onClick={() => handlePresenceChange(status)}
-                        className={`flex items-center gap-2 px-3 py-2 rounded border transition-all font-mono-display text-xs ${
-                          presence.status === status
-                            ? 'bg-primary/10 border-primary text-primary'
-                            : 'bg-background/50 border-border hover:border-primary/50'
-                        }`}
-                      >
-                        {getPresenceIcon(status)}
-                        <span className="capitalize">{status}</span>
-                      </button>
-                    ))}
-                  </div>
+              <div className="mt-6 pt-5 border-t border-border space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Show activity</span>
+                  <button
+                    onClick={() => setPresence(prev => ({ ...prev, showPresence: !prev.showPresence }))}
+                    className={cn(
+                      "w-9 h-[18px] border transition-colors relative",
+                      presence.showPresence ? "bg-sepia-deep dark:bg-sepia border-sepia-deep dark:border-sepia" : "bg-border border-border"
+                    )}
+                  >
+                    <span className={cn(
+                      "absolute top-[2px] w-3 h-3 bg-background transition-transform",
+                      presence.showPresence ? "translate-x-[19px]" : "translate-x-[2px]"
+                    )} />
+                  </button>
                 </div>
-
-                {/* Presence Settings */}
-                <div className="pt-4 border-t border-border space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-display text-xs text-muted-foreground">SHOW_ACTIVITY</span>
-                    <button
-                      onClick={() => setPresence(prev => ({ ...prev, showPresence: !prev.showPresence }))}
-                      className={`w-10 h-5 rounded-full transition-all ${
-                        presence.showPresence ? 'bg-primary' : 'bg-muted'
-                      }`}
-                    >
-                      <div className={`w-4 h-4 bg-background rounded-full transition-transform ${
-                        presence.showPresence ? 'translate-x-5' : 'translate-x-0.5'
-                      }`} />
-                    </button>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-display text-xs text-muted-foreground">NOTIFICATIONS</span>
-                    <button className="w-10 h-5 rounded-full bg-primary">
-                      <div className="w-4 h-4 bg-background rounded-full translate-x-5" />
-                    </button>
-                  </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Notifications</span>
+                  <button className="w-9 h-[18px] bg-sepia-deep dark:bg-sepia border border-sepia-deep dark:border-sepia transition-colors relative">
+                    <span className="absolute top-[2px] w-3 h-3 bg-background translate-x-[19px]" />
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Activity Feed & Channels */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        {/* Activity + Channels */}
+        <div className="grid lg:grid-cols-2 gap-x-12 gap-y-10">
           {/* Activity Feed */}
-          <div className="animate-entry-3">
-            <div className="bg-card/30 brutal-border-thick p-6 aged-paper">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <Activity className="w-6 h-6 text-primary" />
-                  <h2 className="font-display text-xl">Activity Feed</h2>
-                </div>
-                <Badge variant="outline" className="font-mono-display text-xs">
-                  LIVE
-                </Badge>
-              </div>
-
-              <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2">
-                {activities.map((activity, index) => (
-                  <div
-                    key={activity.id}
-                    className={`flex items-start gap-3 p-3 rounded-lg transition-all ${
-                      index === 0 ? 'bg-primary/5 border border-primary/20' : 'hover:bg-background/30'
-                    }`}
-                  >
-                    <div className="mt-0.5">{getActivityIcon(activity.type)}</div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="font-mono-display text-xs text-foreground">
-                          {activity.user === 'you' ? 'You' : activity.user}
-                        </span>
-                        {activity.fileId && (
-                          <Badge variant="outline" className="font-mono-display text-[10px] px-1 py-0">
-                            {activity.fileId}
-                          </Badge>
-                        )}
-                      </div>
-                      <p className="text-sm text-muted-foreground">{activity.description}</p>
-                    </div>
-                    <span className="font-mono-display text-[10px] text-muted-foreground whitespace-nowrap">
-                      {formatTimestamp(activity.timestamp)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {activities.length === 0 && (
-                <div className="text-center py-12 text-muted-foreground">
-                  <Activity className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                  <p className="font-mono-display text-sm">No recent activity</p>
-                </div>
-              )}
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <SectionKicker>Activity feed</SectionKicker>
+              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-success">● Live</span>
             </div>
+
+            <div className="divide-y divide-border border-y border-border max-h-[500px] overflow-y-auto">
+              {activities.map((activity, index) => (
+                <div
+                  key={activity.id}
+                  className={cn(
+                    "flex items-start gap-3 py-3.5 px-2 -mx-2 transition-colors",
+                    index === 0 && "bg-sepia-tint"
+                  )}
+                >
+                  <span className="mt-0.5 flex-none">{getActivityIcon(activity.type)}</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-mono text-[11px] text-foreground">
+                        {activity.user === 'you' ? 'You' : activity.user}
+                      </span>
+                      {activity.fileId && (
+                        <span className="font-mono text-[9px] text-muted-foreground border border-border px-1.5 py-px">
+                          {activity.fileId}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[13px] text-muted-foreground">{activity.description}</p>
+                  </div>
+                  <span className="font-mono text-[9px] text-muted-foreground whitespace-nowrap flex-none">
+                    {formatTimestamp(activity.timestamp)}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {activities.length === 0 && (
+              <div className="border-y border-border py-10 text-center">
+                <Activity className="w-5 h-5 text-muted-foreground mx-auto mb-3 opacity-40" />
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">No recent activity</p>
+              </div>
+            )}
           </div>
 
           {/* Channels */}
-          <div className="animate-entry-4">
-            <div className="bg-card/30 brutal-border-thick p-6 aged-paper h-full">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <Globe className="w-6 h-6 text-primary" />
-                  <h2 className="font-display text-xl">Channels</h2>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  onClick={() => setShowNewChannelInput(!showNewChannelInput)}
-                  title="Create channel"
-                >
-                  <Plus className="w-3 h-3" />
-                </Button>
-              </div>
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <SectionKicker>Channels</SectionKicker>
+              <button
+                onClick={() => setShowNewChannelInput(!showNewChannelInput)}
+                title="Create channel"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+            </div>
 
-              {/* New Channel Input */}
-              {showNewChannelInput && (
-                <div className="mb-4 p-3 bg-background/50 border border-primary/30 rounded-lg">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={newChannelName}
-                      onChange={(e) => setNewChannelName(e.target.value)}
-                      placeholder="channel-name"
-                      className="flex-1 bg-background border border-border rounded px-3 py-2 font-mono-display text-sm focus:outline-none focus:border-primary"
-                      onKeyPress={(e) => e.key === 'Enter' && createChannel()}
-                    />
-                    <Button
-                      onClick={createChannel}
-                      size="sm"
-                      disabled={!newChannelName.trim()}
-                      className="font-mono-display text-xs"
-                    >
-                      CREATE
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setShowNewChannelInput(false)
-                        setNewChannelName('')
-                      }}
-                    >
-                      <Minus className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              <div className="space-y-2 max-h-[450px] overflow-y-auto pr-2">
-                {channels.map((channel) => (
-                  <div
-                    key={channel.id}
-                    className={`p-4 rounded-lg border transition-all ${
-                      channel.active && channel.subscribed
-                        ? 'bg-primary/5 border-primary/30'
-                        : 'bg-background/30 border-border'
-                    }`}
+            {showNewChannelInput && (
+              <div className="mb-5 border border-border p-3">
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={newChannelName}
+                    onChange={(e) => setNewChannelName(e.target.value)}
+                    placeholder="channel-name"
+                    className="flex-1 bg-transparent border border-border px-3 py-2 font-mono text-[12px] focus:outline-none focus:border-sepia rounded-none"
+                    onKeyPress={(e) => e.key === 'Enter' && createChannel()}
+                  />
+                  <button
+                    onClick={createChannel}
+                    disabled={!newChannelName.trim()}
+                    className="px-3 border border-sepia font-mono text-[10px] uppercase tracking-[0.14em] text-foreground hover:bg-sepia-tint transition-colors disabled:opacity-40"
                   >
-                    <div className="flex items-start justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-mono-display text-sm font-semibold">#{channel.name}</h3>
-                        {channel.encrypted && (
-                          <Lock className="w-3 h-3 text-muted-foreground" />
-                        )}
-                        {channel.active && (
-                          <div className="relative">
-                            <div className="w-2 h-2 bg-accent rounded-full"></div>
-                            <div className="absolute inset-0 w-2 h-2 bg-accent rounded-full animate-ping opacity-50"></div>
-                          </div>
-                        )}
-                      </div>
-                      <Button
-                        variant={channel.subscribed ? 'default' : 'outline'}
-                        size="xs"
-                        onClick={() => toggleChannelSubscription(channel.id)}
-                        className="font-mono-display text-[10px]"
-                      >
-                        {channel.subscribed ? 'SUBSCRIBED' : 'SUBSCRIBE'}
-                      </Button>
-                    </div>
-
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                      <div className="flex items-center gap-1">
-                        <Users className="w-3 h-3" />
-                        <span className="font-mono-display">{channel.subscribers}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        <span className="font-mono-display">{formatTimestamp(channel.lastActivity)}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                    Create
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShowNewChannelInput(false)
+                      setNewChannelName('')
+                    }}
+                    className="px-2 border border-border text-muted-foreground hover:text-foreground transition-colors"
+                    title="Cancel"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
+            )}
+
+            <div className="divide-y divide-border border-y border-border max-h-[450px] overflow-y-auto">
+              {channels.map((channel) => (
+                <div key={channel.id} className="py-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <h3 className="font-mono text-[12.5px] font-medium text-foreground truncate">#{channel.name}</h3>
+                      {channel.encrypted && <Lock className="w-3 h-3 text-muted-foreground flex-none" />}
+                      {channel.active && <span className="w-1.5 h-1.5 rounded-full bg-success flex-none" />}
+                    </div>
+                    <button
+                      onClick={() => toggleChannelSubscription(channel.id)}
+                      className={cn(
+                        "font-mono text-[9px] uppercase tracking-[0.14em] px-2.5 py-1 border transition-colors flex-none",
+                        channel.subscribed
+                          ? "border-sepia text-sepia-deep dark:text-sepia"
+                          : "border-border text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      {channel.subscribed ? '✓ Subscribed' : 'Subscribe'}
+                    </button>
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-4 font-mono text-[10px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1"><Users className="w-3 h-3" />{channel.subscribers}</span>
+                    <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" />{formatTimestamp(channel.lastActivity)}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Info Section */}
-        <section className="mt-16 animate-entry-5">
-          <div className="section-divider mb-12"></div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-6 border border-border/50 rounded-lg hover:border-primary/50 transition-all">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
-                <Lock className="w-6 h-6" />
+        {/* Info */}
+        <section className="mt-16 pt-12 border-t border-border">
+          <div className="grid md:grid-cols-3 gap-x-12 gap-y-6">
+            {[
+              { t: 'End-to-end encrypted', d: 'All sync operations are encrypted. Your personality data stays private.' },
+              { t: 'Real-time sync', d: 'Instant updates across all devices. WebSocket-powered for low latency.' },
+              { t: 'Community channels', d: 'Join public channels or create private ones for your team.' },
+            ].map((item) => (
+              <div key={item.t} className="border-t border-border pt-4">
+                <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em]">{item.t}</h3>
+                <p className="mt-2 text-[13.5px] leading-[1.6] text-muted-foreground">{item.d}</p>
               </div>
-              <h3 className="font-display text-lg mb-2">End-to-End Encrypted</h3>
-              <p className="text-sm text-muted-foreground">
-                All sync operations are encrypted. Your personality data stays private.
-              </p>
-            </div>
-
-            <div className="text-center p-6 border border-border/50 rounded-lg hover:border-primary/50 transition-all">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h3 className="font-display text-lg mb-2">Real-time Sync</h3>
-              <p className="text-sm text-muted-foreground">
-                Instant updates across all devices. WebSocket-powered for low latency.
-              </p>
-            </div>
-
-            <div className="text-center p-6 border border-border/50 rounded-lg hover:border-primary/50 transition-all">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="font-display text-lg mb-2">Community Channels</h3>
-              <p className="text-sm text-muted-foreground">
-                Join public channels or create private ones for your team.
-              </p>
-            </div>
+            ))}
           </div>
         </section>
       </main>

@@ -22,7 +22,7 @@ export default function TermsPage() {
         </div>
 
         {/* Key Principle Banner */}
-        <div className="archive-border-thick bg-card/50 p-6 md:p-8 mb-12 aged-paper">
+        <div className="border border-border bg-card/50 p-6 md:p-8 mb-12">
           <h2 className="font-display text-2xl text-primary mb-4">
             Open Source, Open Standards
           </h2>
@@ -58,14 +58,14 @@ export default function TermsPage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="archive-border bg-card/30 p-6">
-                <h3 className="font-mono-display text-sm text-primary mb-3">
+              <div className="border border-border bg-card/30 p-6">
+                <h3 className="font-mono text-sm text-primary mb-3">
                   THE PROTOCOL
                 </h3>
                 <p className="text-muted-foreground text-sm mb-3">
                   The Idiomark specification and code are licensed under the MIT License:
                 </p>
-                <ul className="space-y-2 text-xs text-muted-foreground font-mono-display">
+                <ul className="space-y-2 text-xs text-muted-foreground font-mono">
                   <li>✓ Free to use</li>
                   <li>✓ Free to modify</li>
                   <li>✓ Free to distribute</li>
@@ -74,14 +74,14 @@ export default function TermsPage() {
                 </ul>
               </div>
 
-              <div className="archive-border bg-card/30 p-6">
-                <h3 className="font-mono-display text-sm text-primary mb-3">
+              <div className="border border-border bg-card/30 p-6">
+                <h3 className="font-mono text-sm text-primary mb-3">
                   THE WEB SERVICE
                 </h3>
                 <p className="text-muted-foreground text-sm mb-3">
                   This website and its hosted tools are governed by these terms:
                 </p>
-                <ul className="space-y-2 text-xs text-muted-foreground font-mono-display">
+                <ul className="space-y-2 text-xs text-muted-foreground font-mono">
                   <li>• Provided "as is"</li>
                   <li>• No commercial use guarantee</li>
                   <li>• Rate limits may apply</li>
@@ -181,7 +181,7 @@ export default function TermsPage() {
             <h2 className="font-display text-2xl font-light mb-4">
               6. No Warranty (AS-IS)
             </h2>
-            <div className="archive-border-thick bg-card/30 p-6">
+            <div className="border border-border bg-card/30 p-6">
               <p className="text-muted-foreground mb-4">
                 This service is provided <strong>"AS IS" and "AS AVAILABLE"</strong> without warranties
                 of any kind, either express or implied, including but not limited to:
@@ -294,11 +294,11 @@ export default function TermsPage() {
               </div>
             </div>
 
-            <div className="archive-border bg-card/30 p-6">
+            <div className="border border-border bg-card/30 p-6">
               <p className="text-muted-foreground text-sm mb-4">
                 The Idiomark codebase is licensed under the MIT License, which means:
               </p>
-              <div className="bg-background p-4 rounded font-mono-display text-xs text-muted-foreground overflow-x-auto">
+              <div className="bg-background p-4 rounded font-mono text-xs text-muted-foreground overflow-x-auto">
                 <pre>{`Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -333,7 +333,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND...`}</pre>
               href="https://github.com/idiomark/idiomarkengine/issues"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-display text-sm text-primary hover:text-accent transition-colors"
+              className="font-mono text-sm text-primary hover:text-accent transition-colors"
             >
               github.com/idiomark/idiomarkengine/issues
             </a>

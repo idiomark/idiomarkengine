@@ -70,7 +70,7 @@ export function SavePrompt({ className }: SavePromptProps) {
 
   return (
     <div className={cn('relative', className)}>
-      <div className="archive-border-thick bg-primary/5 p-6 md:p-8 aged-paper emboss-raised relative overflow-hidden">
+      <div className="border border-border bg-primary/5 p-6 md:p-8 relative overflow-hidden">
         {/* Close button */}
         <button
           type="button"
@@ -121,7 +121,7 @@ export function SavePrompt({ className }: SavePromptProps) {
           <div className="flex flex-wrap gap-3">
             <Link href="/signup">
               <Button
-                className="bg-primary text-background hover:bg-accent font-mono-display text-sm px-6 py-3 archive-border hover-lift"
+                className="bg-primary text-primary-foreground hover:opacity-90 font-mono text-sm px-6 py-3 border border-border hover-lift"
               >
                 Create Free Account
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -131,7 +131,7 @@ export function SavePrompt({ className }: SavePromptProps) {
             <Button
               variant="outline"
               onClick={handleDownload}
-              className="font-mono-display text-sm px-6 py-3 archive-border hover-lift"
+              className="font-mono text-sm px-6 py-3 border border-border"
             >
               <Download className="w-4 h-4 mr-2" />
               Download .Idiomark
@@ -139,7 +139,7 @@ export function SavePrompt({ className }: SavePromptProps) {
           </div>
 
           {/* Fine print */}
-          <p className="font-mono-display text-xs text-muted-foreground mt-4">
+          <p className="font-mono text-xs text-muted-foreground mt-4">
             No credit card required • Free forever • Open source
           </p>
         </div>

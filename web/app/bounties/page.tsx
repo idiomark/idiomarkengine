@@ -67,51 +67,39 @@ export default function BountiesPage() {
   const hasActiveFilters = Object.keys(filters).length > 0 || searchQuery.length > 0
 
   return (
-    <div className="min-h-screen flex flex-col bg-background relative">
-      {/* Grain texture overlay */}
-      <div className="grain-overlay" />
-
+    <div className="min-h-screen flex flex-col bg-background">
       <Navigation />
 
-      <main className="flex-1 pt-20 md:pt-24">
+      <main className="flex-1 pt-32">
         {/* Hero Section */}
         <section className="relative overflow-hidden">
-          <div className="absolute inset-0 archive-grid opacity-20" />
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-          <div className="relative max-w-4xl mx-auto px-6 py-16 md:py-24">
-            {/* Badge */}
-            <div
-              className={cn(
-                "inline-flex items-center gap-2 px-3 py-1.5 bg-primary/5 border border-primary/20 mb-8 transition-all duration-700",
-                mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-              )}
-            >
-              <Zap className="w-3 h-3 text-primary" strokeWidth={1.5} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary">Bounty Program</span>
-            </div>
+          <div className="relative mx-auto max-w-[1152px] px-6 pb-16">
+            {/* Kicker */}
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+              Bounty program
+            </p>
 
             {/* Headline */}
             <h1
               className={cn(
-                "text-4xl md:text-5xl lg:text-6xl font-display font-light text-foreground mb-6 leading-[1.05] tracking-tight transition-all duration-700 delay-100",
+                "mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight transition-all duration-700 delay-100",
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
               Build. Ship.
               <br />
-              <span className="text-primary italic">Earn.</span>
+              <span className="text-sepia-deep dark:text-sepia">Earn.</span>
             </h1>
 
             {/* Subheadline */}
             <p
               className={cn(
-                "text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-10 font-light transition-all duration-700 delay-200",
+                "mt-5 max-w-xl text-[15px] leading-[1.62] text-foreground/80 transition-all duration-700 delay-200",
                 mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
             >
               Create adapters for your favorite platforms.
-              Get rewarded with Idiomark Score.
+              Get rewarded with idiomark score.
             </p>
           </div>
         </section>

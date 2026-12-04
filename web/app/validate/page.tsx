@@ -4,14 +4,11 @@ import { useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import {
   CheckCircle2,
   XCircle,
   AlertTriangle,
   Download,
-  FileJson,
   Loader2,
   FileText
 } from 'lucide-react'
@@ -183,249 +180,126 @@ export default function ValidatePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Ambient archival glow */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-      </div>
-
+    <div className="min-h-screen bg-background">
       <Navigation />
 
-      <main className="relative z-10 max-w-4xl mx-auto px-4 md:px-6 lg:px-8 pt-32 pb-24">
+      <main className="mx-auto max-w-[1152px] px-6 pt-32 pb-24">
         {/* Header */}
-        <div className="mb-12 animate-entry">
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-6">
-            <div className="archive-badge">
-              <span>VALIDATE</span>
-              <span className="w-1.5 h-1.5 bg-background rounded-full animate-pulse"></span>
-              <span>MODULE</span>
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span className="font-mono-display text-[10px] uppercase tracking-widest text-primary">V1 INFRASTRUCTURE</span>
-            </div>
-          </div>
-          <h1 className="font-display text-5xl md:text-6xl font-light mb-4 text-center">
-            Validate Your<br />
-            <span className="text-primary italic">Idiomark File</span>
+        <div className="mb-12">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia">
+            Validate
+          </p>
+          <h1 className="mt-3 font-display font-medium text-4xl md:text-5xl leading-[1.05] tracking-tight">
+            If it doesn&apos;t validate, it isn&apos;t a <span className="whitespace-nowrap">.idiomark file</span><span className="text-sepia">.</span>
           </h1>
-          <p className="font-display text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed text-center">
-            Upload your .idiomark file to verify it conforms to the Idiomark v1.0.0 specification
+          <p className="mt-5 max-w-2xl text-[15px] leading-[1.62] text-foreground/80">
+            Upload your .idiomark file to verify it conforms to the versioned JSON Schema (spec v1).
           </p>
         </div>
 
-        {/* Upload Area - Combined with Specimen Display */}
+        {/* Upload Area */}
         {state === 'idle' && (
-          <div className="animate-entry animate-entry-2">
-            <div
-              className={`relative specimen-card archive-border-thick bg-card/50 p-8 md:p-12 text-center transition-all aged-paper cursor-pointer overflow-hidden hover-lift ${
-                dragActive ? 'emboss-raised' : 'emboss-raised'
-              }`}
-              onDragEnter={handleDrag}
-              onDragLeave={handleDrag}
-              onDragOver={handleDrag}
-              onDrop={handleDrop}
-            >
-              {/* DNA Pattern Background */}
-              <div className="absolute inset-0 opacity-5 pointer-events-none">
-                <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <pattern id="dnaPatternDrop" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <circle cx="10" cy="10" r="2" fill="currentColor" className="text-primary"/>
-                      <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="0.5" className="text-primary"/>
-                    </pattern>
-                  </defs>
-                  <rect width="100" height="100" fill="url(#dnaPatternDrop)"/>
-                </svg>
+          <div
+            className={`relative border border-border bg-card text-center cursor-pointer transition-colors ${
+              dragActive ? 'border-sepia bg-sepia-tint' : 'hover:border-muted-foreground/40'
+            }`}
+            onDragEnter={handleDrag}
+            onDragLeave={handleDrag}
+            onDragOver={handleDrag}
+            onDrop={handleDrop}
+          >
+            <input
+              type="file"
+              accept=".idiomark,.json"
+              onChange={handleChange}
+              aria-label="Upload Idiomark file"
+              title="Upload Idiomark file"
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+            />
+
+            <div className="py-16 px-8">
+              <div className="w-14 h-14 mx-auto mb-6 border border-border flex items-center justify-center">
+                <FileText className="w-7 h-7 text-muted-foreground" />
               </div>
 
-              {/* Corner decorations */}
-              <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary pointer-events-none"></div>
-              <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary pointer-events-none"></div>
-              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary pointer-events-none"></div>
+              <h2 className="font-display text-xl font-medium">
+                Drop your file here<span className="text-sepia">.</span>
+              </h2>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                or click to browse
+              </p>
 
-              <input
-                type="file"
-                accept=".idiomark,.json"
-                onChange={handleChange}
-                aria-label="Upload Idiomark file"
-                title="Upload Idiomark file"
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-              />
-
-              <div className="relative z-0">
-                {/* Specimen header */}
-                <div className="font-catalog text-xs text-muted-foreground mb-6 tracking-widest">
-                  ARCHIVAL SPECIMEN
+              {/* Metadata */}
+              <div className="max-w-sm mx-auto mt-10 space-y-0 font-mono text-[11px] text-left">
+                <div className="flex justify-between border-b border-border py-2.5">
+                  <span className="text-muted-foreground">Format</span>
+                  <span className="text-sepia-deep dark:text-sepia">JSON 1.0.0</span>
                 </div>
-
-                {/* Specimen preview / Drop area */}
-                <div className="relative aspect-square max-w-xs mx-auto bg-background/50 rounded-sm overflow-hidden mb-8 archive-border group">
-                  {/* DNA-like visualization */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <svg viewBox="0 0 100 100" className="w-full h-full opacity-20">
-                      <defs>
-                        <pattern id="dnaPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                          <circle cx="10" cy="10" r="2" fill="currentColor" className="text-primary"/>
-                          <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="0.5" className="text-primary"/>
-                        </pattern>
-                      </defs>
-                      <rect width="100" height="100" fill="url(#dnaPattern)"/>
-                    </svg>
-                  </div>
-
-                  {/* Central label */}
-                  <div className="absolute inset-0 flex items-center justify-center transition-all duration-300">
-                    <div className="text-center space-y-3">
-                      <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/30 transition-all duration-300 group-hover:bg-primary/20 group-hover:border-primary/50">
-                        <FileText className="w-10 h-10 text-primary" />
-                      </div>
-                      <span className="font-catalog text-xs text-muted-foreground block">.Idiomark FILE</span>
-                    </div>
-                  </div>
+                <div className="flex justify-between border-b border-border py-2.5">
+                  <span className="text-muted-foreground">Status</span>
+                  <span className="text-success">Stable</span>
                 </div>
-
-                {/* Metadata */}
-                <div className="max-w-sm mx-auto space-y-3 font-mono-display text-xs mb-6">
-                  <div className="flex justify-between border-b border-primary/20 pb-2">
-                    <span className="text-muted-foreground">FORMAT</span>
-                    <span className="text-primary">JSON 1.0.0</span>
-                  </div>
-                  <div className="flex justify-between border-b border-primary/20 pb-2">
-                    <span className="text-muted-foreground">STATUS</span>
-                    <span className="text-accent flex items-center gap-2 justify-end">
-                      <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
-                      STABLE
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">LICENSE</span>
-                    <span>MIT</span>
-                  </div>
+                <div className="flex justify-between py-2.5">
+                  <span className="text-muted-foreground">License</span>
+                  <span className="text-foreground">MIT</span>
                 </div>
-
-                <Badge className="bg-primary/10 text-primary archive-border font-mono-display text-xs border-primary/30">
-                  SUPPORTS .Idiomark AND .JSON FILES
-                </Badge>
               </div>
+
+              <p className="mt-8 font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                Supports .idiomark and .json files
+              </p>
             </div>
           </div>
         )}
 
         {/* Validating State */}
         {state === 'validating' && (
-          <div className="animate-entry">
-            <div className="specimen-card archive-border-thick bg-card/50 p-8 md:p-12 text-center emboss-raised aged-paper relative overflow-hidden">
-              {/* DNA Pattern Background */}
-              <div className="absolute inset-0 opacity-5 pointer-events-none">
-                <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <pattern id="dnaPatternValidating" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <circle cx="10" cy="10" r="2" fill="currentColor" className="text-primary"/>
-                      <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="0.5" className="text-primary"/>
-                    </pattern>
-                  </defs>
-                  <rect width="100" height="100" fill="url(#dnaPatternValidating)"/>
-                </svg>
-              </div>
-
-              {/* Corner decorations */}
-              <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary pointer-events-none"></div>
-              <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary pointer-events-none"></div>
-              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary pointer-events-none"></div>
-
-              <div className="relative z-0">
-                {/* Specimen header */}
-                <div className="font-catalog text-xs text-muted-foreground mb-6 tracking-widest">
-                  ARCHIVAL SPECIMEN
-                </div>
-
-                {/* Specimen preview with loading */}
-                <div className="relative aspect-square max-w-xs mx-auto bg-background/50 rounded-sm overflow-hidden mb-8 archive-border">
-                  {/* DNA-like visualization */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <svg viewBox="0 0 100 100" className="w-full h-full opacity-20">
-                      <defs>
-                        <pattern id="dnaPatternLoading" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                          <circle cx="10" cy="10" r="2" fill="currentColor" className="text-primary"/>
-                          <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" strokeWidth="0.5" className="text-primary"/>
-                        </pattern>
-                      </defs>
-                      <rect width="100" height="100" fill="url(#dnaPatternLoading)"/>
-                    </svg>
-                  </div>
-
-                  {/* Central loading indicator */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center space-y-3">
-                      <div className="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center border-2 border-primary/30">
-                        <Loader2 className="w-10 h-10 text-primary animate-spin" />
-                      </div>
-                      <span className="font-catalog text-xs text-muted-foreground block animate-pulse">VALIDATING...</span>
-                    </div>
-                  </div>
-                </div>
-
-                <h3 className="font-display text-2xl md:text-3xl font-light mb-3">
-                  Validating your <span className="text-primary italic">.idiomark file</span>
-                </h3>
-                <p className="font-mono-display text-sm text-muted-foreground">
-                  Checking against Idiomark v1.0.0 specification
-                </p>
-              </div>
-            </div>
+          <div className="border border-border bg-card text-center py-16 px-8">
+            <Loader2 className="w-8 h-8 mx-auto mb-8 text-sepia animate-spin" />
+            <h2 className="font-display text-2xl font-medium tracking-tight">Validating<span className="text-sepia">.</span></h2>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+              Checking against spec v1
+            </p>
           </div>
         )}
 
         {/* Success State */}
         {state === 'success' && validation && (
-          <div className="space-y-6 animate-entry">
+          <div className="space-y-10">
             {/* Success Banner */}
-            <div className="archive-border-thick bg-accent/50 p-6 md:p-8 sharp-shadow-lg">
-              <div className="flex items-center gap-6">
-                <div className="w-16 h-16 bg-primary/10 archive-border flex items-center justify-center flex-shrink-0">
-                  <CheckCircle2 className="w-8 h-8 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-display text-2xl font-light mb-1">
-                    Valid Idiomark File
-                  </h3>
-                  <p className="font-mono-display text-sm">
-                    Your file conforms to Idiomark {validation.version || '1.0.0'} specification
-                  </p>
-                </div>
+            <div className="border-y border-success py-8 flex items-center gap-5">
+              <CheckCircle2 className="w-8 h-8 text-success flex-none" />
+              <div>
+                <h2 className="font-display text-2xl font-medium tracking-tight">Valid .idiomark file</h2>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Conforms to spec {validation.version || '1.0.0'}
+                </p>
               </div>
             </div>
 
-            {/* File Info Card */}
+            {/* File Info */}
             {file && (
-              <div className="archive-border-thick bg-card/50 p-6 md:p-8 sharp-shadow aged-paper">
-                <div className="flex items-center gap-3 mb-6">
-                  <FileJson className="w-6 h-6 text-primary" />
-                  <h3 className="font-display text-xl font-light">File Information</h3>
-                </div>
-                <div className="grid md:grid-cols-2 gap-4 font-mono-display text-sm">
-                  <div className="flex justify-between border-b border-primary/20 pb-3">
+              <div>
+                <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia mb-5">
+                  File information
+                </h3>
+                <div className="grid md:grid-cols-2 gap-x-12 font-mono text-[12.5px]">
+                  <div className="flex justify-between border-b border-border py-2.5">
                     <span className="text-muted-foreground">Filename</span>
-                    <span className="font-semibold">{file.name}</span>
+                    <span className="text-foreground truncate max-w-[60%]">{file.name}</span>
                   </div>
-                  <div className="flex justify-between border-b border-primary/20 pb-3">
+                  <div className="flex justify-between border-b border-border py-2.5">
                     <span className="text-muted-foreground">Size</span>
-                    <span className="font-semibold">{(file.size / 1024).toFixed(2)} KB</span>
+                    <span className="text-foreground">{(file.size / 1024).toFixed(2)} KB</span>
                   </div>
-                  <div className="flex justify-between border-b border-primary/20 pb-3">
+                  <div className="flex justify-between border-b border-border py-2.5">
                     <span className="text-muted-foreground">Type</span>
-                    <span className="font-semibold">{file.type || 'application/json'}</span>
+                    <span className="text-foreground">{file.type || 'application/json'}</span>
                   </div>
                   {validation.version && (
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Idiomark Version</span>
-                      <Badge className="bg-primary/10 text-primary archive-border font-mono-display text-xs border-primary/30">
-                        {validation.version}
-                      </Badge>
+                    <div className="flex justify-between border-b border-border py-2.5">
+                      <span className="text-muted-foreground">Idiomark version</span>
+                      <span className="text-sepia-deep dark:text-sepia">{validation.version}</span>
                     </div>
                   )}
                 </div>
@@ -434,30 +308,32 @@ export default function ValidatePage() {
 
             {/* Profile Preview */}
             {fileContent && fileContent.metadata && (
-              <div className="archive-border-thick bg-card/50 p-6 md:p-8 sharp-shadow aged-paper">
-                <h3 className="font-display text-xl font-light mb-6">Profile Preview</h3>
-                <div className="space-y-4">
+              <div>
+                <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia mb-5">
+                  Profile preview
+                </h3>
+                <div className="space-y-5">
                   {fileContent.metadata?.entity?.name && (
                     <div>
-                      <p className="font-mono-display text-xs text-muted-foreground mb-1">ENTITY NAME</p>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground mb-1">Entity name</p>
                       <p className="font-display text-lg font-medium">{fileContent.metadata.entity.name}</p>
                     </div>
                   )}
                   {fileContent.metadata?.entity?.sources && (
                     <div>
-                      <p className="font-mono-display text-xs text-muted-foreground mb-2">DATA SOURCES</p>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground mb-2">Data sources</p>
                       <div className="flex flex-wrap gap-2">
                         {fileContent.metadata.entity.sources.map((source: string, i: number) => (
-                          <Badge key={i} className="bg-card/50 archive-border font-mono-display text-xs">
+                          <span key={i} className="font-mono text-[10px] uppercase tracking-[0.12em] border border-border px-3 py-1 text-muted-foreground">
                             {source}
-                          </Badge>
+                          </span>
                         ))}
                       </div>
                     </div>
                   )}
                   {fileContent.metadata?.extraction?.sample_size && (
                     <div>
-                      <p className="font-mono-display text-xs text-muted-foreground mb-1">SAMPLE SIZE</p>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground mb-1">Sample size</p>
                       <p className="font-display text-lg font-medium">{fileContent.metadata.extraction.sample_size.toLocaleString()} posts</p>
                     </div>
                   )}
@@ -467,22 +343,15 @@ export default function ValidatePage() {
 
             {/* Warnings */}
             {validation.warnings && validation.warnings.length > 0 && (
-              <div className="archive-border-thick bg-card/50 p-6 md:p-8 sharp-shadow aged-paper">
-                <div className="flex items-center gap-3 mb-6">
-                  <AlertTriangle className="w-6 h-6 text-accent" />
-                  <h3 className="font-display text-xl font-light">
-                    Warnings ({validation.warnings.length})
-                  </h3>
-                </div>
-                <div className="space-y-3">
+              <div>
+                <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia mb-5">
+                  Warnings ({validation.warnings.length})
+                </h3>
+                <div className="divide-y divide-border border-y border-border">
                   {validation.warnings.map((warning, index) => (
-                    <div key={index} className="archive-border bg-card/50 p-4">
-                      <div className="flex items-start gap-3">
-                        <Badge className="bg-card/50 archive-border font-mono-display text-xs">
-                          {warning.path}
-                        </Badge>
-                        <p className="text-sm">{warning.message}</p>
-                      </div>
+                    <div key={index} className="flex items-start gap-3 py-3">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-warning flex-none pt-0.5">{warning.path}</span>
+                      <p className="text-sm text-foreground/80">{warning.message}</p>
                     </div>
                   ))}
                 </div>
@@ -490,61 +359,48 @@ export default function ValidatePage() {
             )}
 
             {/* Actions */}
-            <div className="flex gap-4 pt-4">
-              <Button
+            <div className="flex flex-wrap gap-7 pt-4">
+              <button
                 onClick={handleReset}
-                className="bg-transparent archive-border-thick font-mono-display text-sm px-8 py-4 hover:bg-card/50 hover-lift flex-1"
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors"
               >
-                VALIDATE ANOTHER FILE
-              </Button>
-              <Button
+                Validate another file
+              </button>
+              <button
                 onClick={() => router.push('/extract')}
-                className="bg-primary text-background hover:bg-accent archive-border-thick font-mono-display text-sm px-8 py-4 emboss-raised hover-lift flex-1"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors"
               >
-                CREATE NEW PROFILE
-              </Button>
+                Create new profile →
+              </button>
             </div>
           </div>
         )}
 
         {/* Error State */}
         {state === 'error' && validation && (
-          <div className="space-y-6 animate-entry">
+          <div className="space-y-10">
             {/* Error Banner */}
-            <div className="archive-border-thick bg-destructive/10 border-destructive p-6 md:p-8 sharp-shadow-lg">
-              <div className="flex items-center gap-6">
-                <div className="w-16 h-16 bg-destructive/20 border-2 border-destructive flex items-center justify-center flex-shrink-0">
-                  <XCircle className="w-8 h-8 text-destructive" />
-                </div>
-                <div>
-                  <h3 className="font-display text-2xl font-light mb-1 text-destructive">
-                    Invalid Idiomark File
-                  </h3>
-                  <p className="font-mono-display text-sm text-muted-foreground">
-                    Your file does not conform to Idiomark specification
-                  </p>
-                </div>
+            <div className="border-y border-danger py-8 flex items-center gap-5">
+              <XCircle className="w-8 h-8 text-danger flex-none" />
+              <div>
+                <h2 className="font-display text-2xl font-medium tracking-tight text-danger">Invalid .idiomark file</h2>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Does not conform to spec
+                </p>
               </div>
             </div>
 
             {/* Errors */}
             {validation.errors && validation.errors.length > 0 && (
-              <div className="archive-border-thick bg-card/50 p-6 md:p-8 sharp-shadow aged-paper">
-                <div className="flex items-center gap-3 mb-6">
-                  <XCircle className="w-6 h-6 text-destructive" />
-                  <h3 className="font-display text-xl font-light">
-                    Errors ({validation.errors.length})
-                  </h3>
-                </div>
-                <div className="space-y-3">
+              <div>
+                <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia mb-5">
+                  Errors ({validation.errors.length})
+                </h3>
+                <div className="divide-y divide-border border-y border-border">
                   {validation.errors.map((error, index) => (
-                    <div key={index} className="archive-border border-destructive/50 bg-destructive/5 p-4">
-                      <div className="flex items-start gap-3">
-                        <Badge className="bg-destructive/20 text-destructive border-destructive/50 font-mono-display text-xs">
-                          {error.path}
-                        </Badge>
-                        <p className="text-sm">{error.message}</p>
-                      </div>
+                    <div key={index} className="flex items-start gap-3 py-3">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-danger flex-none pt-0.5">{error.path}</span>
+                      <p className="text-sm text-foreground/80">{error.message}</p>
                     </div>
                   ))}
                 </div>
@@ -553,22 +409,15 @@ export default function ValidatePage() {
 
             {/* Warnings */}
             {validation.warnings && validation.warnings.length > 0 && (
-              <div className="archive-border-thick bg-card/50 p-6 md:p-8 sharp-shadow aged-paper">
-                <div className="flex items-center gap-3 mb-6">
-                  <AlertTriangle className="w-6 h-6" />
-                  <h3 className="font-display text-xl font-light">
-                    Warnings ({validation.warnings.length})
-                  </h3>
-                </div>
-                <div className="space-y-3">
+              <div>
+                <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-muted-foreground before:content-['—_'] before:text-sepia-deep dark:before:text-sepia mb-5">
+                  Warnings ({validation.warnings.length})
+                </h3>
+                <div className="divide-y divide-border border-y border-border">
                   {validation.warnings.map((warning, index) => (
-                    <div key={index} className="archive-border bg-card/50 p-4">
-                      <div className="flex items-start gap-3">
-                        <Badge className="bg-card/50 archive-border font-mono-display text-xs">
-                          {warning.path}
-                        </Badge>
-                        <p className="text-sm">{warning.message}</p>
-                      </div>
+                    <div key={index} className="flex items-start gap-3 py-3">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-warning flex-none pt-0.5">{warning.path}</span>
+                      <p className="text-sm text-foreground/80">{warning.message}</p>
                     </div>
                   ))}
                 </div>
@@ -576,20 +425,20 @@ export default function ValidatePage() {
             )}
 
             {/* Actions */}
-            <div className="flex gap-4 pt-4">
-              <Button
+            <div className="flex flex-wrap gap-7 pt-4">
+              <button
                 onClick={handleReset}
-                className="bg-transparent archive-border-thick font-mono-display text-sm px-8 py-4 hover:bg-card/50 hover-lift flex-1"
+                className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground border-b border-sepia pb-[5px] hover:text-sepia-deep transition-colors"
               >
-                TRY ANOTHER FILE
-              </Button>
-              <Button
+                Try another file
+              </button>
+              <button
                 onClick={handleDownloadExample}
-                className="bg-primary text-background hover:bg-accent archive-border-thick font-mono-display text-sm px-8 py-4 emboss-raised hover-lift flex-1"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground hover:text-sepia-deep transition-colors inline-flex items-center gap-2"
               >
-                <Download className="w-4 h-4 mr-2" />
-                DOWNLOAD EXAMPLE
-              </Button>
+                <Download className="w-3.5 h-3.5" />
+                Download a valid example
+              </button>
             </div>
           </div>
         )}

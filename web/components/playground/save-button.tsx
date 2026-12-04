@@ -173,8 +173,8 @@ export function SaveButton({
             variant={variant}
             size={size}
             className={cn(
-              'flex-1 gap-2 font-mono-display text-sm uppercase tracking-wider',
-              saveState === 'success' && 'bg-primary text-background',
+              'flex-1 gap-2 font-mono text-sm uppercase tracking-wider',
+              saveState === 'success' && 'bg-primary text-primary-foreground',
               saveState === 'error' && 'bg-destructive text-destructive-foreground'
             )}
           >
@@ -190,8 +190,8 @@ export function SaveButton({
           variant={isAuthenticated ? 'outline' : variant}
           size={size}
           className={cn(
-            'gap-2 font-mono-display text-sm uppercase tracking-wider',
-            !isAuthenticated && saveState === 'success' && 'bg-primary text-background',
+            'gap-2 font-mono text-sm uppercase tracking-wider',
+            !isAuthenticated && saveState === 'success' && 'bg-primary text-primary-foreground',
             !isAuthenticated && saveState === 'error' && 'bg-destructive text-destructive-foreground'
           )}
         >

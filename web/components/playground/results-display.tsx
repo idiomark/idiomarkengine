@@ -107,18 +107,18 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
           </div>
           <div>
             <h2 className="font-display text-2xl font-light">Personality Analysis</h2>
-            <p className="font-mono-display text-xs text-muted-foreground">
+            <p className="font-mono text-xs text-muted-foreground">
               Upload a Idiomark file to view analysis
             </p>
           </div>
         </div>
 
-        <div className="archive-border-thick bg-card/50 p-8 aged-paper text-center">
+        <div className="border border-border bg-card/50 p-8 text-center">
           <FileText className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <p className="font-mono-display text-sm text-muted-foreground">
+          <p className="font-mono text-sm text-muted-foreground">
             No personality data loaded
           </p>
-          <p className="font-mono-display text-xs text-muted-foreground mt-2">
+          <p className="font-mono text-xs text-muted-foreground mt-2">
             Upload your .idiomark file to see analysis results
           </p>
         </div>
@@ -136,14 +136,14 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
         </div>
         <div>
           <h2 className="font-display text-2xl font-light">Personality Analysis</h2>
-          <p className="font-mono-display text-xs text-muted-foreground">
+          <p className="font-mono text-xs text-muted-foreground">
             AI-generated insights from your digital footprint
           </p>
         </div>
       </div>
 
       {/* Voice Profile */}
-      <div className="archive-border-thick bg-card/50 aged-paper overflow-hidden">
+      <div className="border border-border bg-card/50 overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection('voice')}
@@ -163,8 +163,8 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
         {expandedSections.has('voice') && (
           <div className="px-6 pb-6 space-y-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-2">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-2">
                   PRIMARY TONE
                 </p>
                 <p className={cn(
@@ -175,8 +175,8 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
                 </p>
               </div>
 
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-2">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-2">
                   FORMALITY
                 </p>
                 <div className="flex items-center gap-2">
@@ -192,8 +192,8 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
                 </div>
               </div>
 
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-2">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-2">
                   HUMOR
                 </p>
                 <div className="flex items-center gap-2">
@@ -209,8 +209,8 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
                 </div>
               </div>
 
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-2">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-2">
                   EMOJI USAGE
                 </p>
                 <div className="flex items-center gap-2">
@@ -228,8 +228,8 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
             </div>
 
             {results.voice?.tone?.secondary && results.voice.tone.secondary.length > 0 && (
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-2">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-2">
                   SECONDARY TONES
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -237,7 +237,7 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
                     <span
                       key={i}
                       className={cn(
-                        'px-3 py-1 bg-primary/10 rounded-full font-mono-display text-xs capitalize',
+                        'px-3 py-1 bg-primary/10 rounded-full font-mono text-xs capitalize',
                         getToneColor(tone)
                       )}
                     >
@@ -252,7 +252,7 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
       </div>
 
       {/* Core Values */}
-      <div className="archive-border-thick bg-card/50 aged-paper overflow-hidden">
+      <div className="border border-border bg-card/50 overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection('values')}
@@ -277,7 +277,7 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
                   <div
                     key={i}
                     className={cn(
-                      'bg-background p-4 archive-border',
+                      'bg-background p-4 border border-border',
                       value.sentiment === 'positive' && 'border-l-4 border-l-green-500',
                       value.sentiment === 'negative' && 'border-l-4 border-l-red-500',
                       value.sentiment === 'neutral' && 'border-l-4 border-l-gray-500'
@@ -288,7 +288,7 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
                         <p className="font-display capitalize mb-1">
                           {value.name || value.topic || 'Value'}
                         </p>
-                        <p className="font-mono-display text-xs text-muted-foreground">
+                        <p className="font-mono text-xs text-muted-foreground">
                           {value.frequency ? `Frequency: ${value.frequency}` : ''}
                         </p>
                       </div>
@@ -308,7 +308,7 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
               </div>
             ) : (
               <div className="bg-background p-6 text-center">
-                <p className="font-mono-display text-sm text-muted-foreground">
+                <p className="font-mono text-sm text-muted-foreground">
                   No values data available
                 </p>
               </div>
@@ -318,7 +318,7 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
       </div>
 
       {/* Communication Patterns */}
-      <div className="archive-border-thick bg-card/50 aged-paper overflow-hidden">
+      <div className="border border-border bg-card/50 overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection('patterns')}
@@ -338,8 +338,8 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
         {expandedSections.has('patterns') && (
           <div className="px-6 pb-6 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-2">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-2">
                   COMMUNICATION STYLE
                 </p>
                 <p className="font-display text-lg capitalize">
@@ -347,8 +347,8 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
                 </p>
               </div>
 
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-2">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-2">
                   OVERALL SENTIMENT
                 </p>
                 <p className="font-display text-lg capitalize">
@@ -358,15 +358,15 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
             </div>
 
             {results.patterns?.topics && results.patterns.topics.length > 0 && (
-              <div className="bg-background p-4 archive-border">
-                <p className="font-mono-display text-xs text-muted-foreground mb-3">
+              <div className="bg-background p-4 border border-border">
+                <p className="font-mono text-xs text-muted-foreground mb-3">
                   FREQUENT TOPICS
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {results.patterns.topics.slice(0, 10).map((topic: any, i: number) => (
                     <span
                       key={i}
-                      className="px-3 py-1.5 bg-primary/10 rounded-full font-mono-display text-xs flex items-center gap-1"
+                      className="px-3 py-1.5 bg-primary/10 rounded-full font-mono text-xs flex items-center gap-1"
                     >
                       <Hash className="w-3 h-3" />
                       {typeof topic === 'string' ? topic : topic.name || topic.topic || `Topic ${i + 1}`}
@@ -380,11 +380,11 @@ export function ResultsDisplay({ idiomarkData, className }: ResultsDisplayProps)
       </div>
 
       {/* Metadata Info */}
-      <div className="archive-border-thick bg-card/50 p-6 aged-paper">
-        <p className="font-mono-display text-xs text-muted-foreground mb-4">
+      <div className="border border-border bg-card/50 p-6">
+        <p className="font-mono text-xs text-muted-foreground mb-4">
           [ METADATA ]
         </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono-display text-sm">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-sm">
           <div>
             <p className="text-muted-foreground mb-1">Idiomark Version</p>
             <p className="text-primary">{idiomarkData?.idiomark || 'N/A'}</p>

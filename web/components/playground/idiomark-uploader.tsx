@@ -110,7 +110,7 @@ export function IdiomarkUploader({ onFileLoaded, onError, className }: IdiomarkU
         </div>
         <div>
           <h2 className="font-display text-2xl font-light">Upload Idiomark File</h2>
-          <p className="font-mono-display text-xs text-muted-foreground">
+          <p className="font-mono text-xs text-muted-foreground">
             Load your personality profile for analysis
           </p>
         </div>
@@ -123,7 +123,7 @@ export function IdiomarkUploader({ onFileLoaded, onError, className }: IdiomarkU
           onDragOver={handleDrag}
           onDrop={handleDrop}
           className={cn(
-            'archive-border-thick bg-card/50 aged-paper p-12 transition-all relative overflow-hidden',
+            'border border-border bg-card/50 p-12 transition-all relative overflow-hidden',
             dragActive ? 'border-primary bg-primary/5' : 'hover:border-primary/50 hover:bg-card',
             'cursor-pointer'
           )}
@@ -161,39 +161,39 @@ export function IdiomarkUploader({ onFileLoaded, onError, className }: IdiomarkU
               className="flex flex-col items-center cursor-pointer"
             >
               <div className={cn(
-                'w-16 h-16 mx-auto mb-6 rounded-lg flex items-center justify-center transition-all',
-                dragActive ? 'bg-primary text-background' : 'bg-card/50 text-primary'
+                'w-16 h-16 mx-auto mb-6 rounded-none border border-border flex items-center justify-center transition-colors',
+                dragActive ? 'bg-sepia-tint text-sepia-deep dark:text-sepia' : 'bg-card text-muted-foreground'
               )}>
                 <Upload className="w-8 h-8" />
               </div>
               <p className="font-display text-lg mb-2">
                 {dragActive ? 'Drop your Idiomark file' : 'Drag & drop your .idiomark file'}
               </p>
-              <p className="font-mono-display text-xs text-muted-foreground mb-4">
+              <p className="font-mono text-xs text-muted-foreground mb-4">
                 or click to browse
               </p>
-              <div className="font-mono-display text-xs text-muted-foreground">
+              <div className="font-mono text-xs text-muted-foreground">
                 <span className="text-primary">.Idiomark</span> or <span className="text-primary">.JSON</span> files only
               </div>
             </label>
           </div>
         </div>
       ) : (
-        <div className="archive-border-thick bg-card/50 p-6 aged-paper">
+        <div className="border border-border bg-card/50 p-6">
           <div className="flex items-start justify-between">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-background archive-border flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 bg-background border border-border flex items-center justify-center flex-shrink-0">
                 <FileText className="w-6 h-6 text-primary" />
               </div>
               <div>
                 <h3 className="font-display text-lg mb-1">{file.name}</h3>
-                <p className="font-mono-display text-xs text-muted-foreground">
+                <p className="font-mono text-xs text-muted-foreground">
                   {(file.size / 1024).toFixed(2)} KB
                 </p>
 
                 {validation && (
                   <div className={cn(
-                    'mt-3 font-mono-display text-xs flex items-center gap-2',
+                    'mt-3 font-mono text-xs flex items-center gap-2',
                     validation.valid ? 'text-primary' : 'text-accent'
                   )}>
                     {validation.valid ? (
@@ -226,7 +226,7 @@ export function IdiomarkUploader({ onFileLoaded, onError, className }: IdiomarkU
 
       {isLoading && (
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 font-mono-display text-xs text-primary">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-primary">
             <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             Validating Idiomark file...
           </div>
