@@ -87,6 +87,6 @@
     "@types/vscode": "^1.146.0"
   },
   "dependencies": {
-    "vscode-languageclient": "^9.0.0"
+    "vscode-languageclient": "^12.0.0"
   }
 }
