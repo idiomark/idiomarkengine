@@ -12,7 +12,7 @@
     "@types/chrome": "^0.3.9",
     "lit": "^3.3.3",
     "typescript": "^5.6.3",
-    "vite": "^6.4.5",
+    "vite": "^8.4.1",
     "vitest": "^4.1.11"
   },
   "devDependencies": {
