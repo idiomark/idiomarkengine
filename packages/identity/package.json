@@ -50,7 +50,7 @@
     "tsup": "^9.0.0",
     "typescript": "^5.3.3",
     "vitest": "^4.1.11",
-    "@vitest/coverage-v8": "^1.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^6.18.0"
