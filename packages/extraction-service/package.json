@@ -23,7 +23,7 @@
     "@idiomark/adapter-github": "workspace:*",
     "@idiomark/adapter-reddit": "workspace:*",
     "@idiomark/core": "^0.1.3",
-    "hono": "^4.13.23"
+    "hono": "^4.13.26"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
